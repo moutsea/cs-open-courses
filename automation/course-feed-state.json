@@ -36,8 +36,11 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-11-21T09:44:54.532Z",
+      "lastProcessedAt": "2026-11-25T11:14:22.412Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/a312484627b8167c7d97cacc5fa53085406fddb3",
+        "tag:github.com,2008:Grit::Commit/a53e7c570f125c9a31f1b99c394fc1cc45ab3fe9",
+        "tag:github.com,2008:Grit::Commit/298f40e834f5df7ec3f7aa8cf1db9bed24fcffb2",
         "tag:github.com,2008:Grit::Commit/dcaeff11aab30d18e74d19e5f9c61b962575eafe",
         "tag:github.com,2008:Grit::Commit/29e9228b132e6a4ad38445b083f21e4e79e972b6",
         "tag:github.com,2008:Grit::Commit/7dc02be032a4bb2d5b84ede68c2dfeea095e092f",
@@ -663,6 +666,42 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-11-25T11:14:22.412Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/a312484627b8167c7d97cacc5fa53085406fddb3",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/a312484627b8167c7d97cacc5fa53085406fddb3",
+      "entryTitle": "Add ANU COMP 4330 (#557)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.85,
+      "reason": "The commit only adds a YouTube playlist link titled \"COMP 4330 - Real-Time & Embedded Systems - ANU\" to a README list. No official or primary course page, syllabus, prerequisites, class hours, programming languages, or difficulty information is present, and the allowed category set contains no real-",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-11-25T11:14:19.394Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/a53e7c570f125c9a31f1b99c394fc1cc45ab3fe9",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/a53e7c570f125c9a31f1b99c394fc1cc45ab3fe9",
+      "entryTitle": "Add CMU 14-740 (FA20) (#553)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.8,
+      "reason": "AI confidence 0.8 is below 0.95",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-11-25T11:14:03.682Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/298f40e834f5df7ec3f7aa8cf1db9bed24fcffb2",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/298f40e834f5df7ec3f7aa8cf1db9bed24fcffb2",
+      "entryTitle": "Add University of Trento OCLR (#552)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.93,
+      "reason": "The commit adds a University of Trento robotics course on optimization-based control of legged robots. Robotics/control is not among the allowed categories, and no supplied existing-course targetPath corresponds to this entry (allowedTargetPaths is empty), so neither an update nor a create is justif",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-11-21T09:44:54.532Z",
       "sourceId": "cs-video-courses",
@@ -1825,42 +1864,6 @@
       "type": "ignore",
       "confidence": 0.95,
       "reason": "The commit is a one-line documentation typo fix in the upstream course material (correcting a GitHub Actions workflow filename in part 7a). It changes no course facts, structure, resources, or requirements relevant to the existing web-development/fullstackopen entry, so no update is warranted.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-16T07:40:00.020Z",
-      "sourceId": "cs-self-learning",
-      "entryId": "tag:github.com,2008:Grit::Commit/bb7336d32ed7a301754b89ae83c72bb7bf36aa38",
-      "entryUrl": "https://github.com/PKUFlyingPig/cs-self-learning/commit/bb7336d32ed7a301754b89ae83c72bb7bf36aa38",
-      "entryTitle": "[COURSE] Update MIT 6.824 to its new course number 6.5840 (#908)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.93,
-      "reason": "Commit only renumbers an existing course (MIT 6.824 -> 6.5840) and adjusts lab counts and links in existing pages; it introduces no new course. An update action is not permitted because sourcePolicy.allowedTargetPaths is empty, so no targetPath (including parallel-distributed-systems/MIT6.824) may b",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-15T07:41:47.955Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/57da246cffdc808516905b0db35c2525edcf8dae",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/57da246cffdc808516905b0db35c2525edcf8dae",
-      "entryTitle": "migration banner",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.93,
-      "reason": "The commit 'migration banner' contains no changed files in the supplied evidence and the feed entry adds no course-level information. Nothing indicates a change to curriculum, hours, prerequisites, or resources for web-development/fullstackopen, so there is no evidence-backed update to make.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-13T07:26:58.042Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/f4fecf330c072ca99e19a662dcf9a6cbcd247b94",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/f4fecf330c072ca99e19a662dcf9a6cbcd247b94",
-      "entryTitle": "Part 3d: Correct ESLint capitalization",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.95,
-      "reason": "The commit only corrects the capitalization of \"ESlint\" to \"ESLint\" in Part 3d prose and image alt text. No change to course content, structure, resources, or metadata for web-development/fullstackopen, so no update is warranted.",
       "changedFiles": []
     }
   ]
