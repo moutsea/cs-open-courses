@@ -36,8 +36,11 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-11-25T11:14:22.412Z",
+      "lastProcessedAt": "2026-11-28T10:19:44.439Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/82249931dbdc921ef57e5dfe8ab918d950b31b8e",
+        "tag:github.com,2008:Grit::Commit/68e384e2b809fc5033cbd4e466d38b31aa2b125e",
+        "tag:github.com,2008:Grit::Commit/aa2dd15360314a69d1301201f0a88ae4df58cb56",
         "tag:github.com,2008:Grit::Commit/a312484627b8167c7d97cacc5fa53085406fddb3",
         "tag:github.com,2008:Grit::Commit/a53e7c570f125c9a31f1b99c394fc1cc45ab3fe9",
         "tag:github.com,2008:Grit::Commit/298f40e834f5df7ec3f7aa8cf1db9bed24fcffb2",
@@ -666,6 +669,42 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-11-28T10:19:44.439Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/82249931dbdc921ef57e5dfe8ab918d950b31b8e",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/82249931dbdc921ef57e5dfe8ab918d950b31b8e",
+      "entryTitle": "Add Analyzing Software using Deep Learning (SU20) (#560)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.7,
+      "reason": "AI confidence 0.7 is below 0.95",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-11-28T10:19:41.092Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/68e384e2b809fc5033cbd4e466d38b31aa2b125e",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/68e384e2b809fc5033cbd4e466d38b31aa2b125e",
+      "entryTitle": "Add KAIST AIC 313/CS 378 (FA26) (#559)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.72,
+      "reason": "AI confidence 0.72 is below 0.95",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-11-28T10:19:37.805Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/aa2dd15360314a69d1301201f0a88ae4df58cb56",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/aa2dd15360314a69d1301201f0a88ae4df58cb56",
+      "entryTitle": "Add UIUC CS441 (FA26) (#558)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.6,
+      "reason": "AI confidence 0.6 is below 0.95",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-11-25T11:14:22.412Z",
       "sourceId": "cs-video-courses",
@@ -1828,42 +1867,6 @@
       "type": "ignore",
       "confidence": 0.9,
       "reason": "The commit adds a single README link for UCSD DSC 253/CSE 261 (Winter 2026, Advanced Data-Driven Text Mining). Evidence is limited to the title line and one course-page URL: no prerequisites, programming languages, class hours, difficulty, or confirmation of freely accessible lecture materials, so a",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-17T07:36:28.126Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/4441c607c422db28750ef6b6f26e869688a01933",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/4441c607c422db28750ef6b6f26e869688a01933",
-      "entryTitle": "fix yaml filename typo for github workflow",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.95,
-      "reason": "The commit is a one-line typo fix to a GitHub Actions workflow filename referenced in part7a exercise text. It changes no course metadata, structure, prerequisites, hours, or resources for web-development/fullstackopen, so no course update is warranted.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-17T07:36:22.502Z",
-      "sourceId": "cs-self-learning",
-      "entryId": "tag:github.com,2008:Grit::Commit/2c591834a1e4101e2e7579dc7f49bdeb4a6153a2",
-      "entryUrl": "https://github.com/PKUFlyingPig/cs-self-learning/commit/2c591834a1e4101e2e7579dc7f49bdeb4a6153a2",
-      "entryTitle": "[COURSE] Update MIT 6.S081 to its new course number 6.1810 (#909)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.93,
-      "reason": "The commit only renumbers MIT 6.S081 to 6.1810 in titles and adds a pointer to the current offering; no new course and no substantive content change. An update to operating-systems/MIT6.S081 would be the only relevant action, but sourcePolicy.allowedTargetPaths is empty, so no update target is permi",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-16T07:40:06.736Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/326478ea1834a6b69b0d4fe49286107149db4502",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/326478ea1834a6b69b0d4fe49286107149db4502",
-      "entryTitle": "Merge pull request #4332 from cherylfong/patch-1",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.95,
-      "reason": "The commit is a one-line documentation typo fix in the upstream course material (correcting a GitHub Actions workflow filename in part 7a). It changes no course facts, structure, resources, or requirements relevant to the existing web-development/fullstackopen entry, so no update is warranted.",
       "changedFiles": []
     }
   ]
