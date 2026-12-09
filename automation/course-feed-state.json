@@ -3,8 +3,9 @@
   "sources": {
     "cs-self-learning": {
       "initializedAt": "2026-07-15T02:23:27.747Z",
-      "lastProcessedAt": "2026-09-17T07:36:22.502Z",
+      "lastProcessedAt": "2026-12-09T14:46:12.699Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/ea99fb127d15cceb553002a81fe3b8a4f38d0b30",
         "tag:github.com,2008:Grit::Commit/2c591834a1e4101e2e7579dc7f49bdeb4a6153a2",
         "tag:github.com,2008:Grit::Commit/bb7336d32ed7a301754b89ae83c72bb7bf36aa38",
         "tag:github.com,2008:Grit::Commit/bfdfc1348944298cf19a24e66ceba81d1ba2ee0f",
@@ -109,8 +110,9 @@
     },
     "ossu-computer-science": {
       "initializedAt": "2026-07-15T02:23:31.267Z",
-      "lastProcessedAt": "2026-11-09T09:45:07.973Z",
+      "lastProcessedAt": "2026-12-09T14:46:16.444Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/17275e47f3279992637d35383e6ac103f153d56e",
         "tag:github.com,2008:Grit::Commit/8f8272b1d378d31494240aa1d667aa6b045c6552",
         "tag:github.com,2008:Grit::Commit/8cd82d3fcc28ab4c76385191addaf3467861c288",
         "tag:github.com,2008:Grit::Commit/e5c126d1201c9c9deb520ddf63e89fe5ffdb257f",
@@ -670,6 +672,30 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-12-09T14:46:16.444Z",
+      "sourceId": "ossu-computer-science",
+      "entryId": "tag:github.com,2008:Grit::Commit/17275e47f3279992637d35383e6ac103f153d56e",
+      "entryUrl": "https://github.com/ossu/computer-science/commit/17275e47f3279992637d35383e6ac103f153d56e",
+      "entryTitle": "Update extra Func Programming course to new location",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.9,
+      "reason": "The commit only relocates an existing functional programming course link in an extras list. No allowed target path matches, and there is insufficient evidence to create a new catalog entry (no official course page details beyond the URL).",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-12-09T14:46:12.699Z",
+      "sourceId": "cs-self-learning",
+      "entryId": "tag:github.com,2008:Grit::Commit/ea99fb127d15cceb553002a81fe3b8a4f38d0b30",
+      "entryUrl": "https://github.com/PKUFlyingPig/cs-self-learning/commit/ea99fb127d15cceb553002a81fe3b8a4f38d0b30",
+      "entryTitle": "Fix typos in comments and docs (#984)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.98,
+      "reason": "Commit contains only typo fixes in comments and docs, with no substantive course additions, removals, or changes to content requiring index updates.",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-07T11:29:48.185Z",
       "sourceId": "cs-video-courses",
@@ -1844,30 +1870,6 @@
       "type": "ignore",
       "confidence": 0.9,
       "reason": "Evidence is a single README line adding a Panopto video-folder link for CMU 16-831 Introduction to Robot Learning 2025. There is no official course page, and no evidence of offeredBy details, prerequisites, programming languages, class hours, or description, so a create action would require inventin",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-20T07:43:37.281Z",
-      "sourceId": "cs-video-courses",
-      "entryId": "tag:github.com,2008:Grit::Commit/b55ee258c9b5dec59237a8fa43ff26f0f5a726ef",
-      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/b55ee258c9b5dec59237a8fa43ff26f0f5a726ef",
-      "entryTitle": "Add UCSD DSC 148 (SP26) (#521)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.9,
-      "reason": "The commit adds a single README link line for 'DSC 148 - Introduction to Data Mining - UCSD' (https://shangjingbo1226.github.io/teaching/2026-spring-DSC148-DM). The evidence contains only a course title and URL, with no verifiable details on offering institution specifics, prerequisites, programming",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-18T07:23:28.614Z",
-      "sourceId": "hugging-face-course",
-      "entryId": "tag:github.com,2008:Grit::Commit/3582dc0d95083b20215697f6abd67da74732cc12",
-      "entryUrl": "https://github.com/huggingface/course/commit/3582dc0d95083b20215697f6abd67da74732cc12",
-      "entryTitle": "chore: enable Dependabot weekly GitHub Actions bumps (#1259)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.95,
-      "reason": "Repository maintenance commit enabling Dependabot weekly GitHub Actions updates. No course content, curriculum, or resource changes; commit lists no modified files. Policy also allows only ignore or create, and there is no evidence identifying a new freely accessible university-level course.",
       "changedFiles": []
     }
   ]
