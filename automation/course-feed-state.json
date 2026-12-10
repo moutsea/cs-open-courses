@@ -37,8 +37,9 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-12-07T11:29:48.185Z",
+      "lastProcessedAt": "2026-12-10T16:48:22.293Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/2c29f8b67558120f1871e8a1b36f4d42c8d69a8e",
         "tag:github.com,2008:Grit::Commit/30e57577490124e515b548075d618bfcc017e511",
         "tag:github.com,2008:Grit::Commit/82249931dbdc921ef57e5dfe8ab918d950b31b8e",
         "tag:github.com,2008:Grit::Commit/68e384e2b809fc5033cbd4e466d38b31aa2b125e",
@@ -672,6 +673,18 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-12-10T16:48:22.293Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/2c29f8b67558120f1871e8a1b36f4d42c8d69a8e",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/2c29f8b67558120f1871e8a1b36f4d42c8d69a8e",
+      "entryTitle": "Add KAIST CS492(D) (FA24) (#563)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.72,
+      "reason": "AI confidence 0.72 is below 0.95",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-09T14:46:16.444Z",
       "sourceId": "ossu-computer-science",
@@ -1858,18 +1871,6 @@
       "type": "ignore",
       "confidence": 0.94,
       "reason": "The commit is a merge containing a single one-word wording change in _2019/os-customization.md (\"Unix-based\" to \"Linux-based\"). No new lectures, resources, or course facts are added, so there is nothing evidence-backed to update in programming-introduction/MIT-Missing-Semester.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-20T07:43:43.378Z",
-      "sourceId": "cs-video-courses",
-      "entryId": "tag:github.com,2008:Grit::Commit/dee47bda267d61a508ffd5f4a4b5f4b7a2c6dece",
-      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/dee47bda267d61a508ffd5f4a4b5f4b7a2c6dece",
-      "entryTitle": "Add CMU 16-831 (FA25) (#522)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.9,
-      "reason": "Evidence is a single README line adding a Panopto video-folder link for CMU 16-831 Introduction to Robot Learning 2025. There is no official course page, and no evidence of offeredBy details, prerequisites, programming languages, class hours, or description, so a create action would require inventin",
       "changedFiles": []
     }
   ]
