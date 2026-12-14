@@ -37,8 +37,10 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-12-10T16:48:22.293Z",
+      "lastProcessedAt": "2026-12-14T17:19:12.771Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/f847d7fabdaaff8116776621ad98c10568f98b63",
+        "tag:github.com,2008:Grit::Commit/b239a4eef43392f050b7f4ec0544942c88938d2a",
         "tag:github.com,2008:Grit::Commit/2c29f8b67558120f1871e8a1b36f4d42c8d69a8e",
         "tag:github.com,2008:Grit::Commit/30e57577490124e515b548075d618bfcc017e511",
         "tag:github.com,2008:Grit::Commit/82249931dbdc921ef57e5dfe8ab918d950b31b8e",
@@ -673,6 +675,30 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-12-14T17:19:12.771Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/f847d7fabdaaff8116776621ad98c10568f98b63",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/f847d7fabdaaff8116776621ad98c10568f98b63",
+      "entryTitle": "Add Freie Universität Berlin Mobile Communications (#566)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.62,
+      "reason": "AI confidence 0.62 is below 0.95",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-12-14T17:19:08.100Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/b239a4eef43392f050b7f4ec0544942c88938d2a",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/b239a4eef43392f050b7f4ec0544942c88938d2a",
+      "entryTitle": "Remove 28 courses whose YouTube playlists no longer exist (#565)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.97,
+      "reason": "This commit only removes dead YouTube playlist links from a discovery feed; no existing-course index is supplied, and the removals do not establish new or updated freely accessible university-level CS courses with primary course URLs.",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-10T16:48:22.293Z",
       "sourceId": "cs-video-courses",
@@ -1847,30 +1873,6 @@
       "type": "ignore",
       "confidence": 0.9,
       "reason": "The commit only edits a link line for Stanford CS229 in a third-party README. The course already exists at machine-learning/CS229, and sourcePolicy.allowedTargetPaths is empty, so no update target is permitted; create would duplicate an existing course. The new links in the patch are also low-qualit",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-22T07:41:22.475Z",
-      "sourceId": "cs-video-courses",
-      "entryId": "tag:github.com,2008:Grit::Commit/9e0d7b83affa19b67e4972c8c7eebe2ca4235f44",
-      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/9e0d7b83affa19b67e4972c8c7eebe2ca4235f44",
-      "entryTitle": "Add Stanford CS329A (AU25) (#523)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.9,
-      "reason": "Discovery feed commit adds a single README link for 'Stanford CS329A Self-Improving AI Agents 2025' with no evidence about offering department details, prerequisites, class hours, programming languages, difficulty, or content, so a create action would require inventing course facts. Update is not po",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-21T07:56:29.171Z",
-      "sourceId": "mit-missing-semester",
-      "entryId": "tag:github.com,2008:Grit::Commit/664a33289e294820ab371bb16115d25ff513d67e",
-      "entryUrl": "https://github.com/missing-semester/missing-semester/commit/664a33289e294820ab371bb16115d25ff513d67e",
-      "entryTitle": "Merge branch 'ags-thomas/master'",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.94,
-      "reason": "The commit is a merge containing a single one-word wording change in _2019/os-customization.md (\"Unix-based\" to \"Linux-based\"). No new lectures, resources, or course facts are added, so there is nothing evidence-backed to update in programming-introduction/MIT-Missing-Semester.",
       "changedFiles": []
     }
   ]
