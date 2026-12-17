@@ -1950,9 +1950,9 @@
   {
     "id": "machine-learning-CS189",
     "title": "CS189: Introduction to Machine Learning",
-    "titleEn": "CS189: Introduction to Machine Learning",
+    "titleEn": "CS189 Berkeley: Introduction to Machine Learning",
     "description": "# CS189: Introduction to Machine Learning ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS188, CS70 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 这门课我没有系统上过，只是把它的课程 notes 作为工具书查阅。不过从课程网站上来看，它比 CS229 好的是开源了所有 homewor...",
-    "descriptionEn": "# CS189: Introduction to Machine Learning ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS188, CS70 - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 Hours I did not...",
+    "descriptionEn": "# CS189 Berkeley: Introduction to Machine Learning ## Descriptions - Offered by: UC Berkeley - Prerequisites: MATH 53, MATH 54 (or equivalent), COMPSCI 70 (or equivalent) - Programming Languages: Py...",
     "university": "UC Berkeley",
     "path": "machine-learning/CS189",
     "programmingLanguage": "Python",
@@ -1965,7 +1965,7 @@
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
     "summary": "这门课我没有系统上过，只是把它的课程 notes 作为工具书查阅。不过从课程网站上来看，它比 CS229 好的是开源了所有 homework 的代码以及 gradescope 的 autograder。同样，这门课讲得相当理论且深入。",
-    "summaryEn": "I did not take this course but used its lecture notes as reference books. From the course website, I think it is better than CS299 because all the ass..."
+    "summaryEn": "CS189 Berkeley (CS 189/289A) is UC Berkeley's introduction to machine learning; links and Fall 2026 details below were checked on 2026-12-17."
   },
   {
     "id": "machine-learning-CS229",

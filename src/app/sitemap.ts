@@ -27,7 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const locale = file.split('/')[0] as SiteLocale
     if (!locales.includes(locale)) continue
     const coursePath = buildDynamicRoutePath(file).join('/')
-    const guideDate = courseGuides[coursePath]?.updatedAt
+    const guide = courseGuides[coursePath]
+    const guideDate = guide?.[locale === 'zh' ? 'zh' : 'en'] ? guide.updatedAt : undefined
     const candidates = [revision.lastModified, guideDate, videoUpdateDates[coursePath]].filter((date): date is string => Boolean(date) && Date.parse(date!) > 0)
     const lastModified = candidates.length ? new Date(Math.max(...candidates.map(date => Date.parse(date)))).toISOString() : undefined
     add(`/course/${coursePath}`, locale, lastModified)

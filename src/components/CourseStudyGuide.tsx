@@ -10,7 +10,7 @@ export default function CourseStudyGuide({ coursePath, courses, locale }: { cour
   const currentCategory = coursePath.split('/')[0]
   const byPath = new Map(courses.map(course => [buildDynamicRoutePath(course.path).join('/'), course]))
   const relatedPaths = [...new Set([
-    ...(guide?.related || []),
+    ...(text ? guide?.related || [] : []),
     ...[...byPath.keys()].filter(path => path.startsWith(`${currentCategory}/`))
   ])].filter(path => path !== coursePath && byPath.has(path)).slice(0, 4)
   // With no guide and no related courses the wrapper would only draw a stray divider.

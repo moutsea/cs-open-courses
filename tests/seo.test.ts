@@ -6,6 +6,7 @@ import { allowsAdminHost, canonicalRedirect } from '../src/lib/canonicalRedirect
 import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
 import { courseSchema, courseListSchema, getCourseSeo } from '../src/lib/courseSeo'
+import { loadCourse } from '../src/lib/coursePageData'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { courseGuides } from '../src/data/course-guides'
 import revisions from '../src/data/generated/course-revisions.json'
@@ -92,9 +93,46 @@ test('every curated guide and related course resolves in both languages', async 
     for (const [path, guide] of Object.entries(courseGuides)) {
       assert.ok(paths.has(path), path)
       for (const related of guide.related) assert.ok(paths.has(related), related)
-      assert.equal(getCourseSeo(paths.get(path)!, locale).title, guide[locale as 'en' | 'zh'].title)
+      const text = guide[locale as 'en' | 'zh']
+      if (text) assert.equal(getCourseSeo(paths.get(path)!, locale).title, text.title)
     }
   }
+})
+
+test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {
+  const en = await loadCourse('en', 'machine-learning/CS189')
+  const seo = getCourseSeo(en.course, 'en', en.facts)
+  assert.match(seo.title, /CS189 Berkeley/)
+  assert.match(seo.title, /Machine Learning/)
+  assert.ok(seo.description.length <= 158)
+  assert.match(seo.description, /\.$/)
+  assert.doesNotMatch(seo.description, /\b(?:I|we|my|our)\b/)
+  assert.equal(en.course.title, 'CS189 Berkeley: Introduction to Machine Learning')
+  assert.match(en.facts.prerequisites || '', /MATH 53/)
+  assert.match(en.facts.prerequisites || '', /COMPSCI 70/)
+  for (const url of [
+    'https://eecs189.org/fa26/',
+    'https://www.bishopbook.com/',
+    'https://github.com/BerkeleyML/fa26-student',
+    'https://www.youtube.com/playlist?list=PLuHtd0SzXhx4B8oOmp9PBEroMuV5n0MWE'
+  ]) {
+    assert.ok(en.facts.resources.some(resource => resource.url === url), url)
+  }
+  const zh = await loadCourse('zh', 'machine-learning/CS189')
+  assert.equal(zh.course.title, 'CS189: Introduction to Machine Learning')
+  const zhSeo = getCourseSeo(zh.course, 'zh', zh.facts)
+  assert.equal(zhSeo.title, 'CS189 中文课程资料：先修要求、教材与视频')
+  assert.equal(zhSeo.description, zh.course.summary)
+  assert.equal(courseGuides['machine-learning/CS189'].zh, undefined)
+})
+
+test('English-only guide dates do not bump the Chinese sitemap entry', async () => {
+  const entries = new Map(sitemap().map(entry => [entry.url, entry]))
+  const zhRevision = revisions['zh/machine-learning/CS189.md']?.lastModified
+  const zhEntry = entries.get('https://www.cs61bbeyond.com/zh/course/machine-learning/CS189')
+  assert.equal(zhEntry?.lastModified, zhRevision ? new Date(zhRevision).toISOString() : undefined)
+  const enEntry = entries.get('https://www.cs61bbeyond.com/course/machine-learning/CS189')
+  assert.ok(Date.parse(String(enEntry?.lastModified)) >= Date.parse('2026-12-17'))
 })
 
 test('sitemap includes every course and topic with reciprocal language alternates and no epoch dates', async () => {
