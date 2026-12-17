@@ -13,6 +13,7 @@ import middleware from '../src/middleware'
 import { sanitizeMarkdownHTML } from '../src/lib/htmlSanitizer'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
 import { getCourseContent } from '../src/lib/courseUtils'
+import CoursePage, { generateMetadata } from '../src/app/[locale]/course/[...path]/page'
 
 const parser = unified().use(rehypeParse, { fragment: true })
 function elements(node: Root | RootContent, tag: string): Element[] {
@@ -264,4 +265,51 @@ test('invalid path segments cannot resolve files outside the requested course di
   for (const segments of [['..', '..', 'README'], ['%2e%2e', '%2e%2e', 'README'], ['..%2F..%2FREADME'], ['..\\..\\README'], ['essential-tools', 'Scoop%00'], ['essential-tools', '']]) {
     assert.equal((await getCourseContent(segments, 'en')).exists, false, segments.join('/'))
   }
+})
+
+test('CS189 Berkeley renders one matching heading and the full study guide plan', async () => {
+  const params = { locale: 'en', path: ['machine-learning', 'CS189'] }
+  const metadata = await generateMetadata({ params: Promise.resolve(params) })
+  assert.match(String(metadata.title), /CS189 Berkeley/)
+  assert.equal(metadata.alternates?.canonical, 'https://www.cs61bbeyond.com/course/machine-learning/CS189')
+
+  const noop = () => {}
+  const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop }
+  async function renderPage(locale: string): Promise<Root> {
+    const element = await CoursePage({ params: Promise.resolve({ locale, path: ['machine-learning', 'CS189'] }) })
+    return parser.parse(renderToStaticMarkup(
+      <AppRouterContext.Provider value={router}>
+        <NextIntlClientProvider locale={locale} messages={{}}>{element}</NextIntlClientProvider>
+      </AppRouterContext.Provider>
+    ))
+  }
+
+  const enDocument = await renderPage('en')
+  assert.deepEqual(elements(enDocument, 'h1').map(textContent), ['CS189 Berkeley: Introduction to Machine Learning'])
+  const enText = textContent(enDocument)
+  for (const section of [
+    'Prerequisites and Preparation',
+    'Textbooks, Lecture Notes, and Videos',
+    'Homework, Exams, and Grading',
+    'Project Work',
+    'Suggested Practice Project (Self-Study)',
+    'Weekly Self-Study Plan',
+    '2026-12-17'
+  ]) {
+    assert.match(enText, new RegExp(section.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+  }
+  assert.equal((enText.match(/Topic:/g) || []).length, 12)
+  assert.equal((enText.match(/Practice:/g) || []).length, 12)
+  assert.equal((enText.match(/Checkable output:/g) || []).length, 12)
+  const resourceItems = elements(enDocument, 'li').map(textContent)
+  const textbook = resourceItems.find(item => item.startsWith('How to use the textbook:')) ?? ''
+  const notebooks = resourceItems.find(item => item.startsWith('Lecture slides and notebooks:')) ?? ''
+  assert.match(textbook, /when a Fall 2026 lecture page lists a textbook reading/)
+  assert.match(notebooks, /the readings and code linked for that lecture when available/)
+
+  const zhDocument = await renderPage('zh')
+  assert.deepEqual(elements(zhDocument, 'h1').map(textContent), ['CS189: Introduction to Machine Learning'])
+  const zhText = textContent(zhDocument)
+  assert.doesNotMatch(zhText, /Self-study plan and common pitfalls/)
+  assert.doesNotMatch(zhText, /CS189 Berkeley/)
 })

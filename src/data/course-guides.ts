@@ -12,7 +12,7 @@ export interface CourseGuide {
   source: string
   related: string[]
   en: GuideText
-  zh: GuideText
+  zh?: GuideText
 }
 
 export const courseGuides: Record<string, CourseGuide> = {
@@ -329,6 +329,24 @@ export const courseGuides: Record<string, CourseGuide> = {
       steps: ['先从 OCW Fall 2011 的课程表入手，把每一讲与对应习题集对应起来再开始看视频。', '看完一讲就立刻做该讲习题，做完再对照官方公开的解答。', '遇到 AVL 树这类经典数据结构时用 Python 从零实现，并写自测检查不变量。', '对视频里压缩掉的证明，去读 CLRS 对应章节，并为每种操作整理一页复杂度小结。'],
       pitfalls: '习题看着短但都是证明题，只背下 CLRS 的章末结论而不自己推递推式，遇到新约束就完全无法改造算法。',
       version: '公开版本为 OpenCourseWare 上的 Fall 2011 学期；MIT 后续学期另有开课，但这是目前最完整的公开录制。'
+    }
+  },
+  'machine-learning/CS189': {
+    updatedAt: '2026-12-17',
+    source: 'https://eecs189.org/fa26/',
+    related: ['machine-learning/CS229', 'deep-learning/CS231', 'data-structures-algorithms/CS170', 'advanced-mathematics/CS70'],
+    en: {
+      title: 'CS189 Berkeley Machine Learning Study Guide',
+      description: 'This CS189 Berkeley study guide covers prerequisites, the Bishop textbook, homework format, Fall 2026 resources, and a weekly self-study plan.',
+      prerequisites: 'The official prerequisites are MATH 53 (multivariable calculus), MATH 54 or equivalent (linear algebra), and COMPSCI 70 or equivalent (probability and discrete mathematics), plus comfort with Python; CS188 is useful context but is not the stated requirement.',
+      steps: [
+        'Rebuild vector calculus, linear algebra, and probability first, then test each prerequisite with short derivations and a NumPy exercise before starting Week 1.',
+        'Follow the Fall 2026 lecture sequence with the official slides and notebook code, implementing each core algorithm from scratch before calling a library.',
+        'Use the Bishop textbook for depth and the public Spring 2026 recordings for explanations, keeping a short note on the dataset, derivation, and error for every topic.',
+        'Finish each week with its checkable output, and reserve the final week for a reproducible project report comparing a classical baseline with a neural model.'
+      ],
+      pitfalls: 'Watching lectures without deriving and coding the algorithms is the main failure mode; official hidden autograder tests are unavailable to self-learners, so write your own numerical checks and unit tests for every implementation.',
+      version: 'Verified 2026-12-17 against the UC Berkeley Fall 2026 CS 189/289A site. Homework deadlines, grading weights, autograder access, and the CalNet-restricted textbook PDF can change each semester; check the official syllabus before relying on them.'
     }
   },
   'machine-learning/CS229': {
