@@ -33,12 +33,12 @@
   },
   "home": {
     "metadata": {
-      "title": "CS61B & Beyond | Free Computer Science Courses and Learning Paths",
+      "title": "Online CS Courses | Computer Science Learning Paths",
       "description": "Explore 130+ free computer science courses from Berkeley, MIT, Stanford, and CMU, each with prerequisites, textbooks, videos, and assignment links, plus a guided path from beginner to advanced."
     },
     "hero": {
       "badge": "Start with CS61B, build complete CS foundations",
-      "title": "CS61B & Beyond",
+      "title": "Online CS Courses",
       "description": "Top university computer science courses, organized into paths you can start, follow, and finish.",
       "searchLabel": "Search courses",
       "searchPlaceholder": "Search CS61B, Python, operating systems…",
