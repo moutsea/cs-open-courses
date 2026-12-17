@@ -421,7 +421,7 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61 系列的最后一门课程，深入计算机的硬件细节，带领学生逐步理解 C 语言是如何一步步转化为 RISC-V 汇编并在 CPU 上执行的。和 Nand2Tetris 不同，这门课 在难度和深度上都会提高很多，具体会涉及到流水线、Cache、虚存以及并发相关的内容。 这门课的 Project...",
+    "summary": "伯克利 CS61 系列的最后一门课程，深入计算机的硬件细节，带领学生逐步理解 C 语言是如何一步步转化为 RISC-V 汇编并在 CPU 上执行的。和 Nand2Tetris 不同，这门课 在难度和深度上都会提高很多，具体会涉及到流水线、Cache、虚存以及并发相关的内容。如果还没学过 CS61B，...",
     "summaryEn": "This is the last course in Berkeley's CS61 series, which dives into the internal of computer architecture and will make you understand how the C langu..."
   },
   {
