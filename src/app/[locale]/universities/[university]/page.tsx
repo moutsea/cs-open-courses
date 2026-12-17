@@ -45,6 +45,10 @@ export default async function UniversityPage({ params }: Props) {
   const isZh = locale === 'zh'
   const subjects = [...new Set(university.courses.map(course => buildDynamicRoutePath(course.path)[0]))]
   const pageUrl = absoluteUrl(localizedPath(locale, `/universities/${slug}`))
+  const cs61b = slug === 'uc-berkeley'
+    ? university.courses.find(course => buildDynamicRoutePath(course.path).join('/') === 'data-structures-algorithms/CS61B')
+    : undefined
+  const cs61bHref = cs61b ? localizedPath(locale, `/course/${buildDynamicRoutePath(cs61b.path).join('/')}`) : undefined
 
   const factsList = university.courses.map(course => ({ course, facts: extractCourseFacts(course.content || '', factLocale) }))
   const factsByPath = new Map(factsList.map(({ course, facts }) => [course.path, facts]))
@@ -118,6 +122,9 @@ export default async function UniversityPage({ params }: Props) {
       <p className="max-w-4xl leading-relaxed text-white/70">{isZh
         ? `本站收录的 ${university.name} 课程覆盖下列 ${subjects.length} 个方向。先根据先修要求选择一门课程，并使用同一学期的讲义和作业；需要其他大学的替代课程时，可以进入对应专题比较。`
         : `The ${university.name} courses in this collection cover ${subjects.length} subjects. Choose a course that matches your prerequisites and keep its lectures and assignments from the same offering. Visit a subject guide to compare alternatives from other universities.`}</p>
+      {cs61bHref && <p className="max-w-4xl leading-relaxed text-white/70">{isZh
+        ? <>若想先补核心基础，可以从 <Link className="text-cyan-200 underline underline-offset-4 hover:text-cyan-100" href={cs61bHref}>CS61B 数据结构与算法</Link> 开始：它用 Java 讲授数据结构，并配有大型项目。</>
+        : <>For a balanced core course, start with <Link className="text-cyan-200 underline underline-offset-4 hover:text-cyan-100" href={cs61bHref}>CS61B: Data Structures and Algorithms</Link>, which pairs Java with data structures and large projects.</>}</p>}
       <div className="flex flex-wrap gap-3">{subjects.map(subject => <Link key={subject} className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-cyan-200 transition hover:border-white/30 hover:bg-white/10" href={localizedPath(locale, `/courses/${subject}`)}>{categoryName(subject, locale)}</Link>)}</div>
       <a className="inline-block text-cyan-200 underline underline-offset-4 hover:text-cyan-100" href={university.website} target="_blank" rel="noopener noreferrer">{isZh ? '大学官方资源' : 'Official university resources'}</a>
     </section>

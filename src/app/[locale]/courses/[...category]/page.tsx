@@ -67,6 +67,10 @@ export default async function CategoryPage({ params }: Props) {
   const factLocale: FactLocale = locale === 'zh' ? 'zh' : 'en'
   const guide = categoryGuides[data.category.slug]?.[factLocale]
   const faq: CourseFaqItem[] = data.subcategory ? [] : categoryFaqs[data.category.slug]?.[factLocale] || []
+  const cs61b = data.category.slug === 'data-structures-algorithms' && !data.subcategory
+    ? data.courses.find(course => buildDynamicRoutePath(course.path).join('/') === 'data-structures-algorithms/CS61B')
+    : undefined
+  const cs61bHref = cs61b ? localizedPath(locale, `/course/${buildDynamicRoutePath(cs61b.path).join('/')}`) : undefined
 
   const factsByPath = new Map<string, CourseFacts>()
   const comparison: ComparisonRow[] = data.courses.map(course => {
@@ -98,6 +102,9 @@ export default async function CategoryPage({ params }: Props) {
     <section className="rounded-3xl border border-white/10 bg-white/5 p-6">
       <h2 className="mb-3 text-2xl font-semibold">{locale === 'zh' ? '如何安排学习' : 'Plan your studies'}</h2>
       <p className="max-w-4xl leading-relaxed text-white/75">{guide || (locale === 'zh' ? `先比较上方${data.name}课程的先修要求和作业形式，再选择一门作为主线。完成一个阶段的练习后，使用同主题课程补充薄弱环节。` : `Compare the prerequisites and assignments of the ${data.name.toLowerCase()} courses above, then choose one as your main course. Use other courses to revisit topics after completing the exercises.`)}</p>
+      {cs61bHref && <p className="mt-3 max-w-4xl leading-relaxed text-white/75">{locale === 'zh'
+        ? <>如果希望系统打牢核心基础，可以先看 <Link className="text-cyan-200 underline underline-offset-4 hover:text-cyan-100" href={cs61bHref}>CS61B 数据结构与算法</Link>，内容覆盖链表、树、哈希表与大型 Java 项目。</>
+        : <>To build a structured core, start with <Link className="text-cyan-200 underline underline-offset-4 hover:text-cyan-100" href={cs61bHref}>CS61B: Data Structures and Algorithms</Link>, covering lists, trees, hashing, and large Java projects.</>}</p>}
       <Link className="mt-4 inline-block text-cyan-200 underline" href={localizedPath(locale, '/tutorial')}>{locale === 'zh' ? '查看完整计算机科学学习路线' : 'Explore the complete computer science roadmap'}</Link>
     </section>
     <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-4">

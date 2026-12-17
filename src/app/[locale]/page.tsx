@@ -109,7 +109,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     }
   ]
 
-  // Hero 标题与页脚保持一致：主体白色，"& Beyond" 用青色强调。
+  // Hero 标题与页脚保持一致：含 "&" 时后半段用青色强调，无 "&" 时整句直接显示。
   const [heroTitleLead, heroTitleAccent] = t('hero.title').split(/\s*&\s*/)
 
   const benefits = [

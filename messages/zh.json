@@ -33,12 +33,12 @@
   },
   "home": {
     "metadata": {
-      "title": "CS61B & Beyond - 免费计算机科学课程与学习路径",
+      "title": "在线计算机科学课程 | 学习路径与课程推荐",
       "description": "汇集伯克利、MIT、斯坦福、CMU 等 130+ 门免费计算机科学公开课，每门附中文资料、先修要求、教材、视频与作业入口，并提供从零基础到进阶的学习路线。"
     },
     "hero": {
       "badge": "从 CS61B 出发，建立完整 CS 能力",
-      "title": "CS61B & Beyond",
+      "title": "在线计算机科学课程",
       "description": "把顶尖大学的免费计算机课程，整理成真正能开始、能坚持、能完成的学习路径。",
       "searchLabel": "搜索课程",
       "searchPlaceholder": "搜索 CS61B、Python、操作系统…",
