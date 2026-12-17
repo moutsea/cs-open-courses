@@ -301,6 +301,11 @@ test('CS189 Berkeley renders one matching heading and the full study guide plan'
   assert.equal((enText.match(/Topic:/g) || []).length, 12)
   assert.equal((enText.match(/Practice:/g) || []).length, 12)
   assert.equal((enText.match(/Checkable output:/g) || []).length, 12)
+  const resourceItems = elements(enDocument, 'li').map(textContent)
+  const textbook = resourceItems.find(item => item.startsWith('How to use the textbook:')) ?? ''
+  const notebooks = resourceItems.find(item => item.startsWith('Lecture slides and notebooks:')) ?? ''
+  assert.match(textbook, /when a Fall 2026 lecture page lists a textbook reading/)
+  assert.match(notebooks, /the readings and code linked for that lecture when available/)
 
   const zhDocument = await renderPage('zh')
   assert.deepEqual(elements(zhDocument, 'h1').map(textContent), ['CS189: Introduction to Machine Learning'])
