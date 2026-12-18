@@ -5,6 +5,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { JSDOM } from 'jsdom'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { NextIntlClientProvider } from 'next-intl'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import MDXRenderer from '../src/components/MDXRenderer'
 import CourseFactSheet from '../src/components/CourseFactSheet'
 import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
@@ -607,18 +610,43 @@ test('English resource keywords match whole words without losing Chinese labels'
   }
 })
 
-test('CS168 materials and corrected CS230 resource heading populate resource entry points', async () => {
-  for (const [route, website] of [
-    ['computer-networks/CS168', 'https://su26.cs168.io/'],
-    ['deep-learning/CS230', 'https://www.coursera.org/specializations/deep-learning']
-  ]) {
-    const course = await readCourse('en', route)
-    const facts = extractCourseFacts(course.content, 'en')
-    assert.equal(courseSchema(course, 'en', facts).sameAs, website)
-    assert.ok(facts.resources.some(item => item.kind === 'website' && item.url === website))
-    assert.ok(buildCourseFaq(course, facts, 'en').some(item => item.a.includes(website)))
-    if (route.endsWith('CS168')) assert.ok(facts.resources.some(item => item.kind === 'textbook' && item.url === 'https://textbook.cs168.io/'))
-  }
+test('CS168 materials and CS230 page identify Stanford CS230, its summary and H1', async () => {
+  const cs168 = await readCourse('en', 'computer-networks/CS168')
+  const cs168Facts = extractCourseFacts(cs168.content, 'en')
+  assert.equal(courseSchema(cs168, 'en', cs168Facts).sameAs, 'https://su26.cs168.io/')
+  assert.ok(cs168Facts.resources.some(item => item.kind === 'website' && item.url === 'https://su26.cs168.io/'))
+  assert.ok(buildCourseFaq(cs168, cs168Facts, 'en').some(item => item.a.includes('https://su26.cs168.io/')))
+  assert.ok(cs168Facts.resources.some(item => item.kind === 'textbook' && item.url === 'https://textbook.cs168.io/'))
+
+  const course = await readCourse('en', 'deep-learning/CS230')
+  const facts = extractCourseFacts(course.content, 'en')
+  const website = 'https://cs230.stanford.edu/'
+  const specialization = 'https://www.coursera.org/specializations/deep-learning'
+  const summary = "Stanford CS230 is a flipped deep learning course pairing weekly in-person lectures with DeepLearning.AI's Deep Learning Specialization on Coursera."
+  const seo = getCourseSeo(course, 'en', facts)
+  assert.equal(course.title, 'CS230')
+  assert.equal(course.summaryEn, summary)
+  assert.equal(seo.title, 'CS230 Study Guide: Prerequisites & Videos')
+  assert.equal(seo.description, summary)
+  assert.doesNotMatch(seo.description, /Yet another|\.\.\.|…/)
+  assert.equal(courseSchema(course, 'en', facts).sameAs, website)
+  assert.ok(facts.resources.some(item => item.kind === 'website' && item.url === website))
+  assert.ok(facts.resources.some(item => item.kind === 'video' && item.url === specialization && /Coursera/.test(item.label)))
+  assert.ok(facts.resources.some(item => item.kind === 'assignment' && item.url === specialization && /Coursera/.test(item.label)))
+  assert.ok(buildCourseFaq(course, facts, 'en').some(item => item.a.includes(website)))
+
+  const html = await markdownToHTML(course.content, { locale: 'en', coursePath: 'deep-learning/CS230' }, { removeFirstHeading: true })
+  const noop = () => {}
+  const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop }
+  const dom = new JSDOM(renderToStaticMarkup(
+    <AppRouterContext.Provider value={router}>
+      <NextIntlClientProvider locale="en" messages={{}}>
+        <MDXRenderer content={html} locale="en" title={course.title} coursePath={['deep-learning', 'CS230']} />
+      </NextIntlClientProvider>
+    </AppRouterContext.Provider>
+  ))
+  assert.deepEqual([...dom.window.document.querySelectorAll('h1')].map(node => node.textContent), ['CS230'])
+  dom.window.close()
 })
 
 test('website fields in course introductions populate facts and schema for all affected courses', async () => {
