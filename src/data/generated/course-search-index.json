@@ -1292,22 +1292,22 @@
   {
     "id": "deep-learning-CS230",
     "title": "Coursera: Deep Learning",
-    "titleEn": "Coursera: Deep Learning",
+    "titleEn": "CS230",
     "description": "# Coursera: Deep Learning ## 课程简介 - 所属大学：Stanford - 先修要求：机器学习基础 + Python - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 吴恩达在 Coursera 开设的另一门网红课程，学习者无数，堪称圣经级的深度学习入门课。深入浅出的讲解，眼花缭乱的 Project。从最基础的神经网络，到 CNN, R...",
-    "descriptionEn": "# Coursera: Deep Learning ## Descriptions - Offered by: Stanford - Prerequisites: fundamental machine learning + Python - Programming Language: Python - Difficulty: 🌟🌟🌟🌟 - Class Hour: 80 hours Yet ...",
+    "descriptionEn": "# CS230 ## Descriptions - Offered by: Stanford - Prerequisites: Python programming and linear algebra (matrix and vector multiplication); CS 229 may be taken concurrently - Programming Language: Pyt...",
     "university": "Stanford",
     "path": "deep-learning/CS230",
     "programmingLanguage": "Python",
     "difficulty": "Intermediate",
     "duration": {
       "value": 80,
-      "originalText": "80 hours"
+      "originalText": "80 小时"
     },
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
     "summary": "吴恩达在 Coursera 开设的另一门网红课程，学习者无数，堪称圣经级的深度学习入门课。深入浅出的讲解，眼花缭乱的 Project。从最基础的神经网络，到 CNN, RNN，再到最近大热的 Transformer。学完这门课，你将初步掌握深度学习领域必备的知识和技能，并且可以在 Kaggle 中参...",
-    "summaryEn": "Yet another popular online course offered by Andrew Ng on Coursera. It has attracted many learners and can be seen as the Bible of fundamental deep le..."
+    "summaryEn": "Stanford CS230 is a flipped deep learning course pairing weekly in-person lectures with DeepLearning.AI's Deep Learning Specialization on Coursera."
   },
   {
     "id": "deep-learning-CS231",
