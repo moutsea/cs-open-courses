@@ -9,10 +9,12 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { PathnameContext, SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import UniversityPage from '../src/app/[locale]/universities/[university]/page'
 import CategoryPage from '../src/app/[locale]/courses/[...category]/page'
-import { generateMetadata as courseMetadata } from '../src/app/[locale]/course/[...path]/page'
+import CoursePage, { generateMetadata as courseMetadata } from '../src/app/[locale]/course/[...path]/page'
+import { getCourseSeo } from '../src/lib/courseSeo'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
 import { absoluteUrl, localizedPath } from '../src/lib/seo'
 import { loadCourse } from '../src/lib/coursePageData'
+import { courseGuides } from '../src/data/course-guides'
 import en from '../messages/en.json'
 import zh from '../messages/zh.json'
 
@@ -100,13 +102,124 @@ test('data structures category page adds the CS61B body link only where intended
   }
 })
 
+const coreGuides = [
+  {
+    segments: ['data-structures-algorithms', 'CS61B'],
+    zhTitle: 'CS61B 中文版自学指南（数据结构与 Java 项目）',
+    enTitle: 'CS61B: Java, Data Structures & Self-Study Guide',
+    h1: 'CS61B: Data Structures and Algorithms'
+  },
+  {
+    segments: ['programming-introduction', 'python', 'CS61A'],
+    zhTitle: 'CS61A 中文自学指南（Python、递归与程序抽象）',
+    enTitle: 'CS61A: Python, Scheme & Programming Abstractions',
+    h1: 'CS61A: Structure and Interpretation of Computer Programs'
+  },
+  {
+    segments: ['computer-architecture', 'CS61C'],
+    zhTitle: 'CS61C 计算机组成中文资料：先修、难度与教材',
+    enTitle: 'CS61C Study Guide: Prerequisites, Projects & Textbook',
+    h1: 'CS61C: Great Ideas in Computer Architecture'
+  }
+] as const
+
+function relatedCourseLinks(document: Document): Array<{ href: string | null; text: string }> {
+  const section = document.querySelector('section[aria-labelledby="related-courses-title"]')
+  assert.ok(section, 'missing related course section')
+  return [...section.querySelectorAll('a')].map(link => ({
+    href: link.getAttribute('href'),
+    text: link.textContent?.trim() || ''
+  }))
+}
+
 test('CS61B course page keeps its own title, FAQ and canonical', async () => {
   const path = '/course/data-structures-algorithms/CS61B'
   for (const locale of Object.keys(messages) as Locale[]) {
     const { faq } = await loadCourse(locale, path.slice('/course/'.length))
     assert.ok(faq.length > 0)
     const metadata = await courseMetadata({ params: Promise.resolve({ locale, path: ['data-structures-algorithms', 'CS61B'] }) })
-    assert.match(String(metadata.title), /CS61B/)
+    assert.equal(metadata.title, locale === 'zh' ? coreGuides[0].zhTitle : coreGuides[0].enTitle)
+    assert.equal(metadata.openGraph?.title, metadata.title)
+    assert.equal(metadata.twitter?.title, metadata.title)
     assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, path)))
   }
+})
+
+test('core course pages use guide titles in metadata, WebPage data and related links without changing English or CS61C', async () => {
+  for (const guide of coreGuides) {
+    const coursePath = guide.segments.join('/')
+    const pathname = `/course/${coursePath}`
+
+    for (const locale of Object.keys(messages) as Locale[]) {
+      const title = locale === 'zh' ? guide.zhTitle : guide.enTitle
+      const metadata = await courseMetadata({ params: Promise.resolve({ locale, path: [...guide.segments] }) })
+      const { course, facts } = await loadCourse(locale, coursePath)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.equal(metadata.title, title, `${locale} ${coursePath} title`)
+      assert.equal(metadata.description, seo.description, `${locale} ${coursePath} description`)
+      if (locale === 'zh' || coursePath !== 'computer-architecture/CS61C') {
+        assert.equal(metadata.description, courseGuides[coursePath][locale]!.description, `${locale} ${coursePath} guide summary`)
+      }
+      assert.equal(metadata.openGraph?.title, title, `${locale} ${coursePath} og title`)
+      assert.equal(metadata.openGraph?.description, metadata.description, `${locale} ${coursePath} og description`)
+      assert.equal(metadata.twitter?.title, title, `${locale} ${coursePath} twitter title`)
+      assert.equal(metadata.twitter?.description, metadata.description, `${locale} ${coursePath} twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, pathname)))
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', pathname)),
+        zh: absoluteUrl(localizedPath('zh', pathname)),
+        'x-default': absoluteUrl(localizedPath('en', pathname))
+      })
+      assert.equal(course.title, guide.h1, `${locale} ${coursePath} H1`)
+    }
+
+    const zhDocument = renderPage('zh', await CoursePage({ params: Promise.resolve({ locale: 'zh', path: [...guide.segments] }) }))
+    assert.deepEqual([...zhDocument.querySelectorAll('h1')].map(node => node.textContent), [guide.h1])
+    const webPage = [...zhDocument.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap(script => {
+        const data = JSON.parse(script.textContent || '{}') as { '@graph'?: Array<Record<string, unknown>> }
+        return data['@graph'] || []
+      })
+      .find(node => node['@type'] === 'WebPage')
+    assert.equal(webPage?.['name'], guide.zhTitle)
+    assert.equal(webPage?.['description'], courseGuides[coursePath].zh!.description)
+    assert.equal(webPage?.['url'], absoluteUrl(localizedPath('zh', pathname)))
+    assert.equal(webPage?.['inLanguage'], 'zh-CN')
+
+    const zhLinks = relatedCourseLinks(zhDocument)
+    assert.ok(zhLinks.length > 0)
+    if (coursePath !== 'data-structures-algorithms/CS61B') {
+      assert.deepEqual(zhLinks.find(link => link.href === localizedPath('zh', '/course/data-structures-algorithms/CS61B')), {
+        href: localizedPath('zh', '/course/data-structures-algorithms/CS61B'),
+        text: coreGuides[0].zhTitle
+      })
+    } else {
+      assert.deepEqual(zhLinks.find(link => link.href === localizedPath('zh', '/course/programming-introduction/python/CS61A')), {
+        href: localizedPath('zh', '/course/programming-introduction/python/CS61A'),
+        text: coreGuides[1].zhTitle
+      })
+      assert.deepEqual(zhLinks.find(link => link.href === localizedPath('zh', '/course/computer-architecture/CS61C')), {
+        href: localizedPath('zh', '/course/computer-architecture/CS61C'),
+        text: coreGuides[2].zhTitle
+      })
+    }
+  }
+
+  const enDocument = renderPage('en', await CoursePage({ params: Promise.resolve({ locale: 'en', path: ['data-structures-algorithms', 'CS61B'] }) }))
+  const enLinks = relatedCourseLinks(enDocument)
+  assert.deepEqual(enLinks.find(link => link.href === localizedPath('en', '/course/programming-introduction/python/CS61A')), {
+    href: localizedPath('en', '/course/programming-introduction/python/CS61A'),
+    text: coreGuides[1].enTitle
+  })
+  assert.deepEqual(enLinks.find(link => link.href === localizedPath('en', '/course/computer-architecture/CS61C')), {
+    href: localizedPath('en', '/course/computer-architecture/CS61C'),
+    text: coreGuides[2].enTitle
+  })
+  const enWebPage = [...enDocument.querySelectorAll('script[type="application/ld+json"]')]
+    .flatMap(script => {
+      const data = JSON.parse(script.textContent || '{}') as { '@graph'?: Array<Record<string, unknown>> }
+      return data['@graph'] || []
+    })
+    .find(node => node['@type'] === 'WebPage')
+  assert.equal(enWebPage?.['name'], coreGuides[0].enTitle)
 })

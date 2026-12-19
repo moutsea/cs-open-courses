@@ -99,6 +99,22 @@ test('every curated guide and related course resolves in both languages', async 
   }
 })
 
+test('Chinese guide titles carry CS61B and CS61A self-study wording while CS61C and English titles stay unchanged', async () => {
+  const expected = [
+    ['data-structures-algorithms/CS61B', 'CS61B 中文版自学指南（数据结构与 Java 项目）', 'CS61B: Java, Data Structures & Self-Study Guide'],
+    ['programming-introduction/python/CS61A', 'CS61A 中文自学指南（Python、递归与程序抽象）', 'CS61A: Python, Scheme & Programming Abstractions'],
+    ['computer-architecture/CS61C', 'CS61C 计算机组成中文资料：先修、难度与教材', 'CS61C Study Guide: Prerequisites, Projects & Textbook']
+  ] as const
+  for (const [path, zhTitle, enTitle] of expected) {
+    const zh = await loadCourse('zh', path)
+    assert.equal(getCourseSeo(zh.course, 'zh', zh.facts).title, zhTitle, path)
+    const en = await loadCourse('en', path)
+    assert.equal(getCourseSeo(en.course, 'en', en.facts).title, enTitle, path)
+  }
+  assert.match(courseGuides['data-structures-algorithms/CS61B'].zh!.title, /CS61B 中文版/)
+  assert.match(courseGuides['programming-introduction/python/CS61A'].zh!.title, /CS61A 中文自学指南/)
+})
+
 test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {
   const en = await loadCourse('en', 'machine-learning/CS189')
   const seo = getCourseSeo(en.course, 'en', en.facts)

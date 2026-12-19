@@ -29,7 +29,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       version: 'The linked Spring 2026 site is a fixed reference. Keep the skeleton code, project specifications, and tests from the same semester; grading access varies by offering.'
     },
     zh: {
-      title: 'CS61B 数据结构：Java 项目与自学路线',
+      title: 'CS61B 中文版自学指南（数据结构与 Java 项目）',
       description: '伯克利 CS61B 自学指南：从 Java 准备到链表、树、哈希表与课程项目，整理官方资料、先修要求和衔接 CS61A、CS61C 的学习路线。',
       prerequisites: '建议先掌握函数、递归和基本编程，CS61A 可作为前置课程。Java 语法可以配合开课阶段的练习补齐。',
       steps: ['配置 Java、Git 与课程测试工具，完成入门练习。', '亲手实现链表、树和哈希表，解释它们的不变量与操作复杂度。', '按所选学期推进项目，为边界条件编写测试，再进入下一阶段。'],
@@ -50,7 +50,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       version: 'The official homepage follows the current offering. Choose one semester and keep its homework, projects, and supporting materials together.'
     },
     zh: {
-      title: 'CS61A 自学指南：Python、递归与程序抽象',
+      title: 'CS61A 中文自学指南（Python、递归与程序抽象）',
       description: '伯克利 CS61A 学习路线：Python、递归、数据抽象、Scheme 与 SQL，附官方练习入口、常见难点及 CS50、CS61B 衔接建议。',
       prerequisites: '课程不要求前置课程，但需要持续练习。若编程和调试都完全陌生，可以先学习 CS50 或基础 Python。',
       steps: ['练习 Python 表达式、函数和环境图。', '用小例子理解递归、高阶函数与数据抽象。', '完成所选学期的项目，比较 Python、Scheme 与 SQL 表达问题的方式。'],
