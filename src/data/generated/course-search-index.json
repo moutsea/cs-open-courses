@@ -3,7 +3,7 @@
     "id": "advanced-machine-learning-CMU10-708",
     "title": "CMU 10-708: Probabilistic Graphical Models",
     "titleEn": "CMU 10-708: Probabilistic Graphical Models",
-    "description": "# CMU 10-708: Probabilistic Graphical Models ## 课程简介 - 所属大学：CMU - 先修要求：Machine Learning, Deep Learning, Reinforcement Learning - 课程难度：🌟🌟🌟🌟🌟 - 课程网站：<https://sailinglab.github.io/pgm-spring-2019/> - 课...",
+    "description": "# CMU 10-708: Probabilistic Graphical Models ## 课程简介 - 所属大学：CMU - 先修要求：机器学习、深度学习、强化学习 - 课程难度：🌟🌟🌟🌟🌟 - 课程网站：<https://sailinglab.github.io/pgm-spring-2019/> CMU 10-708 是概率图模型研究生课程，内容从图模型表示、精确与近似推断延伸到深...",
     "descriptionEn": "# CMU 10-708: Probabilistic Graphical Models ## Course Introduction - **University**: Carnegie Mellon University (CMU) - **Prerequisites**: Machine Learning, Deep Learning, Reinforcement Learning - ...",
     "university": "Carnegie Mellon University (CMU)",
     "path": "advanced-machine-learning/CMU10-708",
@@ -13,14 +13,14 @@
     "category": "advanced-machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程是 CMU 的图模型基础 + 进阶课，授课老师为 Eric P. Xing，涵盖了图模型基础，与神经网络的结合，在强化学习中的应用，以及非参数方法，相当硬核。",
-    "summaryEn": "CMU's course on Probabilistic Graphical Models, taught by Eric P. Xing, is a foundational and advanced course on graphical models. The curriculum cove..."
+    "summary": "CMU 10-708 是概率图模型研究生课程，内容从图模型表示、精确与近似推断延伸到深度生成模型、强化学习和可扩展方法。",
+    "summaryEn": "CMU 10-708 is a graduate course on probabilistic graphical models covering representation, inference, deep generative models, and scalable methods."
   },
   {
     "id": "advanced-machine-learning-CS229M",
     "title": "STATS214 / CS229M: Machine Learning Theory",
     "titleEn": "STATS214 / CS229M: Machine Learning Theory",
-    "description": "# STATS214 / CS229M: Machine Learning Theory ## 课程简介 - 所属大学：Stanford - 先修要求：Machine Learning, Deep Learning, Statistics - 课程难度：🌟🌟🌟🌟🌟🌟 - 课程网站：<http://web.stanford.edu/class/stats214/> 经典学习理论 + 最新深度学...",
+    "description": "# STATS214 / CS229M: Machine Learning Theory ## 课程简介 - 所属大学：Stanford - 先修要求：机器学习、深度学习、统计学 - 课程难度：🌟🌟🌟🌟🌟🌟 - 课程网站：<https://web.stanford.edu/class/stats214/> 斯坦福 STATS214 / CS229M 是机器学习理论研究生课程，讨论一致收敛、深...",
     "descriptionEn": "# STATS214 / CS229M: Machine Learning Theory ## Course Introduction - **University**: Stanford - **Prerequisites**: Machine Learning, Deep Learning, Statistics - **Course Difficulty**: 🌟🌟🌟🌟🌟🌟 - **Co...",
     "university": "Stanford",
     "path": "advanced-machine-learning/CS229M",
@@ -30,14 +30,14 @@
     "category": "advanced-machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "经典学习理论 + 最新深度学习理论，非常硬核。授课老师之前是 Percy Liang，现在是 Tengyu Ma。",
-    "summaryEn": "This course offers a rigorous blend of classical learning theory and the latest developments in deep learning theory, making it exceptionally challeng..."
+    "summary": "斯坦福 STATS214 / CS229M 是机器学习理论研究生课程，讨论一致收敛、深度学习理论、无监督学习与在线学习。",
+    "summaryEn": "STATS214 / CS229M is Stanford's graduate ML theory course on uniform convergence, deep-learning theory, unsupervised learning, and online learning."
   },
   {
     "id": "advanced-machine-learning-STA4273",
     "title": "STA 4273 Winter 2021: Minimizing Expectations",
     "titleEn": "STA 4273 Winter 2021: Minimizing Expectations",
-    "description": "# STA 4273 Winter 2021: Minimizing Expectations ## 课程简介 - 所属大学：U Toronto - 先修要求：Bayesian Inference, Reinforcement Learning - 课程难度：🌟🌟🌟🌟🌟🌟🌟 - 课程网站：<https://www.cs.toronto.edu/~cmaddis/courses/sta4273_...",
+    "description": "# STA 4273 Winter 2021: Minimizing Expectations ## 课程简介 - 所属大学：多伦多大学（University of Toronto） - 先修要求：贝叶斯推断、强化学习 - 课程难度：🌟🌟🌟🌟🌟🌟🌟 - 课程网站：<https://www.cs.toronto.edu/~cmaddis/courses/sta4273_w21/> STA 42...",
     "descriptionEn": "# STA 4273 Winter 2021: Minimizing Expectations ## Course Introduction - **University**: University of Toronto - **Prerequisites**: Bayesian Inference, Reinforcement Learning - **Course Difficulty**...",
     "university": "University of Toronto",
     "path": "advanced-machine-learning/STA4273",
@@ -47,14 +47,14 @@
     "category": "advanced-machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这是一门较为进阶的 Ph.D. 研究课程，核心内容是 inference 和 control 之间的关系。授课老师为 Chris Maddison (AlphaGo founding member, NeurIPS 14 best paper)。",
-    "summaryEn": "\"Minimizing Expectations\" is an advanced Ph.D. level research course, focusing on the interplay between inference and control. The course is taught by..."
+    "summary": "STA 4273（2021 年冬季）是多伦多大学研究生研讨课，主题是最小化期望，以及贝叶斯推断与强化学习之间的相互联系。",
+    "summaryEn": "STA 4273 (Winter 2021) is a University of Toronto seminar on minimizing expectations and linking Bayesian inference with reinforcement learning."
   },
   {
     "id": "advanced-machine-learning-STAT8201",
     "title": "Columbia STAT 8201: Deep Generative Models",
     "titleEn": "Columbia STAT 8201: Deep Generative Models",
-    "description": "# Columbia STAT 8201: Deep Generative Models ## 课程简介 - 所属大学：Columbia University - 先修要求：Machine Learning, Deep Learning, Graphical Models - 课程难度：🌟🌟🌟🌟🌟🌟 - 课程网站：<http://stat.columbia.edu/~cunningham/te...",
+    "description": "# Columbia STAT 8201: Deep Generative Models ## 课程简介 - 所属大学：哥伦比亚大学（Columbia University） - 先修要求：机器学习、深度学习、图模型 - 课程难度：🌟🌟🌟🌟🌟🌟 - 课程网站：<http://stat.columbia.edu/~cunningham/teaching/GR8201/> 哥伦比亚大学 STAT...",
     "descriptionEn": "# Columbia STAT 8201: Deep Generative Models ## Course Introduction - **University**: Columbia University - **Prerequisites**: Machine Learning, Deep Learning, Graphical Models - **Course Difficulty...",
     "university": "Columbia University",
     "path": "advanced-machine-learning/STAT8201",
@@ -64,15 +64,15 @@
     "category": "advanced-machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课是一门 PhD 讨论班，每周的内容是展示 + 讨论论文，授课老师是 John Cunningham。Deep Generative Models （深度生成模型） 是图模型与神经网络的结合，也是现代机器学习最重要的方向之一。",
-    "summaryEn": "\"Deep Generative Models\" is a Ph.D. level seminar course at Columbia University, taught by John Cunningham. This course is structured around weekly pa..."
+    "summary": "哥伦比亚大学 STAT 8201 是深度生成模型博士讨论班，通过每周论文展示与讨论，连接概率模型与深度网络。",
+    "summaryEn": "Columbia STAT 8201 is a PhD seminar on deep generative models, combining probabilistic models and deep networks through weekly paper presentations."
   },
   {
     "id": "advanced-machine-learning-roadmap",
     "title": "机器学习进阶学习路线",
     "titleEn": "Advanced Machine Learning Roadmap",
-    "description": "# 机器学习进阶学习路线 此路线图适用于已经学过了基础机器学习 (ML, NLP, CV, RL) 的同学 (高年级本科生或低年级研究生)，已经发表过至少一篇顶会论文 (NeurIPS, ICML, ICLR, ACL, EMNLP, NAACL, CVPR, ICCV) 想要走机器学习科研路线的选手。 此路线的目标是为读懂与发表机器学习顶会论文打下理论基础，特别是 Probabilistic...",
-    "descriptionEn": "# Advanced Machine Learning Roadmap This learning path is suitable for students who have already learned the basics of machine learning (ML, NLP, CV, RL), such as senior undergraduates or junior grad...",
+    "description": "# 机器学习进阶学习路线 本路线适用于已经掌握机器学习基础（ML、NLP、CV、RL）的学习者，例如高年级本科生或低年级研究生，并已在 NeurIPS、ICML、ICLR、ACL、EMNLP、NAACL、CVPR、ICCV 等顶级会议发表至少一篇论文、准备进入机器学习科研方向的人。 路线目标是建立阅读和发表机器学习顶会论文所需的理论基础，重点面向概率方法（Probabilistic Metho...",
+    "descriptionEn": "# Advanced Machine Learning Roadmap This learning path is intended for learners who have already covered the basics of machine learning (ML, NLP, CV, and RL), such as senior undergraduates or early-s...",
     "university": "",
     "path": "advanced-machine-learning/roadmap",
     "programmingLanguage": "",
@@ -208,8 +208,8 @@
     "id": "artificial-intelligence-CS188",
     "title": "CS188: Introduction to Artificial Intelligence",
     "titleEn": "CS188: Introduction to Artificial Intelligence",
-    "description": "# CS188: Introduction to Artificial Intelligence ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS70 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：50 小时 伯克利的人工智能入门课，课程 notes 写得非常深入浅出，基本不需要观看课程视频。课程内容的安排基本按照人工智能的经典教材 *Artific...",
-    "descriptionEn": "# CS188: Introduction to Artificial Intelligence ## Course Overview - University：UC Berkeley - Prerequisites：CS70 - Programming Language：Python - Course Difficulty：🌟🌟🌟 - Estimated Hours：50 hours Th...",
+    "description": "# CS188: Introduction to Artificial Intelligence ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS70 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：50 小时 CS188 是伯克利的人工智能导论课，围绕搜索、马尔可夫决策过程、强化学习、概率、贝叶斯网络、隐马尔可夫模型与机器学习展开，并用吃豆人 Pro...",
+    "descriptionEn": "# CS188: Introduction to Artificial Intelligence ## Course Overview - University: UC Berkeley - Prerequisites: CS70 - Programming Language: Python - Course Difficulty: 🌟🌟🌟 - Estimated Hours: 50 hour...",
     "university": "UC Berkeley",
     "path": "artificial-intelligence/CS188",
     "programmingLanguage": "Python",
@@ -221,48 +221,48 @@
     "category": "artificial-intelligence",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的人工智能入门课，课程 notes 写得非常深入浅出，基本不需要观看课程视频。课程内容的安排基本按照人工智能的经典教材 Artificial intelligence: A Modern Approach 的章节顺序，覆盖了搜索剪枝、约束满足问题、马尔可夫决策过程、强化学习、贝叶斯网络、隐马尔...",
-    "summaryEn": "This introductory artificial intelligence course at UC Berkeley provides in-depth and accessible course notes, making it possible to grasp the materia..."
+    "summary": "CS188 是伯克利的人工智能导论课，围绕搜索、马尔可夫决策过程、强化学习、概率、贝叶斯网络、隐马尔可夫模型与机器学习展开，并用吃豆人 Project 把算法落到代码。",
+    "summaryEn": "CS188 is UC Berkeley's introduction to AI, covering search, MDPs, reinforcement learning, Bayesian networks, HMMs, and machine learning."
   },
   {
     "id": "artificial-intelligence-CS50",
     "title": "CS50’s Introduction to AI with Python",
     "titleEn": "Harvard's CS50: Introduction to AI with Python",
-    "description": "# CS50’s Introduction to AI with Python ## 课程简介 - 所属大学：Harvard - 先修要求：基本概率论 + Python 基础 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：30 小时 一门非常基础的 AI 入门课，让人眼前一亮的是 12 个设计精巧的编程作业，都会用学到的 AI 知识去实现一个简易的游戏 AI，比如用强化学习...",
-    "descriptionEn": "# Harvard's CS50: Introduction to AI with Python ## Descriptions - Offered by: Harvard University - Prerequisites: Basic knowledge of probability theory and Python - Programming Languages: Python - ...",
+    "description": "# CS50’s Introduction to AI with Python ## 课程简介 - 所属大学：Harvard - 先修要求：完成 CS50x 或具备至少一年 Python 编程经验；具备基础概率论更佳 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：30 小时 哈佛 CS50 人工智能导论（Python）是七周公开课，包含搜索、知识表示、不确定性、优化、机器学...",
+    "descriptionEn": "# Harvard's CS50: Introduction to AI with Python ## Descriptions - Offered by: Harvard University - Prerequisites: CS50x or at least one year of Python programming experience; basic probability is h...",
     "university": "Harvard University",
     "path": "artificial-intelligence/CS50",
     "programmingLanguage": "Python",
     "difficulty": "Intermediate",
     "duration": {
       "value": 30,
-      "originalText": "30"
+      "originalText": "30 hours"
     },
     "category": "artificial-intelligence",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "一门非常基础的 AI 入门课，让人眼前一亮的是 12 个设计精巧的编程作业，都会用学到的 AI 知识去实现一个简易的游戏 AI，比如用强化学习训练一个 Nim 游戏的 AI，用 alpha-beta 剪枝去扫雷等等，非常适合新手入门或者大佬休闲。",
-    "summaryEn": "A very basic introductory AI course, what makes it stand out is the 12 well-designed programming assignments, all of which will use the learned knowle..."
+    "summary": "哈佛 CS50 人工智能导论（Python）是七周公开课，包含搜索、知识表示、不确定性、优化、机器学习、神经网络与语言七个主题，共 12 个 Python 编程项目，可免费自学。",
+    "summaryEn": "Harvard CS50 AI is a seven-week course with twelve projects on search, knowledge, uncertainty, optimization, learning, neural networks, and language."
   },
   {
     "id": "artificial-intelligence-Neural Networks：Zero to Hero",
     "title": "神经网络：从零到英雄",
     "titleEn": "Neural Networks: Zero to Hero",
-    "description": "# 神经网络：从零到英雄 ## 课程简介 - **讲师：** Andrej Karpathy - **先修要求：** 具备基本的 Python 编程能力，并对深度学习概念有所了解 - **编程语言：** Python - **难度：** 🌟🌟🌟🌟 - **课程时长：** 约 19 小时 本课程由 Andrej Karpathy 讲授，是一个深入浅出的深度学习课程，...",
-    "descriptionEn": "# Neural Networks: Zero to Hero ## Description - **Instructor:** Andrej Karpathy - **Prerequisites:** Basic Python programming and some familiarity with deep learning concepts - **Programmin...",
+    "description": "# 神经网络：从零到英雄 ## 课程简介 - **讲师：** Andrej Karpathy - **先修要求：** 扎实的 Python 编程能力与入门数学（导数、高斯基础）；有深度学习经验更易跟进，但非必需 - **编程语言：** Python - **课程难度：** 🌟🌟🌟🌟 - **预计学时：** 约 14.5 小时 《神经网络：从零到英雄》是 Andrej Karpathy 的实战...",
+    "descriptionEn": "# Neural Networks: Zero to Hero ## Description - **Instructor:** Andrej Karpathy - **Prerequisites:** Solid Python programming and introductory mathematics (derivatives and Gaussian basics); prior d...",
     "university": "",
     "path": "artificial-intelligence/Neural Networks：Zero to Hero",
     "programmingLanguage": "Python",
     "difficulty": "Intermediate",
     "duration": {
       "value": null,
-      "originalText": "Approximately 19 hours"
+      "originalText": "Approximately 14.5 hours"
     },
     "category": "artificial-intelligence",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "本课程由 Andrej Karpathy 讲授，是一个深入浅出的深度学习课程，旨在帮助学习者掌握神经网络的核心原理。课程从基础概念（如反向传播和 micrograd）入手，逐步带领学员构建语言模型、WaveNet，并从零开始实现 GPT。课程以实践为主，提供逐步讲解的代码示例，让学员能够理解并构建复...",
-    "summaryEn": "This hands-on deep learning course, taught by Andrej Karpathy, provides a detailed and intuitive introduction to neural networks and their underlying ..."
+    "summary": "《神经网络：从零到英雄》是 Andrej Karpathy 的实战视频课，用 Python 从零实现反向传播、字符语言模型、WaveNet、GPT 与分词器。",
+    "summaryEn": "Neural Networks: Zero to Hero is Andrej Karpathy's hands-on course building backpropagation, language models, WaveNet, GPT, and a tokenizer."
   },
   {
     "id": "compilers-CS143",
@@ -748,8 +748,8 @@
     "id": "data-science-Data100",
     "title": "UCB Data100: Principles and Techniques of Data Science",
     "titleEn": "UCB Data100: Principles and Techniques of Data Science",
-    "description": "# UCB Data100: Principles and Techniques of Data Science ## 课程简介 - 所属大学：UC Berkeley - 先修要求：Data8, CS61A，线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：80 小时 伯克利的数据科学入门课程，内容相对基础，覆盖了数据清洗、特征提取、数据可视化以及机器学习和推理的基础...",
-    "descriptionEn": "# UCB Data100: Principles and Techniques of Data Science ## Description - Offered by: UC Berkeley - Prerequisites: Data8, CS61A, Linear Algebra - Programming Languages: Python - Difficulty: 🌟🌟🌟 - Cl...",
+    "description": "# UCB Data100: Principles and Techniques of Data Science ## 课程简介 - 所属大学：UC Berkeley - 先修要求：Data 8（或 Stat 20）、CS 61A 或 Data 88C（或同等课程），以及线性代数（可同时修读） - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：80 小时 伯克利 Data 10...",
+    "descriptionEn": "# UCB Data100: Principles and Techniques of Data Science ## Description - Offered by: UC Berkeley - Prerequisites: Data 8 (or Stat 20), CS 61A or Data 88C (or equivalent), and linear algebra (may be...",
     "university": "UC Berkeley",
     "path": "data-science/Data100",
     "programmingLanguage": "Python",
@@ -761,8 +761,8 @@
     "category": "data-science",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的数据科学入门课程，内容相对基础，覆盖了数据清洗、特征提取、数据可视化以及机器学习和推理的基础内容，也会讲授 Pandas, Numpy, Matplotlib 等数据科学常用工具。其丰富有趣的编程作业也是这门课的一大亮点。",
-    "summaryEn": "This is Berkeley's introductory course in data science, covering the basics of data cleaning, feature extraction, data visualization, machine learning..."
+    "summary": "伯克利 Data 100 围绕数据科学生命周期展开，覆盖探索性数据分析、可视化、抽样、回归、统计推断、分类、PCA、聚类与因果推断。",
+    "summaryEn": "Berkeley Data 100 covers the data-science lifecycle: EDA, visualization, sampling, regression, inference, classification, PCA, and clustering."
   },
   {
     "id": "data-structures-algorithms-6.006",
@@ -1951,7 +1951,7 @@
     "id": "machine-learning-CS189",
     "title": "CS189: Introduction to Machine Learning",
     "titleEn": "CS189 Berkeley: Introduction to Machine Learning",
-    "description": "# CS189: Introduction to Machine Learning ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS188, CS70 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 这门课我没有系统上过，只是把它的课程 notes 作为工具书查阅。不过从课程网站上来看，它比 CS229 好的是开源了所有 homewor...",
+    "description": "# CS189: Introduction to Machine Learning ## 课程简介 - 所属大学：UC Berkeley - 先修要求：MATH 53、MATH 54（或同等课程）、COMPSCI 70（或同等课程） - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 CS189（CS 189/289A）是机器学习入门课，以数学推导和 Py...",
     "descriptionEn": "# CS189 Berkeley: Introduction to Machine Learning ## Descriptions - Offered by: UC Berkeley - Prerequisites: MATH 53, MATH 54 (or equivalent), COMPSCI 70 (or equivalent) - Programming Languages: Py...",
     "university": "UC Berkeley",
     "path": "machine-learning/CS189",
@@ -1964,18 +1964,18 @@
     "category": "machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课我没有系统上过，只是把它的课程 notes 作为工具书查阅。不过从课程网站上来看，它比 CS229 好的是开源了所有 homework 的代码以及 gradescope 的 autograder。同样，这门课讲得相当理论且深入。",
+    "summary": "伯克利 CS189（CS 189/289A）是机器学习入门课，以数学推导和 Python 实践讲概率、优化、回归分类、神经网络、Transformer 与强化学习；本页据 2026 年秋季官网资料整理，核对日期 2026-12-21。",
     "summaryEn": "CS189 Berkeley (CS 189/289A) is UC Berkeley's introduction to machine learning; links and Fall 2026 details below were checked on 2026-12-17."
   },
   {
     "id": "machine-learning-CS229",
     "title": "CS229: Machine Learning",
     "titleEn": "CS229: Machine Learning",
-    "description": "# CS229: Machine Learning ## 课程简介 - 所属大学：Stanford - 先修要求：高数，概率论，Python，需要较深厚的数学功底 - 编程语言：无 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 同样是吴恩达讲授，但是这是一门研究生课程，所以更偏重数学理论，不满足于调包而想深入理解算法本质，或者有志于从事机器学习理论研究的同学可以学习这门课程。课程网站上...",
-    "descriptionEn": "# CS229: Machine Learning ## Descriptions - Offered by: Stanford - Prerequisite requirements: Advanced Mathematics, Probability Theory, Python, Solid mathematics skills - Programming Languages: None...",
+    "description": "# CS229: Machine Learning ## 课程简介 - 所属大学：Stanford - 先修要求：相当于 CS106A/B 的 Python/NumPy 编程能力、相当于 CS109/MATH151 的概率论，以及相当于 MATH51/CS205L 的多元微积分与线性代数 - 编程语言：Python（NumPy） - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 斯坦福 C...",
+    "descriptionEn": "# CS229: Machine Learning ## Descriptions - Offered by: Stanford - Prerequisite requirements: Python/NumPy programming at CS106A/B level, probability at CS109/MATH151 level, and multivariable calcul...",
     "university": "Stanford",
     "path": "machine-learning/CS229",
-    "programmingLanguage": "None",
+    "programmingLanguage": "Python (NumPy)",
     "difficulty": "Intermediate",
     "duration": {
       "value": 100,
@@ -1984,18 +1984,18 @@
     "category": "machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "同样是吴恩达讲授，但是这是一门研究生课程，所以更偏重数学理论，不满足于调包而想深入理解算法本质，或者有志于从事机器学习理论研究的同学可以学习这门课程。课程网站上提供了所有的课程 notes，写得非常专业且理论，需要一定的数学功底。",
-    "summaryEn": "This is another ML course offered by Andrew Ng. Since it is graduate-level, it focuses more on the mathematical theory behind machine learning. If you..."
+    "summary": "斯坦福 CS229 是研究生机器学习课程，从监督学习、深度学习、泛化与正则化讲到无监督学习、基础模型和强化学习，强调数学推导与公开讲义自学。",
+    "summaryEn": "Stanford CS229 is a graduate machine-learning course on supervised learning, deep learning, generalization, unsupervised learning, and RL."
   },
   {
     "id": "machine-learning-ML",
     "title": "Coursera: Machine Learning",
     "titleEn": "Coursera: Machine Learning",
-    "description": "# Coursera: Machine Learning ## 课程简介 - 所属大学：Stanford - 先修要求：AI 入门 + 熟练使用 Python - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：100 小时 说起吴恩达，在 AI 届应该无人不晓。他是著名在线教育平台 [Coursera](https://www.coursera.org) 的创始人之一，同时也是...",
-    "descriptionEn": "# Coursera: Machine Learning ## Descriptions - Offered by: Stanford - Prerequisites: entry level of AI and proficient in Python - Programming Languages: Python - Difficulty: 🌟🌟🌟 - Class Hour: 100 ho...",
+    "description": "# Coursera: Machine Learning ## 课程简介 - 所属大学：Stanford - 先修要求：基础编程（循环、函数、条件判断）与高中代数；不要求机器学习基础 - 编程语言：Python（NumPy、scikit-learn、TensorFlow） - 课程难度：🌟🌟🌟 - 预计学时：100 小时 Coursera 机器学习专项课程由吴恩达与团队讲授、斯坦福在线与 D...",
+    "descriptionEn": "# Coursera: Machine Learning ## Descriptions - Offered by: Stanford - Prerequisites: Basic coding (for loops, functions, if/else statements) and high-school algebra; no prior machine-learning experi...",
     "university": "Stanford",
     "path": "machine-learning/ML",
-    "programmingLanguage": "Python",
+    "programmingLanguage": "Python (NumPy, scikit-learn, TensorFlow)",
     "difficulty": "Intermediate",
     "duration": {
       "value": 100,
@@ -2004,8 +2004,8 @@
     "category": "machine-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "说起吴恩达，在 AI 届应该无人不晓。他是著名在线教育平台 Coursera 的创始人之一，同时也是 Stanford 的网红教授。这门机器学习入门课应该算得上是他的成名作之一（另一个是深度学习课程），在 Coursera 上拥有数十万的学习者（注意这是花钱买了证书的人，一个证书几百刀），白嫖学习者...",
-    "summaryEn": "When it comes to Andrew Ng, no one in the AI community should be unaware of him. He is one of the founders of the famous online education platform Cou..."
+    "summary": "Coursera 机器学习专项课程由吴恩达与团队讲授、斯坦福在线与 DeepLearning.AI 合作推出，由原来单门课重构为三门课程，覆盖监督学习、神经网络、无监督学习、推荐系统与强化学习。",
+    "summaryEn": "Coursera's Machine Learning Specialization is a three-course introduction by Andrew Ng, offered with Stanford Online and DeepLearning.AI."
   },
   {
     "id": "mathematics-basics-MITLA",
