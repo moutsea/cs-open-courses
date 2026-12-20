@@ -300,60 +300,60 @@
     "lastModified": "2025-09-11T23:06:07.000Z"
   },
   "en/essential-tools/CMake.md": {
-    "hash": "74b8142326e1b01acc440951ed46d128d9d78baf9b0c9380cdffe092e84d2456",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "3d586287acaf344ae2b16e908958029301a6fec0063d05df8d287471815e027c",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/Docker.md": {
-    "hash": "6a80504321a942fbf53e9893a25df2c30299bd786ad884f96045bd796bcf992c",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "041d6f25f31df7d463d09b3499248e012a63635d7bd546f14d7125845d663770",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/Emacs.md": {
-    "hash": "4d7611905c4985fa58cf8d25c6b7e3e54ec9ece148862fc897d95d6d1ecbcd18",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "0e78b8b7a6826fd860dc85481178e1223e7abb8ede18f8d7a796a59af3d00706",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/GNU_Make.md": {
-    "hash": "12d7a460a207c924a772e625f4d486efe0fb46db49c25d237fa66e313a9d80b2",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "fc1a2eb7d372eeb4cf550c8e8eded22e77f8a95d26c55e7af0abb7c69be22a9a",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/Git.md": {
-    "hash": "a16f747244debc8fe209fca4f9ed20306c21db01a8cd4feb1c81dfa6b5393a50",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "3f3dc83438a42cab79725bf751dae691e01fb0b75f9fb521cb356837e7b943be",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/GitHub.md": {
-    "hash": "93a930cf088a15e4cfe50fce5d90d598fcfddd9b255efe42ffa993d0178292e1",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "cb806d58252a58db76ad83386cf5ef91b4372949fdb3bf2fe710cfa121347681",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/LaTeX.md": {
-    "hash": "cb546ddcb5de1e84e07eb58ff9d2aceb264b0b8cae8ec1f3dc6cc7816fc8cd6b",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "57897de89dd4f74bbd7a69c0c217c8fb776828568cadee03f5945f17a6e85e6b",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/Scoop.md": {
-    "hash": "0d7a40171e03b8a45698419e7dea2657b6cc16f6a80c0612c864304421c5ee6d",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "bb3857cd6b1ca822c1dedb51dddf926819fcb5912a6017ea20cec0ff16e651b6",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/Vim.md": {
-    "hash": "37611eeec436604c22789d399953ae1a6e665dc22753c1a99c9fed482fc31a83",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "44110e7d284be166c5d0625c44ccc506e9dff5b152eda859add6ded4f03a920d",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/information-retrieval.md": {
-    "hash": "037bf4b4b942b9c51ac7a7454883fbbc0718532a36da82b4f608a15dd3b6667c",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "c3560fd8bf97514e7b69ebe02798a7efccc24e9a34fba8ca75f96285337f10d9",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/thesis.md": {
-    "hash": "91e5315ead66493658dc05d56f405ebdf5ee5fd361567b0cb66b810fe4369c91",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "db8606846b9ee2f1b6705650f66039d0ace8e1448d69496320236383e5c876a6",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/tools.md": {
-    "hash": "c661e7dd90e9a0642f8223c6ee007d1a8d8d9a6f9e7124bf2c7c66a7e31ddcc9",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "139f63362b8cc4e573031d531c761dbde37663d10920f89a5bb08ef24439d36d",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/vpn.md": {
-    "hash": "7c7975b93a9da33d126f429994127221ea6de4eb7272ffc9bc31c80dbaaa1a55",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "601e7e702e3e65947c440667903af004c15e4f4fc64e7a173f61268934d3dd09",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/essential-tools/workflow.md": {
-    "hash": "3a679894fa011b5ff397c838a13e2fbed896efc540bf2fdac973c03ce8893b1b",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "51409858cce93e2a9eb389b53d674b37e00e204f8e1229348be15586fda2e6a8",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "en/large-language-models/Berkeley-LLM-Agents.md": {
     "hash": "f7703bedbe266cb7a95f4e8420647884190365a8553e5982608ffc437595a35f",
@@ -892,60 +892,60 @@
     "lastModified": "2025-09-11T17:44:04.000Z"
   },
   "zh/essential-tools/CMake.md": {
-    "hash": "bb134d841383813a955987749a63b54e9454fa4011a4ca3581d46001ef84a7ef",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "6dae8c54fe8780bfbe40632bd5aae5bc41c1d5c2860abf1a123d48e81e6c741b",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/Docker.md": {
-    "hash": "d216a271c1689402431c7802f6d96cbb47479f146b63f20a0b2fac92b16494f5",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "b789ac6015d162f16139514fec5e85981499872934a8af6e7acdceccbd87813e",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/Emacs.md": {
-    "hash": "4bdd719fbb8463b5b3429baccfc522b365fdb7795205f22a211b1f69c2d1a921",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "e86ddd535f05e9a6b0531dc86146a910fe2dd244ab120fadf7d8f492c55f0313",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/GNU_Make.md": {
-    "hash": "3e61f8f643648c407a9865a0bab0eb050c1b829ad91d95ab2e1d65ab0ec3eb78",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "8acd01a8a1b2672833df89210fcb7d734b43fc3552ee63064283027d35455a5e",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/Git.md": {
-    "hash": "3b71ea04c27c182de355ab75eaf0b70d776eee1dc63c884cebafda2fb2d36208",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "1010f5721594a731a04c66f6ee9595d838db6aeb63c22f13af257d322a75bd89",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/GitHub.md": {
-    "hash": "8995e951143c7752c2433e032b82a667df0f82c651b99c5af7c0df6fcb7b7a55",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "3f54f5096fcc185eb9a2360651a5b85d95c43d56acab50e55a66d2f730159daf",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/LaTeX.md": {
-    "hash": "4a9a1f9e81438b3dd2fc7b58ab5c7a16b775420173305ea97a82ec9b615cf86a",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "e83b6b0de2468d437c1a9be7d52bd20d376cf919ebf79d534db9f9a7a9ab5d2e",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/Scoop.md": {
-    "hash": "3c6f36b106dcd8094224a1d1fe237b11a105d7cd009c9afe5bafcf19b87afa81",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "a58604a01a258366c440f81bbed5b74cd2099f81d3c9a72c940c83fa57cad248",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/Vim.md": {
-    "hash": "f3c8fd4d24594a69abb8ef833d20bfc0a57855b7f29736110de9df97976ae824",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "a69030760495775b80a37d90ae6c63f0f772fa7fb2dba4d792934c6f424f8a3e",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/information-retrieval.md": {
-    "hash": "485e952bb6c513ecb08e1ff354231671c45cc339e98384fe033d5492e3e0a746",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "2dd57cb2d2d128b5da50e6a20cc85980d5951bae6057a0ee957bce789951eea1",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/thesis.md": {
-    "hash": "0e2ff0fbf3b47992d9e2b76b5fea9ec0181b46cffff42236c3a72ca0c976364b",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "20eeccedaab2e88fb84fc2b9174dab4382b7ab600345d396ee349d44e9fd6b0f",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/tools.md": {
-    "hash": "38f221df4ebc880432bce9ab9973a7bd808660ddf0791862362f467420e99c73",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "8100adaee9d0e710394780f90dfb89b7d008fc3de15936ea0a7fe2625e7cfb51",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/vpn.md": {
-    "hash": "748a86b6045ceafde2680b18a9d0b0086a2a9c6a949db062699e3eadcf757fd5",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "458a03080a430c1893bfb87b446249769187651d53f9dd86ebbd3dbfdaf82017",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/essential-tools/workflow.md": {
-    "hash": "0348d6e91021c062bc4d95bd3c0fb18d1de785afb7efd5cf965915261568b61b",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "1be4174673e5eceb5dff474d718986beae6e7f4959504ccdcb726dca69edbf6e",
+    "lastModified": "2026-12-20T21:22:40.000Z"
   },
   "zh/large-language-models/Berkeley-LLM-Agents.md": {
     "hash": "b396a71d73485ff3f7561d83617d00d7664b1f44ed4786e64f18685b7f075a3a",
