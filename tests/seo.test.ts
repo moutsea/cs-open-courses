@@ -374,6 +374,21 @@ test('essential-tools information retrieval uses the GitHub fork-count qualifier
   assert.doesNotMatch(verification, /`fork:>=10`/)
 })
 
+test('essential-tools Git distinguishes default and shallow clones in the articles and search index', async () => {
+  const coursePath = 'essential-tools/Git'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, locale === 'zh'
+      ? /默认克隆包含源仓库中可用的完整历史，浅克隆（如 <code>--depth 1<\/code>）只保留指定深度的历史/
+      : /By default, a clone includes the full history available from the source repository\. A shallow clone, for example with <code>--depth 1<\/code>, limits the history to the requested depth/, locale)
+  }
+  const entry = (await buildSearchIndex()).find(course => course.path === coursePath)
+  assert.ok(entry)
+  assert.match(entry.description, /默认克隆包含源仓库中可用的完整历史，浅克隆/)
+  assert.doesNotMatch(entry.description, /每次克隆都包含完整历史/)
+})
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

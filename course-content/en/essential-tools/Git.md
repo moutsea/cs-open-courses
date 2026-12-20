@@ -6,7 +6,7 @@ Git is a distributed version control system for source history, branches, and co
 
 ## Why Git
 
-Git is a distributed version control system created by Linus Torvalds in 2005 to manage the Linux kernel source code. Unlike centralized systems, every clone includes the full history, so commits, branches, and merges can be done locally and synchronized later.
+Git is a distributed version control system created by Linus Torvalds in 2005 to manage the Linux kernel source code. By default, a clone includes the full history available from the source repository. A shallow clone, for example with `--depth 1`, limits the history to the requested depth. Commits, branches, and merges can be done locally and synchronized later.
 
 Git's data model is compact and well designed, but commands that rewrite or discard history can lose work when used without understanding them. Novice users benefit from learning how commits, branches, the index, and the working tree relate before relying on graphical clients or advanced commands.
 

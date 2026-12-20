@@ -1561,7 +1561,7 @@
     "id": "essential-tools-Git",
     "title": "Git",
     "titleEn": "Git",
-    "description": "# Git ## 简介 Git 是分布式版本控制系统，用于管理源码历史、分支与协作；学习时先理解暂存区、分支和提交模型，再使用高级命令。 ## 为什么使用 Git Git 是分布式版本控制系统，由 Linux 内核的创建者 Linus Torvalds 于 2005 年发起，用于管理 Linux 内核源码。与中心式版本控制不同，Git 的每次克隆都包含完整历史，提交、分支和合并可以先在本地...",
+    "description": "# Git ## 简介 Git 是分布式版本控制系统，用于管理源码历史、分支与协作；学习时先理解暂存区、分支和提交模型，再使用高级命令。 ## 为什么使用 Git Git 是分布式版本控制系统，由 Linux 内核的创建者 Linus Torvalds 于 2005 年发起，用于管理 Linux 内核源码。默认克隆包含源仓库中可用的完整历史，浅克隆（如 `--depth 1`）只保留指定深...",
     "descriptionEn": "# Git ## Description Git is a distributed version control system for source history, branches, and collaboration; learn its data model before advanced commands. ## Why Git Git is a distributed ver...",
     "university": "",
     "path": "essential-tools/Git",
