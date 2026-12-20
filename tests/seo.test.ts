@@ -191,6 +191,19 @@ test('machine learning, AI and data science rewrites keep complete metadata, fac
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS50 Traffic lists the official experiment record in the project and weekly plan (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const project = sections.find(section => /^### Project 5[:：]/.test(section)) || ''
+    const week = sections.find(section => /^### (?:Week 5:|第 5 周：)/.test(section)) || ''
+    assert.match(project, locale === 'zh' ? /步骤与产出[^\n]*`README\.md`[^\n]*尝试[^\n]*效果[^\n]*观察/ : /Steps and output[^\n]*`README\.md`[^\n]*tried[^\n]*worked[^\n]*observations/)
+    assert.match(project, /(?:Check:|检查方法：)[^\n]*`README\.md`/)
+    assert.match(week, /(?:Checkable output:|可检查产出：)[^\n]*`README\.md`/)
+    assert.match(project, locale === 'zh' ? /自学补充[^\n]*曲线/ : /Optional self-study[^\n]*curves/)
+  })
+}
+
 test('advanced machine learning roadmap keeps author attribution, check date and reading order', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')
