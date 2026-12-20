@@ -165,6 +165,16 @@ test('both Scoop tutorials retain all commands, headings and syntax highlighting
   }
 })
 
+test('the Chinese Scoop tutorial uses the installer parameter in its prose and code', async () => {
+  const coursePath = 'essential-tools/Scoop'
+  const { content } = await getCourseContent(coursePath.split('/'), 'zh')
+  const document = parser.parse(await markdownToHTML(content, { locale: 'zh', coursePath }, { removeFirstHeading: true }))
+  assert.doesNotMatch(textContent(document), /--ScoopDir\b/)
+  assert.ok(elements(document, 'blockquote').some(quote => elements(quote, 'code').some(code => textContent(code) === '-ScoopDir')))
+  const install = elements(document, 'pre').map(textContent).find(block => block.includes('install.ps1'))
+  assert.match(install ?? '', /# 执行安装，-ScoopDir 指定 Scoop 安装路径\n\.\\install\.ps1 -ScoopDir 'C:\\Scoop'/)
+})
+
 test('safe attributes with spaces, quotes and greater-than signs remain intact', () => {
   const document = parser.parse(sanitizeMarkdownHTML('<p><a href="https://example.org/?a=1&amp;b=2" title="A &quot;quoted&quot; title > example">Resource</a><img src="/image.png" alt="An image description" width="300" height="200" /></p>'))
   const link = elements(document, 'a')[0]

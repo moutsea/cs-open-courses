@@ -17,14 +17,14 @@ scoop install nodejs
 
 运行 Scoop 需要 PowerShell 5.1 或更高版本（Windows PowerShell 或新版 PowerShell），PowerShell 语言模式为 `FullLanguage`，执行策略允许运行本地脚本（如 `RemoteSigned`）。Windows 10、Windows Server 2016 及更新版本已内置合适的 Windows PowerShell；较旧的受支持系统可安装 Windows Management Framework 5.1。安装前先核对官方[环境要求](https://github.com/ScoopInstaller/Install#prerequisites)。
 
-> 如果 Windows 用户目录包含中文、空格等非 ASCII 路径，默认安装到用户目录下的部分工具可能执行异常。建议通过 `--ScoopDir` 安装到 `C:\Scoop` 这类纯 ASCII 自定义目录；其他安装方式见 [ScoopInstaller/Install](https://github.com/ScoopInstaller/Install)。
+> 如果 Windows 用户目录包含中文、空格等非 ASCII 路径，默认安装到用户目录下的部分工具可能执行异常。建议通过 `-ScoopDir` 安装到 `C:\Scoop` 这类纯 ASCII 自定义目录；其他安装方式见 [ScoopInstaller/Install](https://github.com/ScoopInstaller/Install)。
 
 ```powershell
 # 设置 PowerShell 执行策略
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 # 下载安装脚本
 irm get.scoop.sh -outfile 'install.ps1'
-# 执行安装，--ScoopDir 指定 Scoop 安装路径
+# 执行安装，-ScoopDir 指定 Scoop 安装路径
 .\install.ps1 -ScoopDir 'C:\Scoop'
 ```
 

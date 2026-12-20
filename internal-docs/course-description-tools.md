@@ -75,6 +75,10 @@
 - 构建 HTML 逐页核验（28 页，`CHECKED=28 FAILURES=0`）：每页 `<title>`、meta description、OG/Twitter description、canonical、3 个语言互链、唯一 H1、JSON-LD `WebPage.name/description/url`、`Course.name/description/url` 相互一致；article 可见正文无第一人称/旧自述/微信号/引流。`next start -p 3100` 实际 HTTP 请求：`/course/essential-tools/{information-retrieval,Scoop,vpn}` 与中文对应页均 200；`/zh/courses/essential-tools` 200；`/api/{en,zh}/courses` 200 且 essential-tools 各 14 条、描述与摘要均通过扫描；`/api/search?q=information%20retrieval&locale={en,zh}` 200 返回本卡更新后的条目。
 - 内部文档隔离：`public/`、`course-content/`、`.next/server/`、`.next/static/` 未检出 `course-description-tools.md` 文件名或正文内容；构建路由表无 `/api/docs`；文档仅位于根目录 `internal-docs/`。
 
+### 第二轮返工复核（2026-12-21）
+
+- Scoop 中文页的说明和代码注释统一使用 `-ScoopDir`，与原安装命令一致。将 [官方安装脚本](https://raw.githubusercontent.com/ScoopInstaller/Install/master/install.ps1) 的参数声明复制到隔离脚本，仅打印绑定结果。PowerShell 7.4.20 下，双横线把 `--ScoopDir` 绑定给 `ScoopDir`、把 `C:\Scoop` 绑定给 `ScoopGlobalDir`。单横线把 `C:\Scoop` 绑定给 `ScoopDir`，且未设置全局目录。中文渲染用例修前 0/1、修后 1/1，双语代码块保真用例也通过。
+
 ### 复扫残留（归其他卡/共享组件，本卡未改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。
