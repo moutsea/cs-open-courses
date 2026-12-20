@@ -24,7 +24,7 @@ A suggested order:
 Practical checkpoints and pitfalls:
 
 - Practice in a scratch repository: stage a file, commit, create and switch branches, merge, and inspect history with `git log --oneline --graph`.
-- Before running commands such as `reset --hard`, `clean -fd`, or `push --force`, check `git status` and make sure a backup branch or remote copy exists.
+- A backup branch only preserves committed history. Before running `git reset --hard` or `git clean -fd`, check `git status` and save uncommitted changes and untracked files outside the repository. Preview what `git clean -fd` would remove with `git clean -nd` before running the cleanup. Before `git push --force`, keep a backup branch or a remote copy of the history being replaced.
 - New learners should avoid starting with complex rebases; understand the working tree, staging area, and repository first.
 
 *Resource check: 2026-12-21*
