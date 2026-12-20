@@ -104,7 +104,7 @@ A curated directory of third-party tools and reference sites for downloading, de
 - [vimsnake](https://vimsnake.com/): Snake game played with Vim commands.
 - [keybr](https://www.keybr.com/): Touch typing practice site.
 - [Awesome C++](https://cpp.libhunt.com/): Curated list of C/C++ frameworks, libraries, and resources.
-- [HelloGitHub](https://hellogithub.com/): Shares interesting and beginner-friendly open-source projects on GitHub.
+- [HelloGitHub](https://hellogithub.com/): For a practice project, look for a repository with setup instructions in its README and try to run a small example before committing more time.
 - [Synergy](https://github.com/DEAKSoftware/Synergy-Binaries): Keyboard and mouse sharing across multiple computers.
 
 *Resource check: 2026-12-21. Some sites may be unavailable, require registration, or have regional restrictions; check copyright, licenses, and terms before downloading or reusing material.*

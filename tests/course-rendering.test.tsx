@@ -189,6 +189,26 @@ test('both workflow articles link to the official Cubox free-plan limits', async
   }
 })
 
+test('both tools articles keep the HelloGitHub link and explain how to choose a project', async t => {
+  const coursePath = 'essential-tools/tools'
+  const upstreamDescriptions = {
+    zh: '分享 GitHub 上有趣、入门级的开源项目。',
+    en: 'Shares interesting and beginner-friendly open-source projects on GitHub.',
+  }
+  for (const locale of ['zh', 'en'] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const item = elements(document, 'li').find(node => elements(node, 'a').some(link =>
+        textContent(link) === 'HelloGitHub' && link.properties.href === 'https://hellogithub.com/'))
+      assert.ok(item)
+      const description = textContent(item)
+      assert.ok(!description.includes(upstreamDescriptions[locale]), description)
+      assert.match(description, locale === 'zh' ? /README.*运行.*示例/ : /README.*run.*example/)
+    })
+  }
+})
+
 test('safe attributes with spaces, quotes and greater-than signs remain intact', () => {
   const document = parser.parse(sanitizeMarkdownHTML('<p><a href="https://example.org/?a=1&amp;b=2" title="A &quot;quoted&quot; title > example">Resource</a><img src="/image.png" alt="An image description" width="300" height="200" /></p>'))
   const link = elements(document, 'a')[0]

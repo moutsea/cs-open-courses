@@ -104,7 +104,7 @@
 - [vimsnake](https://vimsnake.com/): 用 Vim 命令玩贪吃蛇。
 - [keybr](https://www.keybr.com/): 盲打练习网站。
 - [Awesome C++](https://cpp.libhunt.com/): C/C++ 框架、库与资源精选列表。
-- [HelloGitHub](https://hellogithub.com/): 分享 GitHub 上有趣、入门级的开源项目。
+- [HelloGitHub](https://hellogithub.com/)：选练手项目时，可以先看仓库 README 的安装步骤，再试着运行最小示例，判断项目是否适合当前水平。
 - [Synergy](https://github.com/DEAKSoftware/Synergy-Binaries): 用一套键鼠控制多台电脑。
 
 *资料核对：2026-12-21。部分站点可能无法访问、需要注册或受地区限制；下载和复用前请自行确认版权、许可与服务条款。*

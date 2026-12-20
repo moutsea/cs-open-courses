@@ -81,6 +81,15 @@
 
 - workflow 双语页移除 Cubox 的固定容量数字，改链 [中文定价页](https://cubox.pro/pricing/) 和 [英文定价页](https://cubox.cc/pricing/)，并保留定期处理收藏的建议。核对时两页均列出免费容量为 200 条。渲染用例的两个语言分支修前均因 100 条失败，修后均通过，并验证各自的官方链接。
 
+- tools 双语页保留 HelloGitHub 的名称与链接，将上游同文改为选择练手项目的操作建议，先从仓库 README 核对安装步骤，再试跑示例。与上游两个 Markdown 条目逐行对照确认修前完全相同。渲染用例的两个语言分支修前均因原句失败，修后均通过，且链接保持不变。
+
+全量复验覆盖原基线至返工后的 14 对文章。相对二次评审 HEAD `fbd68ff975ce4c7b79e72224b2d46a28beb3a6d5`，构建重生成的 `course-revisions.json` 仅更新中文 Scoop、双语 workflow、双语 tools 五条记录，哈希均与对应文件匹配。`course-search-index.json` 和 `catalog-routes.json` 逐字节不变，Git 的浅克隆摘要也保留。
+
+- `npm run test:seo` 通过 190/190（包含两组双语子测试），`npm run test:ui` 通过 30/30，`npm run test:gaps` 通过 124/124。
+- `tsc --noEmit`、`npm run lint` 和 `npm run build` 均成功，构建后无派生文件差异。
+- 静态 HTML 核对 28/28，覆盖可见正文、核对日期、H1、canonical、语言互链及结构化数据。本地 HTTP 核对 Scoop、workflow、tools 双语页面，6/6 返回 200 并通过正文断言。
+- 本轮差异通过 `git diff --check`。全卡检查按原样接受英文 CMake 页在二次评审前已有的 CRLF 行尾，文件未改动。
+
 ### 复扫残留（归其他卡/共享组件，本卡未改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。
