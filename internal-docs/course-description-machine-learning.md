@@ -1,0 +1,101 @@
+# 机器学习、人工智能与数据科学课程简介重写
+
+2026-12-21 实施。Kandev 卡 `f53e9c63-1cd0-457b-923f-07dd60a36a9c`（C02）。基线与本地 `origin/main`、`HEAD` 起点均为 `5852ac343ad65b4770442e432fa8a147c4858d91`。任务说明 2026-12-21 04:29 已解除对 C01 的依赖，本卡按独立原子卡开发，未等待上游，也未修改其他卡片内容。
+
+本次实现提交：
+
+- 内容、指南与测试：`3b63af3c6dae728312f8947962d62ffe2b8c06af`
+- 派生数据：`3d6e302bd5f574550e0437ffe0888ee898aa29a8`
+- 分支：`feature/f53e9c63-1cd0-457b-9-p56`，目标分支 `main`。本卡单 PR、可单独回滚；合并与部署由「部署与验收」流程处理。
+
+## 交付范围
+
+仅修改 `course-content/{en,zh}/` 下的以下 12 对双语页及同路径指南、对应测试、派生数据和本说明：
+
+| 路径 | 英文正文 | 中文正文 | 本次处理 |
+| --- | --- | --- | --- |
+| `machine-learning/CS189` | 保留 #7 内容，未修改 | 重写 | 清除“没有系统上过”等旧自述；保留英文 H1、2026-12-17 核对日、12 周计划与来源；中文改用 Fall 2026 已核实内容并补齐 12 周计划 |
+| `machine-learning/CS229` | 重写 | 重写 | 对齐 Summer 2026 / Spring 2026 官网信息；保留公开主讲义与 2022 春季视频；标注 Stanford 权限与作业不公开；更新双语指南 |
+| `machine-learning/ML` | 重写 | 重写 | 按 2026-12-21 的 Coursera 三门专项课程重写；保留自动更新块、H1 与站内 CS229/CS189 链接 |
+| `advanced-machine-learning/CMU10-708` | 重写 | 重写 | 依据公开 Spring 2019 站点、讲次、作业、项目与评分政策；标注 Panopto/Piazza/Gradescope 权限 |
+| `advanced-machine-learning/CS229M` | 重写 | 重写 | 依据公开 Autumn 2021–22 页面、GitHub 笔记与 YouTube；标注 Google 文档登录限制 |
+| `advanced-machine-learning/STA4273` | 重写 | 重写 | 依据 Winter 2021 公开日程与 12 周主题；保留官方考核比例、日期与 Quercus 限制 |
+| `advanced-machine-learning/STAT8201` | 重写 | 重写 | 原 URL 核对返回 HTTP 403，改用 Internet Archive 的 Spring 2019 快照并明确标注；补齐讨论班与项目说明 |
+| `advanced-machine-learning/roadmap` | 重写 | 重写 | 保留 Yao Fu 署名、原体裁与阅读次序；清除“我”的第一人称示例；增加核对日期与指南条目 |
+| `artificial-intelligence/CS188` | 重写 | 重写 | 对齐 Fall 2026 当前版本与 Spring 2026 归档；列明 6 个 Pac-Man Project 的步骤、检查与易错点；注明 Gradescope/bCourses 权限 |
+| `artificial-intelligence/CS50` | 重写 | 重写 | 核对七周、Project 0–6 共 12 个项目；保留 @PKUFlyingPig 署名；区分免费 OpenCourseWare、edX 账号与付费证书 |
+| `artificial-intelligence/Neural Networks：Zero to Hero` | 重写 | 重写 | 依据 karpathy.ai 官方页面、YouTube 与 GitHub；核对为 8 讲约 14.5 小时；重写讲师信息与 8 周计划 |
+| `data-science/Data100` | 重写 | 重写 | 对齐 Fall 2026 日程、教学大纲与公开仓库；核对 12 次作业/项目、评分、Project A1/A2/B 与访问限制 |
+
+范围外未改动：其他目录课程、共享 FAQ 与分类指南（`src/data/category-guides.ts`）、页面模板、解析器、渲染器、标题策略、自动更新流程与 `src/data/course-videos.json`。
+
+## 逐页来源、版本与核对日
+
+除 `machine-learning/CS189` 英文按 #7 保留核对日 2026-12-17 外，其余核对日期均为 2026-12-21（UTC 记录为 2026-12-20T22:59:06Z 的提交时间，页面日期使用本地日期口径）。每页正文在元数据后单列“概述/Overview”段落，首段即为完整摘要，不含 `...` 截断。
+
+| 路径 | 一手来源与核对版本 | 受限入口 / 访问说明 | 处理与保留理由 |
+| --- | --- | --- | --- |
+| `machine-learning/CS189` | `https://eecs189.org/fa26/`、`fa26/syllabus/`、`fa26/faq/`、`fa26/resources/`、`fa26/gradproject/`；Bishop 官方书籍站；`github.com/BerkeleyML/fa26-student` | eecs189.org、Bishop 站、GitHub、YouTube 公开；Springer 代理 PDF 需 CalNet；Pensive、Ed、Askademia 与课程 Google Drive 需选课/登录 | 英文保留 #7 原样（H1、描述、核对日、12 周计划与指南均未改）；中文按同一 Fall 2026 事实独立组织，不逐句翻译 |
+| `machine-learning/CS229` | `https://cs229.stanford.edu/`（Summer 2026，Jehangir Amjad 与 Anand Avati；Spring 2026 归档为 Tengyu Ma 与 Chris Ré）；`main_notes.pdf`（2026-08-23）；Spring 2022 YouTube 播放列表 | 公开主页、主讲义 PDF、YouTube 可访问；Ed、Canvas、Google Docs/Sheets 与当前作业仅 Stanford 成员；作业/自动评测不公开 | 事实字段将编程语言由 `None` 改为 `Python (NumPy)`，并在测试中同步说明；取消旧主观推荐语 |
+| `machine-learning/ML` | `https://www.coursera.org/specializations/machine-learning-introduction`；页面列 3 门课（33/34/28 小时）、Beginner、约 2 个月每周 10 小时 | 专项页公开；视频、实验室、测验与证书在 Coursera 账号内；付费证书可选 | 保留 2026-02-21 自动更新块与网站入口；区分三门课程与原单门课 |
+| `advanced-machine-learning/CMU10-708` | `https://sailinglab.github.io/pgm-spring-2019/` 及 lectures/homework/project/logistics 子页；YouTube 播放列表 | 公开站点、笔记、PDF、YouTube 可访问；Panopto、Piazza、Gradescope 需 CMU/选课账号 | 以公开 Spring 2019 版本为准确认课程主题、评分（无考试）与 4 项项目交付物；保留历史日期限定 |
+| `advanced-machine-learning/CS229M` | `https://web.stanford.edu/class/stats214/`（Autumn 2021–22）；GitHub `tengyuma/cs229m_notes` 与 master.pdf；Fall 2021 YouTube 播放列表 | 主页、笔记、GitHub、YouTube 公开；行政 Google Doc 可能需登录；未公开作业集与评分表 | 以公开页面主题与笔记为实体；明确理论课自拟证明/推导/阅读报告产出 |
+| `advanced-machine-learning/STA4273` | `https://www.cs.toronto.edu/~cmaddis/courses/sta4273_w21/` 及 syllabus/presentation/proposal/project PDF | 页面、slides、reading、handout 与部分 Colab 公开；Zoom 同步课堂、录像、Quercus 仅选课学生 | 按 12 周官方主题与 25%/15%/60% 考核重写；保留 2021 年历史截止日期 |
+| `advanced-machine-learning/STAT8201` | 原站 `http://stat.columbia.edu/~cunningham/teaching/GR8201/` 核对返回 HTTP 403；使用 `https://web.archive.org/web/20250116194940/http://stat.columbia.edu/~cunningham/teaching/GR8201/`（Spring 2019，John P. Cunningham） | Wayback 快照公开；Piazza、Columbia Habanero/GitHub 项目材料需登录；原站当前状态明确标注 | 不虚构当前学期；按快照列主题、阅读与项目自由度；明确历史版本与权限 |
+| `advanced-machine-learning/roadmap` | 作者 [Yao Fu](https://franxyao.github.io/) 路线图；cs-self-learning 归属；所列 PRML/AoS/MLAPP/W&J 等书目 | 无受限入口 | 保留原体裁、作者署名与阅读次序（AoS 6 → PRML 10–11 → AoS 24 → PRML 13 → PRML 8 → CMU 10-708）；清除第一人称示例 |
+| `artificial-intelligence/CS188` | `https://inst.eecs.berkeley.edu/~cs188/fa26/`（Fall 2026，Emma Pierson 与 Peyrin Kao）；Spring 2026 归档、projects 页、在线教材、YouTube | 课程站点、slides、在线教材、公开 Project、YouTube 可访问；Gradescope、Ed、bCourses、答疑与考试仅选课/校内账号 | 更新旧“Spring 2026 最新”表述为 Fall 2026 当前、Spring 2026 归档；6 个 Project 分步骤/检查/易错点 |
+| `artificial-intelligence/CS50` | `https://cs50.harvard.edu/ai/`、`weeks/`、`projects/0..6/`；YouTube 官方播放列表；`/ai/2020/` 归档 | OpenCourseWare 免费；edX 账号用于提交/成绩册；验证证书付费；Harvard 学分另办 | 核对 7 周与 12 个项目（Degrees、Tic-Tac-Toe、Knights、Minesweeper、PageRank、Heredity、Crossword、Shopping、Nim、Traffic、Parser、Attention）；保留 @PKUFlyingPig 来源 |
+| `artificial-intelligence/Neural Networks：Zero to Hero` | `https://karpathy.ai/zero-to-hero.html`、YouTube 播放列表、`https://github.com/karpathy/nn-zero-to-hero`、`https://karpathy.ai/` 讲师主页 | 全部公开，无需登录或付费 | 核对 8 讲合计约 14.5 小时；更新先修要求为官方 Python/入门数学；按 8 讲重写每周计划 |
+| `data-science/Data100` | `https://ds100.org/`、`/fa26/`、`/fa26/syllabus/`、`/course-notes/`、`https://github.com/DS-100/fa26-student`、`Learning Data Science` | 站点、notes、教材、公开 GitHub、YouTube 可访问；DataHub、Pensive、PrairieLearn/PrairieTest、EdStem 与 CBTF 仅选课/校内账号 | 对齐 Fall 2026 讲师、先修、12 次作业/项目、评分、三个官方 Project 与访问限制 |
+
+## 内容与事实核对要点
+
+- **去除亲历口吻与翻译腔：** 删除 ML 页“说起吴恩达…白嫖…”“当时重装系统误删了文件，我的代码实现…”；CS229 页改为公开事实与限制说明；Roadmap 中文示例改为第三人称；CS189 中文删除“这门课我没有系统上过…”。中英文各自组织，不逐句对译，也不批量复制同一段计划。
+- **每周计划与可检查产出：** 11 门课程均包含 7–12 周计划（CS189 12 周、CS229 10 周、ML 8 周、CMU10-708 10 周、CS229M 8 周、STA4273 12 周、STAT8201 8 周、CS188 8 周、CS50 7 周、Zero to Hero 8 周、Data100 12 周），每周固定包含主题、练习和可检查产出；路线图保留原体裁，不强行套用课程周计划。
+- **项目边界：** CS188（Pac-Man 0–5）、CS50（Project 0–6）、Data100（Project A1/A2/B）、CMU10-708 与 STA4273 的官方项目均标注为官方材料并拆解步骤/阶段成果/检查/易错点；CS229、CS189、ML、CS229M、STAT8201、Zero to Hero 中无公开官方项目或官方项目受限的部分，明确标记为自拟练习/自学改编，不冒充官方作业。
+- **保留与修正事实字段：** CS229 编程语言修正为 `Python (NumPy)`，先修要求补齐官方 CS106A/B、CS109/MATH151、MATH51/CS205L 口径；CS189 中文先修同步为 MATH 53/54、COMPSCI 70；Zero to Hero 时长核对为约 14.5 小时、先修改为官方 Python 与入门数学；CS50 维持无教材不可用标记；CS188 核对项目 0 可选、项目 1–5 必做；ML 事实字段改为基础编程与高中代数先修。
+- **保留署名与链接：** CS229、CS50 的 @PKUFlyingPig 链接与说明保留；Roadmap 保留 Yao Fu 主页链接；ML 保留站内 CS229、CS189 链接；所有原路径、H1、canonical 与语言互链保持不变。
+- **CS189 专项：** 英文正文与 `course-guides.ts` 中英文-only 指南未动（`git diff` 仅显示中文页变化，英文 revision hash 与 2026-12-17 日期保持原值）；中文页不含字面串 `CS189 Berkeley`，H1 仍为 `CS189: Introduction to Machine Learning`；中文摘要回退为完整 117 字首段，SEO 标题仍为 `CS189 中文课程资料：先修要求、教材与视频`，描述与 `course.summary` 相同（117 字符，以 `。` 结尾）；中文指南仍为 `undefined`，站点地图中文 lastmod 等于中文 revision 时间 `2026-12-20T22:59:06.000Z`，未被英文指南日期带动。
+- **指南与派生文件：** 更新 `machine-learning/CS229` 双语指南（核对日 2026-12-21，描述均 ≤158 且完整）；为 `advanced-machine-learning/roadmap` 增加双语指南以替换原通用回退元数据（标题/描述/先修/步骤/易错点/版本）；未对其他路径新增指南（无必要的范围扩张）。`course-videos.json` 未改。
+
+## 测试与派生数据
+
+新增/调整的回归测试：
+
+- `tests/seo.test.ts`：对 11 门课程 × 2 语言检查 SEO 标题、描述 ≤158、句末标点、无 `.../…`、无第一人称与旧自述、Course 名称/描述一致、FAQPage 与 FAQ 数量一致、网站 sameAs、7 个以上周计划的主题/练习/可检查产出标记数量一致、核对日期、生成搜索索引摘要与页面一致且无截断/旧词；另加路线图作者链接、核对日期与阅读次序顺序断言。
+- `tests/seo-home-links.test.tsx`：对 12 路径 × 2 语言核对 `generateMetadata` 的 title/description、Open Graph、Twitter、canonical 与 en/zh/x-default 语言互链。
+- `tests/course-facts.test.tsx`：在 None/无 回归中移除 CS229（其事实已修正为 Python (NumPy)），并新增 CS229/CS50/Zero to Hero/Data100 事实与资源可用性断言。
+- 未删除既有验收断言；`tests/course-rendering.test.tsx` 对 CS189 英文 H1、章节、12 组 Topic/Practice/Checkable output 的既有断言保持通过。
+
+派生数据命令与输出：
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+`src/data/generated/catalog-routes.json` 无 diff；仅 `course-search-index.json` 与 `course-revisions.json` 中本次范围内 23 个改动文件对应条目更新（CS189 英文条目保持原值）。`en/machine-learning/CS189.md` 正文 SHA-256 与 `HEAD` 基线一致（`3a96081e13d0f73ed0ca80cf27d65aede3f696a95fea22aa784fe992153fdb5c`），其 revision hash 与 `lastModified`（2026-12-17T11:23:07.000Z）未改变。
+
+## 验证结果（2026-12-21）
+
+- `npm run test:seo`：退出码 0；`# tests 183`、`# pass 183`、`# fail 0`，`duration_ms 17973.925553`。
+- `npm run test:ui`（额外核对，无 UI 代码改动）：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1522.128784`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `npm run build`：退出码 0；`✓ Compiled successfully in 7.7s`；`✓ Generating static pages using 19 workers (445/445) in 13.4s`；构建前已检查负载（load average 1.45，可用内存 21GiB）并串行执行。
+- 派生数据核对：`catalog-routes.json` 无 diff；范围内 24 个修订条目中 23 个更新为 `lastModified: 2026-12-20T22:59:06.000Z`，CS189 英文保留 `2026-12-17T11:23:07.000Z`。
+- 静态 HTML 实际输出（`.next/server/app/{en,zh}/course/<path>.html`，12 路径 × 2 语言 = 24 页）：每页唯一 H1 与课程标题一致；`<title>` 含对应 SEO 标题并保留站点模板后缀；`meta[name=description]`、`og:title/description`、`twitter:title/description`、canonical（Zero to Hero 路径按 URL 编码为 `Neural%20Networks%EF%BC%9AZero%20to%20Hero`）一致；JSON-LD `WebPage.name/description`、`Course.name/description` 一致；FAQPage 数量与页面 FAQ 一致（路线图按无 FAQ 断言）；每页正文均含核对日期；旧例句 `I did not take this course`、`I took the version`、`没有系统上过`、`重装系统` 等在 24 页 HTML 与源代码中均为 0 命中。机器扫描的剩余命中均为以下共享/既有来源：
+  - 中文渲染页在 `## 课程资源` 后出现 `添加微信liangtangjhz免费领取互联网大厂面试资料`：来自基线 `src/lib/markdownProcessor.ts`（归属卡 R，未合入），本次 24 个 Markdown 源文件内 `liangtangjhz`/加微信/微信号均为 0 命中；未来 R 合入后该注入消失。
+  - 共享 FAQ 自动问句 `Where do I find ... assignments and labs?` 在 ML、CMU10-708、STA4273、CS50 英文页出现（`I` 为共享模板第一人称，归属卡 F，未合入），本次正文与摘要均不含第一人称。
+  - 中文共享导航/页脚包含“我的学习”“我们的其他产品”（全站公共文案，归属卡 F）。
+  - CMU10-708 英文正文中的 `Michael I. Jordan` 为作者姓名中间首字母，非第一人称；罗马数字 `I` 已从本次新增标题中移除，人工判定无其他英文第一人称命中。
+- 课程 API 与搜索：`GET /api/en/courses` 与 `GET /api/zh/courses` 返回 200、各 148 条目录，本次 12 路径在两种语言下均命中且 `description`/`summary` 无旧自述与第一人称；搜索 API 抽查：`CS189`→`machine-learning/CS189`，`CS229 机器学习`→`advanced-machine-learning/CS229M`/`machine-learning/CS229`，`Data100`→`data-science/Data100`，`CS188 人工智能`→`artificial-intelligence/CS188`，`CS50 AI`→`artificial-intelligence/CS50`，`CMU 10-708`→`advanced-machine-learning/CMU10-708`，`CS229M`→`advanced-machine-learning/CS229M`，`STA4273`→`advanced-machine-learning/STA4273`，`Zero to Hero`/`Karpathy`→`artificial-intelligence/Neural Networks：Zero to Hero`。注：不带空格的 `STAT8201` 与 `CS189 中文版` 在现有按词元包含匹配的搜索实现中不命中（搜索字段/匹配策略不在本卡范围，未改）。
+- 内部文档隔离：仅存于仓库根 `internal-docs/course-description-machine-learning.md`；`next.config.ts` 与 `wrangler.jsonc` 的公开资源采集限定 `course-content/**`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 中未检出本文件名或正文特征串；无 `/api/docs` 路由。
+- 其他责任来源（本卡未改，按范围单列）：R 的微信号注入、F 的共享 FAQ/公共文案第一人称；C01 及 C03–C12 的其余课程正文与本卡范围外页面尚未处理，按原卡安排各自合入，最终合入卡再做全站复核。
+
+## 回滚
+
+回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
