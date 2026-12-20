@@ -145,6 +145,36 @@ test('CS61B course page keeps its own title, FAQ and canonical', async () => {
   }
 })
 
+test('rewritten machine learning, AI and data science pages expose matching metadata and canonical alternates', async () => {
+  const paths = [
+    'machine-learning/CS189', 'machine-learning/CS229', 'machine-learning/ML',
+    'advanced-machine-learning/CMU10-708', 'advanced-machine-learning/CS229M', 'advanced-machine-learning/STA4273', 'advanced-machine-learning/STAT8201', 'advanced-machine-learning/roadmap',
+    'artificial-intelligence/CS188', 'artificial-intelligence/CS50', 'artificial-intelligence/Neural Networks：Zero to Hero',
+    'data-science/Data100'
+  ]
+  for (const locale of Object.keys(messages) as Locale[]) {
+    for (const coursePath of paths) {
+      const segments = coursePath.split('/')
+      const pathname = `/course/${coursePath}`
+      const metadata = await courseMetadata({ params: Promise.resolve({ locale, path: segments }) })
+      const { course, facts } = await loadCourse(locale, coursePath)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.equal(metadata.title, seo.title, `${locale} ${coursePath} title`)
+      assert.equal(metadata.description, seo.description, `${locale} ${coursePath} description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${locale} ${coursePath} og title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${locale} ${coursePath} og description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${locale} ${coursePath} twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${locale} ${coursePath} twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, pathname)), `${locale} ${coursePath} canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', pathname)),
+        zh: absoluteUrl(localizedPath('zh', pathname)),
+        'x-default': absoluteUrl(localizedPath('en', pathname))
+      }, `${locale} ${coursePath} alternates`)
+    }
+  }
+})
+
 test('core course pages use guide titles in metadata, WebPage data and related links without changing English or CS61C', async () => {
   for (const guide of coreGuides) {
     const coursePath = guide.segments.join('/')

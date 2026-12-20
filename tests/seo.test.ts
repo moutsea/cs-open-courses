@@ -5,10 +5,11 @@ import { createHash } from 'node:crypto'
 import { allowsAdminHost, canonicalRedirect } from '../src/lib/canonicalRedirect'
 import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
-import { courseSchema, courseListSchema, getCourseSeo } from '../src/lib/courseSeo'
+import { courseSchema, courseListSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
 import { loadCourse } from '../src/lib/coursePageData'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { courseGuides } from '../src/data/course-guides'
+import searchIndex from '../src/data/generated/course-search-index.json'
 import revisions from '../src/data/generated/course-revisions.json'
 import videos from '../src/data/course-videos.json'
 import sitemap from '../src/app/sitemap'
@@ -140,6 +141,76 @@ test('CS189 Berkeley English metadata improves the target page without changing 
   assert.equal(zhSeo.title, 'CS189 中文课程资料：先修要求、教材与视频')
   assert.equal(zhSeo.description, zh.course.summary)
   assert.equal(courseGuides['machine-learning/CS189'].zh, undefined)
+})
+
+test('machine learning, AI and data science rewrites keep complete metadata, facts and weekly study content', async () => {
+  const paths = [
+    'machine-learning/CS189', 'machine-learning/CS229', 'machine-learning/ML',
+    'advanced-machine-learning/CMU10-708', 'advanced-machine-learning/CS229M', 'advanced-machine-learning/STA4273', 'advanced-machine-learning/STAT8201',
+    'artificial-intelligence/CS188', 'artificial-intelligence/CS50', 'artificial-intelligence/Neural Networks：Zero to Hero',
+    'data-science/Data100'
+  ]
+  const oldSelfNarration = /I did not take|I took the version|没有系统上过|重装系统|白嫖|微信号|liangtangjhz|加微信/i
+  for (const locale of ['en', 'zh'] as const) {
+    for (const path of paths) {
+      const { course, facts, faq } = await loadCourse(locale, path)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${locale}/${path} title`)
+      assert.ok([...seo.description].length <= 158, `${locale}/${path} description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${locale}/${path} incomplete description`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${locale}/${path} truncated description`)
+      assert.doesNotMatch(seo.description, locale === 'zh' ? /我|咱|笔者|本人|亲测/ : /\b(?:I|me|my|mine|we|us|our|ours)\b/, `${locale}/${path} first person in description`)
+      assert.doesNotMatch(seo.description, oldSelfNarration, `${locale}/${path} old self-narration`)
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${locale}/${path} schema name`)
+      assert.equal(schema.description, seo.description, `${locale}/${path} schema description`)
+      assert.ok(schema.sameAs, `${locale}/${path} sameAs`)
+      assert.equal(faqSchema(faq, locale).mainEntity.length, faq.length, `${locale}/${path} FAQ schema`)
+      assert.ok(faq.length > 0, `${locale}/${path} FAQ`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${locale}/${path} website`)
+      const content = course.content
+      assert.doesNotMatch(content, oldSelfNarration, `${locale}/${path} old self-narration in body`)
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      assert.ok(weeks.length >= 7, `${locale}/${path} weekly plan count`)
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      for (const marker of markers) {
+        const count = content.split(marker).length - 1
+        assert.equal(count, weeks.length, `${locale}/${path} ${marker}`)
+      }
+      const expectedDate = path === 'machine-learning/CS189' && locale === 'en' ? '2026-12-17' : '2026-12-21'
+      assert.ok(content.includes(expectedDate), `${locale}/${path} check date ${expectedDate}`)
+      const entry = searchIndex.find(item => item.path === path)
+      assert.ok(entry, `${locale}/${path} generated search entry`)
+      const summary = locale === 'zh' ? entry.summary : entry.summaryEn
+      assert.ok(summary, `${locale}/${path} generated summary`)
+      assert.doesNotMatch(summary!, /\.\.\.|…/, `${locale}/${path} generated summary truncated`)
+      assert.doesNotMatch(summary!, locale === 'zh' ? /我|咱|笔者|本人|亲测/ : /\b(?:I|me|my|mine|we|us|our|ours)\b/, `${locale}/${path} generated summary first person`)
+      assert.doesNotMatch(summary!, oldSelfNarration, `${locale}/${path} generated summary old wording`)
+      assert.equal(summary, locale === 'zh' ? course.summary : course.summaryEn, `${locale}/${path} generated summary parity`)
+    }
+  }
+})
+
+test('advanced machine learning roadmap keeps author attribution, check date and reading order', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')
+    const seo = getCourseSeo(course, locale)
+    assert.ok([...seo.description].length <= 158)
+    assert.match(seo.description, /[.!?。！？]$/)
+    assert.doesNotMatch(seo.description, /\.\.\.|…/)
+    assert.match(course.content, /\[Yao Fu\]\(https:\/\/franxyao\.github\.io\/\)/)
+    assert.match(course.content, /2026-12-21/)
+    assert.doesNotMatch(course.content, locale === 'zh' ? /我|咱|笔者|本人|亲测/ : /\b(?:I|me|my|mine|we|us|our|ours)\b/)
+    const markers = locale === 'zh'
+      ? ['AoS 第 6 章', 'PRML 第 10、11 章', 'AoS 第 24 章', 'PRML 第 13 章', 'PRML 第 8 章', 'CMU 10-708']
+      : ['AoS Chapter 6', 'PRML Chapters 10 and 11', 'AoS Chapter 24', 'PRML Chapter 13', 'PRML Chapter 8', 'CMU 10-708']
+    let position = -1
+    for (const marker of markers) {
+      const next = course.content.indexOf(marker, position + 1)
+      assert.ok(next > position, `${locale} reading order marker: ${marker}`)
+      position = next
+    }
+  }
 })
 
 test('English-only guide dates do not bump the Chinese sitemap entry', async () => {

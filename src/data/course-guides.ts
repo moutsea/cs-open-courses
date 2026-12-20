@@ -350,24 +350,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'machine-learning/CS229': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://cs229.stanford.edu/',
     related: ['deep-learning/CS231', 'deep-learning/CS230', 'machine-learning/CS189', 'machine-learning/ML'],
     en: {
       title: 'CS229 Machine Learning Study Guide: Notes, Math & Difficulty',
-      description: 'CS229 is the Stanford graduate machine learning course, and it is the one to take when you are no longer satisfied with calling library functions. Difficulty is four stars and the estimate is around one hundred hours, but the real cost is mathematical: advanced calculus, linear algebra, and probability are assumed from the first lecture. The course develops supervised learning, generalised linear models, generative learning algorithms, kernel methods and support vector machines, learning theory, and reinforcement learning from a derivation-first perspective. There is no textbook because the course notes serve that role, and they are unusually polished and are the main reason self-study works here. Note that assignments and problem sets are not open to the public, so your practice has to come from the notes, the lecture recordings, and reimplementing the derivations. Prerequisites include Python and solid mathematics.',
-      prerequisites: 'Advanced mathematics, probability theory, and Python are the stated prerequisites, together with genuinely solid mathematical maturity: expect matrix calculus and probabilistic derivations from week one.',
-      steps: ['Read the supervised learning and generalised linear model notes with the recordings, deriving each update rule on paper before coding anything.', 'Work through the generative learning and naive Bayes notes, then compare the discriminative and generative formulations on the same dataset.', 'Study the kernels and support vector machine notes, implementing the dual and checking the KKT conditions numerically.', 'Finish with learning theory and reinforcement learning, writing a short summary of every bound you meet so the assumptions stay visible.'],
-      pitfalls: 'Because assignments are not public, it is tempting to watch the lectures only; without deriving and coding the updates yourself, the mathematical content slides off within a month.',
-      version: 'Course notes and lecture recordings are updated by offering; use the current official site and keep one year of notes together for consistency.'
+      description: 'Stanford CS229 is a graduate machine-learning course with public lecture notes and recordings but restricted problem sets; self-study needs strong math.',
+      prerequisites: 'The official prerequisites are Python/NumPy programming at CS106A/B level, probability at CS109/MATH151 level, and multivariable calculus plus linear algebra at MATH51/CS205L level; derivations move quickly.',
+      steps: ['Read the public main notes for supervised learning and derive each update rule before coding it.', 'Implement linear and logistic regression, GDA, a small kernel model, and a NumPy MLP, checking every gradient numerically.', 'Study generalization, regularization, EM, PCA and ICA, then read the diffusion, foundation-model, and LLM chapters with written assumption summaries.', 'Finish with reinforcement learning and a reproducible self-study project; current problem sets are restricted, so verify every derivation and experiment independently.'],
+      pitfalls: 'Problem sets and current course documents are restricted to Stanford affiliates; watching recordings without deriving and coding leaves the mathematics fragile. Keep one offering’s notes and videos together and do not present self-designed exercises as official assignments.',
+      version: 'Checked 2026-12-21. The Summer 2026 site lists Jehangir Amjad and Anand Avati; the Spring 2026 archive lists Tengyu Ma and Chris Ré. The public main notes (Tengyu Ma and Andrew Ng, updated 2026-08-23) and Spring 2022 YouTube recordings are open; Canvas, Ed, and Google Docs links require Stanford login.'
     },
     zh: {
       title: 'CS229 机器学习中文资料：讲义、数学要求与难度',
-      description: 'CS229 中文学习资料：斯坦福研究生机器学习课，从监督学习、GLM 推到核方法、学习理论与强化学习，四星难度约 100 小时。无教材、课程 notes 极佳、作业不公开，附数学先修与自学路线。',
-      prerequisites: '先修要求是高等数学、概率论与 Python，并且需要相当扎实的数学功底：第一周就要面对矩阵求导与概率推导。',
-      steps: ['配合视频读监督学习与广义线性模型的 notes，先在纸上推完每个更新公式再写代码。', '读生成式学习与朴素贝叶斯部分，在同一份数据上对比判别式与生成式两种建模方式。', '学核方法与支持向量机时自己实现对偶形式，并用数值方法验证 KKT 条件。', '最后处理学习理论与强化学习，为遇到的每个界写一段小结，把前提假设显式记下来。'],
-      pitfalls: '因为作业不公开，很容易只把视频看完；不亲手推导并实现更新公式，这些数学内容一个月内就会忘干净。',
-      version: '讲义与视频会随学期更新，请以官网当前版本为准，并把同一年的 notes 放在一起使用。'
+      description: '斯坦福 CS229 研究生机器学习课程：公开讲义与视频可自学，当前作业与课程文档仅对斯坦福成员开放，自学期需扎实数学基础。',
+      prerequisites: '官方先修要求相当于 CS106A/B 的 Python/NumPy 编程、CS109/MATH151 的概率论，以及 MATH51/CS205L 的多元微积分和线性代数；课程推导节奏较快。',
+      steps: ['先读公开主讲义中的监督学习部分，把每个更新公式在纸上推完再写代码。', '用 NumPy 实现线性/逻辑回归、高斯判别分析、一个小型核模型与 MLP，并为每个梯度做数值检查。', '继续学习泛化、正则化、EM、PCA 与 ICA，再阅读扩散模型、基础模型和大语言模型章节，写下每章的假设清单。', '最后学习强化学习并完成可复现的自拟项目；当前作业不公开，推导与实验需要自行核对。'],
+      pitfalls: '作业与当前课程文档仅对斯坦福成员开放，只看视频而不推导、不写代码，数学内容很难真正掌握。请把同一学期的讲义与视频配套使用，也不要把自拟练习当成官方作业。',
+      version: '2026-12-21 核对：2026 年夏季页面列出 Jehangir Amjad 与 Anand Avati，2026 年春季归档页列出滕宇与 Chris Ré。公开主讲义（Tengyu Ma、Andrew Ng，2026-08-23 更新）与 2022 年春季 YouTube 视频可访问；Canvas、Ed 与 Google Docs 链接需要斯坦福登录。'
+    }
+  },
+  'advanced-machine-learning/roadmap': {
+    updatedAt: '2026-12-21',
+    source: 'https://franxyao.github.io/',
+    related: ['advanced-machine-learning/CMU10-708', 'advanced-machine-learning/CS229M', 'advanced-machine-learning/STA4273', 'advanced-machine-learning/STAT8201'],
+    en: {
+      title: 'Advanced Machine Learning Roadmap: Bayesian Reading Path',
+      description: 'A research-oriented reading roadmap for probabilistic machine learning, arranged by Yao Fu around Bayesian textbooks, inference, and graphical models.',
+      prerequisites: 'The path assumes prior coursework in machine learning, NLP, computer vision, or reinforcement learning, plus comfort with probability and linear algebra; it is aimed at readers preparing for research-level reading.',
+      steps: ['Keep a reading log that records each chapter, definition, and open question.', 'Use contrastive reading: place two treatments of the same topic side by side and compare assumptions, notation, and conclusions.', 'Cross-check textbook derivations against papers and the CMU 10-708 graphical-models materials.', 'Move to advanced topics only after exact inference, MCMC, and variational inference feel familiar.'],
+      pitfalls: 'Reading only summaries or skipping the probability prerequisites makes later variational and MCMC chapters opaque; the roadmap is one Bayesian-oriented order, not the only valid path.',
+      version: 'Checked 2026-12-21. The reading order and attribution follow Yao Fu’s roadmap as carried in cs-self-learning; book references were kept in their original sequence.'
+    },
+    zh: {
+      title: '机器学习进阶路线图：贝叶斯与概率方法阅读顺序',
+      description: '面向科研阅读的机器学习进阶路线：按 Yao Fu 的推荐顺序整理贝叶斯教材、推断与图模型书籍，保留作者署名与对比阅读方法。',
+      prerequisites: '读者应已学习机器学习、NLP、计算机视觉或强化学习基础，并具备概率论与线性代数基础；本路线面向准备进入研究级阅读的学习者。',
+      steps: ['建立阅读日志，记录每章的定义、推导与未解决问题。', '采用对比阅读：把两本书对同一主题的论述并排比较假设、记号与结论。', '把教材推导与论文及 CMU 10-708 概率图模型材料相互核对。', '在精确推断、MCMC 与变分推断熟练后，再进入更进阶的主题。'],
+      pitfalls: '只看摘要或跳过概率基础会让后续变分推断与 MCMC 章节难以理解；这条路线只是贝叶斯方向的一种推荐顺序，不是唯一有效路径。',
+      version: '2026-12-21 核对：阅读次序与作者归属沿用 cs-self-learning 收录的 Yao Fu 路线图，书目顺序保持原样。'
     }
   },
   'operating-systems/CS162': {
