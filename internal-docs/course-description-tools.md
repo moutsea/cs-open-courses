@@ -40,7 +40,7 @@
 | `essential-tools/Vim` | 以模态编辑、键盘效率与插件生态重写，去除“我认为/我花了几周/相信我”；补充 `vimtutor`、`:help`、`:q!` 与最小配置避坑。 | 保留 Missing Semester、vim-galore 中文版、`vimtutor`、`.vimrc`、Learn Vim Script、PowerToys/AutoHotkey/Karabiner-Elements/xremap 与全部键位链接（Linux 原 jianshu 链接保留）；核对 `xremap` 返回 200。 |
 | `essential-tools/information-retrieval` | 全文按实用检索主题重写：文档优先、搜索引擎三阶段、英文检索、关键词提炼/替换、高级语法、GitHub 搜索、百度定位、代码搜索与安全/版本核对检查点；删除“我的理解”“我会…”等自述。 | 保留全部外部来源链接、v1 GitHub 查询示例语义、原小节标题锚点与脚注；修正 ZH 脚注命名为 `[^1]`（原 `[^ 1]` 不解析）；EN `stars(fork)` 语法改为有效的 `stars:>100`/`fork:>=10` 并标明 `size` 单位为 KB；补充 `Search Habits` 小节以隔离 EN 概述摘要，ZH 新增 `简介` 并保留 `前言` 锚点。 |
 | `essential-tools/thesis` | 改写为三步 Word 论文排版流程，去除 2022 年个人毕业叙事与“学术垃圾”口吻；补格式清单、分节页码、交叉引用与最终 PDF 检查点。 | 保留北大论文格式要求 PDF、Word 模板、B 站半小时教程；EN 标题从 `Why I Wrote This Tutorial` 改为 `Why This Guide Exists` 以清除第一人称；ZH 保留 `为什么写这份教程`；模板免责声明改为中性说明。 |
-| `essential-tools/tools` | 全清单描述改为客观功能说明：去掉“女神向你挥手”、求 star、手把手教程口吻，改掉含第一人称的产品名 `MSDN, I Tell You`/`MSDN,我告诉你` 为“MSDN 系统镜像站/Windows image archive”；统一提示站点可用性与版权/许可核对；EN 补 `sqlable` 与 ZH 对齐。 | 保留原全部 177 个 URL 并新增同一 `sqlable.com` 链接；核对：多数站点 2xx，`z-epub.com` 返回 404，`sci-hub.se`/`libgen.is`/`z-library.rs`/`alinecode.com`/`utorrent.com`/`sustech-application.com` 等在本环境超时或连接失败，部分站点（知乎、StackOverflow、os-wiki 等）返回 403 反爬；清单说明已提示可用性变化，未删除原有来源。 |
+| `essential-tools/tools` | 全清单描述改为客观功能说明：去掉“女神向你挥手”、求 star、手把手教程口吻，改掉含第一人称的产品名 `MSDN, I Tell You`/`MSDN,我告诉你` 为“MSDN 系统镜像站/Windows image archive”；统一提示站点可用性与版权/许可核对；EN 补 `sqlable` 与 ZH 对齐。 | 保留原清单全部 URL，并为英文页补齐与中文页一致的 `sqlable.com`；逐页 URL 对比保留完整基线 URL（原 178 个去重 URL 中含 1 个因 EN workflow 换行断裂的 `https://cdn.sspai.com/2022/10`，已修正为完整图片地址）；核对：多数站点 2xx，`z-epub.com` 返回 404，`sci-hub.se`/`libgen.is`/`z-library.rs`/`alinecode.com`/`utorrent.com`/`sustech-application.com` 等在本环境超时或连接失败，部分站点（知乎、StackOverflow、os-wiki 等）返回 403 反爬；清单说明已提示可用性变化，未删除原有来源。 |
 | `essential-tools/vpn` | 保留 H1 与外部链接，改写为第三方登录入口索引及可用性/合规声明，删除“与本人毫无关系”的戏谑自述。 | 保留 `https://wallesspku.space/`（301 到登录页）；新增 `Link`/`链接` 小节存放链接与说明，职责边界写清“本站不托管也不维护”。 |
 | `essential-tools/workflow` | 保留 @HardwayLinka 署名与原有章节锚点，重写为第三人称的方法论：信息源层级（源代码>官方文档>英文书>英文博客>中文博客）、Obsidian 选择理由、格式转换、Cubox/RSS、Quicker+Saladict、Language Reactor、Media Extended、Annotator、Anki；删除笔记本型号、个人习惯等亲历细节；补资源核对与可用性说明。 | 保留全部 15 张原图（EN 损坏跨行 URL 已修复；ZH 图片 200，EN `cdn.sspai.com` 本环境 TLS 失败仅记录）、sspai/juejin 延伸阅读链接与所有 H2/H3 锚点；新增 `Description`/`Overview`（ZH `简介`/`概述`）以提供完整摘要。 |
 
@@ -48,7 +48,7 @@
 
 - 逐篇扫描中英文公开正文、页面文字、Description/简介摘要、`getCourseSeo`、`Course`/`WebPage` 结构化数据、OG/Twitter 元数据、搜索索引与 `/api/{locale}/courses` 目录输出，确认英文第一人称（I/me/my/mine/we/us/our 等）、中文第一人称（我/咱/笔者/本人/亲测）、旧自述句（如 `I took the version`、`as I understand`、`Why I Wrote`、`我的理解`、`我的学院`、`我当时`）及微信号/加微信/公众号/liangtangjhz 引流均零命中。
 - 人工排除的误报：`en-us` 等 URL 片段、代码标识符、`build-your-own-x`/`Write a Git from scratch` 等产品/项目名（后者链接文字已改为第三人称，URL 不变）；`Modern Vim: Craft Your Development Environment...` 为原书书名；中文“迷你”不再使用（改为“小型 Docker 运行时”）。
-- 原外部链接逐页做 URL 集合对比，除 EN workflow 损坏的跨行图片地址（修复为同一路径）外无遗漏；内部链接 `Emacs -> Vim` 继续由 `tests/course-links.test.ts` 覆盖。
+- 原外部链接逐页做 URL 集合对比：基线去重 178 个 URL 中仅 EN workflow 的跨行断裂地址 `https://cdn.sspai.com/2022/10` 被合并修复为 `https://cdn.sspai.com/2022/10/11/07e97f372850054958d4961a3787a93f.png`，其余完整基线 URL 全部保留；新增 `https://github.com/ScoopInstaller/Java`（Scoop Java 8 问答来源）及英文 tools 的 `sqlable.com`（与中文页对齐）。内部链接 `Emacs -> Vim` 继续由 `tests/course-links.test.ts` 覆盖。
 - 回归测试加入 `tests/seo.test.ts`：覆盖 14 对文章的 H1、可见正文、描述摘要与元数据/结构化数据、canonical 与语言互链、搜索索引与目录输出、核对日期及禁用自述/引流扫描。
 
 ## 派生数据流程
@@ -63,4 +63,21 @@
 
 ## 验证记录
 
-待本卡完成测试、类型检查、lint、构建与公开产物核验后补记实际 base/head SHA、命令输出与复扫结果。
+验证日期：2026-12-21。基线 base：`5852ac343ad65b4770442e432fa8a147c4858d91`。验证对应的功能提交：正文/测试/说明 `a0b354e6e1d106372fd95fdbcd99ef6cb8f5f886`，派生数据 `840a8356b19237de1ae0fdb00c096429203cce72`；最终 head 见 PR 记录（本文件的结果补记提交在其后）。
+
+- `npm run test:seo`：`# tests 180`、`# pass 180`、`# fail 0`（含本卡新增 `tests/seo.test.ts` 用例）。
+- `npm run test:ui`：`# tests 30`、`# pass 30`、`# fail 0`。
+- `npm run test:gaps`：`# tests 124`、`# pass 124`、`# fail 0`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `npm run build`：退出码 0，生成 28 条 essential-tools 课程静态页与中英文分类页；构建后 `git status` 干净（`build` 内的 `data:generate` 未产生额外变更）。
+- 派生数据核对：`course-revisions.json` 仅 28 个 essential-tools 文件键变化，`lastModified` 来自正文提交时间 `2026-12-20T21:22:40.000Z`（即本地 2026-12-21）；`course-search-index.json` 仅 14 个 essential-tools 条目变化（摘要由空变为新概述，描述同步更新）；`catalog-routes.json` 与生成前逐字节一致。
+- 构建 HTML 逐页核验（28 页，`CHECKED=28 FAILURES=0`）：每页 `<title>`、meta description、OG/Twitter description、canonical、3 个语言互链、唯一 H1、JSON-LD `WebPage.name/description/url`、`Course.name/description/url` 相互一致；article 可见正文无第一人称/旧自述/微信号/引流。`next start -p 3100` 实际 HTTP 请求：`/course/essential-tools/{information-retrieval,Scoop,vpn}` 与中文对应页均 200；`/zh/courses/essential-tools` 200；`/api/{en,zh}/courses` 200 且 essential-tools 各 14 条、描述与摘要均通过扫描；`/api/search?q=information%20retrieval&locale={en,zh}` 200 返回本卡更新后的条目。
+- 内部文档隔离：`public/`、`course-content/`、`.next/server/`、`.next/static/` 未检出 `course-description-tools.md` 文件名或正文内容；构建路由表无 `/api/docs`；文档仅位于根目录 `internal-docs/`。
+
+### 复扫残留（归其他卡/共享组件，本卡未改）
+
+- **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。
+- **F 卡/共享组件**：页面完整 HTML 中仍有共享组件的“My learning/我的学习”（`CourseLearningActions.tsx`）和“我们的其他产品”（`Footer.tsx`）以及共享 FAQ/分类文案；这些位于文章正文与元数据之外，本卡未改。`WeChatAI` 为产品名误报，人工排除。
+- **C01–C11 课程正文**：其余目录仍有第一人称候选（剔除代码块/URL 后 en 38 个文件 115 处、zh 37 个文件 104 处）及旧句（`en/data-structures-algorithms/CS61B.md` 的 `I took the version`；`zh/mathematics-basics/MITLA.md` 的“我当时”；`zh/programming-introduction/DeCal.md`、`zh/programming-introduction/cpp/CS106B_CS106X.md`、`zh/deep-learning/EECS498-007.md` 的“我推荐”）。对应卡负责逐语种原创重写与复核；本卡仅登记，未触碰这些文件。
+- 目录/搜索/API 输出中仅包含本卡 essential-tools 的新摘要；其他课程的旧摘要随各自卡片更新，本卡未覆盖或手改。
