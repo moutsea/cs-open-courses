@@ -1,32 +1,41 @@
 # LaTeX
 
+## Description
+
+LaTeX is a TeX-based document preparation system for structured technical writing, with consistent typesetting for papers, reports, and notes.
+
 ## Why Learn LaTeX
 
-If you need to write academic papers, please skip directly to the next section, as learning LaTeX is not just a choice but a necessity.
+LaTeX is a document preparation system built on Donald Knuth's TeX typesetting engine. Leslie Lamport created LaTeX so authors can describe structure—sections, equations, figures, citations, and cross-references—while LaTeX applies consistent layout rules. For academic papers, course reports, and long documents, this separation makes the source easier to maintain and produces professional-looking output without manual formatting.
 
-LaTeX is a typesetting system based on TeX, developed by Turing Award winner Lamport, while TeX was originally developed by Knuth, both of whom are giants in the field of computer science. Of course, the developers' prowess is not the reason we learn LaTeX. The biggest difference between LaTeX and the commonly used WYSIWYG (What You See Is What You Get) Word documents is that in LaTeX, users only need to focus on the content of the writing, leaving the typesetting entirely to the software. This allows people without any typesetting experience to produce papers or articles with highly professional formatting.
-
-Berkeley computer science professor Christos Papadimitriou once jokingly said:
-
-> Every time I read a LaTeX document, I think, wow, this must be correct!
+Word processors remain convenient when an institution requires a specific Word template or reviewers annotate Word files, but LaTeX is widely used for papers, theses, and course notes in computer science and mathematics.
 
 ## How to Learn LaTeX
 
-The recommended learning path is as follows:
+A practical learning path:
 
-- Setting up the LaTeX environment can be a headache. If you encounter problems with configuring LaTeX locally, consider using [Overleaf], an online LaTeX editor. The site not only offers a variety of LaTeX templates to choose from but also eliminates the difficulty of environment setup.
-- Read the following three tutorials: [Part-1], [Part-2], [Part-3].
-- The best way to learn LaTeX is, of course, by writing papers. However, starting with a math class and using LaTeX for homework is also a good choice.
+- Environment setup can be the main obstacle. If local installation is difficult, start with [Overleaf], an online LaTeX editor with templates and no local setup. For local installations, the [installation guide](https://github.com/OsbertWang/install-latex-guide-zh-cn) and the [TeX Live guide](https://www.tug.org/texlive/doc/texlive-zh-cn/texlive-zh-cn.pdf) cover common platforms.
+- Read the three-part introduction: [Part-1], [Part-2], [Part-3].
+- The best practice is writing a real paper or problem set. Beginners can start with a short math assignment and compile it to PDF.
+
+Additional references:
+
+- [The (Not So) Short Introduction to LaTeX2ε](https://mirrors.ctan.org/info/lshort/chinese/lshort-zh-cn.pdf) ([GitHub](https://github.com/CTeX-org/lshort-zh-cn)), translated by the CTEX team, is a concise reference for Chinese and English documents.
+- Liu Haiyang's *LaTeX 入门* works as a reference book; consult specific chapters as needed and skip the CTEX suite section if it is not relevant.
+- [Modern LaTeX Introduction Seminar](https://github.com/stone-zeng/latex-talk).
+- [A Very Short LaTeX Introduction](https://liam.page/2014/09/08/latex-introduction/).
+
+Computer scientist Christos Papadimitriou's joke captures a common impression: a well-formatted LaTeX document looks correct at a glance.
+
+Practical checkpoints and pitfalls:
+
+- Compile a minimal document containing a section, equation, figure, citation, and cross-reference; resolve undefined references by rerunning the appropriate LaTeX/BibTeX commands (or latexmk).
+- Keep source files and bibliography in version control. For Chinese text, use an engine and font setup supported by the chosen template rather than mixing incompatible templates.
+- Compilation errors are often followed by cascading messages; read the first error in the log file before checking later output.
 
 [Overleaf]: https://www.overleaf.com
 [Part-1]: https://www.overleaf.com/latex/learn/free-online-introduction-to-latex-part-1
 [Part-2]: https://www.overleaf.com/latex/learn/free-online-introduction-to-latex-part-2
 [Part-3]: https://www.overleaf.com/latex/learn/free-online-introduction-to-latex-part-3
 
-Other recommended introductory materials include:
-
-- A brief guide to installing LaTeX [[GitHub](https://github.com/OsbertWang/install-latex-guide-zh-cn)] or the TEX Live Guide (texlive-zh-cn) [[PDF](https://www.tug.org/texlive/doc/texlive-zh-cn/texlive-zh-cn.pdf)] can help you with installation and environment setup.
-- A (not so) brief introduction to LaTeX2ε (lshort-zh-cn) [[PDF](https://mirrors.ctan.org/info/lshort/chinese/lshort-zh-cn.pdf)] [[GitHub](https://github.com/CTeX-org/lshort-zh-cn)], translated by the CTEX development team, helps you get started quickly and accurately. It's recommended to read it thoroughly.
-- Liu Haiyang's "Introduction to LaTeX" can be used as a reference book, to be consulted when you have specific questions. Skip the section on CTEX suite.
-- [Modern LaTeX Introduction Seminar](https://github.com/stone-zeng/latex-talk)
-- [A Very Short LaTeX Introduction Document](https://liam.page/2014/09/08/latex-introduction/)
+*Resource check: 2026-12-21*

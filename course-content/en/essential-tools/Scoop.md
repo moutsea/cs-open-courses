@@ -1,10 +1,12 @@
 # Scoop
 
+## Description
+
+Scoop is a command-line package manager for Windows that installs portable applications and dependencies into a user-owned directory.
+
 ## Why Use Scoop
 
-Setting up a development environment in Windows has always been a complex and challenging task. The lack of a unified standard means that the installation methods for different development environments vary greatly, resulting in unnecessary time costs. Scoop helps you uniformly install and manage common development software, eliminating the need for manual downloads, installations, and environment variable configurations.
-
-For example, to install Python and Node.js, you just need to execute:
+Windows software often ships with installers that modify the registry, require UAC prompts, and add entries to `PATH`. [Scoop](https://github.com/ScoopInstaller/Scoop) is a command-line package manager that installs portable applications into a user-owned directory, resolves dependencies, and manages shims for commands. Tools such as Python and Node.js can be installed and updated from manifests instead of manual downloads:
 
 ```powershell
 scoop install python
@@ -13,38 +15,40 @@ scoop install nodejs
 
 ## Installing Scoop
 
-Scoop requires Windows 10 version 1809 or later and PowerShell 5.1 or later. Check the official [installation prerequisites](https://github.com/ScoopInstaller/Install#prerequisites) before installing.
+Scoop requires PowerShell 5.1 or later (Windows PowerShell or current PowerShell), with the PowerShell language mode set to `FullLanguage` and an execution policy such as `RemoteSigned`. Windows 10 and Windows Server 2016 or newer include a suitable Windows PowerShell; older supported systems can install Windows Management Framework 5.1. Check the official [installation prerequisites](https://github.com/ScoopInstaller/Install#prerequisites) before installing.
 
-> Many students have encountered issues due to setting up Windows user accounts with Chinese usernames, leading to user directories also being named in Chinese. Installing software via Scoop into user directories in such cases may cause some software to execute incorrectly. Therefore, it is recommended to install in a custom directory. For other installation methods, please refer to: [ScoopInstaller/Install](https://github.com/ScoopInstaller/Install)
+> If the Windows user profile has a non-ASCII or space-containing path, tools installed under the default user directory may fail. Installing Scoop to an ASCII custom directory such as `C:\Scoop` avoids many path-related issues. See [ScoopInstaller/Install](https://github.com/ScoopInstaller/Install) for other options.
 
 ```powershell
-# Set PowerShell execution policy
+# Allow local scripts for the current user
 Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-# Download the installation script
+# Download the installer
 irm get.scoop.sh -outfile 'install.ps1'
-# Run the installation, use --ScoopDir parameter to specify Scoop installation path
+# Install to a custom directory with -ScoopDir
 .\install.ps1 -ScoopDir 'C:\Scoop'
 ```
 
 ## Using Scoop
 
-Scoop's official documentation is very user-friendly for beginners. Instead of elaborating here, it is recommended to read the [official documentation](https://github.com/ScoopInstaller/Scoop) or the [Quick Start guide](https://github.com/ScoopInstaller/Scoop/wiki/Quick-Start).
+The [official documentation](https://github.com/ScoopInstaller/Scoop) and [Quick Start guide](https://github.com/ScoopInstaller/Scoop/wiki/Quick-Start) describe daily commands. A useful first check is to confirm `scoop --version` works, install a simple package, and inspect its manifest under the bucket directory; `scoop checkup` reports common environment problems.
 
 ## Q&A
 
 ### Can Scoop Configure Mirror Sources?
 
-The Scoop community only maintains installation configurations, and all software is downloaded from the official download links provided by the software's creators. Therefore, mirror sources are not provided. If downloads fail repeatedly, check your network connection and proxy settings before retrying.
+No. Scoop community buckets are manifests that describe how to install software; downloads come from the upstream URLs specified in each manifest, so the project does not maintain a central mirror. If downloads fail, check the network connection, proxy settings, and whether the manifest URL is still reachable before retrying.
 
-### Why Can't I Find Java 8?
+### Why is Java 8 Unavailable?
 
-For the same reasons mentioned above, the official download links for Java 8 are no longer provided. It is recommended to use [ojdkbuild8](https://github.com/ScoopInstaller/Java/blob/master/bucket/ojdkbuild8.json) as a substitute.
+Upstream Java 8 downloads are no longer offered from the previous source. The [ojdkbuild8 manifest](https://github.com/ScoopInstaller/Java/blob/master/bucket/ojdkbuild8.json) in the Java bucket provides an alternative build based on an earlier release; check its maintenance status before using it for new projects.
 
-### How Do I Install Python 2?
+### How to Install Python 2?
 
-For software that is outdated and no longer in use, the Scoop community removes it from [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) and adds it to [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions). If you need such software, you need to manually add the bucket:
+Outdated software is moved from [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) to [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions). Add the versions bucket and install the specific version:
 
 ```powershell
 scoop bucket add versions
 scoop install python27
 ```
+
+*Resource check: 2026-12-21*

@@ -1,20 +1,30 @@
-# Git 
+# Git
 
-## Why Git 
+## Description
 
-Git is a distributed version control system. The father of Linux, Linus Torvalds developed Git to maintain the version control of Linux, replacing the centralized version control tools which were difficult and costly to use. 
+Git is a distributed version control system for source history, branches, and collaboration; learn its data model before advanced commands.
 
-The design of Git is very elegant, but beginners usually find it very difficult to use without understanding its internal logic. It is very easy to mess up the version history if misusing the commands. 
+## Why Git
 
-Git is a powerful tool and when you finally master it, you will find all the effort paid off. 
+Git is a distributed version control system created by Linus Torvalds in 2005 to manage the Linux kernel source code. Unlike centralized systems, every clone includes the full history, so commits, branches, and merges can be done locally and synchronized later.
 
-## How to learn Git 
+Git's data model is compact and well designed, but commands that rewrite or discard history can lose work when used without understanding them. Novice users benefit from learning how commits, branches, the index, and the working tree relate before relying on graphical clients or advanced commands.
 
-Different from Vim, I don't suggest beginners use Git rashly without fully understanding it, because its inner logic can not be acquainted by practicing. Here is my recommended learning path: 
+## How to learn Git
 
-1. Read this [Git tutorial](https://missing.csail.mit.edu/2020/version-control/) in English, or you can watch this [Git tutorial (by 尚硅谷)](https://www.bilibili.com/video/BV1vy4y1s7k6) in Chinese. 
-2. Read Chap1 - Chap5 of this open source book [Pro Git](https://git-scm.com/book/en/v2). Yes, to learn Git, you need to read a book.
-3. [Learn Git Branching](https://learngitbranching.js.org/) is an interactive Git learning website that can help you quickly get started with using Git.
-4. Now that you have understood its principles and most of its usages, it's time to consolidate those commands by practicing. How to use Git properly is a kind of philosophy. I recommend reading this blog [How to Write a Git Commit Message](https://chris.beams.io/git-commit).
-5. You are now in love with Git and are not content with only using it, you want to build a Git by yourself! Great, that's exactly what I was thinking. [This tutorial](https://wyag.thb.lt/) will satisfy you! 
-6. What? Building your own Git is not enough?  Seems that you are also passionate about reinventing the wheels. These two GitHub projects, [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) and [project-based-learning](https://github.com/practical-tutorials/project-based-learning), collected many wheel-reinventing tutorials, e.g., text editor, virtual machine, docker, TCP and so on.
+A suggested order:
+
+1. Read the [Missing Semester version control lecture](https://missing.csail.mit.edu/2020/version-control/) or watch the [尚硅谷 Git video course](https://www.bilibili.com/video/BV1vy4y1s7k6) for a Chinese walkthrough.
+2. Read chapters 1–5 of the open-source book [Pro Git](https://git-scm.com/book/en/v2).
+3. Practice branching and merging interactively with [Learn Git Branching](https://learngitbranching.js.org/).
+4. After understanding the basics, practice in real repositories and read [How to Write a Git Commit Message](https://chris.beams.io/git-commit) for commit hygiene.
+5. To learn the internals, implement a small Git with [Write a Git from scratch](https://wyag.thb.lt/).
+6. For further from-scratch projects (editors, virtual machines, containers, TCP, and more), see [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) and [project-based-learning](https://github.com/practical-tutorials/project-based-learning).
+
+Practical checkpoints and pitfalls:
+
+- Practice in a scratch repository: stage a file, commit, create and switch branches, merge, and inspect history with `git log --oneline --graph`.
+- Before running commands such as `reset --hard`, `clean -fd`, or `push --force`, check `git status` and make sure a backup branch or remote copy exists.
+- New learners should avoid starting with complex rebases; understand the working tree, staging area, and repository first.
+
+*Resource check: 2026-12-21*
