@@ -67,7 +67,7 @@ Obsidian's PDF support and native Markdown then allow notes and cross-references
 
 ### Managing Information Sources
 
-File resources such as PDFs can be kept locally or in cloud storage. Web resources can be filed in browser bookmarks or clipped into Markdown notes, but browser bookmarks are inconvenient on mobile. Cubox provides cross-platform web bookmarking from a phone. Its free plan limits bookmarks to 100, which also encourages processing saved pages before the list grows too long.
+File resources such as PDFs can be kept locally or in cloud storage. Web resources can be filed in browser bookmarks or clipped into Markdown notes, but browser bookmarks are inconvenient on mobile. Cubox provides cross-platform web bookmarking from a phone. The [official Cubox pricing page](https://cubox.cc/pricing/) lists the free plan's library limit. Reviewing saved pages regularly keeps the reading list manageable.
 
 ![](https://cdn.sspai.com/2022/10/11/ad7ebfcb4619f64a41d328b88e0e3a12.png)
 

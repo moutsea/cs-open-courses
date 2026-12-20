@@ -79,6 +79,8 @@
 
 - Scoop 中文页的说明和代码注释统一使用 `-ScoopDir`，与原安装命令一致。将 [官方安装脚本](https://raw.githubusercontent.com/ScoopInstaller/Install/master/install.ps1) 的参数声明复制到隔离脚本，仅打印绑定结果。PowerShell 7.4.20 下，双横线把 `--ScoopDir` 绑定给 `ScoopDir`、把 `C:\Scoop` 绑定给 `ScoopGlobalDir`。单横线把 `C:\Scoop` 绑定给 `ScoopDir`，且未设置全局目录。中文渲染用例修前 0/1、修后 1/1，双语代码块保真用例也通过。
 
+- workflow 双语页移除 Cubox 的固定容量数字，改链 [中文定价页](https://cubox.pro/pricing/) 和 [英文定价页](https://cubox.cc/pricing/)，并保留定期处理收藏的建议。核对时两页均列出免费容量为 200 条。渲染用例的两个语言分支修前均因 100 条失败，修后均通过，并验证各自的官方链接。
+
 ### 复扫残留（归其他卡/共享组件，本卡未改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。

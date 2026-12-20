@@ -175,6 +175,20 @@ test('the Chinese Scoop tutorial uses the installer parameter in its prose and c
   assert.match(install ?? '', /# 执行安装，-ScoopDir 指定 Scoop 安装路径\n\.\\install\.ps1 -ScoopDir 'C:\\Scoop'/)
 })
 
+test('both workflow articles link to the official Cubox free-plan limits', async t => {
+  const coursePath = 'essential-tools/workflow'
+  for (const [locale, pricing] of [['zh', 'https://cubox.pro/pricing/'], ['en', 'https://cubox.cc/pricing/']] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const paragraph = elements(document, 'p').find(node => textContent(node).includes('Cubox'))
+      assert.ok(paragraph)
+      assert.doesNotMatch(textContent(paragraph), /\b100\b/)
+      assert.ok(elements(paragraph, 'a').some(link => link.properties.href === pricing), pricing)
+    })
+  }
+})
+
 test('safe attributes with spaces, quotes and greater-than signs remain intact', () => {
   const document = parser.parse(sanitizeMarkdownHTML('<p><a href="https://example.org/?a=1&amp;b=2" title="A &quot;quoted&quot; title > example">Resource</a><img src="/image.png" alt="An image description" width="300" height="200" /></p>'))
   const link = elements(document, 'a')[0]
