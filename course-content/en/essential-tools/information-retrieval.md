@@ -65,7 +65,7 @@ GitHub provides an [Advanced Search page](https://github.com/search/advanced) an
 * `in:name <keywords>`: match repository names.
 * `in:description <keywords>`: match repository descriptions.
 * `in:readme <keywords>`: match README content.
-* `stars:>100 <keywords>` or `fork:>=10 <keywords>`: filter by star or fork count.
+* `stars:>100 <keywords>` or `forks:>=10 <keywords>`: filter by star or fork count.
 * `stars:10..20 <keywords>`: filter by a range.
 * `size:>=5000 <keywords>`: repositories at least the given size in kilobytes.
 * `pushed:>2019-11-15 <keywords>` or `created:>2019-11-15 <keywords>`: filter by update or creation date.

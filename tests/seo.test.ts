@@ -363,6 +363,17 @@ test('essential-tools Git explains how to preserve local work before cleaning', 
   }
 })
 
+test('essential-tools information retrieval uses the GitHub fork-count qualifier', async () => {
+  for (const [locale, keywords] of [['en', 'keywords'], ['zh', '关键词']] as const) {
+    const markdown = await readFile(`course-content/${locale}/essential-tools/information-retrieval.md`, 'utf8')
+    assert.ok(markdown.includes(`\`forks:>=10 <${keywords}>\``), locale)
+    assert.doesNotMatch(markdown, /`fork:>=10\b/, locale)
+  }
+  const verification = await readFile('internal-docs/course-description-tools.md', 'utf8')
+  assert.match(verification, /`forks:>=10`/)
+  assert.doesNotMatch(verification, /`fork:>=10`/)
+})
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
