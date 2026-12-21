@@ -883,3 +883,13 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 CS106L preserves the activity count in each official source (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106L'] }) }))
+    const activity = courseSection(document, /^(In-Class Activities|课堂活动)/).textContent ?? ''
+    assert.match(activity, locale === 'zh' ? /政策.*第 2 周.*14.*课表.*第 1 周.*第 2 至 8 周.*13/ : /policy.*14.*Week 2.*schedule.*Week 1.*13.*Weeks 2–8/i)
+    assert.doesNotMatch(activity, /counting the Week 1.*graded total|把第 1 周的练习算入计分活动/)
+    assert.match(activity, locale === 'zh' ? /自学.*运行结果/ : /Self-study.*output/)
+  })
+}
