@@ -648,6 +648,20 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers L2 and L3 use different diagnostic counts (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /^<li><strong>(?:Mixing up L2 and L3 diagnostics|Reporting only the first syntax or semantic error|混用 L2 与 L3|只报告第一个错误)/.test(line)) || ''
+    assert.match(item, locale === 'zh' ? /L2 报告所有语法错误/ : /L2 reports all syntax errors/)
+    assert.match(item, locale === 'zh'
+      ? /L3 中，.*<code>int b = a\(c\);<\/code>.*多种错误类型时只报一次/
+      : /L3 reports one diagnostic when.*<code>int b = a\(c\);<\/code>.*triggers multiple error types/)
+    assert.match(item, locale === 'zh' ? /同一种错误触发几次就报几次/ : /reports each occurrence when the same error type is triggered repeatedly/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

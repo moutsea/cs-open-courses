@@ -116,7 +116,7 @@ This ten-week plan follows the 2024 public lecture sequence and lab releases. It
 
 - **Using the wrong tool versions.** ANTLR 4.9.1, JDK 11, LLVM 13.0.1 and the matching JavaCPP jars are tightly coupled; upgrades are not drop-in replacements.
 - **Mixing output streams.** L1 requires standard error while L2 requires standard output. Verify with shell redirection instead of trusting the terminal visually.
-- **Reporting only the first syntax or semantic error.** The labs require all detectable errors; ANTLR error-recovery configuration and AST checks must collect every error.
+- **Mixing up L2 and L3 diagnostics.** L2 reports all syntax errors. L3 reports one diagnostic when a statement such as `int b = a(c);` triggers multiple error types. It reports each occurrence when the same error type is triggered repeatedly, such as three variable redefinitions on one line.
 - **Skipping Git and Makefile conventions.** The grader builds through the Makefile and inspects commit history, and missing generated reports or wrong branch names lose points even when code works locally.
 - **Ignoring register allocation cost.** L6 uses executed load/store counts as a pass criterion; naive spilling may be functionally correct but still fail.
 - **Assuming external access is unconditional.** OJ accounts require the application procedure on the course lab page, and discussion-platform invitations are semester-dependent. External learners should verify current entry rules before relying on the OJ.
