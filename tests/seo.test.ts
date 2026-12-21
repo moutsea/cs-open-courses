@@ -2171,3 +2171,21 @@ for (const locale of ['en', 'zh'] as const) {
     for (const requirement of requirements) assert.match(completion, requirement)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review CS571 checks the Fall 2025 web project deliverables (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS571')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### (?:Official web project|官方 Web 项目)/.test(section)) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1]?.split('\n')[0] || ''
+    const milestones = locale === 'en'
+      ? [/individually or in a team of up to three/, /200–300-word proposal.*initial.*GitHub Pages/, /check-in.*review another/]
+      : [/个人.*最多 3 人/, /200–300 词.*提案.*首次.*GitHub Pages/, /进度检查.*互评/]
+    const deliverables = locale === 'en'
+      ? [/final website.*4–7-minute.*recording/, /three.*pages.*12.*components.*interactive.*accessib/, /peer review.*after submission/]
+      : [/最终网站.*4–7 分钟.*演示录屏/, /3 个.*页面.*12 个.*组件.*交互.*无障碍/, /提交后.*互评/]
+    for (const requirement of milestones) assert.match(project, requirement)
+    for (const requirement of deliverables) assert.match(completion, requirement)
+    assert.doesNotMatch(project, /implement front end and backend|完成前后端实现/)
+    assert.doesNotMatch(completion, /Canvas/)
+  })
+}
