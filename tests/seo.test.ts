@@ -202,6 +202,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week, /(?:Checkable output:|可检查产出：)[^\n]*`README\.md`/)
     assert.match(project, locale === 'zh' ? /自学补充[^\n]*曲线/ : /Optional self-study[^\n]*curves/)
   })
+
+  test(`CS50 Attention lists diagrams and the required analysis in the project and weekly plan (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const project = sections.find(section => /^### Project 6[:：]/.test(section)) || ''
+    const week = sections.find(section => /^### (?:Week 6:|第 6 周：)/.test(section)) || ''
+    assert.match(project, locale === 'zh' ? /步骤与产出[^\n]*每层[^\n]*注意力图[^\n]*`analysis\.md`/ : /Steps and output[^\n]*attention diagrams?[^\n]*every head[^\n]*every layer[^\n]*`analysis\.md`/)
+    for (const line of [project.match(/(?:Check:|检查方法：)[^\n]*/)?.[0], week.match(/(?:Checkable output:|可检查产出：)[^\n]*/)?.[0]]) {
+      assert.ok(line)
+      assert.match(line, /`analysis\.md`/)
+      assert.match(line, locale === 'zh' ? /至少两个注意力头[^\n]*每(?:个注意力)?头至少两个例句/ : /at least two attention heads[^\n]*at least two example sentences per head/)
+    }
+  })
 }
 
 test('advanced machine learning roadmap keeps author attribution, check date and reading order', async () => {
