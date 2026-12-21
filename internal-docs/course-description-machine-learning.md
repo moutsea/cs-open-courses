@@ -96,6 +96,24 @@ Generated SEO routes and 296 course revisions
 - 内部文档隔离：仅存于仓库根 `internal-docs/course-description-machine-learning.md`；`next.config.ts` 与 `wrangler.jsonc` 的公开资源采集限定 `course-content/**`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 中未检出本文件名或正文特征串；无 `/api/docs` 路由。
 - 其他责任来源（本卡未改，按范围单列）：R 的微信号注入、F 的共享 FAQ/公共文案第一人称；C01 及 C03–C12 的其余课程正文与本卡范围外页面尚未处理，按原卡安排各自合入，最终合入卡再做全站复核。
 
+## 首轮评审返工（2026-12-21）
+
+本轮从评审版本 `c49409ba74bf323a57fa1e8a40f097356047fa08` 开始，继续使用 PR #11。三个问题均出在课程正文，由 `getCourseContent` 读取后经 `loadCourse` 组装，最后由课程详情页渲染。修正只涉及下表所列正文及回归测试，原有页面模板、课程事实表、SEO 设置和价格均未改动。
+
+| 条目 | 正文修正与核对依据 | 提交 | 修前失败 → 修后通过 |
+| --- | --- | --- | --- |
+| CS50 Traffic | 双语项目步骤、提交前检查和第 5 周产出都要求 `README.md` 记录尝试、成败与观察。曲线、混淆矩阵和错例分析区分为自学补充。核对 [Traffic 的 Specification](https://cs50.harvard.edu/ai/projects/5/traffic/#specification)。 | `6254097` | 2 → 2 |
+| CS50 Attention | 双语项目步骤、检查和第 6 周产出覆盖所有层及注意力头的制图，以及 `analysis.md` 中至少两个注意力头、每头至少两个例句的要求。Parser 的检查保留。核对 [Attention 的 Specification](https://cs50.harvard.edu/ai/projects/6/attention/#specification)。 | `8acee51` | 2 → 2 |
+| Data 200 评分 | 大纲的 Data 200 列规定作业与项目 10%、讨论 0%、课堂参与 5%、先修测验 5%、三次 Quizterm 各 10%、期末 30%、研究生期末项目 20%，共 100%。双语正文保留 Data 100 的两种方案。核对 [Fall 2026 Grading Scheme](https://ds100.org/fa26/syllabus/#grading-scheme)。 | `a7a5766` | 2 → 2 |
+| Data 100 中文 LLM 指引 | Project B 提醒学习者避免在未明确允许的章节使用 LLM，与正文规则和 [Fall 2026 Collaboration Policy](https://ds100.org/fa26/syllabus/#collaboration-policy-and-academic-honesty) 一致。 | `57aa225` | 1 → 1 |
+| 进阶机器学习路线图 | 按[上游固定版本](https://github.com/PKUFlyingPig/cs-self-learning/blob/ea99fb127d15cceb553002a81fe3b8a4f38d0b30/docs/机器学习进阶/roadmap.en.md#L38-L43)辨认两处重复句并重写英文开头。按 Springer 的[第 8 章](https://link.springer.com/chapter/10.1007/978-0-387-21736-9_8)（The Bootstrap，107–118 页）与[第 9 章](https://link.springer.com/chapter/10.1007/978-0-387-21736-9_9)（Parametric Inference，119–148 页）核对双语章号。保留 Yao Fu 署名与原阅读顺序。 | `864c288` | 4 → 4，另有原署名与次序用例通过 |
+
+针对性用例通过 `loadCourse` 读取实际课程详情页的数据，使用 `node --import tsx --test --experimental-test-isolation=none --test-name-pattern=… tests/seo.test.ts` 分组记录失败与通过。共新增 11 项，均已并入全量 SEO 测试。
+
+- 串行验证通过。`npm run test:seo` 194/194，`npm run test:ui` 30/30，`tsc --noEmit` 与 `npm run lint` 均退出 0。`npm run build` 编译通过并生成 445/445 页。
+- 正文提交后运行 `npm run data:generate`，构建重跑后结果一致。搜索索引仍为 148 条，修订表仍为 296 条。与首轮评审版本相比，只有上述 3 对双语页面的修订哈希与 `lastModified` 更新，日期均与最近一次正文提交一致。搜索索引和分类路由无变动。
+- 复核原卡列出的 24 个构建结果，核对唯一 H1、SEO 与社交元数据、canonical 和语言互链、Course 与 WebPage 结构化数据、FAQ 数量、核对日期和旧自述清理。另在 6 个返工页面的正文 HTML 确认可见的项目交付物、评分与 LLM 指引、路线图章号与署名。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
