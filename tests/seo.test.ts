@@ -323,6 +323,16 @@ for (const locale of ['en', 'zh'] as const) {
     const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project B[:：]/.test(section)) ?? ''
     assert.match(project, locale === 'zh' ? /步骤与产出[^\n]*只允许训练逻辑回归/ : /Steps and output[^\n]*train only logistic regression/i)
   })
+  test(`CS229 Weeks 1 and 6 have outputs that can be completed with the public notes (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'machine-learning/CS229')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    for (const [week, evidence] of [[1, /(?:agree within tolerance[^\n]*learning-curve plot|容差[^\n]*学习曲线)/], [6, /(?:underfitting-to-overfitting[^\n]*proof sketch|欠拟合[^\n]*证明提纲)/]] as const) {
+      const section = sections.find(section => section.startsWith(locale === 'zh' ? `### 第 ${week} 周：` : `### Week ${week}:`)) ?? ''
+      const output = section.match(/(?:Checkable output:|可检查产出：)[^\n]*/)?.[0] ?? ''
+      assert.match(output, evidence)
+      assert.doesNotMatch(output, /chapter(?:'s)?[^\n]*exercises?|该章[^\n]*(?:概念题|习题)/)
+    }
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
