@@ -1018,6 +1018,13 @@ checkReviewedCourseSections('database-systems/CS186', [
     [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]]
 ])
 
+checkReviewedCourseSections('database-systems/15445', [
+  ['Project 3', [/From the build directory/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
+    /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /each <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> file/, /<code>EXPLAIN<\/code>/],
+    [/在构建目录中/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
+      /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /逐个运行 <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> 文件/, /<code>EXPLAIN<\/code>/], [/GTest/i]]
+])
+
 for (const locale of ['en', 'zh'] as const) {
   test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
     const { course } = await loadCourse(locale, 'database-systems/15445')
