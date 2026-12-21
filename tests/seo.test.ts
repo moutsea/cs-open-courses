@@ -1457,6 +1457,16 @@ checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', ([
   return [heading, patterns, patterns, [/go test/]]
 }))
 
+checkReviewedCourseSections('database-systems/CS346', [
+  ['Week 2', [/fixed-length records/, /reuse of deleted slots/], [/定长记录/, /复用已删除记录的槽位/]],
+  ['Part 1', [/records in the same file have the same length/, /string attributes occupy a fixed <code>n<\/code> bytes/, /reuse of deleted slots/],
+    [/同一文件内的记录等长/, /字符串属性固定占 <code>n<\/code> 字节/, /复用已删除记录的槽位/], [/variable-length fields|变长字段/]],
+  ['Week 3', [/insertion with split/, /lazy deletion/, /retaining underfull nodes and removing empty leaves/],
+    [/带分裂的插入/, /惰性删除/, /保留欠满节点并移除空叶/], [/split\/merge|分裂\/合并/]],
+  ['Part 2', [/insert with node splits/, /underfull nodes may remain/, /remove empty leaves/i, /full rebalancing is extra credit/i],
+    [/带节点分裂的插入/, /欠满节点可以保留/, /移除空叶/, /完整再平衡是加分项/], [/delete with merge\/redistribution|带合并\/重分配的删除/]]
+])
+
 checkReviewedCourseSections('computer-networks/CS144', [
   ['Week 3', [/<code>origin\/check2-startercode<\/code>.*receiver message tests/],
     [/<code>origin\/check2-startercode<\/code>.*接收端消息测试/], [/handshake|握手|真实 TCP 对端|tcp_ipv4|tcp_native/]],
