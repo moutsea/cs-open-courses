@@ -2201,6 +2201,18 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
+    const coursePath = 'electronics-basics/EE16'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labs = html.match(/<li><strong>(?:Labs 4-5,|实验 4–5：).*?<\/li>/)?.[0] ?? ''
+    assert.match(labs, locale === 'zh'
+      ? /麦克风偏置.*频率响应.*低通.*高通.*RLC 带通.*CR-RC 带通/
+      : /microphone bias.*frequency response.*low-pass.*high-pass.*RLC band-pass.*CR-RC band-pass/)
+    assert.match(labs, /different frequencies independently light.*LEDs|不同频率分别点亮.*LED/)
+    assert.doesNotMatch(labs, /classif|分类/i)
+  })
+
   test(`EECS 16B Labs 7–8 check straight driving and evaluate on held-out recordings (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'electronics-basics/EE16')
     const labs = course.content.match(/^5\. \*\*(?:Labs 7-8,|实验 7–8：).*$/m)?.[0] ?? ''
