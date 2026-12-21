@@ -27,7 +27,7 @@
 | `computer-systems-basics/CSAPP` | 重写 | 重写 | CMU 站点直连超时，按 Internet Archive 快照（2026-12-21 获取）与检索页核对 Fall 2026 讲师、Spring 2026 L0–L8/50% 实验权重及 Autolab 限制；保留 Panopto、CS:APP 3e 11 Lab 链接并区分公开骨架与受限实验 |
 | `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、六个双人项目、设计评审与 README 判据；保留中文测试要求的 Fall 2020 projects 链接 |
 | `operating-systems/CS162` | 重写 | 重写 | 对齐 Fall 2026：Project 0 Pregame–Project 3 File Systems、Homework 0–6、Anderson & Dahlin 第 2 版；保留 Pintos 文档、论文、Quora 链接引用与北大实验记录，标注 bCourses/Autograder 限制 |
-| `operating-systems/HITOS` | 重写 | 重写 | 依据 icourse163 公开数据（41 讲、12 配套实验、3–5 学时/周、2020 归档学期）与蓝桥课程 115 的八个 Linux 0.11 实验单元；核对 Bochs/Ubuntu 替代环境与 as86/Bochs 易错点；保留 `100 hours+` 事实、@TonyWriting 署名 |
+| `operating-systems/HITOS` | 重写 | 重写 | 依据 icourse163 公开数据（41 讲、12 配套实验、3–5 学时/周、2020 归档学期）与蓝桥课程 115 的九个 Linux 0.11 实验单元；核对 Bochs/Ubuntu 替代环境与 as86/Bochs 易错点；保留 `100 hours+` 事实、@TonyWriting 署名 |
 | `operating-systems/MIT6.S081` | 重写 | 重写 | 区分 6.1810 Fall 2026（9 个 Lab、23 次作业）、Fall 2025 归档与 6.S081 Fall 2021 归档（10 个 Lab 含 thread、2021 版 xv6 book）；核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链、WSL2 与 MIT handin 限制；保留全部 xv6 资源、博客与署名引用 |
 | `operating-systems/NJUOS` | 重写 | 重写 | 对齐 Spring 2026：九 个 MiniLab M1–M9、评分比例、2026-07-02/2026-07-31 时间、Online Judge 限南大、Ubuntu 22.04/GCC 11.4.0/binutils 2.38/Make 4.3/4GB/SYS_PTRACE 环境与 AIGC 政策；注明 2022 归档 M1–M5+L0–L4 |
 
@@ -45,16 +45,16 @@
 | `computer-architecture/CA` | `safari.ethz.ch/architecture/fall2026/` 首页与 labs 页（更新于 2026-12-06）、fall2025/fall2022 归档 | 课程 wiki、讲义、阅读、考试与 lab handout/code 公开；Moodle 提交/论坛受限；Fall 2026 实验室 w/ SystemVerilog 与 C 模拟器描述，实际 Labs 1–4 + Bonus 5 | 旧页“Fall 2025 当前”已过时；保留无指定教材字段以维持事实表与既有测试；不虚构未在页面出现的项目内容 |
 | `computer-architecture/CS61C` | `cs61c.org/fa26/`、`/fa26/projects/proj1..3`、`/fa26/labs/lab08`、policies、`/su26/` 归档、`61c-teach` starter 链接 | 课程页与讲义公开；bCourses 录像、Ed、Gradescope/Gradar、in-person 考试限选课学生；工具为 Venus、Logisim Evolution、Git、Java | 保留 CS61C→CS61B 内链与 N2T 内链；记录 Fall 2026 项目名/截止/Provenance，以及可选 61kaChow 沿用 Fall 2025；保留全部旧录像与三家署名 |
 | `computer-architecture/DDCA` | `safari.ethz.ch/ddca/spring2026/` 首页与 labs 页（更新于 2026-05-26）、spring2023/spring2020 归档 | wiki、slides、手册/报告模板、YouTube 公开；Moodle 提交与论坛、线下实验需 ETH 参与；Basys 3 + Vivado，九实验两人组 | 按 Spring 2026 实际实验名与顺序重写；指南同步更新；保留两本教材与旧归档 |
-| `computer-architecture/N2T` | `nand2tetris.org/course`、`project01`、`project07`、Coursera Part I/II 页面 | 课程页与项目规格公开；Coursera 需账号；软件套件在 `nand2tetris/tools` 本地运行 | 旧页“10 projects”更正为官网 12 projects。第 5 周按 Project 7 区分 VM 模拟器运行 `.vm` 与 CPU 模拟器用 `.tst` 和 `.cmp` 验收 `.asm`。保留中文教材引用链接与 @PKUFlyingPig 仓库 |
+| `computer-architecture/N2T` | `nand2tetris.org/course`、`project01`、`project07`、`project09`、`project12`、Coursera Part I/II 页面 | 课程页与项目规格公开；Coursera 需账号；软件套件在 `nand2tetris/tools` 本地运行 | 旧页“10 projects”更正为官网 12 projects。第 5 周按 Project 7 区分 VM 模拟器运行 `.vm` 与 CPU 模拟器用 `.tst` 和 `.cmp` 验收 `.asm`。保留中文教材引用链接与 @PKUFlyingPig 仓库 |
 | `computer-architecture/Princeton-Computer-Architecture` | Coursera `coursera.org/learn/comparch` 页面 JSON/描述 | Coursera 账号，页面称所有功能免费且不提供证书；无独立公开实验仓库 | 保留 Topics/Access 锚点和 Coursera 链接；明确自拟实践，不冒充官方作业 |
 | `computer-systems-basics/COS217` | `cs.princeton.edu/courses/archive/fall26/cos217/{info,classes,assignments,exams}.php`、assignment5/1/4 页、fall23 归档 | 课程页、作业说明、往年考试公开；Canvas/Ed/Zoom/电子保留与 armlab 提交限普林斯顿；armlab 上 gcc217 wrapper + ARMv8 + bash/Emacs/gdb/make/gprof | 对齐 Fall 2026 七个作业（0–6）与教材 K. N. King、Pyeatt/Ughetta；保留 fall23 归档链接与 Topics/Access 锚点 |
 | `computer-systems-basics/CS110` | `web.stanford.edu/class/cs110/`（Winter 2022）、`class/archive/cs/cs110/cs110.1204/`（Winter 2020）、YouTube Spring 2019、ScienceDirect 教材页 | 课程页/归档 Lab 与作业页公开；Gradescope/Ed/Canvas/Panopto 限斯坦福；C/C++、Unix、gdb、Valgrind、Make | 核对官方教材为 Saltzer & Kaashoek，CSAPP PDF 保留为补充参考；记录 7 labs + 8 assignments 与作业 8 取消计分背景；保留 @xuzheng465 署名 |
 | `computer-systems-basics/CSAPP` | Internet Archive 快照（`213/labs.html` 归档于 2026-05-20、`213/schedule.html` 归档于 2026-12-17、`syllabus.pdf` Spring 2026）、检索到的 Fall 2026 列表；`csapp.cs.cmu.edu` 链接 | 2026-12-21 直连 CMU 域名超时；Autolab/Canvas/Ed/Panopto 限 CMU；公开 CS:APP 3e 站点列 11 个 Lab 骨架 | 明确标注核对限制与来源；保留 Panopto 视频 URL、CS:APP 教材与 11 Lab 链接；指南同步 L0–L8/50% 事实 |
 | `operating-systems/COS318` | `cs.princeton.edu/courses/archive/fall20/cos318/`（info/schedule/projects/policies/project1）、fall21 归档；fall26 路径 404 | Fall 2020/2021 页面与项目说明公开；录像、Piazza、Canvas 不公开；环境 Bochs + GCC + Make + IA-32 汇编 + createimage | 保留中文测试要求的 fall20 projects 链接；纠正“设计评审与提交公开”的误解，强调 README/design review 判据；保留 Topics/Access 锚点 |
 | `operating-systems/CS162` | `cs162.org/` Fall 2026 首页/日程/resources、Pintos docs 与 proj-pregame/proj-userprog/proj-threads/proj-filesys、benpfaff 论文、PKU gitbook | 课程页、讲座 PDF、项目说明、Pintos 文档公开；bCourses 视频、Zoom、Ed、Gradescope、Autograder 限伯克利；环境为 Pintos + gdb + C/x86 | 对齐 Fall 2026 P0–P3 与 HW0–HW6，替代旧“4 projects/3 projects”混用；保留论文/Quora/PKU 记录链接与 Personal Resources 说明 |
-| `operating-systems/HITOS` | `icourse163.org/course/HIT-1002531008` 课程数据（41 讲、12 实验、3–5 学时/周、2020 学期）、`lanqiao.cn/courses/115` 八实验单元、`TonyWriting/Linux0.11` README | MOOC 公开可看、认证证书可选付费；蓝桥平台部分功能/SSH 可能需账号或会员；本地 Ubuntu + Bochs + as86/ld86 可复现；Linux 0.11 源码约两万行 | 保留 `100 hours+` 事实字段与全部资源/署名链接；纠正“只看视频”等旧口吻，实验步骤与 Bochs 易错点来自公开实验记录 |
-| `operating-systems/MIT6.S081` | `pdos.csail.mit.edu/6.1810/`（2026 首页、schedule、tools 与 util、syscall、net 讲义）、`/6.1810/2025/`、`/6.828/2021/schedule.html`、xv6 book 2021 PDF 与 mit-pdos xv6 仓库 | 课程站点、讲义、xv6、往年测验公开；Piazza、MIT handin 与线下考试限 MIT；QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils、make、WSL2/Linux VM | 保留 `Offered by: MIT` 与 xv6/博客/署名链接。返工复核 Fall 2026 的 `xv6-labs-2026`、`util`/`syscall`/`net` 分支、sandbox 与 Tulip；2021 日程列出十项 Lab 作业（含 thread），另有 Guidance，不计入实验 |
-| `operating-systems/NJUOS` | `jyywiki.cn/OS/2026/` 首页/lectures、`/OS/2026/labs/Labs.md`、`/OS/2022/index.html` | 课程页面、视频、阅读、OSTEP 公开；Online Judge 与提交 token 仅南大选课学生；评测环境 Ubuntu 22.04 x86-64、GCC 11.4.0、binutils 2.38、Make 4.3、4GB 内存、SYS_PTRACE；含 AIGC 政策 | 对齐 2026 九 MiniLab M1–M9、成绩构成与截止日；注明 2022 归档 M1–M5+L0–L4；保留全部课程/视频/OSTEP/实验链接与教授要求说明 |
+| `operating-systems/HITOS` | `icourse163.org/course/HIT-1002531008` 课程数据（41 讲、12 实验、3–5 学时/周、2020 学期）、`lanqiao.cn/courses/115` 九个实验单元、`TonyWriting/Linux0.11` README | MOOC 公开可看、认证证书可选付费；蓝桥平台部分功能/SSH 可能需账号或会员；本地 Ubuntu + Bochs + as86/ld86 可复现；Linux 0.11 源码约两万行 | 保留 `100 hours+` 事实字段与全部资源/署名链接；纠正“只看视频”等旧口吻，实验步骤与 Bochs 易错点来自公开实验记录 |
+| `operating-systems/MIT6.S081` | `pdos.csail.mit.edu/6.1810/`（2026 首页、schedule、tools 与 util、syscall、net、fs 讲义）、`/6.1810/2025/`、`/6.828/2021/schedule.html`、xv6 book 2021 PDF 与 mit-pdos xv6 仓库 | 课程站点、讲义、xv6、往年测验公开；Piazza、MIT handin 与线下考试限 MIT；QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils、make、WSL2/Linux VM | 保留 `Offered by: MIT` 与 xv6/博客/署名链接。返工复核 Fall 2026 的 `xv6-labs-2026`、`util`/`syscall`/`net` 分支、sandbox 与 Tulip；2021 日程列出十项 Lab 作业（含 thread），另有 Guidance，不计入实验 |
+| `operating-systems/NJUOS` | `jyywiki.cn/OS/2026/` 首页/lectures、`/OS/2026/labs/Labs.md` 与 `M8.md`、`/OS/2022/index.html` | 课程页面、视频、阅读、OSTEP 公开；Online Judge 与提交 token 仅南大选课学生；评测环境 Ubuntu 22.04 x86-64、GCC 11.4.0、binutils 2.38、Make 4.3、4GB 内存、SYS_PTRACE；含 AIGC 政策 | 对齐 2026 九 MiniLab M1–M9、成绩构成与截止日；注明 2022 归档 M1–M5+L0–L4；保留全部课程/视频/OSTEP/实验链接与教授要求说明 |
 
 ## 内容与事实核对要点
 
@@ -64,7 +64,7 @@
 - **第一人称与旧自述扫描：** 对 32 个 Markdown 源文件、摘要、SEO 描述、搜索索引与目录摘要扫描英文 `I/me/my/we/us/our` 与中文 `我/咱/笔者/本人/亲测`，以及 `I took the version`、`微信号`、`加微信`、`liangtangjhz` 等残留；正文、摘要与元数据均零命中。人工排除的误报：EE16 H1 中的罗马数字 `I&II`、N2T 课程名 `Nand2Tetris I/II` 与 `Part I/II`、技术缩写 `I/O`、中文书名《程序员的自我修养》。
 - **电路/架构/系统/OS 实验环境：** EE16 核对 Arduino Leonardo、面包板、运放、S1XT33N 小车与 DataHub；EE120 核对 Python/NumPy/SciPy/scikit-learn 六个 notebook；DDCA 核对 Basys 3 + Vivado 九个线下实验；CS61C 核对 Venus、Logisim Evolution、Gradle/Gradescope 与 `61c-teach` starter；CA 核对 SystemVerilog/C 模拟器与 Fall 2026 Labs 1–4 + Bonus 5；COS217 核对 armlab/gcc217/ARMv8；CS110 核对 C/C++/Unix/gdb/Valgrind/Make；COS318 核对 Bochs/GCC/createimage/IA-32；HITOS 核对 Bochs/as86/Linux 0.11；CS162 核对 Pintos/gdb/C/x86；MIT6.S081 核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链；NJUOS 核对 Ubuntu 22.04 容器与本地测试。
 - **版本配套：** CS61C 标明 Fall 2026 与 Su26/Fa24/Fa20 归档；MIT 6.S081 区分 2021 6.S081（10 labs 含 thread + 2021 book）与 Fall 2026 6.1810（9 labs + 当前 book）、Fall 2025 归档；CSAPP 区分 15-213 L0–L8 与 CS:APP 3e 11 个公开骨架；CS162 以 Fall 2026 日程替代旧目录项目数；NJUOS 区分 2026 M1–M9 与 2022 M1–M5+L0–L4；COS318 标注 Fall 2026 归档 404；EE16/EE120 标注伯克利页需 CalNet；CSAPP 标注 CMU 直连超时与快照来源。
-- **项目与自拟练习边界：** 公开官方项目均按步骤/检查/易错点拆解（EE16 labs、CA/DDCA labs、CS61C projects、N2T 12 projects、COS217 7 assignments、CS110 7 labs + 8 assignments、CSAPP L0–L8、COS318 6 projects、CS162 P0–P3 + HW、HITOS 8 experiments、MIT6.S081 9 labs、NJUOS M1–M9）。无公开官方项目或受限的课程明确标注自拟练习：Princeton Computer Architecture、MIT 6.007 代码练习、EE16 无硬件替代，以及 CSAPP 在无法访问 Autolab 时使用公开 CS:APP 骨架。所有页面均含 8 周计划，每周含主题/练习/可检查产出，每页含课程特有易错点。
+- **项目与自拟练习边界：** 公开官方项目均按步骤/检查/易错点拆解（EE16 labs、CA/DDCA labs、CS61C projects、N2T 12 projects、COS217 7 assignments、CS110 7 labs + 8 assignments、CSAPP L0–L8、COS318 6 projects、CS162 P0–P3 + HW、HITOS 9 experiments、MIT6.S081 9 labs、NJUOS M1–M9）。无公开官方项目或受限的课程明确标注自拟练习：Princeton Computer Architecture、MIT 6.007 代码练习、EE16 无硬件替代，以及 CSAPP 在无法访问 Autolab 时使用公开 CS:APP 骨架。所有页面均含 8 周计划，每周含主题/练习/可检查产出，每页含课程特有易错点。
 
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
@@ -143,6 +143,22 @@ Generated SEO routes and 296 course revisions
 - 三项定向回归均在返工前复现失败，返工后通过。串行执行 `npm run test:seo` 通过 205 项，`npm run test:ui` 通过 30 项，`tsc --noEmit` 和 `npm run lint` 均通过。生产构建生成 445/445 个静态页面。
 - `npm run data:generate` 生成 148 条搜索记录与 296 条版本记录。相对首次评审，只更新了本轮修改的 5 份正文的哈希和版本日期。搜索索引与路由表无变化。
 - 本地生产服务复验 32 个双语详情页的 HTTP、H1、SEO 元数据、canonical、语言互链和 JSON-LD。8 个分类页、32 条双语目录条目、24 次双语搜索抽查均通过。目录的 `summary` 和 `summaryEn` 与正文一致，旧 `description` 字段与首次评审版本一致。内部文档隔离检查通过，`/api/docs` 返回 404。
+
+## 二次评审后的返工验证（2026-12-22）
+
+评审对应 `4491de2e6ddbac6175621bec5055ef4f591de82d`，原始基线为 `e60fed00a93adde377ed6108c0d8c77eb2db4610`。本轮只改评审指出的事实、相关断言和派生数据，复验覆盖完整 C06。
+
+| 评审项 | 来源与修复 |
+| --- | --- |
+| 双语操作系统实验（`78ffa67`） | [NJU M8](https://jyywiki.cn/OS/2026/labs/M8.md) 要求从快速格式化的 FAT32 镜像恢复 BMP，标准输出每行先列 SHA-1 再列文件名，两者均须匹配。同步修正正文和学习指南，由 M9 保留崩溃恢复练习。[蓝桥课程 115](https://www.lanqiao.cn/courses/115) 的九个实验分列，恢复独立的环境、引导及信号量实验，将综合复习单列为自拟。按 [MIT 6.1810 Fall 2026 文件系统实验](https://pdos.csail.mit.edu/6.1810/2026/labs/fs.html) 改为二级间接块和符号链接，用 `bigfile`（65803 块）、`symlinktest` 和 `usertests -q` 验收。 |
+| 双语 Nand2Tetris（`9e24f3f`） | [Project 9](https://www.nand2tetris.org/project09) 恢复自选 Jack 应用，使用官方编译器和 VM Emulator 验证。[Project 12](https://www.nand2tetris.org/project12) 将八个 OS 类复制到 `projects/11/Pong`，编译并在 VM Emulator 运行。按各项目要求选用测试脚本和对照文件。首轮修复的 Project 7 验收流程保留。 |
+| 合入远端 `main`（`f1b4849`） | `git ls-remote` 确认远端为 `b191994d4dc933eaf912c0849b5ca2e8432825d9`。合并前 `tests/seo.test.ts` 的两个分支在同一位置追加测试，经三方比较产生 8 个冲突块。按文件内容核对合并结果，完整保留 `main` 测试和本卡相对原始基线追加的测试。此后的既有断言仅将 HITOS 八项改为九项，其他卡资料保留。 |
+
+- 四个事实回归分别覆盖 NJU M8、HITOS、MIT `fs` 和 Nand2Tetris Project 9/12。先在合并后的旧正文上运行，同一 SEO 文件其余 170 项通过，这 4 项在各自待修事实处失败。正文修正后 4 项通过，并纳入全量 SEO。NJU 测试对缺失的任一语言指南给出明确的断言失败。
+- 串行验证通过 `npm run test:seo`（397/397）、`npm run test:ui`（30/30）、`tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。构建生成 445/445 个静态页面。等待同机其他构建退出后才启动本轮检查。
+- 重新生成 148 条搜索记录和 296 条课程版本记录。相对合并提交，搜索索引仅 HITOS 一条更新，版本记录仅本轮修改的 8 份正文更新。路由表无变化。构建内重跑生成后，三个派生文件与构建前逐字节一致。
+- 本地生产服务上，32 个双语详情页和 8 个分类页均返回 200。核对 32 页的唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD 以及四门课的修正内容。两种语言的课程 API 各核对 16 条目录记录，搜索按对应语言课程名查询共命中 32/32。测试使用 `localhost` 与 Next 的内部重写主机名保持一致。`/api/docs` 返回 404，公开文件和构建输出无本核验文档。
+- 本轮核对公开实验规格和本地生产输出，未运行课程实验、判题器或模拟器。
 
 ## 回滚
 

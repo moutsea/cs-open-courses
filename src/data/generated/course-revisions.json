@@ -92,8 +92,8 @@
     "lastModified": "2026-12-21T05:11:49.000Z"
   },
   "en/computer-architecture/N2T.md": {
-    "hash": "9a12ecdd6ce31b68a0ffa8594684ae93305851cd37dbe5cd7923a098d0b5d45e",
-    "lastModified": "2026-12-21T05:59:20.000Z"
+    "hash": "889081f2bbc31c4e84d127117d82677e0c0e1ad9db87356f4d9bad1d550973a5",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "en/computer-architecture/Princeton-Computer-Architecture.md": {
     "hash": "e352b430cb32ca02c1204e33c1602c0457e7d417336fc6698ad9690613053d8a",
@@ -432,16 +432,16 @@
     "lastModified": "2026-12-21T05:11:49.000Z"
   },
   "en/operating-systems/HITOS.md": {
-    "hash": "2bacc5404c42c24202a599bed091effe0a88673a5f812027b7cd32a9e497c713",
-    "lastModified": "2026-12-21T05:11:49.000Z"
+    "hash": "81078f30e70e06a2f9f409d7b21345dbf8a5fe326f42f07d917198742dd15f1e",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "en/operating-systems/MIT6.S081.md": {
-    "hash": "96545cd0c364eb24925a41e9a28f35ada0d54cac75628d15803e741ddd8a8717",
-    "lastModified": "2026-12-21T05:57:28.000Z"
+    "hash": "1a774bdb086e0b4de9ce2bd7839077e29955fc1906e394715501572cbe3ca7af",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "en/operating-systems/NJUOS.md": {
-    "hash": "12db1b1e6febc142a808bf949cadaac7e568862bb4bfb0c2e5903c70ffa386f2",
-    "lastModified": "2026-12-21T05:11:49.000Z"
+    "hash": "e58c9d5da5c4c56e3d505f289f279de495509649a3c7e83e4dbb3aa69ab7abb4",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "en/parallel-distributed-systems/CS149.md": {
     "hash": "7a6a7e4cb20b3ca279ca952fd295da4fe1e025e90587e763803375cf619ffdaa",
@@ -684,8 +684,8 @@
     "lastModified": "2026-12-21T05:11:49.000Z"
   },
   "zh/computer-architecture/N2T.md": {
-    "hash": "17919ba27247579f3a8ccc2a6880d0e35ecc1173b1cc4b58bb2d5f0be4824b89",
-    "lastModified": "2026-12-21T05:59:20.000Z"
+    "hash": "4d6b26a668da0432dd8b008a576e6f53a545f8b2c3de72c18969d9971f56538b",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "zh/computer-architecture/Princeton-Computer-Architecture.md": {
     "hash": "c5b0416dba0a83162c01255d09aa1d5f8f69a92b6177eeeda585aa98de2172c7",
@@ -1024,16 +1024,16 @@
     "lastModified": "2026-12-21T05:11:49.000Z"
   },
   "zh/operating-systems/HITOS.md": {
-    "hash": "70720e7b3b63c396d061b6830978391d37c07c04796ac8aef9fed285bf79efc4",
-    "lastModified": "2026-12-21T05:11:49.000Z"
+    "hash": "4c325a55a14c7fc9caa02427d307f8a99876b188d78f7394502402511423fb38",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "zh/operating-systems/MIT6.S081.md": {
-    "hash": "d2c64c9e6aa63b59c948247426102f4bdee821ebbadce010acf41a286536fa6f",
-    "lastModified": "2026-12-21T05:57:28.000Z"
+    "hash": "2e587da46ea5e4e5eb80dd31456c6e754004b6c9b5f19797cd26e0c4de292358",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "zh/operating-systems/NJUOS.md": {
-    "hash": "83b3c20606500c31d1a63bf0f2379e39ec093f0884501b8d55946c755d7a3d13",
-    "lastModified": "2026-12-21T05:11:49.000Z"
+    "hash": "d69c895b28f8a1ef5b4e6f4fd613a98f771e33a622779c68ed5f0dd4468ff963",
+    "lastModified": "2026-12-21T17:39:12.000Z"
   },
   "zh/parallel-distributed-systems/CS149.md": {
     "hash": "04e284fe8320578fa3ee72d743c1c53c8b1781282114d7e05b205fa1a8731a4c",

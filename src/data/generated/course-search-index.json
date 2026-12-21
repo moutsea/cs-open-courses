@@ -2111,7 +2111,7 @@
     "id": "operating-systems-HITOS",
     "title": "HIT OS: Operating System",
     "titleEn": "HIT OS: Operating System",
-    "description": "# HIT OS: Operating System ## 课程简介 - 所属大学：哈尔滨工业大学 - 先修要求：C 语言 - 编程语言：C 语言、汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时+ 哈工大李治军的操作系统课程以 Linux 0.11 源码、八个在线实验和 Bochs 实验流程把原理与代码对应起来。 ### 概述 2026-12-21 核对。中国大学 MOOC 页...",
+    "description": "# HIT OS: Operating System ## 课程简介 - 所属大学：哈尔滨工业大学 - 先修要求：C 语言 - 编程语言：C 语言、汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时+ 哈工大李治军的操作系统课程以 Linux 0.11 源码、九个在线实验和 Bochs 实验流程把原理与代码对应起来。 ### 概述 2026-12-21 核对。中国大学 MOOC 页...",
     "descriptionEn": "# HIT OS: Operating System ## Course Introduction - University: Harbin Institute of Technology - Prerequisites: C Language - Programming Languages: C Language, Assembly - Course Difficulty: 🌟🌟🌟🌟 - E...",
     "university": "Harbin Institute of Technology",
     "path": "operating-systems/HITOS",
@@ -2124,8 +2124,8 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "哈工大李治军的操作系统课程以 Linux 0.11 源码、八个在线实验和 Bochs 实验流程把原理与代码对应起来。",
-    "summaryEn": "Li Zhijun's HIT operating systems course uses Linux 0.11 source, eight online labs, and a Bochs workflow to connect theory with code."
+    "summary": "哈工大李治军的操作系统课程以 Linux 0.11 源码、九个在线实验和 Bochs 实验流程把原理与代码对应起来。",
+    "summaryEn": "Li Zhijun's HIT operating systems course uses Linux 0.11 source, nine online labs, and a Bochs workflow to connect theory with code."
   },
   {
     "id": "operating-systems-MIT6.S081",

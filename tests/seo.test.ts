@@ -2120,7 +2120,9 @@ test('NJU M8 lessons and guides require FAT32 BMP recovery with matched SHA-1 an
     const { course } = await loadCourse(locale, coursePath)
     const week = course.content.match(/^### (?:Week 7:|第 7 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
     const project = course.content.split('\n').find(line => line.startsWith('- **M8 fsrecov')) ?? ''
-    const guide = courseGuides[coursePath][locale].steps.find(step => step.includes('M8 fsrecov')) ?? ''
+    const guideText = courseGuides[coursePath]?.[locale]
+    assert.ok(guideText, `${locale}: NJU OS must have a course guide`)
+    const guide = guideText.steps.find(step => step.includes('M8 fsrecov')) ?? ''
     const quickFormat = /quick[- ]formatted|快速格式化/i
     const bothMatch = /both the SHA-1 and (?:the )?filename match|SHA-1 与文件名均须匹配/i
     for (const [section, copy] of [['week 7', week], ['M8 project', project], ['guide', guide]]) {
