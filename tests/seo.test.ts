@@ -811,3 +811,26 @@ for (const locale of ['en', 'zh'] as const) {
       : /written assessment is Paper 6, Questions 9 and 10\. The syllabus recommends three hours of supervisions, which are ungraded/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('SJTU Compilers checks the full suite after implementing both algorithms in Week 10 (' + locale + ')', async () => {
+    const coursePath = 'compilers/SJTU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const week8 = html.match(/<h4[^>]*>(?:Week 8|第 8 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const week10 = html.match(/<h4[^>]*>(?:Week 10|第 10 周)[\s\S]*?(?=<h3)/)?.[0] || ''
+    assert.match(week8, locale === 'zh'
+      ? /在课程 Docker 镜像内验证配置与功能点/
+      : /check the configuration and required language features inside the course Docker image/)
+    assert.match(week8, locale === 'zh'
+      ? /<code>compilerlab\.yaml<\/code> 校验无误，必做功能点测试通过/
+      : /<code>compilerlab\.yaml<\/code> validates and the required feature tests pass/)
+    assert.doesNotMatch(week8, /算法题|algorithm tests|public suite/i)
+    assert.match(week10, locale === 'zh'
+      ? /用自设计语言实现两道算法题，将源码登记到 <code>compilerlab\.yaml<\/code> 的 <code>algorithms<\/code> 列表/
+      : /Implement both algorithms in the designed language and register the source files under <code>algorithms<\/code> in <code>compilerlab\.yaml<\/code>/)
+    assert.match(week10, locale === 'zh'
+      ? /完整公开套件通过，包括功能点和两道算法题/
+      : /The full public suite passes, including the feature tests and both algorithm tasks/)
+  })
+}

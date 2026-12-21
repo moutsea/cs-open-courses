@@ -93,8 +93,8 @@ This ten-week plan is a self-designed preparation route based on the 2026 schedu
 #### Week 8: Packaging, grader and pipeline integration
 
 - **Topic:** `compilerlab.yaml`, `setup.sh`/`build.sh`/`compile.sh`/`run.sh`, container execution and GitLab CI.
-- **Practice:** Complete the repository layout and run the local grader against the public suite inside the course Docker image.
-- **Checkable output:** Local pipeline reports passing features and algorithm tests; `compilerlab.yaml` validates cleanly.
+- **Practice:** Complete the repository layout and check the configuration and required language features inside the course Docker image.
+- **Checkable output:** `compilerlab.yaml` validates and the required feature tests pass.
 
 #### Week 9: Optimization or optional advanced task
 
@@ -105,8 +105,8 @@ This ten-week plan is a self-designed preparation route based on the 2026 schedu
 #### Week 10: Algorithm tests, robustness and defense preparation
 
 - **Topic:** Prefix-expression evaluation, merging sorted arrays and hidden-test edge cases.
-- **Practice:** Implement both algorithms in the designed language, fuzz the edge cases (empty arrays, duplicates, int64 limits), run the full local grader and prepare a short architecture explanation.
-- **Checkable output:** Clean local run, clear commit history, final report and rehearsal of the design/defense questions.
+- **Practice:** Implement both algorithms in the designed language and register the source files under `algorithms` in `compilerlab.yaml`. Test edge cases (empty arrays, duplicates, int64 limits), run the full public suite with the local grader in the course Docker image, and prepare a short architecture explanation.
+- **Checkable output:** The full public suite passes, including the feature tests and both algorithm tasks. Keep a clear commit history, finish the report and rehearse the defense.
 
 ### Common Pitfalls
 
