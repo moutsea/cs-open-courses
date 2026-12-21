@@ -118,3 +118,4 @@
 ## 第十一轮复审事实核对
 
 - [南大 2024 L4 IR 手册](http://docs.compilers.cpl.icu/2024/lab4-ir/lab4-ir.md)第 148 行规定 Part 1 的输出格式，包括第三行空行和 `mainEntry`。第 150–176 行列出 Part 2 对局部与全局变量和 `const int` 的要求，并给出 `return a + g_var` 样例。双语清单和第 5 周分别验收格式和执行结果，第 6 周继续练习 L5 函数与控制流。
+- [南大 2024 L6 寄存器分配手册](http://docs.compilers.cpl.icu/2024/lab6-register-allocation/lab6-register-allocation.md)第 65–67、81、199–205、347 行规定输入沿用 L4 子集。Part 1 处理 `main` 和表达式，Part 2 加入局部与全局变量，Part 3 必须实现线性扫描。双语第 7 周验收前两部分，第 8 周实现线性扫描，并用课程修改版 RARS 核对实际执行的 load/store 次数。

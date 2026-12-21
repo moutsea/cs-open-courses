@@ -992,6 +992,24 @@ for (const locale of ['en', 'zh'] as const) {
       : /Part 1.*format matches the sample.*Part 2.*including 3 for the.*return a \+ g_var/)
   })
 
+  test(`NJU Compilers L6 uses the L4 subset and requires linear scan (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab6 = html.split('\n').find(line => line.startsWith('<li><strong>L6')) || ''
+    const week7 = html.split(/<h4[^>]*>(?:Week 7:|第 7 周：)/)[1]?.split('</ul>')[0] || ''
+    const week8 = html.split(/<h4[^>]*>(?:Week 8:|第 8 周：)/)[1]?.split('</ul>')[0] || ''
+    assert.match(lab6, locale === 'zh'
+      ? /输入限于 L4.*Part 1.*main.*表达式.*Part 2.*局部与全局变量.*Part 3.*必须实现线性扫描/
+      : /inputs are limited to the L4 subset.*Part 1.*main.*expressions.*Part 2.*local and global variables.*Part 3 requires linear scan/)
+    assert.match(week7, locale === 'zh'
+      ? /Part 1.*main.*表达式.*Part 2.*局部与全局变量/
+      : /main.*expressions.*Part 1.*local and global variables.*Part 2/)
+    assert.match(week7, /RARS.*(?:Part 1 和 Part 2|Parts 1 and 2)/)
+    assert.match(week8, locale === 'zh' ? /Part 3.*线性扫描/ : /Part 3.*linear scan/)
+    assert.match(week8, /RARS.*load\/store|load\/store.*RARS/)
+  })
+
   test(`NJU Compilers L8 checks one-dimensional array parameters in LLVM IR (${locale})`, async () => {
     const coursePath = 'compilers/NJU-Compilers'
     const { course } = await loadCourse(locale, coursePath)
