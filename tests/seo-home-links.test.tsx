@@ -539,3 +539,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(output, /column|diagonal|行列|对角线/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R3 Stanford Assignment 6 publishes all linked-list deliverables (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106B_CS106X'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^Assignment 6[:：]/)
+    const week = courseSection(document, /^(Week 6|第 6 周)/)
+    const parts = /The Labyrinth[\s\S]*Doubly Linked List Warmup[\s\S]*Particle System/
+    const text = assignment.textContent ?? ''
+    assert.match(text, parts)
+    assert.match(text, /\bprev\b.*\bnext\b/)
+    assert.match(text, /Labyrinth\.cpp.*LabyrinthEscape\.cpp.*DoublyLinkedLists\.cpp.*ParticleSystem\.h.*ParticleSystem\.cpp/)
+    assert.doesNotMatch(text, /singly linked|单向链表/)
+    assert.match(week.lastElementChild?.textContent ?? '', parts)
+  })
+}
