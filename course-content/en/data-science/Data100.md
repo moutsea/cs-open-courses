@@ -22,7 +22,7 @@ Prerequisites are enforced according to the Fall 2026 syllabus: Data 8 or Stat 2
 
 Fall 2026 course components and grading:
 
-- Homework assignments and projects make up 10% of the grade; discussions 5% (optional alternative redistributes this to the final); lecture participation 5%; prerequisite quiz 5%; Quizterms 1–3 count 15% each; the final exam counts 30%. Data 200 (graduate version) uses quizterms at 10% each and adds a 20% Graduate Final Project. A weighted average of at least 50% across quizterms and the final is required to pass.
+- In Data 100, homework assignments and projects make up 10% of the grade, discussions 5%, lecture participation 5%, and the prerequisite quiz 5%. Quizterms 1–3 count 15% each and the final exam counts 30%. Under the optional scheme without graded discussions, the final counts 35%. Data 200 keeps the same weights for assignments, lecture participation, and the prerequisite quiz. Its discussions do not count, each Quizterm counts 10%, and the Graduate Final Project counts 20%. The final exam still counts 30%, for a total of 100%. A weighted average of at least 50% across quizterms and the final is required to pass.
 - There are 12 homeworks/projects covered by 12 slip days, with at most 4 slip days per assignment. Assignments use public and hidden autograder tests through Pensive/DataHub and require individual written solutions; LLM use is restricted to explicitly permitted sections.
 - The Fall 2026 schedule lists Homework 0 (prerequisite math/coding), Homework 1–8, Projects A1, A2, and B, plus computer-based Quizterms in the CBTF and an in-person final.
 

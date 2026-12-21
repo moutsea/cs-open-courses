@@ -217,6 +217,26 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`Data 200 grading accounts for ungraded discussions and totals 100% (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-science/Data100')
+    const grading = course.content.match(/^-.+\bData 200[^\n]*/m)?.[0].split('Data 200')[1] ?? ''
+    if (locale === 'zh') {
+      assert.match(grading, /讨论不计分/)
+      assert.match(grading, /Quizterm 各占 10%/)
+      assert.match(grading, /期末项目占 20%/)
+      assert.match(grading, /期末考试仍占 30%/)
+      assert.match(grading, /合计 100%/)
+    } else {
+      assert.match(grading, /discussions do not count/)
+      assert.match(grading, /each Quizterm counts 10%/)
+      assert.match(grading, /Graduate Final Project counts 20%/)
+      assert.match(grading, /final exam still counts 30%/)
+      assert.match(grading, /total of 100%/)
+    }
+  })
+}
+
 test('advanced machine learning roadmap keeps author attribution, check date and reading order', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')
