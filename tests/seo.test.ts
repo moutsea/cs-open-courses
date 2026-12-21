@@ -2108,3 +2108,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(completion, /cs142-test-table\.html.*TableTemplate\.fillIn.*15/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 CS142 Project 8 checks the sprint submission and demo (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 8:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1] || ''
+    const requirements = locale === 'en'
+      ? [/at least 12 story points/, /submission\.txt.*selected stories.*each.*total.*video.*link/]
+      : [/至少 12 故事点/, /submission\.txt.*选做.*各项.*总故事点.*演示视频链接/]
+    for (const requirement of requirements) assert.match(completion, requirement)
+  })
+}
