@@ -368,3 +368,28 @@ test('core course pages use guide titles in metadata, WebPage data and related l
     .find(node => node['@type'] === 'WebPage')
   assert.equal(enWebPage?.['name'], coreGuides[0].enTitle)
 })
+
+function courseSection(document: Document, heading: RegExp): Element {
+  const title = [...document.querySelectorAll('article h3')].find(node => heading.test(node.textContent ?? ''))
+  const list = title?.nextElementSibling
+  assert.ok(list?.matches('ul'), 'missing course section ' + heading)
+  return list
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('CS50x rework Scratch publishes requirements and file submission (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^Problem Set 0/)
+    const week = courseSection(document, /^(Week 0|第 0 周)/)
+    const text = assignment.textContent ?? ''
+    assert.match(text, locale === 'zh' ? /2 个角色[^。]*一个[^。]*猫/ : /two sprites[^.]*one[^.]*cat/)
+    assert.match(text, locale === 'zh' ? /3 段脚本[^。]*循环[^。]*条件[^。]*变量/ : /three scripts[^.]*loop[^.]*conditional[^.]*variable/)
+    assert.match(text, locale === 'zh' ? /至少一个输入[^。]*自定义积木/ : /custom block[^.]*at least one input/)
+    assert.ok(assignment.querySelector('a[href="https://submit.cs50.io/upload/cs50/problems/2026/x/scratch"]'))
+    for (const section of [assignment, week]) {
+      assert.match(section.textContent ?? '', /\.sb3/)
+      assert.match(section.textContent ?? '', /check50/)
+    }
+  })
+}
