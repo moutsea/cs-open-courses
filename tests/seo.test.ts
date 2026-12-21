@@ -244,6 +244,24 @@ test('Chinese Data 100 Project B warns against LLM use outside explicitly permit
   assert.doesNotMatch(project, /在禁止章节外使用 LLM/)
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`advanced machine learning roadmap points to AoS Chapter 9 for parametric inference (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')
+    const chapter = locale === 'zh' ? /AoS 第 (\d+) 章（Parametric Inference）/ : /AoS Chapter (\d+) \(Parametric Inference\)/
+    assert.equal(course.content.match(chapter)?.[1], '9')
+  })
+}
+
+for (const sentenceFragment of [
+  'Models, Statistical Inference, and Learning as a basic introduction.',
+  'Chapter 11 (Bayesian Inference) can also serve as references.',
+]) {
+  test(`English advanced machine learning roadmap rephrases the upstream passage containing “${sentenceFragment}”`, async () => {
+    const { course } = await loadCourse('en', 'advanced-machine-learning/roadmap')
+    assert.ok(!course.content.includes(sentenceFragment))
+  })
+}
+
 test('advanced machine learning roadmap keeps author attribution, check date and reading order', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')

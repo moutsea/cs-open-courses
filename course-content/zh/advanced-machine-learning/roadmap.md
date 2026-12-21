@@ -39,7 +39,7 @@
 2. 阅读 PRML 第 10、11 章：
    - 第 10 章讲 Variational Inference，第 11 章讲 MCMC，这是贝叶斯推断的两条主要路线。
    - 如果阅读 PRML 时遇到不懂的术语，可回查前面章节（第 3、4 章通常能找到定义）；若仍不清楚，再查 MLAPP。
-   - AoS 第 8 章（Parametric Inference）和第 11 章（Bayesian Inference）也可作为参考。多本书对比阅读的做法是：例如读 PRML 第 10 章遇到 posterior inference 时，回查 PRML 第 3 章（Linear Model for Regression）和 AoS 第 11 章（Bayesian Inference），比较三处对同一概念的解释、异同与联系。
+   - 需要补习参数估计与贝叶斯推断时，分别查 AoS 第 9 章（Parametric Inference）和第 11 章（Bayesian Inference）。例如，读到 PRML 第 10 章的后验推断时，可以对照 PRML 第 3 章的线性回归与 AoS 第 11 章的贝叶斯推断，看看三处如何解释后验分布。
 3. 读完 PRML 第 10、11 章后，阅读 AoS 第 24 章（Simulation Methods），并与 PRML 第 11 章对比阅读，两处都讨论 MCMC。
 4. 如果此时仍有基础概念不清楚，回到 PRML 第 3 章，与 AoS 第 11 章对比阅读。
 5. 然后读 PRML 第 13 章（跳过第 12 章），并与 MLAPP 第 17、18 章对比阅读：

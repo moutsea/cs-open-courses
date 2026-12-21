@@ -35,11 +35,10 @@ These two books represent classic Bayesian and frequentist teaching respectively
 
 ### Basic Pathway
 
-1. Start with AoS Chapter 6: Models, Statistical Inference, and Learning as a basic introduction.
-2. Read PRML Chapters 10 and 11:
-   - Chapter 10 covers variational inference and Chapter 11 covers MCMC, the two main routes for Bayesian inference.
-   - Consult earlier PRML chapters or MLAPP whenever a term is unclear. AoS Chapter 8 (Parametric Inference) and Chapter 11 (Bayesian Inference) can also serve as references.
-   - A concrete comparison method: when PRML Chapter 10 introduces posterior inference, check PRML Chapter 3 (Linear Model for Regression) and AoS Chapter 11 (Bayesian Inference), then compare how the three places interpret the same term, including similarities, differences, and connections.
+1. Use AoS Chapter 6 (Models, Statistical Inference, and Learning) to build the vocabulary for the inference methods that follow.
+2. Work through PRML Chapters 10 and 11 in order. The first introduces variational inference and the second covers MCMC.
+   - Look up unfamiliar terms in earlier PRML chapters or in MLAPP. Use AoS Chapter 9 (Parametric Inference) and Chapter 11 (Bayesian Inference) for background on estimation and Bayesian reasoning.
+   - When PRML Chapter 10 introduces posterior inference, compare it with the regression treatment in PRML Chapter 3 and the Bayesian treatment in AoS Chapter 11. Note where the explanations agree and what each one emphasizes.
 3. After PRML Chapters 10 and 11, read AoS Chapter 24 (Simulation Methods) and compare it with PRML Chapter 11, focusing on MCMC.
 4. If foundational concepts remain unclear, return to PRML Chapter 3 and compare it with AoS Chapter 11.
 5. Read PRML Chapter 13 (skip Chapter 12) and compare it with MLAPP Chapters 17 and 18:
