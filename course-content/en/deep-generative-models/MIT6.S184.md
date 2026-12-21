@@ -28,7 +28,7 @@ There is no official final project or exam in the public 2026 materials; assessm
 
 - **Steps and output:** Read the corresponding lecture notes, open Lab 1 (ODEs and SDEs), Lab 2 (flow matching and score matching), and Lab 3 (Diffusion Transformer and VAEs) from the public repository or Colab, implement each guided section, and save a reproducible notebook with outputs.
 - **Check:** Compare numerical ODE/SDE solutions and flow-matching losses with the analytic identities in the notes, verify tensor shapes and timestep embeddings, and confirm that generated samples and reconstructions are plotted in the saved notebook. Preserve outputs before exporting to PDF.
-- **Pitfall:** Clearing cell outputs makes the notebook hard to grade, and treating an SDE sampler as an ODE sampler or ignoring sign and discretization conventions gives plausible but wrong trajectories. Classifier-free guidance needs a consistent unconditional/null-class setup. Independent learners who want a larger result should add a self-designed capstone, such as training a small latent diffusion model on a public dataset, and label it as self-study rather than an official assignment.
+- **Pitfall:** Before comparing plotted trajectories, check whether the solver is for an ODE or SDE, and verify its sign and discretization conventions. For classifier-free guidance, use the same null-class convention throughout. Keep cell outputs in the graded notebook. A small latent diffusion model trained on a public dataset makes a separate capstone for independent practice after the labs.
 
 ### Weekly Self-Study Plan
 

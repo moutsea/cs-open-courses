@@ -26,9 +26,9 @@ The course spans setup (Chapter 0), Transformer models and inference with LLMs (
 
 Chapters 1–11 have end-of-chapter quizzes. Chapter 12 has hands-on GRPO exercises and ends with a [Coming soon page](https://huggingface.co/learn/llm-course/en/chapter12/7). Many sections include runnable notebooks. There are no proctored exams or formal grading in the public course; completion is self-paced. The natural capstone is a self-designed mini-project that fine-tunes or adapts a model and shares it on the Hub.
 
-- **Steps and output:** Choose a small open model and a public dataset, fine-tune with the Trainer or SFTTrainer and LoRA, evaluate on a held-out split, document the data and hyperparameters in a model card, and optionally build a Gradio demo and publish it.
-- **Check:** Verify tokenization and label alignment with small examples, confirm that the evaluation split is untouched during training, compare against a zero-shot or base-model baseline, and record model, dataset, and library versions. A demo should handle empty or malformed inputs cleanly.
-- **Pitfall:** Copying a notebook without pinning versions leads to import or API errors; fine-tuning on evaluation examples or reporting training loss only produces misleading results. Pushing a model or dataset without a license and data card creates compliance problems. Give credit to the course and dataset authors, and label the capstone as self-study rather than an official certificate.
+- **Steps and output:** For a self-study capstone, reserve a held-out split and assess the base model on it before training. Take a small open model and a public dataset, then try LoRA with Trainer or SFTTrainer. Share the data and hyperparameters in a model card. A published Gradio demo is optional.
+- **Check:** If publishing a demo, test empty or malformed inputs. In the training notebook, use a few samples to verify tokenization and label alignment. Record the model, dataset, and library versions, and keep evaluation examples out of training and tuning.
+- **Pitfall:** Before publishing anything to the Hub, check the license, include a data card, and credit the course and dataset authors. Pin notebook dependencies to keep the imports and APIs reproducible. A lower training loss alone says little about performance on unseen inputs.
 
 ### Weekly Self-Study Plan
 

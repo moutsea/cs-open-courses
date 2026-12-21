@@ -221,6 +221,36 @@ test('FSDL and CS336 render independently organized bilingual project advice', a
   }
 })
 
+test('Hugging Face and CMU 11-777 render project advice organized separately by language', async t => {
+  for (const [path, locale, checks] of [
+    ['deep-generative-models/large-language-models/HuggingFace-LLM-Course', 'en', [
+      /self-study capstone.*held-out split.*base model.*LoRA.*Trainer or SFTTrainer.*model card.*Gradio/i,
+      /empty or malformed inputs.*tokenization.*label alignment.*versions/i,
+      /publishing.*license.*data card.*credit.*pin.*training loss/i
+    ]],
+    ['deep-generative-models/large-language-models/HuggingFace-LLM-Course', 'zh', [
+      /模型卡片.*超参数.*留出集.*小型开源模型.*公开数据集.*Trainer 或 SFTTrainer.*LoRA.*Gradio/,
+      /版本.*分词.*标签.*评测集.*基线.*空输入/,
+      /训练损失.*固定.*许可.*数据卡片.*署名.*自学.*证书/
+    ]],
+    ['large-language-models/CMU11-777', 'en', [
+      /self-study.*public data.*multimodal benchmark.*compute.*AWS credits.*dataset.*baseline.*analysis.*late days/i
+    ]],
+    ['large-language-models/CMU11-777', 'zh', [
+      /迟交日.*全组.*数据集.*基线.*分析.*公开数据.*自拟多模态基准.*自学.*算力.*AWS/
+    ]]
+  ] as const) {
+    await t.test(`${locale}/${path}`, async () => {
+      const article = elements(await renderCoursePage(locale, path.split('/')), 'article')[0]
+      const items = elements(article, 'li').map(textContent)
+        .filter(line => /^(?:Steps and output:|步骤与产出：|Check:|检查方法：|Pitfall:|易错点：)/.test(line))
+      assert.equal(items.length, 3, 'project guidance includes steps, checks and pitfalls')
+      const actual = checks.length === 1 ? items.slice(-1) : items
+      for (const [index, rule] of checks.entries()) assert.match(actual[index], rule)
+    })
+  }
+})
+
 test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
   const path = ['deep-generative-models', 'CMU10423']
   for (const [locale, opening, weighting, bonus, example] of [

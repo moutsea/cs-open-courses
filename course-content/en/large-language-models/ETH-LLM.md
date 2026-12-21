@@ -28,7 +28,7 @@ Grading is 50% final exam and 50% assignments. The final exam is comprehensive a
 
 - **Steps and output:** Solve the theory assignment with full derivations and typeset proofs; complete the two practical assignments with reproducible code, experiments, and a written analysis; submit each through Moodle before its deadline.
 - **Check:** Verify derivations against the course notes, check code on the supplied data and seeds, report metrics and failure cases, and ensure the declaration of originality and formatting are present. Prepare for the comprehensive final exam across all slides and notes.
-- **Pitfall:** The course is mathematically demanding; relying on a high-level API tutorial leaves gaps in measure-theoretic definitions, tightness, and expressivity proofs. Assignment collaboration rules vary by assignment, and late work is not graded, so plan around the two May deadlines. Self-learners can use the public notes and exercises but should design their own capstone or exam-style review and label it as self-study rather than an ETH assessment.
+- **Pitfall:** Use the public notes and exercises to design an independent capstone or a practice exam. Work through measure-theoretic definitions, tightness, and expressivity proofs before moving on to implementation. An API tutorial will leave those foundations uncovered. Enrolled students should check the collaboration rules for each assignment and plan around the two May deadlines, since work after the applicable deadline is not graded.
 
 ### Weekly Self-Study Plan
 

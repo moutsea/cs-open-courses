@@ -1296,6 +1296,7 @@ test('generative models and LLM rewrites keep original titles, complete metadata
         assert.doesNotMatch(renderedBody, firstPerson, `${label}: rendered English first-person wording`)
         assert.doesNotMatch(renderedBody, chineseFirstPerson, `${label}: rendered Chinese first-person wording`)
         assert.doesNotMatch(renderedBody, oldWording, `${label}: rendered old wording`)
+        if (locale === 'en') assert.doesNotMatch(renderedBody, /\blabel\w*\b[^.!?]*\bself-study rather than\b/i, `${label}: repeated self-study sign-off`)
         const weeks = [...markdown.matchAll(/^#### (?:Week \d+|第 \d+ 周)/gm)].length
         assert.ok(weeks >= 6, `${label}: weekly self-study plan`)
         for (const pattern of locale === 'zh'
