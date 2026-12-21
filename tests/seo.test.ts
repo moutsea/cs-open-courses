@@ -1439,6 +1439,24 @@ checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
     [/5A.*在组间迁移分片.*5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]]
 ])
 
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', ([
+  ['Week 1', /make mr/],
+  ['Week 2', /make kvsrv1/, /make lock1/],
+  ['Week 3', /make RUN="-run 3A" raft1/, /make RUN="-run 3B" raft1/],
+  ['Week 4', /make raft1/],
+  ['Week 5', /make RUN="-run 4A" rsm1/, /make kvraft1/],
+  ['Week 6', /make RUN="-run 5A" shardkv/],
+  ['Week 7', /make shardkv/],
+  ['Lab 1', /make mr/],
+  ['Lab 2', /make kvsrv1/, /make lock1/, /make RUN="-run Reliable" kvsrv1/],
+  ['Lab 3', /make raft1/, /make RUN="-run 3A" raft1/],
+  ['Lab 4', /make RUN="-run 4A" rsm1/, /make kvraft1/],
+  ['Lab 5', /make RUN="-run 5A" shardkv/, /make shardkv/, /make RUN="-run TestInitQuery5A" shardkv/]
+] satisfies Array<[string, ...RegExp[]]>).map(([heading, ...commands]) => {
+  const patterns = [/<code>src<\/code>/, ...commands]
+  return [heading, patterns, patterns, [/go test/]]
+}))
+
 checkReviewedCourseSections('computer-networks/CS144', [
   ['Week 3', [/<code>origin\/check2-startercode<\/code>.*receiver message tests/],
     [/<code>origin\/check2-startercode<\/code>.*接收端消息测试/], [/handshake|握手|真实 TCP 对端|tcp_ipv4|tcp_native/]],
@@ -1502,6 +1520,28 @@ checkReviewedCourseSections('computer-networks/topdown_ustc', [
   ['(?:Self-designed routing calculation|自拟路由计算练习)', [/Set a finite infinity metric/, /16 hops in RIP/, /mark the destination unreachable when its metric reaches that limit/],
     [/设置有限的无穷大度量值/, /RIP 中的 16 跳/, /度量值达到上限时将目的地标为不可达/], [/exceeds infinity|超过无穷大/]]
 ])
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`reviewed lab commands: ${locale}/MIT6.824 overview and self-study instructions`, async () => {
+    const path = 'parallel-distributed-systems/MIT6.824'
+    const { course } = await loadCourse(locale, path)
+    const overview = course.content.split(/^### (?:Overview|概述)$/m)[1]?.split(/^## /m)[0]
+    assert.ok(overview)
+    assert.match(overview, /`src`/)
+    assert.match(overview, /`RUN="-run Wc"`/)
+    assert.doesNotMatch(course.content, /go test/)
+  })
+
+  test(`reviewed lab commands: ${locale}/MIT6.824 study guide`, () => {
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824']?.[locale]
+    assert.ok(guide)
+    const steps = guide.steps.join('\n')
+    assert.match(steps, /src[^\n]*make mr/)
+    assert.deepEqual(steps.match(/\bmake \w+/g),
+      ['make mr', 'make kvsrv1', 'make lock1', 'make raft1', 'make rsm1', 'make kvraft1', 'make shardkv'])
+    assert.doesNotMatch(steps, /go test/)
+  })
+}
 
 for (const locale of ['en', 'zh'] as const) {
   test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
