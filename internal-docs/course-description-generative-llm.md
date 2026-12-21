@@ -33,7 +33,7 @@
 | `large-language-models/CMU11-664` | 重写 | 重写 | 对齐 Fall 2025（Graham Neubig、Amanda Bertsch，限 45 人）：三次作业 + 最终共享任务（COLM 4-8 页报告）、15/20/20/20/25 评分、禁止 vLLM/SGLang、三项共享任务与 3 个免费迟交日；保留原六条资源链接 |
 | `large-language-models/CMU11-777` | 重写 | 重写 | 对齐 Fall 2024（Daniel Fried、Yonatan Bisk）：70/20/10 评分、R1-R4 与展示节点、6 个团队迟交日、Canvas 视频、有限 AWS 额度与种子任务；保留原四链接 |
 | `large-language-models/ETH-LLM` | 重写 | 重写 | 对齐 Spring 2025（Ryan Cotterell、Mrinmaya Sachan、Florian Tramèr）：测度论到安全隐私、50% 期末 + 50% 三次个人作业、4 月 30 日/5 月 30 日截止、Moodle/Zoom 与课程笔记三部分；保留原四链接 |
-| `large-language-models/PKU-LLM-Alignment` | 重写 | 重写 | 对齐 2025 春季（Yaodong Yang、Yixin Zhu）：15 讲日程、HW1 30 分（BPE/GPT-2 复现/LoRA）、HW2 20/40/40（华为云 Ascend 服务器、显存与批大小提示）、HW3 NVIDIA DOCA/BlueField-3 与 26 套共享环境；保留原六链接 |
+| `large-language-models/PKU-LLM-Alignment` | 重写 | 重写 | 对齐 2025 春季（Yaodong Yang、Yixin Zhu）：15 讲日程、HW1 30 分（BPE/GPT-2 复现/LoRA，LoRA 环境自选、T5 为示例）、HW2 20/40/40（华为云 Ascend 服务器、显存与批大小提示）、HW3 NVIDIA DOCA/BlueField-3 与 26 套共享环境；保留原六链接 |
 | `large-language-models/Tsinghua-LLM-From-Scratch` | 重写 | 重写 | 对齐 Fall 2025（Kaifeng Lyu）：CUDA/Triton/注意力和 Qwen/数据闭环讲座、四次作业各 15%（Qwen3 推理、Triton、100M 预训练、0.6B 10B token + SFT）与 40% 小组项目；2026 页面仅列出 9 月 16 日导论已注明；保留原三链接 |
 
 ## 逐页来源、版本与访问核对
@@ -60,7 +60,7 @@
 | `CMU11-664` | `https://www.phontron.com/class/lminference-fall2025/`、`/course_details`、`/schedule`、`/assignments`、`https://github.com/neubig/lminference-fall2025-code`（Fall 2025，Graham Neubig、Amanda Bertsch） | 站点、日程、作业与代码公开；Canvas 提交与测验、Piazza 限 CMU 账号；限 45 人 |
 | `CMU11-777` | `https://cmu-mmml.github.io/fall2024/`、`https://github.com/cmu-mmml/11-777-template`、`https://cmu-mmml.github.io/fall2022/projects/`（Fall 2024，Daniel Fried、Yonatan Bisk） | 站点、模板与往届项目公开；Canvas 视频/讨论与 Piazza 限 CMU；每名学生有限 AWS 额度 |
 | `ETH-LLM` | `https://rycolab.io/classes/llm-s25/`、`https://arxiv.org/abs/2311.04329`、ETH 课程目录（Spring 2025，Ryan Cotterell、Mrinmaya Sachan、Florian Tramèr） | 站点、多数幻灯片、习题与三段课程笔记公开；Moodle、Zoom 密码、录像、作业提交与考试限 ETH/选课账号 |
-| `PKU-LLM-Alignment` | `https://pku-llm.ai/course/25spring/`、`/handouts_replays/`、`/homework1/`、`/homework2/`、`/homework3/`、`https://github.com/PKU-Alignment/align-anything`（2025 春季，Yaodong Yang、Yixin Zhu） | 站点、Dropbox 讲义、Vimeo 回放、作业与代码仓库公开；华为云 Ascend 服务器与 26 套 DOCA DPU 环境仅限选课；页面许可 CC BY NC ND 4.0 |
+| `PKU-LLM-Alignment` | `https://pku-llm.ai/course/25spring/`、`/handouts_replays/`、`/homework1/`、`/homework2/`、`/homework3/`、`https://github.com/PKU-Alignment/align-anything`（2025 春季，Yaodong Yang、Yixin Zhu） | 站点、Dropbox 讲义、Vimeo 回放、作业与代码仓库公开。HW1 第 3 节允许 Colab、本机或常用计算平台，单张 T5 为可选示例。华为云 Ascend 服务器与 26 套 DOCA DPU 环境仅限选课；页面许可 CC BY NC ND 4.0 |
 | `Tsinghua-LLM-From-Scratch` | `https://kaifeng.ac/llms-from-scratch/2025/`、`/2026/`、`https://github.com/vfleaking/llms-from-scratch-fall-2025-assignment`（Fall 2025，Kaifeng Lyu；2026 页面仅导论行） | 站点、日程、幻灯片、作业仓库公开（Apache 2.0，注明改编自 Stanford CS336 Spring 2025）；未发现公开录像链接；作业需自备 GPU，无算力赞助说明 |
 
 ## 内容与事实核对要点
