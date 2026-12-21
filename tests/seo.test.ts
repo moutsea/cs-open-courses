@@ -498,6 +498,27 @@ test('Stanford CS230 project proposal requires both Gradescope and Ed submission
   }
 })
 
+test('Stanford CS224n links each current project guide and labels past reports separately', async t => {
+  const coursePath = 'deep-learning/CS224n'
+  const base = 'https://web.stanford.edu/class/cs224n/'
+  const resources = [
+    ['project/Project_Proposal_Instructions.pdf', 'Project Proposal (PDF)', '项目提案（PDF）'],
+    ['project/DFP_Instructions.pdf', 'Default Final Project (PDF)', '默认期末项目（PDF）'],
+    ['project/Project_Milestone_Instructions.pdf', 'Project Milestone (PDF)', '项目里程碑（PDF）'],
+    ['project/Project_Report_Instructions.pdf', 'Final Report (PDF)', '最终报告（PDF）'],
+    ['project.html', 'Past Project Reports', '历年项目报告集']
+  ]
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const links = Array.from(html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]+)<\/a>/g), ([, href, label]) => [href, label])
+      assert.deepEqual(links.filter(([href]) => resources.some(([path]) => href === base + path)),
+        resources.map(([path, en, zh]) => [base + path, locale === 'zh' ? zh : en]))
+    })
+  }
+})
+
 test('CMU 15-442 project requires the poster, code and MLSys 2025 PDF on Autolab', async t => {
   const coursePath = 'machine-learning-systems/CMU15-442'
   for (const locale of ['en', 'zh'] as const) {
