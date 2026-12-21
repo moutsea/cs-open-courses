@@ -22,47 +22,47 @@ Access checked 2026-12-21: the MIT OpenCourseWare syllabus, lecture notes, assig
 
 The seven assignments below are official MIT 6.092 OCW exercises. The original course ran in January IAP; the weekly plan later is a self-paced ordering of the same topics.
 
-### Assignment 0: GravityCalculator (official)
+### Assignment 1: GravityCalculator (official)
 
 - **Steps and output:** Run the supplied `GravityCalculator` starter, record its unmodified output as a comment, then modify the program to compute the falling object's final position using gravity, initial velocity, falling time, and initial position.
 - **Check:** The program prints the computed position for the provided inputs (gravity -9.81 m/s², initial velocity 0, falling time 10, initial position 0) and explains the calculation in comments.
 - **Pitfalls:** Using integer division instead of floating-point arithmetic, forgetting the initial velocity or position terms, and leaving the original placeholder output unchanged.
 
-### Assignment 1: FooCorporation (official)
+### Assignment 2: FooCorporation (official)
 
 - **Steps and output:** Write a method that computes weekly pay: base pay for up to 40 hours, 1.5 times base pay for overtime hours, base pay must be at least $8.00 per hour, and more than 60 hours is an error; print an error instead of computing invalid cases.
 - **Check:** Test the boundary hours 40 and 60, a pay below minimum wage, and several normal employees; verify overtime uses 1.5x and not 2x.
 - **Pitfalls:** Applying overtime to all hours instead of only hours over 40, checking hours after computing pay, and failing to print an error when either constraint is violated.
 
-### Assignment 2: Marathon (official)
+### Assignment 3: Marathon (official)
 
 - **Steps and output:** Given parallel arrays of runner names and times, write a method returning the index of the fastest runner and print that runner's name and time; optionally find the second fastest without duplicating the comparison logic.
 - **Check:** Run on the supplied 17 runners, confirm the fastest time and name, and test the second-fastest method by excluding the first winner.
 - **Pitfalls:** Returning the minimum time instead of its index, mixing up names and times arrays, and finding the second fastest by sorting the entire array unnecessarily or reusing the winner index.
 
-### Assignment 3: Library (official)
+### Assignment 4: Library (official)
 
 - **Steps and output:** Implement the missing methods in `Book` (title, availability, borrow, return) and `Library` (add, list available books, borrow, return) using the supplied skeleton files.
 - **Check:** Write a small driver that adds books, borrows an available one, rejects a second borrow, returns it, and prints the available list; verify each state transition.
 - **Pitfalls:** Allowing an unavailable book to be borrowed, removing the wrong book when duplicates exist, forgetting to update both book and library state, and leaving skeleton methods unimplemented.
 
-### Assignment 4: Graphics! (official)
+### Assignment 5: Graphics! (official)
 
 - **Steps and output:** Use the supplied `SimpleDraw`, `BouncingBox`, and `DrawGraphics` classes to add three shapes to the window and three `BouncingBox` objects moving in different directions, stored in an `ArrayList`.
 - **Check:** Run the program and confirm the shapes draw and the boxes move and bounce at the window edges.
 - **Pitfalls:** Not adding the boxes to the drawing loop, using a fixed list instead of `ArrayList`, starting boxes outside the window, and forgetting to update positions before redrawing.
 
-### Assignment 5: Graphics strikes back! (official)
+### Assignment 6: Graphics strikes back! (official)
 
 - **Steps and output:** Refactor the bouncing-box program so `Bouncer` moves objects that implement the supplied `Sprite` interface; complete the required sprite/bouncer methods in the provided project archive.
 - **Check:** Run the program and verify each sprite moves, reflects at every edge, and keeps its own direction and size.
 - **Pitfalls:** Implementing all methods of the `Sprite` interface incorrectly, using the wrong object's dimensions for edge checks, reversing only one velocity component, and breaking polymorphism by checking concrete classes.
 
-### Assignment 6: Magic squares (official)
+### Assignment 7: Magic squares (official)
 
-- **Steps and output:** Read the supplied files `Mercury.txt` and `Luna.txt` line by line, parse the numbers, and verify whether every row, every column, and both diagonals have the same sum; handle `IOException`.
-- **Check:** Report the computed common sum and whether each file is a magic square; verify a file that fails on rows, columns, or diagonals is rejected with a clear message.
-- **Pitfalls:** Assuming fixed whitespace or single-digit numbers, summing the wrong diagonal, ignoring exception handling, and not closing file resources.
+- **Steps and output:** Read `Mercury.txt` and `Luna.txt` line by line and handle `IOException`. For each file, parse the tab-separated integers and check whether all rows have the same sum. Optionally, check the columns and diagonals against that sum.
+- **Check:** Report whether the row sums agree in each supplied file. Verify that a file with a different sum in one row fails the check.
+- **Pitfalls:** Assuming fixed whitespace or single-digit numbers, ignoring exception handling, and not closing file resources.
 
 ## Weekly Self-Study Plan
 
@@ -101,7 +101,7 @@ The original course runs in four weeks; this seven-week plan gives one assignmen
 ### Week 7: Inheritance, exceptions, and file input/output with Magic squares
 - **Topic:** Inheritance, exception handling, file input/output, and two-dimensional data.
 - **Practice:** Read Lecture 7 and complete the Magic squares reader; then review advanced follow-on material at the linked MIT 6.005/6.031 course.
-- **Checkable output:** A program that reads both supplied files, reports row/column/diagonal sums, and handles input/output errors cleanly.
+- **Checkable output:** A program that reads both supplied files, reports whether their row sums agree, and handles input/output errors cleanly.
 
 ## Course Resources
 

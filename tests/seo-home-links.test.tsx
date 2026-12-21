@@ -510,3 +510,32 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(assignment.textContent ?? '', /standard input|标准输入/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 MIT 6.092 publishes the OCW assignment numbering (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'java', 'MIT 6.092'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignments = [...document.querySelectorAll('article h3')].flatMap(node => {
+      const match = /^(?:Assignment|作业) (\d+)[:：]\s*(.+?)\s*[(（]/.exec(node.textContent ?? '')
+      return match ? [[Number(match[1]), match[2]]] : []
+    })
+    assert.deepEqual(assignments, [
+      [1, 'GravityCalculator'], [2, 'FooCorporation'], [3, 'Marathon'], [4, 'Library'],
+      [5, 'Graphics!'], [6, 'Graphics strikes back!'], [7, 'Magic squares']
+    ])
+  })
+
+  test('C03 MIT 6.092 Magic squares requires equal row sums with optional extensions (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'java', 'MIT 6.092'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Assignment|作业) \d+[:：] *Magic squares/)
+    const week = courseSection(document, /^(Week 7|第 7 周)/)
+    const [steps, check] = [...assignment.children].map(item => item.textContent ?? '')
+    assert.match(steps, /Mercury\.txt.*Luna\.txt/)
+    assert.match(steps, locale === 'zh' ? /各行的和是否相等.*列和对角线.*选做/ : /all rows have the same sum.*[Oo]ptionally.*columns and diagonals/)
+    assert.match(check, locale === 'zh' ? /行和是否一致/ : /row sums agree/)
+    const output = week.lastElementChild?.textContent ?? ''
+    assert.match(output, locale === 'zh' ? /各行的和是否相等/ : /row sums agree/)
+    assert.doesNotMatch(output, /column|diagonal|行列|对角线/)
+  })
+}
