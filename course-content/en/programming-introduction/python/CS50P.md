@@ -34,7 +34,7 @@ The nine problem sets and final project are official CS50P assessments. Each pro
 
 ### Problem Set 2: Loops (official)
 
-- **Steps and output:** Complete camelCase, Coke Machine, the twttr handle exercise, Vanity Plates, and Nutrition Facts.
+- **Steps and output:** Complete camelCase, Coke Machine, twttr (remove uppercase and lowercase vowels from input text), Vanity Plates, and Nutrition Facts.
 - **Check:** Test loop termination, accumulated output, and invalid input handling for each program.
 - **Pitfalls:** Infinite loops on invalid input, removing characters while iterating over the string, and accepting plates that violate middle-number or punctuation rules.
 
@@ -97,7 +97,7 @@ This ten-week plan follows the CS50P weeks 0–9. The final project is separate 
 
 ### Week 2: Loops
 - **Topic:** `while` and `for` loops, input validation, and string processing.
-- **Practice:** Complete Problem Set 2 (camelCase, Coke Machine, the twttr handle exercise, Vanity Plates, Nutrition Facts).
+- **Practice:** Complete Problem Set 2 (camelCase, Coke Machine, twttr, Vanity Plates, and Nutrition Facts). In twttr, remove uppercase and lowercase vowels from input text.
 - **Checkable output:** Pass the supplied tests. In Coke Machine, enter `30` first and verify that it still displays `Amount Due: 50`. It should keep prompting for coins until the accepted total is at least 50 cents, then stop and display the change owed.
 
 ### Week 3: Exceptions

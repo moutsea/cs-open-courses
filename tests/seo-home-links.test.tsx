@@ -834,3 +834,14 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 CS50P twttr removes vowels from text (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] }) }))
+    for (const heading of [/^Problem Set 2/, /^(Week 2|第 2 周)/]) {
+      const section = courseSection(document, heading)
+      assert.match(section.textContent ?? '', locale === 'zh' ? /twttr[^。]*文本[^。]*元音/ : /twttr[^.]*remove[^.]*vowels[^.]*text/i)
+      assert.doesNotMatch(section.textContent ?? '', /twttr handle|twttr 用户名/i)
+    }
+  })
+}

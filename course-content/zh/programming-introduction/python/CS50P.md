@@ -34,7 +34,7 @@
 
 ### Problem Set 2：循环（官方）
 
-- **步骤与产出：** 完成 camelCase、Coke Machine、twttr 用户名练习、Vanity Plates 与 Nutrition Facts。
+- **步骤与产出：** 完成 camelCase、Coke Machine、twttr（移除输入文本中的大小写元音）、Vanity Plates 与 Nutrition Facts。
 - **检查方法：** 检查循环终止条件、累计输出和非法输入处理。
 - **易错点：** 非法输入导致死循环、边遍历字符串边删除字符，以及车牌规则中数字位置或标点判断错误。
 
@@ -97,7 +97,7 @@
 
 ### 第 2 周：循环
 - **主题：** `while` 与 `for` 循环、输入校验与字符串处理。
-- **练习：** 完成 Problem Set 2（camelCase、Coke Machine、twttr 用户名练习、Vanity Plates、Nutrition Facts）。
+- **练习：** 完成 Problem Set 2（camelCase、Coke Machine、twttr、Vanity Plates、Nutrition Facts）。twttr 要移除输入文本中的大小写元音。
 - **可检查产出：** 通过提供的测试。Coke Machine 首次输入 `30` 后应仍显示 `Amount Due: 50` 并继续收币，累计有效金额至少达到 50 美分才结束并显示找零。
 
 ### 第 3 周：异常
