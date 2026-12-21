@@ -217,6 +217,16 @@ PR #11，本轮起点 `40ca137ac14a3b14f0f7a6254f4794de65f0e10f`。完整复审�
 - 148 条搜索索引中仅中文 STA4273 的 `summary` 变化。296 条修订中仅同页的正文哈希与时间更新，站点地图 `lastmod` 对应正文提交时间 `2026-12-21T06:32:29.000Z`。目录路由文件逐字节不变。
 - 复核原范围 24 个静态详情页的标题、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ JSON-LD、核对日期、旧自述清理、站点地图及前轮返工断言。STA4273 保留原 H1，双语速览、FAQ 与结构化数据中的先修口径一致。两种语言的目录 API 各返回 148 条，范围内各 12 条摘要与详情页数据一致，每种语言各抽查 12 次搜索且均命中预期课程。公开产物未检出本核验记录。
 
+## 第九轮复审返工（2026-12-21）
+
+沿用 PR #11。本轮从 `6c39b22c2663d9cf340e5b90f6491aae0e838004` 起，完整复审仍以 `5852ac343ad65b4770442e432fa8a147c4858d91` 为基线，覆盖原 12 对双语页和历轮修复。
+
+- `4913b6d` 合入 `main` 的 `e60fed00a93adde377ed6108c0d8c77eb2db4610`。合入前在本地复现 `tests/seo.test.ts` 导入区冲突。解决时保留 `unified`、`rehypeParse`、`Root`、`RootContent`、`NextRequest` 和两侧全部测试。合入后确认 `main` 是当前分支的祖先，另一张卡的工具文章、测试和内部记录与 `main` 一致。
+- `3c41b3c` 修正 CS50 双语 Project 0 和第 0 周产出。核对[官方 Degrees](https://cs50.harvard.edu/ai/projects/0/degrees/)和[官方 Tic-Tac-Toe](https://cs50.harvard.edu/ai/projects/0/tictactoe/)的说明及起始 ZIP，两份 ZIP 均无测试文件。正文给出本地 `python degrees.py small` 和 `python runner.py`，分别验收最短路径与对弈结果。另行安装 check50 后可选跑两个官方检查。第 0 周交路径和对弈记录。扩展后的双语回归覆盖上述检查方法与周产出，旧正文 0/2，修正后 2/2。本站验证核对了官方命令，未执行远程 `check50`。
+- 正文提交后串行运行 `npm run data:generate`、`npm run test:seo`、`npm run test:ui`、`./node_modules/.bin/tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。SEO 261/261，UI 30/30，类型检查和 lint 退出 0，静态生成 445/445。构建仍有既有的 Next.js `middleware` 弃用提示。
+- 296 条生成修订中，双语 CS50 的哈希匹配最新正文，站点地图 `lastmod` 均为 `2026-12-21T07:03:34.000Z`。28 条工具文章仅更新修订时间，生成器取 `main` 上合并后的正文提交时间 `2026-12-21T01:13:00.000Z`，正文哈希均相同。148 条搜索索引和目录路由文件与合入提交逐字节一致，构建再次生成的三个文件与手动生成结果一致。
+- 复核原范围 24 个静态详情页及两个 CS50 构建页的 Project 0 检查方法和周产出。两种语言的目录 API 各返回 148 条，范围内各 12 条摘要与详情页数据一致。每种语言各抽查 12 次搜索，均命中预期课程，包含 `STA4273` 和 `STA 4273` 在两个语言下的四项命中。公开产物未检出本核验记录。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
