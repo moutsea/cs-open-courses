@@ -1003,6 +1003,24 @@ checkReviewedCourseSections('computer-networks/CS168', [
     [/仅向 Gradescope 提交 <code>dv_router\.py<\/code>/]]
 ])
 
+checkReviewedCourseSections('database-systems/15445', [
+  ['Project 0', [/<strong>Check:<\/strong> Remove the <code>DISABLED_<\/code> prefix from the test names/],
+    [/<strong>检查：<\/strong> 去掉测试名前的 <code>DISABLED_<\/code> 前缀/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
+    const { course } = await loadCourse(locale, 'database-systems/15445')
+    assert.match(course.content, locale === 'en'
+      ? /Course Gradescope submissions, Piazza, and Spring 2026 lecture recordings require CMU access/
+      : /校内 Gradescope 提交入口、Piazza 与 Spring 2026 录像仅限 CMU/)
+    assert.match(course.content, locale === 'en'
+      ? /opens each project's Gradescope autograder to non-CMU learners after its CMU deadline/
+      : /各项目在 CMU 截止日期后向非 CMU 学习者开放 Gradescope 自动评分/)
+    assert.doesNotMatch(course.content, /gradescope_sign\.py|Gradescope, Piazza, and Spring 2026 lecture recordings require CMU access|Gradescope、Piazza 与 Spring 2026 录像需要 CMU 权限/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
