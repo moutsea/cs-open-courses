@@ -175,6 +175,27 @@ test('rewritten machine learning, AI and data science pages expose matching meta
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS188 shows both prerequisite alternatives in the fact sheet and Course schema (${locale})`, async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['artificial-intelligence', 'CS188'] }) }))
+    const isZh = locale === 'zh'
+    const expected = isZh
+      ? /编程经验（CS 61A 或 CS 61B）[，、]命题逻辑与概率基础（CS 70 或 Math 55）/
+      : /Programming experience \(CS 61A or CS 61B\) and basic propositional logic and probability \(CS 70 or Math 55\)/
+    const factSheet = document.querySelector(`section[aria-label="${isZh ? '课程速览' : 'Course at a glance'}"]`)
+    const label = [...(factSheet?.querySelectorAll('dt') ?? [])].find(item => item.textContent === (isZh ? '先修要求' : 'Prerequisites'))
+    const value = label?.nextElementSibling?.textContent ?? ''
+    assert.match(value, expected)
+    const course = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap(script => (JSON.parse(script.textContent || '{}')['@graph'] ?? []) as Array<{ '@type': string, coursePrerequisites?: string }>)
+      .find(item => item['@type'] === 'Course')
+    assert.equal(course?.coursePrerequisites, value)
+    assert.match(document.querySelector('article')?.textContent ?? '', isZh
+      ? /推荐[^\n]*CS 61A、CS 61B 和 CS 70/
+      : /CS 61A, CS 61B, and CS 70 is recommended/)
+  })
+}
+
 for (const { path, selector } of [
   { path: 'machine-learning/CS229', selector: 'article' },
   { path: 'machine-learning/CS229', selector: 'section[aria-labelledby="study-guide-title"]' },
