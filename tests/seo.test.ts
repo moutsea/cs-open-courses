@@ -200,6 +200,17 @@ for (const locale of ['en', 'zh'] as const) {
       : /Topic[^\n]*local search[^\n]*Lectures 1–5/)
   })
 
+  test(`CMU 10-708 Week 3 includes the undirected maximum-likelihood lecture (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-machine-learning/CMU10-708')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const week = sections.find(section => /^### (?:Week 3:|第 3 周：)/.test(section)) ?? ''
+    assert.match(week, locale === 'zh'
+      ? /主题[^\n]*马尔可夫网络的最大似然[^\n]*第 7–10 讲/
+      : /Topic[^\n]*Maximum-likelihood learning of Markov networks[^\n]*Lectures 7–10/)
+    const previousWeek = sections.find(section => /^### (?:Week 2:|第 2 周：)/.test(section)) ?? ''
+    assert.match(previousWeek, locale === 'zh' ? /第 5–6 讲/ : /Lectures 5–6/)
+  })
+
   test(`CS188 Project 1 applies optimality checks by algorithm (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
     const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project 1[:：]/.test(section)) ?? ''
