@@ -987,6 +987,17 @@ checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
     [/5A.*在组间迁移分片.*5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]]
 ])
 
+checkReviewedCourseSections('computer-networks/CS144', [
+  ['Checkpoint 1', [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/],
+    [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/]],
+  ['Checkpoint 3', [/double the RTO only on a timeout retransmission with a nonzero advertised window/],
+    [/仅在通告窗口非零时才为超时重传将 RTO 翻倍/]],
+  ['Week 7', [/dropping datagrams with no matching route or an expired TTL/],
+    [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]],
+  ['Checkpoint 6', [/drop datagrams with no matching route or an expired TTL/],
+    [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]]
+])
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
