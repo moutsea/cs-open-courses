@@ -691,3 +691,25 @@ test('Nand2Tetris Project 7 tests VM input and translated assembly in their resp
     for (const extension of ['.asm', '.tst', '.cmp']) assert.ok(cpuCheck.includes(extension), `${locale}: ${extension}`)
   }
 })
+
+test('Chinese CSAPP renders the restored baseline links and credits', async () => {
+  const coursePath = 'computer-systems-basics/CSAPP'
+  const { course, facts } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'zh', coursePath }, { removeFirstHeading: true })
+  const courseVideo = 'https://www.bilibili.com/video/BV1iW411d7hd'
+  const panopto = 'https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22b96d90ae-9871-4fae-91e2-b1627b43e25e%22'
+  const baselineLinks = [
+    courseVideo,
+    'https://space.bilibili.com/354767108/',
+    'https://www.bilibili.com/video/BV1cD4y1D7uR',
+    'https://arthals.ink/about',
+    ...['data', 'bomb', 'arch', 'cache', 'tsh', 'malloc', 'proxy'].map(lab => `https://arthals.ink/blog/${lab}-lab`)
+  ]
+  assert.deepEqual(baselineLinks.filter(url => !html.includes(`href="${url}"`)), [], 'Missing baseline links')
+  assert.match(html, /href="https:\/\/space\.bilibili\.com\/354767108\/"[^>]*>九曲阑干<\/a>/)
+  assert.match(html, /href="https:\/\/arthals\.ink\/about"[^>]*>Arthals<\/a>/)
+  for (const url of [courseVideo, panopto]) {
+    assert.ok(html.includes(`href="${url}"`), url)
+    assert.ok(facts.resources.some(resource => resource.kind === 'video' && resource.url === url), url)
+  }
+})

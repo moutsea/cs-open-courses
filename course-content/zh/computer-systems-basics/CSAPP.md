@@ -83,9 +83,21 @@ CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码�
 
 如果第 7 章链接较难，可配合《程序员的自我修养：链接、装载与库》阅读链接、ELF 文件与动态库部分，并用 `readelf`/`nm` 验证书中的例子。
 
+[Arthals](https://arthals.ink/about) 在北京大学计算机系统导论（ICS）课程中整理了实验笔记。可按主题查阅，并对照所选学期的实验要求。
+
+- [Data Lab](https://arthals.ink/blog/data-lab)
+- [Bomb Lab](https://arthals.ink/blog/bomb-lab)
+- [Arch Lab](https://arthals.ink/blog/arch-lab)
+- [Cache Lab](https://arthals.ink/blog/cache-lab)
+- [Tsh Lab](https://arthals.ink/blog/tsh-lab)
+- [Malloc Lab](https://arthals.ink/blog/malloc-lab)
+- [Proxy Lab](https://arthals.ink/blog/proxy-lab)
+
 ## 课程资源
 
 - 课程网站：<http://csapp.cs.cmu.edu/>，[15-213 课程页](https://www.cs.cmu.edu/~213/)
+- 课程视频：[B 站课程录像](https://www.bilibili.com/video/BV1iW411d7hd)
 - 课程视频：<https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22b96d90ae-9871-4fae-91e2-b1627b43e25e%22>
+- 中文讲解：[九曲阑干](https://space.bilibili.com/354767108/) 的 [CSAPP 中文讲解](https://www.bilibili.com/video/BV1cD4y1D7uR)
 - 课程教材：Computer Systems: A Programmer's Perspective, 3/E
 - 课程作业：11 个 Project，[代码框架全部开源](http://csapp.cs.cmu.edu/3e/labs.html)
