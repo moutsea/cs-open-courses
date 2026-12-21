@@ -3,40 +3,131 @@
 ## 课程简介
 
 - 所属大学：UC Berkeley
-- 先修要求：无
-- 编程语言：Python, Scheme, SQL
+- 先修要求：Math 1A 可同时修读；无正式编程先修要求
+- 编程语言：Python, Gleam, SQL, JavaScript（TypeScript 可选）
 - 课程难度：🌟🌟🌟
 - 预计学时：50 小时
 
-伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。
+伯克利 CS61A 以抽象、递归、数据结构、对象、Gleam 解释器与 SQL 为主线，是编程入门系列的核心课程。
 
-CS61 系列是伯克利 CS 专业的入门课，其中：
+### 概述
 
-- CS61A: 强调抽象，让学生掌握用程序来解决实际问题，而不关注底层的硬件细节。
-- [CS61B](../../data-structures-algorithms/CS61B.md): 注重算法与数据结构以及大规模程序的构建，学生会用 Java 语言结合算法与数据结构的知识来构建千行代码级别的大型项目（一个简易的谷歌地图，一个二维版的 Minecraft）。
-- CS61C: 关注计算机体系结构，让学生理解高级语言（例如 C）是如何一步步转换为机器可以理解的 01 串并在 CPU 执行的，学生将会学习 RISC-V 架构并自己用 Logisim 实现一个 CPU。
+资料核对：2026-12-21。本页依据 UC Berkeley 2026 年秋季 CS 61A，讲师为 John DeNero 与 Kay Ousterhout。课程网站列出 40 讲、12 个 Lab、10 次 Homework 和 4 个项目：Hog、Computer Aided Typing Software（Cats）、Ants Vs. SomeBees 与 Animator。总分 300 分，包括三次期中（20、20、45 分）、期末 75 分、Quiz 10 分（8 次取最好 5 次）、Homework 10 分、项目 100 分、Lab 10 分、Discussion 10 分。2026 年秋季新增两周软件应用单元，使用 AI 辅助编程；函数式编程与解释器单元不再使用 Scheme，改为 Gleam。课程语言为 Python、Gleam、SQL 与 JavaScript，Animator 项目可选 TypeScript。
 
-CS61B 和 CS61C 在本书中均有收录。
+伯克利 CS61 系列以 CS61A 为起点，后续是讲数据结构与算法的 [CS61B](../../data-structures-algorithms/CS61B.md) 和讲计算机体系结构的 CS61C。Math 1A 是核心先修/同期课程，可以同时修读；课程没有正式编程先修，但大纲指出没有编程经验的学生通常需要更多时间，并建议有 [CS10](https://cs10.org/sp22/) 或 AP Computer Science A 基础。想先适应入门节奏的学习者也可对比伯克利 CS10 或哈佛 [CS50](https://csdiy.wiki/编程入门/C/CS50/)。
 
-回到 CS61A，注意这不仅仅是一门编程语言课，而是会深入到程序构造与运行的原理。最后你将在第 4 个 Project 中用 Python 实现一个 Scheme 的解释器。此外，抽象将是这门课的一大主题，你将学习到函数式编程、数据抽象、面向对象等等知识来让你的代码更易读，更模块化。当然，学习编程语言也是这门课的一大内容，你将会掌握 Python、Scheme 和 SQL 这三种编程语言，在它们的学习和比较中，相信你会拥有快速掌握一门新的编程语言的能力。
+2026-12-21 核对访问条件：2026 年秋季课程网站、大纲、日历、资源页、项目说明、历年考试与复习指南、讲座视频链接和在线教材 *Composing Programs* 均公开。下方还保留 Spring 2026、Fall 2024、Spring 2022 与 Fall 2020 备份，以及 Spring 2024、Fall 2022 的 B 站录像。Gradescope、Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff 面试、Lab、Discussion、Quiz 与考试需要伯克利选课或课程平台权限；课程日历中的 Askademia 链接属于外部站点，可能需要账号。
 
-注意：如果此前完全没有编程基础，直接上手 CS61A 需要一定的学习能力和自律要求。为避免课程难度过高而导致的信心挫折，可以选择一个更为友好的入门编程课程。例如伯克利的 [CS10](https://cs10.org/sp22/) 或者哈佛大学的 [CS50](https://csdiy.wiki/编程入门/C/CS50/)。
+## 项目与考核
+
+下列 4 个项目为 2026 年秋季 CS61A 官方作业。项目可两人合作，但每位学生必须理解并提交自己的实现；课程使用 Provenance 记录过程，并通过 Preceptor 或助教进行简短 checkoff 面试确认理解。
+
+### 项目 1：The Game of Hog（官方）
+
+- **步骤与产出：** 第一阶段（Problem 0–5）实现骰子游戏规则，第二阶段（Problem 6–11）用控制语句与高阶函数实现策略函数。Checkpoint 于 2026-09-10 截止，完整项目于 2026-09-17 截止，满分 25 分。
+- **检查方法：** 每完成一题运行提供的本地测试，提交 checkpoint，通过 checkoff 面试，并提交 Provenance 记录。
+- **易错点：** 误读 Sow Sad、Boar Brawl 等特殊规则、跳过 checkpoint，以及与同伴共用一份代码而非各自输入提交。
+
+### 项目 2：Computer Aided Typing Software（官方）
+
+- **步骤与产出：** 在 `cats.py` 中完成打字测试与自动纠错逻辑，分 Phase 1–4 实现打字准确度、自动纠错、多人模式及可选效率扩展。Checkpoint 于 2026-09-28 截止，完整项目于 2026-10-02 截止，满分 20 分。
+- **检查方法：** 运行提供的测试与本地 GUI，对照说明检查自动纠错结果，确认只修改 `cats.py`。
+- **易错点：** 每次按键都重复计算高代价的单词匹配分数、修改 `cats.py` 之外的文件、大小写或精确匹配处理错误，以及漏交多文件提交项。
+
+### 项目 3：Ants Vs. SomeBees（官方）
+
+- **步骤与产出：** 在 `ants.py` 中实现塔防游戏：Phase 1 基础玩法、Phase 2 更多蚂蚁、Phase 3 水域与强化。Checkpoint 1 于 2026-10-16 截止，Checkpoint 2 于 2026-10-21 截止，完整项目于 2026-10-23 截止，满分 25 分。
+- **检查方法：** 运行本地测试与 GUI，按游戏规则核对每种蚂蚁的行动，并确认只修改 `ants.py`。
+- **易错点：** 子类忘记调用父类构造器、生命值或食物更新顺序错误、伤害或阻挡行为返回值不对，以及添加新蚂蚁时破坏已有蚂蚁。
+
+### 项目 4：Animator（Gleam 或 TypeScript 版本）（官方）
+
+- **步骤与产出：** 从 Animator 的 Gleam 版或 TypeScript 版中任选其一。Phase 1（Problem 1–8）在 `src/` 实现绘图语言解释器；Phase 2（Problem 9–11）实现动画界面；Phase 3（Problem 12–14）完成扩展、部署应用并录制演示。Checkpoint 1 于 2026-11-19 截止，Checkpoint 2 于 2026-11-24 截止，完整项目于 2026-12-02 截止，满分 30 分。
+- **检查方法：** 每个阶段运行提供的测试并提交 checkpoint，确认扩展能在浏览器中运行，并遵守项目页面的合作、Provenance、AI 使用与编码代理规则。
+- **易错点：** 中途混用两个语言版本、忽略解释器的求值限制与错误处理、扩展范围过大，以及未遵守软件应用项目当前的 AI 助手规则。
+
+另有一个可选的 Hog Strategy Contest，2026-10-12 截止，属于附加竞赛，不计入 4 个必做项目。
+
+## 自学周计划
+
+以下 12 周对应 2026 年秋季讲授主题、Homework 发布时间与项目节点。Quiz、checkoff 与考试需要选课；自学者可使用公开的历年试卷、复习指南和项目本地测试。
+
+### 第 1 周：欢迎、函数与控制
+- **主题：** 课程概览、Python 函数、控制语句与环境图（第 1–4 讲）；Lab 0、Lab 1；发布 Homework 1。
+- **练习：** 安装 Python，运行 Lab/Homework 本地测试，完成 Lab 0 与 Lab 1，并开始 Hog 规则部分。
+- **可检查产出：** Lab 0、Lab 1 测试通过，Homework 1 函数题可运行。
+
+### 第 2 周：高阶函数与环境
+- **主题：** 高阶函数、环境模型、抽象与函数示例（第 4–7 讲）；Homework 2；Hog checkpoint。
+- **练习：** 完成 Homework 2 与 Hog Phase 1（Problem 0–5），在 9 月 10 日前提交 checkpoint。
+- **可检查产出：** Homework 2 测试通过，Hog Phase 1 测试通过并完成 checkpoint 提交。
+
+### 第 3 周：递归、序列与 Hog
+- **主题：** 递归、树递归、序列与容器（第 9–12 讲）；Lab 3；Homework 3；完成 Hog。
+- **练习：** 完成 Hog Phase 2（Problem 6–11），9 月 17 日前提交完整项目，并开始递归列表函数。
+- **可检查产出：** Hog 测试通过、完成 checkoff，Homework 3 递归题通过本地测试。
+
+### 第 4 周：对象、链表与树
+- **主题：** 对象、链表、树与递归数据（第 13–17 讲）；Lab 4、Lab 5；Homework 4；发布 Cats。
+- **练习：** 完成 Homework 4，开始 Cats Phase 1 打字逻辑，并在 9 月 14 日期中前完成递归复习指南。
+- **可检查产出：** Homework 4 测试通过、Cats 打字阶段本地可运行，并完成一份练习卷。
+
+### 第 5 周：可变状态、类与 Cats
+- **主题：** 可变状态、类、属性与继承（第 18–21 讲）；Lab 6；Homework 5；完成 Cats。
+- **练习：** 在 `cats.py` 中完成 Cats Phase 1–4，9 月 28 日前提交 checkpoint，10 月 2 日前提交完整项目。
+- **可检查产出：** Cats 测试与 GUI 检查通过、只改动 `cats.py`，Homework 5 可变状态测试通过。
+
+### 第 6 周：继承、迭代器与生成器
+- **主题：** 继承、迭代器、生成器与对象示例（第 21–25 讲）；Lab 7；Homework 6；发布 Ants；10 月 5 日当周期中 2。
+- **练习：** 完成 Homework 6，开始 Ants Phase 1，并完成机考期中 2 的练习题。
+- **可检查产出：** Homework 6 类测试通过、Ants 基础玩法测试通过，以及一次计时期中 2 练习结果。
+
+### 第 7 周：效率与 Gleam 函数式编程
+- **主题：** 效率、函数式编程、代数数据类型、不可变数据与 Gleam（第 24、27–29 讲）；Lab 8；Homework 7；Ants checkpoint 与完整提交。
+- **练习：** 完成 Gleam 版 Homework 7；10 月 16 日前完成 Ants Phase 1，10 月 21 日前完成 Phase 2，10 月 23 日前提交完整项目。
+- **可检查产出：** Gleam 作业测试通过、Ants 测试与 GUI 检查通过、两次 checkpoint 均已提交。
+
+### 第 8 周：解释器与 Web 应用
+- **主题：** 解释器、Web 应用、浏览器与应用（第 30–33 讲）；Lab 9；Homework 8；发布 Animator。
+- **练习：** 完成 Homework 8 解释器练习，选择 Gleam 或 TypeScript 版 Animator，并开始 Phase 1 解释器题目。
+- **可检查产出：** Homework 8 测试通过，Animator 解释器 Problem 1–4 通过本地测试。
+
+### 第 9 周：SQL 基础与 Animator Checkpoint 1
+- **主题：** SQL、表、聚合与数据库（第 34–37 讲）；Lab 10；Homework 9；Animator Checkpoint 1。
+- **练习：** 完成 Homework 9 的 SQL 查询，完成 Animator 解释器 Problem 1–8，并在 11 月 19 日前提交 Checkpoint 1。
+- **可检查产出：** SQL 作业查询通过，Animator Checkpoint 1 提交且解释器测试通过。
+
+### 第 10 周：SQL 聚合、搜索与 Animator 界面
+- **主题：** SQL 聚合、数据库、搜索与伦理（第 36–40 讲）；Lab 11；Homework 10；Animator Checkpoint 2。
+- **练习：** 完成 Animator 界面 Problem 9–11，11 月 24 日前提交 Checkpoint 2，并练习 SQL 聚合题。
+- **可检查产出：** SQL 聚合测试通过，Animator Checkpoint 2 提交且界面测试通过。
+
+### 第 11 周：Animator 扩展与部署
+- **主题：** 应用扩展、部署与演示（项目 4 Phase 3）。
+- **练习：** 实现 Animator Problem 12–14，部署应用，录制演示，并跑完全部项目测试。
+- **可检查产出：** 完整 Animator 项目通过本地测试，具备扩展、部署链接与演示录像，可在 12 月 2 日前提交。
+
+### 第 12 周：复习与期末准备
+- **主题：** 课程综合、历年期末题与复习指南。
+- **练习：** 完成 2026 年秋季期末复习指南与练习期末卷，回看递归、面向对象、Gleam、解释器与 SQL 的薄弱点，并完成 Homework 10。
+- **可检查产出：** 一份计时练习期末成绩、订正后的错题说明，以及完成的 Homework 10。
 
 ## 课程资源
 
-- 课程网站：[Fall 2026 当前学期](https://cs61a.org/)
-- 课程网站（页面备份）：[Spring 2026](https://lr2933.github.io/cs61a-spring-2026)、[Fall 2024](https://insideempire.github.io/CS61A-Website-Archive/)、[Spring 2022](https://cs61a.vercel.app/)、[Fall 2020](https://web.archive.org/web/20201219202644/https://cs61a.org/)
+- 课程网站：[Fall 2026 当前学期](https://cs61a.org/)、[Spring 2026 备份](https://lr2933.github.io/cs61a-spring-2026)、[Fall 2024 备份](https://insideempire.github.io/CS61A-Website-Archive/)、[Spring 2022 备份](https://cs61a.vercel.app/)、[Fall 2020 备份](https://web.archive.org/web/20201219202644/https://cs61a.org/)
+- 大纲与变更说明：[Fall 2026 大纲](https://cs61a.org/fa26/syllabus/)、[What's New in CS 61A](https://cs61a.org/fa26/articles/whats-new/)
 - 课程视频：[Fall 2026 官方课程日历与视频](https://cs61a.org/)、[Spring 2024 Bilibili](https://www.bilibili.com/video/BV1sy411z7nA/)、[Fall 2022 Bilibili](https://www.bilibili.com/video/BV1GK411Q7qp/)
-- [课程教材](https://www.composingprograms.com/)
-- [课程教材电子书](https://github.com/CC-bit/UCB-CS61A-Textbook/)
-- [课程教材中文翻译](https://composingprograms.netlify.app/)
+- 课程教材：[Composing Programs](https://www.composingprograms.com/)
+- 课程教材电子书：[CC-bit/UCB-CS61A-Textbook](https://github.com/CC-bit/UCB-CS61A-Textbook/)
+- 课程教材中文翻译：[Composing Programs 中文](https://composingprograms.netlify.app/)
 - 课程作业：[Fall 2026 Labs、Homeworks 与 Projects](https://cs61a.org/)、[Fall 2024 备份](https://github.com/InsideEmpire/CS61A-Assignments)
+- 复习资料：[Fall 2026 Resources](https://cs61a.org/fa26/resources/)
 
 ## 资源汇总
 
-@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/CS61A - GitHub](https://github.com/PKUFlyingPig/CS61A) 中。
+@PKUFlyingPig 整理的课程笔记与作业实现见 [PKUFlyingPig/CS61A - GitHub](https://github.com/PKUFlyingPig/CS61A)。
 
-@InsideEmpire 在学习这门课中用到的所有资源和作业实现都汇总在 [InsideEmpire/CS61A - GitHub](https://github.com/InsideEmpire/CS61A-PathwayToSuccess/)
+@InsideEmpire 整理的作业实现见 [InsideEmpire/CS61A - GitHub](https://github.com/InsideEmpire/CS61A-PathwayToSuccess/)。
 
 <!-- AUTO-COURSE-UPDATES:START -->
 ## 最新课程动态

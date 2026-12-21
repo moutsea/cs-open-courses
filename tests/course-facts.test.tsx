@@ -532,7 +532,9 @@ test('existing introductory subheadings and Difficulty Level metadata retain the
   for (const locale of ['en', 'zh'] as const) {
     const course = await readCourse(locale, 'programming-introduction/functional/CS3110')
     const summary = locale === 'zh' ? course.summary : course.summaryEn
-    assert.match(summary || '', locale === 'zh' ? /^如果说编程入门/ : /^If the best course/)
+    assert.match(summary || '', locale === 'zh' ? /^康奈尔 CS3110/ : /^Cornell CS3110/)
+    assert.match(course.content, /### Evaluation for course: Modern SICP|### 课程评价： modern SICP/)
+    assert.match(course.content, /### A Brief History of CS 3110|### 课程简史，摘自课程教材/)
     assert.equal(course.programmingLanguage, 'OCaml')
     assert.equal(course.difficulty, 'Intermediate')
   }

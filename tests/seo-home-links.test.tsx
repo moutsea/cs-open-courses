@@ -112,7 +112,7 @@ const coreGuides = [
   {
     segments: ['programming-introduction', 'python', 'CS61A'],
     zhTitle: 'CS61A 中文自学指南（Python、递归与程序抽象）',
-    enTitle: 'CS61A: Python, Scheme & Programming Abstractions',
+    enTitle: 'CS61A: Python, Recursion & Program Abstractions',
     h1: 'CS61A: Structure and Interpretation of Computer Programs'
   },
   {
@@ -145,7 +145,7 @@ test('CS61B course page keeps its own title, FAQ and canonical', async () => {
   }
 })
 
-test('core course pages use guide titles in metadata, WebPage data and related links without changing English or CS61C', async () => {
+test('core course pages use guide titles in metadata, WebPage data and related links while CS61B and CS61C stay unchanged', async () => {
   for (const guide of coreGuides) {
     const coursePath = guide.segments.join('/')
     const pathname = `/course/${coursePath}`

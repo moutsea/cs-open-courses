@@ -38,24 +38,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'programming-introduction/python/CS61A': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-21',
     source: 'https://cs61a.org/',
     related: ['programming-introduction/c/CS50', 'data-structures-algorithms/CS61B'],
     en: {
-      title: 'CS61A: Python, Scheme & Programming Abstractions',
-      description: 'Learn Berkeley CS61A with a self-study plan for Python, recursion, data abstraction, Scheme, and SQL, plus official exercises and follow-on courses.',
-      prerequisites: 'No prior course is required, but steady practice matters. If programming and debugging are both new, start with CS50 or a short Python introduction.',
-      steps: ['Practice Python expressions, functions, and environment diagrams.', 'Use small examples to understand recursion, higher-order functions, and data abstraction.', 'Complete the chosen offering’s projects and connect the ideas across Python, Scheme, and SQL.'],
-      pitfalls: 'Trace evaluation by hand before running code. Keep the return value of a function separate from what it prints, and identify the base case in recursive programs.',
-      version: 'The official homepage follows the current offering. Choose one semester and keep its homework, projects, and supporting materials together.'
+      title: 'CS61A: Python, Recursion & Program Abstractions',
+      description: 'Study Berkeley CS61A with Python, recursion, data abstraction, Gleam, SQL, and the Fall 2026 projects, plus official resources and CS50/CS61B links.',
+      prerequisites: 'Math 1A is a corequisite and may be taken concurrently; there is no formal programming prerequisite, though prior experience such as CS10 or AP Computer Science A is recommended.',
+      steps: ['Practice Python expressions, functions, environment diagrams, and recursion before moving to larger projects.', 'Build Hog, Cats, and Ants in order, using the checkpoints and local tests to verify each phase.', 'Study Gleam algebraic data types and interpreters, then complete either version of the Animator application project.', 'Connect the course to CS50 or CS10 for extra preparation and to CS61B for data structures and algorithms.'],
+      pitfalls: 'Trace evaluation by hand, separate return values from printed output, define recursive base cases, and follow the project collaboration, checkoff, Provenance, and AI-use rules.',
+      version: 'Checked 2026-12-21 against the Fall 2026 offering. Scheme is no longer taught; Gleam is used for functional programming and interpreters, and the final project uses AI-assisted application development. The public site and Composing Programs are open; Gradescope, Ed, PrairieLearn, Preceptor, and checkoffs require enrollment.'
     },
     zh: {
       title: 'CS61A 中文自学指南（Python、递归与程序抽象）',
-      description: '伯克利 CS61A 学习路线：Python、递归、数据抽象、Scheme 与 SQL，附官方练习入口、常见难点及 CS50、CS61B 衔接建议。',
-      prerequisites: '课程不要求前置课程，但需要持续练习。若编程和调试都完全陌生，可以先学习 CS50 或基础 Python。',
-      steps: ['练习 Python 表达式、函数和环境图。', '用小例子理解递归、高阶函数与数据抽象。', '完成所选学期的项目，比较 Python、Scheme 与 SQL 表达问题的方式。'],
-      pitfalls: '运行代码前先手动推演。分清返回值与打印结果，为递归写出明确的终止条件。',
-      version: '官方首页随学期更新。建议选定一个学期，使用配套的作业、项目和教材章节，避免混用要求。'
+      description: '伯克利 CS61A 中文自学指南：覆盖 Python、递归、数据抽象、Gleam、SQL 与 2026 秋季四个项目，附官方资源及 CS50、CS61B 衔接。',
+      prerequisites: 'Math 1A 可同期修读；没有正式编程先修要求，但建议具备 CS10 或 AP Computer Science A 等编程基础。',
+      steps: ['先练习 Python 表达式、函数、环境图与递归，再进入较大的项目。', '按顺序完成 Hog、Cats 与 Ants，用 checkpoint 和本地测试验证每个阶段。', '学习 Gleam 代数数据类型与解释器，再完成 Animator 两个语言版本中的一个。', '需要更多准备时可先看 CS50 或 CS10，后续用 CS61B 衔接数据结构与算法。'],
+      pitfalls: '养成手写推演习惯，区分返回值与打印输出，为递归写出终止条件，并遵守项目合作、checkoff、Provenance 与 AI 使用规则。',
+      version: '2026-12-21 核对：2026 秋季不再教授 Scheme，函数式编程与解释器改用 Gleam，最终项目加入 AI 辅助应用开发。公开站点与 Composing Programs 可访问；Gradescope、Ed、PrairieLearn、Preceptor 与 checkoff 面试需要选课权限。'
     }
   },
   'operating-systems/MIT6.S081': {
@@ -80,24 +80,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'programming-introduction/c/CS50': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-21',
     source: 'https://cs50.harvard.edu/x/',
     related: ['programming-introduction/python/CS61A', 'data-structures-algorithms/CS61B'],
     en: {
       title: 'Harvard CS50x: Computer Science Self-Study Guide',
-      description: 'Start Harvard CS50x with a practical plan for C, algorithms, Python, SQL, and the final project, including preparation advice and official resources.',
-      prerequisites: 'No programming background is needed. Allow time for problem sets as well as lectures, and practice reading compiler errors from the beginning.',
-      steps: ['Follow the introductory programming material and solve small problems independently.', 'Work through C, memory, and algorithms before moving to Python and SQL.', 'Use the final project to combine what you learned; write down the problem, scope, and tests before building.'],
-      pitfalls: 'Watching a solution can hide gaps in understanding. Reduce difficult problem sets to smaller cases and use a debugger to explain each step.',
-      version: 'Use the year shown on the official CS50x site for problem-set instructions and submission policies. Archived years may use different assignments.'
+      description: 'Study Harvard CS50x 2026 with a plan for C, Python, SQL, web development, ten problem sets, and the final project, plus access notes and official resources.',
+      prerequisites: 'No programming background is needed. Submit ten problem sets and a final project; an edX account is needed for feedback, and AI tools are allowed only on the final project with citation.',
+      steps: ['Work through Scratch and C with the week readings and problem sets, testing each program before moving on.', 'Move through arrays, algorithms, memory, and data structures, checking memory safety with Valgrind.', 'Port programs to Python, query SQL databases, and build web pages and Flask applications.', 'Design a final project with realistic scope, test it from a clean start, and submit the required video and README by 2027-06-30.'],
+      pitfalls: 'Watching a solution hides gaps. Reduce hard problems to smaller cases, use a debugger, solve problem sets independently, and follow the final-project AI citation rule.',
+      version: 'Checked 2026-12-21. The 2026 site lists eleven weeks, ten problem sets, and a final project due 2027-06-30; OpenCourseWare is free, edX submission and paid certificates are separate, and the 2025 and 2024 archives remain online.'
     },
     zh: {
       title: '哈佛 CS50x 自学指南：编程入门与项目路线',
-      description: '零基础学习哈佛 CS50x：整理 C、算法、Python、SQL 与最终项目的学习顺序，提供官方资源、作业练习建议和后续课程路线。',
-      prerequisites: '不要求编程背景。除了观看讲座，也要为习题留出时间，从一开始就练习阅读编译器报错。',
-      steps: ['跟随入门内容学习编程，并独立完成小问题。', '先练习 C、内存与算法，再推进 Python 和 SQL。', '通过最终项目串联所学，动手前写清问题、范围和验证方法。'],
-      pitfalls: '看懂答案不代表能够独立解决问题。把困难习题拆成小案例，用调试器解释程序的每一步。',
-      version: '以 CS50x 官方网站标明的年份为准，使用对应的习题要求与提交说明；归档年份的作业可能不同。'
+      description: '零基础学习哈佛 CS50x 2026：整理 C、Python、SQL、Web 开发、10 个 Problem Set 与最终项目的学习顺序，附访问说明和官方资源。',
+      prerequisites: '不要求编程背景。需完成 10 个 Problem Set 与最终项目；自动反馈需要 edX 账号，AI 工具只允许用于最终项目并注明。',
+      steps: ['先完成 Scratch 与 C，配合每周阅读和 Problem Set，每个程序先测试再继续。', '依次学习数组、算法、内存与数据结构，并用 Valgrind 检查内存安全。', '把程序改写为 Python，练习 SQL 查询，再完成网页与 Flask 应用。', '选择规模合适的最终项目，从干净环境测试并完成视频与 README，在 2027-06-30 前提交。'],
+      pitfalls: '只看答案会掩盖理解缺口。把难题拆成小例子，善用调试器，Problem Set 必须独立完成，最终项目使用 AI 时遵守注明规则。',
+      version: '2026-12-21 核对：2026 页面列出 11 周、10 个 Problem Set 和截止 2027-06-30 的最终项目；OpenCourseWare 免费，edX 提交与付费证书另行区分，2025 与 2024 归档仍在线。'
     }
   },
   'computer-architecture/CS61C': {
@@ -497,24 +497,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'programming-introduction/c/Duke-Coursera-Intro-C': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://www.coursera.org/specializations/c-programming',
     related: ['programming-introduction/c/CS50', 'data-structures-algorithms/CS61B', 'computer-systems-basics/CSAPP', 'operating-systems/MIT6.S081'],
     en: {
       title: 'Duke C Programming Specialization Study Guide',
-      description: 'The Duke C specialisation is the course to take when you can write C but do not really understand what the machine does with your variables. It is rated four stars and estimated at about one hundred ten hours, with no formal prerequisites, and it spends real time on frames, stack memory, and heap memory before attacking pointers, the part most beginners never properly learn. The debugging training is the other reason to take it: you work hands on with GDB and Valgrind instead of being told to add print statements, and the assignments include basic Git practice. The instructor suggests Emacs for the homework, so it doubles as an editor introduction.',
-      prerequisites: 'The stated prerequisite is none, so this is a genuine entry point, though you will move faster if you have written code in some language before.',
-      steps: ['Work the memory model material first: draw the frame, stack, and heap layout for every example until you can do it without looking.', 'Do the pointer and string assignments before any linked structure work, and run every program under Valgrind to read the errors it reports.', 'Learn the debugger properly with the GDB exercises: set breakpoints, inspect frames, and step through a program you did not write.', 'Use Emacs for at least one full assignment as the instructor suggests, and commit the work to Git as the course asks.'],
-      pitfalls: 'The course is labelled introductory, so it is tempting to skim the memory chapters, which are precisely the material that later makes pointers and heap bugs legible.',
-      version: 'Use the current version of the Coursera specialisation; the course may require payment according to the course page.'
+      description: 'Study Duke\'s four-course C specialization: algorithms, compilation, GDB and Valgrind, pointers, dynamic memory, files, and a Monte Carlo poker project.',
+      prerequisites: 'No prior programming experience is required; the four-course series starts with programming fundamentals and builds toward pointers, recursion, and dynamic memory.',
+      steps: ['Start with the Seven Steps process and C fundamentals, writing small tested programs.', 'Use GDB and Valgrind on planned programs to diagnose memory errors and leaks.', 'Practice pointers, arrays, strings, recursion, dynamic allocation, and file input/output under Valgrind.', 'Assemble the sorting component and Monte Carlo poker simulation, checking small cases against exact probabilities.'],
+      pitfalls: 'Skipping memory-model practice makes pointer and heap bugs opaque; validate inputs before computing, check boundary cases, and run Valgrind after every allocation change.',
+      version: 'Checked 2026-12-21. Coursera lists four courses totaling 84 course hours and estimates five months at 10 hours per week; free enrollment is listed, while verified certificates and Coursera Plus are paid and audit access can vary.'
     },
     zh: {
       title: '杜克 C 程序设计专项：指针与 GDB 训练',
-      description: '杜克 C 程序设计专项中文资料：把 frame、栈与堆内存、指针讲透，配 GDB 与 Valgrind 调试训练和少量 Git 练习，四星难度约 110 小时。课程在 Coursera、可能收费，作业建议用 Emacs，附先修与推进建议。',
-      prerequisites: '官方写的是无先修要求，因此可以作为 C 语言起点；但若写过任何语言，推进会明显更快。',
-      steps: ['先啃内存模型部分，为每个例子画出 frame、栈与堆的布局，直到不看笔记也能画对。', '指针与字符串作业放在链表类作业之前做，每个程序都用 Valgrind 跑一遍，看清它报什么错。', '用 GDB 练习把调试器学会：打断点、看栈帧、单步执行一段不是你写的代码。', '至少有一个完整作业按老师建议用 Emacs 完成，并按课程要求用 Git 提交。'],
-      pitfalls: '课名带「入门」容易让人略过内存那几章，而后面读不懂指针和堆错误，缺的正是这部分。',
-      version: '以 Coursera 专项课程当前版本为准；课程可能需要付费，具体以平台页面为准。'
+      description: '杜克大学 C 程序设计专项中文指南：四门 Coursera 课程覆盖算法、编译、GDB 与 Valgrind 调试、指针、动态内存、文件与蒙特卡洛扑克项目。',
+      prerequisites: '官方无先修要求；四门课从编程基础开始，逐步进入指针、递归与动态内存。',
+      steps: ['先从 Seven Steps 与 C 基础开始，编写并测试小程序。', '用 GDB 与 Valgrind 调试有规划的程序，定位内存错误与泄漏。', '在 Valgrind 监控下练习指针、数组、字符串、递归、动态分配与文件输入输出。', '整合排序模块与蒙特卡洛扑克模拟，用小规模精确概率核对结果。'],
+      pitfalls: '跳过内存模型会让指针和堆错误难以理解；计算前先校验输入，覆盖边界条件，每次改动分配逻辑后运行 Valgrind。',
+      version: '2026-12-21 核对：Coursera 列出四门课共 84 学时，预计每周 10 小时约 5 个月完成；页面显示可免费注册，付费证书与 Coursera Plus 另行收费，免费旁听范围可能因课程而异。'
     }
   },
   'computer-architecture/DDCA': {

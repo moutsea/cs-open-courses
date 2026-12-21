@@ -3,20 +3,119 @@
 ## Course Introduction
 
 - Offered by: UCB
-- Prerequisites: None
+- Prerequisites: None (interest in Linux systems; some CS background helpful)
 - Programming Language: Shell
 - Difficulty: 🌟🌟🌟
 - Class Hour: 20 hours
 
-This is an introductory course on Linux from UCB, which I find more systematic and clearer than MIT's similarly aimed open course, Missing Semester. This is the main reason I recommend it. While Missing Semester seems more like a course for filling gaps for students who have started programming but haven't systematically used these tools, DeCal is more suitable for absolute beginners. The twelve-week course covers Linux basics, shell programming (including tmux and vim), package management, services, basic computer networks, network services, security (key management), Git, Docker, Kubernetes, Puppet, and CUDA. It's ideal for newcomers to understand and get started with the Linux environment.
+UC Berkeley's OCF Sysadmin DeCal is a 12-week, 2-unit Linux systems administration course built around weekly hands-on labs.
 
-A slight drawback is that some course assignments require operations on remote servers, like exercises on ssh, which need UCB internal account access. However, most assignments can be practiced by setting up a virtual machine and using tools like Xshell or directly using a Linux desktop version. After completing the full course and assignments, you should have a basic understanding of Linux.
+### Overview
 
-To compensate for the inability to use remote servers and to familiarize with the Linux command line, I recommend [bandit](https://overthewire.org/wargames/bandit/). Bandit is a Wargame from OverTheWire, providing a free practice range for CTF enthusiasts. The first 15 levels of bandit are basic Linux operations without any CTF knowledge. These exercises perfectly supplement the parts of DeCal that are inaccessible to external students (mainly remote connections, file permissions, etc.).
+Resource check: 2026-12-21. This page follows the Fall 2026 offering (Weeks 0–11) published by the Open Computing Facility at https://decal.ocf.berkeley.edu/ and its linked syllabus and lab pages. The course aims to give learners comfortable use of GNU/Linux, an understanding of how processes, daemons, and filesystems work together, basic Linux networking, system security, and practical administration experience. The 2026 schedule covers UNIX and Linux history, free and open-source software, core shell and shell scripting with Vim and tmux, package management, processes and systemd services, networking, web servers, security fundamentals with GnuPG, Git and backups, Docker, Nix, and an optional Kubernetes lab. No textbook is specified; the weekly lab pages provide the readings and exercises.
+
+Access checked 2026-12-21: the course website, schedule, lecture slides, and Labs 0–11 are public under CC BY-NC-SA 4.0, and the lab starter files are on GitHub at https://github.com/0xcf/decal-labs. The course is a 2-unit pass/no-pass DeCal; completing Lab 0 is required to apply, and 10 completed labs are required for credit. Ed, Gradescope, OCF accounts, and Berkeley CalNet virtual machines require enrollment or Berkeley affiliation. External learners can complete most labs on their own local or cloud Linux VM. [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) is a separate free practice range for shell and permission drills, not part of the official DeCal schedule.
+
+## Weekly Self-Study Plan
+
+This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linux VM before Week 1; the official course is synchronous, while this schedule is a self-paced study order.
+
+### Week 1: UNIX, Linux, and the shell
+
+- **Topic:** History of UNIX and Linux, free and open-source software, shell navigation, file permissions, and archives.
+- **Practice:** Complete the Lab 1 shell exercises on a Linux machine: inspect permissions with `ls -l`, search a large file with context controls, extract a `.tgz` archive, and change execute permission on a script.
+- **Checkable output:** A terminal log or written answers showing the `pwd`/permission concepts, the recovered hidden message, the working `chmod` command, and a file written from the shell.
+
+### Week 2: Core shell and shell scripting
+
+- **Topic:** Bash scripting, pipelines, redirection, text processing, Vim basics, and tmux.
+- **Practice:** Complete Lab 2, including the Vim and tmux sections and the scripting assignment from the provided skeleton.
+- **Checkable output:** A runnable shell script that reads its inputs, produces the expected output, and handles an error case; a short note explaining the Vim modes and one tmux workflow.
+
+### Week 3: Packages and packaging
+
+- **Topic:** Package repositories, installing and querying packages, building or packaging software, and dependency basics.
+- **Practice:** Work through Lab 3 on the VM, install a package, inspect its files and dependencies, and record the commands used.
+- **Checkable output:** A transcript showing package installation and inspection, plus a short explanation of how the package manager resolves dependencies.
+
+### Week 4: Processes and services
+
+- **Topic:** Process hierarchy, orphan processes, `systemd` units, service control, and debugging a failing service.
+- **Practice:** Complete Lab 4 by creating a `systemd` service, checking its status, crashing it deliberately, and diagnosing the failure from logs.
+- **Checkable output:** A working unit file, `systemctl status` output showing the service active, and a log excerpt that explains the deliberate crash.
+
+### Week 5: Introduction to networking
+
+- **Topic:** IP addressing, DNS, ports, common network tools, and connectivity troubleshooting on Linux.
+- **Practice:** Complete Lab 5, including connectivity checks from the VM and inspection of listening ports and name resolution.
+- **Checkable output:** A short diagnostic report listing interface addresses, a DNS lookup, a reachable TCP port, and the commands used.
+
+### Week 6: Web servers
+
+- **Topic:** HTTP basics, static and dynamic web servers, configuration files, and log inspection.
+- **Practice:** Complete Lab 6 by configuring a web server on the VM and requesting a page from a browser or `curl`.
+- **Checkable output:** A served page reachable over HTTP, the server configuration file used, and an access-log line for the request.
+
+### Week 7: Security fundamentals
+
+- **Topic:** Symmetric and asymmetric cryptography, hashing, digital signatures, GnuPG key management, file permissions, and safe secret handling.
+- **Practice:** Complete Lab 7 using GnuPG to encrypt, decrypt, sign, and verify a file; inspect file modes for exposed secrets.
+- **Checkable output:** Ciphertext and decrypted plaintext that match, a verified signature, and a note identifying which file permissions should be tightened.
+
+### Week 8: Version control and backups
+
+- **Topic:** Git workflows, history inspection, remotes, and backup strategy.
+- **Practice:** Complete Lab 8 by creating or cloning a repository, committing work, inspecting history, and configuring a backup.
+- **Checkable output:** A repository with a clean history, `git log` output, and evidence of a successful backup or restore test.
+
+### Week 9: Containers with Docker
+
+- **Topic:** Images, containers, interactive containers, Dockerfiles, and containerizing a web server.
+- **Practice:** Complete Lab 9: run an interactive container, write a Dockerfile, build an image, and serve a page from the container.
+- **Checkable output:** A built image, a running container reachable on the configured port, and a Dockerfile that rebuilds the same result.
+
+### Week 10: Nix
+
+- **Topic:** Nix expression syntax, declarative configuration, NixOS options, and configuring a service.
+- **Practice:** Complete Lab 10 on the NixOS VM by writing configuration for a Minecraft server and applying it.
+- **Checkable output:** A working NixOS configuration, a service that starts after rebuilding, and a note explaining one option that changed from the default.
+
+### Week 11: Kubernetes (optional)
+
+- **Topic:** Pods, services, ingresses, `kind`, deployments, and Helm.
+- **Practice:** Complete Lab 11 if time allows: create a `kind` cluster, deploy a container, and extend a Helm deployment.
+- **Checkable output:** `kubectl` output showing the deployment and service, plus answers to the conceptual comparison between Kubernetes and Docker.
+
+## Labs and Practice Projects
+
+Labs 0–11 are official DeCal materials; the course requires 10 completed labs, and Lab 11 is optional. Each lab is graded on completion and effort, with staff solutions released after the due date. External learners can complete the same labs on a personal Linux VM.
+
+### Lab 1: Unix, the shell, and OSS (official)
+
+- **Steps and output:** Obtain a Linux machine or VM, download the supplied archive, inspect files and permissions, locate hidden text and a secret in a large file, and edit permissions so a script runs.
+- **Check:** Confirm `pwd`, archive extraction, hidden-file discovery, permission changes, and script execution each produce the documented result; compare against the staff solution when released.
+- **Pitfalls:** Running destructive commands such as `rm -rf` without checking the current directory, editing files with the wrong tool, and forgetting that execute permission is separate from read permission.
+
+### Lab 4: Processes and services (official)
+
+- **Steps and output:** Write a `systemd` unit, control it with `systemctl`, inspect the process tree with `htop` or `ps`, and debug a deliberately failing service.
+- **Check:** The service starts and stops cleanly, survives a fresh boot or restart test, and `journalctl` explains the injected failure.
+- **Pitfalls:** Wrong `ExecStart` path, missing `[Install]` section, editing a unit without `systemctl daemon-reload`, and overlooking IPv6 or VPN connectivity requirements on the supplied VM.
+
+### Lab 9: Containers with Docker (official)
+
+- **Steps and output:** Install Docker, run an interactive container, write a Dockerfile, build an image, and serve a web page from the container.
+- **Check:** `docker ps` shows the container running, the page loads from the host, and rebuilding from the Dockerfile reproduces the image.
+- **Pitfalls:** Forgetting to add the user to the `docker` group, publishing the wrong port, copying build files that break the build context, and assuming container filesystem changes persist after removal.
+
+### Suggested Self-Study Project (Not Official)
+
+Build a small self-hosted service on a Linux VM: a static web page behind a configured web server, managed by a `systemd` unit, versioned in Git, backed up, and rebuilt from a Dockerfile or Nix configuration. This is a self-designed integration exercise, not an official DeCal project; the official course assessment is the lab set.
 
 ## Course Resources
 
-- Course Website: [Official Site](https://decal.ocf.berkeley.edu/)
-- Course Videos: Available on the official course website, [Bilibili](https://www.bilibili.com/video/BV1rs4y1T7zJ/?share_source=copy_web) has an incomplete translation that only includes the first part.
-- Course Textbook: No specified textbook, but each week's labs contain enough reading material for in-depth study.
-- Course Assignments: Available on the official course website.
+- Course Website: [OCF Sysadmin DeCal](https://decal.ocf.berkeley.edu/)
+- Course Videos: [Bilibili archive](https://www.bilibili.com/video/BV1rs4y1T7zJ/?share_source=copy_web) (community upload; the official site says lecture recordings are posted for enrolled students)
+- Course Textbook: No specified textbook; weekly lab pages include readings
+- Course Assignments: [Labs 1–11](https://decal.ocf.berkeley.edu/) and [lab starter files on GitHub](https://github.com/0xcf/decal-labs)
+- Practice Range: [OverTheWire Bandit](https://overthewire.org/wargames/bandit/)
