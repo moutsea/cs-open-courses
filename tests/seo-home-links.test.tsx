@@ -231,6 +231,13 @@ for (const locale of ['en', 'zh'] as const) {
 
 for (const { slug, expected } of [
   {
+    slug: 'CS229M',
+    expected: {
+      en: /^Calculus, linear algebra, probability, and machine learning\. EE364A and CS168 are recommended but optional\.$/,
+      zh: /^微积分、线性代数、概率和机器学习。EE364A 与 CS168 为建议课程，均非必修。$/
+    }
+  },
+  {
     slug: 'STA4273',
     expected: {
       en: /^No formal prerequisites\. Prior coursework in machine learning and a strong foundation in linear algebra, multivariate calculus, probability, and programming are strongly recommended\.$/,
