@@ -96,6 +96,13 @@
 
 - Scoop 双语页在添加 versions bucket 的示例前补充 Git 前置步骤。PowerShell 7.4.20 隔离执行 [Scoop 的 `add_bucket`](https://github.com/ScoopInstaller/Scoop/blob/master/lib/buckets.ps1#L123-L127)，模拟未安装 Git 时确认函数返回 1 并给出 `Git is required for buckets` 提示。正文渲染断言修前两种语言均失败，修后均通过，并确认原有两行命令及三个 PowerShell 代码块保留。
 
+- Emacs 双语页区分用 Emacs Lisp 编写的许多命令和扩展，以及用 C 实现的部分基础命令。核对 [GNU Emacs 的 `cmds.c`](https://github.com/emacs-mirror/emacs/blob/master/src/cmds.c#L221-L266) 中的 `delete-char` 和 `self-insert-command` 定义。中文将 C 实现的说明放在现有目录描述的截断范围内。两种语言的正文断言与中文目录描述断言修前三项均失败，更新正文并重生成后均通过。
+
+相对第三轮评审 HEAD `b19534af9b56c8b1d2a01fa2300aa07b1d4d8715`，重生成只改动六篇正文的修订记录，以及搜索索引中的中文 Emacs 描述。六条修订的哈希与正文匹配，时间与对应正文提交一致。`catalog-routes.json` 逐字节不变，重复生成和构建均无额外差异。
+
+- 从原基线复验全部 14 对文章。`npm run test:seo` 通过 200/200，`npm run test:ui` 通过 30/30，`npm run test:gaps` 通过 124/124。类型检查、lint、构建及差异空白检查均通过，前两轮的回归用例继续通过。
+- 核对 28 个静态构建页的正文、核对日期、H1、canonical、语言互链和结构化数据。Docker、Scoop、Emacs 双语页的本地 HTTP 请求均返回 200 并通过正文断言。两种语言的目录 API 各返回 14 条工具文章，Emacs 描述与索引匹配。中文目录和搜索 API 均返回更正后的 C 命令说明。
+
 ### 复扫残留（归其他卡/共享组件，本卡未改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。

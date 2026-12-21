@@ -1527,7 +1527,7 @@
     "id": "essential-tools-Emacs",
     "title": "Emacs",
     "titleEn": "Emacs",
-    "description": "# Emacs ## 简介 Emacs 是以 Emacs Lisp 扩展为核心的键盘驱动文本编辑器，提供图形与终端版本以及丰富的插件生态。 ## 为什么学习 Emacs Emacs 是一款以键盘操作为核心、可通过 Emacs Lisp 扩展的文本编辑器，同时提供图形界面和终端版本。内核内置 Emacs Lisp 解释器，编辑命令、模式（major/minor mode）和插件都用 Lisp...",
+    "description": "# Emacs ## 简介 Emacs 是以 Emacs Lisp 扩展为核心的键盘驱动文本编辑器，提供图形与终端版本以及丰富的插件生态。 ## 为什么学习 Emacs Emacs 是一款以键盘操作为核心、可通过 Emacs Lisp 扩展的文本编辑器，同时提供图形界面和终端版本。部分基础命令由 C 实现，许多命令和扩展用 Emacs Lisp 编写。Emacs 内置 Lisp 解释器，用...",
     "descriptionEn": "# Emacs ## Description Emacs is a keyboard-driven, extensible editor built around Emacs Lisp, with graphical and terminal versions and a large package ecosystem. ## Why Emacs Emacs is a keyboard-d...",
     "university": "",
     "path": "essential-tools/Emacs",

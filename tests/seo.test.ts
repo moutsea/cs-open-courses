@@ -351,6 +351,27 @@ test('essential-tools articles keep original H1, third-person content, clean met
   }
 })
 
+test('Emacs articles and the Chinese catalog distinguish Lisp extensions from C commands', async t => {
+  const coursePath = 'essential-tools/Emacs'
+  for (const [locale, implementation] of [
+    ['zh', /部分基础命令由 C 实现.*许多命令和扩展用 Emacs Lisp 编写/],
+    ['en', /Many commands and extensions are written in Emacs Lisp.*some basic commands are implemented in C/i],
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+      assert.match(html, implementation)
+    })
+  }
+  await t.test('Chinese catalog description', () => {
+    const entry = buildCourseCatalog('zh').find(category => category.slug === 'essential-tools')
+      ?.courses.find(course => course.path === coursePath)
+    assert.ok(entry)
+    assert.match(entry.description, /部分基础命令由 C 实现/)
+    assert.doesNotMatch(entry.description, /都用 Lisp/)
+  })
+})
+
 test('essential-tools Git explains how to preserve local work before cleaning', async () => {
   const coursePath = 'essential-tools/Git'
   for (const locale of ['en', 'zh'] as const) {

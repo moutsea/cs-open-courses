@@ -6,7 +6,7 @@ Emacs is a keyboard-driven, extensible editor built around Emacs Lisp, with grap
 
 ## Why Emacs
 
-Emacs is a keyboard-driven, extensible text editor available in both graphical and terminal versions. Its core is an Emacs Lisp interpreter, so editing commands, modes, and plugins are written in Lisp and can be customized or extended without leaving the editor. That design supports a wide package ecosystem covering programming, project management, document reading, and other workflows beyond basic text editing.
+Emacs is a keyboard-driven, extensible text editor available in both graphical and terminal versions. Many commands and extensions are written in Emacs Lisp, and some basic commands are implemented in C. The built-in Lisp interpreter lets users customize and extend Emacs without leaving the editor. That design supports a wide package ecosystem covering programming, project management, document reading, and other workflows beyond basic text editing.
 
 Vim users can keep modal editing through [Evil](https://github.com/emacs-evil/evil), a Vim emulation layer. The two editors are not strict substitutes: Emacs has its own default keybindings, configuration language, and extension model, and productivity depends on learning its built-in help system and Emacs Lisp configuration.
 
