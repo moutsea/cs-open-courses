@@ -175,6 +175,21 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务复验完整 C06。32 个双语详情页与 8 个分类页返回 200。核对详情页唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD、此前修正内容及本轮六个实际 HTTP 响应的 `article`。双语课程 API 共核对 32 条记录，搜索共命中 32/32。`/api/docs` 返回 404，公开文件与构建输出未发现本内部说明。
 - 本轮核验覆盖公开实验规格、测试与站点生产输出。未运行课程实验、判题器或模拟器。
 
+## 第四轮返工（2026-12-22）
+
+本轮以 `828224b` 为起点。三项偏差均来自双语 Markdown，经 `loadCourse` 和 `markdownToHTML` 进入详情页的 `article`。修复集中在六份正文、对应回归和生成的版本记录。官方资料以评审留存的讲义、项目说明和配套软件包核对。
+
+| 评审项与提交 | 双语修复与核验 |
+| --- | --- |
+| Berkeley EECS 16B Labs 4–5（`aba23b5`） | 按 Spring 2024 [Lab 4](https://links.eecs16b.org/lab4-note) 恢复麦克风偏置电路、扬声器与麦克风系统频率响应和 RC 低通。按 [Lab 5](https://links.eecs16b.org/lab5-note) 恢复高通、RLC 带通和 CR-RC 带通，验收不同频率分别点亮对应 LED。分类仍在 Lab 8。 |
+| Nand2Tetris Project 6（`046756a`） | 按[项目说明](https://www.nand2tetris.org/project06)和软件包内容，用配套 Assembler 将七份 `.asm` 输入生成参考 `.hack`，再比对自写汇编器对相同输入的输出。 |
+| Stanford CS110 Labs 4 和 7（`b1034d1`） | 按 Winter 2020 [Lab 4](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/lab4/) 恢复作业 3 回顾、线程与进程、线程与互斥锁、选做多线程快速排序。按 [Lab 7](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/lab7/) 恢复线程池和代理两组讨论，去掉实作代理与并发客户端测试的要求。 |
+
+- 编辑正文前，新增的八条渲染回归分别因旧事实失败。修正后，EECS 16B 两条、Nand2Tetris 两条、CS110 四条全部通过。随后串行执行 `npm run test:seo`（411/411）、`npm run test:ui`（30/30）、`npx tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`，均退出 0。构建生成 445/445 个静态页面。
+- `npm run data:generate` 生成 148 条搜索记录和 296 条版本记录。相对 `828224b` 仅六份修改正文的 SHA-256 和提交日期更新，逐条复算一致。搜索索引与路由表逐字节不变。构建后再次生成，三个派生文件的 SHA-256 均未变化。
+- 本地生产服务复验完整 C06。32 个双语详情页与 8 个分类页均返回 200。详情页核对唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD，并从实际 HTTP 响应的 `article` 核对本轮修订。课程 API 核对 32 条双语目录记录，搜索命中 32/32。`/api/docs` 返回 404，公开文件和构建产物未发现内部核验记录。
+- 核验覆盖讲义、站点渲染和生产输出。未实际运行课程实验、判题器或模拟器。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
