@@ -145,6 +145,15 @@ Generated SEO routes and 296 course revisions
 - 正文提交后重新生成数据。296 条修订记录中仅六条更新，SHA-256 与 Git 提交时间逐条匹配。148 条搜索记录和目录路由无差异，#11 合入的主线派生数据保持不变。
 - 串行通过 SEO 280/280、UI 30/30、TypeScript、lint 和生产构建 445/445。构建仍有既存的 Next.js `middleware` 弃用提示。回环地址上的生产服务复验通过，覆盖 14 个双语详情页的正文与元数据、2 个分类页、2 个课程 API 和 14 次按语言发起的搜索。Chromium 在 390px 视口下检查了全部 14 页，均无横向溢出。`/api/docs` 仍返回 404。复审范围为相对 `c795bff` 的全部 19 个文件。
 
+## PR #14 第六轮返工复验（2026-12-21）
+
+- `2c8b6df` 按 [CS161 Project 2 政策](https://fa26.cs161.org/proj2/policies/) 的评分表和各检查点说明重排中英文项目流程。先完成规格测验与设计文档检查点，再实现 Go 函数并完成测试检查点。最终交付核对设计文档、测试覆盖率与代码。
+- `7402678` 按 [CS161 Project 3 交付要求](https://fa26.cs161.org/proj3/deliverables/) 区分个人实例计分和报告。每位学生各自实例记录八项时间戳并自动计 70 分。Gradescope 只收第 3–8 项的报告，计 30 分。结对时由一人上传并标记搭档。
+- `28484ea` 将 Bitcoin 第 2 周材料改为模块视频和课程列出的教材，第 8 周改为三个编程作业的复盘。[Coursera 公开目录](https://www.coursera.org/learn/cryptocurrency) 的模块 2 展开后只列五个视频。
+- 六条新增双语渲染回归在 `63b7732` 的旧正文上均因对应断言失败。三项修订后各有两条通过。测试进程使用独立临时 Git 全局配置，禁用系统配置并清除继承的 Git 环境变量。
+- 正文提交后重新生成派生数据。296 条修订中只更新四条，SHA-256 与 Git 提交时间逐条匹配。148 条搜索记录及目录路由无差异，系统安全类别以外的派生数据与 `c795bff` 一致。
+- 串行通过 SEO 286/286、UI 30/30、TypeScript、lint 和生产构建 445/445。构建仍提示 Next.js 的 middleware 文件命名已弃用。回环地址上的生产服务复验 14 个双语详情页、2 个分类页、2 个课程 API 和 14 次按语言发起的搜索。14 页在 Chromium 的 390px 视口下均无横向溢出，`/api/docs` 保持 404。复审范围为相对 `c795bff` 的全部 19 个文件。
+
 ## 回滚
 
 回滚本卡时撤销 14 个目标 Markdown、`src/data/course-guides.ts` 中 2 个同路径指南更新、`tests/seo.test.ts` 的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json`、`course-search-index.json` 与 `catalog-routes.json`，保留其他卡片结果。
