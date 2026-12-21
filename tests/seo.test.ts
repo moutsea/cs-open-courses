@@ -192,6 +192,28 @@ test('machine learning, AI and data science rewrites keep complete metadata, fac
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS188 Project 1 applies optimality checks by algorithm (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project 1[:：]/.test(section)) ?? ''
+    const check = project.match(/(?:Check:|检查方法：)\*\*([\s\S]*?)(?=\n- \*\*|$)/)?.[1] ?? ''
+    for (const pattern of locale === 'zh' ? [
+      /DFS[^。]*合法[^。]*到达目标[^。]*代价/,
+      /BFS[^。]*每步代价相同[^。]*步数最少/,
+      /UCS[^。]*非负[^。]*最低总代价/,
+      /A\*[^。]*一致启发式[^。]*最低总代价/,
+      /mediumMaze[^。]*默认后继顺序[^。]*DFS[^。]*130 步[^。]*BFS[^。]*68 步/,
+      /Q8[^。]*吃完所有豆子[^。]*允许次优/
+    ] : [
+      /DFS[^.]*legal[^.]*reach the goal[^.]*path cost/,
+      /BFS[^.]*equal step costs[^.]*fewest steps/,
+      /UCS[^.]*nonnegative[^.]*minimum total cost/,
+      /A\*[^.]*consistent heuristic[^.]*minimum total cost/,
+      /mediumMaze[^.]*default successor order[^.]*DFS[^.]*130 steps[^.]*BFS[^.]*68 steps/,
+      /Q8[^\n]*clears all dots[^\n]*allows suboptimal/
+    ]) assert.match(check, pattern)
+    assert.doesNotMatch(check, /verify path legality and optimality|验证路径合法性与最优性/)
+  })
+
   test(`CS188 Project 5 covers all graded work and separates self-study outputs (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
     const sections = course.content.split(/(?=^#{2,3} )/m)
