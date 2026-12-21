@@ -237,6 +237,13 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('Chinese Data 100 Project B warns against LLM use outside explicitly permitted sections', async () => {
+  const { course } = await loadCourse('zh', 'data-science/Data100')
+  const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project B：/.test(section)) ?? ''
+  assert.match(project, /易错点[^\n]*在未明确允许的章节使用 LLM/)
+  assert.doesNotMatch(project, /在禁止章节外使用 LLM/)
+})
+
 test('advanced machine learning roadmap keeps author attribution, check date and reading order', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')
