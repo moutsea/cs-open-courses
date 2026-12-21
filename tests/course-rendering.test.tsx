@@ -352,6 +352,23 @@ test('Hugging Face Week 2 reproduces the sentiment pipeline with a classifier', 
   }
 })
 
+test('CMU 11-711 identifies the Fall 2025 edition in both languages', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'CMU11-711']
+  const website = 'https://cmu-l3.github.io/anlp-fall2025/'
+  for (const [locale, edition, unsupported] of [
+    ['en', /This page follows the Fall 2025 offering/, /latest public|most recent/i],
+    ['zh', /本页采用 2025 年秋季版/, /最新公开|最近一期/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const version = elements(article, 'p').find(p => elements(p, 'a').some(a => a.properties.href === website))
+      assert.ok(version, 'the Fall 2025 edition still links to its course site')
+      assert.match(textContent(version), edition)
+      assert.doesNotMatch(textContent(article), unsupported)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {
