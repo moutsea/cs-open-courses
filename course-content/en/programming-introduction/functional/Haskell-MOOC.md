@@ -14,7 +14,7 @@ Helsinki's Haskell MOOC is a self-paced, two-part course on functional programmi
 
 Resource check: 2026-12-21. The current course at https://haskell.mooc.fi/ consists of two parts worth 5+5 ECTS credits. Part 1 has eight lectures covering Haskell expressions and types, recursion, lists, higher-order functions, type classes, algebraic data types, and monoids, ending with a Graphics exercise in Set 8. Part 2 has eight lectures covering recursion review, laziness and purity, equational reasoning, input/output and monads, functors, libraries, applicatives, QuickCheck, phantom types, and concurrency. Each lecture ends with 10–30 small programming exercises; all lecture material and exercises are openly available and can be studied at any pace.
 
-Grading is based on the share of exercises solved in each lecture: at least 50% gives grade 3, at least 80% gives grade 4, and at least 99% gives grade 5, and at least 50% is required to receive credits for a part. Credits are requested through the course's "My status" page, which requires signing in. Exercises are maintained in https://github.com/moocfi/haskell-mooc; the README says to use Stack, build with `stack build`, and check an exercise set with `stack runhaskell SetXTest.hs` from the exercises directory. The course defaults to GHC 9.2.8 and provides a `ghc-9.6.6` branch for newer toolchains. Working on the exercises assumes command-line familiarity and basic Git.
+To earn credits for Part 1 or Part 2, complete at least 50% of the exercises in each lecture. The grade thresholds for exercises in that part are 50% for grade 3, 80% for grade 4, and 99% for grade 5. Credits are requested through the course's "My status" page, which requires signing in. Exercises are maintained in https://github.com/moocfi/haskell-mooc; the README says to use Stack, build with `stack build`, and check an exercise set with `stack runhaskell SetXTest.hs` from the exercises directory. The course defaults to GHC 9.2.8 and provides a `ghc-9.6.6` branch for newer toolchains. Working on the exercises assumes command-line familiarity and basic Git.
 
 Access checked 2026-12-21: all lecture pages, quizzes, exercise sets, and the GitHub repository are public; signing in is only needed for submitting results and requesting credits. There are no official video recordings and no fixed lecture schedule. The official course channel on Telegram is open for discussion. The course page doubles as the textbook, and the README points to optional Haskell books and tutorials; no separate textbook purchase is required.
 
@@ -23,7 +23,7 @@ Access checked 2026-12-21: all lecture pages, quizzes, exercise sets, and the Gi
 ### Exercise Sets 1–8 (Part 1) and 9–16 (Part 2) (official)
 
 - **Steps and output:** Clone the course repository, run `stack build`, open each `SetX.hs` file, implement the requested functions, and verify with `stack runhaskell SetXTest.hs`. Part 1 ends with Set 8 Graphics, which draws shapes in Haskell.
-- **Check:** Each test program prints which exercises pass; aim for the official thresholds (50% for credit and grade 3, 80% for grade 4, 99% for grade 5) and confirm quiz completion on the course site.
+- **Check:** Each test program prints which exercises pass. For credit, check that each lecture reaches at least 50% and confirm quiz completion on the course site.
 - **Pitfalls:** Skipping `stack build` after changing GHC branches, treating laziness as call-by-value and causing space leaks, forgetting the required type signatures, and submitting results without checking the "My status" page.
 
 ### Suggested Self-Study Project (Not Official)
@@ -37,7 +37,7 @@ This eight-week plan covers the 16 lectures at two lectures per week. The offici
 ### Week 1: Expressions, types, and recursion
 - **Topic:** Lectures 1–2: Haskell expressions and types, program structure, indentation, recursion, guards, lists, `Maybe`, `Either`, and pattern matching.
 - **Practice:** Set up Stack and GHCi, read Lectures 1–2, and complete the exercises in Sets 1 and 2.
-- **Checkable output:** From the exercises directory, run `stack runhaskell Set1Test.hs` for Set 1. Set 2 is split into `Set2a.hs` and `Set2b.hs`. Run `stack runhaskell Set2aTest.hs` and `stack runhaskell Set2bTest.hs` separately. Solve at least 50% of the exercises and verify that your solutions pass their tests.
+- **Checkable output:** From the exercises directory, run `stack runhaskell Set1Test.hs` for Set 1. Set 2 is split into `Set2a.hs` and `Set2b.hs`. Run `stack runhaskell Set2aTest.hs` and `stack runhaskell Set2bTest.hs` separately. For each lecture, solve at least 50% of the exercises and verify that your solutions pass their tests.
 
 ### Week 2: Higher-order functions and type classes
 - **Topic:** Lectures 3–4: partial application, lambdas, list comprehensions, folds, tuples, type classes, constraints, and standard type classes.
@@ -52,7 +52,7 @@ This eight-week plan covers the 16 lectures at two lectures per week. The offici
 ### Week 4: Monoids, abstractions, IO, and the Part 1 graphics exercise
 - **Topic:** Lectures 7–8: monoids, open and closed abstractions, modeling with boxes and cases, a taste of IO, and Set 8 Graphics.
 - **Practice:** Complete Sets 7 and 8, and use GHCi to test IO actions and simple graphics output.
-- **Checkable output:** Passing Set 7 and Set 8 tests, including a working graphics exercise, with Part 1 exercises at the 50% credit threshold.
+- **Checkable output:** Passing Set 7 and Set 8 tests, including a working graphics exercise, and confirmation that in Part 1, each lecture meets the 50% exercise requirement for credit.
 
 ### Week 5: Laziness, purity, and equational reasoning
 - **Topic:** Lectures 9–10: recap of Part 1, laziness and purity, equational reasoning, infinite lists, strictness, `newtype`, and tracing.
@@ -72,7 +72,7 @@ This eight-week plan covers the 16 lectures at two lectures per week. The offici
 ### Week 8: Testing, phantom types, and review
 - **Topic:** Lecture 16: QuickCheck, phantom types, simultaneous reasoning, and where to go next.
 - **Practice:** Complete Set 16, write one QuickCheck property for an earlier function, and review weak exercise topics from both parts.
-- **Checkable output:** Passing Set 16 tests, one property test compiled and run, and Part 2 exercises at the 50% credit threshold.
+- **Checkable output:** Passing Set 16 tests, one property test compiled and run, and confirmation that in Part 2, each lecture meets the 50% exercise requirement for credit.
 
 ## Course Resources
 

@@ -944,3 +944,20 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R9 Haskell MOOC checks credit eligibility per lecture in both parts (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'functional', 'Haskell-MOOC'] }) }))
+    const chinese = locale === 'zh'
+    const overview = [...document.querySelectorAll('article p')].find(node => node.textContent?.includes('My status'))?.textContent ?? ''
+    assert.match(overview, chinese
+      ? /学分.*每一讲.*50%。.*成绩.*50%.*3 分.*80%.*4 分.*99%.*5 分/
+      : /credits.*50%[^.]*each lecture\..*grade thresholds.*50%.*grade 3.*80%.*grade 4.*99%.*grade 5/i)
+    const exercises = courseSection(document, /^(Exercise Sets 1|练习集 1)/)
+    assert.match(exercises.textContent ?? '', chinese ? /学分.*每一讲.*50%/ : /credit.*each lecture.*50%/i)
+    for (const [n, part] of [[4, 1], [8, 2]]) {
+      const output = courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)')).lastElementChild?.textContent ?? ''
+      assert.match(output, new RegExp('Part ' + part + (chinese ? '.*每一讲.*50%' : '.*each lecture.*50%')))
+    }
+  })
+}
