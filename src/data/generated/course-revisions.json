@@ -236,12 +236,12 @@
     "lastModified": "2026-12-21T05:10:55.000Z"
   },
   "en/deep-generative-models/large-language-models/CS336.md": {
-    "hash": "dfbe5eebfd62978bb46259754b989c26496c65bc0a96f6926642650ce4ffe0d5",
-    "lastModified": "2026-12-21T05:10:55.000Z"
+    "hash": "af00b89d0bb2dd2571c6d5d260fdd447b1e126b5c3b503f8719d31b7c4a35e21",
+    "lastModified": "2026-12-21T18:22:31.000Z"
   },
   "en/deep-generative-models/large-language-models/Full-Stack-Deep-Learning.md": {
-    "hash": "fb3aabfea97e58c47f87004bb90d82f7bf0089d396fbe05faa62ebcfeed2035f",
-    "lastModified": "2026-12-21T06:51:32.000Z"
+    "hash": "082f8622ebe667be75dee5e4662f8fcd828311f8cc05c1ceac76f0c784f59e92",
+    "lastModified": "2026-12-21T18:22:31.000Z"
   },
   "en/deep-generative-models/large-language-models/HuggingFace-LLM-Course.md": {
     "hash": "9b80aacd536da3d2757dac9d8c84f7cf52f3153b956dd0e43eac4d087e2988d4",
@@ -356,10 +356,12 @@
     "lastModified": "2026-12-21T01:13:00.000Z"
   },
   "en/large-language-models/Berkeley-LLM-Agents.md": {
-    "hash": "d0ef5efcf5a2ac8e090c1838e6823fab20819936c75a305b17d82056276b4855"
+    "hash": "05b35657af36ba76bcdb9271b7d06fb4a89aeea137defedc8fa060e25ed0dab8",
+    "lastModified": "2026-12-21T18:13:22.000Z"
   },
   "en/large-language-models/CMU11-664.md": {
-    "hash": "f9c81e50e8256a0a52b230d54dad9eec9ce3fac23510783496455281b79eee4e"
+    "hash": "f9c81e50e8256a0a52b230d54dad9eec9ce3fac23510783496455281b79eee4e",
+    "lastModified": "2026-12-21T17:29:23.000Z"
   },
   "en/large-language-models/CMU11-777.md": {
     "hash": "ba6bd41f6efaf6e999efb4d5e7faaf4d74c5246baa85b5878f1260de97260f0a",
@@ -826,12 +828,12 @@
     "lastModified": "2026-12-21T05:10:55.000Z"
   },
   "zh/deep-generative-models/large-language-models/CS336.md": {
-    "hash": "3e45f0132fae626c543205240714e61b2572a9176b9d8ee0fc9caac70000972f",
-    "lastModified": "2026-12-21T05:10:55.000Z"
+    "hash": "a682670c8cce84f99ecf0172f5b2dc9154dab5968f6383d089b59bb4fd3d2bd9",
+    "lastModified": "2026-12-21T18:22:31.000Z"
   },
   "zh/deep-generative-models/large-language-models/Full-Stack-Deep-Learning.md": {
-    "hash": "642e0d67605b1b3dfe5de734dca2cbd8baaa304772775adc3f3a9534ba356b78",
-    "lastModified": "2026-12-21T06:51:32.000Z"
+    "hash": "fdb6cfeac2d05c400e9b6291fb86dc3498c03c392e43b3a2022b6270d733fb8e",
+    "lastModified": "2026-12-21T18:22:31.000Z"
   },
   "zh/deep-generative-models/large-language-models/HuggingFace-LLM-Course.md": {
     "hash": "be5e99d2c940e80f5d52e9d0a7e26f0c33a88a37b95bdf369604a766357e7709",
@@ -946,10 +948,12 @@
     "lastModified": "2026-12-21T01:13:00.000Z"
   },
   "zh/large-language-models/Berkeley-LLM-Agents.md": {
-    "hash": "240aecf03ecdd225b4c589dffc1bc81b8cf37d5c5d9058546ae57600626a3f4e"
+    "hash": "c96cb59ff210b1dc9657249c4ed22ba5e2cd724d63c6e265e232710df803970b",
+    "lastModified": "2026-12-21T18:13:22.000Z"
   },
   "zh/large-language-models/CMU11-664.md": {
-    "hash": "22db3859c29c147e68393122e959add215a0abe27a2e1f4e6330286bd40a617f"
+    "hash": "22db3859c29c147e68393122e959add215a0abe27a2e1f4e6330286bd40a617f",
+    "lastModified": "2026-12-21T17:29:23.000Z"
   },
   "zh/large-language-models/CMU11-777.md": {
     "hash": "62e0ff395f0c739baca2ee2cfa7efcdd46d73f3214bf5c342a20d9a0007b3da4",

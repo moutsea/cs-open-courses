@@ -496,6 +496,21 @@ test('English-only guide dates do not bump the Chinese sitemap entry', async () 
   assert.ok(Date.parse(String(enEntry?.lastModified)) >= Date.parse('2026-12-17'))
 })
 
+test('Berkeley LLM Agents and CMU 11-664 expose both language revision dates in the sitemap', () => {
+  const entries = new Map(sitemap().map(entry => [entry.url, entry]))
+  for (const course of ['Berkeley-LLM-Agents', 'CMU11-664'] as const) {
+    const coursePath = `large-language-models/${course}`
+    for (const locale of ['en', 'zh'] as const) {
+      const file = `${locale}/${coursePath}.md` as keyof typeof revisions
+      const revision: { lastModified?: string } = revisions[file]
+      const url = absoluteUrl(localizedPath(locale, `/course/${coursePath}`))
+      const date = revision.lastModified
+      assert.ok(date && Date.parse(date) > 0, `Missing revision date for ${file}`)
+      assert.equal(entries.get(url)?.lastModified, date, url)
+    }
+  }
+})
+
 test('sitemap includes every course and topic with reciprocal language alternates and no epoch dates', async () => {
   const entries = sitemap()
   const urls = new Set(entries.map(entry => entry.url))

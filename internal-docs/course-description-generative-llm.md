@@ -95,14 +95,14 @@ Generated 148 course search entries
 Generated SEO routes and 296 course revisions
 ```
 
-核对结果：
+首次生成的核对结果如下。返工后的结果见下方「2026-12-22 复审返工与最终验证」。
 
 - `src/data/generated/catalog-routes.json` 无 diff。
 - `src/data/generated/course-search-index.json` 仅本卡 20 个路径条目变化（描述与双语摘要同步为新手写概述；路线图摘要保持空，描述为正文摘录）。
 - `src/data/generated/course-revisions.json` 中本卡 40 个文件（20 路径 × 2 语言）更新为正文提交 `5de4f962a42` 的哈希与 `2026-12-21T05:10:55.000Z`；生成脚本同时使 28 个 `essential-tools` 条目的 `lastModified` 由 `2026-12-20T21:22:40.000Z` 变为 `2026-12-21T01:13:00.000Z`（哈希未变）。原因是基线合并提交 `e60fed0` 的提交时间晚于原内容提交，`git log` 现解析到该合并提交；按「不手改生成文件、不手填日期」保留脚本确定性输出并随派生数据提交。
 - 构建时再次执行 `data:generate`，生成结果与 `9976e4c8013182a32a54b9c6ad9f20335c746cf8` 一致，构建后 `git status` 干净。
 
-## 验证结果（2026-12-21）
+## 初次提交验证结果（2026-12-21）
 
 所有检查在最后代码/派生数据提交 `a9f2afade53c` 之后串行执行；构建前负载约 3.64、可用内存约 21GiB，无并行重活或后台 AI。
 
@@ -117,10 +117,14 @@ Generated SEO routes and 296 course revisions
 - 内部文档隔离：本文仅位于仓库根 `internal-docs/`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 均未检出文件名或正文特征串，构建路由目录无 `/api/docs`（仅有 `[locale]`、`analytics`、`course-ai`、`cron`、`search`、`track`）。
 - 公开构建 HTML 残留归属：中文页仍包含基线 `src/lib/markdownProcessor.ts` 在「课程资源」后注入的 `添加微信liangtangjhz免费领取互联网大厂面试资料`（R 卡，未合入）；全站公共组件仍有 F 卡的 `My learning/我的学习`、`我们的其他产品` 等共享文案；其他目录课程与 C01–C12 其余正文尚未处理，最终合入卡再做全站复扫。本卡 40 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与课程 API 上述来源均零命中。
 
-## 2026-12-22 复审返工
+## 2026-12-22 复审返工与最终验证
 
-- Berkeley LLM Agents 的范围说明区分 bCourses 原始录像的 Berkeley 登录要求、公开 MOOC Coursework 自学文件，以及仅限选课学生的正式提交、反馈与评分；记录 MOOC Lab 1 的 instructions/code 与 quiz archive 可匿名访问。`tests/course-rendering.test.tsx` 双语渲染回归先在旧正文下失败（en/zh 两个 locale 子测试均失败），改后 `node --import tsx tests/course-rendering.test.tsx` 为 80/80 通过。
-- FSDL 与 CS336 的双语项目建议分别组织，保留步骤、验收口径与课程事实。FSDL 英文从接口兼容性讲起，中文从重试与失败反馈讲起。CS336 英文先区分自拟结课项目与正式作业，中文先讲算力开销与数值排错。四个双语渲染子测试在旧正文下均失败，改后完整渲染测试 85/85 通过。
+- `94255dc` 区分 Berkeley 公开的 MOOC Coursework（Lab 1 材料与测验归档）和仅对选课学生开放的正式提交、反馈与评分。原始录像登录要求、公开剪辑录像与 MOOC 链接保持原样。双语渲染子测试在旧正文下均失败，修订后通过。
+- `b523a4d` 分别组织 FSDL 和 CS336 的双语项目步骤、检查与易错点。FSDL 英文先讲接口兼容性，中文先讲重试与失败反馈。CS336 英文先明确自拟项目的范围与荣誉准则，中文先讲算力开销与数值排错。原有课程事实和验收要求保留。四个渲染子测试在旧正文下均失败，修订后通过。完整课程渲染测试通过 85 项。
+- `bf5d0c0` 将 `origin/main` 的 `b191994` 同步到 PR #13 的功能分支，保留 main 已合入的课程、指南、索引与测试。此前的 CMU 11-664 作业阶段修复 `b4c0a82` 和 Berkeley 自纠错修复 `c6d7919` 继续保留。
+- Berkeley LLM Agents 与 CMU 11-664 的旧 revision 数据只有正文哈希，四个双语 sitemap 条目因此缺少 `lastModified`。先提交最终 Markdown，再运行 `npm run data:generate` 取得 Git 历史中的日期。相对同步后的 `origin/main`，本轮只更新 Berkeley、CMU 11-664、FSDL 和 CS336 各自的双语 revision，共八条。搜索索引与目录路由未因本轮正文变更产生差异。
+- 新增的 sitemap 回归在旧数据下报缺少 Berkeley 英文日期，重新生成后通过，并验证四条双语记录的日期均传入 sitemap。构建产物 `.next/server/app/sitemap.xml.body` 中也核对了四个 URL 的 `lastmod`。构建后再运行生成器，三个派生文件均保持一致。
+- 最终串行验证通过 `npm run test:seo`（442 项）、`npm run test:ui`（30 项）、`npm run test:gaps`（124 项）、`node_modules/.bin/tsc --noEmit`、`npm run lint` 与 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445 个静态页面）。
 
 ## 回滚
 
