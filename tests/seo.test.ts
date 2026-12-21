@@ -2165,3 +2165,24 @@ test('CS148 HW3-HW5 and the weekly plan match the Blender exercises in both loca
     assert.match(week5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
   }
 })
+
+test('GAMES202 scopes WebGL to Assignments 0-4 and describes Assignment 5 as C++/CMake', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-graphics/GAMES202')
+    const en = locale === 'en'
+    const environment = course.content.split(en ? '## Assignments, Environment, and Checks' : '## 作业、环境与检查方法')[1]?.split(en ? '\n- **Assignment 0' : '\n- **作业 0')[0] || ''
+    assert.match(course.content, en
+      ? /WebGL starter packages.*Assignment 0.*Assignments 1–4/
+      : /WebGL.*作业 0.*作业 1–4/)
+    assert.doesNotMatch(course.content, en
+      ? /WebGL starter packages.*Assignments 1–5/
+      : /WebGL 框架.*作业 1–5/)
+
+    const assignment5 = course.content.split(en ? '- **Assignment 5 —' : '- **作业 5：')[1]?.split(en ? '\n- **Final' : '\n- **期末大作业')[0] || ''
+    assert.match(environment, /CMake\/C\+\+17/)
+    assert.match(environment, /src\/main\.cpp/)
+    assert.match(environment, en ? /reads and writes EXR/i : /读取 EXR.*写入 EXR/)
+    assert.match(assignment5, /src\/denoiser\.cpp/)
+    assert.doesNotMatch(assignment5, /WebGL|browser|浏览器/)
+  }
+})
