@@ -762,3 +762,20 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week(4).textContent ?? '', /September 14|9 月 14 日/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R6 CS106L distinguishes the activity policy and follows the weekly links (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106L'] }) }))
+    const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+    const activity = courseSection(document, /^(In-Class Activities|课堂活动)/)
+    assert.match(activity.textContent ?? '', locale === 'zh' ? /政策.*第 2 周.*14.*课表.*第 1 周/ : /policy.*14.*Week 2.*schedule.*Week 1/i)
+    assert.match(week(1).textContent ?? '', locale === 'zh' ? /可用.*C\+\+20.*自查/ : /C\+\+20.*self-check/i)
+    for (const n of [2, 3, 4, 5, 6, 8]) {
+      assert.match(week(n).lastElementChild?.textContent ?? '', locale === 'zh' ? /当周两个活动/ : /both activities for the week/i)
+    }
+    assert.match(week(7).textContent ?? '', locale === 'zh' ? /11 月 3 日.*停课.*11 月 5 日.*移动语义/ : /November 3.*no class.*November 5.*move semantics/i)
+    assert.match(week(7).lastElementChild?.textContent ?? '', locale === 'zh' ? /当周一个活动/ : /one activity for the week/i)
+    assert.doesNotMatch(week(7).textContent ?? '', /optional/i)
+    assert.match(week(8).textContent ?? '', locale === 'zh' ? /11 月 10 日.*std::optional/ : /November 10.*std::optional/i)
+  })
+}
