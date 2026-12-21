@@ -980,3 +980,14 @@ for (const locale of ['en', 'zh'] as const) {
       : /Finance.*at least one.*manually verified.*personal touch/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R10 CS220 publishes the homework sharing rule (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs220'] }) }))
+    const issues = document.querySelector('article a[href="https://github.com/kaist-cp/cs220/issues"]')
+    assert.ok(issues)
+    const guidance = issues.closest('p')?.textContent ?? ''
+    assert.match(guidance, /must keep (?:your )?assignment work private|不得向他人公开作业/)
+    assert.match(guidance, /[Cc]lone the upstream repository directly.*private repository|直接克隆上游仓库.*私有仓库/)
+  })
+}
