@@ -281,16 +281,26 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
-  test(`CS50 Project 0 distinguishes Degrees CLI from the supplied Tic-Tac-Toe GUI (${locale})`, async () => {
+  test(`CS50 Project 0 distinguishes local checks from optional official checks (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
-    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project 0[:：]/.test(section)) ?? ''
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const projects = sections.find(section => /^## (?:Projects and Assessments|编程项目与考核)/.test(section)) ?? ''
+    const project = sections.find(section => /^### Project 0[:：]/.test(section)) ?? ''
+    const week = sections.find(section => /^### (?:Week 0:|第 0 周：)/.test(section)) ?? ''
     const steps = project.match(/(?:Steps and output:|步骤与产出：)[^\n]*/)?.[0] ?? ''
     const check = project.match(/(?:Check:|检查方法：)[^\n]*/)?.[0] ?? ''
+    const output = week.match(/(?:Checkable output:|可检查产出：)[^\n]*/)?.[0] ?? ''
     assert.match(steps, /Degrees[^\n]*`python degrees\.py large`/)
     assert.match(steps, /Tic-Tac-Toe[^\n]*`tictactoe\.py`[^\n]*(?:minimax|极小极大)/)
-    assert.match(check, /`python runner\.py`/)
-    assert.match(check, locale === 'zh' ? /自带[^\n]*图形界面[^\n]*对弈/ : /provided graphical interface[^\n]*play/)
+    assert.match(check, locale === 'zh'
+      ? /本地[^\n]*`python degrees\.py small`[^\n]*最短路径[^\n]*`python runner\.py`[^\n]*自带的图形界面[^\n]*对弈/
+      : /Locally[^\n]*`python degrees\.py small`[^\n]*shortest paths[^\n]*`python runner\.py`[^\n]*provided graphical interface[^\n]*play/)
+    assert.match(check, locale === 'zh'
+      ? /可选的官方检查[^\n]*另行安装 check50[^\n]*`check50 ai50\/projects\/2024\/x\/degrees`[^\n]*`check50 ai50\/projects\/2024\/x\/tictactoe`/
+      : /optional official checks[^\n]*install check50 separately[^\n]*`check50 ai50\/projects\/2024\/x\/degrees`[^\n]*`check50 ai50\/projects\/2024\/x\/tictactoe`/)
+    assert.match(output, locale === 'zh' ? /演员路径[^\n]*记录[^\n]*Tic-Tac-Toe[^\n]*对弈记录/ : /actor path[^\n]*record[^\n]*Tic-Tac-Toe/)
     assert.doesNotMatch(project, /two working programs with command-line interfaces|两个可运行的命令行程序/)
+    assert.doesNotMatch(projects + check + output, /Each project includes[^\n]*and tests|每个项目都提供[^\n]*与测试|provided tests|pass(?:ing)? project tests|自带测试|项目测试/)
   })
 
   test(`CS50 Crossword distinguishes the local run from optional check50 (${locale})`, async () => {
