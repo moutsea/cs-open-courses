@@ -27,7 +27,7 @@ Before the first lecture, review:
 - **Proof technique:** natural deduction, induction on naturals, structural induction on syntax trees, and rule induction on derivations. Almost every later result is proved by one of these.
 - **Small-step operational semantics:** configurations, transition relations, derivation trees, termination and stuck states. Be able to state what a transition system does and does not describe.
 - **Type systems:** typing judgments, contexts, axioms and inference rules, and the difference between syntax, typing and semantics.
-- **Functional programming:** algebraic datatypes, recursion, environments and closures. The L1 and L2 model code is available in Standard ML and OCaml; choose one ML implementation and run it locally.
+- **Functional programming:** algebraic datatypes, recursion, environments and closures. L1 implementations are available in OCaml, Java and Standard ML. The L2 implementation uses Standard ML. Use Standard ML to run both sets of examples locally.
 - **Reading:** start with the relevant chapters of Pierce's *Types and Programming Languages* (2002) and Winskel's *The Formal Semantics of Programming Languages* (1993). Both are listed on the official page, along with Hennessy's older text.
 
 ### Assignments and Project Work

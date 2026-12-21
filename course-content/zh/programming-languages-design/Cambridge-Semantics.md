@@ -27,7 +27,7 @@
 - **证明方法：** 自然数归纳、语法树上的结构归纳、基于推理规则的规则归纳，以及分类讨论。后面的类型安全与等价性证明几乎都会用到它们。
 - **小步操作语义：** 配置、迁移关系、推导树、终止与 stuck 状态。要能说清迁移系统描述了什么、没有描述什么。
 - **类型系统：** 类型判断、上下文、公理与推理规则，以及语法、类型和语义三者的区别。
-- **函数式编程：** 代数数据类型、递归、环境与闭包。L1、L2 模型代码提供 Standard ML 与 OCaml 版本，选一个 ML 实现，在本地把示例跑起来。
+- **函数式编程：** 代数数据类型、递归、环境与闭包。L1 提供 OCaml、Java 和 Standard ML 实现，L2 提供 Standard ML 实现。在本地运行两套示例时请选择 Standard ML。
 - **参考书：** 官方页面列出 Pierce 的 *Types and Programming Languages*（2002）、Winskel 的 *The Formal Semantics of Programming Languages*（1993），以及较旧的 Hennessy 教材。
 
 ### 作业与自拟练习

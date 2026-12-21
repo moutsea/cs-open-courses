@@ -678,6 +678,21 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`Cambridge L1 and L2 examples both run in Standard ML (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/Cambridge-Semantics'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /^<li><strong>(?:Functional programming|函数式编程)/.test(line)) || ''
+    assert.match(item, locale === 'zh'
+      ? /L1 提供 OCaml、Java 和 Standard ML 实现，L2 提供 Standard ML 实现/
+      : /L1 implementations are available in OCaml, Java and Standard ML\. The L2 implementation uses Standard ML/)
+    assert.match(item, locale === 'zh'
+      ? /在本地运行两套示例时请选择 Standard ML/
+      : /Use Standard ML to run both sets of examples locally/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
