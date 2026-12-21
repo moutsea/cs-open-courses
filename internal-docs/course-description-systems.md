@@ -60,7 +60,7 @@
 
 - **去除亲历口吻与翻译腔：** 删除“the best computer architecture course I have ever taken”“The name of the instructor…enough reason”“这门课最精华的部分…就更牛了”“之前一直听说…有幸…”“I had always heard…”等自述与宣传语气；全部改为围绕课程、版本、实验与检查点的第三人称客观说明。中英文按各自语言组织，不逐句翻译。
 - **每页摘要与元数据：** 摘要段均 ≤150 字符并以句号/。结束，无 `...`/`…`；6 个既有指南（`DDCA`、`CS61C`、`CSAPP`、`CS162`、`MIT6.S081`、`NJUOS`）的 `description` 同步重写为 ≤158 字符完整句并更新 `updatedAt: 2026-12-21`，CS61C 中英文标题保持既有测试要求不变。目录、搜索索引与 API 摘要由同一摘要生成。
-- **H1/锚点/链接保留：** 32 个文件保留了既有 H1–H3 标题。CS61C 双语正文保留 `[CS61B](../data-structures-algorithms/CS61B.md)` 与 `Nand2Tetris` 链接，中文版保留 `./N2T.md` 内链。首次评审确认，中文 CSAPP 相对基线缺少 12 个 URL，撤销此前“全部原有 URL 保留”的结论。返工恢复课程录像、九曲阑干与 Arthals 的署名及七篇实验笔记，共 11 个基线 URL。逐条核对渲染后的链接和署名，11 个地址随重定向均返回 HTTP 200。Panopto 入口仍保留，访问需 CMU 账号。另有一篇漏洞利用操作教程未恢复。
+- **H1/锚点/链接保留：** 32 个文件保留了既有 H1–H3 标题。CS61C 双语正文保留 `[CS61B](../data-structures-algorithms/CS61B.md)` 与 `Nand2Tetris` 链接，中文版保留 `./N2T.md` 内链。首次评审确认，中文 CSAPP 相对基线缺少 12 个 URL。返工恢复课程录像、九曲阑干与 Arthals 的署名及八篇实验笔记，共 12 个基线 URL。逐条核对渲染后的链接和署名，12 个地址随重定向均返回 HTTP 200。Panopto 入口仍保留，访问需 CMU 账号。
 - **第一人称与旧自述扫描：** 对 32 个 Markdown 源文件、摘要、SEO 描述、搜索索引与目录摘要扫描英文 `I/me/my/we/us/our` 与中文 `我/咱/笔者/本人/亲测`，以及 `I took the version`、`微信号`、`加微信`、`liangtangjhz` 等残留；正文、摘要与元数据均零命中。人工排除的误报：EE16 H1 中的罗马数字 `I&II`、N2T 课程名 `Nand2Tetris I/II` 与 `Part I/II`、技术缩写 `I/O`、中文书名《程序员的自我修养》。
 - **电路/架构/系统/OS 实验环境：** EE16 核对 Arduino Leonardo、面包板、运放、S1XT33N 小车与 DataHub；EE120 核对 Python/NumPy/SciPy/scikit-learn 六个 notebook；DDCA 核对 Basys 3 + Vivado 九个线下实验；CS61C 核对 Venus、Logisim Evolution、Gradle/Gradescope 与 `61c-teach` starter；CA 核对 SystemVerilog/C 模拟器与 Fall 2026 Labs 1–4 + Bonus 5；COS217 核对 armlab/gcc217/ARMv8；CS110 核对 C/C++/Unix/gdb/Valgrind/Make；COS318 核对 Bochs/GCC/createimage/IA-32；HITOS 核对 Bochs/as86/Linux 0.11；CS162 核对 Pintos/gdb/C/x86；MIT6.S081 核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链；NJUOS 核对 Ubuntu 22.04 容器与本地测试。
 - **版本配套：** CS61C 标明 Fall 2026 与 Su26/Fa24/Fa20 归档；MIT 6.S081 区分 2021 6.S081（10 labs 含 thread + 2021 book）与 Fall 2026 6.1810（9 labs + 当前 book）、Fall 2025 归档；CSAPP 区分 15-213 L0–L8 与 CS:APP 3e 11 个公开骨架；CS162 以 Fall 2026 日程替代旧目录项目数；NJUOS 区分 2026 M1–M9 与 2022 M1–M5+L0–L4；COS318 标注 Fall 2026 归档 404；EE16/EE120 标注伯克利页需 CalNet；CSAPP 标注 CMU 直连超时与快照来源。
@@ -138,7 +138,7 @@ Generated SEO routes and 296 course revisions
 | --- | --- |
 | MIT xv6（`6733225`） | 按 Fall 2026 讲义改用 `xv6-labs-2026`，核对 `util`、`syscall`、`net` 三个分支。浅克隆的 `util` 分支 Makefile 提供 `qemu` 和 `grade` 目标。双语正文与指南同步区分 Fall 2026 和 Fall 2021 的实验，逐条统计 2021 日程中的十项 Lab 作业。环境未安装 RISC-V 工具链和 QEMU，未实际运行评分。 |
 | Nand2Tetris（`6a9e935`） | 双语第 5 周依 Project 7 规格用 VM Emulator 运行 `.vm`，再用 CPU Emulator 执行 `.tst` 并按 `.cmp` 核对生成的 `.asm`。核对了项目说明与正文，未运行模拟器。 |
-| 中文 CSAPP（`26c38e4`） | 恢复 12 个缺失 URL 中的 11 个。回归检查覆盖渲染后的 URL、作者署名和视频资源识别。原链接中有一篇漏洞利用操作教程，未恢复，原评审项仍有一处缺口。 |
+| 中文 CSAPP（`26c38e4`） | 恢复 12 个缺失 URL 并逐条核对。回归检查覆盖渲染后的 URL、作者署名和视频资源识别。 |
 
 - 三项定向回归均在返工前复现失败，返工后通过。串行执行 `npm run test:seo` 通过 205 项，`npm run test:ui` 通过 30 项，`tsc --noEmit` 和 `npm run lint` 均通过。生产构建生成 445/445 个静态页面。
 - `npm run data:generate` 生成 148 条搜索记录与 296 条版本记录。相对首次评审，只更新了本轮修改的 5 份正文的哈希和版本日期。搜索索引与路由表无变化。

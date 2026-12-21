@@ -704,7 +704,7 @@ test('Chinese CSAPP renders the restored baseline links and credits', async () =
     'https://space.bilibili.com/354767108/',
     'https://www.bilibili.com/video/BV1cD4y1D7uR',
     'https://arthals.ink/about',
-    ...['data', 'bomb', 'arch', 'cache', 'tsh', 'malloc', 'proxy'].map(lab => `https://arthals.ink/blog/${lab}-lab`)
+    ...['data', 'bomb', 'arch', 'cache', 'tsh', 'malloc', 'proxy', 'attack'].map(lab => `https://arthals.ink/blog/${lab}-lab`)
   ]
   assert.deepEqual(baselineLinks.filter(url => !html.includes(`href="${url}"`)), [], 'Missing baseline links')
   assert.match(html, /href="https:\/\/space\.bilibili\.com\/354767108\/"[^>]*>九曲阑干<\/a>/)

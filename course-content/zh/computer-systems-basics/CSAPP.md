@@ -92,6 +92,7 @@ CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码�
 - [Tsh Lab](https://arthals.ink/blog/tsh-lab)
 - [Malloc Lab](https://arthals.ink/blog/malloc-lab)
 - [Proxy Lab](https://arthals.ink/blog/proxy-lab)
+- [Attack Lab](https://arthals.ink/blog/attack-lab)
 
 ## 课程资源
 
