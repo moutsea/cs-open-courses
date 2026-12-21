@@ -108,3 +108,4 @@
 ## 第九轮复审事实核对
 
 - [CS242 Fall 2019 A6 第 1 题](https://stanford-cs242.github.io/f19/assignments/assign6/#1-linear-type-theory-60)占全作业 60%，其中[第 1.1 节的阅读和书面作答](https://stanford-cs242.github.io/f19/assignments/assign6/#11-read-the-paper-20)占全作业 20%。双语清单分别标出两级分值，保留书面答案和 `assign6.zip` 程序提交说明。
+- [南大 2024 L3 类型检查手册](http://docs.compilers.cpl.icu/2024/lab3-type/lab3-type.md)第 22 行规定合法输入在标准错误打印 `No semantic errors in the program!`。英文清单验收同时检查该提示和无误报，与第 4 周一致。

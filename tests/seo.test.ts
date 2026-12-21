@@ -662,6 +662,15 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('NJU Compilers L3 checks the success message on standard error', async () => {
+  const coursePath = 'compilers/NJU-Compilers'
+  const { course } = await loadCourse('en', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'en', coursePath }, { removeFirstHeading: true })
+  const l3 = html.split('\n').find(line => line.startsWith('<li><strong>L3')) || ''
+  const check = l3.split('Check: ')[1] || ''
+  assert.match(check, /valid programs print <code>No semantic errors in the program!<\/code> on standard error without false positives/)
+})
+
 for (const locale of ['en', 'zh'] as const) {
   test(`USTC Compilers Lab2 and Lab4 list platform submissions (${locale})`, async () => {
     const coursePath = 'compilers/USTC-Compilers'
