@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
+import { NextRequest } from 'next/server'
 import { allowsAdminHost, canonicalRedirect } from '../src/lib/canonicalRedirect'
 import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
@@ -12,6 +13,7 @@ import { courseGuides } from '../src/data/course-guides'
 import searchIndex from '../src/data/generated/course-search-index.json'
 import revisions from '../src/data/generated/course-revisions.json'
 import videos from '../src/data/course-videos.json'
+import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
 
 test('video edits update both language sitemap dates without using link verification dates', () => {
@@ -192,6 +194,16 @@ test('machine learning, AI and data science rewrites keep complete metadata, fac
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  for (const q of ['STA4273', 'STA 4273']) {
+    test(`search API finds STA4273 for "${q}" (${locale})`, async () => {
+      const params = new URLSearchParams({ q, locale })
+      const response = await search(new NextRequest(`http://localhost/api/search?${params}`))
+      assert.equal(response.status, 200)
+      const { results, total }: { results: { course: { path: string } }[]; total: number } = await response.json()
+      assert.ok(results.some(({ course }) => course.path === 'advanced-machine-learning/STA4273'), `Expected STA4273 in search results (total=${total})`)
+    })
+  }
+
   test(`CS188 Week 1 includes the local search lecture (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
     const week = course.content.split(/(?=^#{2,3} )/m).find(section => /^### (?:Week 1:|第 1 周：)/.test(section)) ?? ''
