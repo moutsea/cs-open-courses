@@ -57,8 +57,8 @@ The weekly sequence below is a self-designed study plan around the public lectur
 ### Week 7: Software security and fuzzing
 
 - **Topic:** Software bugs, fuzzing, and codec robustness.
-- **Practice:** Read Lectures 17-19 and complete Lab 5 with Atheris on the provided MessagePack codec, then patch one found defect and add a regression test.
-- **Checkable output:** Failing input, patch diff, regression test, and a short fuzzing journal.
+- **Practice:** Read Lectures 17–19 and the Lab 5 handout. Review the codec properties that regression tests should preserve after a fix.
+- **Checkable output:** A reading report that explains which codec properties need regression coverage and why.
 
 ### Week 8: Privacy, zero-knowledge, and review
 
@@ -77,11 +77,11 @@ Six Python 3 labs are published through the public mit-pdos/6.1600-labs reposito
 - **Lab 2: Bad randomness:** Review the use of maintained cryptographic libraries and system randomness in a sample configuration. For site practice, produce a randomness configuration checklist documenting the source of randomness and library defaults. Pitfall: leaving a deterministic test source enabled in production.
 - **Lab 3: Performance and side channels:** Review constant-time library use and process isolation for a sample service. For site practice, write a side-channel mitigation report naming the control and its scope. Pitfall: assuming a library guarantee covers all application code.
 - **Lab 4: Isolation:** Review the host capabilities granted to Python and WebAssembly components. For site practice, produce an isolation boundary checklist mapping each permission to the component that needs it. Pitfall: granting filesystem or network access by default.
-- **Lab 5: Fuzzing:** Steps: use Atheris to fuzz the buggy MessagePack codec, report failing inputs, then build and test the codec. Check: starter repository tests and written answers. Pitfalls: define useful fuzz entry points and reproduce failures deterministically before patching.
+- **Lab 5: Fuzzing:** The official lab covers MessagePack codec robustness. Submit the repaired `msgpacker.py` and your `codec.py` implementation with the relevant fuzzing code and test cases used, as specified for each part in the handout. The course does not provide test cases.
 
 ### Self-designed defensive exercises
 
-- **Patch verification report:** Steps: fix one codec bug found in Lab 5, keep the crashing input as a regression test, and rerun the fuzzer briefly. Check: the test fails before the patch and passes after it. Pitfall: patching one input path while leaving another parser branch unchecked.
+- **Patch verification report:** Review existing regression tests for a known fix in a sample codec. Record whether the patched version passes those tests and still processes valid input correctly.
 - **Certificate validation checklist:** Steps: test a local server certificate for hostname, validity dates, and chain construction. Check: each failure mode has a rejecting test. Pitfall: disabling validation checks to make a test pass.
 
 ## Course Resources

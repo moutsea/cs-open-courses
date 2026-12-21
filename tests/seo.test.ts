@@ -1114,3 +1114,22 @@ test('MIT security distinguishes official submissions from site practice outputs
     }
   }
 })
+
+test('MIT 6.1600 Lab 5 states the official submissions and limits self-study to defensive review', async () => {
+  const coursePath = 'system-security/MIT6.1600'
+  for (const locale of ['en', 'zh'] as const) {
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>Lab 5[：:][^<]*<\/strong>(.*?)<\/li>/)?.[1] || ''
+    assert.match(lab, /<code>msgpacker\.py<\/code>.*<code>codec\.py<\/code>/, locale)
+    assert.match(lab, locale === 'en' ? /fuzzing code and test cases used/ : /用过的模糊测试代码与用例/, locale)
+    assert.match(lab, locale === 'en' ? /does not provide test cases/ : /不提供测试用例/, locale)
+    assert.doesNotMatch(lab, /starter repository tests|written answers|起始仓库测试|书面答案/, locale)
+
+    const week = html.match(/<h3[^>]*>(?:Week 7:|第 7 周：)[^<]*<\/h3>([\s\S]*?)(?=<h3)/)?.[1] || ''
+    const exercise = html.match(/<li><strong>(?:Patch verification report:|补丁验证报告：)<\/strong>(.*?)<\/li>/)?.[1] || ''
+    assert.match(week, locale === 'en' ? /reading report/ : /阅读报告/, locale)
+    assert.match(exercise, locale === 'en' ? /known fix/ : /已知修复/, locale)
+    assert.doesNotMatch(week + exercise, /complete Lab 5|rerun the fuzzer|crashing input|failing input|完成 Lab 5|重跑模糊测试|触发(?:缺陷的)?输入/i, locale)
+  }
+})
