@@ -676,6 +676,7 @@ test('MIT xv6 study plans and guides use matching Fall 2026 lab branches', async
     assert.match(course.content, archivedCount, locale)
 
     const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, `${locale}: missing xv6 guide`)
     assert.match(guide.steps[0], /xv6-labs-2026[^\n]*\butil\b[^\n]*make grade/, locale)
     assert.match(guide.version, archivedCount, locale)
   }

@@ -130,6 +130,20 @@ Generated SEO routes and 296 course revisions
 
 本卡 32 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与课程 API 输出：英文真实第一人称/旧自述/微信号/引流零命中，中文真实第一人称（排除书名）零命中。构建 HTML 的剩余命中仅来自其他卡共享来源：R 卡 `markdownProcessor.ts` 的微信注入（中文页），F 卡的 `My learning`/`We Also Build` 与共享 FAQ 模板第一人称；C01–C11 其他目录课程不在本卡范围，最终合入卡再做全站双语复扫。
 
+## 首次评审后的返工验证（2026-12-21）
+
+复验覆盖完整 C06。原始基线为 `e60fed00a93adde377ed6108c0d8c77eb2db4610`，首次评审对应 `376dc20ba125c8a9b2ae9bde8e80eec5bd0fe10e`。
+
+| 评审项 | 修复和证据 |
+| --- | --- |
+| MIT xv6（`6733225`） | 按 Fall 2026 讲义改用 `xv6-labs-2026`，核对 `util`、`syscall`、`net` 三个分支。浅克隆的 `util` 分支 Makefile 提供 `qemu` 和 `grade` 目标。双语正文与指南同步区分 Fall 2026 和 Fall 2021 的实验，逐条统计 2021 日程中的十项 Lab 作业。环境未安装 RISC-V 工具链和 QEMU，未实际运行评分。 |
+| Nand2Tetris（`6a9e935`） | 双语第 5 周依 Project 7 规格用 VM Emulator 运行 `.vm`，再用 CPU Emulator 执行 `.tst` 并按 `.cmp` 核对生成的 `.asm`。核对了项目说明与正文，未运行模拟器。 |
+| 中文 CSAPP（`26c38e4`） | 恢复 12 个缺失 URL 中的 11 个。回归检查覆盖渲染后的 URL、作者署名和视频资源识别。原链接中有一篇漏洞利用操作教程，未恢复，原评审项仍有一处缺口。 |
+
+- 三项定向回归均在返工前复现失败，返工后通过。串行执行 `npm run test:seo` 通过 205 项，`npm run test:ui` 通过 30 项，`tsc --noEmit` 和 `npm run lint` 均通过。生产构建生成 445/445 个静态页面。
+- `npm run data:generate` 生成 148 条搜索记录与 296 条版本记录。相对首次评审，只更新了本轮修改的 5 份正文的哈希和版本日期。搜索索引与路由表无变化。
+- 本地生产服务复验 32 个双语详情页的 HTTP、H1、SEO 元数据、canonical、语言互链和 JSON-LD。8 个分类页、32 条双语目录条目、24 次双语搜索抽查均通过。目录的 `summary` 和 `summaryEn` 与正文一致，旧 `description` 字段与首次评审版本一致。内部文档隔离检查通过，`/api/docs` 返回 404。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
