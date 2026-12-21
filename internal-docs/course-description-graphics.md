@@ -10,7 +10,7 @@
 - 派生数据：`d415434554fc2eebb4fcc2b20ea63de9040c5158`
 - 首次验证记录：`d2bbc7c833a97d5240eb333eb8168b8d7beed30d`
 - 合并最新 `main`（`b191994d4dc933eaf912c0849b5ca2e8432825d9`，含 C11 PR #14）：`f534665e678ca482374f6df5a7f6ef21a78fa0ed`；`tests/seo.test.ts` 尾部冲突保留本卡与 C11 两侧全部用例及本卡 `courseCatalog` 导入，`course-guides.ts` 与派生数据保留两卡内容。
-- 本次验证记录补记提交见本文件后续提交，最终 head 见 PR。
+- 两轮复审修订及最终验证见下文。原 PR #16 的基线为 `b191994d4dc933eaf912c0849b5ca2e8432825d9`，最终 HEAD 以该 PR 为准。
 
 ## 交付范围
 
@@ -52,12 +52,36 @@
 
 ## 测试与派生数据
 
-在 `tests/seo.test.ts` 追加两项针对性回归：
+首轮实现时在 `tests/seo.test.ts` 增加两项覆盖完整交付范围的回归。
 
 1. `computer graphics rewrites keep complete metadata, visible content and derived indexes`：对 6 路径 × 2 语言检查核对日期、源文件无联系方式/引流、SEO 标题与完整描述（≤158、句末标点、无省略号）、Course/WebPage/FAQPage JSON-LD、canonical 与 en/zh/x-default 互链、渲染后可见正文无第一人称/旧自述、生成搜索索引摘要与页面一致且无截断、目录 API（`/api/{locale}/courses`）与目录条目覆盖 6 路径、搜索 API 6 组查询命中、GAMES101 指南更新字段与清洁度。
 2. `computer graphics pages document verified versions, projects, environments and access limits`：逐路径 × 语言检查 H1、关键版本/作业/环境/访问限制事实、先修字段、≥8 周且每周含主题/练习/可检查产出标记，并核对 15462 教材/视频/官网、CS148 无公开视频、GAMES101/GAMES103/GAMES202/USTC 资源角色与 sameAs。
 
 派生数据由内容提交后执行 `npm run data:generate` 生成，未手改日期或索引。
+
+### 两轮复审修订与最终验证
+
+| 评审项 | 修订提交 | 来源与复核 |
+| --- | --- | --- |
+| CS148 HW6–8 与期末项目 | `c806f8b` | 按 Stanford Fall 2026 作业页所链讲义核对渲染通道、运动模糊、景深、体渲染、场景原型与 UV。按 `FinalProject.pdf` 第 1、4–5 页列出 Cycles 场景的主图、报告、变视角图、无纹理图和打包的 `.blend` 源文件链接。自拟练习单列。 |
+| GAMES103 院校 | `4536164`、`9e8291d` | 按官网王华民简介将英文院校纠正为 Ohio State University，中文正文为俄亥俄州立大学。双语搜索与目录 API 返回纠正后的院校。重新生成的双语院校目录及站点地图均移除 `oregon-state` 路由。共享院校定义保留。 |
+| GAMES101 作业 3 与 SmartChair | `34a12b3` | BBS 更正帖指向的清华云盘在核对时返回 404，SmartChair 返回 500。双语正文、资源区和既有指南同步说明限制，并将使用自己的光栅化器标为自学练习。 |
+| CS148 HW3–5 | `8889ad5`、`943d9a9` | Fall 2026 HW3 第 6、14 页明确通过 Blender `scene.ray_cast` 求交，补全 SimpleRT Python 脚本，准备六张检查图并现场演示透射。HW4 第 11 页列出 Cycles 材质、布光与构图演示。HW5 第 11 页要求在 SimpleRT 中实现面光源、低差异采样与间接漫反射，检查三张 480 × 480 渲染图与采样代码。双语作业说明、周计划和检查产出同步更新。 |
+| GAMES202 作业 5 环境 | `30d2284` | 解压 BBS 官方 `GAMES202-homework5.zip`，核对 `CMakeLists.txt` 的 C++17 `Denoise` 可执行目标及 `src/main.cpp` 的 EXR 输入输出。两种语言均明确 WebGL 框架覆盖作业 0–4，作业 5 使用 CMake/C++17。未运行降噪工程或下载百度云输入数据。 |
+
+五条针对性回归在原 PR 版本 `8f4bd3baa72ec86b33ab7a77b76787fcbf10520f` 上均因对应断言失败，在修复版本上全部通过。另以修复前的派生路由清单复现了 GAMES103 的旧路由断言失败。全量相关验证串行通过，覆盖 SEO 395/395、搜索缺口 124/124、UI 30/30、`tsc --noEmit`、`npm run lint` 和生产构建静态页面 443/443。`npm run data:generate` 生成 148 条搜索记录和 296 条修订记录，构建中再次生成无额外差异。
+
+通过本地 `next start` 核验 12 个详情页、2 个分类页、2 个课程目录 API、12 次搜索和 12 条站点地图更新时间。英文 `/universities/oregon-state` 与中文 `/zh/universities/oregon-state` 均返回 404，且不在目录链接、预渲染清单或站点地图中。`/api/docs` 与本内部文档的公开路径均为 404，公开目录、派生数据及构建产物对本记录的文件名、标题和卡片外部标识均零命中。
+
+最终站点地图上的更新时间与生成的正文修订记录一致。下表时间均为 **2026-12-21 UTC**，每门课的两个语言版本一致。
+
+| 课程 | 英文与中文 `lastmod` |
+| --- | --- |
+| CMU 15-362/662、USTC 00106501 | `13:55:37Z` |
+| Stanford CS148 | `20:06:34Z` |
+| GAMES101 | `14:41:33Z` |
+| GAMES103 | `14:36:44Z` |
+| GAMES202 | `17:07:33Z` |
 
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
@@ -65,9 +89,9 @@
 - **F 卡 / 共享文案：** `src/data/category-guides.ts` 中 computer-graphics 分类指南与 FAQ 仍保留旧的 GAMES101/GAMES103 先修口径（如 GAMES103 写“需要大学物理、C#”），共享 FAQ 模板中的第一人称问句与其他目录课程文案亦未在本卡范围内处理，归 F 与对应课程卡。
 - **其他课程卡：** 其他目录课程正文中的旧自述与译写由 C01–C12 各卡负责，本卡未触碰。
 
-## 验证结果（2026-12-21）
+## 历史验证记录（2026-12-21，首次提交复审前）
 
-首次验证基线为 `f1f8cb23e8bb1da2aeb65b535d713d4af000ca74`（内容提交 `1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`，派生数据提交 `d415434554fc2eebb4fcc2b20ea63de9040c5158`），首次 SEO 结果为 334/334。合入最新 `origin/main`（`b191994d4dc933eaf912c0849b5ca2e8432825d9`，PR #14）后的合并提交 `f534665e678ca482374f6df5a7f6ef21a78fa0ed` 上重新串行执行全部检查，以下为合并后最终结果，未并行运行重活；构建前 load average 3.20，MemAvailable 21GiB。
+首次验证基线为 `f1f8cb23e8bb1da2aeb65b535d713d4af000ca74`（内容提交 `1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`，派生数据提交 `d415434554fc2eebb4fcc2b20ea63de9040c5158`），首次 SEO 结果为 334/334。合入当时的 `origin/main`（`b191994d4dc933eaf912c0849b5ca2e8432825d9`，PR #14）后，在 `f534665e678ca482374f6df5a7f6ef21a78fa0ed` 上串行重跑全部检查。以下结果属于当时的版本。构建前 load average 3.20，MemAvailable 21 GiB。
 
 - `npm run test:seo`：退出码 0；`# tests 390`、`# pass 390`、`# fail 0`，`duration_ms 20790.41439`（含本卡新增 2 项回归、C11 安全课程回归及全部既有课程/SEO 断言）。
 - `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`，`duration_ms 1972.699009`。
