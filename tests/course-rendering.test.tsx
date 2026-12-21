@@ -266,6 +266,22 @@ test('Hugging Face limits chapter quizzes to 1–11 and links both exams with th
   }
 })
 
+test('ETH LLM separates extension requests from the no-credit late-submission rule', async t => {
+  const path = ['large-language-models', 'ETH-LLM']
+  for (const [locale, extension, lateWork] of [
+    ['en', /exceptional circumstances.*request.*extension/i, /after the applicable deadline.*not graded/i],
+    ['zh', /除有证明的.*特殊情况外，不接受延期/, /迟交不计分/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const assignments = elements(article, 'p').map(textContent).find(paragraph => /^(Grading is 50% final exam|成绩构成为期末考试 50%)/.test(paragraph))
+      assert.ok(assignments)
+      assert.match(assignments, extension)
+      assert.match(assignments, lateWork)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {
