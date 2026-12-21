@@ -149,6 +149,21 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务复核了 22 个课程页、6 个分类页、2 个课程 API 和 22 个课程搜索结果。课程页 H1、元数据、语言互链、JSON-LD、核对日期与八周计划均符合预期。Chrome 在 375px 视口检查了全部 28 个课程和分类页，未发现文档级横向溢出。`/api/docs` 返回 404。
 - 独立生成与构建内重建的三个派生文件字节一致。八份本轮改动正文的版本哈希和提交时间已更新，搜索索引和目录路由无差异。
 
+## 第三轮评审返工
+
+2026-12-21 核对。四处问题都来自双语 Markdown，正文经 `loadCourse` 读取后由 `markdownToHTML` 渲染。以下用例在修前版本 `7183e3b` 的正文上复现失败，在修正后通过。
+
+| 课程与提交 | 来源及修正 | 新增回归 |
+| --- | --- | --- |
+| CS186 · `ad1c49b` | Fall 2026 [RookieDB 的 `BPlusNode.remove`](https://github.com/berkeley-cs186/fa26-rookiedb/blob/master/src/main/java/edu/berkeley/cs186/database/index/BPlusNode.java#L168) 允许保留空叶。插入可分裂节点，删除只移除键与记录 ID，省去再平衡。 | 修前 2 项失败，修后 2 项通过 |
+| 15-445 · `97da96d` | [Spring 2026 Project 3 的 Testing 归档](https://web.archive.org/web/20261201/https://15445.courses.cs.cmu.edu/spring2026/project3/#testing) 给出在构建目录编译 `sqllogictest` 的命令。正文使用 `bustub-sqllogictest` 逐个运行 `test/sql/p3.*.slt`，并保留 `EXPLAIN` 辅助核查。 | 修前 2 项失败，修后 2 项通过 |
+| USTC Top-Down 抓包 · `b9c637a` | [libpcap 的 `pcap_datalink(3PCAP)`](https://www.tcpdump.org/manpages/pcap_datalink.3pcap.html) 说明 Linux `any` 的链路头为 SLL 或 SLL2。练习要求按实际链路头标注。 | 修前 2 项失败，修后 2 项通过 |
+| USTC Top-Down 路由 · `e6b8048` | [RFC 2453 §3.9.2](https://www.rfc-editor.org/rfc/rfc2453#section-3.9.2) 以 16 为 RIP 的无穷大度量值。练习要求设定有限上限，度量值达到上限即判不可达。 | 修前 2 项失败，修后 2 项通过 |
+
+- 在 `7839fff` 同步 `main` 的 `f1f8cb2`，保留两边的 SEO 用例。串行验证 `npm run test:seo` 381/381、`npm run test:ui` 30/30、`npx tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`，构建生成 445 页。
+- 在本地生产预览复核原卡 22 个课程页、6 个分类页、2 个课程 API 和 22 个搜索结果。检查课程页 H1、SEO 元数据、语言互链、JSON-LD、核对日期和八周计划，对可见正文应用 36 条双语段落断言并复查前两轮的其他条目。`/api/docs` 返回 404。Chrome 在 375px 视口核对了全部 28 个课程和分类页，未发现文档级横向溢出。
+- 独立运行 `npm run data:generate` 与构建内重新生成的三个文件字节一致，共 148 条搜索索引和 296 条课程版本记录。本轮仅更新六份修订正文的版本哈希和提交时间，搜索索引与目录路由保持一致。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
