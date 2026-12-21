@@ -35,8 +35,8 @@ The course requires basic computer systems knowledge and specifies no programmin
 ### Week 3: The transport layer
 
 - **Topic:** Multiplexing, UDP, reliable data transfer, TCP connection management, flow control, and congestion control.
-- **Practice:** Read Chapter 3 and complete the Wireshark TCP and UDP labs. In the TCP trace, locate the three-way handshake, one retransmission, and a receiver window update.
-- **Checkable output:** A TCP timeline table listing sequence numbers, acknowledgment numbers, window values, and the event behind each retransmission found in the trace.
+- **Practice:** Read Chapter 3 and complete the Wireshark TCP and UDP labs. In the TCP trace, locate the three-way handshake and a receiver window update, then determine whether the upload stream contains any retransmissions.
+- **Checkable output:** A TCP timeline table listing sequence numbers, acknowledgment numbers, and window values. Report whether a retransmission was observed and cite the sequence number ranges you checked in the same direction. Report “no retransmission observed” if the ranges do not overlap.
 
 ### Week 4: The network layer, data plane
 

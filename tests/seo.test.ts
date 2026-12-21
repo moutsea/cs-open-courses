@@ -1563,7 +1563,14 @@ checkReviewedCourseSections('computer-networks/topdown', [
   ], [
     /<strong>练习：<\/strong>.*另行推演.*缓存未命中.*根.*顶级域.*权威/,
     /<strong>可检查产出：<\/strong>.*标注客户端与本地解析器之间的 DNS 查询和响应.*另附.*上游/
-  ], [/resolver chain labeled|标出.*逐级解析器链路/]]
+  ], [/resolver chain labeled|标出.*逐级解析器链路/]],
+  ['Week 3', [
+    /<strong>Practice:<\/strong>.*three-way handshake.*receiver window update.*whether.*retransmission/,
+    /<strong>Checkable output:<\/strong>.*sequence numbers.*acknowledgment numbers.*window values.*no retransmission observed.*overlap/
+  ], [
+    /<strong>练习：<\/strong>.*三次握手.*接收窗口更新.*判断是否.*重传/,
+    /<strong>可检查产出：<\/strong>.*序号.*确认号.*窗口值.*序号区间.*作为依据.*重叠.*未观察到重传/
+  ], [/locate.*one retransmission|找出.*一次重传/]]
 ])
 
 checkReviewedCourseSections('computer-networks/topdown_ustc', [
