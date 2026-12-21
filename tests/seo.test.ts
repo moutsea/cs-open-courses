@@ -1214,3 +1214,22 @@ for (const locale of ['en', 'zh'] as const) {
       : /最终设计文档.*测试覆盖率.*代码/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('CS161 Project 3 renders individual scoring and the Gradescope deliverable (' + locale + ')', async () => {
+    const coursePath = 'system-security/CS161'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const project = html.match(/<li><strong>Project 3[：:][^<]*<\/strong>(.*?)<\/li>/)?.[1] || ''
+    assert.match(project, locale === 'en'
+      ? /Each student.*their own course instance.*working in pairs/
+      : /每位学生.*各自的课程实例.*结对/)
+    assert.match(project, locale === 'en'
+      ? /timestamps for all eight flags.*automatically.*70 points/
+      : /八个 flag 的时间戳.*自动.*70 分/)
+    assert.match(project, locale === 'en'
+      ? /Only the write-up for flags 3–8.*Gradescope.*30 points/
+      : /仅将第 3–8 个 flag 的报告提交到 Gradescope.*30 分/)
+    assert.doesNotMatch(html, /submissions go through Gradescope|提交通过 Gradescope 进行/)
+  })
+}
