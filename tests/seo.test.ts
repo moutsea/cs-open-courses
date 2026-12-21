@@ -707,3 +707,14 @@ test('MIT security guides distinguish public calendars from Panopto playback', a
     }
   }
 })
+
+test('SEED Labs presents the setup materials and time for each example lab', async () => {
+  const coursePath = 'system-security/SEEDLabs'
+  for (const locale of ['en', 'zh'] as const) {
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, /Environment_Variable_and_SetUID\/"[^>]*>[^<]+<\/a>[^<]*<code>Labsetup\.zip<\/code>[^<]*3 (?:supervised hours|小时)/, locale)
+    assert.match(html, /Buffer_Overflow_Setuid\/"[^>]*>[^<]+<\/a>[^<]*<code>Labsetup\.zip<\/code>[^<]*2 (?:supervised hours|小时)/, locale)
+    assert.doesNotMatch(html, /Each lab page provides|每个实验页面提供|<code>labsetup\.zip<\/code>/, locale)
+  }
+})

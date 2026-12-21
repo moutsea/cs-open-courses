@@ -70,9 +70,9 @@
 
 ### SEED Labs 2.0 官方实验
 
-项目共发布 41 个实验页面，分为七类：软件安全 9 个、网络安全 12 个、Web 安全 5 个、系统安全 2 个、密码学 8 个、区块链 3 个、移动安全 2 个。每个实验页面提供 `labsetup.zip`、PDF 指导与建议时长（约 2 小时有指导实验或 1 周课外完成）。[缓冲区溢出实验](https://seedsecuritylabs.org/Labs_20.04/Software/Buffer_Overflow_Setuid/)是[软件安全主题](https://seedsecuritylabs.org/Labs_20.04/Software/)的代表，配套[实验指导](https://seedsecuritylabs.org/Labs_20.04/Files/Buffer_Overflow_Setuid/Buffer_Overflow_Setuid.pdf)与[教材内容](https://www.handsonsecurity.net/files/chapters/buffer_overflow_c.pdf)。
+项目共发布 41 个实验页面，分为七类：软件安全 9 个、网络安全 12 个、Web 安全 5 个、系统安全 2 个、密码学 8 个、区块链 3 个、移动安全 2 个。实验指导、环境附件及建议时长以各实验的官方页面为准。第 1 周的 [Environment Variable and Set-UID 实验](https://seedsecuritylabs.org/Labs_20.04/Software/Environment_Variable_and_SetUID/)列出 `Labsetup.zip`，建议有指导实验用时 3 小时。[缓冲区溢出实验](https://seedsecuritylabs.org/Labs_20.04/Software/Buffer_Overflow_Setuid/)也列出 `Labsetup.zip`，建议有指导实验用时 2 小时。该实验是[软件安全主题](https://seedsecuritylabs.org/Labs_20.04/Software/)的代表，配套[实验指导](https://seedsecuritylabs.org/Labs_20.04/Files/Buffer_Overflow_Setuid/Buffer_Overflow_Setuid.pdf)与[教材内容](https://www.handsonsecurity.net/files/chapters/buffer_overflow_c.pdf)。
 
-- **环境步骤：** 安装预构建 Ubuntu 20.04 虚拟机或容器环境并保存快照，把 `labsetup.zip` 复制到虚拟机内部目录而不是共享文件夹再解压。完成判据：容器或虚拟机成功构建，实验起始命令可运行。易错点：在共享文件夹解压会导致权限与构建失败。
+- **环境步骤：** 安装预构建 Ubuntu 20.04 虚拟机或容器环境并保存快照，按所选实验的环境说明准备文件。如实验提供压缩包，将它复制到虚拟机内部的本地目录后解压。完成判据：容器或虚拟机成功构建，实验起始命令可运行。易错点：在共享文件夹解压会导致权限与构建失败。
 - **实验步骤：** 阅读 PDF 概述，运行提供任务与防护对比实验，回答实验问题。完成判据：实验所述现象能够复现，报告能解释哪项防御改变了结果。易错点：把 Ubuntu 20.04 实验文件与已退役的 12.04 虚拟机混用，或把 beta 区块链实验当作稳定内容。
 - **兼容性：** Apple Silicon 机器因 VirtualBox 不支持预构建 20.04 镜像，改用 VMware Fusion 与 Ubuntu 22.04；ARM 移植仍在进行，部分实验不受支持。Heartbleed 实验需要旧版 Ubuntu 12.04 虚拟机。
 
