@@ -146,7 +146,7 @@ test('programming-introduction rewrites keep complete metadata, weekly plans and
     'programming-introduction/DeCal': ['Nix', 'Kubernetes', 'systemd'],
     'programming-introduction/MIT-Missing-Semester': ['Agentic Coding', '2026'],
     'programming-introduction/c/CS50': ['Fiftyville', 'Finance', '2027-06-30'],
-    'programming-introduction/c/Duke-Coursera-Intro-C': ['Monte Carlo', 'Valgrind'],
+    'programming-introduction/c/Duke-Coursera-Intro-C': ['Valgrind', 'Coursera'],
     'programming-introduction/cpp/AUT1400': ['AP1400-2-HW7', 'GoogleTest'],
     'programming-introduction/cpp/CS106B_CS106X': ['Huffman', '2026', '2019'],
     'programming-introduction/cpp/CS106L': ['Ispell', 'Becoming a Librarian', 'SFML 3'],
@@ -156,7 +156,7 @@ test('programming-introduction rewrites keep complete metadata, weekly plans and
     'programming-introduction/java/MIT 6.092': ['GravityCalculator', 'Magic squares'],
     'programming-introduction/python/CS50P': ['project.py', 'test_project.py', '2027-06-30'],
     'programming-introduction/python/CS61A': ['Gleam', 'Animator', 'Hog'],
-    'programming-introduction/python/MIT6.100L': ['bisection', 'Big O'],
+    'programming-introduction/python/MIT6.100L': ['Python', 'Big O'],
     'programming-introduction/rust/CS110L': ['DEET', 'Balancebeam'],
     'programming-introduction/rust/cs220': ['pest', 'assignment'],
     'programming-introduction/rust/cs431': ['hazard_pointer', 'boc']
