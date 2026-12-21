@@ -576,20 +576,20 @@
     "lastModified": "2026-12-21T12:03:40.000Z"
   },
   "en/web-development/CS142.md": {
-    "hash": "ba8f94342f8b22ca25c537721b178e3e82383c066cf02c1eef7192e4e29a6065",
-    "lastModified": "2026-12-21T18:50:59.000Z"
+    "hash": "2155cf5c1656326e45ee5025c9983e6434d61c8b4579e2c38b614fafe5551d74",
+    "lastModified": "2026-12-21T19:24:49.000Z"
   },
   "en/web-development/CS571.md": {
-    "hash": "0edbbe053335fefde8a1a6c40c7ea1725b4ee93a7444e75d07f884d454ff63b9",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "156916a7212e92c097fd38c6303601c9bd6d19a29c36219d8312d5f41f8cc751",
+    "lastModified": "2026-12-21T19:25:29.000Z"
   },
   "en/web-development/fullstackopen.md": {
     "hash": "86f801ac16c8500911918f339acca9d77b37f8e4d779a8810fe4c5ef7ab2160a",
     "lastModified": "2026-12-21T18:55:10.000Z"
   },
   "en/web-development/mitweb.md": {
-    "hash": "a07558f0857e0649e9df1646ddac2d657a7563ce151fa19ee666230686f9633d",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "c201f2c60b7f526a48203acfcc9692db0bd21d35ad418b3eb8ba2767e520e36d",
+    "lastModified": "2026-12-21T19:26:08.000Z"
   },
   "zh/advanced-machine-learning/CMU10-708.md": {
     "hash": "85d632ff8ca1cbc91bbea2cc84f02cdf0cbccf7bf4bb067adbea91137201005f",
@@ -1168,19 +1168,19 @@
     "lastModified": "2026-12-21T12:03:40.000Z"
   },
   "zh/web-development/CS142.md": {
-    "hash": "cff635e98e6c2025fd2b96ba8aab2c97c5f36ebe251d875b25d4ab2ea0907186",
-    "lastModified": "2026-12-21T18:50:59.000Z"
+    "hash": "964864bfc88aa53550e01bfed7155d617a8d8b502f70be21369f7326d7c024ce",
+    "lastModified": "2026-12-21T19:24:49.000Z"
   },
   "zh/web-development/CS571.md": {
-    "hash": "8720daa5b1f65636b9a9b8cdbb31929365c4a1da39f268bb3c24766ab7d65995",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "3b855132f198900f19589554d092495da48a426e91272a119418949ae0fdeb3e",
+    "lastModified": "2026-12-21T19:25:29.000Z"
   },
   "zh/web-development/fullstackopen.md": {
     "hash": "e1e5ef3bae330ee93d2fb28a02dd94a137cbca5302bfb1fdd8a01700de450f5d",
     "lastModified": "2026-12-21T18:55:10.000Z"
   },
   "zh/web-development/mitweb.md": {
-    "hash": "a8d334251ae70b645be91bc1024b7493f5e8884f2cbdb2f0b4981084421cc070",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "f030773062bc168273025f65261782683013473979ae6588a7459d5f30e9d062",
+    "lastModified": "2026-12-21T19:26:08.000Z"
   }
 }
