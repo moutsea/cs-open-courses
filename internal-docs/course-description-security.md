@@ -58,6 +58,50 @@
 
 派生数据流程：正文/指南/测试提交后执行 `npm run data:generate`，核对 `catalog-routes.json` 无 diff、`course-search-index.json` 仅本卡 7 个路径变化、`course-revisions.json` 仅本卡 14 个文件 hash/lastModified 变化（lastModified 来自内容提交的 Git 历史，不手填日期）。
 
-## 验证记录（待最终补记）
+## 验证记录（2026-12-21）
 
-基线 `origin/main` = `e60fed00a93adde377ed6108c0d8c77eb2db4610`。内容、指南、测试与本说明提交、派生数据提交及最终验证结果将在完成检查后补记于本文件末尾。
+基线：`origin/main` = `e60fed00a93adde377ed6108c0d8c77eb2db4610`（分支起点一致，无上游阻塞）。
+
+实现提交：
+
+- 正文、指南、测试与本说明：`fc5c59b51e50aa462626339ea442ae5c54249bcd`
+- 派生数据：`3d57c0fccb496eed30be1f9a79d3b17fe663f47b`
+- 验证对应的代码/内容 HEAD：`3d57c0fccb496eed30be1f9a79d3b17fe663f47b`（本验证记录补记提交在此之后）
+
+所有检查在 `3d57c0fccb` 之后串行执行；检查前负载约 1.1–1.3，可用内存约 22 GiB，无并行重活或后台 AI。
+
+### 派生数据
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+核对结果：
+
+- `src/data/generated/catalog-routes.json` 无 diff。
+- `src/data/generated/course-search-index.json` 仅 7 个本卡路径条目更新（26 行增 / 26 行删），`title/titleEn/summary/summaryEn` 与页面解析结果一致；摘要完整、无省略号。
+- `src/data/generated/course-revisions.json` 共 42 个条目变化：本卡 14 个文件 hash 与 `lastModified` 更新为 `2026-12-21T07:13:14.000Z`（对应内容提交 `fc5c59b` 的 `2026-12-21T15:13:14+08:00`）；另有 28 个 `essential-tools` 条目因 `git log` 解析到合并 squash 提交 `e60fed0` 的时间，`lastModified` 由 `2026-12-20T21:22:40.000Z` 等旧值改为 `2026-12-21T01:13:00.000Z`，其内容 hash 全部保持不变（自动生成，未手改）。
+
+### 测试、类型、lint 与构建
+
+- `npm run test:seo`：退出码 0；`# tests 202`、`# pass 202`、`# fail 0`，`duration_ms 17691.461329`；本卡新增两项测试 `ok 184`、`ok 185`。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1540.293152`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 3.3s`；`✓ Generating static pages using 19 workers (445/445) in 13.2s`；构建后 `git status` 仅余未跟踪的 `node_modules` 符号链接（未提交）。
+
+### 静态 HTML、本地 HTTP 与派生输出核对
+
+- 静态 HTML（`.next/server/app/{en,zh}/course/system-security/*.html`，7 路径 × 2 语言 = 14 页）：唯一 H1 与 `course.title` 一致；`<title>` 非空且无省略号；`meta[name=description]`、`og:description`、`twitter:description` 三者一致，`og:title` 与 `twitter:title` 一致；canonical 指向对应路径；`hreflang` 含 en、zh、x-default；JSON-LD 含 `Course` 与 `WebPage` 且两者的 `description` 与 meta description 一致；14 页均含可见核对日期 `2026-12-21`，无本卡旧自述/亲历句。
+- 本地 `npx next start -p 3108` 实测：14 个目标详情页全部返回 200；`/api/en/courses` 与 `/api/zh/courses` 各含本卡 7 个路径条目，`summary`/`summaryEn` 完整无省略号且无旧自述；分类页 `/en/courses/system-security`、`/zh/courses/system-security` 均返回 200；搜索 API 查询 `CSE466`、`SEEDLabs`、`MIT 6.858`、`Bitcoin` 均返回 200 并命中 `system-security`；`/api/docs` 返回 404。
+- 英文构建 HTML 剩余第一人称命中仅来自 F 卡共享组件与 FAQ 模板（每页 `My learning`、`We Also Build Code By AI`，以及 `Where do I find …?` 问句中的 `I`）；中文构建 HTML 每页 1 处 `liangtangjhz` 微信注入来自 R 卡 `src/lib/markdownProcessor.ts`。本卡 14 个 Markdown 源文件及其摘要/SEO 描述/搜索索引/目录条目均无这些残留。
+- 保留性审计（对比基线 `e60fed0` 的 14 个文件）：`H1 changed 0`、`Existing H2/H3 missing 0`、`Existing URLs missing 0`（排除已失效的 `https://dojo.pwn.college/cse466/` 与旧中文文件含空格损坏的 SEED 两个 URL；已在正文与本说明记录替换），输出 `ALL HEADINGS AND VALID URLS PRESERVED`。
+
+## 回滚
+
+回滚本卡时撤销 14 个目标 Markdown、`src/data/course-guides.ts` 中 2 个同路径指南更新、`tests/seo.test.ts` 的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json`、`course-search-index.json` 与 `catalog-routes.json`，保留其他卡片结果。
