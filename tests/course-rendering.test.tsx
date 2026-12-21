@@ -132,13 +132,17 @@ test('Berkeley LLM Agents states the shared requirements and what replaces the l
   }
 })
 
-test('Berkeley LLM Agents explains recording access in both languages', async t => {
+test('Berkeley LLM Agents separates public MOOC coursework from enrolled-course grading', async t => {
   const path = ['large-language-models', 'Berkeley-LLM-Agents']
   const scheduleUrl = 'https://rdi.berkeley.edu/llm-agents/f24'
   const moocUrl = 'https://llmagents-learning.org/f24'
-  for (const [locale, loginRequired, publicVideos] of [
-    ['en', /Original Recording[^.]*require[^.]*Berkeley login/, /Edited Video[^.]*public[^.]*MOOC/],
-    ['zh', /原始录像[^。]*Original Recording[^。]*需[^。]*伯克利账号登录/, /剪辑视频[^。]*Edited Video[^。]*公开[^。]*MOOC/]
+  for (const [locale, loginRequired, publicVideos, publicMaterials, enrolledWork] of [
+    ['en', /Original Recording[^.]*require[^.]*Berkeley login/, /Edited Video[^.]*public[^.]*MOOC/,
+      /MOOC Coursework.*public.*self-study.*Lab 1.*archived quizzes/i,
+      /public MOOC materials.*official Berkeley course submissions.*staff feedback.*grades.*enrolled/i],
+    ['zh', /原始录像[^。]*Original Recording[^。]*需[^。]*伯克利账号登录/, /剪辑视频[^。]*Edited Video[^。]*公开[^。]*MOOC/,
+      /MOOC Coursework.*公开自学.*Lab 1.*Instructions\.md.*main\.py.*test\.py.*测验归档/,
+      /公开的 MOOC 材料.*正式课程.*作业提交.*教职员反馈.*评分.*选课学生/]
   ] as const) {
     await t.test(locale, async () => {
       const article = elements(await renderCoursePage(locale, path), 'article')[0]
@@ -146,6 +150,8 @@ test('Berkeley LLM Agents explains recording access in both languages', async t 
       assert.ok(access, 'the access paragraph links to the MOOC')
       assert.match(textContent(access), loginRequired)
       assert.match(textContent(access), publicVideos)
+      assert.match(textContent(access), publicMaterials, 'public MOOC coursework supports independent study')
+      assert.match(textContent(access), enrolledWork, 'course submissions and grading remain enrollment-restricted')
       assert.ok(elements(article, 'a').some(link => link.properties.href === scheduleUrl), 'the official schedule remains linked')
     })
   }

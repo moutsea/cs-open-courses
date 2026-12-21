@@ -16,7 +16,7 @@
 
 2026-12-21 核对。公开站点为 2024 年秋季版本，由 Dawn Song 主持，客座共同授课教师为 Xinyun Chen（Google DeepMind 研究科学家），研究生助教为 Alex Pan 与 Sehoon Kim，阅读助理为 Tara Pande 与 Ashwin Dara。讲座时间为周一 15:00–17:00（太平洋时间），地点 Latimer 120。主题覆盖推理、规划与工具调用、Agent 基础设施、检索增强生成、代码生成与数据科学、多模态与机器人 Agent、评测与基准测试、隐私、安全与伦理、人机交互、个性化、对齐以及多智能体协作。多数课程由直接从事相关工作的学界与业界讲者主讲，包括来自 Google DeepMind、OpenAI、AutoGen-AI、LlamaIndex、Google、Databricks、CMU、ServiceNow、Meta AI、NVIDIA、Stanford 与 Anthropic 的讲者。
 
-课程站点与幻灯片公开。日程中的原始录像（Original Recording）通过 bCourses 提供，需用伯克利账号登录。剪辑视频（Edited Video）公开，也可在 <https://llmagents-learning.org/f24> 查看剪辑视频与 MOOC 材料。选课通过 CalCentral 完成：CS194-196 课程号为 32306，CS294-196 为 32304；满员时有候补名单与登记表。问题通过 Edstem 提出，不要单独发邮件给教职员或助教。阅读总结、项目、实验、测验与成绩仅对已注册的伯克利学生开放；剪辑后的视频对未注册学习者也有帮助，但项目反馈与评分不开放。
+课程站点与幻灯片公开。日程中的原始录像（Original Recording）通过 bCourses 提供，需用伯克利账号登录。剪辑视频（Edited Video）公开，也可在 <https://llmagents-learning.org/f24> 查看剪辑视频与 MOOC 材料。结课后的 MOOC Coursework 页面可供公开自学，匿名可查看 Lab 1 的 Instructions.md、main.py、test.py 和测验归档。选课通过 CalCentral 完成：CS194-196 课程号为 32306，CS294-196 为 32304；满员时有候补名单与登记表。问题通过 Edstem 提出，不要单独发邮件给教职员或助教。公开的 MOOC 材料不包含伯克利正式课程的作业提交、教职员反馈或评分，这些仍仅对选课学生开放。
 
 ### 课程内容
 

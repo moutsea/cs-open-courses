@@ -56,7 +56,7 @@
 | `Full-Stack-Deep-Learning` | `https://fullstackdeeplearning.com/llm-bootcamp/`（Spring 2023 两日 Bootcamp）、`https://fullstackdeeplearning.com/course/2022/`（9 月 5 日提案，10 月 10 日展示与截止）、`https://fullstackdeeplearning.com/course/2022/announcement/#how-do-the-projects-work`（五人组队、四周、按完成度评分） | 录像与资料公开，自学无评分和证书。原同步班报名说明列有结业证书 |
 | `HuggingFace-LLM-Course` | `https://huggingface.co/learn/llm-course/en/chapter1/1`、`/chapter0/1`、`/chapter2/2`（基础模型的隐藏状态与分类模型的 logits）及 `https://github.com/huggingface/course/blob/main/chapters/en/_toctree.yml`（第 1–11 章测验）、`/chapter12/7`（Coming soon）、`/chapter1/11` 与 `/chapter11/7`（考试） | 阅读与 Notebook 公开。两处考试页提示登录 Hugging Face。Colab 需 Google 账号，Hub 推送需 Hugging Face 账号。目前无证书（页面说明筹备中） |
 | `roadmap` | `https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md`、提交 `2b4ba63b099265e21f17f5382e3d04a0afffc871`（Yinmin Zhong，2025-06-07），及本卡 19 门课程官方页 | 无受限入口；每条课程推荐链接指向本站对应指南（两处 `large-language-models` 路径分别核对） |
-| `Berkeley-LLM-Agents` | `https://rdi.berkeley.edu/llm-agents/f24`、`https://llmagents-learning.org/f24`（Fall 2024，Dawn Song、Xinyun Chen）。匿名打开 9 月 9 日的 Original Recording，经 bCourses 跳转到 `auth.berkeley.edu/cas/login`，HTTP 200 响应为 CalNet 登录页。当天的 Edited Video 与 MOOC 入口均可匿名打开。 | 站点、幻灯片、Edited Video 与 MOOC 入口公开。Original Recording 需要伯克利账号登录。CalCentral 选课、Edstem、Gradescope 与项目评分限选课。 |
+| `Berkeley-LLM-Agents` | `https://rdi.berkeley.edu/llm-agents/f24`、`https://llmagents-learning.org/f24`（Fall 2024，Dawn Song、Xinyun Chen）。匿名打开 9 月 9 日的 Original Recording，经 bCourses 跳转到 `auth.berkeley.edu/cas/login`，HTTP 200 响应为 CalNet 登录页。当天的 Edited Video 与 MOOC 入口均可匿名打开。MOOC Coursework 的 Lab 1 instructions/code 和 quiz archive 作为公开自学材料可访问。 | 站点、幻灯片、Edited Video 与 MOOC 入口公开。Original Recording 需要伯克利账号登录。MOOC 实验材料和测验归档可匿名自学；正式课程作业提交、教职员反馈、CalCentral 选课、Edstem、Gradescope 与评分限选课。 |
 | `CMU11-664` | `https://www.phontron.com/class/lminference-fall2025/`、`/course_details`、`/schedule`、`/assignments`、`https://github.com/neubig/lminference-fall2025-code`（Fall 2025，Graham Neubig、Amanda Bertsch） | 站点、日程、作业与代码公开；Canvas 提交与测验、Piazza 限 CMU 账号；限 45 人 |
 | `CMU11-777` | `https://cmu-mmml.github.io/fall2024/`、`https://github.com/cmu-mmml/11-777-template`、`https://cmu-mmml.github.io/fall2022/projects/`（Fall 2024，Daniel Fried、Yonatan Bisk） | 站点、模板与往届项目公开；Canvas 视频/讨论与 Piazza 限 CMU；每名学生有限 AWS 额度 |
 | `ETH-LLM` | `https://rycolab.io/classes/llm-s25/`、`https://arxiv.org/abs/2311.04329`、ETH 课程目录（Spring 2025，Ryan Cotterell、Mrinmaya Sachan、Florian Tramèr） | 站点、多数幻灯片、习题与三段课程笔记公开；Moodle、Zoom 密码、录像、作业提交与考试限 ETH/选课账号 |
@@ -116,6 +116,10 @@ Generated SEO routes and 296 course revisions
 - 本地 `next start -p 3123` 实际 HTTP 请求：40 个目标详情页、4 个分类页（`/courses/{deep-generative-models,large-language-models}` 及 `/zh/...`）与 `/api/en/courses`、`/api/zh/courses` 共 46 个请求均返回 200；课程 API 两种语言各 148 条，20 个目标路径均存在且有完整新摘要（路线图无课程摘要为空）。搜索 API 抽查 `CS336`、`生成式人工智能`、`LLM Agents`、`ETH Zurich`、`ETH`、`苏黎世`、`CMU 11-664`、`11-664`、`Tsinghua`、`清华` 均返回 200 并命中目标课程；字面查询 `ETH-LLM` 因既有分词规则返回空结果，与正文内容无关。
 - 内部文档隔离：本文仅位于仓库根 `internal-docs/`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 均未检出文件名或正文特征串，构建路由目录无 `/api/docs`（仅有 `[locale]`、`analytics`、`course-ai`、`cron`、`search`、`track`）。
 - 公开构建 HTML 残留归属：中文页仍包含基线 `src/lib/markdownProcessor.ts` 在「课程资源」后注入的 `添加微信liangtangjhz免费领取互联网大厂面试资料`（R 卡，未合入）；全站公共组件仍有 F 卡的 `My learning/我的学习`、`我们的其他产品` 等共享文案；其他目录课程与 C01–C12 其余正文尚未处理，最终合入卡再做全站复扫。本卡 40 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与课程 API 上述来源均零命中。
+
+## 2026-12-22 复审返工
+
+- Berkeley LLM Agents 的范围说明区分 bCourses 原始录像的 Berkeley 登录要求、公开 MOOC Coursework 自学文件，以及仅限选课学生的正式提交、反馈与评分；记录 MOOC Lab 1 的 instructions/code 与 quiz archive 可匿名访问。`tests/course-rendering.test.tsx` 双语渲染回归先在旧正文下失败（en/zh 两个 locale 子测试均失败），改后 `node --import tsx tests/course-rendering.test.tsx` 为 80/80 通过。
 
 ## 回滚
 
