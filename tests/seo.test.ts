@@ -278,6 +278,13 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('Chinese CS229M uses the multi-armed bandit term in the syllabus and Week 7', async () => {
+  const { course } = await loadCourse('zh', 'advanced-machine-learning/CS229M')
+  const topic = course.content.match(/^- [^\n]+\/在线学习（时间允许时）。$/m)?.[0]
+  const week = course.content.match(/^### 第 7 周：[^\n]+$/m)?.[0]
+  assert.deepEqual([topic, week], ['- 多臂老虎机/在线学习（时间允许时）。', '### 第 7 周：多臂老虎机与在线学习'])
+})
+
 test('Chinese Data 100 Project B warns against LLM use outside explicitly permitted sections', async () => {
   const { course } = await loadCourse('zh', 'data-science/Data100')
   const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project B：/.test(section)) ?? ''
