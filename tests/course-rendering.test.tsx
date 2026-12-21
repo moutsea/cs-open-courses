@@ -132,6 +132,25 @@ test('Berkeley LLM Agents states the shared requirements and what replaces the l
   }
 })
 
+test('Berkeley LLM Agents explains recording access in both languages', async t => {
+  const path = ['large-language-models', 'Berkeley-LLM-Agents']
+  const scheduleUrl = 'https://rdi.berkeley.edu/llm-agents/f24'
+  const moocUrl = 'https://llmagents-learning.org/f24'
+  for (const [locale, loginRequired, publicVideos] of [
+    ['en', /Original Recording[^.]*require[^.]*Berkeley login/, /Edited Video[^.]*public[^.]*MOOC/],
+    ['zh', /原始录像[^。]*Original Recording[^。]*需[^。]*伯克利账号登录/, /剪辑视频[^。]*Edited Video[^。]*公开[^。]*MOOC/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const access = elements(article, 'p').find(p => elements(p, 'a').some(link => link.properties.href === moocUrl))
+      assert.ok(access, 'the access paragraph links to the MOOC')
+      assert.match(textContent(access), loginRequired)
+      assert.match(textContent(access), publicVideos)
+      assert.ok(elements(article, 'a').some(link => link.properties.href === scheduleUrl), 'the official schedule remains linked')
+    })
+  }
+})
+
 test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
   const path = ['deep-generative-models', 'CMU10423']
   for (const [locale, opening, weighting, bonus, example] of [
