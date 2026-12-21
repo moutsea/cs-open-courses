@@ -326,7 +326,7 @@ test('URLs with balanced parentheses remain intact in fact sheet and FAQ anchors
 
 test('None and 无 never become programming languages or toolchain advice in real-course FAQs', async () => {
   const routes = ['advanced-mathematics/CS70', 'computer-networks/topdown', 'computer-networks/topdown_ustc',
-    'machine-learning/CS229', 'mathematics-basics/MITLA', 'mathematics-basics/MITmaths', 'mathematics-basics/information']
+    'mathematics-basics/MITLA', 'mathematics-basics/MITmaths', 'mathematics-basics/information']
   for (const locale of ['en', 'zh'] as const) {
     for (const route of routes) {
       const course = await readCourse(locale, route)
@@ -663,6 +663,31 @@ test('website fields in course introductions populate facts and schema for all a
       dom.window.close()
     }
   }
+})
+
+test('rewritten ML and AI course facts retain language, availability and source links', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const cs229 = await readCourse(locale, 'machine-learning/CS229')
+    const cs229Facts = extractCourseFacts(cs229.content, locale)
+    assert.match(cs229Facts.language || '', /Python/)
+    assert.ok(cs229Facts.resources.some(item => item.kind === 'website' && item.url === 'https://cs229.stanford.edu/'))
+    assert.ok(!cs229Facts.resources.some(item => item.kind === 'textbook' && item.url))
+    assert.ok(!cs229Facts.resources.some(item => item.kind === 'assignment' && item.url))
+    assert.ok(buildCourseFaq(cs229, cs229Facts, locale).some(item => /CS229/.test(item.q)))
+  }
+  const cs50 = await readCourse('en', 'artificial-intelligence/CS50')
+  const cs50Facts = extractCourseFacts(cs50.content, 'en')
+  assert.equal(cs50Facts.resources.find(item => item.kind === 'textbook')?.available, false)
+  assert.ok(cs50Facts.resources.some(item => item.kind === 'website' && item.url === 'https://cs50.harvard.edu/ai/'))
+  const zero = await readCourse('en', 'artificial-intelligence/Neural Networks：Zero to Hero')
+  const zeroFacts = extractCourseFacts(zero.content, 'en')
+  assert.match(zeroFacts.prerequisites || '', /Python/)
+  assert.ok(zeroFacts.resources.some(item => item.kind === 'video' && item.url.includes('youtube.com/playlist')))
+  assert.ok(zeroFacts.resources.some(item => item.label.includes('GitHub')))
+  const data100 = await readCourse('zh', 'data-science/Data100')
+  const data100Facts = extractCourseFacts(data100.content, 'zh')
+  assert.ok(data100Facts.resources.some(item => item.kind === 'assignment' && item.url === 'https://github.com/DS-100/fa26-student'))
+  assert.ok(data100Facts.resources.some(item => item.kind === 'video' && item.url === 'https://www.youtube.com/playlist?list=PLX-t99G7fm2g'))
 })
 
 test('introduction resource extraction excludes links in prerequisite and university values', () => {
