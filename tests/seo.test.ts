@@ -449,6 +449,24 @@ test('LHY Homework 4 requires both the JudgeBoi file and reproducible source cod
   }
 })
 
+test('LHY Homework 1 submits defense prompts and separates the local study output', async t => {
+  const coursePath = 'deep-learning/LHY'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const homework = html.match(/<h3[^>]*>(?:Homework 1:|作业 1：)[^<]*<\/h3>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(homework, locale === 'zh'
+        ? /设计少于 1000 tokens 的防御提示词，在 JudgeBoi 提交，并选定两次提交计分/
+        : /Design a defense prompt under 1000 tokens, submit it on JudgeBoi, and select two submissions for scoring/)
+      assert.match(homework, locale === 'zh' ? /自学练习[^<]*<\/strong> 本地保留提示词版本/ : /Self-study exercise[^<]*<\/strong> Keep a local copy of each prompt version/)
+      const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[^<]*<\/h3>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(week, locale === 'zh' ? /提示词版本、token 数和本地验证记录/ : /Prompt versions, token counts, and local validation notes/)
+      assert.doesNotMatch(homework + week, /生成预测|检查[^。<]*行数|提交文件|row count|submission file|produced the predictions/i)
+    })
+  }
+})
+
 test('CMU 10-414 final project allows teams of two or three and only a solo exception', async t => {
   const coursePath = 'machine-learning-systems/CMU10-414'
   for (const locale of ['en', 'zh'] as const) {
