@@ -556,8 +556,8 @@
     "lastModified": "2026-12-21T07:13:14.000Z"
   },
   "en/system-security/CSE365.md": {
-    "hash": "093f4974c0848daaff21b29f74b362aeeaab06dd575f46886c3d65674d3ed5e0",
-    "lastModified": "2026-12-21T09:22:55.000Z"
+    "hash": "0112891b5bae7681d7962e3671c9135ceab0de55a8192d2807322a46e267e78c",
+    "lastModified": "2026-12-21T09:58:46.000Z"
   },
   "en/system-security/CSE466.md": {
     "hash": "6269fbcba7fdc66d501577804741834a82b483d615ed9238b018f33d0d010069",
@@ -568,12 +568,12 @@
     "lastModified": "2026-12-21T08:52:01.000Z"
   },
   "en/system-security/MIT6.858.md": {
-    "hash": "5fa00b1eb3a823304d52b480b70960d778605c7c17548f0fdc3b1bee3d13547c",
-    "lastModified": "2026-12-21T08:52:57.000Z"
+    "hash": "9ba3637890c6cb0f031585bb8e0a4fb2806e97ce14c96ec01abb0f7026d8cd32",
+    "lastModified": "2026-12-21T09:59:14.000Z"
   },
   "en/system-security/SEEDLabs.md": {
-    "hash": "c27a861ae799a8c40ff746a8cf5b2d498a4e9af5043bfcfe7370945c18d9cfe7",
-    "lastModified": "2026-12-21T08:14:59.000Z"
+    "hash": "2cbb269610d5f9059c68c8c6627eb65a30202f53345da4e551f65805a8826b23",
+    "lastModified": "2026-12-21T09:59:41.000Z"
   },
   "en/web-development/CS142.md": {
     "hash": "20469eb3dee321b376d2001a14da05e03ae8d682c7ef09e7a9a06ebe23a0a402",
@@ -1148,8 +1148,8 @@
     "lastModified": "2026-12-21T07:13:14.000Z"
   },
   "zh/system-security/CSE365.md": {
-    "hash": "8031a84c65169b06499c417f340476b79317df1435c2bcad245364b24587e8f7",
-    "lastModified": "2026-12-21T09:22:55.000Z"
+    "hash": "7074b1005a4b4c83d37e8df5ca9b8305bb3720523939cecadc5b4d47d20b5d0d",
+    "lastModified": "2026-12-21T09:58:46.000Z"
   },
   "zh/system-security/CSE466.md": {
     "hash": "2ca8a85a8054a0c9d0577fc78cb4744fa0189b2e9de03a5105537a23620629a0",
@@ -1160,12 +1160,12 @@
     "lastModified": "2026-12-21T08:52:01.000Z"
   },
   "zh/system-security/MIT6.858.md": {
-    "hash": "fd2a0c8b6600c72916bc62b6b836e0f3254a70ec517051ec4a87942d5ed05e5e",
-    "lastModified": "2026-12-21T08:52:57.000Z"
+    "hash": "bf663aec57fa73ce78f950b7f8407aa45cb0dec491e0cdd0bb43849ecb122187",
+    "lastModified": "2026-12-21T09:59:14.000Z"
   },
   "zh/system-security/SEEDLabs.md": {
-    "hash": "3f70b82f52f784805b3876db20a89b79428db1d211a64abdb6c07ba035423922",
-    "lastModified": "2026-12-21T08:14:59.000Z"
+    "hash": "eb24c7c2e749ebaad4764002cc52f79cdf7c0db6699a49f134fc1f0546c0e533",
+    "lastModified": "2026-12-21T09:59:41.000Z"
   },
   "zh/web-development/CS142.md": {
     "hash": "ec1fb7769e93ca2239b4b89feb37747c7525f8d25251e9c9806008ae5075f062",
