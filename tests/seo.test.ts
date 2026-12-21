@@ -2146,3 +2146,16 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review CS142 Project 6 checks both graded problems (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 6:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1]?.split('**')[0] || ''
+    const requirements = locale === 'en'
+      ? [/40 points.*GET.*\/user\/list.*\/user\/:id.*\/photosOfUser\/:id.*MongoDB/, /10 points.*axios\.get.*fetchModel.*Chrome/, /`test` directory.*npm test/]
+      : [/40 分.*GET.*\/user\/list.*\/user\/:id.*\/photosOfUser\/:id.*MongoDB/, /10 分.*axios\.get.*fetchModel.*Chrome/, /`test` 目录.*npm test/]
+    for (const requirement of requirements) assert.match(completion, requirement)
+    assert.doesNotMatch(completion, /fetches and updates|读取和更新/)
+  })
+}
