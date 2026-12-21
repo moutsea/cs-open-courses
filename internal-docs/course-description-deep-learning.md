@@ -1,0 +1,113 @@
+# 深度学习及机器学习系统课程简介重写
+
+2026-12-21 实施。Kandev 卡 `9214b634-2b5d-40ae-a15b-0e9c1e03e24a`（C09）。基线为本分支起点与本地 `origin/main` `e60fed00a93adde377ed6108c0d8c77eb2db4610`（已包含 C12 essential-tools 合并提交）。任务说明 2026-12-21 04:29 已解除对 C08 的依赖，本卡按原子卡规则独立开发、验证与交付，未等待上游，也未修改其他卡片范围。
+
+本次实现提交：
+
+- 正文、指南与测试：`af9d4f8fe7ca77108c4cf4be5049ef1a6a9b094c`
+- 派生数据：`6bfcc9ab7b6a6db97fef3560fd3688817aadf6d4`
+- 分支：`feature/9214b634-2b5d-40ae-a-ft2`，目标分支 `main`。本卡单 PR、可单独回滚；合并与部署由「部署与验收」流程处理。
+
+## 交付范围
+
+仅修改 `course-content/{en,zh}/` 下的以下 14 对双语页、`src/data/course-guides.ts` 中同路径的 3 个既有指南、`tests/seo.test.ts` 的针对性回归、`src/data/generated/` 派生数据和本说明：
+
+| 路径 | 英文正文 | 中文正文 | 本次处理 |
+| --- | --- | --- | --- |
+| `deep-learning/CS224n` | 重写 | 重写 | 对齐 Winter 2026：4 次作业 + GPT-2 默认或自选期末项目（不再沿用旧的 5 个作业与 SQuAD 项目）；标明公开 2024 视频、Canvas/Gradescope 限制与项目算力赞助 |
+| `deep-learning/CS224w` | 重写 | 重写 | 对齐 Fall 2026：3 次书面作业、5 次 Colab 加 Colab 0、线下考试与课程项目；补充 LaTeX、图表项目步骤与访问限制 |
+| `deep-learning/CS230` | 保留 #8 已核实英文标题/摘要/资源并补充课时计划与项目 | 重写 | 保留 Stanford CS230 与 Coursera DeepLearning.AI 专项的区分；英文摘要、H1 与资源归属原样保留，中文 H1 由 `Coursera: Deep Learning` 更正为 `CS230` 并补齐相同事实 |
+| `deep-learning/CS231` | 重写 | 重写 | 对齐 Spring 2026：3 次作业、期中、项目提案与三次里程碑、报告和海报；更新官方先修与云额度说明 |
+| `deep-learning/CS285` | 重写 | 重写 | 对齐公开页面当前的 Spring 2027 安排与 Spring 2026 公开录像：5 次作业（含 LLM RL 与 Offline RL）、评分构成、项目 20% 与组队规则；明确项目 PDF 链接返回 404 |
+| `deep-learning/EECS498-007` | 重写 | 重写 | 原 Winter 2022 官网 404，使用 2026-08-24 Internet Archive 快照核对；重写 6 次 PyTorch 作业、可选 Mini-Project、Colab 与 UMich Autograder 限制；保留推荐教材和 @Michael-Jetson 资源并去除第一人称 |
+| `deep-learning/LHY` | 重写 | 重写 | 对齐 Spring 2026 页面：10 次作业与工具教程、免责与引用规则；补充 2025/2023 归档差异、YouTube 频道与 NTU COOL/Kaggle 限制 |
+| `deep-learning/MIT6.S191` | 重写 | 重写 | 对齐 2027 年 1 月 4–8 日线下版与 2026 年归档：9 次讲座、3 个 Colab 软件实验、项目提案与展示、2027 不计学分与旁听规则 |
+| `deep-learning/fastai` | 重写 | 重写 | 对齐 course.fast.ai Part 1 9 课与 Part 2 30+ 小时课程：PyTorch/fastai/Transformers/Gradio、Kaggle/Paperspace 免费算力与自学部署项目 |
+| `machine-learning-systems/AICS` | 重写 | 重写 | 官方站点 2026-12-21 无法直连，使用 2026-07-26 官方归档与 2026-06-02 更新的社区仓库核对；重写第 2 版九章、2024 起 PyTorch/大模型实验、MLU370 云平台与自动评测 |
+| `machine-learning-systems/CMU10-414` | 重写 | 重写 | 保留既有事实字段与英文摘要开头；对齐 Fall 2026：Tianqi Chen 与 Tim Dettmers、HW0–HW4、mugrade、Needle 期末项目、Colab GPU 与权重 |
+| `machine-learning-systems/CMU15-442` | 重写 | 重写 | 对齐 Spring 2026：3 个实验（纯 Python 自动微分、MPI 分布式训练、Blackwell TIRx GEMM）、Modal/GHC 算力条件、项目交付物；保留自动更新来源注释与署名 |
+| `machine-learning-systems/EML` | 重写 | 重写 | 对齐 Fall 2026：5 个实验（GPU 基础、剪枝、NAS、量化、笔记本大模型部署）、Canvas/Piazza、6 个迟交日、最终项目与往年归档 |
+| `machine-learning-systems/MLC` | 重写 | 重写 | 对齐 2022 暑期 10 讲：Apache TVM/Relax/TensorIR、TensorIR 练习与作业 1、中英文材料与 CPU/GPU 条件；明确未核实到官方期末项目，补充自拟综合项目 |
+
+范围外未改动：其他目录课程、共享 FAQ 与分类指南（`src/data/category-guides.ts`）、页面模板、解析器、渲染器、标题策略、自动更新流程与 `src/data/course-videos.json`。
+
+## 逐页来源、版本、访问与核对日期
+
+除 AICS 官方快照日期与 EECS498 归档快照日期外，所有课程页面均在 2026-12-21 实际访问核对；CS230 英文既有段落保留 #8 的 2026-12-18 核对日并在 2026-12-21 复核当期 Fall 2026 大纲与项目页。
+
+| 路径 | 一手来源与核对版本 | 受限入口 / 算力说明 | 处理与保留理由 |
+| --- | --- | --- | --- |
+| `deep-learning/CS224n` | `https://web.stanford.edu/class/cs224n/`（Winter 2026，Diyi Yang、Yejin Choi）；`project.html`；2026 作业 ZIP/PDF；2024 YouTube 播放列表 | 课程主页、作业讲义、项目页、2024 视频公开；Canvas/Panopto 当期视频、Ed、Gradescope 需斯坦福权限；XCS224N/Stanford Online 为外部报名路径；项目团队获 Google、Kimi、Modal、Qwen 算力额度 | 原页“5 个编程作业 + SQuAD 大作业”已被 4 次作业 + GPT-2 默认项目取代；同步更新指南标题与描述 |
+| `deep-learning/CS224w` | `https://web.stanford.edu/class/cs224w/`、`info.html`、`projects.html`（Fall 2026，Jure Leskovec、Charilaos Kanatsoulis） | 课件、讲义、作业 PDF、Colab、项目页公开；Fall 2026 视频在 Canvas，Ed/Canvas/Gradescope 与线下考试需选课；非选课者不评分 | 补齐 3 次 LaTeX 作业、5 次 Colab、11 月 18 日线下考试与 30% 项目权重 |
+| `deep-learning/CS230` | `https://cs230.stanford.edu/`、`/syllabus/`、`/project/`（Fall 2026）；Coursera Deep Learning Specialization 页面；#8 既有 2026-12-18 已核实英文段落 | Stanford 学生按课程邀请进入 Coursera，Canvas/Panopto/Ed/Gradescope 需注册；独立学习者可直接报名 Coursera 专项；项目提供 AWS GPU 额度及 GCP/Azure 学术额度；仅提示大模型不构成有效项目 | 保留 #8 英文 H1 `CS230`、首段摘要与全部资源归属；英文补充 8 周计划、评分与项目；中文按同源事实重写并将误标 H1 更正为 `CS230`；`tests/course-facts.test.tsx` 原断言保持通过 |
+| `deep-learning/CS231` | `https://cs231n.stanford.edu/`、`schedule.html`、`assignments.html`、`project.html`（Spring 2026，Fei-Fei Li 等） | 日程、课件、作业、项目页与在线笔记公开；当期视频在 Canvas/Panopto，Ed/Canvas/Gradescope 与期中需选课；项目云算力由 Modal、AWS、GCP 提供 | 更新先修为 Python/微积分/线代/概率统计；保留原 `http://cs231n.stanford.edu/schedule.html` 供既有事实测试；补充三次里程碑与海报要求 |
+| `deep-learning/CS285` | `http://rail.eecs.berkeley.edu/deeprlcourse/`、`/syllabus`、`/resources`（2026-12-21 显示 Spring 2027 安排与 Spring 2026 公开录像；Sergey Levine） | 课件、主页、往期 YouTube 与 Spring 2026 播放列表公开；Ed、Gradescope、bCourses 仅校内；`project_assignment.pdf` 返回 HTTP 404 | 更新 5 次作业为 Imitation Learning、Policy Gradients、Q-Learning/Actor-Critic、LLM RL、Offline RL 与 50/20/20/10 评分；明确项目 PDF 失效并给出自拟研究项目与访问限制 |
+| `deep-learning/EECS498-007` | 原 `https://web.eecs.umich.edu/~justincj/teaching/eecs498/WI2022/` 返回 HTTP 404；使用 `https://web.archive.org/web/20260824025045/https://web.eecs.umich.edu/~justincj/teaching/eecs498/WI2022/` 的 Winter 2022 归档（首页、syllabus、schedule、assignment1–6、project） | 归档页面、Notebook 与 Fall 2019 YouTube 公开；UMich Autograder 与 Fall 2020/WI2022 录像限本校；Colab 无需本地安装；可选教材免费在线 | 保留原官网、YouTube、Deep Learning 教材与 @Michael-Jetson 链接；去除“I have taken”等自述；核对 6 个作业主题与 Mini-Project 交付物、评分方案 A/B/C |
+| `deep-learning/LHY` | `https://speech.ee.ntu.edu.tw/~hylee/ml/2026-spring.php`、2025 与 2023 归档、YouTube 频道（Spring 2026） | 课程主页、课件、作业 PDF、YouTube 公开；NTU COOL 与 Kaggle 平台用于部分提交/竞赛；Colab/Kaggle 教程与 JudgeBoi 指南 | 按 2026 年 10 次作业（防御、Agent、加速推理、训练 Transformer、不遗忘微调、模型编辑、模型合并、测试时扩展、流匹配、口语模型）与课程规则重写；保留 2025/2023 归档入口 |
+| `deep-learning/MIT6.S191` | `https://introtodeeplearning.com/`（2027 版：2027-01-04 至 01-08，MIT 32-123）；`/2026/index.html`；`https://github.com/MITDeepLearning/introtodeeplearning` 与 `setup.py` | 2027 不计学分、无正式 MIT 注册、欢迎旁听；2026 归档与讲座/实验以 MIT 许可开源；实验需 Google 账号与 Colab GPU 运行时，安装 `mitdeeplearning`；仓库含 TF 与 PyTorch 两套 lab Notebook | 保留原课程网站；补齐 2027 安排、2026 九讲与三个软件实验、Colab/GPU 条件与独立学习标注 |
+| `deep-learning/fastai` | `https://course.fast.ai/`、`/Lessons/lesson1.html`、`/Lessons/lesson2.html`、`/Lessons/part2.html`、`/Resources/book.html` | 全部课程页面、视频与在线书免费；推荐 Kaggle Notebooks 与 Paperspace Gradient 免费 GPU，可局部在笔记本完成；需 Google 账号运行 Colab；软件为 PyTorch、fastai、Transformers、Gradio | 保留课程/Part 2/教材链接，补充第 1 课、Kaggle、Paperspace；9 课 Part 1 与 Part 2 主题；明确无评分期末项目，部署练习与自拟结课项目分开标注 |
+| `machine-learning-systems/AICS` | 官网 `https://novel.ict.ac.cn/aics/` 直连 TLS/空响应失败；使用 Internet Archive 2026-07-26 快照（`kcjj`、`kcdg`、`kcsy`、`kcjc`）及 `https://github.com/Yuichi1001/2024-AICS-EXP` README（最新记录 2026-06-02 更新） | 官方云平台需申请账号，实验基于思元 370（MLU370），自动评测使用希冀平台；官网/旧论坛可能无法直连；Bilibili 课程视频、社区仓库与旧版仓库公开；教材需自行购买 | 保留原官网、Bilibili、旧论坛手册、@Yuichi 与 @ysj1173886760 仓库及 PyToy 链接；去除“我做了 2,3,4,5 实验”等自述；重写九章、2024 年 PyTorch/大模型实验与 100% 实验考核的可调整说明 |
+| `machine-learning-systems/CMU10-414` | `https://dlsyscourse.org/`、`/lectures/`、`/assignments/`、`/project/`、`/staff/`（Fall 2026，Tianqi Chen、Tim Dettmers） | 讲义、作业仓库、Colab Notebook 与 2022 YouTube 录像公开；mugrade 新账号限 CMU 注册/候补学生；推荐 Colab GPU 运行时；参与分需至少 5 次 Ed 讨论 | 保留元数据多行续行、难度/学时与英文摘要开头 `The rise of deep learning`；补充 HW0–HW4、Needle 项目交付与权重、负责人/版本差异；保留 Zico Kolter、Tianqi Chen、@PKUFlyingPig、@Crazy-Ryan 链接 |
+| `machine-learning-systems/CMU15-442` | `https://mlsyscourse.org`、`/logistics`、`/schedule`、`/materials`；`mlsyscourse/assignment1`（2026-02-11 截止）、`assignment-distributed-training`、`assignment-tirx-gemm` README（Spring 2026） | 讲义公开；Piazza、Autolab、GHC 集群需 CMU 账号；Modal 提供课程算力额度；Lab 2 需 ≥8 核 MPI 环境；Lab 3 需 Modal B200 或本地 Blackwell B200/B100 + 驱动 ≥570 + Python ≥3.10 + mlc-ai-tirx-cu130 + torch 2.9.1+cu130 | 保留自动更新注释、来源提交与全部原仓库链接；补齐三个实验步骤、检查、易错点与项目交付；记录 Logistics 页海报/报告子比例前后两种写法，正文只采用总项目 45% 与组成部分 |
+| `machine-learning-systems/EML` | `https://hanlab.mit.edu/courses/2026-fall-65940`（Fall 2026，Song Han、Shang Yang）、2024/2023 归档页、`live.efficientml.ai` | 课件、视频与 Colab 实验链接公开；Piazza/Canvas 提交限 MIT 注册学生；先修 6.191 与 6.390 不批准豁免、无跨校注册；Lab 0 加 5 个实验，至少提交 4 个；6 个迟交日；无考试 | 保留原 2023/2024 页面、YouTube 播放列表、Song Han 与 @PKUFlyingPig 链接；更新先修字段；补齐 Fall 2026 五实验名称（GPU 基础、剪枝、NAS、量化、笔记本大模型部署）与最终项目日期 |
+| `machine-learning-systems/MLC` | `https://mlc.ai/summer22-zh/`、`/summer22`、`/summer22-zh/schedule`、`/summer22/schedule`；`mlc-ai/notebooks` 与 `assignment/assignment1(.zh).ipynb`（2022 暑期 10 讲） | 中英文主页、课件、讲义、Notebook 与 Bilibili/YouTube 录像开源；核心 Notebook 可用 CPU，GPU 加速两讲需 CUDA GPU 或云 Notebook；无教材，未核实到官方期末项目 | 保留 TVM、mlc.ai、notebooks、Bilibili 引用链接；保留 `Course Videos：[Bilibili][Bilibili_link]` 的参考式写法（事实提取为 1 条视频）；中文“所属大学”由“Bilibili 大学”更正为“在线课程”，更新先修要求；作业 1 与自拟综合项目分开说明 |
+
+## 内容与事实核对要点
+
+- **去除亲历口吻与翻译腔：** 删除 CS224w “这门课我没有上过…朋友力荐…年轻帅气”、CS230 中文“网红课程/圣经级”、CS285 “个人感觉/Levine 教授人真的很 nice”、EECS498 “我推荐/我个人觉得/Autograder 缺失没有影响”、fastai 及其他页面的第二/第一人称与主观评价；全部 28 个文件正文改为围绕课程主词的第三人称客观说明，中英文各自组织而非逐句对译。
+- **核对日期与版本：** 每页正文明确写出 2026-12-21 核对（CS230 英文既有段落保留 2026-12-18 核对日，2026-12-21 复核并记录 Fall 2026 信息）；AICS 标注官方站点无法直连与 2026-07-26 归档快照；EECS498 标注原站 HTTP 404 与 2026-08-24 Internet Archive 快照。
+- **每周计划与可检查产出：** 14 对页面均包含 8–10 周自学计划，每周固定包含主题、练习与可检查产出；无公开官方项目或官方项目受限时明确标注自拟练习/自学适配（CS224n、CS224w、CS230、CS231、CS285、EECS498、LHY、MIT6.S191、fastai、AICS、CMU10-414、CMU15-442、EML、MLC 均区分官方项目与自学者练习）。
+- **CS230 专项：** 英文 `course.title` 保持 `CS230`，`course.summaryEn` 保持 "Stanford CS230 is a flipped deep learning course pairing weekly in-person lectures with DeepLearning.AI's Deep Learning Specialization on Coursera."，`getCourseSeo(...).title` 保持 `CS230 Study Guide: Prerequisites & Videos`，官网 `sameAs`、Coursera 视频/作业归属与 `courseGuides['deep-learning/CS230'] === undefined` 均未改变。中文 H1 由错误的 `Coursera: Deep Learning` 改为 `CS230`，并按 Stanford 与 DeepLearning.AI 区分重写；中英文均未改动已有资源归属。
+- **指南更新：** 仅更新同路径既有指南 `deep-learning/CS231`、`deep-learning/CS224n`、`machine-learning-systems/MLC`；描述缩短至 154、146、154 字符（均 ≤158 且不带省略号），CS224n 标题与描述更新为 4 次作业 + GPT-2 项目并移除 SQuAD；未为其他路径新增指南。
+- **保留与修正事实字段：** 保留所有原路径、H1（唯一中文例外为 CS230 的错误 H1 更正）、既有 H2/H3 锚点、canonical 与双语互链；CS224n 修正 "Fundations" 拼写并更新先修表述，CS224w/CS231/CS285/EECS498/EML/MLC 按官方页面更新先修字段，CMU10-414 元数据多行续行保持原值。
+- **已知官方页面不一致：** CMU15-442 Logistics 页的 Grading 与 Course Project 两节对海报/报告子比例分别写作 20%/20% 与 15%/25%，正文只写总项目 45% 与组成部分；CS285 的 `project_assignment.pdf` 返回 404，正文明确说明需按当期页面核对；MLC 的公开材料未核实到官方期末项目，按自拟综合项目处理。
+- **公式、代码与链接：** 保留所有原外部链接与署名（@PKUFlyingPig、@Michael-Jetson、@Yuichi、@ysj1173886760、@Crazy-Ryan 等）；新增官方来源链接均经 2026-12-21 实际访问或对应归档核对；未改动 `course-videos.json`。
+
+## 测试与派生数据
+
+新增回归测试位于 `tests/seo.test.ts`：
+
+- `deep learning and machine learning systems rewrites keep complete metadata, visible content and derived indexes`：对 14 路径 × 2 语言检查 2026-12-21 核对日、SEO 标题与完整描述（≤158、有句末标点、无省略号）、无第一人称/旧自述/联系方式、Course/WebPage JSON-LD 与 canonical/OG/Twitter/语言互链、FAQPage 数量、渲染后可见正文、生成搜索索引摘要与条目、目录 API 数据，并检查两个分类共 14 条目录项。
+- `deep learning and machine learning systems pages document verified projects, versions and access limits`：逐路径核对关键版本、项目、实验、算力与访问限制事实，核对 CS230 中英文标题/摘要/资源与空指南，以及三个更新指南的日期与描述长度。
+- 既有 `tests/course-facts.test.tsx`、`tests/course-rendering.test.tsx`、`tests/seo-home-links.test.tsx` 断言全部保持通过，未删除或放宽既有断言。
+
+派生数据命令与输出（在内容提交后执行）：
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+核对结果：
+
+- `src/data/generated/catalog-routes.json` 无 diff。
+- `src/data/generated/course-search-index.json` 仅 14 个目标路径条目更新（标题、描述、中英文摘要同步为新手写概述；摘要均完整、无 `...` 或 `…`）。
+- `src/data/generated/course-revisions.json` 中本卡 28 个文件更新为内容提交 `af9d4f8fe7` 的哈希与 `2026-12-21T02:44:45.000Z`；生成脚本同时使 28 个 `essential-tools` 条目的 `lastModified` 由 `2026-12-20T21:22:40.000Z` 改为 `2026-12-21T01:13:00.000Z`（哈希未变）。原因是本地基线提交 `e60fed0` 为合并后的 squash 提交且其时间晚于原内容提交，`git log` 现在解析到该提交；为坚持“不手改生成文件、不手填日期”，保留了脚本的确定性输出，并在提交 `6bfcc9ab7b` 中记录。构建再次运行 `data:generate` 后生成的 `course-revisions.json` 与 `course-search-index.json` 与本提交逐字节一致，`git status` 干净。
+
+## 验证结果（2026-12-21）
+
+所有检查在最后代码/派生数据提交 `6bfcc9ab7b` 之后串行执行，构建前负载约 4.74，可用内存约 17GiB；无并行重活或后台 AI。
+
+- `npm run test:seo`：退出码 0；`# tests 202`、`# pass 202`、`# fail 0`，`duration_ms 25193.214259`。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`。
+- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 12.7s`；`✓ Generating static pages using 19 workers (445/445) in 17.4s`；构建后 `git status` 干净。
+- 静态 HTML 核对（`.next/server/app/{en,zh}/course/...html`，14 路径 × 2 语言 = 28 页，`CHECKED=28 FAILURES=0`）：每页唯一 H1 与 `course.title` 一致；`<title>` 以 SEO 标题开头；`meta[name=description]`、OG/Twitter description 与 `getCourseSeo.description` 一致；canonical 与 en/zh/x-default 互链一致；JSON-LD `WebPage.name/description`、`Course.name/description/url` 与 `FAQPage.mainEntity` 数量一致；每页可见正文含 `2026-12-21`，旧自述扫描零命中。
+- 本地 `next start -p 3100` 实际请求：28 个目标详情页全部返回 200；`/courses/deep-learning`、`/zh/courses/deep-learning`、`/courses/machine-learning-systems`、`/zh/courses/machine-learning-systems` 与 `/api/en/courses`、`/api/zh/courses` 均返回 200。目录 API 两种语言各 171 门课程，目标 14 路径全部存在，`summary`/`summaryEn` 为完整新摘要，`description` 无旧自述/第一人称；搜索 API 抽查 `CS224n`、`CS230`、`Machine Learning Compilation`、`TinyML`、`智能计算系统` 均返回目标课程（`MLC` 缩写因既有分词规则无结果，`Compilation`/`TVM`/`陈天奇` 可检索到 MLC）。
+- 内部文档隔离：本文件仅位于仓库根 `internal-docs/`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 中未检出文件名或正文特征串，构建路由表无 `/api/docs`；`next.config.ts` 与 `wrangler.jsonc` 的公开资源采集限定 `course-content/**`。
+
+### 公开页面复扫与责任归属
+
+- 本卡 28 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与 API 输出：英文第一人称/旧自述/微信号/引流零命中，中文“我/咱/笔者/本人/亲测”零命中。
+- 构建 HTML 中英文页仍有共享组件命中：`My learning`、`We Also Build Code By AI Claude Code`（Footer）、`Where do I find ... assignments and labs?`（共享 FAQ），均来自 F 卡（`src/lib/courseFacts.ts`、`CourseLearningActions.tsx`、`Footer.tsx`），未合入本卡范围。
+- 构建 HTML 中文页每页出现 2 次共享渲染器注入 `添加微信liangtangjhz免费领取互联网大厂面试资料`（来自基线 `src/lib/markdownProcessor.ts`，归属 R 卡），本卡 28 个 Markdown 源文件零命中；R 合入后消失。
+- 其他目录课程正文与共享 FAQ/分类文案中的旧描述由 C01–C12 与 R/F 各自负责，本卡未改动；最终合入卡再做全站复扫。
+
+## 回滚
+
+回滚本卡时仅撤销该 PR 中的 28 个目标 Markdown、`src/data/course-guides.ts` 中 CS231/CS224n/MLC 条目、`tests/seo.test.ts` 新增回归与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片与 `catalog-routes.json`。
