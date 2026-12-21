@@ -91,9 +91,11 @@ This eight-week plan follows the second-edition chapters and the 2024 experiment
 ## Course Resources
 
 - Course Website: [Official Website](https://novel.ict.ac.cn/aics/) (direct connection failed on 2026-12-21; archived pages checked 2026-12-21)
-- Archived Official Pages: [Course Overview](https://web.archive.org/web/20260726230940/https://novel.ict.ac.cn/aics/kcjj/kcjj/), [Syllabus](https://web.archive.org/web/20260726230943/https://novel.ict.ac.cn/aics/kcjj/kcdg/), [Experiments](https://web.archive.org/web/20260726231436/https://novel.ict.ac.cn/aics/kcjj/kcsy/), [Textbook](https://web.archive.org/web/20260726230942/https://novel.ict.ac.cn/aics/kcjj/kcjc/) (2026-07-26 snapshots)
+- Course Overview: [Course Overview](https://web.archive.org/web/20260726230940/https://novel.ict.ac.cn/aics/kcjj/kcjj/) (2026-07-26 snapshot)
+- Syllabus: [Course Syllabus](https://web.archive.org/web/20260726230943/https://novel.ict.ac.cn/aics/kcjj/kcdg/) (2026-07-26 snapshot)
+- Course Labs: [Official Lab Materials](https://web.archive.org/web/20260726231436/https://novel.ict.ac.cn/aics/kcjj/kcsy/) (2026-07-26 snapshot)
 - Course Videos: [bilibili](https://space.bilibili.com/494117284) (checked 2026-12-21)
-- Course Textbook: *Intelligent Computing Systems* by Yunji Chen; second edition (July 2024) *From Deep Learning to Large Models*
+- Course Textbook: [Intelligent Computing Systems](https://web.archive.org/web/20260726230942/https://novel.ict.ac.cn/aics/kcjj/kcjc/) by Yunji Chen (2026-07-26 snapshot). The second edition (July 2024) is titled *From Deep Learning to Large Models*.
 
 ## Personal Resources
 

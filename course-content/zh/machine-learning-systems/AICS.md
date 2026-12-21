@@ -91,9 +91,11 @@
 ## 课程资源
 
 - 课程网站：[官网](https://novel.ict.ac.cn/aics/)（2026-12-21 核对时直连失败；归档页面已核对）
-- 官方归档页面：[课程简介](https://web.archive.org/web/20260726230940/https://novel.ict.ac.cn/aics/kcjj/kcjj/)、[课程大纲](https://web.archive.org/web/20260726230943/https://novel.ict.ac.cn/aics/kcjj/kcdg/)、[课程实验](https://web.archive.org/web/20260726231436/https://novel.ict.ac.cn/aics/kcjj/kcsy/)、[课程教材](https://web.archive.org/web/20260726230942/https://novel.ict.ac.cn/aics/kcjj/kcjc/)（2026-07-26 快照）
+- 课程简介：[课程简介](https://web.archive.org/web/20260726230940/https://novel.ict.ac.cn/aics/kcjj/kcjj/)（2026-07-26 快照）
+- 课程大纲：[课程大纲](https://web.archive.org/web/20260726230943/https://novel.ict.ac.cn/aics/kcjj/kcdg/)（2026-07-26 快照）
+- 课程实验：[官方实验资料](https://web.archive.org/web/20260726231436/https://novel.ict.ac.cn/aics/kcjj/kcsy/)（2026-07-26 快照）
 - 课程视频：[bilibili](https://space.bilibili.com/494117284)（2026-12-21 核对）
-- 课程教材：《智能计算系统》（陈云霁）；第 2 版（2024 年 7 月）《智能计算系统：从深度学习到大模型》
+- 课程教材：[智能计算系统](https://web.archive.org/web/20260726230942/https://novel.ict.ac.cn/aics/kcjj/kcjc/)（陈云霁，2026-07-26 快照）。第 2 版（2024 年 7 月）为《智能计算系统：从深度学习到大模型》。
 
 ## 资源汇总
 

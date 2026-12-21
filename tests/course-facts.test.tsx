@@ -104,6 +104,43 @@ test('CS224n and MIT 6.S191 prerequisites agree across course pages and APIs', a
   })
 })
 
+test('AICS labels the archived resources by purpose and links the textbook in both FAQs', async t => {
+  const base = 'https://web.archive.org/web/'
+  const origin = 'https://novel.ict.ac.cn/aics/kcjj/'
+  const archives = [
+    ['other', `${base}20260726230940/${origin}kcjj/`, 'Related resources', '相关资源'],
+    ['other', `${base}20260726230943/${origin}kcdg/`, 'Related resources', '相关资源'],
+    ['assignment', `${base}20260726231436/${origin}kcsy/`, 'Assignments & labs', '作业与实验'],
+    ['textbook', `${base}20260726230942/${origin}kcjc/`, 'Textbook', '课程教材']
+  ] as const
+  const textbookUrl = archives[3][1]
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { facts, faq } = await loadCourse(locale, 'machine-learning-systems/AICS')
+      const dom = new JSDOM(renderToStaticMarkup(<>
+        <CourseFactSheet rows={[]} resources={facts.resources} locale={locale} />
+        <CourseFaq items={faq} locale={locale} />
+      </>))
+      const { document } = dom.window
+      for (const [kind, url, enLabel, zhLabel] of archives) {
+        assert.deepEqual(facts.resources.filter(resource => resource.url === url).map(resource => resource.kind), [kind], url)
+        const badge = document.querySelector(`ul a[href="${url}"] span`)
+        assert.equal(badge?.textContent, locale === 'zh' ? zhLabel : enLabel, url)
+      }
+      const question = faq.find(item => (locale === 'zh' ? /有教材吗/ : /Is there a textbook/).test(item.q))
+      assert.ok(question)
+      const answer = [...document.querySelectorAll('details')].find(item => item.querySelector('h3')?.textContent === question.q)
+      assert.ok(answer)
+      assert.deepEqual([...answer.querySelectorAll('a')].map(link => link.getAttribute('href')), [textbookUrl])
+      const schemaAnswer = faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text
+      assert.ok(schemaAnswer)
+      assert.ok(schemaAnswer.includes(textbookUrl))
+      assert.doesNotMatch(schemaAnswer, /Course Overview|课程简介|\/kcjj\/kcjj\//)
+      dom.window.close()
+    })
+  }
+})
+
 test('resource fragments survive extraction, fact sheet links and rendered FAQ links', async () => {
   const cases = [
     ['zh', 'programming-languages-design/PKU-SoftwareAnalysis', 'https://liveclass.org.cn/cloudCourse/#/courseDetail/8mI06L2eRqk8GcsW'],
