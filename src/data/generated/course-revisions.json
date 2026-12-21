@@ -1,7 +1,7 @@
 {
   "en/advanced-machine-learning/CMU10-708.md": {
-    "hash": "f6b8a5e8388ba7f403f5f150d520c2beee051babe9c16d01f580c45f18bf70dc",
-    "lastModified": "2026-12-20T22:59:06.000Z"
+    "hash": "db095e7e5eee3e2e90bc73d92e1659f184d77dd78532a6791e7d0ca54720b1f9",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "en/advanced-machine-learning/CS229M.md": {
     "hash": "db2cd86ff4f65a9e75838430cc34c1fd608f6c4c32c9a9bbea3b0833968fa818",
@@ -44,12 +44,12 @@
     "lastModified": "2025-09-11T23:06:07.000Z"
   },
   "en/artificial-intelligence/CS188.md": {
-    "hash": "45c2e5ce867b748f44a27bdcc629cbb05b1e18dbc51de35a8c14097276fdc919",
-    "lastModified": "2026-12-21T03:21:46.000Z"
+    "hash": "200a1c805d7c0d3cfce85f0f42e7a30604b2e46eae83f26f109f4d6e8b33f60b",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "en/artificial-intelligence/CS50.md": {
-    "hash": "20f189afd9dfd4ed39bea1707e28bd2aecd8d0bd82e42758b1aadc093f444d21",
-    "lastModified": "2026-12-21T00:52:13.000Z"
+    "hash": "0872f5c15b4a69048c6a09a222887a46f14b5b597f431027c10c945b7f472116",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "en/artificial-intelligence/Neural Networks：Zero to Hero.md": {
     "hash": "be1d1596b8cd763951c0cbbffef606dd4c12ad739d3eedfffdb24cc12e0ba385",
@@ -592,20 +592,20 @@
     "lastModified": "2026-07-28T07:24:40.000Z"
   },
   "zh/advanced-machine-learning/CMU10-708.md": {
-    "hash": "16f12669eb6b638048cc40f743e2543f30cbe24106b82004c2142a4af9d05b88",
-    "lastModified": "2026-12-20T22:59:06.000Z"
+    "hash": "85d632ff8ca1cbc91bbea2cc84f02cdf0cbccf7bf4bb067adbea91137201005f",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/advanced-machine-learning/CS229M.md": {
-    "hash": "36b01adea97dbc5e3efcf570dab35fa6b47792bd52b2b28c2ca7e42f782b1bb5",
-    "lastModified": "2026-12-21T00:53:54.000Z"
+    "hash": "acfaf9092a5603617fbf22fe5adefb886dca0d816d25fe7ea79eee325d15b63c",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/advanced-machine-learning/STA4273.md": {
     "hash": "ebedb2c727167fe44fda2ce6aaf6df346c9071976d04a0800a01e7a0160b534f",
     "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "zh/advanced-machine-learning/STAT8201.md": {
-    "hash": "d77714bcf98df7822ec6993cb6ee116746115f90356f58f31eff7d08210fd7a8",
-    "lastModified": "2026-12-21T01:56:18.000Z"
+    "hash": "e778abbe7d05a6b2fcecaae3f8e684b1d88676793cfd3070ca0fbf241928b556",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/advanced-machine-learning/roadmap.md": {
     "hash": "f0eb76af0022b7c7589801d4698abb449544f60077a90d3da1323739cf769f05",
@@ -636,12 +636,12 @@
     "lastModified": "2025-09-11T17:44:04.000Z"
   },
   "zh/artificial-intelligence/CS188.md": {
-    "hash": "97a4ffcb8cb420bd471cecd5d3a6118a6234065a3b1878ff4e3a1c3a6fc82595",
-    "lastModified": "2026-12-21T03:21:46.000Z"
+    "hash": "94501656817fb0c92b68717b310445f3f18d1f73ab3dc4935dfa85ec9f159c08",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/artificial-intelligence/CS50.md": {
-    "hash": "8e9b5a01ee3ed01fa12c71632804a55ed846aa06e268f33a21bf48fe79ced210",
-    "lastModified": "2026-12-21T00:52:13.000Z"
+    "hash": "605fde119fdf10a9833c6f437b982aeee9bfa5d17847331058782cca3f8850e6",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/artificial-intelligence/Neural Networks：Zero to Hero.md": {
     "hash": "1e5b3155dcda0ed99a54dda7847e741ed01816ce69c12d178b73d524182a06b4",

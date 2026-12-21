@@ -163,6 +163,23 @@ Generated SEO routes and 296 course revisions
 - 正文提交后运行 `npm run data:generate`，构建时再次生成。296 条修订中仅 CS188 双语条目的哈希和时间更新，分别与正文 SHA-256 及最近一次正文提交时间 `2026-12-21T03:21:46.000Z` 一致。148 条搜索索引中仅 CS188 的 `description` 和 `descriptionEn` 正文摘录更新，英文摘录仍按已有长度规则截取。完整双语课程摘要未变，与详情页 SEO 描述一致。`catalog-routes.json` 逐字节不变。
 - 复核原范围 24 个静态详情页的 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理和站点地图 `lastmod`。在两版 CS188 构建页核对速览与 `coursePrerequisites`、两处日历链接及 Project 1 判据。前三轮的修正在构建页保留。直接调用两种语言的目录 API 处理函数，均返回 200 和 148 条课程并覆盖原 12 个路径，CS188 搜索返回 200 且摘要与目录一致。公开产物中未检出内部核验记录。
 
+## 第五轮评审返工（2026-12-21）
+
+本轮从评审版本 `945a4628901c00c516f6e4df787d419cfb6d39f0` 开始，沿用 PR #11。完整复审基线仍为 `5852ac343ad65b4770442e432fa8a147c4858d91`，覆盖原卡 12 对双语页。
+
+| 条目 | 根因、修正与依据 | 提交 | 修前失败 → 修后通过 |
+| --- | --- | --- | --- |
+| CS229M 中文标题 | “不需要教材”未命中 `courseFacts.ts` 的资源不可用规则。将资源字段改为“无指定教材”。由 `loadCourse` 解析后，`getCourseSeo` 生成的 title、Open Graph、Twitter、WebPage JSON-LD 均不再列出教材，原视频入口保留。 | `384fedb` | 1 → 1 |
+| STAT8201 中文标题 | “归档页面未列出教材”同样未命中该规则。改为“无，归档页未列出教材”，保留归档说明。四处标题均不再列出教材。两门课程均未改解析器或 SEO 生成逻辑。 | `acd03d9` | 1 → 1 |
+| CS50 Crossword | [官方起始包](https://cdn.cs50.net/ai/2023/x/projects/3/crossword.zip)包含脚本、谜题数据和字体。按[官方 Testing](https://cs50.harvard.edu/ai/projects/3/crossword/#testing)区分本地 `python generate.py data/structure1.txt data/words1.txt` 和另行安装后可选运行的 `check50 ai50/projects/2024/x/crossword`。保留交叉字母、填满槽位、用词唯一和词表约束。 | `ab7c904` | 2 → 2 |
+| CS188 第 1 周 | [Fall 2026 第 5 讲第 24 页](https://inst.eecs.berkeley.edu/~cs188/fa26/assets/lectures/cs188-fa26-lec05.pdf#page=24)开始讲局部搜索，双语周计划据此扩至第 1–5 讲。 | `e64914d` | 2 → 2 |
+| CMU 10-708 第 2、3 周 | [Spring 2019 讲次表](https://sailinglab.github.io/pgm-spring-2019/lectures/)将部分观测贝叶斯网络和 EM 列在第 6 讲，无向图模型最大似然列在第 7 讲。双语第 2 周改为第 5–6 讲，第 3 周改为第 7–10 讲。 | `4d075d8` | 2 → 2 |
+
+- 新增 8 项回归，分别验证课程详情页的四类中文标题和资源说明，以及双语项目检查和周计划。修前全部失败，修后全部通过。Crossword 命令按官方说明和起始包核对，本站验证未执行课程的远程 `check50`。
+- 正文提交后串行运行 `npm run data:generate`、`npm run test:seo`、`npm run test:ui`、`./node_modules/.bin/tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。SEO 228/228，UI 30/30，类型和 lint 均退出 0，构建生成 445/445 页。构建保留既有的 Next.js `middleware` 弃用提示。
+- 生成结果含 296 条修订，只有本轮改动的 8 页更新。逐页核对了正文哈希和最新正文提交时间 `2026-12-21T04:20:58.000Z`。148 条搜索索引和目录路由文件逐字节不变。
+- 复核原范围 24 个静态详情页的 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理和站点地图 `lastmod`。8 个返工页均渲染本轮修正，前四轮已核实的修改保留。两种语言的目录 API 均返回 200 和 148 条课程，原范围 12 个摘要均与课程数据一致。每种语言各抽查 10 条搜索，均命中预期课程且摘要与目录一致。公开产物未检出本核验记录。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
