@@ -484,6 +484,26 @@ test('LHY Homework 9 submits only the NTU COOL quiz', async t => {
   }
 })
 
+test('CMU 15-442 project requires the poster, code and MLSys 2025 PDF on Autolab', async t => {
+  const coursePath = 'machine-learning-systems/CMU15-442'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const project = html.match(/<h2[^>]*>(?:Course Project|课程项目)<\/h2>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(project, locale === 'zh'
+        ? /参加海报展示[^。]*将海报文件上传到 Autolab/
+        : /Present the poster[^<]*upload the poster file to Autolab by the presentation deadline/)
+      assert.match(project, locale === 'zh'
+        ? /向 Autolab 提交项目源码与按 MLSys 2025 格式排版的 PDF 报告/
+        : /submit the project source code and an MLSys 2025-format PDF report[^.]*to Autolab/)
+      assert.match(project, locale === 'zh'
+        ? /在 Autolab 将组员标为协作者，并在报告中列出所有组员姓名/
+        : /Mark teammates as collaborators on Autolab and list every group member in the report/)
+    })
+  }
+})
+
 test('CMU 10-414 final project allows teams of two or three and only a solo exception', async t => {
   const coursePath = 'machine-learning-systems/CMU10-414'
   for (const locale of ['en', 'zh'] as const) {
