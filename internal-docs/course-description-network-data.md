@@ -49,7 +49,7 @@
 - **材料归属与检查点：** CS144 核对 Checkpoint 0/1/2/3/4/5/6/7 的起始分支（`checkN-startercode`）、`checkN` 目标与 check4 一小时 ping 脚本要求；CS168 核对 P1A/1B 通过 Gradescope 评测而 P2 本地单元测试、P3 `make setup`/`make doctor`/`make run SCENARIO=...`；MIT 6.824 核对 `6.5840-golabs-2026`、各 Lab 测试目录与 `go test -v -race`；15-445 核对 BusTub 私有镜像、P0 GTest/format/clang-tidy 命令、Gradescope 协议；CS186 核对 `fa26-rookiedb` 骨架与 Gradescope/Classroom 50；CS122 核对 `mvn test`、TestNG 与 IDEA 断点配置注意；CS346 核对 PF 提供与 RM/IX/SM/QL/EX 结构及 2015 截止日期。
 - **访问限制：** 15445、15799、CS122、CS346 与 CMU 15-418 页面在 2026-12-21 直连超时或返回 404，均以 Internet Archive 快照核对并在正文写明；CS149 的 myth/AWS/H100、CS144 的私有仓库/Gradescope、CS186 的 Classroom 50/bCourses、CS168 的 Ed/Gradescope、MIT 6.824 的 Gradescope/Piazza/check-off、15-445 的 Spring 2026 录像、CS122 的团队仓库与 CS346 的 Student Center 等限制逐页写明。
 - **H1/锚点/链接/署名：** 22 个文件的全部既有 H1–H3 标题均保留（脚本比对 0 缺失），包括 CS122 的 `### Assignment 1/2/3` 与中文 `### Assignment1/2/3`；原有 URL 全部保留（脚本比对 0 缺失），并补充 CS144 的 `cs144/imp`、CS168 的 `fa26.cs168.io` 与各 Lab 页面、MIT 6.824 各 Lab 页面、15-445 Fall 2025 播放列表与项目页等可核对链接。topdown 指向 CS144 的内链 `./CS144.en.md` / `./CS144.md` 保留并由测试验证渲染路径；CS168/CS122/CS346 的 @PKUFlyingPig、MIT 6.824 的 @OneSizeFitsQuorum 与中文视频翻译、15-445 的 @xzhseh/@ysj1173886760/Discord、CS144 的 @xzhseh/Nick McKeown/蒋炎岩等署名全部保留。
-- **第一人称与引流扫描：** 对 22 个 Markdown 源文件、摘要、SEO 描述、目录条目与搜索索引扫描英文 `I/me/my/mine/we/us/our` 完整词、中文 `我/咱/笔者/本人/亲测`、`I took the version`、`微信号`、`加微信`、`WeChat ID`、`公众号`、`liangtangjhz` 等；本卡输出零命中（无成语/书名需要排除）。公开正文未出现微信或引流。其余共享来源见下节。
+- **第一人称与引流扫描：** 对 22 个 Markdown 源文件、摘要、SEO 描述、目录条目与搜索索引扫描英文 `I/me/my/mine/we/us/our` 完整词、中文 `我/咱/笔者/本人/亲测`、`I took the version`、`微信号`、`加微信`、`WeChat ID`、`公众号`、`liangtangjhz` 等；本卡输出零命中（CS346 原文中的 `file I/O` 已改写为 `file input/output`/`文件输入/输出` 以避免把标准缩写算作人工例外）。公开正文未出现微信或引流。构建后的中文页仍出现 R 卡的共享注入，英文页与中文页的公共 UI/FAQ 仍出现 F 卡文案及代码参数 `ping -i`、Next.js RSC 负载 `I[` 等渲染/脚本误报，均为其他共享来源或非可见正文，见下节与验证记录。
 
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
@@ -66,9 +66,57 @@
 
 派生数据流程：正文/指南/测试提交后执行 `npm run data:generate`，核对 `catalog-routes.json` 无 diff、`course-search-index.json` 仅本卡 11 个路径变化、`course-revisions.json` 仅本卡 22 个文件哈希与 `lastModified` 更新（`lastModified` 来自内容提交的 Git 历史，不手填日期）。
 
-## 验证记录
+## 验证记录（2026-12-21）
 
-（待在最终内容提交与派生数据生成后补记实际命令输出、HTML/API 抽查与内部文档隔离结果。）
+基线：`origin/main` = `c795bff264502b4dff6674e9b81a3b87f3da6e2c`（分支起点与 `origin/main` 一致，不含 C06 提交；任务卡已注明 C06 依赖解除）。
+
+实现提交：
+
+- 正文、指南、测试与本说明：`be76c83dbc0eb04b133890bbd5cb28dc6e7168ba`
+- 派生数据：`90da51bc3a853e8aee6baca3269c8847f91d81b2`
+- CS346 措辞修正（`file input/output`）：`47e7025cced53e87b2157bda13c28014330d90bc`
+- 对应修订哈希刷新：`f039727c0e267fb8f9a5f82c9119a75dd5f74b60`（验证时 HEAD）
+- 本说明的验证记录补记：见本文件最后一次 `docs(internal)` 提交
+
+所有检查在最终内容 HEAD `f039727c0e267fb8f9a5f82c9119a75dd5f74b60` 上串行执行；检查前负载约 0.9–2.2，可用内存约 22 GiB，无并行子 agent 或后台 AI。
+
+### 派生数据
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+核对结果：
+
+- `src/data/generated/catalog-routes.json` 无 diff。
+- `src/data/generated/course-search-index.json` 仅本卡 11 个路径条目变化（共 39 行增删），摘要/描述同步为新正文。
+- `src/data/generated/course-revisions.json` 仅本卡 22 个中英文文件哈希与 `lastModified` 更新为 `2026-12-21T10:09:50.000Z`（CS346 两文件在措辞修正后刷新为 `2026-12-21T10:14:38.000Z`，对应内容提交时间）；未手改生成文件或日期；构建内再次运行 `data:generate` 后 `git status` 干净（仅本地未跟踪的 `node_modules` 软链，不提交）。
+
+### 测试、类型、lint 与构建
+
+- `npm run test:seo`：退出码 0；`# tests 263`、`# pass 263`、`# fail 0`，`duration_ms 19336.906113`；其中本卡新增两项测试（`ok 244`、`ok 245`）与更新后的 CS168 用例（`ok 48`）均通过。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 2062.715325`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`Generated 148 course search entries`；`Generated SEO routes and 296 course revisions`；`✓ Compiled successfully in 4.0s`；`✓ Generating static pages using 19 workers (445/445) in 16.0s`；构建后工作区干净（仅 `node_modules` 软链未提交）。
+
+### 页面、API、目录与静态输出核对
+
+在最终构建上以 `npx next start -p 3124` 启动本地生产服务并逐项核对：
+
+- 22 个双语课程页（11 路径 × 2 语言）全部返回 200；每页唯一 H1 与 `course.title` 一致；`<title>` 包含 `getCourseSeo.title`；`meta[name=description]`、`og:description`、`twitter:description` 与 `getCourseSeo.description` 一致；`og:title`/`twitter:title` 包含 SEO 标题；canonical 与 `en`/`zh`/`x-default` 语言互链一致；JSON-LD 的 `WebPage`、`Course` 字段与 SEO/页面一致；`FAQPage.mainEntity` 数量与答案逐条与 `buildCourseFaq` 输出一致；每页可见正文包含核对日期 `2026-12-21` 并渲染 8 个周计划标题。
+- `/api/en/courses` 与 `/api/zh/courses` 返回 200：两种语言各 11 个本卡路径全部存在；`summary`/`summaryEn` 与课程解析结果一致、长度 ≤150、以句末标点结束、无省略号；API 条目中无旧自述、第一人称或联系方式/引流。
+- 6 个分类目录页（`computer-networks`、`parallel-distributed-systems`、`database-systems` × 中英文）返回 200，均包含本卡全部课程链接；目录卡片摘要来自更新后的搜索索引。
+- CS346 最终产物包含新措辞 `file input/output` / `文件输入/输出`，不含旧 `file I/O` / `文件 I/O`；内部文档隔离检查：`public/`、`course-content/`、`src/data/generated/`、`.next/static/`、`.next/server/` 均未检出本文件名或正文特征串，`/api/docs` 返回 404，构建路由表无 `/api/docs`。
+- 本卡 22 个 Markdown 源文件、摘要、SEO 描述、指南描述与课程 API 条目扫描无第一人称/旧自述/微信号/引流残留。构建后的中文页每页仍出现 1 处 R 卡共享注入 `添加微信liangtangjhz免费领取互联网大厂面试资料`；中英文共享 UI/FAQ 仍有 F 卡的 `Where do I find …`、`我的学习`（`My learning`）、`我们的其他产品`（`We Also Build…`）及 `ping -i` 代码参数等；这些均不属于本卡正文，由 R/F 卡处理。
+
+### 责任边界复扫
+
+本卡 11 对双语页的源文件、摘要、SEO 描述、目录条目、搜索索引与课程 API 输出：英文真实第一人称/旧自述/微信号/引流零命中，中文真实第一人称零命中；构建 HTML 的剩余命中仅来自其他卡共享来源（R 卡渲染注入、F 卡共享 FAQ/组件文案）与代码参数/RSC 脚本误报。最终合入卡再在全站双语复扫中统计并区分。
 
 ## 回滚
 
