@@ -300,6 +300,29 @@ test('CMU 11-868 treats both project report lengths as examples', async t => {
   }
 })
 
+test('the generative models roadmap opens with course choices and preserves attribution', async t => {
+  const path = ['deep-generative-models', 'roadmap']
+  for (const [locale, intro, foundations, languageModels] of [
+    ['en', /^Start with the generative-model foundations/, /training exercise.*diffusion and flow.*GANs and variational autoencoders/i,
+      /pretraining and inference.*systems, applications, alignment, and multimodal models/],
+    ['zh', /^想弄清图像等内容如何生成/, /先选一门带实验的基础课.*扩散与流模型.*VAE.*GAN/,
+      /先看预训练与推理.*系统、应用、对齐或多模态课程/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const [attribution, introduction] = elements(article, 'p')
+      assert.match(textContent(attribution), /Yinmin Zhong/)
+      assert.ok(elements(attribution, 'a').some(link => link.properties.href ===
+        'https://github.com/PKUFlyingPig/cs-self-learning/commit/2b4ba63b099265e21f17f5382e3d04a0afffc871'))
+      const text = textContent(introduction)
+      assert.match(text, intro)
+      assert.match(text, foundations)
+      assert.match(text, languageModels)
+      assert.match(text, /AIGC/)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {

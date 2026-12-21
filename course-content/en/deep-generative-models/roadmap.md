@@ -2,7 +2,7 @@
 
 This roadmap follows the Deep Generative Models Roadmap from [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md), originally contributed by Yinmin Zhong in upstream commit [2b4ba63b](https://github.com/PKUFlyingPig/cs-self-learning/commit/2b4ba63b099265e21f17f5382e3d04a0afffc871) on 2025-06-07. It keeps the original two-track reading order and was checked on 2026-12-21 against each course's official page. Links point to the local guides in this catalog unless marked as an external recommendation.
 
-Large language models are one branch of deep generative models. Variational autoencoders, GANs, diffusion models, and flow models remain central to generation, and the term AIGC broadly refers to these technologies. The first track builds generative-modelling foundations through models, mathematics, and hands-on training; the second track follows language-model pretraining, systems, applications, inference, alignment, and multimodal extensions.
+Start with the generative-model foundations to understand how a model learns to produce new samples. Work through the mathematics and a training exercise, then compare diffusion and flow models with GANs and variational autoencoders. For language models, study pretraining and inference before choosing courses on systems, applications, alignment, and multimodal models. Language models and the other families in this guide all contribute to AI-generated content (AIGC).
 
 ## Generative-model foundations
 

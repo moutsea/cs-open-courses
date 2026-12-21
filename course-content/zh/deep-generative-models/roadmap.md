@@ -2,7 +2,7 @@
 
 本路线沿用 [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md) 的 Deep Generative Models Roadmap，原作者为 Yinmin Zhong（上游提交 [2b4ba63b](https://github.com/PKUFlyingPig/cs-self-learning/commit/2b4ba63b099265e21f17f5382e3d04a0afffc871)，2025-06-07）。路线保留原来的两条阅读主线，并于 2026-12-21 对照各课程官方页面核对更新；除标注为外部推荐的条目外，课程链接均指向本站中文指南。
 
-大语言模型只是深度生成模型的一个分支。VAE、GAN、Diffusion Model、Flow 等模型仍在“生成”领域占有重要地位，AIGC 泛指这一类技术。第一条主线通过模型、数学与动手训练建立生成模型基础；第二条主线沿语言模型的预训练、系统、应用、推理、对齐与多模态扩展展开。
+想弄清图像等内容如何生成，可以先选一门带实验的基础课，把数学原理用到模型训练中。学过扩散与流模型后，再对照 VAE 和 GAN，看看各类模型怎样生成新样本。大语言模型也是深度生成模型的一类。若想深入这一方向，先看预训练与推理，再按目标选择系统、应用、对齐或多模态课程。人工智能生成内容（AIGC）可以用到这两条路线介绍的模型。
 
 ## 生成模型基础
 

@@ -28,7 +28,7 @@
 | `deep-generative-models/large-language-models/CS336` | 重写 | 重写 | 对齐 Spring 2026：Tatsunori Hashimoto、Percy Liang、5 次作业（A1-A5）、5 单元、Gradescope 与荣誉准则、GPU 自学价格与 Modal 赞助；无公开官方期末项目已注明；保留原链接 |
 | `deep-generative-models/large-language-models/Full-Stack-Deep-Learning` | 重写 | 重写 | 区分 Spring 2023 LLM Bootcamp、FSDL 2022 同步班及免费自学材料，补同步班项目日期、评分与结业证书 |
 | `deep-generative-models/large-language-models/HuggingFace-LLM-Course` | 重写 | 重写 | 对齐 LLM Course 0–12 章。第 1–11 章有测验，第 12 章安排实作，第 1、11 章考试需登录。保留原资源链接、免费开源、暂无证书及 Colab/Hub 账号说明 |
-| `deep-generative-models/roadmap` | 重写 | 重写 | 保留原体裁与两段式推荐清单及引用资料；保留原作者归属（Yinmin Zhong，cs-self-learning 提交 `2b4ba63b`）并补核对日期；保留全部原内链，新增顶级 `large-language-models` 目录 6 门课与 CMU 15-779 的内链，外部推荐补 Stanford CS236；新增 `course-guides.ts` 同名指南以提供 SEO 标题与描述 |
+| `deep-generative-models/roadmap` | 重写 | 重写 | 按学习目标和选课顺序独立重写双语开头，先从动手训练建立生成模型基础，再按语言模型方向选课。原推荐分组和链接保留，双语渲染复核开头与署名；保留原作者归属（Yinmin Zhong，cs-self-learning 提交 `2b4ba63b`）并补核对日期；保留全部原内链，新增顶级 `large-language-models` 目录 6 门课与 CMU 15-779 的内链，外部推荐补 Stanford CS236；新增 `course-guides.ts` 同名指南以提供 SEO 标题与描述 |
 | `large-language-models/Berkeley-LLM-Agents` | 重写 | 重写 | 对齐 Fall 2024（Dawn Song、Xinyun Chen、Alex Pan、Sehoon Kim）：1-4 学分制、阅读总结、文章/实验/项目替代关系、评分表、项目时间线（至 12 月 17 日）与 Edstem/Gradescope；逐字保留既有测试要求的双语核心句 |
 | `large-language-models/CMU11-664` | 重写 | 重写 | 对齐 Fall 2025（Graham Neubig、Amanda Bertsch，限 45 人）：三次作业 + 最终共享任务（COLM 4-8 页报告）、15/20/20/20/25 评分、禁止 vLLM/SGLang、三项共享任务与 3 个免费迟交日；保留原六条资源链接 |
 | `large-language-models/CMU11-777` | 重写 | 重写 | 对齐 Fall 2024（Daniel Fried、Yonatan Bisk）：70/20/10 评分、R1-R4 与展示节点、6 个团队迟交日、Canvas 视频、有限 AWS 额度与种子任务；保留原四链接 |
