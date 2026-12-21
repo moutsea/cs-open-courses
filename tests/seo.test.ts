@@ -424,3 +424,250 @@ test('preview copies are closed off: no public workers.dev host and noindex ever
     assert.equal(shouldNoindex(host), true, host)
   }
 })
+
+
+const securityCoursePaths = [
+  'system-security/Bitcoin-Cryptocurrency', 'system-security/CS161', 'system-security/CSE365',
+  'system-security/CSE466', 'system-security/MIT6.1600', 'system-security/MIT6.858', 'system-security/SEEDLabs'
+] as const
+
+const securityGuidePaths = ['system-security/MIT6.858', 'system-security/Bitcoin-Cryptocurrency'] as const
+
+const securityTitles = {
+  'system-security/Bitcoin-Cryptocurrency': 'Princeton: Bitcoin and Cryptocurrency Technologies',
+  'system-security/CS161': 'UCB CS161: Computer Security',
+  'system-security/CSE365': 'ASU CSE365: Introduction to Cybersecurity',
+  'system-security/CSE466': 'ASU CSE466: Computer Systems Security',
+  'system-security/MIT6.1600': 'MIT6.1600: Foundations of Computer Security',
+  'system-security/MIT6.858': 'MIT 6.858 / 6.5660: Computer System Security',
+  'system-security/SEEDLabs': 'SEEDLabs'
+} as const
+
+function scanSecurityText(markdown: string): { body: string; oldNarration: RegExp[] } {
+  const oldNarration = [
+    /I took the version/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i, /I graduated/i,
+    /my college/i, /my laptop/i, /why I wrote/i, /nothing to do with me/i, /I mainly did/i,
+    /我的理解/, /我推荐/, /我选择/, /我的笔记本/, /我的学院/, /我当时/, /本人不承担/, /与本人毫无关系/,
+    /公众号/, /加微信/, /微信号/, /WeChat ID/i, /liangtangjhz/i
+  ]
+  const body = markdown
+    .replace(/^# .*$/m, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]*`/g, '')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/I\/O/g, '')
+  return { body, oldNarration }
+}
+
+test('system-security rewrites keep metadata, weekly plans, clean wording and derived indexes', async () => {
+  const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const searchIndex = await buildSearchIndex()
+  const assertClean = (value: string, label: string) => {
+    const { body, oldNarration } = scanSecurityText(value)
+    assert.doesNotMatch(body, englishFirstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(body, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldNarration) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    for (const coursePath of securityCoursePaths) {
+      const label = `${locale}/${coursePath}`
+      const { course, facts } = await loadCourse(locale, coursePath)
+      assert.equal(course.title, securityTitles[coursePath], `${label}: H1 title`)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: SEO description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: SEO description must end with punctuation`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: SEO description truncated`)
+      assertClean(seo.description, `${label}: SEO description`)
+
+      const summary = (locale === 'zh' ? course.summary : course.summaryEn) || ''
+      assert.ok(summary && [...summary].length <= 150, `${label}: complete summary`)
+      assert.match(summary, /[.!?。！？]$/, `${label}: summary must end with punctuation`)
+      assert.doesNotMatch(summary, /\.\.\.|…/, `${label}: summary truncated`)
+      assertClean(summary, `${label}: summary`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const content = course.content
+      assert.ok(content.includes('2026-12-21'), `${label}: visible check date`)
+      assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID/i, `${label}: contact or promotion residue`)
+      assertClean(content, `${label}: body`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周[：:]/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      assert.ok(weeks.length >= 8, `${label}: weekly plan count`)
+      for (const marker of markers) {
+        assert.equal(content.split(marker).length - 1, weeks.length, `${label}: ${marker} count`)
+      }
+      assert.match(content, locale === 'zh' ? /^## 项目与练习$/m : /^## Projects and Practice$/m, `${label}: project guidance`)
+      assert.match(content, locale === 'zh' ? /自拟/ : /self-designed/i, `${label}: self-designed practice label`)
+      assert.match(content, locale === 'zh' ? /易错点/ : /Pitfall/i, `${label}: course-specific pitfalls`)
+    }
+  }
+
+  for (const coursePath of securityCoursePaths) {
+    const [zh, en] = await Promise.all([loadCourse('zh', coursePath), loadCourse('en', coursePath)])
+    const entry = searchIndex.find(item => item.path === coursePath)
+    assert.ok(entry, `${coursePath}: generated search entry`)
+    assert.equal(entry.title, zh.course.title, `${coursePath}: search title`)
+    assert.equal(entry.titleEn, en.course.title, `${coursePath}: search titleEn`)
+    assert.equal(entry.summary, zh.course.summary, `${coursePath}: search Chinese summary`)
+    assert.equal(entry.summaryEn, en.course.summaryEn, `${coursePath}: search English summary`)
+    assert.equal(entry.university, en.course.university, `${coursePath}: search university`)
+    assert.equal(entry.programmingLanguage, en.course.programmingLanguage, `${coursePath}: search language`)
+    for (const value of [entry.summary!, entry.summaryEn!]) {
+      assert.doesNotMatch(value, /\.\.\.|…/, `${coursePath}: search summary truncated`)
+      assert.match(value, /[.!?。！？]$/, `${coursePath}: search summary complete`)
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const category = buildCourseCatalog(locale).find(item => item.slug === 'system-security')
+    assert.ok(category, `${locale}: system-security catalog category`)
+    assert.equal(category.courses.length, securityCoursePaths.length, `${locale}: system-security catalog size`)
+    for (const coursePath of securityCoursePaths) {
+      const entry = category.courses.find(course => course.path === coursePath)
+      assert.ok(entry, `${locale}/${coursePath}: catalog entry`)
+      assert.ok(entry.summary && entry.summaryEn, `${locale}/${coursePath}: catalog summaries`)
+      assert.ok(entry.description, `${locale}/${coursePath}: catalog description`)
+    }
+  }
+
+  for (const coursePath of securityGuidePaths) {
+    const guide = courseGuides[coursePath]
+    assert.equal(guide.updatedAt, '2026-12-21', `${coursePath}: guide check date`)
+    assert.ok(guide.related.length > 0, `${coursePath}: guide related courses`)
+    for (const locale of ['en', 'zh'] as const) {
+      const text = guide[locale]
+      assert.ok(text, `${coursePath}/${locale}: guide text`)
+      assert.ok([...text.description].length <= 158, `${coursePath}/${locale}: guide description too long`)
+      assert.match(text.description, /[.!?。！？]$/, `${coursePath}/${locale}: guide description punctuation`)
+      assert.doesNotMatch(text.description, /\.\.\.|…/, `${coursePath}/${locale}: guide description truncated`)
+      assertClean(text.description, `${coursePath}/${locale}: guide description`)
+    }
+  }
+})
+
+test('system-security rewrites document verified versions, access limits and preserved facts', async () => {
+  const cases: Array<[string, RegExp[], RegExp[]]> = [
+    ['system-security/Bitcoin-Cryptocurrency', [/11 modules/, /all course features are available for free/i, /does not award a certificate/i, /Arvind Narayanan/, /Scrooge Coin/, /Consensus from Trust/, /Blockchain/, /no cryptocurrency purchase/i],
+      [/11 个模块/, /免费/, /不颁发证书/, /Arvind Narayanan/, /Scrooge Coin/, /Consensus from Trust/, /Blockchain/, /不要求购买或持有/]],
+    ['system-security/CS161', [/Fall 2026/, /CS61B, CS70, and CS61C/, /seven homeworks/, /Project 2: A Secure File Sharing System/, /Go/, /eight required functions/, /InitUser/, /RevokeAccess/, /Gradescope/, /in-person exams/, /youtube\.com\/playlist/],
+      [/Fall 2026/, /CS61B、CS70 与 CS61C/, /七次作业/, /Project 2：安全文件分享系统/, /Go/, /八个函数/, /InitUser/, /RevokeAccess/, /Gradescope/, /线下考试/, /YouTube/]],
+    ['system-security/CSE365', [/Fall 2026/, /584 challenges/, /eight core modules/, /extra-credit/, /Canvas/, /lockdown browser/, /Module 6: Binary Exploitation/, /Module 8: Cryptography/, /Spring 2026/, /Spring 2025/, /cse365@pwn\.college/],
+      [/Fall 2026/, /584 道 challenge/, /八个核心模块/, /加分/, /Canvas/, /防作弊浏览器/, /模块 6：Binary Exploitation/, /模块 8：Cryptography/, /Spring 2026/, /Spring 2025/, /cse365@pwn\.college/]],
+    ['system-security/CSE466', [/Fall 2026/, /ten content modules/, /263 challenges/, /Michael Tompkins/, /Ozgur Ozmen/, /no formal prerequisite/i, /System Exploitation/, /Kernel Security/, /private ASU Discord/, /pwn-college@asu\.edu/],
+      [/Fall 2026/, /十个内容模块/, /263 道 challenge/, /Michael Tompkins/, /Ozgur Ozmen/, /无正式先修课程/, /System Exploitation/, /Kernel Security/, /私有 Discord/, /pwn-college@asu\.edu/]],
+    ['system-security/MIT6.1600', [/Fall 2026/, /six Python 3 labs/, /Lab 0 Password cracking/, /Lab 1 Merkle trees/, /Lab 2 Bad randomness/, /Lab 3 Performance and side channels/, /Lab 4 Isolation/, /Lab 5 Fuzzing/, /6\.1200/, /6\.1210/, /6\.1800/, /mit-pdos\/6\.1600-labs/, /Gradescope/, /Piazza/, /PKUFlyingPig\/MIT6\.1600/],
+      [/Fall 2026/, /六个 Python 3 实验/, /Lab 0 密码破解/, /Lab 1 Merkle 树/, /Lab 2 随机性缺陷/, /Lab 3 性能与侧信道/, /Lab 4 隔离/, /Lab 5 模糊测试/, /6\.1200/, /6\.1210/, /6\.1800/, /mit-pdos\/6\.1600-labs/, /Gradescope/, /Piazza/, /PKUFlyingPig\/MIT6\.1600/]],
+    ['system-security/MIT6.858', [/Spring 2023/, /6\.5660/, /Lab 1 Buffer overflows/, /Lab 2 Privilege separation and server-side sandboxing/, /Lab 3 Symbolic execution/, /Lab 4 Browser security/, /Lab 5 HTTPS and WebAuthn/, /ACME/, /WebAuthn/, /SecFS/, /SUNDR/, /mit-pdos\/secfs-skeleton/, /usenix\.org\/legacy\/event\/osdi04/, /Piazza/, /Gradescope/],
+      [/Spring 2023/, /6\.5660/, /Lab 1 缓冲区溢出/, /Lab 2 特权分离与服务端沙箱/, /Lab 3 符号执行/, /Lab 4 浏览器安全/, /Lab 5 HTTPS 与 WebAuthn/, /ACME/, /WebAuthn/, /SecFS/, /SUNDR/, /mit-pdos\/secfs-skeleton/, /usenix\.org\/legacy\/event\/osdi04/, /Piazza/, /Gradescope/]],
+    ['system-security/SEEDLabs', [/1,180 institutes/, /40\+ labs/, /41 lab pages/, /Software Security \(9\)/, /Networking \(12\)/, /Blockchain \(3\)/, /Mobile \(2\)/, /SEED Labs 2\.0/, /Ubuntu 20\.04/, /Ubuntu 22\.04/, /VMware Fusion/, /third edition/i, /50 hours/, /seed-labs\/seed-labs/, /LaPhilosophie\/seedlab/],
+      [/1180 家机构/, /40 多个实验/, /41 个实验页面/, /软件安全 9 个/, /网络安全 12 个/, /区块链 3 个/, /移动安全 2 个/, /SEED Labs 2\.0/, /Ubuntu 20\.04/, /Ubuntu 22\.04/, /VMware Fusion/, /第 3 版/, /50 小时/, /seed-labs\/seed-labs/, /LaPhilosophie\/seedlab/]]
+  ]
+  for (const [coursePath, enPatterns, zhPatterns] of cases) {
+    for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
+      const { course } = await loadCourse(locale, coursePath)
+      for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+    }
+  }
+
+  const preservedUrls: Record<string, string[]> = {
+    'system-security/Bitcoin-Cryptocurrency': [
+      'https://www.coursera.org/learn/cryptocurrency',
+      'https://bitcoinbook.cs.princeton.edu/',
+      'https://d28rh4a8wq0iu5.cloudfront.net/bitcointech/readings/princeton_bitcoin_book.pdf'
+    ],
+    'system-security/CS161': [
+      'https://cs161.org/', 'https://su20.cs161.org/', 'https://su26.cs161.org/',
+      'https://textbook.cs161.org/', 'https://fa26.cs161.org/'
+    ],
+    'system-security/CSE365': [
+      'https://pwn.college/cse365-f2026/', 'https://pwn.college/cse365-s2026/', 'https://pwn.college/cse365-s2025/',
+      'https://youtube.com/pwncollege', 'https://twitch.tv/pwncollege',
+      'https://discord.com/channels/750635557666816031/1328463339528913058', 'https://github.com/pwncollege',
+      'cse365@pwn.college'
+    ],
+    'system-security/CSE466': [
+      'https://pwn.college/cse466-f2026/', 'https://pwn.college/cse466-f2025/',
+      'https://youtube.com/pwncollege', 'https://twitch.tv/pwncollege',
+      'https://discord.com/invite/pwncollege', 'https://github.com/pwncollege', 'pwn-college@asu.edu'
+    ],
+    'system-security/MIT6.1600': [
+      'https://61600.csail.mit.edu/', 'https://61600.csail.mit.edu/2026/', 'https://61600.csail.mit.edu/2023/',
+      'https://61600.csail.mit.edu/2022/', 'https://github.com/mit-pdos/6.1600-labs',
+      'https://github.com/PKUFlyingPig/MIT6.1600'
+    ],
+    'system-security/MIT6.858': [
+      'https://css.csail.mit.edu/6.858/', 'https://css.csail.mit.edu/6.858/2022/',
+      'https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf',
+      'https://github.com/mit-pdos/secfs-skeleton'
+    ],
+    'system-security/SEEDLabs': [
+      'https://seedsecuritylabs.org/index.html', 'https://seedsecuritylabs.org/labsetup.html',
+      'https://seedsecuritylabs.org/labs.html', 'https://www.handsonsecurity.net/video.html',
+      'https://www.handsonsecurity.net/index.html', 'https://seedsecuritylabs.org/Labs_20.04/Software/Buffer_Overflow_Setuid/',
+      'https://seedsecuritylabs.org/Labs_20.04/Software/',
+      'https://seedsecuritylabs.org/Labs_20.04/Files/Buffer_Overflow_Setuid/Buffer_Overflow_Setuid.pdf',
+      'https://www.handsonsecurity.net/files/chapters/buffer_overflow_c.pdf', 'https://github.com/seed-labs/seed-labs',
+      'https://github.com/LaPhilosophie/seedlab'
+    ]
+  }
+  for (const [coursePath, urls] of Object.entries(preservedUrls)) {
+    for (const locale of ['en', 'zh'] as const) {
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      for (const url of urls) assert.ok(markdown.includes(url), `${locale}/${coursePath}: missing ${url}`)
+    }
+  }
+
+  const requiredHeadings: Record<string, { en: string[]; zh: string[] }> = {
+    'system-security/Bitcoin-Cryptocurrency': { en: ['## Descriptions', '## Topics', '## Course Resources', '## Access'], zh: ['## 课程简介', '## 主要内容', '## 课程资源', '## 开放情况'] },
+    'system-security/CS161': { en: ['## Descriptions', '## Course Resources'], zh: ['## 课程简介', '## 课程资源'] },
+    'system-security/CSE365': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+    'system-security/CSE466': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+    'system-security/MIT6.1600': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+    'system-security/MIT6.858': { en: ['## Descriptions', '## Resources'], zh: ['## 课程简介', '## 课程资源'] },
+    'system-security/SEEDLabs': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] }
+  }
+  for (const [coursePath, headings] of Object.entries(requiredHeadings)) {
+    for (const locale of ['en', 'zh'] as const) {
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      for (const heading of headings[locale]) assert.ok(markdown.split('\n').includes(heading), `${locale}/${coursePath}: missing heading ${heading}`)
+    }
+  }
+
+  const mit61600 = await loadCourse('en', 'system-security/MIT6.1600')
+  assert.equal(mit61600.facts.resources.find(resource => resource.kind === 'textbook')?.available, false)
+  assert.doesNotMatch(getCourseSeo(mit61600.course, 'en', mit61600.facts).title, /Textbook/)
+
+  const seed = await loadCourse('en', 'system-security/SEEDLabs')
+  assert.ok(seed.facts.resources.some(resource => resource.kind === 'website' && resource.url === 'https://seedsecuritylabs.org/index.html'))
+
+  const mit6858 = courseGuides['system-security/MIT6.858']
+  assert.equal(mit6858.en.title, 'MIT 6.858 System Security Study Guide: Zoobar Labs & SecFS')
+  assert.equal(mit6858.zh?.title, 'MIT 6.858 系统安全中文资料：Zoobar 实验与难度')
+  assert.equal(mit6858.source, 'https://css.csail.mit.edu/6.858/')
+  const bitcoinGuide = courseGuides['system-security/Bitcoin-Cryptocurrency']
+  assert.equal(bitcoinGuide.en.title, 'Princeton Bitcoin & Cryptocurrency Technologies Guide')
+  assert.equal(bitcoinGuide.zh?.title, '普林斯顿 比特币与加密货币技术：教材免费')
+  assert.equal(bitcoinGuide.source, 'https://www.coursera.org/learn/cryptocurrency')
+})

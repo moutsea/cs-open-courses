@@ -3,25 +3,97 @@
 ## 课程简介
 
 - 所属大学：MIT
-- 先修要求：计算机体系结构，对计算机系统有初步了解
+- 先修要求：MIT 6.1020 与 6.1800（或同等编程与计算机系统基础）
 - 编程语言：C, Python
 - 课程难度：🌟🌟🌟🌟🌟
 - 预计学时：150 小时
 
-MIT 的计算机系统安全课程，实验环境是一个 Web Application Zoobar。学生学习攻防技术并应用于该 Web Application。课程在 2023 年改用 6.5660 编号，最新公开课程归档为 Spring 2023。
+MIT 6.858 / 6.5660 以研究论文与 zoobar 实验讲授安全系统构建，内容涵盖隔离、符号执行、Web 安全与认证。
 
-- Lab 1: you will explore the zoobar web application, and use buffer overflow attacks to break its security properties.
-- Lab 2: you will improve the zoobar web application by using privilege separation, so that if one component is compromised, the adversary doesn't get control over the whole web application.
-- Lab 3: you will build a program analysis tool based on symbolic execution to find bugs in Python code such as the zoobar web application.
-- Lab 4: you will improve the zoobar application against browser attacks.
+### 概述
 
-这个课我主要是做了 Lab 3。Lab 3 是通过混合符号执行来遍历程序的所有分支，理解了符号执行的思想后 Lab 并不难做。这个 Lab 直观展示符号执行这种技术的使用方法。
+2026-12-21 核对。MIT 6.858 于 2023 年改用 6.5660 编号，最新公开归档为 Spring 2023。课程围绕近年研究论文讨论威胁模型、真实系统攻击与防御方法。五个实验基于 zoobar Web 应用：Lab 1 缓冲区溢出、Lab 2 特权分离与服务端沙箱、Lab 3 符号执行、Lab 4 浏览器安全、Lab 5 HTTPS 与 WebAuthn（ACME 与 WebAuthn）。Spring 2023 的成绩构成为实验 55%、两次测验 35%、课堂参与与阅读题 10%。课程没有教材，阅读材料包括 SUNDR、OKWS、EXE 以及 iOS/Android 安全等论文。Spring 2022 归档的安排不同：其 Lab 5 是基于 SUNDR 论文的安全文件系统（SecFS）期末实验，并提供期末项目选项，归档中列出了往届期末项目。课程课件、讲义、阅读材料与 2023 年录像链接公开；Piazza、Gradescope 与线下测验仅限 MIT 参与者。
 
-这个课的 Final Project 是实现 [SecFS](https://github.com/mit-pdos/secfs-skeleton)，一个远端文件系统，面对完全不可信的服务器，提供机密性和完整性。参考论文为 [SUNDR](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)。
+## 每周自学计划
+
+以下周计划围绕公开阅读材料与实验讲义自拟，并非 Spring 2023 官方日程。
+
+### 第 1 周：威胁模型与安全架构
+
+- **主题：** 威胁建模、安全架构与信任假设。
+- **练习：** 阅读第 1–2 讲与 Google 基础设施安全阅读材料，为一个小型本地 Web 服务编写威胁模型。
+- **可检查产出：** 资产、对手、信任边界与安全属性四列表格。
+
+### 第 2 周：缓冲区溢出与防护
+
+- **主题：** 内存破坏、边界检查与编译器/运行时防御机制。
+- **练习：** 阅读第 3 讲与 baggy bounds checking 论文，用栈金丝雀、不可执行栈和 ASLR 等选项编译本地样例，记录每项防护带来的变化。
+- **可检查产出：** 防护核对表，包含编译选项与观察到的二进制属性；不编写利用步骤。
+
+### 第 3 周：特权分离与沙箱
+
+- **主题：** 把应用拆分为最小权限组件，以及服务端沙箱。
+- **练习：** 阅读 OKWS 论文与 Lab 2 讲义，画出 zoobar 的组件、数据流与信任边界。
+- **可检查产出：** 特权分离设计说明，写明每个组件的权限与通信通道。
+
+### 第 4 周：操作系统、虚拟机与软件故障隔离
+
+- **主题：** 容器、虚拟机、WebAssembly 与库级沙箱。
+- **练习：** 阅读 Containers and VMs、WebAssembly 与 KSplit 材料，整理隔离边界对照表。
+- **可检查产出：** 隔离方案对比，说明各机制的攻击面、性能特征与失效假设。
+
+### 第 5 周：客户端、移动与硬件相关安全
+
+- **主题：** iOS 与 Android 安全、CPU 计时攻击与瞬态执行防御。
+- **练习：** 阅读 iOS、Android 与瞬态执行论文，并用课程概念检查一份本地设备或操作系统加固清单。
+- **可检查产出：** 平台加固清单，附论文出处与已知局限。
+
+### 第 6 周：符号执行与验证
+
+- **主题：** 符号执行、混合符号执行、缺陷发现与程序验证。
+- **练习：** 阅读 EXE 与 Knox 论文及 Lab 3 讲义，对提供的带缺陷 Python 代码运行符号执行练习，记录到达的分支条件。
+- **可检查产出：** 符号执行工具或测试输出、每个缺陷的报告，以及带回归测试的修复方案。
+
+### 第 7 周：Web、网络与认证安全
+
+- **主题：** Web 安全模型、TCP/IP 安全、TLS、证书、消息安全与用户认证。
+- **练习：** 阅读 Web 安全、SSL/TLS、证书与 U2F 材料，检查本地 Web 服务的安全响应头、TLS 配置与证书链。
+- **可检查产出：** 配置复核报告，以及 WebAuthn 登录流程设计说明。
+
+### 第 8 周：不可信存储、SUNDR 与复习
+
+- **主题：** 不可信存储服务器、SUNDR、安全处理器与课程综合。
+- **练习：** 阅读 SUNDR 论文与第 22 讲，为使用不可信服务器的远程文件服务编写机密性与完整性设计说明。
+- **可检查产出：** 设计说明（含威胁模型、服务器能力、验证步骤与密钥分发），以及五个实验的复习清单。
+
+## 项目与练习
+
+### Spring 2023 官方实验
+
+Spring 2023 归档列出五个实验，不设期末项目。实验讲义给出交付物，评分使用未修改的 Makefile 与评测脚本。
+
+- **Lab 1：缓冲区溢出：** 步骤：阅读讲义、熟悉 zoobar，并完成要求的部分与书面分析。完成判据：使用课程提供的 Makefile 与评测脚本检查各提交部分（part 1、part 2、全部）。易错点：起始代码须与学期版本配套，不得修改评测脚本；报告应围绕内存安全失效与被拦截的原因展开。
+- **Lab 2：特权分离与服务端沙箱：** 步骤：把 zoobar 拆分为不同权限的组件，实现所需接口，并记录每条信任边界。完成判据：part 1–3 评测脚本通过。易错点：拆分不完整会让单个组件仍可代表整个应用行动；每条边界都要测试失败路径。
+- **Lab 3：符号执行：** 步骤：在起始框架上构建符号执行工具，对课程提供的 Python 样例运行并解释探索到的分支。完成判据：part 1 与最终评测脚本通过。易错点：路径爆炸与分支约束错误；从短小样例开始，逐条验证发现的路径。
+- **Lab 4：浏览器安全：** 步骤：完成浏览器练习，再实现对应防御并在本地浏览器中测试。完成判据：part 1 与最终评测脚本通过。易错点：同源假设与 Cookie 作用域容易误读；应验证修复后的行为，而不只是复现失败现象。
+- **Lab 5：HTTPS 与 WebAuthn：** 步骤：完成 ACME 证书练习，为 zoobar 添加 WebAuthn 支持并在本地测试流程。完成判据：part 1 与最终评测脚本通过；实验需要额外本地端口，例如证书颁发机构的 5000 端口。易错点：证书名称以及 WebAuthn 的来源与 challenge 校验最易出错；使用课程网络配置并保留干净虚拟机快照。
+
+### Spring 2022 Lab 5：SecFS 期末实验
+
+2022 归档把安全文件系统项目作为 Lab 5，也可替代期末项目。步骤：阅读 [SUNDR 论文](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)，查看 [SecFS 起始框架](https://github.com/mit-pdos/secfs-skeleton)，扩展实现面对不可信服务器的机密性与完整性，并设计密钥分发。完成判据：2022 讲义所述的仓库测试与提交要求。易错点：序列化 SUNDR 的一致性、密钥管理，以及明确区分不可信服务器可读取或修改的内容。
+
+### 自拟防御练习
+
+- **缓解报告：** 步骤：为每个 zoobar 实验写一份清单，列出缺陷类别、实现的防御，以及移除防御后会失败的测试。完成判据：每条结论都对应具体测试或配置。易错点：只描述修复，不证明被阻断的失效模式。
+- **威胁模型复核：** 步骤：完成实验后回看第 1 周的威胁模型并更新假设。完成判据：每个实验都能映射到威胁模型中的一行。易错点：系统设计变化后仍沿用静态模型。
 
 ## 课程资源
 
 - 课程网站：[6.5660 Spring 2023 最新公开归档](https://css.csail.mit.edu/6.858/)、[6.858 2022 归档](https://css.csail.mit.edu/6.858/2022/)
-- 课程视频：参见课程网站
+- 课程视频：详见课程日历；Spring 2023 各讲附 Panopto 录像
 - 课程教材：无
-- 课程作业：4 个 Lab + Final Project / Lab5
+- 课程作业：[Spring 2023 五个实验](https://css.csail.mit.edu/6.858/2023/labs/lab1.html)、[Spring 2022 Lab 5 SecFS](https://css.csail.mit.edu/6.858/2022/labs/lab5.html)、[SecFS 起始框架](https://github.com/mit-pdos/secfs-skeleton)、[SUNDR 论文](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)
+
+## 开放情况
+
+2026-12-21 核对。Spring 2023 与 Spring 2022 课程站点、讲义、课件、论文阅读材料、实验说明及链接的讲座录像均可公开阅读。Piazza、Gradescope 提交、Zoom 答疑与线下测验仅限 MIT 课程参与者。最新公开归档为 Spring 2023，更早学期可从站点的 Previous years 菜单进入。
