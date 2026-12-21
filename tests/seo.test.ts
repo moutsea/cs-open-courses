@@ -2199,3 +2199,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(lab, /with threads|speedup|多线程|加速比/i, locale)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`EECS 16B Labs 7–8 check straight driving and evaluate on held-out recordings (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'electronics-basics/EE16')
+    const labs = course.content.match(/^5\. \*\*(?:Labs 7-8,|实验 7–8：).*$/m)?.[0] ?? ''
+    const control = locale === 'zh'
+      ? /左右轮等速直行/
+      : /drive straight with both wheels at the same speed/
+    assert.match(labs, control, locale)
+    const split = locale === 'zh'
+      ? /仅用训练集.*PCA.*质心.*仅用留出集.*评估.*准确率/
+      : /fit.*PCA.*centroids.*using only the training set.*evaluate.*accuracy.*using only the held-out test set/
+    assert.match(labs, split, locale)
+    assert.doesNotMatch(labs, /train and evaluate|训练与评估|balances\/stabilizes|稳定\/平衡/i, locale)
+  })
+}
