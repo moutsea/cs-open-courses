@@ -1127,6 +1127,16 @@ for (const locale of ['en', 'zh'] as const) {
       ? /prohibit(?:s)? sharing answer code or posting solutions online/
       : /禁止分享答案代码或在网上发布解答/)
   })
+
+  test(`ASU CSE466 renders the Fall 2026 checkpoint and Module 3 exception (${locale})`, async () => {
+    const coursePath = 'system-security/CSE466'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, locale === 'en' ? /half of the challenges, rounded down/ : /题目总数的一半，向下取整/)
+    assert.match(html, locale === 'en'
+      ? /Module 3 \(Reverse Engineering\) reduces that threshold by two, so 16 of its 36 challenges meet the checkpoint/
+      : /第 3 模块（Reverse Engineering）在此基础上再减两题，36 题中完成 16 题即达到检查点/)
+  })
 }
 
 test('MIT 6.1600 Lab 5 states the official submissions and limits self-study to defensive review', async () => {
