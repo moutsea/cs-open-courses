@@ -1017,6 +1017,15 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('CS143 separates lecture entries from downloadable handouts', async () => {
+  const coursePath = 'compilers/CS143'
+  const { course } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'zh', coursePath }, { removeFirstHeading: true })
+  const overview = html.split('\n').find(line => line.includes('公开课程主页列出')) || ''
+  assert.match(overview, /18 个讲次，其中 17 个链接到课件 PDF/)
+  assert.match(overview, /第 18 讲 JIT Compilers and Fast Compilation 仅列标题，没有可下载课件/)
+})
+
 for (const locale of ['en', 'zh'] as const) {
   test(`Cambridge past questions are public and solution notes require Raven (${locale})`, async () => {
     const coursePath = 'programming-languages-design/Cambridge-Semantics'

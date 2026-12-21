@@ -177,3 +177,4 @@
 
 - 对照保存的斯坦福 [PA1 讲义](https://web.stanford.edu/class/cs143/handouts/PA1.pdf)第 3、6 节、[PA2 讲义](https://web.stanford.edu/class/cs143/handouts/PA2.pdf)第 2、6 节与 [PA4 讲义](https://web.stanford.edu/class/cs143/handouts/PA4.pdf)第 2、4 节。课程工程在 `myth` 上通过 `pa_fetch` 获取。PA1 在工程里运行 `make lexer`，并与 `myth` 上的参考 lexer 比对。PA2 的 AST 包和树打印工具随工程提供。PA4 的 `mycoolc` 默认把课程参考 lexer、parser、语义分析器和学生的 `cgen` 串起来。
 - 双语课程正文和导读都说明课程工具的前提。第 1 周按公开规范手列期望 token、错误类别与行号，再对照自写扫描器。第 8 周用自写前端和生成器输出独立汇编，在本地 SPIM 对照期望结果并记录为自测。沿 `loadCourse`、`markdownToHTML`、`MDXRenderer` 核对正文，导读由 `CourseStudyGuide` 读取并展示。以评审 HEAD `d584bc2` 为修前对照，两项双语回归修前 0/2、修后 2/2。未登录 `myth`、执行 `pa_fetch` 或运行受限评测。
+- 保存的斯坦福 [CS143 官方首页](https://web.stanford.edu/class/cs143/)的 Lectures 列表有 18 个讲次条目。排除 HTML 注释掉的第 18 讲 PDF 链接后，有 17 个可下载 PDF 链接；第 18 项仅显示 JIT Compilers and Fast Compilation 标题。中文概况据此区分讲次条目与可下载课件。对应的事实回归以第一项提交 `7faf4b0` 为修前对照为失败，修订后通过，另外两项已有 CS143 回归继续通过。
