@@ -229,6 +229,40 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const { slug, expected } of [
+  {
+    slug: 'STA4273',
+    expected: {
+      en: /^No formal prerequisites\. Prior coursework in machine learning and a strong foundation in linear algebra, multivariate calculus, probability, and programming are strongly recommended\.$/,
+      zh: /^无硬性先修要求。强烈建议修过机器学习课程，并具备扎实的线性代数、多元微积分、概率和编程基础。$/
+    }
+  }
+]) {
+  for (const locale of ['en', 'zh'] as const) {
+    test(`${slug} renders the official prerequisites in the fact sheet, FAQ and structured data (${locale})`, async () => {
+      const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['advanced-machine-learning', slug] }) }))
+      const isZh = locale === 'zh'
+      const factSheet = document.querySelector(`section[aria-label="${isZh ? '课程速览' : 'Course at a glance'}"]`)
+      const label = [...(factSheet?.querySelectorAll('dt') ?? [])].find(item => item.textContent === (isZh ? '先修要求' : 'Prerequisites'))
+      const value = label?.nextElementSibling?.textContent ?? ''
+      assert.match(value, expected[locale], 'fact sheet prerequisites')
+
+      const faq = [...document.querySelectorAll('section[aria-labelledby="course-faq"] details')]
+        .find(item => item.querySelector('summary h3')?.textContent?.includes(isZh ? '的先修要求是什么？' : 'What are the prerequisites for '))
+      const question = faq?.querySelector('summary h3')?.textContent
+      const answer = faq?.querySelector('p')?.textContent
+      assert.ok(question && answer?.includes(value), 'visible FAQ prerequisites')
+
+      const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(script => {
+        const schema = JSON.parse(script.textContent || '{}')
+        return schema['@graph'] ?? [schema]
+      }) as Array<{ '@type': string, coursePrerequisites?: string, mainEntity?: Array<{ name: string, acceptedAnswer: { text: string } }> }>
+      assert.equal(schemas.find(item => item['@type'] === 'Course')?.coursePrerequisites, value, 'Course JSON-LD prerequisites')
+      assert.equal(schemas.find(item => item['@type'] === 'FAQPage')?.mainEntity?.find(item => item.name === question)?.acceptedAnswer.text, answer, 'FAQPage JSON-LD prerequisites')
+    })
+  }
+}
+
 for (const { path, selector } of [
   { path: 'machine-learning/CS229', selector: 'article' },
   { path: 'machine-learning/CS229', selector: 'section[aria-labelledby="study-guide-title"]' },
