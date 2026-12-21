@@ -434,24 +434,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'system-security/MIT6.858': {
-    updatedAt: '2026-10-23',
-    source: 'https://css.csail.mit.edu/6.858/',
+    updatedAt: '2026-12-21',
+    source: 'https://css.csail.mit.edu/6.858/2023/',
     related: ['operating-systems/MIT6.S081', 'parallel-distributed-systems/MIT6.824', 'system-security/CS161', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'MIT 6.858 System Security Study Guide: Zoobar Labs & SecFS',
-      description: 'MIT 6.858, now numbered 6.5660, teaches computer systems security by attacking and then repairing a real web application called zoobar. Difficulty is five stars with an estimated one hundred fifty hours, and there is no textbook: lectures are built on recent research papers about threat models, operating system security, capabilities, information flow control, language security, network protocols, hardware security, and web application security. The labs are unusually concrete. The first uses buffer overflow attacks to break the application, the second adds privilege separation, the third builds a symbolic execution tool that finds bugs in Python code, and the fourth hardens the application against browser attacks. A group final project asks you to implement SecFS, a remote file system that keeps confidentiality and integrity against a completely untrusted server. Prerequisites are computer architecture and basic systems knowledge, in C and Python.',
-      prerequisites: 'Computer architecture plus basic computer systems knowledge is the stated prerequisite: you should be able to read C for the attacks and write Python for the analysis tooling.',
-      steps: ['Read the threat model lectures first, then complete the buffer overflow lab and write down the exact stack layout you exploited.', 'Do the privilege separation lab by splitting the application into components and documenting the trust boundary between them.', 'Build the symbolic execution tool for the third lab, testing it on deliberately buggy Python before running it against zoobar.', 'For the final project, read the SUNDR paper and define the SecFS security properties before implementing anything.'],
-      pitfalls: 'Security work rewards the attacker mindset, so reading the labs as ordinary programming assignments misses the point; if you cannot state the attack your fix blocks, the fix is probably incomplete.',
-      version: 'The course moved to the 6.5660 number in 2023, and Spring 2023 is the latest public archive, with a 2022 archive also available.'
+      description: 'MIT 6.858 / 6.5660 builds secure systems through papers and zoobar labs on privilege separation, symbolic execution, browser security, and WebAuthn.',
+      prerequisites: 'MIT 6.1020 and 6.1800 (or equivalent programming and computer systems background) are the stated prerequisites; the labs use C and Python.',
+      steps: ['Read the threat-model papers and outline the trust boundaries in zoobar.', 'Prepare a reading report on the memory protections in the Lab 1 handout and verify the settings in a local sample build.', 'Review regression tests for a documented fix and read the SecFS/SUNDR material as a design case study.'],
+      pitfalls: 'Never modify grading scripts or the Makefile, keep one semester\'s handouts and starter code together, snapshot the VM before each lab, and state which failure mode each defense blocks.',
+      version: 'This guide follows Spring 2023, which lists five labs and two quizzes. The 2022 archive\'s Lab 5 is the SecFS final lab based on SUNDR, not the 2023 ACME/WebAuthn lab.'
     },
     zh: {
       title: 'MIT 6.858 系统安全中文资料：Zoobar 实验与难度',
-      description: 'MIT 6.858（6.5660）中文资料：先攻击再加固 zoobar 应用，四个 Lab 做溢出攻击、特权分离、符号执行与浏览器攻击，五星难度约 150 小时。无教材、以论文为主，附先修与 SecFS 项目说明。',
-      prerequisites: '先修要求是计算机体系结构与计算机系统基础：攻防部分要读得懂 C，分析工具部分要写得出 Python。',
-      steps: ['先读威胁模型相关讲义，再完成缓冲区溢出实验，并把利用的栈布局完整写下来。', '做特权分离实验时把应用拆成多个组件，明确记录它们之间的信任边界。', '第三个 Lab 实现符号执行工具，先在有 bug 的小型 Python 程序上验证，再对 zoobar 运行。', '期末项目先读 SUNDR 论文，把 SecFS 的机密性与完整性目标定义清楚再动手。'],
-      pitfalls: '安全课考的是攻击者视角，把 Lab 当普通编程作业做就失去了意义：如果你说不清自己修掉的补丁挡住了哪种攻击，这个修复多半不完整。',
-      version: '课程 2023 年改用 6.5660 编号，Spring 2023 是最新公开归档，另有 2022 归档可查。'
+      description: 'MIT 6.858 / 6.5660 以研究论文与五个 zoobar 实验讲授安全系统构建，涵盖特权分离、符号执行、浏览器安全与 WebAuthn。',
+      prerequisites: '先修要求为 MIT 6.1020 与 6.1800（或同等编程与计算机系统基础）；实验使用 C 与 Python。',
+      steps: ['阅读威胁模型论文，列出 zoobar 的信任边界。', '阅读 Lab 1 讲义并写一份内存防护阅读报告，核对本地示例构建的防护设置。', '复核已知修复的回归测试，并把 SecFS/SUNDR 资料作为设计案例阅读。'],
+      pitfalls: '不要修改评测脚本或 Makefile；同一学期的讲义与起始代码要配套使用，每个实验前保存虚拟机快照，并说明每项防御阻断的失效模式。',
+      version: '本指南采用 Spring 2023 归档，包含五个实验与两次测验。2022 归档的 Lab 5 是基于 SUNDR 的 SecFS 期末实验，与 2023 的 ACME/WebAuthn 实验不同。'
     }
   },
   'parallel-distributed-systems/CS149': {
@@ -623,24 +623,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'system-security/Bitcoin-Cryptocurrency': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://www.coursera.org/learn/cryptocurrency',
     related: ['system-security/MIT6.858', 'parallel-distributed-systems/MIT6.824', 'computer-networks/CS144', 'database-systems/CS186'],
     en: {
       title: 'Princeton Bitcoin & Cryptocurrency Technologies Guide',
-      description: 'The Princeton Bitcoin course explains cryptocurrency as a technical system rather than an investment, which is why it still holds up. Difficulty is three stars and the estimate is a modest twenty hours, and the prerequisites are basic data structures, probability, and computer networking; no blockchain background is assumed. It begins with hash functions, hash pointers, and digital signatures, then studies distributed consensus and proof of work, how transactions and scripts actually work, mining and mining pools, and finally anonymity, regulation, and alternative currencies. The accompanying textbook is free to read online as a PDF, and the Coursera version organises videos, quizzes, and assignments into self paced modules.',
-      prerequisites: 'Basic data structures, probability, and computer networking are the stated prerequisites, and no blockchain background is required or assumed.',
-      steps: ['Work the cryptographic primitives module first and implement a hash pointer chain so the tamper evidence argument stops being abstract.', 'Study distributed consensus and proof of work, then write down what exactly breaks if the majority of hash power turns adversarial.', 'Walk through the transaction and script module, decoding a real transaction field by field from the textbook diagrams.', 'Finish with mining, anonymity, and regulation, reading the free textbook PDF chapters that the Coursera modules follow.'],
-      pitfalls: 'Treating the course as an introduction to trading misses the point and the exam style questions: the value here is the security model, not price prediction.',
-      version: 'Use the current Coursera offering; the textbook PDF is freely downloadable while certificates and some features may require payment.'
+      description: 'Princeton\'s Bitcoin course explains cryptocurrency as a technical system through cryptography, consensus, mining, privacy, and regulation.',
+      prerequisites: 'Basic data structures, probability, and computer networking are the stated background; no blockchain experience is required, and no cryptocurrency purchase is needed.',
+      steps: ['Read the cryptographic primitives module and build a small hash-pointer log locally to test tamper detection.', 'Study consensus, transactions, and mining, then write an assumption-and-failure table for proof of work and mining incentives.', 'Review anonymity, regulation, and altcoins, completing the Coursera modules and the free textbook draft chapters as a defensive security-model exercise.'],
+      pitfalls: 'Treating the course as trading advice misses its security-model focus; verify claims against current course and textbook pages, and keep the free pre-publication draft separate from the published edition when citing chapters.',
+      version: 'Coursera lists 11 modules and three programming assignments; all features are free and no certificate is offered. The free pre-publication draft PDF is linked from the official book site.'
     },
     zh: {
       title: '普林斯顿 比特币与加密货币技术：教材免费',
-      description: '普林斯顿比特币与加密货币技术中文资料：从哈希、数字签名、共识讲到交易脚本、挖矿与匿名性，三星难度约 20 小时。教材 PDF 可免费下载，Coursera 按模块组织视频与测验，附先修与学习路线。',
-      prerequisites: '先修要求是基础数据结构、概率与计算机网络知识；不需要区块链基础。',
-      steps: ['先学密码学原语模块，自己实现一条哈希指针链，让防篡改这件事不再停留在说法上。', '学分布式共识与工作量证明时，逐条写下算力多数作恶时究竟哪里会崩。', '读交易与脚本模块时，照教材图示把一个真实交易逐字段拆解一遍。', '最后看挖矿、匿名性与监管，并同步读免费教材 PDF 里对应章节。'],
-      pitfalls: '把它当成炒币入门会错过全部考试型内容：这门课的价值在于安全模型，而不是价格预测。',
-      version: '以 Coursera 当前开放情况为准：教材 PDF 可直接下载，证书与部分功能可能收费。'
+      description: '普林斯顿比特币课程从技术角度讲解密码学原语、共识、交易、挖矿、隐私与监管，适合理解区块链安全模型。',
+      prerequisites: '先修要求是基础数据结构、概率与计算机网络知识；不需要区块链基础，也不需要购买或持有加密货币。',
+      steps: ['先读密码学原语模块，在本地实现一条小型哈希指针链并验证防篡改检测。', '学习共识、交易与挖矿，写出工作量证明与挖矿激励的假设—失效对照表。', '复习匿名性、监管与竞争币，完成 Coursera 模块和免费教材草稿对应章节，以安全模型为学习目标。'],
+      pitfalls: '把课程当成交易指南会错过其安全模型重点；引用结论前应核对当前课程与教材页面，并区分免费出版前草稿与正式出版版本。',
+      version: 'Coursera 列出 11 个模块与三个编程作业；所有功能免费，不颁发证书。官方教材网站提供出版前免费草稿 PDF。'
     }
   },
   'compilers/USTC-Compilers': {

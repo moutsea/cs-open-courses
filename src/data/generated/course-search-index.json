@@ -2706,7 +2706,7 @@
     "id": "system-security-Bitcoin-Cryptocurrency",
     "title": "Princeton: Bitcoin and Cryptocurrency Technologies",
     "titleEn": "Princeton: Bitcoin and Cryptocurrency Technologies",
-    "description": "# Princeton: Bitcoin and Cryptocurrency Technologies ## 课程简介 - 所属大学：Princeton - 先修要求：基础数据结构、概率和计算机网络知识；无需区块链基础 - 课程难度：🌟🌟🌟 - 预计学时：20 小时 这门课由普林斯顿大学 Arvind Narayanan 等教师开发，从技术原理而不是投资角度解释 Bitcoin 和加密货币...",
+    "description": "# Princeton: Bitcoin and Cryptocurrency Technologies ## 课程简介 - 所属大学：Princeton - 先修要求：基础数据结构、概率和计算机网络知识；无需区块链基础 - 课程难度：🌟🌟🌟 - 预计学时：20 小时 普林斯顿比特币课程从技术角度讲解加密货币的密码学原语、共识、交易、挖矿、隐私与监管，而非投资视角。 ### 概述 202...",
     "descriptionEn": "# Princeton: Bitcoin and Cryptocurrency Technologies ## Descriptions - Offered by: Princeton - Prerequisites: Basic data structures, probability, and computer networking; no blockchain background re...",
     "university": "Princeton",
     "path": "system-security/Bitcoin-Cryptocurrency",
@@ -2719,15 +2719,15 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课由普林斯顿大学 Arvind Narayanan 等教师开发，从技术原理而不是投资角度解释 Bitcoin 和加密货币。课程先介绍哈希函数、数字签名和分布式共识，再分析 Bitcoin 如何实现去中心化、交易与脚本如何工作，以及挖矿、匿名性、监管和替代加密货币等问题。 课程配套教材可以免费在线...",
-    "summaryEn": "Developed by Arvind Narayanan and other Princeton instructors, this course explains Bitcoin and cryptocurrencies from a technical rather than an inves..."
+    "summary": "普林斯顿比特币课程从技术角度讲解加密货币的密码学原语、共识、交易、挖矿、隐私与监管，而非投资视角。",
+    "summaryEn": "Princeton's Bitcoin course explains cryptocurrency as a technical system through cryptography, consensus, mining, privacy, and regulation."
   },
   {
     "id": "system-security-CS161",
     "title": "UCB CS161: Computer Security",
     "titleEn": "UCB CS161: Computer Security",
-    "description": "# UCB CS161: Computer Security ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B, CS61C - 编程语言：C, Go - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 伯克利的计算机系统安全课程，课程内容分为5个部分： - Security principles: how to design a secure...",
-    "descriptionEn": "# UCB CS161: Computer Security ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B, CS61C - Programming Languages: C, Go - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 Hours Computer Sec...",
+    "description": "# UCB CS161: Computer Security ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61B, CS70, CS61C - 编程语言：C, Go - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 伯克利 CS161 串联内存安全、密码学、Web、网络与隔离安全，由讲座、七次作业和三个项目组成。 ### 概述 2026-12-21 核对。...",
+    "descriptionEn": "# UCB CS161: Computer Security ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61B, CS70, CS61C - Programming Languages: C, Go - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 Hours Berkeley CS16...",
     "university": "UC Berkeley",
     "path": "system-security/CS161",
     "programmingLanguage": "C, Go",
@@ -2739,14 +2739,14 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的计算机系统安全课程，课程内容分为5个部分： Security principles: how to design a secure system Memory safety: buffer overflow attack Cryptography: symmetric encryption,...",
-    "summaryEn": "Computer Security course from UC Berkeley, devided into 5 parts: Security principles: how to design a secure system Memory safety: buffer overflow att..."
+    "summary": "伯克利 CS161 串联内存安全、密码学、Web、网络与隔离安全，由讲座、七次作业和三个项目组成。",
+    "summaryEn": "Berkeley CS161 connects memory safety, cryptography, web, network, and isolation security through lectures, seven homeworks, and three projects."
   },
   {
     "id": "system-security-CSE365",
     "title": "ASU CSE365: Introduction to Cybersecurity",
     "titleEn": "ASU CSE365: Introduction to Cybersecurity",
-    "description": "# ASU CSE365: Introduction to Cybersecurity ## 课程简介 - 所属大学：Arizona State University - 先修要求：无 - 编程语言：C, Python, x86 assembly - 课程难度：🌟🌟🌟🌟 - 预计学时：因人而异 亚利桑那州立大学 Web 安全的导论课，课程以模块化的形式构成，主要包含以下方面： - Prog...",
+    "description": "# ASU CSE365: Introduction to Cybersecurity ## 课程简介 - 所属大学：Arizona State University - 先修要求：无 - 编程语言：C, Python, x86 assembly - 课程难度：🌟🌟🌟🌟 - 预计学时：因人而异 亚利桑那州立大学 CSE365 通过 pwn.college 的八个模块，把 Linux、Web、...",
     "descriptionEn": "# ASU CSE365: Introduction to Cybersecurity ## Descriptions - Offered by: Arizona State University - Prerequisites: None - Programming Languages: C, Python, x86 assembly - Difficulty: 🌟🌟🌟🌟 - Class H...",
     "university": "Arizona State University",
     "path": "system-security/CSE365",
@@ -2759,15 +2759,15 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "亚利桑那州立大学 Web 安全的导论课，课程以模块化的形式构成，主要包含以下方面： Program Misuse: Linux commandline, privilege escalation Web fundamentals: http, server, intercept Assembly: ...",
-    "summaryEn": "An introductory course on web security at Arizona State University, the course contains several modules, mainly including: Program Misuse: Linux comma..."
+    "summary": "亚利桑那州立大学 CSE365 通过 pwn.college 的八个模块，把 Linux、Web、汇编、逆向、二进制安全、网络与密码学串成入门路径。",
+    "summaryEn": "ASU CSE365 uses eight pwn.college modules to introduce Linux, web, assembly, reverse engineering, binary security, networking, and cryptography."
   },
   {
     "id": "system-security-CSE466",
     "title": "ASU CSE466: Computer Systems Security",
     "titleEn": "ASU CSE466: Computer Systems Security",
-    "description": "# ASU CSE466: Computer Systems Security ## 课程简介 - 所属大学：Arizona State University - 先修要求：无 - 编程语言：C, Python, x86 assembly - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：因人而异 亚利桑那州立大学系统安全的核心课，课程以模块化的形式构成，主要包含以下方面： - Linux comm...",
-    "descriptionEn": "# ASU CSE466: Computer Systems Security ## Descriptions - Offered by: Arizona State University - Prerequisites: None - Programming Languages: C, Python, x86 assembly - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour...",
+    "description": "# ASU CSE466: Computer Systems Security ## 课程简介 - 所属大学：Arizona State University - 先修要求：无正式先修课程；大纲期望具备 x86 汇编、C、Python 与 Linux/操作系统基础 - 编程语言：C, Python, x86 assembly - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：因人而异 亚利桑那州立大学...",
+    "descriptionEn": "# ASU CSE466: Computer Systems Security ## Descriptions - Offered by: Arizona State University - Prerequisites: No formal prerequisite course; the syllabus expects x86 assembly, C, Python, and Linux...",
     "university": "Arizona State University",
     "path": "system-security/CSE466",
     "programmingLanguage": "C, Python, x86 assembly",
@@ -2779,15 +2779,15 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "亚利桑那州立大学系统安全的核心课，课程以模块化的形式构成，主要包含以下方面： Linux commandline: Program misuse, program interaction Shellcoding: Assembly, shellcode injection, prevention R...",
-    "summaryEn": "A hard-core course on system security at Arizona State University, the course contains several modules, mainly including: Linux commandline: Program m..."
+    "summary": "亚利桑那州立大学 CSE466 沿系统安全失效模式展开，覆盖汇编、程序缺陷、分配器、竞态、沙箱与内核安全。",
+    "summaryEn": "ASU CSE466 examines system security failure modes from assembly and program bugs to allocators, race conditions, sandboxes, and kernel security."
   },
   {
     "id": "system-security-MIT6.1600",
     "title": "MIT6.1600: Foundations of Computer Security",
     "titleEn": "MIT6.1600: Foundations of Computer Security",
-    "description": "# MIT6.1600: Foundations of Computer Security ## 课程简介 - 所属大学：MIT - 先修要求：离散数学，编程基础，计算机系统基础 - 编程语言：Python3 - 课程难度：🌟🌟🌟 - 预计学时：50小时 MIT 的计算机系统安全本科生课程，共分为 authentication, transport security, platform se...",
-    "descriptionEn": "# MIT6.1600: Foundations of Computer Security ## Descriptions - Offered by: MIT - Prerequisites: discrete mathematics, basic programming, basic knowledge of computer systems - Programming Languages:...",
+    "description": "# MIT6.1600: Foundations of Computer Security ## 课程简介 - 所属大学：MIT - 先修要求：6.1200 离散数学、6.1210 Python 3 编程与算法、6.1800 计算机系统，或同等基础 - 编程语言：Python3 - 课程难度：🌟🌟🌟 - 预计学时：50小时 MIT 6.1600 以认证、传输、平台、软件与人因五层框架讲授计算...",
+    "descriptionEn": "# MIT6.1600: Foundations of Computer Security ## Descriptions - Offered by: MIT - Prerequisites: 6.1200 discrete mathematics, 6.1210 programming in Python 3, and 6.1800 computer systems, or equivale...",
     "university": "MIT",
     "path": "system-security/MIT6.1600",
     "programmingLanguage": "Python3",
@@ -2799,15 +2799,15 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的计算机系统安全本科生课程，共分为 authentication, transport security, platform security, software security, 和 human/end-user security 五个模块。课程组织还是相当清晰的：authenticat...",
-    "summaryEn": "MIT6.1600 is the undergraduate course on computer system security at MIT. The course is divided into five modules: authentication, transport security,..."
+    "summary": "MIT 6.1600 以认证、传输、平台、软件与人因五层框架讲授计算机安全基础，配套六个 Python 实验。",
+    "summaryEn": "MIT 6.1600 teaches computer security foundations across authentication, transport, platform, software, and human layers with six Python labs."
   },
   {
     "id": "system-security-MIT6.858",
     "title": "MIT 6.858 / 6.5660: Computer System Security",
     "titleEn": "MIT 6.858 / 6.5660: Computer System Security",
-    "description": "# MIT 6.858 / 6.5660: Computer System Security ## 课程简介 - 所属大学：MIT - 先修要求：计算机体系结构，对计算机系统有初步了解 - 编程语言：C, Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 MIT 的计算机系统安全课程，实验环境是一个 Web Application Zoobar。学生学习攻防技术并应用于该 ...",
-    "descriptionEn": "# MIT 6.858 / 6.5660: Computer System Security ## Descriptions - Offered by: MIT - Prerequisites: Computer Architecture, basic knowledge about programming and computer system - Programming Languages...",
+    "description": "# MIT 6.858 / 6.5660: Computer System Security ## 课程简介 - 所属大学：MIT - 先修要求：MIT 6.1020 与 6.1800（或同等编程与计算机系统基础） - 编程语言：C, Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 MIT 6.858 / 6.5660 以研究论文与 zoobar 实验讲授安全系统构建，内...",
+    "descriptionEn": "# MIT 6.858 / 6.5660: Computer System Security ## Descriptions - Offered by: MIT - Prerequisites: MIT 6.1020 and 6.1800 (or equivalent programming and computer systems background) - Programming Lang...",
     "university": "MIT",
     "path": "system-security/MIT6.858",
     "programmingLanguage": "C, Python",
@@ -2819,15 +2819,15 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的计算机系统安全课程，实验环境是一个 Web Application Zoobar。学生学习攻防技术并应用于该 Web Application。课程在 2023 年改用 6.5660 编号，最新公开课程归档为 Spring 2023。 Lab 1: you will explore the ...",
-    "summaryEn": "This is MIT's Computer Systems Security course. Lectures cover threat models, attacks that compromise security, and techniques for achieving security,..."
+    "summary": "MIT 6.858 / 6.5660 以研究论文与 zoobar 实验讲授安全系统构建，内容涵盖隔离、符号执行、Web 安全与认证。",
+    "summaryEn": "MIT 6.858 / 6.5660 builds secure systems through research papers and zoobar labs on isolation, symbolic execution, web security, and authentication."
   },
   {
     "id": "system-security-SEEDLabs",
     "title": "SEEDLabs",
     "titleEn": "SEEDLabs",
-    "description": "# SEEDLabs ## 课程简介 - 所属大学：雪城大学 - 先修要求：无 - 编程语言：C，汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 雪城大学的网安课程，由 NSF 提供130万美元的资金支持，为网安教育开发了动手实践性的实验练习（称为 SEED Lab）。课程理论教学和动手实践并重，包含详细的 [开源讲义](https://github.com/seed-labs/s...",
-    "descriptionEn": "# SEEDLabs ## Descriptions - Offered by: Syracuse University - Prerequisites: None - Programming Languages: C, x86 assembly - Difficulty: 🌟🌟🌟🌟 - Class Hour: 150 Hours Syracuse University's cybersec...",
+    "description": "# SEEDLabs ## 课程简介 - 所属大学：雪城大学 - 先修要求：无 - 编程语言：C，汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 雪城大学 SEED Labs 提供 40 多个可复现的安全实验，配套 Ubuntu 20.04 虚拟机/容器环境、教材与约 50 小时讲座视频。 ### 概述 2026-12-21 核对。雪城大学的 SEED 项目自 2002 年起开...",
+    "descriptionEn": "# SEEDLabs ## Descriptions - Offered by: Syracuse University - Prerequisites: None - Programming Languages: C, x86 assembly - Difficulty: 🌟🌟🌟🌟 - Class Hour: 150 Hours Syracuse's SEED Labs provides ...",
     "university": "Syracuse University",
     "path": "system-security/SEEDLabs",
     "programmingLanguage": "C, x86 assembly",
@@ -2839,8 +2839,8 @@
     "category": "system-security",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "雪城大学的网安课程，由 NSF 提供130万美元的资金支持，为网安教育开发了动手实践性的实验练习（称为 SEED Lab）。课程理论教学和动手实践并重，包含详细的 开源讲义 、视频教程、教科书（被印刷为多种语言）、开箱即用的基于虚拟机和 docker 的攻防环境等。目前全球有1050家研究机构在使用...",
-    "summaryEn": "Syracuse University's cybersecurity course, supported by a $1.3 million grant from the NSF, has developed hands-on practical lab exercises known as SE..."
+    "summary": "雪城大学 SEED Labs 提供 40 多个可复现的安全实验，配套 Ubuntu 20.04 虚拟机/容器环境、教材与约 50 小时讲座视频。",
+    "summaryEn": "Syracuse's SEED Labs provides more than 40 hands-on security labs with Ubuntu 20.04 virtual machine and container setups, a textbook, and videos."
   },
   {
     "id": "web-development-CS142",
