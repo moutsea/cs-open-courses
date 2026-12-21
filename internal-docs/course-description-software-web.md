@@ -125,3 +125,25 @@ Generated SEO routes and 296 course revisions
 - `NEXT_TELEMETRY_DISABLED=1 npm run build` 生成 445/445 个静态页面。构建重跑数据生成后产物无新增差异，保留已有的 Next.js `middleware` 弃用提示。
 - Chromium 以 375px 触屏模拟访问本地生产服务。14/14 双语详情页和 4/4 分类页通过，14/14 详情页无横向溢出。核对了详情页标题、描述、规范网址、语言互链及 Course/WebPage JSON-LD。两种语言的课程 API 均返回原卡 7 门课程，14/14 次搜索命中，Full Stack open 双语共 18 个分课链接与源文一致。
 - `/api/docs` 与内部 Markdown 路径均返回 404，公开目录和生产产物未包含本核验记录。未改动原卡范围外的文件。
+
+## 二次评审返工验证
+
+2026-12-22（本地时间）。二次评审 HEAD 为 `3ed4d66d17053ffc0167401db8dd3b335a1be233`。复审范围从原卡基线 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 开始，覆盖完整 20 文件与 7 门双语课程。
+
+| 提交 | 双语修正 | 回归断言 |
+| --- | --- | --- |
+| `d81e583` | CS142 Project 6 按两题写明三条 MongoDB GET、在 `test` 目录执行 `npm test`，以及切换到 `axios.get` 后在 Chrome 验证原有功能 | 检查两道题的分值、三个端点、测试目录和客户端替换，并防止将写数据列为必做 |
+| `cc567b6` | CS142 Project 7 补齐第 4 题的注册、服务端密码校验及自测，保留会话、评论与上传判据 | 检查注册与正确密码登录、四类失败场景及随项目提供的 API 测试 |
+| `04c4ad0` | CS571 按 2025 年秋季公开大纲补提案、首次发布、进度检查、两次互评、最终网站及演示录屏 | 检查组队人数、首发渠道、录屏时长和最终网站要求，排除自建后端必做和以 Canvas 代替判据的旧说法 |
+| `1b8de9d` | web.lab 明确 2026 年 1 月 28 日 20:00 前公布半决赛名单、29 日评审及 18:00–20:30 颁奖、30 日半决赛队伍午餐会 | 逐项绑定事件与日期及适用时刻 |
+| `9dc401b` | 正文提交后重新生成数据 | 仅六个正文修订记录改变，哈希及时间戳与各自的正文和 Git 提交对应。搜索索引和目录路由逐字节一致 |
+
+相同的八条定向断言在二次评审正文上 0 通过、8 失败，修复后 8 通过、0 失败。定向命令为 `node_modules/.bin/tsx --test --test-name-pattern='^C05 re-review ' tests/seo.test.ts`。错误来自课程 Markdown 正文，经课程加载与渲染出现在详情页，本轮未改模板、路由或生成器。
+
+串行验收均退出 0。
+
+- `npm run test:seo` 406/406，`npm run test:ui` 30/30。
+- `node_modules/.bin/tsc --noEmit` 和 `npm run lint` 通过。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build` 生成 445/445 个静态页面。构建重跑生成脚本后产物无新增差异，仍有 Next.js 既有的 `middleware` 弃用提示。
+- Chromium 以 375px 触屏模拟复核 14 个详情页与 4 个分类页，14 个详情页无横向溢出。六个改动详情页的呈现内容与判据通过，14 个详情页的 meta 和 JSON-LD、双语课程 API、14 次搜索和 18 个 Full Stack open 分课链接均通过。
+- `/api/docs` 与内部 Markdown 路径返回 404。公开目录和生产产物未发现内部核验记录。
