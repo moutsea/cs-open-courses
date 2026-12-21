@@ -114,6 +114,24 @@ Generated SEO routes and 296 course revisions
 - 内部文档隔离：本文件仅位于仓库根 `internal-docs/course-description-intro-programming.md`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 中未检出本文件名或正文特征串；构建路由表无 `/api/docs` 路由。
 - 既有相关测试全部保持：CS61A 中文指南标题与 CS61B 链接、Haskell MOOC 无视频与教材标题、CS50P 无教材、DeCal 无教材、COS126/CS50P 先修与缺省语言、搜索缺口索引均通过。
 
+## 首轮评审返工与复验（2026-12-21）
+
+首轮评审针对 `bcd1643`，共同基线为 `e60fed0`。返工先通过 `7ce22cb` 合入主线 `c795bff`，解决 `tests/seo-home-links.test.tsx` 的冲突，保留 C02 的先修、FAQ 和链接测试，以及 C03 的标题和内链测试。
+
+| 提交 | 双语修正与验证 |
+| --- | --- |
+| `82f1ff6` | Scratch 作业和第 0 周补齐非猫角色、带输入的自定义积木、`.sb3` 上传及 `check50`。2 条回归由失败转为通过。 |
+| `9ca9cd1` | Sort 作业和第 3 周改为给三个已编译程序计时并辨认算法，在 `answers.txt` 记录理由。保留投票题。2 条回归由失败转为通过。 |
+| `e64b4f1` | 期末项目、速览和第 10 周补齐视频、表单、`submit50` 与成绩簿核验。2 条回归由失败转为通过。 |
+| `247f273` | DeCal Lab 7 的每周产出改为对照原始文件和解密输出，签名保留独立核验。2 条回归由失败转为通过。 |
+| `4f3fa49` | AUT1400 首段改为六份 C++ 作业和一份 Python 3 作业，并重生成搜索索引。双语页面元数据与 Amirkabir 搜索接口的 4 条回归由失败转为通过。 |
+
+返工后的独立类型检查发现新增测试需要显式收窄 DOM 节点类型，并使用兼容 ES2017 的跨行匹配。修正后保留原断言，串行复跑 `npm run test:seo` 274/274、`npm run test:gaps` 124/124、`npm run test:ui` 30/30、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 静态页）及 `npx --no-install tsc --noEmit`，全部通过。
+
+以主线合入提交 `7ce22cb` 为参照，生成数据仅更新 AUT1400 的一条搜索记录，以及 CS50、DeCal、AUT1400 的六份双语正文修订记录。路由数据保持原样。逐页核对 34 个静态产物的 H1、canonical、en/zh/x-default 互链、meta/OG/Twitter/JSON-LD 描述一致性、Course 与 FAQPage 数据，以及 CS61A → CS61B 双语内链。MIT 6.092 双语页的 WebPage 标题保留原有的 `%20`，解码后与页面 SEO 标题一致。该标题生成逻辑未改动。
+
+复审范围覆盖本卡 17 对课程简介、3 个既有指南条目、派生数据与全部相关测试。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
