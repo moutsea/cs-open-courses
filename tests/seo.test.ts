@@ -636,6 +636,18 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers L8 checks one-dimensional array parameters in LLVM IR (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab8 = html.split('\n').find(line => line.startsWith('<li><strong>L8')) || ''
+    assert.match(lab8, locale === 'zh' ? /一维数组作为函数参数/ : /one-dimensional arrays as function parameters/)
+    assert.match(lab8, /LLVM IR.*<code>combine<\/code>/)
+    assert.doesNotMatch(lab8, /assembly|nested arrays|multidimensional|汇编|多维/i)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

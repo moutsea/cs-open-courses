@@ -44,7 +44,7 @@ The labs build one SysY compiler in stages. Since each stage reuses the previous
 6. **L5 — Functions and control flow:** translate function definitions and calls, `if`/`if-else`, nested `while`, `break`, `continue` and short-circuit logical expressions. Output: LLVM IR. Check: run compiled programs for each construct, especially nested loops and short-circuit side effects.
 7. **L6 — RISC-V code generation and register allocation:** translate LLVM IR to RV32 assembly and implement register allocation (linear scan is suggested), then run under RARS. Output: assembly accepted by the judge and simulator. Check: functional tests pass and load/store counts stay within the judge's efficiency threshold.
 8. **L7 — Optional static checker:** extend analysis checks beyond the required type checker. Output: documented diagnostics and tests. Check: no regressions in L3–L6.
-9. **L8 — Optional arrays:** extend the compiler with array support. Output: IR, assembly and test programs. Check: array indexing, initialization and nested arrays behave like C.
+9. **L8 — Optional arrays:** allow one-dimensional arrays as function parameters. Output: LLVM IR. Check the function call and indexed array access against the official `combine` sample that merges two sorted arrays.
 
 The written problem sets in the public repository can be used for exam preparation; answers are marked as reference material and may contain errors. For self-study, label any extra compiler feature or test suite as self-designed; do not assume it matches the official OJ scoring.
 
