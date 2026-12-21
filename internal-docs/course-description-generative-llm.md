@@ -11,7 +11,7 @@
 
 ## 交付范围
 
-仅修改 `course-content/{en,zh}/` 下 `deep-generative-models`、`large-language-models`（递归）的 20 对页面、`src/data/course-guides.ts` 中新增的 `deep-generative-models/roadmap` 双语指南、`tests/seo.test.ts`、`src/data/generated/` 派生数据和本说明。共 40 个 Markdown 文件重写；未改其他目录课程、共享 FAQ、页面模板、解析器、标题策略、更新流程或 `course-videos.json`。
+仅修改 `course-content/{en,zh}/` 下 `deep-generative-models`、`large-language-models`（递归）的 20 对页面、`src/data/course-guides.ts` 中新增的 `deep-generative-models/roadmap` 双语指南、`tests/seo.test.ts`、`tests/course-rendering.test.tsx`、`src/data/generated/` 派生数据和本说明。共 40 个 Markdown 文件重写；未改其他目录课程、共享 FAQ、页面模板、解析器、标题策略、更新流程或 `course-videos.json`。
 
 | 路径 | 英文正文 | 中文正文 | 本次处理与保留要点 |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 | `deep-generative-models/large-language-models/CS324` | 重写 | 重写 | 对齐 Winter 2021-22 归档：Percy Liang 等、20% 论文评审 + 两个 40% 项目、ANLI/GPT-3 实验、OpenWebText-WordLength 与 CodaLab；保留原站点并补项目 PDF 与基础模型报告 |
 | `deep-generative-models/large-language-models/CS336` | 重写 | 重写 | 对齐 Spring 2026：Tatsunori Hashimoto、Percy Liang、5 次作业（A1-A5）、5 单元、Gradescope 与荣誉准则、GPU 自学价格与 Modal 赞助；无公开官方期末项目已注明；保留原链接 |
 | `deep-generative-models/large-language-models/Full-Stack-Deep-Learning` | 重写 | 重写 | 区分 Spring 2023 LLM Bootcamp、FSDL 2022 同步班及免费自学材料，补同步班项目日期、评分与结业证书 |
-| `deep-generative-models/large-language-models/HuggingFace-LLM-Course` | 重写 | 重写 | 对齐当前 LLM Course 0-12 章、免费开源、暂无证书、Colab/Hub 账号与版本固定；保留原三链接并补第 0 章配置 |
+| `deep-generative-models/large-language-models/HuggingFace-LLM-Course` | 重写 | 重写 | 对齐 LLM Course 0–12 章。第 1–11 章有测验，第 12 章安排实作，第 1、11 章考试需登录。保留原资源链接、免费开源、暂无证书及 Colab/Hub 账号说明 |
 | `deep-generative-models/roadmap` | 重写 | 重写 | 保留原体裁与两段式推荐清单及引用资料；保留原作者归属（Yinmin Zhong，cs-self-learning 提交 `2b4ba63b`）并补核对日期；保留全部原内链，新增顶级 `large-language-models` 目录 6 门课与 CMU 15-779 的内链，外部推荐补 Stanford CS236；新增 `course-guides.ts` 同名指南以提供 SEO 标题与描述 |
 | `large-language-models/Berkeley-LLM-Agents` | 重写 | 重写 | 对齐 Fall 2024（Dawn Song、Xinyun Chen、Alex Pan、Sehoon Kim）：1-4 学分制、阅读总结、文章/实验/项目替代关系、评分表、项目时间线（至 12 月 17 日）与 Edstem/Gradescope；逐字保留既有测试要求的双语核心句 |
 | `large-language-models/CMU11-664` | 重写 | 重写 | 对齐 Fall 2025（Graham Neubig、Amanda Bertsch，限 45 人）：三次作业 + 最终共享任务（COLM 4-8 页报告）、15/20/20/20/25 评分、禁止 vLLM/SGLang、三项共享任务与 3 个免费迟交日；保留原六条资源链接 |
@@ -54,7 +54,7 @@
 | `CS324` | `https://ai-deeplang.github.io/large-language-models/`、`projects/CS324_P1.pdf`、`P2.pdf`（Winter 2021-22 归档，Percy Liang、Tatsunori Hashimoto、Christopher Ré） | 站点与 PDF 公开；Canvas/Zoom/录像、Ed、Gradescope 限 Stanford；Project 1 有 GPT-3 token 配额，Project 2 有 CodaLab GPU 预算 |
 | `CS336` | `https://cs336.stanford.edu/`（Spring 2026，Tatsunori Hashimoto、Percy Liang） | 站点/讲义/YouTube/GitHub 公开；Gradescope、Slack、答疑限选课；无官方期末项目；GPU 自学选项与 Modal 赞助价格见页面（2026-03-28 价格） |
 | `Full-Stack-Deep-Learning` | `https://fullstackdeeplearning.com/llm-bootcamp/`（Spring 2023 两日 Bootcamp）、`https://fullstackdeeplearning.com/course/2022/`（9 月 5 日提案，10 月 10 日展示与截止）、`https://fullstackdeeplearning.com/course/2022/announcement/#how-do-the-projects-work`（五人组队、四周、按完成度评分） | 录像与资料公开，自学无评分和证书。原同步班报名说明列有结业证书 |
-| `HuggingFace-LLM-Course` | `https://huggingface.co/learn/llm-course/en/chapter1/1`、`/chapter0/1`、`https://github.com/huggingface/course`（`_toctree.yml` 第 0-12 章） | 阅读与 Notebook 公开；Colab 需 Google 账号，Hub 推送需 Hugging Face 账号；目前无证书（页面说明筹备中） |
+| `HuggingFace-LLM-Course` | `https://huggingface.co/learn/llm-course/en/chapter1/1`、`/chapter0/1`、`https://github.com/huggingface/course/blob/main/chapters/en/_toctree.yml`（第 1–11 章测验）、`/chapter12/7`（Coming soon）、`/chapter1/11` 与 `/chapter11/7`（考试） | 阅读与 Notebook 公开。两处考试页提示登录 Hugging Face。Colab 需 Google 账号，Hub 推送需 Hugging Face 账号。目前无证书（页面说明筹备中） |
 | `roadmap` | `https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md`、提交 `2b4ba63b099265e21f17f5382e3d04a0afffc871`（Yinmin Zhong，2025-06-07），及本卡 19 门课程官方页 | 无受限入口；每条课程推荐链接指向本站对应指南（两处 `large-language-models` 路径分别核对） |
 | `Berkeley-LLM-Agents` | `https://rdi.berkeley.edu/llm-agents/f24`、`https://llmagents-learning.org/f24`（Fall 2024，Dawn Song、Xinyun Chen） | 站点、幻灯片、原始/剪辑视频与 MOOC 公开；CalCentral 选课、Edstem、Gradescope 与项目评分限选课 |
 | `CMU11-664` | `https://www.phontron.com/class/lminference-fall2025/`、`/course_details`、`/schedule`、`/assignments`、`https://github.com/neubig/lminference-fall2025-code`（Fall 2025，Graham Neubig、Amanda Bertsch） | 站点、日程、作业与代码公开；Canvas 提交与测验、Piazza 限 CMU 账号；限 45 人 |

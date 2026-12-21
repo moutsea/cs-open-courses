@@ -16,7 +16,7 @@ Hugging Face's free, self-paced LLM Course teaches Transformers, Datasets, Token
 
 Checked 2026-12-21. The course is hosted at <https://huggingface.co/learn/llm-course/en/chapter1/1> and its source is the public <https://github.com/huggingface/course> repository. It is completely free and open-source, with community translations including Simplified Chinese. The course home page states that no certification is currently available, although a certification program is planned; the table of contents still marks some end-of-chapter quizzes with certification metadata.
 
-Reading the chapters and opening linked notebooks requires no account. Running notebooks in Google Colab requires a Google account; pushing models, datasets, or Spaces to the Hugging Face Hub requires a free Hugging Face account. Some chapters include framework tabs for PyTorch and TensorFlow. Library versions change over time, so pin versions when reproducing older notebooks.
+Reading the chapters and opening linked notebooks requires no account. The [Chapter 1 exam](https://huggingface.co/learn/llm-course/en/chapter1/11) and [Chapter 11 exam](https://huggingface.co/learn/llm-course/en/chapter11/7) require signing in to a Hugging Face account. Running notebooks in Google Colab requires a Google account; pushing models, datasets, or Spaces to the Hugging Face Hub requires a free Hugging Face account. Some chapters include framework tabs for PyTorch and TensorFlow. Library versions change over time, so pin versions when reproducing older notebooks.
 
 ### Course Content
 
@@ -24,7 +24,7 @@ The course spans setup (Chapter 0), Transformer models and inference with LLMs (
 
 ### Assignments and Projects
 
-Each chapter ends with a quiz, and many sections include runnable notebooks with hands-on exercises. There are no proctored exams or formal grading in the public course; completion is self-paced. The natural capstone is a self-designed mini-project that fine-tunes or adapts a model and shares it on the Hub.
+Chapters 1–11 have end-of-chapter quizzes. Chapter 12 has hands-on GRPO exercises and ends with a [Coming soon page](https://huggingface.co/learn/llm-course/en/chapter12/7). Many sections include runnable notebooks. There are no proctored exams or formal grading in the public course; completion is self-paced. The natural capstone is a self-designed mini-project that fine-tunes or adapts a model and shares it on the Hub.
 
 - **Steps and output:** Choose a small open model and a public dataset, fine-tune with the Trainer or SFTTrainer and LoRA, evaluate on a held-out split, document the data and hyperparameters in a model card, and optionally build a Gradio demo and publish it.
 - **Check:** Verify tokenization and label alignment with small examples, confirm that the evaluation split is untouched during training, compare against a zero-shot or base-model baseline, and record model, dataset, and library versions. A demo should handle empty or malformed inputs cleanly.

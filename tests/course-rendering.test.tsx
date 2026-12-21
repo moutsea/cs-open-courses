@@ -242,6 +242,30 @@ test('PKU Homework 1 offers a choice of environment for LoRA fine-tuning', async
   }
 })
 
+test('Hugging Face limits chapter quizzes to 1–11 and links both exams with their sign-in requirement', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'HuggingFace-LLM-Course']
+  const base = 'https://huggingface.co/learn/llm-course/en'
+  for (const [locale, access, examLinks, quizzes, practice] of [
+    ['en', /require signing in to a Hugging Face account/, ['Chapter 1 exam', 'Chapter 11 exam'],
+      /Chapters 1–11.*quizzes.*Chapter 12.*hands-on.*Coming soon/, /GRPO exercise/],
+    ['zh', /需登录 Hugging Face 账号/, ['第 1 章考试', '第 11 章考试'],
+      /第 1–11 章.*测验.*第 12 章.*实作.*Coming soon/, /GRPO 练习/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const paragraphs = elements(article, 'p')
+      const exams = paragraphs.find(p => access.test(textContent(p)))
+      assert.ok(exams, 'the exam sign-in requirement is visible')
+      assert.deepEqual(elements(exams, 'a').filter(a => examLinks.some(label => label === textContent(a)))
+        .map(a => a.properties.href), [`${base}/chapter1/11`, `${base}/chapter11/7`])
+      const chapter12 = paragraphs.find(p => elements(p, 'a').some(a => a.properties.href === `${base}/chapter12/7`))
+      assert.ok(chapter12, 'chapter 12 links to the Coming soon page')
+      assert.match(textContent(chapter12), quizzes)
+      assert.ok(elements(article, 'li').some(item => practice.test(textContent(item))))
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {

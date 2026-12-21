@@ -16,7 +16,7 @@ Hugging Face 免费自定进度 LLM 课程，通过 Notebook 与测验学习 Tra
 
 2026-12-21 核对。课程地址为 <https://huggingface.co/learn/llm-course/en/chapter1/1>，源码位于公开仓库 <https://github.com/huggingface/course>。课程完全免费且开源，并提供包括简体中文在内的社区翻译。课程主页说明目前没有官方证书，但正在筹备认证项目；目录中部分章节测验仍带有认证标记。
 
-阅读章节与打开链接的 Notebook 无需账号。在 Google Colab 中运行 Notebook 需要 Google 账号；向 Hugging Face Hub 推送模型、数据集或 Space 需要免费 Hugging Face 账号。部分章节提供 PyTorch 与 TensorFlow 两种框架选项。库版本会随时间变化，复现旧 Notebook 时应固定依赖版本。
+阅读章节与打开链接的 Notebook 无需账号。[第 1 章考试](https://huggingface.co/learn/llm-course/en/chapter1/11)和[第 11 章考试](https://huggingface.co/learn/llm-course/en/chapter11/7)需登录 Hugging Face 账号。在 Google Colab 中运行 Notebook 需要 Google 账号；向 Hugging Face Hub 推送模型、数据集或 Space 需要免费 Hugging Face 账号。部分章节提供 PyTorch 与 TensorFlow 两种框架选项。库版本会随时间变化，复现旧 Notebook 时应固定依赖版本。
 
 ### 课程内容
 
@@ -24,7 +24,7 @@ Hugging Face 免费自定进度 LLM 课程，通过 Notebook 与测验学习 Tra
 
 ### 作业与项目
 
-每章末尾都有测验，许多小节配有可运行的 Notebook 和动手练习。公开课程没有监考考试或正式评分，按自定进度完成。最自然的结课任务是自拟小项目：微调或适配一个模型，并发布到 Hub。
+第 1–11 章有章末测验。第 12 章安排 GRPO 实作，末节为 [Coming soon](https://huggingface.co/learn/llm-course/en/chapter12/7)。许多小节配有可运行的 Notebook。公开课程没有监考考试或正式评分，按自定进度完成。最自然的结课任务是自拟小项目：微调或适配一个模型，并发布到 Hub。
 
 - **步骤与产出：** 选择一个小型开源模型和公开数据集，使用 Trainer 或 SFTTrainer 与 LoRA 微调，在留出集上评测，用模型卡片记录数据与超参数，并可选构建 Gradio 演示后发布。
 - **检查方法：** 用小样例核对分词与标签对齐，确认调参时没有触碰评测集，与零样本或基座模型基线比较，记录模型、数据集和库版本；演示应妥善处理空输入与异常输入。
