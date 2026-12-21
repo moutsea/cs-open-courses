@@ -28,9 +28,9 @@ In the 2022 synchronous course, [teams of five](https://fullstackdeeplearning.co
 
 The 2023 LLM Bootcamp offers the askFSDL walkthrough as a guided example. Independent learners can use it and the 2022 labs to prepare for a self-designed capstone.
 
-- **Steps and output:** Pick a narrow application, write a one-page specification with users and success metrics, build a small retrieval or tool-using pipeline, create an evaluation set, and deploy a working demo with a short model or system card.
-- **Check:** Run the evaluation set before and after each change, measure latency and cost per request, verify error and empty-result handling, and record exact prompts, model versions, and data sources. Confirm that secrets are not committed and that failures are visible in logs.
-- **Pitfall:** Tutorial demos often hide evaluation, retries, and failure UX. Copying a prompt without measuring it on your own data produces brittle applications; relying on a model's confidence instead of logs and evals makes debugging guesswork. Because the 2023 bootcamp content predates many current models and tools, verify API and library behavior against current documentation rather than assuming old interfaces still work.
+- **Steps and output:** Define one job for one audience. Use a one-page spec to set success metrics and turn representative requests into an evaluation set. Build a small retrieval or tool-using pipeline and deploy the demo with a short model or system card.
+- **Check:** Use the same evaluation set before and after each change. Compare latency and cost per request alongside the results and record the prompts, model versions, and data sources. Test errors and empty results, confirm that failures appear in logs, and check that the repository contains no committed secrets.
+- **Pitfall:** The 2023 bootcamp examples use interfaces from that period. Check current API and library documentation before reusing them. Test each borrowed prompt on representative data. When an answer looks wrong, compare evaluation results with logs. The model's confidence does not establish what happened. Include retries and visible failure messages in demo testing.
 
 ### Weekly Self-Study Plan
 

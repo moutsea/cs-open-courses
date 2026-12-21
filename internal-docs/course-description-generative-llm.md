@@ -120,6 +120,7 @@ Generated SEO routes and 296 course revisions
 ## 2026-12-22 复审返工
 
 - Berkeley LLM Agents 的范围说明区分 bCourses 原始录像的 Berkeley 登录要求、公开 MOOC Coursework 自学文件，以及仅限选课学生的正式提交、反馈与评分；记录 MOOC Lab 1 的 instructions/code 与 quiz archive 可匿名访问。`tests/course-rendering.test.tsx` 双语渲染回归先在旧正文下失败（en/zh 两个 locale 子测试均失败），改后 `node --import tsx tests/course-rendering.test.tsx` 为 80/80 通过。
+- FSDL 与 CS336 的双语项目建议分别组织，保留步骤、验收口径与课程事实。FSDL 英文从接口兼容性讲起，中文从重试与失败反馈讲起。CS336 英文先区分自拟结课项目与正式作业，中文先讲算力开销与数值排错。四个双语渲染子测试在旧正文下均失败，改后完整渲染测试 85/85 通过。
 
 ## 回滚
 

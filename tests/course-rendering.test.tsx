@@ -175,6 +175,27 @@ test('Berkeley LLM Agents week 1 evaluates self-correction with retained initial
   }
 })
 
+test('FSDL and CS336 render independently organized bilingual project advice', async t => {
+  for (const [path, locale, structure] of [
+    ['deep-generative-models/large-language-models/Full-Stack-Deep-Learning', 'en',
+      /2023.*API and library documentation.*prompt.*representative data.*evaluation results.*logs.*confidence.*retries.*failure/i],
+    ['deep-generative-models/large-language-models/Full-Stack-Deep-Learning', 'zh',
+      /重试.*失败反馈.*请求日志.*自信.*自己的数据.*评测.*提示词.*2023 年.*API 和库文档/],
+    ['deep-generative-models/large-language-models/CS336', 'en',
+      /self-study.*honor code.*numerical bug.*GPU prices and quotas.*CPU or a small model/i],
+    ['deep-generative-models/large-language-models/CS336', 'zh',
+      /GPU 价格.*CPU 或小模型.*脚手架.*数值.*荣誉准则.*自学/]
+  ] as const) {
+    await t.test(`${locale}/${path}`, async () => {
+      const document = await renderCoursePage(locale, path.split('/'))
+      const pitfall = elements(document, 'li').map(textContent)
+        .find(line => line.startsWith(locale === 'en' ? 'Pitfall:' : '易错点：'))
+      assert.ok(pitfall, `${locale}/${path}: Pitfall guidance`)
+      assert.match(pitfall, structure, `${locale}/${path}: course facts remain in an independent order`)
+    })
+  }
+})
+
 test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
   const path = ['deep-generative-models', 'CMU10423']
   for (const [locale, opening, weighting, bonus, example] of [
