@@ -191,6 +191,13 @@ Generated SEO routes and 296 course revisions
 - 正文提交 `5088b64` 后重新生成派生数据。296 条修订记录中只有两条更新，SHA-256 和 Git 提交时间均与对应正文一致。148 条搜索记录和目录路由逐字节一致。
 - 隔离 Git 测试配置后串行通过 SEO 315/315、UI 30/30、TypeScript、lint 和生产构建 445/445。生产构建仍有既有的 Next.js middleware 弃用提示。核对 14 个预渲染详情页及其本地 HTTP 响应、2 个分类页、2 个课程 API 和 14 次按语言搜索。两种语言的 Lab 3 在预渲染与本地 HTTP 中均显示阅读报告。完整复审范围仍为相对 `c795bff` 的 19 个文件。
 
+## PR #14 第十轮 Lab 1 周计划复验（2026-12-21）
+
+- `6101a63` 修订 MIT 6.1600 双语第 2 周。先前的周计划沿用官方 Lab 1 的完成与整套检查要求。Fall 2026 讲义已提供树构造代码，完整实验也超出证明校验的范围。第 2 周现与本页项目区一致，明确为本站自拟的包含证明校验练习，要求记录有效证明通过和无效证明被拒绝的结果。项目区、官方资料链接及渲染逻辑保持原样。
+- 两条回归沿用详情页的 `loadCourse` 与 `markdownToHTML` 路径，检查英中第 2 周的练习归属和验证记录。两条在评审版本 `0961fb6` 的旧正文上均失败，修订后均通过。
+- 正文提交后运行 `npm run data:generate`。296 条修订中只有 MIT 6.1600 双语记录更新，正文 SHA-256 和 Git 提交时间均匹配。148 条搜索记录和目录路由逐字节一致。
+- 串行通过 SEO 317/317、UI 30/30、TypeScript、lint 和生产构建 445/445。构建仍有既有的 Next.js `middleware` 弃用提示。生产预渲染和本地 HTTP 均核对双语第 2 周正文，复验覆盖 14 个详情页及元数据、2 个分类页、2 个课程 API 和 14 次按语言搜索。`/api/docs` 保持 404。本轮复审覆盖相对 `c795bff` 的全部 19 个文件。
+
 ## 回滚
 
 回滚本卡时撤销 14 个目标 Markdown、`src/data/course-guides.ts` 中 2 个同路径指南更新、`tests/seo.test.ts` 的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json`、`course-search-index.json` 与 `catalog-routes.json`，保留其他卡片结果。
