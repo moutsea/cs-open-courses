@@ -574,6 +574,20 @@ test('language and compiler pages record verified version, access and course-spe
   assert.match(guides['compilers/USTC-Compilers']?.en?.description || '', /six C\+\+ labs/)
 })
 
+test('PKU Software Analysis A1 separates analyzer output from grading bounds', async () => {
+  const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, locale === 'zh'
+      ? /每个查询[^。]*一个抽象符号[^。]*<code>1: \+0<\/code>/
+      : /one abstract sign per query[^.]*<code>1: \+0<\/code>/, locale)
+    assert.match(html, locale === 'zh'
+      ? /参考答案[^。]*<code>id: L \.\. U<\/code>[^。]*判分/
+      : /reference answer file[^.]*<code>id: L \.\. U<\/code>[^.]*grading/, locale)
+  }
+})
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
