@@ -801,6 +801,25 @@ test('CS168 materials and CS230 page identify Stanford CS230, its summary and H1
   dom.window.close()
 })
 
+test('CS230 week 8 covers the Transformer module in both languages', async t => {
+  const route = 'deep-learning/CS230'
+  for (const [locale, week, topic] of [
+    ['en', /^Week 8:/, /Course 5 modules 2–4:.*Transformers/],
+    ['zh', /^第 8 周：/, /专项课程 5 模块 2–4：.*Transformer/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, route)
+      const dom = new JSDOM(await markdownToHTML(course.content, { locale, coursePath: route }, { removeFirstHeading: true }))
+      try {
+        const heading = [...dom.window.document.querySelectorAll('h3')].find(node => week.test(node.textContent ?? ''))
+        assert.match(heading?.nextElementSibling?.querySelector('li')?.textContent ?? '', topic)
+      } finally {
+        dom.window.close()
+      }
+    })
+  }
+})
+
 test('website fields in course introductions populate facts and schema for all affected courses', async () => {
   for (const locale of ['en', 'zh'] as const) {
     for (const name of ['CMU10-708', 'CS229M', 'STA4273', 'STAT8201']) {
