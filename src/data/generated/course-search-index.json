@@ -1493,8 +1493,8 @@
     "id": "essential-tools-CMake",
     "title": "CMake",
     "titleEn": "CMake",
-    "description": "# CMake ## 为什么学习 CMake CMake 是类似于 GNU make 的跨平台自动软件构建工具，使用 CMakeLists.txt 定义构建规则，相比于 make 它提供了更多的功能，在各种软件构建上广泛使用。**强烈建议学习使用 GNU Make 和熟悉 `Makefile` 后再学习 CMake**。 ## 如何学习 CMake `CMakeLists.txt` 比 `...",
-    "descriptionEn": "# CMake ## Why CMake Similar to GNU make, CMake is a cross-platform tool designed to build, test and package software. It uses CMakeLists.txt to define build configuration, and have more funct...",
+    "description": "# CMake ## 简介 CMake 是跨平台构建系统生成器，读取 CMakeLists.txt 生成各平台构建文件；建议先掌握 GNU Make 与 Makefile 基础。 ## 为什么学习 CMake CMake 是跨平台的构建系统生成器（build-system generator）：它读取 `CMakeLists.txt` 中声明的目标、源文件、依赖和选项，再为 Make、Ni...",
+    "descriptionEn": "# CMake ## Description CMake is a cross-platform build-system generator that reads CMakeLists.txt and produces native build files; learn Makefile basics before using it. ## Why CMake CMake...",
     "university": "",
     "path": "essential-tools/CMake",
     "programmingLanguage": "",
@@ -1503,15 +1503,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "CMake 是跨平台构建系统生成器，读取 CMakeLists.txt 生成各平台构建文件；建议先掌握 GNU Make 与 Makefile 基础。",
+    "summaryEn": "CMake is a cross-platform build-system generator that reads CMakeLists.txt and produces native build files; learn Makefile basics before using it."
   },
   {
     "id": "essential-tools-Docker",
     "title": "Docker",
     "titleEn": "Docker",
-    "description": "# Docker ## 为什么使用 Docker 使用别人写好的软件/工具最大的障碍是什么——必然是配环境。配环境带来的折磨会极大地消解你对软件、编程本身的兴趣。虚拟机可以解决配环境的一部分问题，但它庞大笨重，且为了某个应用的环境配置好像也不值得模拟一个全新的操作系统。 [Docker](https://www.docker.com/) 的出现让环境配置变得（或许）不再折磨。简单来说 Doc...",
-    "descriptionEn": "# Docker ## Why Docker The main obstacle when using software/tools developed by others is often the hassle of setting up the environment. This configuration headache can significantly dampen your en...",
+    "description": "# Docker ## 简介 Docker 把应用及其依赖打包为镜像并以容器运行，让开发环境在不同机器上更容易复现，减少配置环境的时间。 ## 为什么使用 Docker 使用他人编写的软件或工具时，环境配置常常是最耗时的一步，也容易打断学习和开发的节奏。虚拟机为每个应用启动完整的客户操作系统，成本和资源占用都较高。[Docker](https://www.docker.com/) 用容器运...",
+    "descriptionEn": "# Docker ## Description Docker packages applications and dependencies into images and runs them as containers, making environments easier to reproduce across machines. ## Why Docker Setting up dep...",
     "university": "",
     "path": "essential-tools/Docker",
     "programmingLanguage": "",
@@ -1520,15 +1520,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "Docker 把应用及其依赖打包为镜像并以容器运行，让开发环境在不同机器上更容易复现，减少配置环境的时间。",
+    "summaryEn": "Docker packages applications and dependencies into images and runs them as containers, making environments easier to reproduce across machines."
   },
   {
     "id": "essential-tools-Emacs",
     "title": "Emacs",
     "titleEn": "Emacs",
-    "description": "# Emacs ## 为什么学习 Emacs Emacs 是一个与 Vim 齐名的强大编辑器，事实上 Emacs 几乎具有 Vim 的所有好处，例如： - 只需要键盘就可以完成所有操作，大量使用快捷键，具有极高的编辑效率。 - 既可以在终端无图形界面的场景下使用，也可使用有图形界面的版本获得更现代、更美观的体验。 此外，Emacs 与其它大部分编辑器最大的不同就在于其强大的扩展性。Emac...",
-    "descriptionEn": "# Emacs ## Why Emacs Emacs is a powerful editor as famous as Vim. Emacs has almost all the benefits of Vim, such as: - Everything can be done with keyboard only, as there are a large number of sho...",
+    "description": "# Emacs ## 简介 Emacs 是以 Emacs Lisp 扩展为核心的键盘驱动文本编辑器，提供图形与终端版本以及丰富的插件生态。 ## 为什么学习 Emacs Emacs 是一款以键盘操作为核心、可通过 Emacs Lisp 扩展的文本编辑器，同时提供图形界面和终端版本。部分基础命令由 C 实现，许多命令和扩展用 Emacs Lisp 编写。Emacs 内置 Lisp 解释器，用...",
+    "descriptionEn": "# Emacs ## Description Emacs is a keyboard-driven, extensible editor built around Emacs Lisp, with graphical and terminal versions and a large package ecosystem. ## Why Emacs Emacs is a keyboard-d...",
     "university": "",
     "path": "essential-tools/Emacs",
     "programmingLanguage": "",
@@ -1537,15 +1537,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "Emacs 是以 Emacs Lisp 扩展为核心的键盘驱动文本编辑器，提供图形与终端版本以及丰富的插件生态。",
+    "summaryEn": "Emacs is a keyboard-driven, extensible editor built around Emacs Lisp, with graphical and terminal versions and a large package ecosystem."
   },
   {
     "id": "essential-tools-GNU_Make",
     "title": "GNU Make",
     "titleEn": "GNU Make",
-    "description": "# GNU Make ## 为什么学 GNU Make 大家第一次写 hello world 程序的时候一定都记得，在编辑完 `helloworld.c` 之后，需要用 `gcc` 编译生成可执行文件，然后再执行（如果你不理解前面这段话，请先自行谷歌 *gcc 编译* 并理解相关内容）。但如果你的项目由成百上千个 C 源文件组成，并且星罗棋布在各个子目录下，你该如何将它们编译链接到一起呢？假如...",
-    "descriptionEn": "# GNU Make ## Why GNU Make Everyone remembers their first \"hello world\" program. After editing `helloworld.c`, you needed to use `gcc` to compile and generate an executable file, and then execute it...",
+    "description": "# GNU Make ## 简介 GNU Make 通过 Makefile 描述目标与依赖，只重新构建受源码改动影响的部分，是管理多文件 C/C++ 项目构建的基础。 ## 为什么学 GNU Make 只有一个 `helloworld.c` 时，用 `gcc` 编译再运行就够了；但真实项目通常包含成百上千个分散在子目录中的 C 源文件，需要统一编译、链接，并在修改后只重做受影响的部分。GN...",
+    "descriptionEn": "# GNU Make ## Description GNU Make reads Makefile rules to rebuild only targets affected by source changes, a foundation for building multi-file C and C++ projects. ## Why GNU Make A single-file C...",
     "university": "",
     "path": "essential-tools/GNU_Make",
     "programmingLanguage": "",
@@ -1554,15 +1554,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "GNU Make 通过 Makefile 描述目标与依赖，只重新构建受源码改动影响的部分，是管理多文件 C/C++ 项目构建的基础。",
+    "summaryEn": "GNU Make reads Makefile rules to rebuild only targets affected by source changes, a foundation for building multi-file C and C++ projects."
   },
   {
     "id": "essential-tools-Git",
     "title": "Git",
     "titleEn": "Git",
-    "description": "# Git ## 为什么使用 Git Git 是一款分布式的代码版本控制工具，Linux 之父 Linus 嫌弃当时主流的中心式的版本控制工具太难用还要花钱，就自己开发出了 Git 用来维护 Linux 的版本（给大佬跪了）。 Git 的设计非常优雅，但初学者通常因为很难理解其内部逻辑因此会觉得非常难用。对 Git 不熟悉的初学者很容易出现因为误用命令将代码给控制版本控制没了的状况（好吧是我...",
-    "descriptionEn": "# Git ## Why Git Git is a distributed version control system. The father of Linux, Linus Torvalds developed Git to maintain the version control of Linux, replacing the centralized version control ...",
+    "description": "# Git ## 简介 Git 是分布式版本控制系统，用于管理源码历史、分支与协作；学习时先理解暂存区、分支和提交模型，再使用高级命令。 ## 为什么使用 Git Git 是分布式版本控制系统，由 Linux 内核的创建者 Linus Torvalds 于 2005 年发起，用于管理 Linux 内核源码。默认克隆包含源仓库中可用的完整历史，浅克隆（如 `--depth 1`）只保留指定深...",
+    "descriptionEn": "# Git ## Description Git is a distributed version control system for source history, branches, and collaboration; learn its data model before advanced commands. ## Why Git Git is a distributed ver...",
     "university": "",
     "path": "essential-tools/Git",
     "programmingLanguage": "",
@@ -1571,15 +1571,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "Git 是分布式版本控制系统，用于管理源码历史、分支与协作；学习时先理解暂存区、分支和提交模型，再使用高级命令。",
+    "summaryEn": "Git is a distributed version control system for source history, branches, and collaboration; learn its data model before advanced commands."
   },
   {
     "id": "essential-tools-GitHub",
     "title": "GitHub",
     "titleEn": "GitHub",
-    "description": "# GitHub ## GitHub 是什么 从功能上来说，GitHub 是一个在线代码托管平台。你可以将你的本地 Git 仓库托管到 GitHub 上，供多人同时开发浏览。但现如今 GitHub 的意义已远不止如此，它已经演变为一个非常活跃且资源极为丰富的开源交流社区。全世界的软件开发者在 GitHub 上分享各式各样种类繁多的开源软件。大到工业级的深度学习框架 PyTorch, Tenso...",
-    "descriptionEn": "# GitHub ## What is GitHub Functionally, GitHub is an online platform for hosting code. You can host your local Git repositories on GitHub for collaborative development and maintained by a group. Ho...",
+    "description": "# GitHub ## 简介 GitHub 是基于 Git 的代码托管与协作平台，通过 issue、pull request、代码评审和开源社区支持项目开发。 ## GitHub 是什么 GitHub 是基于 Git 的在线代码托管平台。开发者可以把本地仓库托管到 GitHub，通过 fork、分支、issue、pull request、代码评审和自动化流程协作；同时它也是规模庞大的开源社...",
+    "descriptionEn": "# GitHub ## Description GitHub hosts Git repositories and supports collaborative development through issues, pull requests, review, and a large open-source community. ## What is GitHub GitHub is a...",
     "university": "",
     "path": "essential-tools/GitHub",
     "programmingLanguage": "",
@@ -1588,15 +1588,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "GitHub 是基于 Git 的代码托管与协作平台，通过 issue、pull request、代码评审和开源社区支持项目开发。",
+    "summaryEn": "GitHub hosts Git repositories and supports collaborative development through issues, pull requests, review, and a large open-source community."
   },
   {
     "id": "essential-tools-LaTeX",
     "title": "LaTeX",
     "titleEn": "LaTeX",
-    "description": "# LaTeX ## 为什么学 LaTeX 如果你需要写论文，那么请直接跳到下一节，因为你不学也得学。 LaTeX 是一种基于 TeX 的排版系统，由图灵奖得主 Lamport 开发，而 Tex 则是由 Knuth 最初开发，这两位都是计算机界的巨擘。当然开发者强并不是我们学习 LaTeX 的理由，LaTeX 和常见的所见即所得的 Word 文档最大的区别就是用户只需要关注写作的内容，而排版...",
-    "descriptionEn": "# LaTeX ## Why Learn LaTeX If you need to write academic papers, please skip directly to the next section, as learning LaTeX is not just a choice but a necessity. LaTeX is a typesetting system base...",
+    "description": "# LaTeX ## 简介 LaTeX 是基于 TeX 的文档准备系统，适合论文、报告和讲义等结构化技术写作，由软件统一处理排版。 ## 为什么学 LaTeX LaTeX 是建立在 Donald Knuth 开发的 TeX 排版引擎之上的文档准备系统，由 Leslie Lamport 创建。作者只需描述文档结构——章节、公式、图表、引用和交叉引用——排版细节由 LaTeX 按统一规则处理。...",
+    "descriptionEn": "# LaTeX ## Description LaTeX is a TeX-based document preparation system for structured technical writing, with consistent typesetting for papers, reports, and notes. ## Why Learn LaTeX LaTeX is a ...",
     "university": "",
     "path": "essential-tools/LaTeX",
     "programmingLanguage": "",
@@ -1605,15 +1605,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "LaTeX 是基于 TeX 的文档准备系统，适合论文、报告和讲义等结构化技术写作，由软件统一处理排版。",
+    "summaryEn": "LaTeX is a TeX-based document preparation system for structured technical writing, with consistent typesetting for papers, reports, and notes."
   },
   {
     "id": "essential-tools-Scoop",
     "title": "Scoop",
     "titleEn": "Scoop",
-    "description": "# Scoop ## 为什么使用 Scoop 在 Windows 下，搭建开发环境一直是一个复杂且困难的问题。由于没有一个统一的标准，导致各种开发环境的安装方式差异巨大，需要付出很多不必要的时间成本。而 Scoop 可以帮助你统一安装并管理常见的开发软件，省去了手动下载安装，配置环境变量等繁琐步骤。 例如安装 python 和 nodejs 只需要执行： ```powershell sco...",
-    "descriptionEn": "# Scoop ## Why Use Scoop Setting up a development environment in Windows has always been a complex and challenging task. The lack of a unified standard means that the installation methods for differ...",
+    "description": "# Scoop ## 简介 Scoop 是 Windows 下的命令行包管理器，把便携式软件及依赖安装到用户目录，并用 shim 管理命令入口。 ## 为什么使用 Scoop Windows 下搭建开发环境常遇到安装器弹窗、UAC 权限提示、注册表改动以及 `PATH` 污染等问题。[Scoop](https://github.com/ScoopInstaller/Scoop) 是命令行包...",
+    "descriptionEn": "# Scoop ## Description Scoop is a command-line package manager for Windows that installs portable applications and dependencies into a user-owned directory. ## Why Use Scoop Windows software often...",
     "university": "",
     "path": "essential-tools/Scoop",
     "programmingLanguage": "",
@@ -1622,15 +1622,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "Scoop 是 Windows 下的命令行包管理器，把便携式软件及依赖安装到用户目录，并用 shim 管理命令入口。",
+    "summaryEn": "Scoop is a command-line package manager for Windows that installs portable applications and dependencies into a user-owned directory."
   },
   {
     "id": "essential-tools-Vim",
     "title": "Vim",
     "titleEn": "Vim",
-    "description": "# Vim ## 为什么学习 Vim 在我看来 Vim 编辑器有如下的好处： - 让你的整个开发过程手指不需要离开键盘，而且光标的移动不需要方向键使得你的手指一直处在打字的最佳位置。 - 方便的文件切换以及面板控制可以让你同时开发多份文件甚至同一个文件的不同位置。 - Vim 的宏操作可以批量化处理重复操作（例如多行 tab，批量加双引号等等） - Vim 是很多服务器自带的命令行编辑器，当...",
-    "descriptionEn": "# Vim ## Why Vim In my opinion, the Vim editor has the following benefits: - It keeps your finger on the keyboard throughout the development and moving the cursor without the arrow keys keeps your ...",
+    "description": "# Vim ## 简介 Vim 是模态文本编辑器，可在终端、SSH 会话和图形界面中使用，通过模式切换与插件生态提高编辑效率。 ## 为什么学习 Vim Vim 是模态文本编辑器，通过普通模式、插入模式和可视模式把光标移动与文本输入分开。常用编辑操作可以不离主键区完成，配合计数、寄存器、宏、分屏和缓冲区，重复性修改更高效。Vim 通常预装在类 Unix 系统上，既能在终端和 `ssh` 会...",
+    "descriptionEn": "# Vim ## Description Vim is a modal text editor for efficient keyboard editing in terminals, over SSH, and in graphical builds, with a rich plugin ecosystem. ## Why Vim Vim is a modal text editor ...",
     "university": "",
     "path": "essential-tools/Vim",
     "programmingLanguage": "",
@@ -1639,15 +1639,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "Vim 是模态文本编辑器，可在终端、SSH 会话和图形界面中使用，通过模式切换与插件生态提高编辑效率。",
+    "summaryEn": "Vim is a modal text editor for efficient keyboard editing in terminals, over SSH, and in graphical builds, with a rich plugin ecosystem."
   },
   {
     "id": "essential-tools-information-retrieval",
     "title": "信息检索",
     "titleEn": "Information Retrieval",
-    "description": "# 信息检索 ## 前言 <em>碰到问题，记住第一件事是 **翻阅文档** ，不要一开始就直接搜索或者找人问，翻阅FAQ可能会快速找到答案。</em> 信息检索，我的理解来说，实际上就是灵活运用搜索引擎中，方便快捷的搜到需要的信息，包括但不限于编程。 编程最重要的，就是 STFW(search the fucking web) 和 RTFM(read the fucking Manual...",
-    "descriptionEn": "# Information Retrieval ## Introduction > When encountering a problem, remember the first thing is to **read the documentation**. Don't start by searching online or asking others directly. Reviewing...",
+    "description": "# 信息检索 ## 简介 本页介绍如何利用文档、搜索引擎和问题追踪系统查找可靠答案，并回到一手资料核对，适合编程与日常工作中的信息检索。 ## 前言 > 遇到问题时，第一步是**先查阅文档**：官方文档、FAQ 和报错信息往往能直接给出答案，不必立刻上网搜索或向他人提问。 本页讨论的信息检索，是在编程和日常工作中利用文档、搜索引擎、问题追踪系统快速定位可靠答案，并回到一手资料核对的习惯。...",
+    "descriptionEn": "# Information Retrieval ## Introduction A practical guide to finding reliable answers with documentation, search engines, and issue trackers, then checking them against primary sources. ## Search H...",
     "university": "",
     "path": "essential-tools/information-retrieval",
     "programmingLanguage": "",
@@ -1656,15 +1656,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": "When encountering a problem, remember the first thing is to read the documentation. Don't start by searching online or asking others directly. Reviewi..."
+    "summary": "本页介绍如何利用文档、搜索引擎和问题追踪系统查找可靠答案，并回到一手资料核对，适合编程与日常工作中的信息检索。",
+    "summaryEn": "A practical guide to finding reliable answers with documentation, search engines, and issue trackers, then checking them against primary sources."
   },
   {
     "id": "essential-tools-thesis",
     "title": "毕业论文",
     "titleEn": "Thesis Writing",
-    "description": "# 毕业论文 ## 为什么写这份教程 2022年，我本科毕业了。在开始动手写毕业论文的时候，我尴尬地发现，我对 Word 的掌握程度仅限于调节字体、保存导出这些傻瓜功能。曾想转战 Latex，但论文的段落格式要求调整起来还是用 Word 更为方便，经过一番痛苦缠斗之后，总算是有惊无险地完成了论文的写作和答辩。为了不让后来者重蹈覆辙，遂把相关资源整理成一份开箱即用的文档，供大家参考。 ## 如...",
-    "descriptionEn": "# Thesis Writing ## Why I Wrote This Tutorial In 2022, I graduated from my college. When I started writing my thesis, I embarrassingly realized that my command of Word was limited to basic functions...",
+    "description": "# 毕业论文 ## 简介 本页整理用 Word 撰写毕业论文的流程，包括确认格式要求、使用或制作模板、排版与提交前检查等步骤。 ## 为什么写这份教程 毕业论文的格式要求通常不只包括字体字号，还涉及各级标题样式、图表题注、参考文献、页码、页边距和学院统一模板。很多人在动笔后才发现这些约束，临近提交时再逐项返工，代价很高。LaTeX 适合科技写作，但如果学校要求提交 Word 模板或导师需要...",
+    "descriptionEn": "# Thesis Writing ## Description A practical guide to writing a graduation thesis in Microsoft Word, from confirming formatting requirements and using templates to final checks. ## Why This Guide Ex...",
     "university": "",
     "path": "essential-tools/thesis",
     "programmingLanguage": "",
@@ -1673,15 +1673,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "本页整理用 Word 撰写毕业论文的流程，包括确认格式要求、使用或制作模板、排版与提交前检查等步骤。",
+    "summaryEn": "A practical guide to writing a graduation thesis in Microsoft Word, from confirming formatting requirements and using templates to final checks."
   },
   {
     "id": "essential-tools-tools",
     "title": "实用工具箱",
     "titleEn": "Practical Toolbox",
-    "description": "# 实用工具箱 ## 下载工具 - [Sci-Hub](https://sci-hub.se/): Elbakyan 女神向你挥手，旨在打破知识壁垒的革命性网站。 - [Library Genesis](http://libgen.is/): 电子书下载网站。 - [Z-library](https://z-library.rs/): 电子书下载网站（在 [Tor](https://www.t...",
-    "descriptionEn": "# Practical Toolbox ## Download Tools - [Sci-Hub](https://sci-hub.se/): A revolutionary site aiming to break knowledge barriers, greeted by the goddess Elbakyan. - [Library Genesis](http://libgen.is...",
+    "description": "# 实用工具箱 ## 简介 第三方工具与参考资料导航，涵盖下载、设计、编程、学习、百科和交流平台等常用站点。 ## 下载工具 - [Sci-Hub](https://sci-hub.se/): 学术论文检索与获取站点，可用性与合规性因地区而异。 - [Library Genesis](http://libgen.is/): 电子书搜索与下载站点。 - [Z-library](https:/...",
+    "descriptionEn": "# Practical Toolbox ## Description A curated directory of third-party tools and reference sites for downloading, design, programming, learning, reference, and communication. ## Download Tools - [S...",
     "university": "",
     "path": "essential-tools/tools",
     "programmingLanguage": "",
@@ -1690,15 +1690,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "第三方工具与参考资料导航，涵盖下载、设计、编程、学习、百科和交流平台等常用站点。",
+    "summaryEn": "A curated directory of third-party tools and reference sites for downloading, design, programming, learning, reference, and communication."
   },
   {
     "id": "essential-tools-vpn",
     "title": "翻墙",
     "titleEn": "GFW",
-    "description": "# 翻墙 [此链接](https://wallesspku.space/)出现在这里纯属二进制 bit 的随意组合，与本人毫无关系。",
-    "descriptionEn": "# GFW [This link](https://wallesspku.space/) appears here purely as a random combination of binary bits and has nothing to do with me.",
+    "description": "# 翻墙 ## 简介 收录第三方外部服务入口的索引页，并说明可用性、访问条件与合规性需以服务方和当地规定为准。 ## 链接 [WallessPKU 登录页](https://wallesspku.space/) 本页仅收录一个第三方外部服务入口，本站不托管也不维护该服务。可用性、登录要求以及是否符合所在地规定，均以服务提供方页面和当地法律法规为准，使用前请自行核实。 *资料核对：202...",
+    "descriptionEn": "# GFW ## Description An index page linking to an external third-party login service, with notes on availability, access conditions, and compliance. ## Link [WallessPKU login page](https://wallessp...",
     "university": "",
     "path": "essential-tools/vpn",
     "programmingLanguage": "",
@@ -1707,15 +1707,15 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "收录第三方外部服务入口的索引页，并说明可用性、访问条件与合规性需以服务方和当地规定为准。",
+    "summaryEn": "An index page linking to an external third-party login service, with notes on availability, access conditions, and compliance."
   },
   {
     "id": "essential-tools-workflow",
     "title": "workflow",
     "titleEn": "workflow",
-    "description": "> Contributed by [@HardwayLinka](https://github.com/HardwayLinka) 计算机领域的知识覆盖面很广并且更新速度很快，因此保持终身学习的习惯很重要。但在日常开发和学习的过程中，我们获取知识的来源相对复杂且细碎。有成百上千页的文档手册，也有寥寥数语的博客，甚至闲暇时手机上划过的某则新闻和公众号都有可能包含我们感兴趣的知识。因此，如何利用现有...",
-    "descriptionEn": "> Contributed by [@HardwayLinka](https://github.com/HardwayLinka) The field of computer science is vast and rapidly evolving, making lifelong learning crucial. However, our sources of knowledge in da...",
+    "description": "> Contributed by [@HardwayLinka](https://github.com/HardwayLinka) ## 简介 一套围绕信息源质量、Obsidian 双向链接、PDF 与视频标注、RSS 收集和 Anki 间隔重复的学习工作流。 ## 概述 计算机领域知识面广、更新快，持续学习是长期需求；但日常接触的资料往往零散，文档手册、短博客、课程视频和资讯中都有值得保...",
+    "descriptionEn": "> Contributed by [@HardwayLinka](https://github.com/HardwayLinka) ## Description A personal knowledge workflow built on source quality, bidirectional notes in Obsidian, PDF and video annotations, RS...",
     "university": "",
     "path": "essential-tools/workflow",
     "programmingLanguage": "",
@@ -1724,8 +1724,8 @@
     "category": "essential-tools",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "",
-    "summaryEn": ""
+    "summary": "一套围绕信息源质量、Obsidian 双向链接、PDF 与视频标注、RSS 收集和 Anki 间隔重复的学习工作流。",
+    "summaryEn": "A personal knowledge workflow built on source quality, bidirectional notes in Obsidian, PDF and video annotations, RSS capture, and Anki review."
   },
   {
     "id": "large-language-models-Berkeley-LLM-Agents",

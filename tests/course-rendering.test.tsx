@@ -150,6 +150,25 @@ test('final course rendering preserves anchors on removed titles and sanitizes t
   assert.equal(elements(article, 'h2')[0].properties.id, 'user-content-resources')
 })
 
+test('both Docker articles distinguish the writable layer from anonymous volumes', async t => {
+  const coursePath = 'essential-tools/Docker'
+  for (const [locale, layer, volume, durable] of [
+    ['zh', /删除容器.*可写层.*消失/, /docker rm.*默认保留.*匿名卷/, /持久化.*具名卷或绑定挂载/],
+    ['en', /files in the container.s writable layer disappear.*container is removed/, /docker rm.*keeps anonymous volumes by default/, /persistent data.*named volume or bind mount/],
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const checkpoint = elements(document, 'li').map(textContent).find(item =>
+        locale === 'zh' ? item.includes('具名卷') : item.includes('named volume'))
+      assert.ok(checkpoint)
+      assert.match(checkpoint, layer)
+      assert.match(checkpoint, volume)
+      assert.match(checkpoint, durable)
+    })
+  }
+})
+
 test('both Scoop tutorials retain all commands, headings and syntax highlighting after sanitization', async () => {
   for (const locale of ['en', 'zh']) {
     const markdown = await readFile(`course-content/${locale}/essential-tools/Scoop.md`, 'utf8')
@@ -162,6 +181,71 @@ test('both Scoop tutorials retain all commands, headings and syntax highlighting
     for (const block of blocks) {
       assert.deepEqual(elements(block, 'code')[0].properties.className, ['hljs', 'language-powershell'])
     }
+  }
+})
+
+test('the Chinese Scoop tutorial uses the installer parameter in its prose and code', async () => {
+  const coursePath = 'essential-tools/Scoop'
+  const { content } = await getCourseContent(coursePath.split('/'), 'zh')
+  const document = parser.parse(await markdownToHTML(content, { locale: 'zh', coursePath }, { removeFirstHeading: true }))
+  assert.doesNotMatch(textContent(document), /--ScoopDir\b/)
+  assert.ok(elements(document, 'blockquote').some(quote => elements(quote, 'code').some(code => textContent(code) === '-ScoopDir')))
+  const install = elements(document, 'pre').map(textContent).find(block => block.includes('install.ps1'))
+  assert.match(install ?? '', /# 执行安装，-ScoopDir 指定 Scoop 安装路径\n\.\\install\.ps1 -ScoopDir 'C:\\Scoop'/)
+})
+
+test('both Scoop tutorials tell readers without Git to install it before adding the versions bucket', async t => {
+  const coursePath = 'essential-tools/Scoop'
+  for (const [locale, prerequisite] of [
+    ['zh', /如果尚未安装 Git.*先运行 scoop install git/],
+    ['en', /If Git is not installed.*run scoop install git first/],
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const blocks = document.children.filter((node): node is Element => node.type === 'element')
+      const example = blocks.findIndex(node => node.tagName === 'pre' && textContent(node).includes('scoop bucket add versions'))
+      assert.ok(example > 0)
+      assert.equal(textContent(blocks[example]).trim(), 'scoop bucket add versions\nscoop install python27')
+      const preceding = blocks[example - 1]
+      assert.equal(preceding.tagName, 'p')
+      assert.match(textContent(preceding), prerequisite)
+      assert.ok(elements(preceding, 'code').some(code => textContent(code) === 'scoop install git'))
+    })
+  }
+})
+
+test('both workflow articles link to the official Cubox free-plan limits', async t => {
+  const coursePath = 'essential-tools/workflow'
+  for (const [locale, pricing] of [['zh', 'https://cubox.pro/pricing/'], ['en', 'https://cubox.cc/pricing/']] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const paragraph = elements(document, 'p').find(node => textContent(node).includes('Cubox'))
+      assert.ok(paragraph)
+      assert.doesNotMatch(textContent(paragraph), /\b100\b/)
+      assert.ok(elements(paragraph, 'a').some(link => link.properties.href === pricing), pricing)
+    })
+  }
+})
+
+test('both tools articles keep the HelloGitHub link and explain how to choose a project', async t => {
+  const coursePath = 'essential-tools/tools'
+  const upstreamDescriptions = {
+    zh: '分享 GitHub 上有趣、入门级的开源项目。',
+    en: 'Shares interesting and beginner-friendly open-source projects on GitHub.',
+  }
+  for (const locale of ['zh', 'en'] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const item = elements(document, 'li').find(node => elements(node, 'a').some(link =>
+        textContent(link) === 'HelloGitHub' && link.properties.href === 'https://hellogithub.com/'))
+      assert.ok(item)
+      const description = textContent(item)
+      assert.ok(!description.includes(upstreamDescriptions[locale]), description)
+      assert.match(description, locale === 'zh' ? /README.*运行.*示例/ : /README.*run.*example/)
+    })
   }
 })
 
