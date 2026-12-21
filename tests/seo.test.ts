@@ -2189,3 +2189,17 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(completion, /Canvas/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review web.lab pairs 2026 events with their dates (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/mitweb')
+    const schedule = course.content.split('\n\n').find(paragraph => paragraph.includes('Milestone 0') && paragraph.includes('Milestone 3')) || ''
+    const events = locale === 'en'
+      ? [/semifinalists are announced by 20:00 on January 28/i, /judging on January 29/, /awards ceremony.*18:00–20:30 on January 29/, /semifinalist luncheon.*January 30/]
+      : [/1 月 28 日.*20:00 前公布.*半决赛/, /1 月 29 日.*现场演示评审/, /1 月 29 日[^。]*18:00–20:30.*颁奖/, /1 月 30 日.*半决赛队伍午餐会/]
+    for (const event of events) assert.match(schedule, event)
+    assert.doesNotMatch(schedule, locale === 'en'
+      ? /ceremony[^.]*January 30/
+      : /1 月 30 日[^。]*颁奖|1 月 29 日[^。]*公布[^。]*半决赛/)
+  })
+}
