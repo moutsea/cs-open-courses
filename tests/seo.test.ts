@@ -1013,6 +1013,11 @@ checkReviewedCourseSections('computer-networks/CS144', [
     [/<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>/], [/tcp_echo/]]
 ])
 
+checkReviewedCourseSections('database-systems/CS186', [
+  ['Project 2', [/split nodes on insertion/i, /remove only the key and its record ID/i, /without rebalancing/i, /Empty leaves may remain/],
+    [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]]
+])
+
 for (const locale of ['en', 'zh'] as const) {
   test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
     const { course } = await loadCourse(locale, 'database-systems/15445')
