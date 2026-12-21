@@ -149,6 +149,20 @@ Generated SEO routes and 296 course revisions
 - 正文提交后运行 `npm run data:generate`。构建再次生成，结果一致。296 条修订中仅六个双语正文条目的哈希与时间更新，均与正文和提交记录匹配。148 条搜索索引与分类路由文件逐字节未变。
 - 复核原验收范围内全部 24 个详情页的构建 HTML，核对 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理及站点地图 `lastmod`。六个返工页面均渲染了更新后的指引，前两轮修正仍可见。公开产物未检出内部核验记录。
 
+## 第四轮评审返工（2026-12-21）
+
+本轮从评审版本 `e22dd60432acdcbfcdd9e26f196b52a029c0f6f6` 开始，沿用 PR #11。完整复审仍从 `5852ac343ad65b4770442e432fa8a147c4858d91` 起算，涵盖原卡 12 对双语页。本轮仅修正 CS188 两份 Markdown 并补对应回归。
+
+| 条目 | 根因、修正与依据 | 提交 | 修前失败 → 修后通过 |
+| --- | --- | --- | --- |
+| CS188 先修 | 速览与 Course JSON-LD 共用 `loadCourse` 提取的先修字段。按[课程政策的 Prerequisites](https://inst.eecs.berkeley.edu/~cs188/fa26/policies/#prerequisites)补全两组替代路径。三门 CS 课程都修过属于推荐背景，另在正文说明。双语渲染测试检查速览与 `coursePrerequisites` 一致。 | `5480cb1` | 2 → 2 |
+| CS188 课程日历 | 原活动日历没有 Slides 入口。将材料段和资源区的链接都指向[官网课程日历](https://inst.eecs.berkeley.edu/~cs188/fa26/#course-calendar)。核对了该页面锚点和 26 个 Slides 入口。双语渲染测试检查两个链接及旧链接移除。 | `e3c8873` | 2 → 2 |
+| CS188 Project 1 | 原检查把所有算法都纳入最优性验收。按[项目说明](https://inst.eecs.berkeley.edu/~cs188/fa26/projects/proj1/)区分 DFS 的合法到达与路径代价、等步代价下 BFS 的最少步数、非负代价下 UCS 的最低总代价及一致启发式下 A* 图搜索的最优性。Q8 允许合法的次优路线。保留本地评测和扩展节点检查。使用官方起始包中的 `mediumMaze.lay` 与 `getSuccessors` 默认顺序复算，DFS 为 130 步，BFS 为 68 步。 | `ab34df0` | 2 → 2 |
+
+- 三组双语回归在修前各失败 2 项，在对应修复后各通过 2 项。串行全量检查通过。`npm run test:seo` 220/220，`npm run test:ui` 30/30，`./node_modules/.bin/tsc --noEmit` 和 `npm run lint` 均退出 0。`NEXT_TELEMETRY_DISABLED=1 npm run build` 编译成功并生成 445/445 页，仍有既有的 Next.js `middleware` 弃用提示。
+- 正文提交后运行 `npm run data:generate`，构建时再次生成。296 条修订中仅 CS188 双语条目的哈希和时间更新，分别与正文 SHA-256 及最近一次正文提交时间 `2026-12-21T03:21:46.000Z` 一致。148 条搜索索引中仅 CS188 的 `description` 和 `descriptionEn` 正文摘录更新，英文摘录仍按已有长度规则截取。完整双语课程摘要未变，与详情页 SEO 描述一致。`catalog-routes.json` 逐字节不变。
+- 复核原范围 24 个静态详情页的 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理和站点地图 `lastmod`。在两版 CS188 构建页核对速览与 `coursePrerequisites`、两处日历链接及 Project 1 判据。前三轮的修正在构建页保留。直接调用两种语言的目录 API 处理函数，均返回 200 和 148 条课程并覆盖原 12 个路径，CS188 搜索返回 200 且摘要与目录一致。公开产物中未检出内部核验记录。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
