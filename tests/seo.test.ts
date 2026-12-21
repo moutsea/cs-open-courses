@@ -228,6 +228,23 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`COS126 ${locale} renders public downloads and enrollment boundaries`, async () => {
+    const coursePath = 'programming-introduction/java/COS126'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    assert.equal(contentLocale, locale)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const overview = html.match(/<p>(?:Access checked|2026-12-21 核对访问条件)[^<]*(?:<a [^>]+>[^<]+<\/a>[^<]*)*<\/p>/)?.[0] ?? ''
+    const access = html.match(/<h2[^>]*>(?:Access|开放情况)<\/h2>\s*(<p>[^\n]+<\/p>)/)?.[1] ?? ''
+    for (const [section, paragraph] of [['overview', overview], ['access', access]]) {
+      assert.match(paragraph, locale === 'zh' ? /作业包、试卷和答案可公开下载/ : /assignment packages, exams, and solutions are publicly downloadable/, section)
+      assert.match(paragraph, locale === 'zh' ? /提交作业与查看成绩需要选课身份/ : /submission and grade access require enrollment/, section)
+      assert.match(paragraph, locale === 'zh' ? /两门 Coursera 课程均不发放证书/ : /Neither Coursera course offers a certificate/, section)
+      assert.match(paragraph, locale === 'zh' ? /CUbits 是另一条证书途径/ : /CUbits is a separate certificate option/, section)
+    }
+  })
+}
+
 test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {
   const en = await loadCourse('en', 'machine-learning/CS189')
   const seo = getCourseSeo(en.course, 'en', en.facts)
