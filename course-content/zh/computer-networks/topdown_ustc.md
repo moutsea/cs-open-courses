@@ -73,7 +73,7 @@ B 站简介说明：上课用的小版 PDF 通过夸克网盘分享 2020 年与 
 
 ### 自拟抓包练习
 
-- **步骤：** 使用 `tcpdump -i any -w capture.pcap` 或 Wireshark 抓取一次 DNS 解析和随后的 HTTP 请求；打开抓包，标注以太网、IP、UDP/TCP 与应用层字段，并把观察到的 TCP 握手与挥手同第 3 章对照。
+- **步骤：** 使用 `tcpdump -i any -w capture.pcap` 或 Wireshark 抓取一次 DNS 解析和随后的 HTTP 请求；打开抓包，按实际的链路层头标注（Linux `any` 接口对应 SLL 或 SLL2），再标注 IP、UDP/TCP 与应用层字段，并把观察到的 TCP 握手与挥手同第 3 章对照。
 - **检查：** 每个标注字段都应与抓包字节一致，TCP 标志与序号应符合教材状态机；交付物还包括对一次重传或重复 ACK 的书面解释。
 - **易错点：** HTTPS 内容经过加密，应选择 HTTP 站点或改从 TLS 结构角度分析；VPN 与代理会改变可见端点；链路繁忙时应在抓包前设置过滤器。
 

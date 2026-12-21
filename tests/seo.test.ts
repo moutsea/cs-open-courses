@@ -963,7 +963,7 @@ function checkReviewedCourseSections(
         const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
         const headingPattern = heading.startsWith('Week ') && locale === 'zh'
           ? new RegExp(`^第 ${heading.slice(5)} 周[：:]`)
-          : heading === 'Checkpoint 3' ? /^Checkpoints? 2 (?:and|与) 3[：:]/ : new RegExp(`^${heading}[：:]`)
+          : heading === 'Checkpoint 3' ? /^Checkpoints? 2 (?:and|与) 3[：:]/ : new RegExp(`^${heading}(?:[：:]|</h3>)`)
         const section = html.split(/<h[23][^>]*>/).find(part => headingPattern.test(part))
         assert.ok(section, `missing section: ${heading}`)
         for (const pattern of patterns) assert.match(section, pattern)
@@ -1023,6 +1023,11 @@ checkReviewedCourseSections('database-systems/15445', [
     /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /each <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> file/, /<code>EXPLAIN<\/code>/],
     [/在构建目录中/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
       /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /逐个运行 <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> 文件/, /<code>EXPLAIN<\/code>/], [/GTest/i]]
+])
+
+checkReviewedCourseSections('computer-networks/topdown_ustc', [
+  ['(?:Self-designed packet capture exercise|自拟抓包练习)', [/label the actual link-layer header/, /SLL or SLL2 for Linux <code>any<\/code>/],
+    [/按实际的链路层头标注/, /Linux <code>any<\/code> 接口对应 SLL 或 SLL2/], [/label the Ethernet,|标注以太网、/]]
 ])
 
 for (const locale of ['en', 'zh'] as const) {

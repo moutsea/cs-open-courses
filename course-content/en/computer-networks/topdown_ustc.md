@@ -73,7 +73,7 @@ The public course page and Bilibili description do not include official programm
 
 ### Self-designed packet capture exercise
 
-- **Steps:** Use `tcpdump -i any -w capture.pcap` or Wireshark to capture a DNS lookup followed by an HTTP request. Open the capture and label the Ethernet, IP, UDP/TCP, and application fields; compare the observed TCP handshake and teardown with Chapter 3.
+- **Steps:** Use `tcpdump -i any -w capture.pcap` or Wireshark to capture a DNS lookup followed by an HTTP request. Open the capture and label the actual link-layer header (SLL or SLL2 for Linux `any`), then label the IP, UDP/TCP, and application fields. Compare the observed TCP handshake and teardown with Chapter 3.
 - **Check:** Every labeled field should match the packet bytes in the capture, and the TCP flags and sequence numbers should correspond to the textbook state machine. A written explanation of one retransmission or duplicate ACK is the deliverable.
 - **Pitfalls:** HTTPS traffic is encrypted, so choose an HTTP endpoint or use the textbook's protocol structure for TLS; VPNs and proxies replace the visible endpoints; filters must be applied before capture when the link is busy.
 
