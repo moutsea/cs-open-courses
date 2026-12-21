@@ -2197,6 +2197,28 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS110 Winter 2020 Lab 4 covers the four official problem groups (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 4,|实验 4（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, locale === 'zh'
+      ? /复习作业 3.*比较线程与进程.*互斥锁.*多线程快速排序/
+      : /review Assignment 3.*compare threads and processes.*mutexes.*multithreaded quicksort/i)
+    assert.doesNotMatch(lab, /\bpipes?\b|\bsignal\b|\bhandlers?\b|管道|信号/i)
+  })
+
+  test(`CS110 Winter 2020 Lab 7 is a ThreadPool and proxy discussion (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 7,|实验 7（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, locale === 'zh'
+      ? /讨论两组问题.*线程池.*唤醒.*代理.*持久连接/
+      : /discuss two groups.*thread pool.*notifications.*proxy.*persistent connections/i)
+    assert.doesNotMatch(lab, /integrate|implement|concurrent client tests|接入|实现|并发客户端测试/i)
+  })
+
   test(`CS110 Winter 2020 Lab 3 covers the three official problems (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'computer-systems-basics/CS110')
     const lab = course.content.match(/^- \*\*(?:Lab 3,|实验 3（).*$/m)?.[0] ?? ''
