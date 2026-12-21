@@ -48,7 +48,7 @@ Fall 2026 includes three official projects developed for the course. Their publi
 
 ### Project B: Spam/Ham Classification
 
-- **Steps and output:** Build a binary classifier that distinguishes spam from ham emails, using the provided skeleton and features; evaluate accuracy and explain design choices in written responses. Output: trained classifier, accuracy report, and written analysis.
+- **Steps and output:** Use the provided skeleton and features to distinguish spam from ham emails. For this project, train only logistic regression models. Evaluate accuracy and explain design choices in written responses. Output: trained classifier, accuracy report, and written analysis.
 - **Check:** For self-study, run public tests locally and use cross-validation on the labeled training data. Inspect class balance and choose metrics beyond accuracy where appropriate. The official test-set accuracy is available only through Pensive.
 - **Separate submission:** Upload the `q8b` test predictions CSV to **Project B Test Set Predictions** on Pensive.
 - **Pitfalls:** Overfitting the training emails, leakage through text preprocessing, ignoring class imbalance, mis-exporting the notebook, and using prohibited LLM assistance outside allowed sections.

@@ -318,6 +318,11 @@ for (const locale of ['en', 'zh'] as const) {
     }
     assert.match(project, locale === 'zh' ? /本地[^\n]*交叉验证[^\n]*测试集准确率只能[^\n]*Pensive/ : /locally[^\n]*cross-validation[^\n]*test-set accuracy is available only through Pensive/)
   })
+  test(`Data 100 B trains only logistic regression (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-science/Data100')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project B[:：]/.test(section)) ?? ''
+    assert.match(project, locale === 'zh' ? /步骤与产出[^\n]*只允许训练逻辑回归/ : /Steps and output[^\n]*train only logistic regression/i)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
