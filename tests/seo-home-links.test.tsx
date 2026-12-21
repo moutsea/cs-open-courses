@@ -1019,7 +1019,7 @@ for (const locale of ['en', 'zh'] as const) {
       assert.match(week(section), new RegExp('Homework ' + assignment + '.*(?:October ' + day + '\\b|10 月 ' + day + ' 日)'))
       assert.doesNotMatch(week(section - 1), new RegExp('Homework ' + assignment + '\\b'))
     }
-    assert.match(week(5), /Cats.*(?:October 2|10 月 2 日)/s)
-    assert.match(week(7), /Ants.*(?:October 23|10 月 23 日)/s)
+    assert.match(week(5), /Cats[\s\S]*?(?:October 2\b|10 月 2 日)/)
+    assert.match(week(7), /Ants[\s\S]*?(?:October 23\b|10 月 23 日)/)
   })
 }
