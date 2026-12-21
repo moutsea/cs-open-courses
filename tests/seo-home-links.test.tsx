@@ -729,3 +729,21 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(output, locale === 'zh' ? /校外自学.*自查/ : /independent learners.*self-check/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R6 AUT1400 requires every official HW1–5 test to run (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'AUT1400'] }) }))
+    for (const [index, count] of [24, 15, 31, 21, 12].entries()) {
+      const n = index + 1
+      const assignment = courseSection(document, new RegExp('^(Homework|作业) ' + n + '[:：]'))
+      const week = courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+      const check = assignment.children[1]?.textContent ?? ''
+      const ranAndPassed = new RegExp(locale === 'zh' ? count + ' 个官方用例.*实际运行.*通过' : count + ' official tests.*actually run and pass', 'i')
+      assert.match(check, locale === 'zh' ? /本地测试副本.*src\/unit_test\.cpp.*取消注释/ : /local test copy.*uncomment.*src\/unit_test\.cpp/i)
+      assert.match(check, locale === 'zh' ? /重新编译.*退出码.*SUCCESS/ : /rebuild.*exit code.*SUCCESS/i)
+      assert.match(check, ranAndPassed)
+      assert.match(week.lastElementChild?.textContent ?? '', ranAndPassed)
+      if ([1, 3, 4].includes(n)) assert.match(check, /src\/main\.cpp.*\btrue\b.*\bfalse\b/)
+    }
+  })
+}
