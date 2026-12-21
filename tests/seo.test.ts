@@ -1425,6 +1425,25 @@ function checkReviewedCourseSections(
   }
 }
 
+checkReviewedCourseSections('database-systems/15799', [
+  ['Spring 2025 Project #1', [
+    /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
+    /DuckDB.*rewritten SQL.*optimizer disabled/,
+    /<code>foo\.sql<\/code>.*<code>foo\.txt<\/code>.*<code>foo_optimized\.txt<\/code>.*<code>foo_results\.csv<\/code>.*<code>foo_optimized\.sql<\/code>/,
+    /<code>reflection\.md<\/code>.*<code>make submit<\/code>.*<code>submission\.zip<\/code>/,
+    /CMU students.*Piazza.*non-CMU.*Gradescope.*<code>R7GNG2<\/code>.*current availability.*unverified/
+  ], [
+    /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
+    /DuckDB.*关闭自身优化器.*改写后的 SQL/,
+    /<code>foo\.sql<\/code>.*<code>foo\.txt<\/code>.*<code>foo_optimized\.txt<\/code>.*<code>foo_results\.csv<\/code>.*<code>foo_optimized\.sql<\/code>/,
+    /<code>reflection\.md<\/code>.*<code>make submit<\/code>.*<code>submission\.zip<\/code>/,
+    /校内.*Piazza.*校外.*Gradescope.*<code>R7GNG2<\/code>.*未核实.*可用/
+  ]],
+  ['Week 5', [/five.*output files/, /<code>reflection\.md<\/code>/], [/五类输出文件/, /<code>reflection\.md<\/code>/]],
+  ['(?:Self-designed practice|自拟练习)', [/archived Project #1 submission instructions/], [/Project #1 的归档提交说明/],
+    [/official projects, grading, and Piazza are limited|官方项目、评分与 Piazza 仅限/]]
+])
+
 checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
   ['Week 2', [/retransmitted <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/],
     [/重发 <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/]],
