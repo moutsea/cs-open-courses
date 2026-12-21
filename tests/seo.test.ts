@@ -928,6 +928,18 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('PKU Compilers checks precedence and boolean conversions in Lv3 and short-circuit evaluation in Lv6', async () => {
+  const coursePath = 'compilers/PKU-Compilers'
+  const { course } = await loadCourse('en', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'en', coursePath }, { removeFirstHeading: true })
+  const lv3 = html.split('\n').find(line => line.startsWith('<li><strong>Lv3')) || ''
+  const lv6 = html.split('\n').find(line => line.startsWith('<li><strong>Lv6')) || ''
+  assert.match(lv3, /Check:.*operator precedence and boolean conversion/)
+  assert.doesNotMatch(lv3, /short-circuit/)
+  assert.match(lv6, /short-circuit conditions/)
+  assert.match(lv6, /Check:.*side-effect ordering/)
+})
+
 for (const locale of ['en', 'zh'] as const) {
   test(`PKU Compilers checks shadowing only after introducing nested blocks in Lv5 (${locale})`, async () => {
     const coursePath = 'compilers/PKU-Compilers'
