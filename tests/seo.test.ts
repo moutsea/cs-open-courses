@@ -1274,3 +1274,46 @@ for (const locale of ['en', 'zh'] as const) {
     })
   }
 }
+
+const securityEditorialCases = [
+  ['Bitcoin-Cryptocurrency', /11 modules/, /11 个模块/, /Tamper-evident log:.*entire chain/, /防篡改日志：.*整条链/],
+  ['CS161', /CS61B, CS70, and CS61C/, /CS61B、CS70 与 CS61C/, /Configuration audit:.*Content-Security-Policy/, /配置审计：.*Content-Security-Policy/],
+  ['CSE365', /584 challenges/, /584 道 challenge/, /Permission audit:.*least-privilege/, /权限审计：.*最小权限/],
+  ['CSE466', /263 challenges/, /263 道 challenge/, /Sandbox audit:.*namespace/, /沙箱审计：.*命名空间/],
+  ['MIT6.1600', /23 lectures/, /23 讲/, /Certificate validation checklist:.*hostname/, /证书校验清单：.*主机名/],
+  ['MIT6.858', /Spring 2023/, /Spring 2023/, /Threat-model review:.*trust boundar/, /威胁模型复核：.*信任边界/],
+  ['SEEDLabs', /46 (?:listed labs|lab pages)/, /46 个实验页面/, /Configuration audit:.*observed/, /配置审计：.*实际值/],
+] as const
+
+for (const [slug, enFact, zhFact, enOutput, zhOutput] of securityEditorialCases) {
+  test(`${slug} renders a readable overview and preserves both study guides`, async () => {
+    const coursePath = `system-security/${slug}`
+    let englishOverview = ''
+    for (const [locale, fact, output] of [['en', enFact, enOutput], ['zh', zhFact, zhOutput]] as const) {
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>([\s\S]*?)(?=<h2)/)?.[1] || ''
+      assert.match(overview, fact, locale)
+      assert.match(overview, /2026-12-21/, locale)
+      assert.match(html, locale === 'en' ? /<h2>Projects and Practice<\/h2>/ : /<h2>项目与练习<\/h2>/)
+      assert.match(html.replace(/<[^>]+>/g, ''), output, locale)
+      if (locale === 'en') englishOverview = overview
+    }
+    assert.match(englishOverview, /<\/p>\s*<p>/, 'English overview groups related facts in separate paragraphs')
+  })
+}
+
+for (const [slug, checks] of [
+  ['Bitcoin-Cryptocurrency', [/Tamper-evident log:.*earlier record.*entire chain/, /Custody threat model:.*owner.*backup.*recovery path/, /Consensus assumption audit:.*failure mode.*safety and liveness/]],
+  ['CSE466', [/Hardening checklist:.*command output/, /Sandbox audit:.*namespace.*capabilities.*filesystem access/, /Kernel configuration review:.*enabled, disabled, or not applicable/, /Race fix verification:.*existing regression results.*verification report/]],
+] as const) {
+  test(`${slug} renders the revised English practice briefs with their evidence requirements`, async () => {
+    const coursePath = `system-security/${slug}`
+    const { content, contentLocale } = await loadCourse('en', coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const practice = html.match(/<h3>Self-designed defensive exercises<\/h3>\s*<ul>([\s\S]*?)<\/ul>/)?.[1] || ''
+    assert.doesNotMatch(practice, /\b(?:Steps|Check|Pitfall):/)
+    const visiblePractice = practice.replace(/<[^>]+>/g, '')
+    for (const check of checks) assert.match(visiblePractice, check)
+  })
+}

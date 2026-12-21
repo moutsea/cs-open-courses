@@ -12,7 +12,11 @@ MIT 6.858 / 6.5660 builds secure systems through research papers and zoobar labs
 
 ### Overview
 
-Checked on 2026-12-21. MIT 6.858 moved to the 6.5660 number in 2023. This guide follows the Spring 2023 offering. Lectures examine threat models, attacks on real systems, and defenses through recent research papers. Five labs use the zoobar web application: Lab 1 Buffer overflows, Lab 2 Privilege separation and server-side sandboxing, Lab 3 Symbolic execution, Lab 4 Browser security, and Lab 5 HTTPS and WebAuthn (ACME and WebAuthn). Spring 2023 grading is 55% labs, 35% two quizzes, and 10% participation and reading questions. There is no textbook; readings are papers such as SUNDR, OKWS, EXE, and iOS/Android security. The Spring 2022 archive differs: its Lab 5 was a secure file system (SecFS) final lab built from the SUNDR paper, with an alternative final project option, and past final projects are listed there. Slides, lecture notes, readings, and 2023 video links are public; Piazza, Gradescope, and in-person quizzes are restricted to MIT participants.
+The study plan uses MIT's Spring 2023 materials, published under course number 6.5660 after the change from 6.858 in 2023. The public slides, lecture notes, and research papers support a study of threat models and defenses in real systems. Readings include SUNDR, OKWS, EXE, and papers on iOS and Android security. There is no textbook.
+
+Spring 2023 uses zoobar to connect the papers to five labs. They are Lab 1 Buffer overflows, Lab 2 Privilege separation and server-side sandboxing, Lab 3 Symbolic execution, Lab 4 Browser security, and Lab 5 HTTPS and WebAuthn (including ACME). The earlier Spring 2022 archive has a different Lab 5, a secure file system (SecFS) based on SUNDR. That archive also documents the final project option and lists past projects.
+
+Labs carry 55% of the 2023 grade, two quizzes carry 35%, and participation and reading questions account for 10%. The calendar links to Panopto, where the first recording redirected an anonymous viewer to sign-in. Piazza, Gradescope, and in-person quizzes are for MIT participants. Course materials checked on 2026-12-21.
 
 ## Study Plan
 
@@ -84,8 +88,8 @@ The 2022 archive offers a secure file system project as Lab 5 or as an alternati
 
 ### Self-designed defensive exercises
 
-- **Mitigation report:** Steps: pair each zoobar lab with a written list of the vulnerability class, the defense implemented, and a test that fails when the defense is removed. Check: every claim maps to a concrete test or configuration. Pitfall: describing a fix without demonstrating the blocked failure mode.
-- **Threat-model review:** Revisit the Week 1 threat model after reading the five lab handouts and update its assumptions. Map each topic to a trust boundary or security property. Pitfall: carrying forward assumptions after the system design changes.
+- **Threat-model review:** Update the Week 1 model to account for the architecture described in the five lab handouts. Link each topic to the trust boundary or security property it affects, and call out assumptions the revised system no longer supports.
+- **Mitigation report:** For each zoobar lab, connect a vulnerability class to its defensive control and the evidence that the control works. Cite a concrete test or configuration and describe the behavior the test is meant to reject when the control is present.
 
 ## Resources
 

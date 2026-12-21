@@ -12,7 +12,11 @@ Syracuse's SEED Labs provides more than 40 hands-on security labs with Ubuntu 20
 
 ### Overview
 
-Checked on 2026-12-21. The SEED project at Syracuse University has developed hands-on cybersecurity labs since 2002 with $1.3 million in NSF funding; its site currently reports use by 1,180 institutes worldwide. SEED Labs 2.0 is the current release, built around a 64-bit Ubuntu 20.04 virtual machine, with containers simplifying setup for many labs; Apple Silicon users are directed to an Ubuntu 22.04 VMware Fusion setup while ARM porting continues. The site lists 40+ labs across seven topics: Software Security (9), Networking (17, including 5 DNS labs), Web (5), System (2), Cryptography (8), Blockchain (3), and Mobile (2), for 46 listed labs. A few labs are marked beta or require the older Ubuntu 12.04 VM. The third edition of *Computer & Internet Security: A Hands-on Approach* (May 2022) is published in three volumes; the site links lab guides, sample chapters, and four Udemy lecture courses totaling about 50 hours that cover 35 labs and 25 chapters. Lab setup files and source are maintained in the public seed-labs GitHub organization.
+Choose the SEED environment before downloading a lab. SEED Labs 2.0 uses a 64-bit Ubuntu 20.04 VM, and many labs use containers to simplify setup. The Apple Silicon instructions use Ubuntu 22.04 with VMware Fusion while the ARM port continues. Some labs are marked beta or still require the old Ubuntu 12.04 VM.
+
+The catalog advertises 40+ labs. Counting individual entries yields 46 lab pages grouped as Software Security (9), Networking (17, including 5 DNS labs), Web (5), System (2), Cryptography (8), Blockchain (3), and Mobile (2). The public seed-labs GitHub organization maintains setup files and source. The project began at Syracuse University in 2002 with $1.3 million in NSF support and reports adoption by 1,180 institutes.
+
+Lab guides and textbook sample chapters are available from the site. The May 2022 third edition of *Computer & Internet Security: A Hands-on Approach* spans three volumes. Four Udemy courses provide about 50 hours of lectures covering 35 labs and 25 chapters. Course materials checked on 2026-12-21.
 
 ## Study Plan
 
@@ -78,8 +82,8 @@ The project publishes 46 lab pages across seven categories: Software Security (9
 
 ### Self-designed defensive exercises
 
-- **Fix verification report:** Select a documented fix from a Web or software lab and verify the patched sample with targeted regression tests for expected behavior. Record the fix, the behavior covered, and the result. Pitfall: a fix that breaks legitimate application behavior.
-- **Configuration audit:** Steps: review kernel, service, and certificate settings touched by Weeks 5-7 and record them in a checklist. Check: every item lists the expected value, observed value, and rationale. Pitfall: applying host changes outside an isolated VM.
+- **Configuration audit:** Collect expected and observed values for the kernel, service, and certificate settings from Weeks 5–7. Explain each difference in a checklist. Make any changes within an isolated VM.
+- **Fix verification report:** Start with a documented Web or software lab fix. Use targeted behavior tests on the patched sample and report the fix, coverage, and results, including whether legitimate application behavior still works.
 
 ## Course Resources
 

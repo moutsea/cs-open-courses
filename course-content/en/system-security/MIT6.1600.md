@@ -12,7 +12,11 @@ MIT 6.1600 teaches computer security foundations across authentication, transpor
 
 ### Overview
 
-Checked on 2026-12-21. MIT 6.1600 (Foundations of Computer Security, Fall 2026, taught by Srini Devadas) organizes the field into five layers: authentication, transport security, platform security, software security, and human/end-user security. The 2026 calendar lists 23 lectures and six Python 3 labs: Lab 0 Password cracking, Lab 1 Merkle trees, Lab 2 Bad randomness, Lab 3 Performance and side channels, Lab 4 Isolation, and Lab 5 Fuzzing. The course information handout lists 6.1200, 6.1210 (with Python 3), and 6.1800 as prerequisites and weights grades as 40% labs plus three closed-book quizzes totaling 60%. There is no required textbook; lecture notes, readings, slides, and Panopto recordings are linked from the calendar. Lab starters live in the public mit-pdos/6.1600-labs GitHub repository, while code and written answers are submitted through Gradescope. Fall 2023 and Fall 2022 archives remain available.
+The Fall 2026 calendar is the starting point for independent study. It links 23 lectures, notes, readings, slides, and Panopto entries, and the mit-pdos/6.1600-labs repository offers public starters. The first Panopto entry redirected an anonymous viewer to sign-in. Fall 2023 and Fall 2022 have separate calendar archives. Course materials checked on 2026-12-21.
+
+Srini Devadas teaches the course in five layers, from authentication and transport security through platform and software security to human and end-user security. The six Python 3 labs are Lab 0 Password cracking, Lab 1 Merkle trees, Lab 2 Bad randomness, Lab 3 Performance and side channels, Lab 4 Isolation, and Lab 5 Fuzzing.
+
+The course information handout lists 6.1200, 6.1210 (with Python 3), and 6.1800. Labs are worth 40% and three closed-book quizzes are worth a combined 60%. The calendar supplies readings without a required textbook. Enrolled students hand in lab work through Gradescope according to the requirements in each handout.
 
 ## Study Plan
 
@@ -81,8 +85,8 @@ Six Python 3 labs are published through the public mit-pdos/6.1600-labs reposito
 
 ### Self-designed defensive exercises
 
-- **Patch verification report:** Review existing regression tests for a known fix in a sample codec. Record whether the patched version passes those tests and still processes valid input correctly.
-- **Certificate validation checklist:** Steps: test a local server certificate for hostname, validity dates, and chain construction. Check: each failure mode has a rejecting test. Pitfall: disabling validation checks to make a test pass.
+- **Certificate validation checklist:** Record the expected rejection for a wrong hostname, dates outside the validity period, and an invalid certificate chain. Give each row a local rejecting test and leave validation enabled throughout.
+- **Patch verification report:** Start with the existing regression tests for a known fix in a sample codec. Include evidence for both the fixed behavior and successful processing of valid input.
 
 ## Course Resources
 

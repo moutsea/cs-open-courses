@@ -11,7 +11,9 @@ Princeton's Bitcoin course explains cryptocurrency as a technical system through
 
 ### Overview
 
-Checked on 2026-12-21. Arvind Narayanan's Princeton course explains how Bitcoin and other cryptocurrencies work at a technical level rather than as an investment topic. The Coursera page lists 11 modules, from cryptographic primitives and decentralization to transactions and scripts, mining, anonymity, regulation, alternative mining puzzles, altcoins, and blockchain applications. All course features are available for free, and the course does not award a certificate upon completion. The textbook, *Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction*, is sold in print and ebook, while the official book site publishes a free pre-publication draft PDF. Owning or buying cryptocurrency is not required for the coursework.
+The Princeton course taught by Arvind Narayanan is available on Coursera. All course features are available for free, and Coursera does not award a certificate. The official site for *Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction* provides a free draft PDF alongside links to the print and ebook editions. The coursework requires no cryptocurrency purchase or holdings.
+
+The 11 modules explain the technical choices behind Bitcoin and other cryptocurrencies. Cryptographic primitives and decentralized consensus set up the treatment of transactions, scripts, and mining. The later material considers anonymity, regulation, alternative mining puzzles, altcoins, and applications of blockchains. Course materials checked on 2026-12-21.
 
 ## Study Plan
 
@@ -73,9 +75,9 @@ Coursera lists three programming assignments, one each in Modules 1, 4, and 7, e
 
 ### Self-designed defensive exercises
 
-- **Tamper-evident log:** Steps: implement a hash chain over simple records and an append-only update routine. Check: modifying any earlier record makes verification fail. Pitfall: checking only the latest hash instead of the entire chain.
-- **Custody threat model:** Steps: list keys, devices, backups, and custodial providers for a hypothetical wallet. Check: every asset has an owner, backup, and recovery path. Pitfall: treating wallet software as the only trust boundary.
-- **Consensus assumption audit:** Steps: state liveness and safety assumptions for a proof-of-work chain. Check: each assumption maps to a concrete failure mode. Pitfall: mixing technical security with price speculation.
+- **Custody threat model:** Begin with a recovery scenario for a hypothetical wallet. The inventory should give each key, device, backup, and third-party custody dependency an owner, a backup, and a recovery path. Draw a boundary around what each party controls.
+- **Tamper-evident log:** Build a small append-only record log with hash links. Preserve a verification run that rejects a change to an earlier record by checking the entire chain.
+- **Consensus assumption audit:** Use a table to connect each failure mode to the proof-of-work assumptions it breaks and the implications for safety and liveness. A common pitfall is treating price forecasts as evidence about protocol behavior.
 
 ## Topics
 
