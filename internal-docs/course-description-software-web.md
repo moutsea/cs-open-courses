@@ -103,3 +103,25 @@ Generated SEO routes and 296 course revisions
 - 与基线比较：`src/data/generated/catalog-routes.json` 无 diff；`course-search-index.json` 仅本卡 7 个路径条目更新；`course-revisions.json` 仅本卡 14 个文件键变化，`lastModified` 均为 `2026-12-21T18:01:51.000Z`（对应正文提交 `128268d` 的 `2026-12-22T02:01:51+08:00`），哈希与文件内容一致。
 - 内部文档 `internal-docs/course-description-software-web.md` 未进入 `public/`、`course-content/`、`.next/server/` 与 `.next/static/`；仓库无 `/api/docs` 路由，服务实测返回 404。
 - 本卡 14 个公开正文、课程指南、摘要与 SEO 描述扫描英文第一人称（`I/me/my/we/us/our`）与中文 `我/咱/笔者/本人/亲测` 均为 0 命中；`IAP`、`iOS`、URL 与代码标识符已按词边界排除。
+
+## 首次评审返工验证
+
+2026-12-22（本地时间）。首次评审 HEAD 为 `fc4409ca5c7cb813c8feb1afc4203c69e80c909b`。复审仍以 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 为基线，覆盖原卡全部 20 个文件与 7 门双语课程。
+
+| 提交 | 双语修正 | 回归断言 |
+| --- | --- | --- |
+| `e35336f` | Star Battle 迭代 0 每人四项，4 月 28 日检查时至少两项且当天完成其余，迭代 1 每人负责两个组件 | 对两种语言检查分工、日期和开工前提交要求 |
+| `dd3b187` | CS142 Project 3 补齐 DatePicker 和 `TableTemplate.fillIn` 两题，以及 10 分风格检查 | 对两种语言检查两个测试页面、独立操作要求和三个分值 |
+| `d10d4ef` | CS142 Project 8 写明功能满分需至少 12 故事点，`submission.txt` 须列选做故事、分数与演示视频链接 | 对两种语言检查故事点门槛、提交文件、计分和演示要求 |
+| `a5cc466` | Full Stack open 正文和摘要统一用 Part 0–14，区分 About 的 5–14 学分与 Part 0 的 5–15 学分考试说明，补齐 Part 6–14 分课指引 | 对两种语言检查正文、搜索摘要一致性、两个学分口径与九个分课链接 |
+| `0343f9f` | 正文提交后重新生成数据 | 与首次评审 HEAD 相比，仅有 Full Stack open 的两个搜索摘要字段和三门双语课程的 6 个修订记录改变。核对了文件哈希与 Git 提交时间，目录路由逐字节一致 |
+
+以同一份最终测试文件执行 `tsx --test --test-name-pattern='^C05 ' tests/seo.test.ts`。首次评审版本 0 通过、8 失败，返工版本 8 通过、0 失败。保留生成器原有的 200 字符正文预览，直接校验搜索实际使用的完整摘要字段与 Markdown 首段一致。
+
+在内容与派生数据提交 `0343f9f712a181fad9eb0a2c35c41cb41ce7aa68` 上串行运行以下检查，均退出 0。
+
+- `npm run test:seo` 398/398，`npm run test:ui` 30/30。
+- `node_modules/.bin/tsc --noEmit` 与 `npm run lint` 通过。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build` 生成 445/445 个静态页面。构建重跑数据生成后产物无新增差异，保留已有的 Next.js `middleware` 弃用提示。
+- Chromium 以 375px 触屏模拟访问本地生产服务。14/14 双语详情页和 4/4 分类页通过，14/14 详情页无横向溢出。核对了详情页标题、描述、规范网址、语言互链及 Course/WebPage JSON-LD。两种语言的课程 API 均返回原卡 7 门课程，14/14 次搜索命中，Full Stack open 双语共 18 个分课链接与源文一致。
+- `/api/docs` 与内部 Markdown 路径均返回 404，公开目录和生产产物未包含本核验记录。未改动原卡范围外的文件。
