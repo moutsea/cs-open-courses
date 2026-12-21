@@ -748,6 +748,210 @@ test('essential-tools Git distinguishes default and shallow clones in the articl
   assert.doesNotMatch(entry.description, /每次克隆都包含完整历史/)
 })
 
+const networkCoursePaths = [
+  'computer-networks/CS144', 'computer-networks/CS168', 'computer-networks/topdown', 'computer-networks/topdown_ustc',
+  'parallel-distributed-systems/CS149', 'parallel-distributed-systems/MIT6.824',
+  'database-systems/15445', 'database-systems/15799', 'database-systems/CS122', 'database-systems/CS186', 'database-systems/CS346'
+] as const
+
+const networkGuidePaths = [
+  'parallel-distributed-systems/MIT6.824', 'computer-networks/CS144', 'database-systems/15445',
+  'database-systems/CS186', 'parallel-distributed-systems/CS149', 'computer-networks/topdown', 'computer-networks/topdown_ustc'
+] as const
+
+function scanNetworkTextForWording(markdown: string): { body: string; oldNarration: RegExp[] } {
+  const oldNarration = [
+    /I took the version/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i, /I graduated/i,
+    /my college/i, /my laptop/i, /why I wrote/i, /nothing to do with me/i,
+    /我的理解/, /我推荐/, /我选择/, /我的笔记本/, /我的学院/, /我当时/, /本人不承担/, /与本人毫无关系/,
+    /公众号/, /加微信/, /微信号/, /WeChat ID/i, /liangtangjhz/i
+  ]
+  const body = markdown
+    .replace(/^# .*$/m, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]*`/g, '')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/I\/O/g, '')
+  return { body, oldNarration }
+}
+
+test('network, distributed and database rewrites keep complete metadata, weekly plans, clean wording and derived indexes', async () => {
+  const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const searchIndex = await buildSearchIndex()
+  const assertClean = (value: string, label: string) => {
+    const { body, oldNarration } = scanNetworkTextForWording(value)
+    assert.doesNotMatch(body, englishFirstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(body, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldNarration) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    for (const coursePath of networkCoursePaths) {
+      const label = `${locale}/${coursePath}`
+      const { course, facts } = await loadCourse(locale, coursePath)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: SEO description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: SEO description must end with punctuation`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: SEO description truncated`)
+      assertClean(seo.description, `${label}: SEO description`)
+
+      const summary = (locale === 'zh' ? course.summary : course.summaryEn) || ''
+      assert.ok(summary && [...summary].length <= 150, `${label}: complete summary`)
+      assert.match(summary, /[.!?。！？]$/, `${label}: summary must end with punctuation`)
+      assert.doesNotMatch(summary, /\.\.\.|…/, `${label}: summary truncated`)
+      assertClean(summary, `${label}: summary`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const content = course.content
+      assert.ok(content.includes('2026-12-21'), `${label}: visible check date`)
+      assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID|公众号/i, `${label}: contact or promotion residue`)
+      assertClean(content, `${label}: body`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周[：:]/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      assert.ok(weeks.length >= 8, `${label}: weekly plan count`)
+      for (const marker of markers) {
+        assert.equal(content.split(marker).length - 1, weeks.length, `${label}: ${marker} count`)
+      }
+      assert.match(content, /Pitfalls:|易错点/, `${label}: course-specific pitfalls`)
+    }
+  }
+
+  for (const coursePath of networkCoursePaths) {
+    const [zh, en] = await Promise.all([loadCourse('zh', coursePath), loadCourse('en', coursePath)])
+    const entry = searchIndex.find(item => item.path === coursePath)
+    assert.ok(entry, `${coursePath}: generated search entry`)
+    assert.equal(entry.title, zh.course.title, `${coursePath}: search title`)
+    assert.equal(entry.titleEn, en.course.title, `${coursePath}: search titleEn`)
+    assert.equal(entry.summary, zh.course.summary, `${coursePath}: search Chinese summary`)
+    assert.equal(entry.summaryEn, en.course.summaryEn, `${coursePath}: search English summary`)
+    assert.equal(entry.university, en.course.university, `${coursePath}: search university`)
+    assert.equal(entry.programmingLanguage, en.course.programmingLanguage, `${coursePath}: search language`)
+    for (const value of [entry.summary!, entry.summaryEn!]) {
+      assert.doesNotMatch(value, /\.\.\.|…/, `${coursePath}: search summary truncated`)
+      assert.match(value, /[.!?。！？]$/, `${coursePath}: search summary complete`)
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const catalog = buildCourseCatalog(locale)
+    for (const categorySlug of ['computer-networks', 'parallel-distributed-systems', 'database-systems']) {
+      const category = catalog.find(item => item.slug === categorySlug)
+      assert.ok(category, `${locale}: missing category ${categorySlug}`)
+      const expected = networkCoursePaths.filter(path => path.startsWith(`${categorySlug}/`))
+      assert.equal(category.courses.length, expected.length, `${locale}/${categorySlug}: catalog size`)
+      for (const coursePath of expected) {
+        const entry = category.courses.find(course => course.path === coursePath)
+        assert.ok(entry, `${locale}/${coursePath}: catalog entry`)
+        assert.ok(entry.summary && entry.summaryEn, `${locale}/${coursePath}: catalog summaries`)
+        assert.ok(entry.description, `${locale}/${coursePath}: catalog description`)
+      }
+    }
+  }
+
+  for (const coursePath of networkGuidePaths) {
+    const guide = courseGuides[coursePath]
+    assert.equal(guide.updatedAt, '2026-12-21', `${coursePath}: guide check date`)
+    for (const locale of ['en', 'zh'] as const) {
+      const text = guide[locale]
+      assert.ok(text, `${coursePath}/${locale}: guide text`)
+      assert.ok([...text.description].length <= 158, `${coursePath}/${locale}: guide description too long`)
+      assert.match(text.description, /[.!?。！？]$/, `${coursePath}/${locale}: guide description punctuation`)
+      assert.doesNotMatch(text.description, /\.\.\.|…/, `${coursePath}/${locale}: guide description truncated`)
+      assertClean(text.description, `${coursePath}/${locale}: guide description`)
+    }
+  }
+})
+
+test('network, distributed and database rewrites document verified versions, access limits and preserved facts', async () => {
+  const cases: Array<[string, RegExp[], RegExp[]]> = [
+    ['computer-networks/CS144', [/Fall 2026/, /Keith Winstein/, /eight-part lab|eight checkpoints/i, /cs144\/imp/, /checkN-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/],
+      [/Fall 2026/, /Keith Winstein/, /八个 Lab/, /cs144\/imp/, /checkN-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/]],
+    ['computer-networks/CS168', [/Fall 2026/, /fa26\.cs168\.io/, /su26\.cs168\.io/, /sp25\.cs168\.io/, /CS 61B/, /CS 61C/, /Traceroute/, /Distance-Vector Routing/, /Transport It Your Way/, /ns-3/, /50%/, /Gradescope/, /Summer 2026 archive/],
+      [/Fall 2026/, /fa26\.cs168\.io/, /su26\.cs168\.io/, /sp25\.cs168\.io/, /CS 61B/, /CS 61C/, /Traceroute/, /距离向量路由/, /Transport It Your Way/, /ns-3/, /50%/, /Gradescope/, /Summer 2026 归档/]],
+    ['computer-networks/topdown', [/9th edition/, /2025/, /8th edition/, /Wireshark/, /9\.0/, /Kurose/, /Ross/, /CS144/],
+      [/第 9 版/, /2025/, /第 8 版/, /Wireshark/, /9\.0/, /Kurose/, /Ross/, /CS144/]],
+    ['computer-networks/topdown_ustc', [/7th edition/, /2016/, /69/, /autumn 2020/, /Bilibili/, /Zheng/, /Yang/, /self-designed/],
+      [/第 7 版|第7版/, /2016/, /69/, /2020/, /B 站|Bilibili/, /郑烇/, /杨坚/, /自拟/]],
+    ['parallel-distributed-systems/CS149', [/Fall 2025/, /Kayvon Fatahalian/, /Kunle Olukotun/, /CS111/, /asst1/, /asst4-trainium2/, /asst5-kernels/, /Trainium2/, /H100/, /myth/, /Fall 2021 archive/, /Spring 2018 archive/, /56%/],
+      [/Fall 2025/, /Kayvon Fatahalian/, /Kunle Olukotun/, /CS111/, /asst1/, /asst4-trainium2/, /asst5-kernels/, /Trainium2/, /H100/, /myth/, /Fall 2021 归档/, /Spring 2018 归档/, /56%/]],
+    ['parallel-distributed-systems/MIT6.824', [/6\.5840/, /Spring 2026/, /6\.5840-golabs-2026/, /MapReduce/, /Raft/, /Sharded Key\/Value/, /Go/, /Gradescope/, /raft1/, /shardkv1/, /72 late hours/],
+      [/6\.5840/, /Spring 2026/, /6\.5840-golabs-2026/, /MapReduce/, /Raft/, /分片 Key\/Value/, /Go/, /Gradescope/, /raft1/, /shardkv1/, /72 小时/]],
+    ['database-systems/15445', [/Spring 2026/, /Andy Pavlo/, /Jignesh Patel/, /Database System Concepts/, /count-min sketch/, /ARC/, /Buffer Pool Manager/, /B\+ Tree/, /Query Execution/, /Concurrency Control/, /Optimistic MVCC/, /Internet Archive/, /BusTub/],
+      [/Spring 2026/, /Andy Pavlo/, /Jignesh Patel/, /Database System Concepts/, /count-min sketch/, /ARC/, /缓冲池管理器/, /B\+ 树/, /查询执行/, /并发控制/, /乐观 MVCC/, /Internet Archive/, /BusTub/]],
+    ['database-systems/15799', [/Spring 2025/, /Query Optimization/, /Spring 2022/, /Self-Driving/, /PostgreSQL Auto Tuner/, /NoisePage Pilot/, /Fall 2013/, /YouTube/],
+      [/Spring 2025/, /Query Optimization/, /Spring 2022/, /Self-Driving/, /PostgreSQL Auto Tuner/, /NoisePage Pilot/, /Fall 2013/, /YouTube/]],
+    ['database-systems/CS122', [/Winter 2018-2019/, /NanoDB/, /Java 11/, /Maven 3\.6\.0/, /TestNG/, /7 Assignments \+ 2 Challenges/, /Write-Ahead Logging/, /B\+ tree/i, /TPC-H/],
+      [/Winter 2018-2019/, /NanoDB/, /Java 11/, /Maven 3\.6\.0/, /TestNG/, /7 个 Assignment \+ 2 个 Challenge/, /预写日志/, /B\+ 树/, /TPC-H/]],
+    ['database-systems/CS186', [/Fall 2026/, /Alvin Cheung/, /RookieDB/, /fa26-rookiedb/, /Project 0/, /B\+ Trees/, /Joins and Query Optimization/, /Recovery/, /NoSQL/, /Gradescope/, /Classroom 50/, /10080/],
+      [/Fall 2026/, /Alvin Cheung/, /RookieDB/, /fa26-rookiedb/, /Project 0/, /B\+ 树/, /查询优化/, /恢复/, /NoSQL/, /Gradescope/, /Classroom 50/, /10080/]],
+    ['database-systems/CS346', [/Spring 2015/, /RedBase/, /Paged File/, /Record Management/, /Indexing/, /System Management/, /Query Language/, /Personal Extension/, /CS145/, /CS245/, /404/, /Internet Archive/],
+      [/Spring 2015/, /RedBase/, /分页文件/, /记录管理/, /索引/, /系统管理/, /查询语言/, /个人扩展/, /CS145/, /CS245/, /404/, /Internet Archive/]]
+  ]
+  for (const [coursePath, enPatterns, zhPatterns] of cases) {
+    for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
+      const { course } = await loadCourse(locale, coursePath)
+      for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const cs168 = await loadCourse(locale, 'computer-networks/CS168')
+    assert.equal(courseSchema(cs168.course, locale, cs168.facts).sameAs, 'https://fa26.cs168.io/', `${locale}: CS168 current site`)
+    for (const url of ['https://fa26.cs168.io/', 'https://su26.cs168.io/', 'https://sp25.cs168.io/']) {
+      assert.ok(cs168.facts.resources.some(resource => resource.kind === 'website' && resource.url === url), `${locale}: ${url}`)
+    }
+    assert.ok(cs168.facts.resources.some(resource => resource.kind === 'textbook' && resource.url === 'https://textbook.cs168.io/'), `${locale}: CS168 textbook`)
+
+    const topics = await loadCourse(locale, 'database-systems/15799')
+    const websites = topics.facts.resources.filter(resource => resource.kind === 'website' && resource.url)
+    assert.deepEqual(websites.map(resource => resource.url), [
+      'https://15799.courses.cs.cmu.edu/fall2013',
+      'https://15799.courses.cs.cmu.edu/spring2022/',
+      'https://15799.courses.cs.cmu.edu/spring2025/'
+    ], `${locale}: CMU 15-799 homepages`)
+    assert.equal(courseSchema(topics.course, locale, topics.facts).sameAs, websites[0].url)
+
+    const topdown = await loadCourse(locale, 'computer-networks/topdown')
+    const html = await markdownToHTML(topdown.course.content, { locale, coursePath: 'computer-networks/topdown' }, { removeFirstHeading: true })
+    const cs144Href = localizedPath(locale, '/course/computer-networks/CS144')
+    assert.match(html, new RegExp(`<a[^>]*href="${cs144Href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>CS144</a>`), `${locale}: topdown to CS144 link`)
+  }
+
+  const cs144 = await loadCourse('en', 'computer-networks/CS144')
+  assert.equal(cs144.facts.prerequisites, 'Computer System Fundamentals, CS106L')
+  assert.equal(cs144.facts.language, 'C++')
+  assert.equal(cs144.facts.hours, '100 hours')
+
+  for (const locale of ['en', 'zh'] as const) {
+    const unspecified = locale === 'zh' ? '无' : 'None'
+    const topdown = await loadCourse(locale, 'computer-networks/topdown')
+    assert.equal(topdown.facts.language, unspecified, `${locale}: topdown has no programming language`)
+    const ustc = await loadCourse(locale, 'computer-networks/topdown_ustc')
+    assert.equal(ustc.facts.language, unspecified, `${locale}: USTC topdown has no programming language`)
+  }
+})
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

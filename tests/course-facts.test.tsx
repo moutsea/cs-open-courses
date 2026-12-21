@@ -613,9 +613,11 @@ test('English resource keywords match whole words without losing Chinese labels'
 test('CS168 materials and CS230 page identify Stanford CS230, its summary and H1', async () => {
   const cs168 = await readCourse('en', 'computer-networks/CS168')
   const cs168Facts = extractCourseFacts(cs168.content, 'en')
-  assert.equal(courseSchema(cs168, 'en', cs168Facts).sameAs, 'https://su26.cs168.io/')
-  assert.ok(cs168Facts.resources.some(item => item.kind === 'website' && item.url === 'https://su26.cs168.io/'))
-  assert.ok(buildCourseFaq(cs168, cs168Facts, 'en').some(item => item.a.includes('https://su26.cs168.io/')))
+  assert.equal(courseSchema(cs168, 'en', cs168Facts).sameAs, 'https://fa26.cs168.io/')
+  for (const url of ['https://fa26.cs168.io/', 'https://su26.cs168.io/', 'https://sp25.cs168.io/']) {
+    assert.ok(cs168Facts.resources.some(item => item.kind === 'website' && item.url === url), url)
+  }
+  assert.ok(buildCourseFaq(cs168, cs168Facts, 'en').some(item => item.a.includes('https://fa26.cs168.io/')))
   assert.ok(cs168Facts.resources.some(item => item.kind === 'textbook' && item.url === 'https://textbook.cs168.io/'))
 
   const course = await readCourse('en', 'deep-learning/CS230')

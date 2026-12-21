@@ -1,0 +1,75 @@
+# 网络、分布式与数据库系统课程简介重写（C07）
+
+2026-12-21 实施。Kandev 卡 `d3dec29c-ed4a-4776-9529-ecf214fdc071`（C07）。任务卡注明【依赖清理 2026-12-21 04:29】已解除对 C06「重写电子、计算机体系结构与系统基础课程简介」的依赖，按原子卡规则独立开发、验证与交付，不等待上游。基线为本地 `origin/main` `c795bff264502b4dff6674e9b81a3b87f3da6e2c`（已包含 C02 PR #11），分支 `feature/d3dec29c-ed4a-4776-9-jms`，目标分支 `main`。本卡单 PR、独立上线，合并与部署由「部署与验收」处理。
+
+## 交付范围
+
+仅修改 `course-content/{en,zh}/` 下 `computer-networks`、`parallel-distributed-systems`、`database-systems` 的 11 对双语页（22 个文件）、`src/data/course-guides.ts` 中同路径的 7 个既有指南、`tests/seo.test.ts` 本卡回归、`tests/course-facts.test.tsx` 中 CS168 资源断言、`src/data/generated/` 派生数据和本说明。未改其他目录课程、共享 FAQ、页面模板、解析器、标题策略、自动更新流程或 `catalog-routes.json`。
+
+| 路径 | 英文正文 | 中文正文 | 本次处理 |
+| --- | --- | --- | --- |
+| `computer-networks/CS144` | 重写 | 重写 | 对齐 Fall 2026：Keith Winstein、八个 Checkpoint、`cs144/imp` 起始仓库与 `checkN-startercode` 分支、Ubuntu 26.04/g++ 15.2.0、评分权重与 Gradescope/私有仓库提交；重写 Checkpoint 4 真实网络测量与 Checkpoint 7 综合互联网；更新同路径指南 |
+| `computer-networks/CS168` | 重写 | 重写 | 对齐 Fall 2026 当前学期（`fa26.cs168.io`），保留 Summer 2026 与 Spring 2025 归档；区分 Fall 2026 三个项目与 Summer 2026 的 TCP 子集 Project 3；记录 50%/25%/25% 评分、团队/LLM/合作政策与 Gradescope/本地测试差异；更新 CS168 回归断言（无既有指南）|
+| `computer-networks/topdown` | 重写 | 重写 | 对齐 Kurose & Ross 第 9 版（Pearson，2025）配套站：在线讲座仍基于第 8 版更新中、Wireshark 9.0 实验主题与抓包包、交互题/知识点自测、无编程项目；保留 CS144 内链与 @PKUFlyingPig 署名；更新同路径指南 |
+| `computer-networks/topdown_ustc` | 重写 | 重写 | 对齐郑烇、杨坚中科大课程：第 7 版（2016）、B 站 69 讲 2020 年秋季录制、课件压缩包与 2020/2025 课件说明、评论区仅答原理问题；明确无官方作业，给出自拟练习；更新同路径指南 |
+| `parallel-distributed-systems/CS149` | 重写 | 重写 | 对齐最新公开 Fall 2025 页面：Kayvon Fatahalian 与 Kunle Olukotun、五次编程作业（myth/ISPC、任务图、CUDA T4、Trainium2、H100 队列）、CS111 建议先修、56/12/4/12/16 评分、八天迟交规则与硬件权限；保留 Fall 2021、CMU 15-418 Spring 2018 归档与录像；修正旧“同一授课人”表述；更新同路径指南 |
+| `parallel-distributed-systems/MIT6.824` | 重写 | 重写 | 对齐 Spring 2026 6.5840：22 讲、5 个 Go Lab 及分阶段截止日期、`6.5840-golabs-2026`、40/20/20/15/5 评分、72 小时迟交限制与口头检查、无教材以论文为主；区分 2021 归档 Lab 结构；保留中文视频翻译、@PKUFlyingPig 与 @OneSizeFitsQuorum 署名；更新同路径指南 |
+| `database-systems/15445` | 重写 | 重写 | 对齐 Spring 2026（直连超时，按 2026-12-01 Wayback 快照与 BusTub 仓库核对）：Andy Pavlo 与 Jignesh Patel、六次作业、P0 count-min sketch 至 P4 乐观 MVCC、15/45/20/20 评分与迟交政策、Fall 2025 YouTube 替代观看；保留历史项目变化、社区资源、论文笔记与 15-721 链接；更新同路径指南 |
+| `database-systems/15799` | 重写 | 重写 | 对齐轮换专题：Spring 2025 Query Optimization（2 个项目与期末笔试）、Spring 2022 Self-Driving DBMS（PostgreSQL Auto Tuner、NoisePage Pilot、Group Project）、Fall 2013 Big Data 研讨；三个归档主页顺序与 `sameAs` 保持不变 |
+| `database-systems/CS122` | 重写 | 重写 | 对齐 Winter 2018-2019 归档：7 个 Assignment + 2 个 TPC-H Challenge、NanoDB、Java 11/Maven 3.6.0/TestNG/IDEA/Python、GitLab 群组与 `nanodb-base`；保留原 `### Assignment 1/2/3` 锚点；记录设计文档与耗时报告要求 |
+| `database-systems/CS186` | 重写 | 重写 | 对齐 Fall 2026：Alvin Cheung、CS61A/B 强制与 CS61C 预期、P0–P6 与截止日期、5/40/55 评分、10080 分钟顺延、代码问答上限、公开只读 `fa26-rookiedb` 与 Classroom 50 私有仓库；更新同路径指南 |
+| `database-systems/CS346` | 重写 | 重写 | 对齐 Spring 2015 归档（原网址 404）：Chris Re/Jaeho Shin、CS145/CS245 与 C/C++/Unix 先修、PF 提供 + RM/IX/SM/QL 四个组件 + EX 个人扩展、90/10 评分与各截止日期、个人独立完成；说明 `junkumar/redbase` 为 2011 参考实现而非 2015 起始仓库 |
+
+范围外未改动：其他目录课程、`src/data/category-guides.ts`、`src/lib/courseFacts.ts`、页面组件、解析器、自动更新流程、`src/data/course-videos.json` 与 `catalog-routes.json`。
+
+## 逐页来源、版本、核对日与受限入口
+
+除特别注明外，核对日期均为 2026-12-21。每页在元数据后以完整首段作为摘要（≤150 字符，无省略号），在 `### Overview`/`### 概述` 记录来源、版本、核对日与访问限制，并含 8 周计划（每周主题、练习、可检查产出）与项目/自拟练习步骤、检查与易错点。
+
+| 路径 | 一手来源与核对版本 | 受限入口 / 环境 | 改写或保留理由 |
+| --- | --- | --- | --- |
+| `computer-networks/CS144` | `cs144.github.io`（Fall 2026 首页与 `lab_faq.html`）、`assignments/check0..check7.pdf`、`github.com/cs144/imp` 分支列表（均 200） | Ed、Gradescope、Canvas、实验课与考试限斯坦福；私有 GitHub `imp` 仓库需添加 `cs144-grader`；环境 Ubuntu 26.04 LTS / g++ 15.2.0 / C++ 2023 标准，工具 git、cmake、gdb、clang 系列、tcpdump、tshark | 旧文为通用/Winter 2024 描述，未含 Fall 2026 权重、Imp 仓库、Checkpoint 4 一小时测量与 Checkpoint 7 班级互联网；按新版重写并说明每学期起始代码变化 |
+| `computer-networks/CS168` | `cs168.io`（重定向 `fa26.cs168.io`）、`fa26.cs168.io/{policies,proj1,proj1/proj1a,proj1/proj1b,proj2,proj3}`、`su26.cs168.io`、`sp25.cs168.io`、`textbook.cs168.io`（均 200） | Ed、Gradescope、OH 队列、延期表与 bCourses 录像限伯克利；P1 自动评测在 Gradescope 且本地无测试，P2 本地单元测试无隐藏测试，P3 隐藏 ns-3 负载；P3 需 Python 3.10+、C++ 编译器、CMake 3.25+ 或教学机 | 旧文写 Summer 2026 当前、先修 CS61B+建议 CS61C、P1–P3 为旧版；核对时 `cs168.io` 已指向 Fall 2026，政策页注明 CS61C 为正确先修且不强制检查，Project 3 已改为 Transport It Your Way（Teams 2–3、ns-3、Stage 0–3、编码代理仅限 Stage 2/3），与 Summer 2026 的 TCP 子集项目不同；同步更新事实列表与操作说明 |
+| `computer-networks/topdown` | `gaia.cs.umass.edu/kurose_ross/{index,lectures,wireshark}.php`（均 200） | 公开页面与 Wireshark 9.0 实验/抓包包；教师答案仅通过出版社；无正式课程注册、无编程项目 | 旧文称“经典教材”但未标版次与 9 版视频/实验更新状态；补充第 9 版（2025 年夏）、在线讲座仍为 8 版更新中、9.0 Wireshark 主题与 trace 包、无硬核编程作业；保留 CS144 内链与署名 |
+| `computer-networks/topdown_ustc` | `staff.ustc.edu.cn/~qzheng/teaching.html`、B 站 API/页面 `BV1JV411t7ow`、`cn.zip` 链接（均 200） | 公开网页、B 站视频与课件压缩包；视频简介中的夸克网盘为第三方可能需要账号；无官方作业/答案，评论区仅一般原理问题 | 旧文以宣传口吻描述“神书”“火的课”且未给录制年份与版本；改为客观说明 1996 年起课程、2020 年秋季录制 69 讲、2021-01-07 发布、第 7 版 2016 与无官方作业；给出自拟抓包/路由/拥塞控制练习 |
+| `parallel-distributed-systems/CS149` | `gfxcourses.stanford.edu/cs149/fall25` 与 `courseinfo`、`fall21`；`github.com/stanford-cs149/{asst1,asst2,asst3,asst4-trainium2,asst5-kernels}` README；CMU 15-418 Spring 2018 首页与 schedule（Wayback 2025-11-27 快照） | Ed/Canvas 与正式提交限斯坦福；PA1 用 myth 机器，PA2 AWS c7g.4xlarge，PA3 AWS T4 GPU，PA4 AWS Trainium2 `Trn2.3xlarge`，PA5 H100 队列需 SUNet 注册与 `popcorn-cli` | 旧文称 15-418 与 CS149 同一教师、作业含 OpenMP/Spark；实际最新公开页为 Fall 2025，五个作业为 myth 剖析、任务图、CUDA 圆形渲染、Trainium2 融合卷积、H100 内核，OpenMP/Big Graph 属 Fall 2021 归档；CMU 15-418 Spring 2018 为 Bryant/Kesden，含公开录像；据此重写并标注硬件限制 |
+| `parallel-distributed-systems/MIT6.824` | `pdos.csail.mit.edu/6.824/{,general,schedule,labs/lab-mr,labs/lab-kvsrv1,labs/lab-raft1,labs/lab-kvraft1,labs/lab-shard1}.html`（均 200） | Gradescope 提交、Piazza、口头检查、考试与答疑限 MIT/选课学生；课程公开站点、论文、往年试题与 2021 等归档公开；Go 1.x、`go test -v -race`；评分运行不带 `-race` | 旧文项目名笼统且无 2026 分阶段截止/评分/72 小时规则/检查机制；按 Spring 2026 6.5840 重写并区分 2021 归档与 OneSizeFitsQuorum 笔记；保留中文翻译与两项社区署名 |
+| `database-systems/15445` | `15445.courses.cs.cmu.edu` 直连 2026-12-21 超时；Spring 2026 首页/FAQ/syllabus/assignments/schedule/project0..4 按 Wayback 2026-12-01 至 2026-12-06 快照；`github.com/cmu-db/bustub` README 与 `CMakeLists.txt`（200） | Gradescope 自动评测与 Piazza 需账号；Spring 2026 录像仅 CMU，非 CMU 可看 Fall 2025 YouTube；P0 必须满分且无迟交，四个自然日项目延期，作业不接受迟交；禁止公开解答 | 旧文项目仍以 Spring 2023 为主且历史段冗长；Spring 2026 为 P0 count-min sketch（非 COW Trie）、P1 ARC+磁盘调度器+缓冲池、P2 B+ 树、P3 查询执行、P4 乐观 MVCC，另列六次作业与最新评分/迟到政策；保留历史项目变化、Discord/xzhseh/ysj1173886760/论文笔记与 15-721 |
+| `database-systems/15799` | `15799.courses.cs.cmu.edu` 直连超时；Spring 2025 首页/schedule/syllabus/project1/project2（Wayback 2026-07-18 等）、Spring 2022 首页/syllabus/projects/project1/project2（Wayback 2026-12-10 等）、Fall 2013 首页（Wayback 2025-12-07） | Piazza、Student Center、课程平台与选课资源受限；公开归档页面与 Spring 2025 YouTube 播放列表；各组项目在 NoisePage/PostgreSQL 与 Calcite 等本地环境实现 | 旧文称 Spring 2022 为“2 Projects + 1 Group Project”，实际为 3 个项目（P1 个人 20%、P2 三人组 25%、P3 15%）；补充 Spring 2025 两项目（个人 20%、三人组 40%）与 15% 期末笔试、评分/展示节点，以及 Fall 2013 内容；保持三个主页顺序与嵌套结构以免破坏资源角色断言 |
+| `database-systems/CS122` | `courses.cms.caltech.edu/cs122/` 直连超时；主页（Wayback 2026-01-16）、assignments 索引/各 lab 页与 testing/intro/lectures（Wayback 2025-03-20）、`gitlab.caltech.edu/cs122-19wi` 与 `nanodb-base`（200） | GitLab 团队仓库需 Caltech IMSS 账号；`nanodb-base` 与 `cs122-19wi` 公开；旧课程站点与录像通过 Wayback 访问；Java 11、Maven 3.6.0、TestNG、IntelliJ IDEA、Python | 旧文只列前 3 个 Assignment 概要与粗略描述；补齐 A1–A7（存储层、SQL 翻译与连接、统计与代价、连接优化、高级子查询、B+ 树、WAL 恢复）与 TPC-H 两挑战、工具链、设计文档/耗时要求与 2019 归档说明；保留原 `### Assignment 1/2/3` 锚点 |
+| `database-systems/CS186` | `cs186berkeley.net/{,syllabus,projects,projects/0..6}`（均 200）、YouTube 播放列表、B 站 `BV13a411c7Qo` 元数据、GitHub `berkeley-cs186/fa26-rookiedb`（200） | Gradescope、Ed、bCourses、Zoom、Classroom 50 私有仓库限伯克利；公开只读骨架与课程网站/项目页；当前 Fall 2026 录像在 bCourses，公开 YouTube/B 站为往期课程 | 旧文项目顺序模糊且无 Fall 2026 要求；补充 CS61A/B 强制与 CS61C 预期、P0–P6 截止日期、评分构成、10080 分钟顺延、代码问答上限、公开骨架/私有仓库区别与六项目表述；更新指南 |
+| `database-systems/CS346` | `web.stanford.edu/class/cs346/2015/` 返回 404、`/class/cs346/` 为空；课程主页与 RedBase 页按 Wayback 2026-09-24 / 2026-08-07 快照；`github.com/junkumar/redbase` 与 README（200） | Piazza、Student Center 与课堂讲义限原选课学生；归档公开页面、GitHub 参考实现；无 2015 官方起始仓库 | 旧文先修写“无”、只列 4 Projects + 1 Extension；官方先修为 CS145/CS245 及 C/C++/Unix 经验，项目为提供 PF 后的 RM/IX/SM/QL 四部分 + EX 个人扩展，且为个人独立完成；补充 2015 评分/截止日期与 `junkumar/redbase` 是 2011 参考实现而非 2015 起始仓库；保留原链接并加 Wayback 入口 |
+
+## 内容与事实核对要点
+
+- **去除亲历口吻、翻译腔与宣传语：** 删除“a giant in the field”“一位拥有自己创业公司的学界业界双巨佬”“神书”“火的课”“个人建议”“我个人是观看的”等表达；全部改为围绕课程、版本、实验、检查点与访问权限的第三人称客观说明。中英文按各自语言组织，不逐句互译，未跨课套用模板。
+- **摘要与元数据：** 22 个首段摘要均 ≤150 字符、完整句并带句末标点，无 `...`/`…`；7 个既有指南（`CS144`、`MIT6.824`、`15445`、`CS186`、`CS149`、`topdown`、`topdown_ustc`）`updatedAt` 统一为 `2026-12-21`，描述 ≤158 字符、完整句，标题与 `related` 保持不变。目录、搜索索引与课程 API 摘要由同一首段生成。
+- **CS168 现有资源断言：** 核对时 `cs168.io` 重定向到 Fall 2026 站点 `fa26.cs168.io`，`su26.cs168.io` 页面顶部明确提示为 past semester；原测试把 `sameAs` 与 FAQ 主页固定在 `su26.cs168.io`，属于已过时的学期断言。已把 `tests/course-facts.test.tsx` 的当前主页断言更新为 `fa26.cs168.io`，并额外验证 `fa26`、`su26`、`sp25` 三个网站资源与 `textbook.cs168.io` 教材资源仍在；FAQ 因新增教材与视频条目的 5 条上限会挤掉第 6 条，因此视频链接只放在 Overview 正文与课程日历说明中，确保 FAQ 仍包含当前主页 URL。属于事实更新，不是放宽或掩盖回退。
+- **版本与学期区分：** CS168 明确 Fall 2026 的 P1 Traceroute、P2 距离向量路由（10 个 Stage、本地测试）与 P3 Transport It Your Way（4 个 Stage、ns-3、Teams 2–3、隐藏负载），并单列 Summer 2026 归档的旧 TCP 子集 P3，避免混用；MIT 6.824 区分 Spring 2026 6.5840 与 2021 归档的四实验结构；15-445 区分 Spring 2026 的 P0 count-min sketch 与 Spring 2023 的 COW Trie 历史；CS149 区分 Fall 2025 五作业与 Fall 2021 四作业、CMU 15-418 Spring 2018 归档。
+- **材料归属与检查点：** CS144 核对 Checkpoint 0/1/2/3/4/5/6/7 的起始分支（`checkN-startercode`）、`checkN` 目标与 check4 一小时 ping 脚本要求；CS168 核对 P1A/1B 通过 Gradescope 评测而 P2 本地单元测试、P3 `make setup`/`make doctor`/`make run SCENARIO=...`；MIT 6.824 核对 `6.5840-golabs-2026`、各 Lab 测试目录与 `go test -v -race`；15-445 核对 BusTub 私有镜像、P0 GTest/format/clang-tidy 命令、Gradescope 协议；CS186 核对 `fa26-rookiedb` 骨架与 Gradescope/Classroom 50；CS122 核对 `mvn test`、TestNG 与 IDEA 断点配置注意；CS346 核对 PF 提供与 RM/IX/SM/QL/EX 结构及 2015 截止日期。
+- **访问限制：** 15445、15799、CS122、CS346 与 CMU 15-418 页面在 2026-12-21 直连超时或返回 404，均以 Internet Archive 快照核对并在正文写明；CS149 的 myth/AWS/H100、CS144 的私有仓库/Gradescope、CS186 的 Classroom 50/bCourses、CS168 的 Ed/Gradescope、MIT 6.824 的 Gradescope/Piazza/check-off、15-445 的 Spring 2026 录像、CS122 的团队仓库与 CS346 的 Student Center 等限制逐页写明。
+- **H1/锚点/链接/署名：** 22 个文件的全部既有 H1–H3 标题均保留（脚本比对 0 缺失），包括 CS122 的 `### Assignment 1/2/3` 与中文 `### Assignment1/2/3`；原有 URL 全部保留（脚本比对 0 缺失），并补充 CS144 的 `cs144/imp`、CS168 的 `fa26.cs168.io` 与各 Lab 页面、MIT 6.824 各 Lab 页面、15-445 Fall 2025 播放列表与项目页等可核对链接。topdown 指向 CS144 的内链 `./CS144.en.md` / `./CS144.md` 保留并由测试验证渲染路径；CS168/CS122/CS346 的 @PKUFlyingPig、MIT 6.824 的 @OneSizeFitsQuorum 与中文视频翻译、15-445 的 @xzhseh/@ysj1173886760/Discord、CS144 的 @xzhseh/Nick McKeown/蒋炎岩等署名全部保留。
+- **第一人称与引流扫描：** 对 22 个 Markdown 源文件、摘要、SEO 描述、目录条目与搜索索引扫描英文 `I/me/my/mine/we/us/our` 完整词、中文 `我/咱/笔者/本人/亲测`、`I took the version`、`微信号`、`加微信`、`WeChat ID`、`公众号`、`liangtangjhz` 等；本卡输出零命中（无成语/书名需要排除）。公开正文未出现微信或引流。其余共享来源见下节。
+
+## 其他卡尚未处理的来源（仅登记，不在本卡修改）
+
+- **R 卡：** `src/lib/markdownProcessor.ts` 仍在中文 `## 课程资源`/`课程资源` 标题后注入 `liangtangjhz` 推广；本卡 22 个 Markdown 源文件本身无该字符串，但构建后的中文页仍会出现共享注入，由 R 处理。
+- **F 卡：** 共享 FAQ 与页面组件中的第一人称文案（如 `CourseLearningActions.tsx`、`Footer.tsx`、`courseFacts.ts` 模板）未改动，由 F 处理。
+- **其他正文卡：** 其他目录课程正文与本卡无关的共享文案不在范围，按各自卡片处理；最终合入卡再在全站双语复扫。
+
+## 测试与派生数据
+
+新增/扩展回归位于 `tests/seo.test.ts`：
+
+- `network, distributed and database rewrites keep complete metadata, weekly plans, clean wording and derived indexes`：对 11 路径 × 2 语言检查 SEO 标题/描述长度与句末标点/无省略号/无第一人称与旧自述/无联系方式、Course schema 与 canonical/OG/Twitter/语言互链、可见核对日期、8 周计划与三类标记数量、每页易错点、网站资源；核对生成搜索索引与目录条目的标题/摘要/完整性与 7 个指南日期/描述长度。
+- `network, distributed and database rewrites document verified versions, access limits and preserved facts`：逐路径核对版本、学期、工具环境、项目结构、受限入口与关键事实；核对 CS168 当前站点/归档/教材、CMU 15-799 三个主页顺序与 `sameAs`、topdown 到 CS144 的双语内链、CS144 事实字段与 topdown 两页无编程语言事实；不删除或放宽既有断言。
+
+派生数据流程：正文/指南/测试提交后执行 `npm run data:generate`，核对 `catalog-routes.json` 无 diff、`course-search-index.json` 仅本卡 11 个路径变化、`course-revisions.json` 仅本卡 22 个文件哈希与 `lastModified` 更新（`lastModified` 来自内容提交的 Git 历史，不手填日期）。
+
+## 验证记录
+
+（待在最终内容提交与派生数据生成后补记实际命令输出、HTML/API 抽查与内部文档隔离结果。）
+
+## 回滚
+
+回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

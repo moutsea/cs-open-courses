@@ -9,15 +9,90 @@
 - Difficulty: 🌟🌟🌟
 - Class Hour: 40 hours
 
-This course is a well-known computer networking course on the Chinese Internet, it adopts the renowned textbook: _Computer Networking: A Top-Down Approach, 7th Edition_. This a practical course that is not limited to theoretical knowledge, but it is **Strongly recommended** to read the textbook before watching videos, otherwise you _may_ not catch up with the course easily.
+USTC's top-down networking course by Quan Zheng and Jian Yang uses the seventh edition of Kurose and Ross, with 69 recorded lectures on Bilibili.
 
+### Overview
 
-The course covers the **majority** of the textbook and also **includes** exam content, so enjoy it.
+Checked on 2026-12-21. This is a formal undergraduate course for the Department of Automation at the University of Science and Technology of China (USTC), taught since 1996. The instructor's teaching page lists the course, the slide archive `cn.zip`, and the Bilibili recordings, and its footer shows a last modification date of 2018-08-20. The Bilibili series is titled as the complete course by Zheng Quan and Yang Jian on *Computer Networking: A Top-Down Approach*; it contains 69 videos published on 2021-01-07 and records the autumn 2020 USTC Automation undergraduate offering. The textbook is the 7th edition of *Computer Networking: A Top-Down Approach* (Kurose and Ross, Mechanical Industry Press, 2016).
 
-The recordings of the lectures were uploaded by Prof. Zheng himself on Bilibili. Moreover, he has been answering questions in the comments below the videos since 2020, which is very patient and responsible.
+The Bilibili description notes that the small lecture PDFs are shared through Quark cloud links for the 2020 and 2025 versions, that the instructor only answers general principle questions in the comments and does not respond to homework requests, and that other teaching materials are not distributed for copyright reasons. The public course page itself provides the slide archive, the course video link, and the textbook reference; there are no public programming assignments, autograder, or official answer keys. An operating systems course is listed as helpful but explicitly not required, and no programming language is required because the course is lecture and textbook driven. The recorded lectures cover most of the textbook and include material tested in the course exams.
+
+## Study Plan
+
+### Week 1: Computer networks and the Internet
+
+- **Topic:** Network edge and core, packet switching, delay and loss, protocol layers, and service models.
+- **Practice:** Read Chapter 1 of the 7th edition and then watch the corresponding Bilibili lectures with the slides open; solve the chapter's delay and throughput calculation exercises on paper.
+- **Checkable output:** A one-page layered model diagram with the path of a request from browser to server, plus worked delay calculations for transmission, propagation, processing, and queuing delay.
+
+### Week 2: The application layer
+
+- **Topic:** HTTP, FTP, email, DNS, peer-to-peer file distribution, and CDN basics.
+- **Practice:** Read Chapter 2, watch the matching lectures, then trace one HTTP page load and one DNS lookup with browser developer tools or `curl -v` and `tcpdump` or Wireshark.
+- **Checkable output:** Annotated HTTP request/response headers and a DNS resolution trace showing iterative and recursive queries (a self-designed capture, not an official lab).
+
+### Week 3: The transport layer
+
+- **Topic:** UDP, reliable data transfer, TCP segment structure, connection management, and flow control.
+- **Practice:** Read Chapter 3 and watch the TCP lectures. Draw the TCP state machine from memory, then capture a handshake and teardown with `tcpdump` to check the flags and sequence numbers.
+- **Checkable output:** A hand-drawn TCP state diagram plus a capture excerpt identifying SYN, SYN-ACK, ACK, FIN, and ACK segments (self-designed practice).
+
+### Week 4: Transport congestion control
+
+- **Topic:** TCP congestion control, TCP Reno, throughput models, and fairness.
+- **Practice:** Read the congestion-control sections of Chapter 3 and watch the matching lectures. Work through a congestion-window trace by hand when a timeout and three duplicate ACKs occur.
+- **Checkable output:** A congestion-window versus round graph derived by hand from the textbook rules, with the timeout and fast-recovery points labeled.
+
+### Week 5: The network layer, data plane
+
+- **Topic:** IPv4 and IPv6, NAT, IP fragmentation, router architecture, and packet scheduling.
+- **Practice:** Read Chapter 4 and watch the lectures. Capture an IP packet and annotate its version, header length, total length, TTL, protocol, and checksum fields; compute one header checksum by hand.
+- **Checkable output:** An annotated IPv4 header capture and a fragmentation calculation for a packet larger than the MTU.
+
+### Week 6: The network layer, control plane
+
+- **Topic:** Link-state and distance-vector routing, OSPF, BGP, and SDN.
+- **Practice:** Read Chapter 5 and watch the lectures. Run Dijkstra and distance-vector updates by hand on a five-node graph, then compare the resulting next-hop tables.
+- **Checkable output:** Both routing tables with every iteration shown, and a short explanation of count-to-infinity and how split horizon or poisoned reverse changes convergence.
+
+### Week 7: The link layer
+
+- **Topic:** Error detection and correction, multiple access, Ethernet, switches, ARP, and VLANs.
+- **Practice:** Read Chapter 6 and watch the lectures. Calculate a CRC for a short frame, then capture ARP traffic on a local network and record the switch's source-address learning behavior.
+- **Checkable output:** Worked CRC bits, an annotated ARP request/reply capture, and a switch forwarding table built from observed source MAC addresses.
+
+### Week 8: Wireless, security, and review
+
+- **Topic:** 802.11 wireless LANs, cellular networks, mobility, network security, and comprehensive review.
+- **Practice:** Read Chapters 7 and 8, watch the remaining lectures, and revisit the textbook review questions and problems across all chapters. Summarize the protection provided by TLS and IPsec.
+- **Checkable output:** A comparison table of wireless and cellular access mechanisms, a TLS handshake summary, and a set of corrected textbook exercises used for self-checking.
+
+## Projects and Practice
+
+The public course page and Bilibili description do not include official programming assignments, a project repository, or an official grading scheme. Everything in this section is therefore self-designed practice rather than official course work.
+
+### Self-designed packet capture exercise
+
+- **Steps:** Use `tcpdump -i any -w capture.pcap` or Wireshark to capture a DNS lookup followed by an HTTP request. Open the capture and label the Ethernet, IP, UDP/TCP, and application fields; compare the observed TCP handshake and teardown with Chapter 3.
+- **Check:** Every labeled field should match the packet bytes in the capture, and the TCP flags and sequence numbers should correspond to the textbook state machine. A written explanation of one retransmission or duplicate ACK is the deliverable.
+- **Pitfalls:** HTTPS traffic is encrypted, so choose an HTTP endpoint or use the textbook's protocol structure for TLS; VPNs and proxies replace the visible endpoints; filters must be applied before capture when the link is busy.
+
+### Self-designed routing calculation
+
+- **Steps:** Take a six-node topology from the Chapter 5 exercises, compute link-state shortest paths and distance-vector tables by hand, then simulate a link failure and repeat. Compare split horizon and poisoned reverse on a two-node loop.
+- **Check:** Dijkstra distances and the final next-hop tables must agree with the distance-vector result at convergence; the count-to-infinity trace should show the cost rising until it exceeds infinity.
+- **Pitfalls:** Tie-breaking rules change which next hop appears in a table, so record the convention first; link-state and distance-vector tables describe different information, and mixing them produces inconsistent answers.
+
+### Self-designed congestion-control worksheet
+
+- **Steps:** Starting from cwnd = 1 MSS and ssthresh = 8 MSS, step through slow start, congestion avoidance, a timeout, and fast recovery using the textbook's Reno rules. Plot cwnd against transmission rounds and mark each event.
+- **Check:** The plotted curve should agree with the hand calculations and with the Chapter 3 rules for fast retransmit and fast recovery; explain why the sawtooth differs after a timeout versus three duplicate ACKs.
+- **Pitfalls:** Confusing ssthresh with the current cwnd, or forgetting that cwnd resets on timeout but roughly halves on fast recovery, produces an incorrect curve.
+
 ## Resources
 
 - Course Website: <http://staff.ustc.edu.cn/~qzheng/teaching.html>
 - Recordings: <https://www.bilibili.com/video/BV1JV411t7ow/>
 - Slides: <http://staff.ustc.edu.cn/~qzheng/cn.zip>
-- Textbook: _Computer Networking: A Top-Down Approach, 7th Edition_
+- Textbook: *Computer Networking: A Top-Down Approach, 7th Edition* (Kurose and Ross, Mechanical Industry Press, 2016)
+- The Bilibili description also links to 2020 and 2025 versions of the lecture PDFs through Quark cloud drive; those links are third-party file shares and may require an account.
