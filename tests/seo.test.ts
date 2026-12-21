@@ -260,6 +260,16 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('CS50x Chinese PS7 renders WHERE row filtering before grouping and HAVING group filtering after', async () => {
+  const coursePath = 'programming-introduction/c/CS50'
+  const { content, contentLocale } = await loadCourse('zh', coursePath)
+  assert.equal(contentLocale, 'zh')
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+  const sql = html.match(/<h3[^>]*>Problem Set 7[\s\S]+?(?=<h3)/)?.[0] ?? ''
+  assert.match(sql, /<code>WHERE<\/code> 在 <code>GROUP BY<\/code> 前筛选行，<code>HAVING<\/code> 在分组后筛选组/)
+  assert.doesNotMatch(sql, /先过滤后分组顺序错误/)
+})
+
 test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {
   const en = await loadCourse('en', 'machine-learning/CS189')
   const seo = getCourseSeo(en.course, 'en', en.facts)
