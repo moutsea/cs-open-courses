@@ -18,7 +18,7 @@ The course pages, BBS assignment archive, and public assignment PDFs were checke
 
 The syllabus treats graphics as four pillars—rasterization imaging, geometric representation, light propagation, and animation and simulation—and deliberately avoids teaching a specific graphics API. The 22 lectures cover vectors and linear algebra, 2D and 3D transformations, rasterization and anti-aliasing, shading and texture mapping, curves and meshes, ray tracing and acceleration structures, radiometry and path tracing, materials, cameras, light fields, color, and mass-spring simulation.
 
-Access is mostly open, with historical restrictions. Lecture videos are public on Bilibili and the GAMES site; English slides, the lecture schedule, and assignment PDFs/ZIPs are linked from the UCSB page and the BBS archive. The course has ended, so SmartChair submission and grading are closed, and the VirtualBox Ubuntu 18.04 environment supplied for the original offering is legacy software. Assignment 3 has an official BBS correction notice with a revised framework; the other assignment archives remain downloadable. The textbook is optional.
+Lecture videos are public on Bilibili and the GAMES site. The UCSB page and BBS archive list the English slides, schedule, and assignment materials. The BBS correction notice for Assignment 3 is still a historical reference. During verification, the UCSB Assignment 3 PDF and the Tsinghua cloud link for the revised starter returned HTTP 404, and the SmartChair link returned HTTP 500. The other assignment archives were downloadable at the time of the check. Official submission and grading are closed, and the original VirtualBox Ubuntu 18.04 environment is legacy software. The textbook is optional.
 
 ## Assignments, Environment, and Checks
 
@@ -27,7 +27,7 @@ Assignments are C++ programs built with CMake. The early rasterizer assignments 
 - **Assignment 0 — Environment (optional):** Mount the provided virtual disk or prepare a local C++ toolchain with CMake, OpenCV, and Eigen; copy and build the rasterizer framework. Check: the executable runs and produces its sample output. Pitfall: the 2020 virtual machine image is outdated; a local compiler and updated library packages are often easier than repairing the old image.
 - **Assignment 1 — Rotation and projection:** Fill `get_model_matrix` with a rotation around the z-axis and `get_projection_matrix` with a perspective projection. Check: `./Rasterizer -r 20 image.png` draws the wireframe triangle at the expected orientation and position. Pitfall: the sign convention of `zNear`/`zFar` and the reversed depth convention can flip the image; verify the projection derivation rather than copying matrix entries.
 - **Assignment 2 — Triangles and Z-buffering:** Implement `rasterize_triangle` and `insideTriangle`, interpolate depth, and maintain a depth buffer. The optional extension adds 2×2 supersampling. Check: `./Rasterizer` draws solid triangles with correct occlusion and no abnormal dark borders; the README and result image are included. Pitfall: depth is stored reversed and positive; supersampling requires a separate sample list with per-sample depth, not one depth per pixel.
-- **Assignment 3 — Pipeline and shading:** Interpolate normals, colors, and texture coordinates in the rasterizer, then implement Blinn-Phong shading, texture shading, bump mapping, and displacement mapping in the supplied shaders. Check: render `normal.png`, `phong.png`, `texture.png`, `bump.png`, and `displacement.png` and compare them against the expected lighting and surface detail. Pitfall: bump and displacement mapping depend on tangent-space basis vectors and normalized normals; texture coordinates must be interpolated perspective-correctly.
+- **Assignment 3 — Pipeline and shading:** Interpolate normals, colors, and texture coordinates in the rasterizer, then implement Blinn-Phong shading, texture shading, bump mapping, and displacement mapping in the original shader exercises. The official starter download was unavailable when checked. Check: render `normal.png`, `phong.png`, `texture.png`, `bump.png`, and `displacement.png` and compare them against the expected lighting and surface detail. Pitfall: bump and displacement mapping depend on tangent-space basis vectors and normalized normals; texture coordinates must be interpolated perspective-correctly.
 - **Assignment 4 — Bézier curves:** Implement `recursive_bezier` with the de Casteljau algorithm and `bezier` to sample and draw the curve in OpenCV. Check: call both `naive_bezier` and the implementation; matching curves overlap as yellow pixels. The optional extension adds anti-aliasing. Pitfall: leaving `build`, `.vscode`, or the assignment PDF in the archive is penalized; include `README.md`, `CMakeLists.txt`, and result images.
 - **Assignment 5 — Ray-triangle intersection:** Implement ray generation in `Renderer.cpp` and Möller–Trumbore intersection in `Triangle.hpp`. Check: `./Raytracing` produces the reference image with two spheres and a ground plane; include the result image and README. Pitfall: normalize ray directions, reject negative or zero hit distances, and validate barycentric coordinates with a tolerance.
 - **Assignment 6 — Bounding volume hierarchy:** Implement `Bounds3::IntersectP` and `BVH::getIntersection`, carrying over the ray and triangle intersection code from Assignment 5. Check: `./Raytracing` matches the reference scene and renders faster than brute force; compare traversal time or intersection counts. The optional extension is surface area heuristic construction. Pitfall: handle equal entry/exit bounds, precomputed inverse directions, and direction-sign flags; remove build folders before submission.
@@ -37,7 +37,7 @@ Assignments are C++ programs built with CMake. The early rasterizer assignments 
 
 ### Self-Study Adaptation
 
-The full lecture videos, slides, assignment PDFs, starter archives, and BBS discussions remain public, so the course can be studied end to end. Without the closed SmartChair system there is no official grading or certificate. Use the original result images and output files as checks, keep a README explaining each completed task, and treat the 2020 virtual machine as optional. The final project can be replaced by a self-designed renderer extension.
+Use the public lectures, slides, BBS discussions, and available assignment archives. For Assignment 3, practise the shader techniques in your own rasterizer as a self-study exercise. SmartChair is closed, so official grading and certificates are unavailable. Where available, use the original result images and output files as checks. Keep a README for each task and treat the 2020 virtual machine as optional. The final project can be replaced by a self-designed renderer extension.
 
 ## Weekly Self-Study Plan
 
@@ -64,7 +64,7 @@ The twenty-two lectures are grouped into ten study weeks following the course or
 ### Week 4: Shading and Assignment 3
 
 - **Topic:** Blinn-Phong shading, graphics pipeline stages, texture mapping, bump mapping, and displacement mapping.
-- **Practice:** Implement attribute interpolation and the five Assignment 3 shader outputs.
+- **Practice:** Practise attribute interpolation and the Assignment 3 shaders in your own rasterizer.
 - **Checkable output:** `normal.png`, `phong.png`, `texture.png`, `bump.png`, `displacement.png`, and a README describing each mode.
 
 ### Week 5: Geometry and Assignment 4
@@ -115,8 +115,8 @@ The twenty-two lectures are grouped into ten study weeks following the course or
 - **Course Websites**: [GAMES101](http://games-cn.org/intro-graphics/), [GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html) (checked 2026-12-21)
 - **Course Videos**: [Bilibili](https://www.bilibili.com/video/BV1X7411F744?p=1), [Official Site](http://games-cn.org/graphics-intro-ppt-video/)
 - **Course Textbook**: Fundamentals of Computer Graphics (3rd edition or later; 4th edition used for lecture chapter references; optional)
-- **Course Assignments**: [8 projects](http://games-cn.org/forums/topic/allhw/) (BBS archive with Assignment 0–8 ZIPs and PDFs; submission closed)
+- **Course Assignments**: [BBS archive (Assignment 3 starter unavailable)](http://games-cn.org/forums/topic/allhw/) (historical posts and available assignment files; submission closed)
 
 ## Resource Summary
 
-All resources and homework implementations collected by @ysj1173886760 are maintained at [ysj1173886760/Learning: graphics/GAMES101 - GitHub](https://github.com/ysj1173886760/Learning/tree/master/graphics/GAMES101).
+The unofficial collection of study materials and homework implementations by @ysj1173886760 is available at [ysj1173886760/Learning: graphics/GAMES101 - GitHub](https://github.com/ysj1173886760/Learning/tree/master/graphics/GAMES101).

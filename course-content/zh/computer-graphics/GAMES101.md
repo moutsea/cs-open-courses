@@ -18,7 +18,7 @@ GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传�
 
 课程把图形学拆成光栅化成像、几何表示、光的传播理论、动画与模拟四个板块，不绑定某一个图形 API。22 讲依次覆盖向量与线性代数、二维和三维变换、光栅化与抗锯齿、着色与纹理、曲线与网格、光线追踪与加速结构、辐射度量与路径追踪、材质、相机、光场、颜色以及质点弹簧模拟。
 
-大部分材料公开，但历史提交渠道受限。课程录像在 B 站和课程官网公开，英文课件、课程表及作业 PDF/ZIP 可从 UCSB 页面和 BBS 往期作业汇总帖获取。课程结束后 SmartChair 提交与批改已经关闭；早期作业附带的 VirtualBox Ubuntu 18.04 虚拟机属于旧环境。作业 3 在 BBS 上有官方更正公告及修订框架；其余作业压缩包仍可下载。教材为非必修参考书。
+课程录像在 B 站和课程官网公开，UCSB 页面和 BBS 往期作业汇总帖列有英文课件、课程表和作业资料。BBS 的作业 3 更正帖可供查阅。核对时，UCSB 的作业 3 PDF 和更正帖中的清华云盘起始包链接均返回 HTTP 404，SmartChair 链接返回 HTTP 500。其余作业压缩包在核对时可以下载。官方提交与批改已关闭，原配的 VirtualBox Ubuntu 18.04 虚拟机属于旧环境。教材为非必修参考书。
 
 ## 作业、环境与检查方法
 
@@ -27,7 +27,7 @@ GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传�
 - **作业 0 环境配置（可选）：** 挂载课程虚拟磁盘，或在本机准备 CMake、OpenCV、Eigen 工具链，复制并编译光栅化框架。检查：程序可以启动并输出示例结果。易错点：2020 年的虚拟机镜像已经过时，本机较新的编译器和依赖库往往比修复旧镜像更省事。
 - **作业 1 旋转与投影：** 在 `get_model_matrix` 中实现绕 z 轴旋转矩阵，在 `get_projection_matrix` 中实现透视投影。检查：运行 `./Rasterizer -r 20 image.png`，线框三角形应出现在预期的屏幕位置与朝向。易错点：`zNear`、`zFar` 的符号和深度取反约定容易导致画面上下颠倒，应按推导核对矩阵而不是只抄系数。
 - **作业 2 三角形与 Z-buffer：** 实现 `rasterize_triangle`、`insideTriangle`、深度插值与深度缓冲；可选提高项为 2×2 超采样。检查：运行 `./Rasterizer` 后实体三角形遮挡关系正确，边缘没有异常黑边；提交 README 与结果图。易错点：深度经过取反并保存为正值；超采样要为每个样本单独保存深度与颜色，而不是每个像素只有一个样本记录。
-- **作业 3 管线与着色：** 在光栅化器中插值法线、颜色与纹理坐标，并完成 Blinn-Phong 着色、纹理着色、凹凸贴图与位移贴图。检查：分别渲染 `normal.png`、`phong.png`、`texture.png`、`bump.png`、`displacement.png`，对照预期光照和表面细节。易错点：凹凸与位移贴图依赖切空间基向量和归一化法线；纹理坐标需要透视正确插值。
+- **作业 3 管线与着色：** 在光栅化器中插值法线、颜色与纹理坐标，并完成 Blinn-Phong 着色、纹理着色、凹凸贴图与位移贴图。核对时官方起始包不可下载。检查：分别渲染 `normal.png`、`phong.png`、`texture.png`、`bump.png`、`displacement.png`，对照预期光照和表面细节。易错点：凹凸与位移贴图依赖切空间基向量和归一化法线；纹理坐标需要透视正确插值。
 - **作业 4 Bézier 曲线：** 用 de Casteljau 算法实现 `recursive_bezier`，并在 `bezier` 中采样绘制。检查：同时调用 `naive_bezier` 与自己的实现，两条曲线应重合为黄色像素；可选提高项为曲线抗锯齿。易错点：压缩包残留 `build`、`.vscode` 或作业 PDF 会被扣分，需包含 `README.md`、`CMakeLists.txt` 与结果图片。
 - **作业 5 光线与三角形相交：** 在 `Renderer.cpp` 中生成光线，在 `Triangle.hpp` 中实现 Möller–Trumbore 求交。检查：运行 `./Raytracing` 得到包含两个球体与地面的参考画面，并提交结果图与 README。易错点：光线方向要归一化，排除零或负的命中距离，并用容差判断重心坐标范围。
 - **作业 6 加速结构：** 实现 `Bounds3::IntersectP` 与 `BVH::getIntersection`，并迁移作业 5 的光线与三角形求交代码。检查：`./Raytracing` 输出与参考场景一致，且比暴力遍历更快；记录耗时或求交次数对比；可选提高项为 SAH 构建。易错点：注意进入/离开距离相等的情况、预先计算的逆方向和方向正负标记，提交前清理构建目录。
@@ -37,7 +37,7 @@ GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传�
 
 ### 自学者适配
 
-完整讲课录像、课件、作业 PDF、起始代码和 BBS 讨论都仍然公开，可以按课程顺序完整自学。SmartChair 关闭后没有官方批改或证书，因此用课程给出的结果图和输出文件作为检查标准，为每项作业保留 README 说明，并把 2020 年虚拟机当作可选方案。期末大作业可以改为自拟渲染器扩展。
+自学可使用公开录像、课件、BBS 讨论和可下载的作业归档。作业 3 可自行在光栅化器中练习相关着色技术，作为自拟练习。SmartChair 关闭后没有官方批改或证书。若能获取课程结果图和输出文件，可用来核对练习。为每项练习保留 README，2020 年虚拟机可选。期末大作业可以改为自拟渲染器扩展。
 
 ## 每周自学计划
 
@@ -64,7 +64,7 @@ GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传�
 ### 第 4 周：着色与作业 3
 
 - **主题：** Blinn-Phong 着色、图形管线阶段、纹理映射、凹凸贴图与位移贴图。
-- **练习：** 实现属性插值与作业 3 的五种着色输出。
+- **练习：** 自行在光栅化器中练习属性插值与作业 3 的五种着色输出。
 - **可检查产出：** `normal.png`、`phong.png`、`texture.png`、`bump.png`、`displacement.png` 与逐模式说明的 README。
 
 ### 第 5 周：几何与作业 4
@@ -115,8 +115,8 @@ GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传�
 - 课程网站：[GAMES101](http://games-cn.org/intro-graphics/)、[GAMES101](https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html)（2026-12-21 核对）
 - 课程视频：[bilibili](https://www.bilibili.com/video/BV1X7411F744?p=1)、[官网](http://games-cn.org/graphics-intro-ppt-video/)
 - 课程教材：Fundamentals of Computer Graphics（第 3 版或更新版本；课程章节对应第 4 版，非必修）
-- 课程作业：[8 个 project](http://games-cn.org/forums/topic/allhw/)（BBS 汇总含作业 0–8 的 ZIP 与 PDF；提交已关闭）
+- 课程作业：[BBS 作业归档（作业 3 起始包不可下载）](http://games-cn.org/forums/topic/allhw/)（含历史发布帖和可下载的作业资料，提交已关闭）
 
 ## 资源汇总
 
-@ysj1173886760 在学习这门课中用到的所有资源和作业实现都汇总在[ysj1173886760/Learning: graphics/GAMES101 - GitHub](https://github.com/ysj1173886760/Learning/tree/master/graphics/GAMES101) 中。
+@ysj1173886760 整理的非官方学习资料和作业实现见[ysj1173886760/Learning: graphics/GAMES101 - GitHub](https://github.com/ysj1173886760/Learning/tree/master/graphics/GAMES101) 中。

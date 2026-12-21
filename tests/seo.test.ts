@@ -1501,6 +1501,27 @@ test('GAMES103 shows Ohio State on both course pages and search API responses', 
   }
 })
 
+test('GAMES101 explains the unavailable Assignment 3 starter in both locales', async () => {
+  const path = 'computer-graphics/GAMES101'
+  const archive = 'http://games-cn.org/forums/topic/allhw/'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course, facts, faq } = await loadCourse(locale, path)
+    const en = locale === 'en'
+    const access = course.content.split(en ? '## Scope, Version, and Access' : '## 课程范围、版本与访问')[1]?.split('\n## ')[0] || ''
+    const adaptation = course.content.split(en ? '### Self-Study Adaptation' : '### 自学者适配')[1]?.split('\n## ')[0] || ''
+    const limitation = en ? /Assignment 3 starter unavailable/i : /作业 3 起始包不可下载/
+    assert.match(access, en ? /UCSB.*PDF.*Tsinghua.*404.*SmartChair.*500/ : /UCSB.*PDF.*清华云盘.*404.*SmartChair.*500/)
+    assert.match(adaptation, en ? /Assignment 3.*own rasterizer/i : /作业 3.*自行.*光栅化器/)
+    const assignment = facts.resources.find(resource => resource.kind === 'assignment' && resource.url === archive)
+    assert.match(assignment?.label || '', limitation)
+    const assignmentFaq = faq.find(item => item.a.includes(archive))
+    assert.match(assignmentFaq?.a || '', limitation)
+    const guide = courseGuides[path][locale]
+    assert.match(guide?.version || '', en ? /Assignment 3 starter was unavailable/i : limitation)
+    assert.match(guide?.steps[1] || '', en ? /Assignment 3.*own rasterizer/i : /作业 3.*自行.*光栅化器/)
+  }
+})
+
 const securityCoursePaths = [
   'system-security/Bitcoin-Cryptocurrency', 'system-security/CS161', 'system-security/CSE365',
   'system-security/CSE466', 'system-security/MIT6.1600', 'system-security/MIT6.858', 'system-security/SEEDLabs'

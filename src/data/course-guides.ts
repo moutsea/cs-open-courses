@@ -297,17 +297,17 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'GAMES101 Study Guide: Modern Graphics, 8 Projects & Book',
       description: "GAMES101 is UCSB's 22-lecture graphics course: rasterization, geometry, ray tracing and animation, with eight C++ projects and a final project.",
       prerequisites: 'Linear algebra, calculus, algorithms and data structures, plus C++ for the assignments; the rasterizer projects also use CMake, Eigen, and OpenCV.',
-      steps: ['Set up a C++/CMake toolchain with Eigen and OpenCV, then finish Assignment 0 or verify the rasterizer builds locally.', 'Complete Assignments 1–3 and check each output image: transformed wireframe, z-buffered triangles, and shading, texture, bump, and displacement renders.', 'Move through Bézier curves and ray tracing (Assignments 4–7), comparing images against references and measuring BVH or path-tracing runtime.', 'Finish the mass-spring rope (Assignment 8) and a self-designed renderer extension; keep README files and result images for each deliverable.'],
+      steps: ['Set up a C++/CMake toolchain with Eigen and OpenCV, then finish Assignment 0 or verify the rasterizer builds locally.', 'Complete Assignments 1–2 and check the transformed wireframe and z-buffered triangles. For Assignment 3, practise shading, texture, bump, and displacement mapping in your own rasterizer.', 'Move through Bézier curves and ray tracing (Assignments 4–7), comparing images against references and measuring BVH or path-tracing runtime.', 'Finish the mass-spring rope (Assignment 8) and a self-designed renderer extension; keep README files and result images for each deliverable.'],
       pitfalls: 'Matrix sign conventions and reversed depth cause flipped images in the early rasterizer; ray tracing later fails silently on BVH edge cases or missing sampling weights. Keep build folders out of archives and label any self-study extension.',
-      version: 'Checked 2026-12-21. The 2020 Spring recordings, slides, and assignment archives remain public; SmartChair submission and grading are closed, and the original Ubuntu 18.04 VM is optional legacy tooling.'
+      version: 'Checked 2026-12-21. Spring 2020 recordings, slides, and BBS posts are public. The Assignment 3 starter was unavailable when checked. Its correction notice remains in the BBS archive. SmartChair submission and grading are closed. The original Ubuntu 18.04 VM is optional legacy tooling.'
     },
     zh: {
       title: 'GAMES101 图形学中文资料：8 个 Project 与教材',
       description: 'GAMES101 中文学习指南：22 讲覆盖光栅化、几何、光线追踪与动画，含 8 个 C++ 作业、教材与先修要求。',
       prerequisites: '先修要求是线性代数、微积分、算法与数据结构及 C++；光栅化作业还需 CMake、Eigen 与 OpenCV。',
-      steps: ['准备 C++/CMake、Eigen 与 OpenCV 环境，完成作业 0 或确认光栅化框架能在本机编译运行。', '完成作业 1–3，逐项检查输出图：变换后的线框三角形、带深度缓冲的实体三角形，以及着色、纹理、凹凸与位移渲染。', '推进 Bézier 曲线与光线追踪作业 4–7，对照参考图验证结果，并记录 BVH 或路径追踪的耗时。', '完成质点弹簧绳子作业 8 和自拟渲染扩展；每份交付保留 README 与结果图片。'],
+      steps: ['准备 C++/CMake、Eigen 与 OpenCV 环境，完成作业 0 或确认光栅化框架能在本机编译运行。', '完成作业 1–2，检查变换后的线框与带深度缓冲的实体三角形。作业 3 可自行在光栅化器中练习着色、纹理、凹凸与位移渲染。', '推进 Bézier 曲线与光线追踪作业 4–7，对照参考图验证结果，并记录 BVH 或路径追踪的耗时。', '完成质点弹簧绳子作业 8 和自拟渲染扩展；每份交付保留 README 与结果图片。'],
       pitfalls: '早期光栅化作业常因矩阵符号和深度取反导致画面翻转；后期光线追踪则容易在 BVH 边界情况或采样权重上出错。提交包不要残留构建目录，自拟扩展需明确标注。',
-      version: '2026-12-21 核对。2020 年春季录像、课件与作业归档仍公开；SmartChair 提交与批改已关闭，原始 Ubuntu 18.04 虚拟机仅为旧环境。'
+      version: '2026-12-21 核对。2020 年春季录像、课件与 BBS 归档仍公开。作业 3 更正帖可查阅，核对时作业 3 起始包不可下载。SmartChair 提交与批改已关闭，原始 Ubuntu 18.04 虚拟机为可选的旧环境。'
     }
   },
   'data-structures-algorithms/6.006': {
