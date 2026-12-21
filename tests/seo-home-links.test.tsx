@@ -627,3 +627,14 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(steps, /minimum|maximum|predecessor|最小|最大|前驱/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R4 AUT1400 HW5 names its abstract class and required drinks (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'AUT1400'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Homework|作业) 5[:：]/)
+    const steps = assignment.firstElementChild?.textContent ?? ''
+    assert.match(steps, /\bIngredient\b.*\bEspressoBased\b.*\bCappuccino\b.*\bMocha\b/)
+    assert.doesNotMatch(steps, /\bIngredients\b|\bLatte\b/)
+  })
+}
