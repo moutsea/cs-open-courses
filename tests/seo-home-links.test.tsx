@@ -1058,3 +1058,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(output(10), /With repository access.*full.*suite.*Without an invitation.*concurrent.*shutdown|有仓库权限时.*完整.*测试.*没有邀请时.*并发.*退出/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R11 CS110L identifies the Spring 2021 route as an archive (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'CS110L'] }) }))
+    const article = document.querySelector('article')
+    assert.doesNotMatch(article?.textContent ?? '', /latest public offering|最新公开版本/i)
+    const overview = [...document.querySelectorAll('article p')].find(node => node.textContent?.includes('Ryan Eberhardt'))?.textContent ?? ''
+    assert.match(overview, locale === 'zh' ? /2021 年春季.*归档/ : /Spring 2021.*archive/)
+    const links = [...document.querySelectorAll('article a[href="https://reberhardt.com/cs110l/spring-2021/"]')]
+    assert.ok(links.some(link => /Spring 2021 (?:course archive|课程归档)/.test(link.textContent ?? '')))
+  })
+}
