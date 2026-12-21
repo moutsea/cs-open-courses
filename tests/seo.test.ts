@@ -333,6 +333,15 @@ for (const locale of ['en', 'zh'] as const) {
       assert.doesNotMatch(output, /chapter(?:'s)?[^\n]*exercises?|该章[^\n]*(?:概念题|习题)/)
     }
   })
+  test(`STAT8201 scope explains questions grounded in the archived readings (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-machine-learning/STAT8201')
+    const scope = course.content.split(/(?=^## )/m).find(section => /^## (?:Course Scope and Format|课程范围与形式)/.test(section)) ?? ''
+    const opening = scope.trim().split('\n\n')[1] ?? ''
+    assert.doesNotMatch(opening, /interpretable representations and quantified uncertainty|可解释表示与不确定性量化/)
+    assert.match(opening, locale === 'zh' ? /Johnson[^\n]*Gulrajani/ : /Kingma and Welling[^\n]*Goodfellow/)
+    assert.match(opening, locale === 'zh' ? /隐变量[^\n]*不确定性[？?][^\n]*梯度惩罚[^\n]*[？?]/ : /uncertainty[^\n]*latent variables[^\n]*judge a GAN[^\n]*\?/)
+    assert.match(course.content, /web\.archive\.org\/web\/20250116194940\//)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
