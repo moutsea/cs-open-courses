@@ -417,6 +417,37 @@ const deepLearningAndSystemsPaths = [
   'machine-learning-systems/EML', 'machine-learning-systems/MLC'
 ] as const
 
+test('CS224w bilingual study plans put Fall 2026 Colab deadlines in their official weeks', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const coursePath = 'deep-learning/CS224w'
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const weeks = new Map([...html.matchAll(/<h3[^>]*>(?:Week (\d+)|第 (\d+) 周)[^<]*<\/h3>([\s\S]*?)(?=<h[23]\b)/g)]
+        .map(([, enWeek, zhWeek, body]) => [Number(enWeek || zhWeek), body]))
+      assert.equal(weeks.size, 10)
+      for (const [colab, week, enDate, zhDate] of [
+        [3, 7, 'November 5', '11 月 5 日'],
+        [4, 10, 'December 1', '12 月 1 日'],
+        [5, 10, 'December 3', '12 月 3 日'],
+        [1, 3, 'October 8', '10 月 8 日'],
+        [2, 5, 'October 22', '10 月 22 日']
+      ] as const) {
+        const deadline = new RegExp(locale === 'zh'
+          ? `Colab ${colab} (?:于 \\d+ 月 \\d+ 日)?截止`
+          : `Colab ${colab} (?:is )?due\\b`)
+        assert.deepEqual([...weeks].filter(([, body]) => deadline.test(body)).map(([number]) => number), [week], `Colab ${colab}`)
+        const date = locale === 'zh' ? zhDate : enDate
+        assert.match(weeks.get(week)!, new RegExp(locale === 'zh'
+          ? `Colab ${colab} 于 ${date}截止`
+          : `Colab ${colab} is due ${date}\\b`))
+      }
+      assert.match(weeks.get(6)!, locale === 'zh' ? /自学目标[^<]*Colab 3/ : /self-study goal[^<]*Colab 3/i)
+      assert.match(weeks.get(8)!, locale === 'zh' ? /自学目标[^<]*Colab 5/ : /self-study goal[^<]*Colab 5/i)
+    })
+  }
+})
+
 test('deep learning and machine learning systems rewrites keep complete metadata, visible content and derived indexes', async () => {
   const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
   const chineseFirstPerson = /我|咱|笔者|本人|亲测/

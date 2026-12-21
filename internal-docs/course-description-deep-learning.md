@@ -10,7 +10,7 @@
 
 ## 交付范围
 
-仅修改 `course-content/{en,zh}/` 下的以下 14 对双语页、`src/data/course-guides.ts` 中同路径的 3 个既有指南、`tests/seo.test.ts` 的针对性回归、`src/data/generated/` 派生数据和本说明：
+初次交付修改了 `course-content/{en,zh}/` 下的 14 对双语页、`src/data/course-guides.ts` 中同路径的 3 个既有指南、`tests/seo.test.ts` 的针对性回归、`src/data/generated/` 派生数据和本说明。初审返工范围见下方记录。
 
 | 路径 | 英文正文 | 中文正文 | 本次处理 |
 | --- | --- | --- | --- |
@@ -110,4 +110,16 @@ Generated SEO routes and 296 course revisions
 
 ## 回滚
 
-回滚本卡时仅撤销该 PR 中的 28 个目标 Markdown、`src/data/course-guides.ts` 中 CS231/CS224n/MLC 条目、`tests/seo.test.ts` 新增回归与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片与 `catalog-routes.json`。
+回滚本卡时撤销 28 个目标 Markdown、CS231/CS224n/MLC 指南、深度学习分类的先修文案、两个测试文件中的本卡断言及本说明。基于回滚后的正文重新运行 `npm run data:generate`，核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
+
+## 初审返工记录
+
+初审版本为 `7e5a50db415cef6089400eb63f87bf359a159c4f`。复审仍从 `e60fed00a93adde377ed6108c0d8c77eb2db4610` 对照最终提交，覆盖 14 对双语页和全部关联改动。
+
+| 初审问题 | 修前回归结果 | 修法与验收 |
+| --- | --- | --- |
+| CS224n 与 MIT 6.S191 先修不符 | 两门课的双语事实字段断言失败。深度学习分类另有统一要求 PyTorch 的旧说法。 | 对照 Stanford Winter 2026 和 MIT 2026 归档修正事实字段、CS224n 指南与相关分类文案。英文 CS224n 的短句保留全部要求并适配现有目录截取长度。核对双语速览、FAQ、Course 和 FAQPage JSON-LD、目录及搜索 API。 |
+| AICS 归档资源误分类 | 双语简介归档均被识别为教材。 | 按简介、大纲、实验、教材拆分 Markdown 列表项，复用现有解析。双语速览显示正确类别，教材 FAQ 的实际链接与 FAQPage 均指向 `/kcjj/kcjc/`。 |
+| CS224w 周计划截止日期错位 | 双语页面都把 Colab 3 标到了第 6 周。 | 周表对照 Fall 2026 官方课表，Colab 3 在第 7 周的 11 月 5 日截止，Colab 4 和 5 在第 10 周的 12 月 1 日和 3 日截止。同步修正相关发布与里程碑安排，提前练习标为自学目标。双语回归核对五次 Colab 的日期与所在周。 |
+
+最终串行验证通过。SEO 214/214，UI 30/30，搜索缺口 124/124，`tsc --noEmit`、lint 和生产构建均退出 0。构建生成 445 页，复核本卡 28 个静态详情页的标题、描述、canonical、双语互链、Course/WebPage/FAQPage 和可见核对日期，全部通过。与初审版本相比，返工的 8 个 Markdown 保留全部标题与外部链接，派生数据仅更新 8 条修订记录和两门先修课程的搜索条目。构建重跑生成脚本后，派生文件无差异。
