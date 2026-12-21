@@ -178,6 +178,19 @@ Generated SEO routes and 296 course revisions
 - 本地生产预览复核整卡 22 个双语课程页、6 个分类页、2 个课程 API 与 22 个搜索结果。复核页面元数据、语言互链、JSON-LD、八周计划、42 条正文段落断言和前轮的其他修订。`/api/docs` 返回 404。Chrome 在 375px 下检查 28 个课程和分类页，均无文档级横向溢出。
 - 独立生成与构建内重建的三个派生文件字节一致。296 条课程版本记录中仅四份修订正文的哈希与提交时间更新，148 条搜索索引与目录路由保持一致。
 
+## 第五轮评审返工
+
+2026-12-21 核对。两处问题都来自 CS144 的双语 Markdown。课程页经 `loadCourse` 读取正文，再由 `markdownToHTML` 渲染。只改课程源文和相应回归，页面模板与解析器保持原样。
+
+| 修正及提交 | 核验依据 | 双语回归 |
+| --- | --- | --- |
+| CS144 周计划 · `f83ab34` | [Checkpoint 2 §3](https://cs144.github.io/assignments/check2.pdf#page=7) 使用 `check2`。[`d4aea19` 的起始树](https://github.com/cs144/imp/tree/d4aea19) 不含 `src/tcp_sender.cc`、`src/tcp_imp_socket.cc` 或 `apps/tcp_ipv4.cc`，[`0794b5d` 的起始树](https://github.com/cs144/imp/tree/0794b5d) 包含三者。第 3 周测试接收端消息，第 4 周按 [Checkpoint 3 §4.1.2](https://cs144.github.io/assignments/check3.pdf#page=8) 用 `tcp_ipv4` 与 `tcp_native` 验证握手、双向收发与半关闭。 | 第 3、4 周共 4 项，修前全部失败，修后全部通过 |
+| CS144 部分 ACK · `211ed3e` | 按 [Checkpoint 3 §2.3](https://cs144.github.io/assignments/check3.pdf#page=6)，部分确认的段整段保留，超时重传最早未获完整确认的整段，完整确认后才移除该段。保留已有的 RTO 条件。 | 双语各 1 项，修前失败，修后通过 |
+
+- 串行通过 `npm run test:seo`（391/391）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。
+- 整卡生产预览复核 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、46 条正文段落断言及元数据。`/api/docs` 返回 404。375px 视口下 28 个课程和分类页均无文档级横向溢出。
+- 派生数据独立生成与构建内重建字节一致。296 条课程版本记录中只有 CS144 双语正文的哈希与提交时间更新，148 条搜索索引和目录路由无差异。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
