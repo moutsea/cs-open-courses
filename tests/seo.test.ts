@@ -1995,8 +1995,8 @@ test('software engineering and web development rewrites document verified versio
       [/Summer 2026/, /2027/, /Cole Nelson/, /React Native/, /OpenAI/, /CS400/, /3 credits/, /75-minute/, /Fall 2025/, /CS571-S26/, /BadgerAuth/],
       [/2026 年暑期/, /2027/, /Cole Nelson/, /React Native/, /OpenAI/, /CS400/, /3 学分/, /75 分钟/, /2025 年秋季/, /CS571-S26/, /BadgerAuth/]],
     ['web-development/fullstackopen',
-      [/Parts 0 through 14|14 parts/, /2026-04-25/, /5–14 credits/, /Open University/, /120-minute/, /certificate/, /BY-NC-SA 3\.0/, /Matti Luukkainen/],
-      [/14 个部分/, /4 月 25 日/, /5–14 学分/, /开放大学/, /120 分钟/, /证书/, /BY-NC-SA 3\.0/, /Matti Luukkainen/]],
+      [/Part 0–14/, /2026-04-25/, /5–14 credits/, /Open University/, /120-minute/, /certificate/, /BY-NC-SA 3\.0/, /Matti Luukkainen/],
+      [/Part 0–14/, /4 月 25 日/, /5–14 学分/, /开放大学/, /120 分钟/, /证书/, /BY-NC-SA 3\.0/, /Matti Luukkainen/]],
     ['web-development/mitweb',
       [/6\.9620/, /site\.weblab\.is/, /January 5/, /January 30/, /Milestone 0/, /Milestone 3/, /\$4,000/, /six-unit/, /40 or more hours/, /GitHub/],
       [/6\.9620/, /site\.weblab\.is/, /1 月 5 日/, /1 月 30 日/, /Milestone 0/, /Milestone 3/, /4000/, /6 单元/, /40 小时/, /GitHub/]]
@@ -2118,5 +2118,31 @@ for (const locale of ['en', 'zh'] as const) {
       ? [/at least 12 story points/, /submission\.txt.*selected stories.*each.*total.*video.*link/]
       : [/至少 12 故事点/, /submission\.txt.*选做.*各项.*总故事点.*演示视频链接/]
     for (const requirement of requirements) assert.match(completion, requirement)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 Full Stack open distinguishes course parts, credit ranges and module enrollment (' + locale + ')', async () => {
+    const path = 'web-development/fullstackopen'
+    const { course } = await loadCourse(locale, path)
+    const entry = (await buildSearchIndex()).find(item => item.path === path)
+    assert.ok(entry)
+    const summary = locale === 'en' ? course.summaryEn : course.summary
+    assert.match(summary || '', /Part 0–14/)
+    assert.equal(locale === 'en' ? entry.summaryEn : entry.summary, summary)
+    assert.doesNotMatch(course.content, /14[- ]parts?\b|14 个部分/)
+    assert.match(course.content, locale === 'en' ? /About.*5–14 credits/ : /About.*5–14 学分/)
+    assert.match(course.content, locale === 'en' ? /Part 0.*same exam.*5–15 credits/ : /Part 0.*5–15 学分.*同一场.*考试/)
+    const exercises = course.content.split(/(?=^#{2,3} )/m).find(section => /^### (?:Official course exercises|官方课程练习)\n/.test(section)) || ''
+    assert.match(exercises, locale === 'en' ? /Parts 6–14.*separate course.*exercises, submissions, and credit/ : /Part 6–14.*独立课程.*练习、提交与学分/)
+    const modules = [
+      'state-management', 'extension', 'graphql', 'typescript', 'react-native',
+      'continuous-integration', 'containers', 'relational-databases', 'nextjs'
+    ]
+    for (const [index, module] of modules.entries()) {
+      assert.ok(exercises.split('\n').some(line => line.includes(`[Part ${index + 6} `) &&
+        line.includes(`(https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-${module})`)),
+      `Part ${index + 6} must link to its course`)
+    }
   })
 }

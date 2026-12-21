@@ -8,21 +8,21 @@
 - 课程难度：🌟🌟
 - 预计学时：因人而异
 
-赫尔辛基大学 Full Stack open 免费全栈课程：14 个部分涵盖 React、Node.js、GraphQL、TypeScript、React Native、CI/CD、容器、SQL 与 Next.js。
+赫尔辛基大学 Full Stack open 免费全栈课程：Part 0–14 涵盖 React、Node.js、GraphQL、TypeScript、React Native、CI/CD、容器、SQL 与 Next.js。
 
 ### 概述
 
-2026-12-22 核对。英文主站 fullstackopen.com/en/ 持续更新，不再按年份发布独立版本；每个部分每年修订一至两次，已提交练习仍然有效。课程目前共 14 个部分（编号 0–14）。2026 年的主要变化包括：4 月 25 日新增 Part 14 Next.js；Part 10 更新 Expo；Part 7 改用 esbuild 并补充错误边界与前后端同仓库；Part 6 用 Zustand 取代 Redux；Part 5 纳入 React Router 与样式库；Part 8 升级到 Apollo Server 5 与 Apollo Client 4；Part 9 与 Part 11–13 于 2026 年 3 月迁到 courses.mooc.fi 平台；Part 4 已于 2025 年 8 月更新为 Express 5。
+2026-12-22 核对。英文主站 fullstackopen.com/en/ 持续更新，不再按年份发布独立版本；每个部分每年修订一至两次，已提交练习仍然有效。当前目录从 Part 0 排到 Part 14。2026 年的主要变化包括：4 月 25 日新增 Part 14 Next.js；Part 10 更新 Expo；Part 7 改用 esbuild 并补充错误边界与前后端同仓库；Part 6 用 Zustand 取代 Redux；Part 5 纳入 React Router 与样式库；Part 8 升级到 Apollo Server 5 与 Apollo Client 4；Part 9 与 Part 11–13 于 2026 年 3 月迁到 courses.mooc.fi 平台；Part 4 已于 2025 年 8 月更新为 Express 5。
 
-课程简介页写明课程完全免费，结业证书免费，赫尔辛基大学 ECTS 学分同样免费；页面标注课程价值 5–14 学分，另有 1–10 学分的配套项目，并说明内容与 2023 年春季校本全栈课程一致。Part 0 给出更细的划分：Part 0–5 组成 5 学分核心课（CSM141081），学分与等级按完成练习数计算（72 题对应 1 级，116 题对应 5 级）；Part 6–13 为 1–2 学分的独立模块，托管在 mooc.fi 平台；Part 14 增加 Next.js；可选项目通过开放大学注册，约每学分 17.5 小时，采用通过/不通过评分。
+About 页面写明课程完全免费，结业证书免费，赫尔辛基大学 ECTS 学分同样免费；页面标注课程价值 5–14 学分，另有 1–10 学分的配套项目，并说明内容与 2023 年春季校本全栈课程一致。Part 0 给出更细的划分：Part 0–5 组成 5 学分核心课（CSM141081），学分与等级按完成练习数计算（72 题对应 1 级，116 题对应 5 级）。Part 6–14 是 MOOC.fi 平台上的独立课程。官方指南注明 Part 6–9 和 Part 11–13 各 1 学分，Part 10 为 2 学分。可选项目通过开放大学注册，约每学分 17.5 小时，采用通过/不通过评分。
 
-学习者应具备良好的编程能力、基本 Web 编程与数据库知识以及 Git 基础，不要求事先学过 JavaScript。课程建议按顺序阅读，每个部分投入约 15–20 小时，完成前一阶段练习后再进入下一部分。练习通过 GitHub 提交，并在提交系统中标记完成；系统启用抄袭检测，且每个部分需单独提交。达到及格题数后，可在提交系统免费下载证书。若需赫尔辛基大学 ECTS 学分，还须通过开放大学注册并参加 120 分钟在线考试，考试覆盖 Part 1–5，不计入练习成绩等级。
+学习者应具备良好的编程能力、基本 Web 编程与数据库知识以及 Git 基础，不要求事先学过 JavaScript。课程建议按顺序阅读，每个部分投入约 15–20 小时，完成前一阶段练习后再进入下一部分。练习通过 GitHub 提交，并在提交系统中标记完成；系统启用抄袭检测，且每个部分需单独提交。达到及格题数后，可在提交系统免费下载证书。若需赫尔辛基大学 ECTS 学分，还须通过开放大学注册并参加 120 分钟在线考试，考试覆盖 Part 1–5，不计入练习成绩等级。Part 0 说明，5–15 学分适用同一场考试。
 
 材料作者：Part 0–8 与 Part 13 为 Matti Luukkainen；Part 9 由 Terveystalo 开发者编写；Part 10 为 Kalle Ilves；Part 11 由 Smartly 开发者编写；Part 12 为 Jami Kousa；网站由 Houston Inc 设计并审核。内容采用 CC BY-NC-SA 3.0 许可。站点提供官方中文翻译，但中文页面仍停留在较早版本（部分数量与学分说明落后），学分与 Part 14 等最新信息应以英文 about 与 Part 0 页面为准。
 
 ## 每周自学计划
 
-以下十二周路线是依据公开的 14 个部分自拟的学习安排，不是官方截止日期表。
+以下十二周路线按公开的 Part 0–14 自拟，供自学者安排进度。
 
 ### 第 1 周：Web 应用基础与 React
 
@@ -100,11 +100,23 @@
 
 ### 官方课程练习
 
-14 个部分均含配套练习；Part 0–5 构成可计学分的核心课，后续部分托管在 mooc.fi 平台。提交系统记录练习完成情况，用于证书与学分。
+Part 0–5 构成可计学分的核心课。核心课提交系统记录练习完成情况，用于证书与学分。
 
 - **步骤：** 按顺序阅读每个部分，完成示例应用与练习，通过 GitHub 和提交系统逐部分提交，并在系统中登记完成题数。
-- **完成判据：** Part 0–5 的练习数决定等级与学分（72 题对应 1 级，116 题对应 5 级，带星号题也计入）；达到及格线后可在提交系统免费下载证书。若需 ECTS 学分，还须注册开放大学并通过覆盖 Part 1–5 的 120 分钟在线考试。Part 6–13 在各自 mooc.fi 课程页登记。
-- **易错点：** Part 1–4 中带星号的练习计入成绩，但不是进入下一部分的必要条件；Part 5–13 没有这种区分。某个部分提交后不能继续补交该部分练习；私有仓库需把 mattiluukkainen 加为协作者。系统有抄袭检测，必须独立完成。
+- **完成判据：** Part 0–5 的练习数决定等级与学分（72 题对应 1 级，116 题对应 5 级，带星号题也计入）；达到及格线后可在提交系统免费下载证书。若需 ECTS 学分，还须注册开放大学并通过覆盖 Part 1–5 的 120 分钟在线考试。
+- **易错点：** Part 1–4 中带星号的练习计入成绩，但不是进入下一部分的必要条件；Part 5 没有这种区分。某个部分提交后不能继续补交该部分练习；私有仓库需把 mattiluukkainen 加为协作者。系统有抄袭检测，必须独立完成。
+
+Part 6–14 在 MOOC.fi 上设有独立课程，各课程页说明练习、提交与学分要求。
+
+- [Part 6 状态管理](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-state-management)
+- [Part 7 核心课程扩展](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-extension)
+- [Part 8 GraphQL](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-graphql)
+- [Part 9 TypeScript](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-typescript)
+- [Part 10 React Native](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-react-native)
+- [Part 11 CI/CD](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-continuous-integration)
+- [Part 12 容器](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-containers)
+- [Part 13 关系数据库](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-relational-databases)
+- [Part 14 Next.js](https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-nextjs)
 
 ### 官方 Full stack 项目
 
