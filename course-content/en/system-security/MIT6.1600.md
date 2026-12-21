@@ -92,7 +92,7 @@ Six Python 3 labs are published through the public mit-pdos/6.1600-labs reposito
 
 - Course Website: [Fall 2026 current offering](https://61600.csail.mit.edu/), [Fall 2026 calendar](https://61600.csail.mit.edu/2026/), [Fall 2023 archive](https://61600.csail.mit.edu/2023/), [Fall 2022 archive](https://61600.csail.mit.edu/2022/)
 - Recordings: the [2026 calendar](https://61600.csail.mit.edu/2026/) lists Panopto recordings. Playback requires signing in.
-- Textbooks: There is no required textbook, but the lecture notes are good reading materials.
+- Textbooks: No required textbook. Find the lecture materials in the course calendar.
 - Assignments: [Calendar and Labs](https://61600.csail.mit.edu/2026/), starter repository [mit-pdos/6.1600-labs](https://github.com/mit-pdos/6.1600-labs)
 
 ## Access
@@ -101,4 +101,4 @@ Checked on 2026-12-21. The calendar is public, along with course pages, handouts
 
 ## Personal Resources
 
-All the resources and assignments used by @PKUFlyingPig in this course are maintained in [PKUFlyingPig/MIT6.1600 - GitHub](https://github.com/PKUFlyingPig/MIT6.1600).
+[Study materials from @PKUFlyingPig](https://github.com/PKUFlyingPig/MIT6.1600)

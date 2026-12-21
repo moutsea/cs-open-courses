@@ -88,7 +88,7 @@ MIT 6.1600 以认证、传输、平台、软件与人因五层框架讲授计算
 
 - 课程网站：[Fall 2026 当前学期](https://61600.csail.mit.edu/)、[Fall 2026 日历](https://61600.csail.mit.edu/2026/)、[Fall 2023 归档](https://61600.csail.mit.edu/2023/)、[Fall 2022 归档](https://61600.csail.mit.edu/2022/)
 - 课程视频：[2026 日历](https://61600.csail.mit.edu/2026/)列有 Panopto 录像链接，播放需登录。
-- 课程教材：没有指定教材，每节课有 notes
+- 课程教材：无指定教材。各讲的课件可在课程日历中查看。
 - 课程作业：[Calendar 与 Labs](https://61600.csail.mit.edu/2026/)，起始仓库 [mit-pdos/6.1600-labs](https://github.com/mit-pdos/6.1600-labs)
 
 ## 开放情况
@@ -97,4 +97,4 @@ MIT 6.1600 以认证、传输、平台、软件与人因五层框架讲授计算
 
 ## 资源汇总
 
-@PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/MIT6.1600 - GitHub](https://github.com/PKUFlyingPig/MIT6.1600) 中。
+[@PKUFlyingPig 的自学资料](https://github.com/PKUFlyingPig/MIT6.1600)

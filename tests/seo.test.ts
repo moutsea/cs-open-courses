@@ -1010,6 +1010,34 @@ test('system-security rewrites document verified versions, access limits and pre
   assert.equal(bitcoinGuide.source, 'https://www.coursera.org/learn/cryptocurrency')
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`MIT 6.1600 renders neutral textbook guidance (${locale})`, async () => {
+    const coursePath = 'system-security/MIT6.1600'
+    const { content, contentLocale, facts, faq } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const guidance = locale === 'zh'
+      ? '课程教材：无指定教材。各讲的课件可在课程日历中查看。'
+      : 'Textbooks: No required textbook. Find the lecture materials in the course calendar.'
+    assert.ok(html.includes(guidance), 'Missing textbook guidance')
+    assert.equal(facts.resources.find(resource => resource.kind === 'textbook')?.available, false)
+    assert.ok(!faq.some(item => /textbook|教材/i.test(item.q)))
+  })
+
+  for (const [slug, author, repo] of [
+    ['MIT6.1600', 'PKUFlyingPig', 'MIT6.1600'],
+    ['SEEDLabs', 'LaPhilosophie', 'seedlab']
+  ]) {
+    test(`${slug} renders a personal resource credit with its repository (${locale})`, async () => {
+      const coursePath = `system-security/${slug}`
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const credit = locale === 'zh' ? `@${author} 的自学资料` : `Study materials from @${author}`
+      assert.ok(html.includes(credit), 'Missing personal resource credit')
+      assert.ok(html.includes(`href="https://github.com/${author}/${repo}"`))
+    })
+  }
+}
+
 test('MIT security guides keep the reviewed lab practice defensive', async () => {
   for (const locale of ['en', 'zh'] as const) {
     for (const slug of ['MIT6.1600', 'MIT6.858']) {

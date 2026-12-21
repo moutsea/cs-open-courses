@@ -97,4 +97,4 @@
 ## 资源汇总
 
 - SEED Labs 源码与指导：[seed-labs/seed-labs - GitHub](https://github.com/seed-labs/seed-labs)
-- @LaPhilosophie 在学习这门课中用到的所有资源和作业实现都汇总在 [LaPhilosophie/seedlab - GitHub](https://github.com/LaPhilosophie/seedlab) 中。
+- [@LaPhilosophie 的自学资料](https://github.com/LaPhilosophie/seedlab)

@@ -101,4 +101,4 @@ Checked on 2026-12-21. The SEED website, lab list, lab guides, setup manuals, sa
 ## Personal Resources
 
 - SEED Labs source and guides: [seed-labs/seed-labs - GitHub](https://github.com/seed-labs/seed-labs)
-- All resources and assignment implementations used by @LaPhilosophie in learning this course are maintained in [LaPhilosophie/seedlab - GitHub](https://github.com/LaPhilosophie/seedlab).
+- [Study materials from @LaPhilosophie](https://github.com/LaPhilosophie/seedlab)
