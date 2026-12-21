@@ -159,3 +159,8 @@
 
 - [北大软件分析实验手册第 49–69 行](https://github.com/Flying2019/sa-lab-handout/blob/main/README.md#L49-L69)区分本机构建所需的 JDK 17+、Python 3.8+、Make 与仅运行 Docker grader 所需的 Python、Docker。[默认构建脚本](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/run_build.sh#L5)执行 `make build`，[Makefile 第 12–30 行](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/Makefile#L12-L30)用仓库自带的 Gradle Wrapper 构建 Java 项目和检查 SMT，并用 Python 打包。
 - 错误来自双语课程 Markdown 的准备说明。两页均已更正本机依赖和 Docker grader 的宿主依赖，保留原有 Make 命令。沿 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 核对展示链路。两项新增渲染回归修前 0/2、修后 2/2，原有双语自测与打包回归同时通过。
+
+## 第二十轮复审事实核对
+
+- 南大[2024 实验页「过期提交」](http://docs.compilers.cpl.icu/2024/lab.md)明确要求截止后切到对应的 copy 分支并提交到同名作业，以 `lab2-copy` 为例。[实验总览](http://docs.compilers.cpl.icu/2024/lab-all/lab-all.md)另列延期申请，最晚截止后 72 小时，按最高提交分数的 70% 计。双语正文分别说明正常归档上传、延期计分和截止后自测。L0 复用提交流程，第 10 周按 copy 入口自测，无 OJ 账号时留存本地结果。未登录 OJ 或试交。
+- 双语渲染回归覆盖三个流程、L0 和第 10 周。新增用例修前 0/2、修后 2/2，原有两项归档上传与 L0 标准输出回归同时通过。

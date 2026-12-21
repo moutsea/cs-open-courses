@@ -1016,6 +1016,27 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(lab0, locale === 'zh' ? /多余的换行/ : /extra newline/)
   })
 
+  test(`NJU Compilers separates graded submissions from post-deadline practice (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lines = html.split('\n')
+    const git = lines.find(line => /<strong>(?:Git and submission|Git 规范)/.test(line)) || ''
+    const extension = lines.find(line => /<strong>(?:Graded extensions|延期计分)/.test(line)) || ''
+    const practice = lines.find(line => /<strong>(?:Self-testing after the deadline|截止后自测)/.test(line)) || ''
+    const lab0 = lines.find(line => line.startsWith('<li><strong>L0')) || ''
+    const week10 = html.split(/<h4[^>]*>(?:Week 10:|第 10 周：)/)[1]?.split('</ul>')[0] || ''
+
+    assert.match(git, locale === 'zh' ? /正常提交在截止前.*常规作业/ : /Before the deadline.*regular assignment/)
+    assert.match(extension, locale === 'zh' ? /申请延期.*72 小时.*70%/ : /request an extension.*72 hours.*70%/)
+    assert.match(practice, locale === 'zh'
+      ? /有 OJ 账号.*<code>lab2-copy<\/code> 分支.*同名作业/
+      : /OJ account.*assignment of the same name.*<code>lab2-copy<\/code> branch.*<code>lab2-copy<\/code> assignment/)
+    assert.match(lab0, locale === 'zh' ? /按上文分流.*截止后自测.*本地/ : /submission routes above.*after the deadline.*local/)
+    assert.match(week10, locale === 'zh' ? /切到对应的 <code>copy<\/code> 分支.*同名作业/ : /switch to the corresponding <code>copy<\/code> branch.*matching assignment/)
+    assert.match(week10, locale === 'zh' ? /无账号时记录本地自测结果/ : /local test results if no OJ account is available/)
+  })
+
   test(`NJU Compilers L4 covers both IR checks (${locale})`, async () => {
     const coursePath = 'compilers/NJU-Compilers'
     const { course } = await loadCourse(locale, coursePath)
