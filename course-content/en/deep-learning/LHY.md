@@ -47,7 +47,7 @@ The homeworks are the main project work of the course. Each homework has its own
 
 ### Homework 4: Training a Transformer
 
-- **Steps and output:** Follow the homework PDF to implement or configure the Transformer training pipeline, track training and validation metrics, and produce the required model output or predictions.
+- **Steps and output:** Train the Transformer following the homework PDF. Submit one `.txt` file to JudgeBoi with exactly 80 lines and 400 numbers per line. Submit reproducible source code separately to NTU COOL. The homework receives zero points if the code cannot be reproduced.
 - **Check:** Verify tokenization, sequence lengths, learning-rate schedule, and deterministic seeds; compare the final validation score with a simple baseline.
 - **Pitfall:** Reporting only training accuracy hides overfitting, and copying a public implementation without understanding the data pipeline makes debugging impossible.
 

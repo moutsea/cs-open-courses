@@ -433,6 +433,22 @@ test('LHY Homework 8 separates the NTU COOL quiz from self-study experiments', a
   }
 })
 
+test('LHY Homework 4 requires both the JudgeBoi file and reproducible source code', async t => {
+  const coursePath = 'deep-learning/LHY'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const homework = html.match(/<h3[^>]*>(?:Homework 4:|作业 4：)[^<]*<\/h3>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(homework, locale === 'zh'
+        ? /向 JudgeBoi 提交一个 <code>\.txt<\/code> 文件，恰好 80 行，每行 400 个数/
+        : /Submit one <code>\.txt<\/code> file to JudgeBoi with exactly 80 lines and 400 numbers per line/)
+      assert.match(homework, locale === 'zh' ? /另向 NTU COOL 提交可复现的源码/ : /Submit reproducible source code separately to NTU COOL/)
+      assert.match(homework, locale === 'zh' ? /代码无法复现时，作业记零分/ : /The homework receives zero points if the code cannot be reproduced/)
+    })
+  }
+})
+
 test('CMU 10-414 final project allows teams of two or three and only a solo exception', async t => {
   const coursePath = 'machine-learning-systems/CMU10-414'
   for (const locale of ['en', 'zh'] as const) {
