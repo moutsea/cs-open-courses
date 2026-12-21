@@ -164,3 +164,5 @@
 
 - 南大[2024 实验页「过期提交」](http://docs.compilers.cpl.icu/2024/lab.md)明确要求截止后切到对应的 copy 分支并提交到同名作业，以 `lab2-copy` 为例。[实验总览](http://docs.compilers.cpl.icu/2024/lab-all/lab-all.md)另列延期申请，最晚截止后 72 小时，按最高提交分数的 70% 计。双语正文分别说明正常归档上传、延期计分和截止后自测。L0 复用提交流程，第 10 周按 copy 入口自测，无 OJ 账号时留存本地结果。未登录 OJ 或试交。
 - 双语渲染回归覆盖三个流程、L0 和第 10 周。新增用例修前 0/2、修后 2/2，原有两项归档上传与 L0 标准输出回归同时通过。
+- 2026-12-22 对照斯坦福 [CS242 Fall 2026 课表](https://web.stanford.edu/class/cs242/materials.html)及保存的官方 HTML。课表列出 18 份讲义和 1 份 Haskell 笔记，第 8 讲为 [Continuations](https://web.stanford.edu/class/cs242/materials/lectures/lecture08.pdf)。评审匿名核验 19 份均返回 HTTP 200 和 `application/pdf`。双语页面补齐公开入口，区分 Canvas 中的当季作业与录像，并保留 [2019 作业归档](https://stanford-cs242.github.io/f19/assignments/)实践路线。
+- CS242 双语渲染回归覆盖讲义入口、数量、第 8 讲示例、当季课程权限和 2019 作业路线。新增用例修前 0/2、修后 2/2，原有两项 2019 期末项目回归同时通过。

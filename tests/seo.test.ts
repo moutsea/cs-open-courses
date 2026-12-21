@@ -1165,6 +1165,24 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 distinguishes public Fall 2026 lecture PDFs from restricted coursework (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const overview = html.split(/<h3[^>]*>(?:Overview|课程概况)<\/h3>/)[1]?.split('<h3')[0] || ''
+
+    assert.match(overview, /href="https:\/\/web\.stanford\.edu\/class\/cs242\/materials\.html"/)
+    assert.match(overview, locale === 'zh'
+      ? /18 份讲义和 1 份 Haskell 笔记.*无需登录/
+      : /18 lecture PDFs and one Haskell notes PDF without signing in/)
+    assert.match(overview, /href="https:\/\/web\.stanford\.edu\/class\/cs242\/materials\/lectures\/lecture08\.pdf"[^>]*>[^<]*Continuations/)
+    assert.match(overview, locale === 'zh'
+      ? /2026 秋季作业说明和课堂录像通过 Canvas 提供.*需要课程权限/
+      : /Fall 2026 assignment handouts and lecture recordings are available through Canvas with course access/)
+    assert.match(html, /href="https:\/\/stanford-cs242\.github\.io\/f19\/assignments\/"[^>]*>/)
+    assert.match(html, locale === 'zh' ? /2019 秋季的八次作业和期末项目均公开/ : /Fall 2019 sequence is public and can still be used as a complete study path/)
+  })
+
   test(`CS242 Fall 2019 final has option-specific submissions (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
