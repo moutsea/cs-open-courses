@@ -215,6 +215,19 @@ test('programming-introduction rewrites keep complete metadata, weekly plans and
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`COS126 ${locale} renders the Booksite Percolation API`, async () => {
+    const coursePath = 'programming-introduction/java/COS126'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    assert.equal(contentLocale, locale)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    for (const method of ['open', 'isOpen', 'isFull', 'percolates']) {
+      assert.ok(html.includes(`<code>${method}</code>`), `Missing Booksite method ${method}`)
+    }
+    assert.ok(!html.includes('numberOfOpenSites'), 'Booksite does not expose numberOfOpenSites')
+  })
+}
+
 test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {
   const en = await loadCourse('en', 'machine-learning/CS189')
   const seo = getCourseSeo(en.course, 'en', en.facts)

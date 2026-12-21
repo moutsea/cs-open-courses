@@ -339,6 +339,14 @@ MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标�
 
 复审覆盖相对 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据、回归测试和核对记录。
 
+## 第十四轮评审返工与复验（2026-12-22）
+
+评审起点为 `3c17b46`。COS126 双语 Markdown 把 Coursera 版的 `numberOfOpenSites()` 列入 Booksite 作业的必需接口，经过 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 显示在两种语言的详情页。按 Princeton 的 [Booksite 题面](https://introcs.cs.princeton.edu/java/assignments/percolation.html) 和[评分说明](https://introcs.cs.princeton.edu/java/assignments/checklist/percolation.html)，在两份正文中删除该要求，保留 `open`、`isOpen`、`isFull`、`percolates`。两条新增渲染回归在修前均因多出的接口失败，修后均通过。
+
+串行通过 SEO 496/496、搜索 124/124、UI 30/30、TypeScript、lint 和生产构建（445/445，含派生数据生成）。仅两条 COS126 修订记录更新，搜索索引和路由数据保持一致。34 个编程入门静态页通过 SEO 检查，Chromium 在 `localhost` 上复验 34/34 页均返回 200 且在 375px 下无横向溢出。双语课程 API 均返回 200，每种语言各含 17 门编程入门和 7 门系统安全课程。直接用 `127.0.0.1` 访问英文路径仍会触发本地重定向循环，本次验证使用 `localhost` 完成，应用路由保持原样。
+
+复审范围为相对 `b191994` 的整卡差异，包括 17 对双语课程页、既有指南、派生数据和回归测试。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
