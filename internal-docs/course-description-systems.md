@@ -160,6 +160,21 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务上，32 个双语详情页和 8 个分类页均返回 200。核对 32 页的唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD 以及四门课的修正内容。两种语言的课程 API 各核对 16 条目录记录，搜索按对应语言课程名查询共命中 32/32。测试使用 `localhost` 与 Next 的内部重写主机名保持一致。`/api/docs` 返回 404，公开文件和构建输出无本核验文档。
 - 本轮核对公开实验规格和本地生产输出，未运行课程实验、判题器或模拟器。
 
+## 第三轮返工（2026-12-22）
+
+本轮从评审版本 `29a5e58edb3bb203a2d2674671721ba716de6d4d` 开始。远端 `main` 经 `git ls-remote` 核对仍为 `b191994d4dc933eaf912c0849b5ca2e8432825d9`，已在本分支提交历史中。三处错误均来自双语 Markdown 正文。详情页通过 `loadCourse` 读取正文，由 `markdownToHTML` 渲染进 `article`。本轮改动集中在评审点名的三对正文、回归测试、课程版本记录及本说明。
+
+| 评审项与提交 | 规格依据与修正 |
+| --- | --- |
+| Nand2Tetris Project 5（`088dd2a`） | 按[官方 Project 5](https://www.nand2tetris.org/project05) 的 Contract 和 Testing，分别测试 `Memory.hdl` 和 `CPU.hdl`，再用 Hardware Simulator 加载自写的 `Computer.hdl`。核对 Add、Max、Rect 三组结果与各自的 `.cmp` 一致。 |
+| Stanford CS110 Lab 3（`b9246c1`） | 按 [Winter 2020 Lab 3](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/lab3/) 的三题修正步骤与判据。追踪多进程 mergesort 和信号的作用，计算虚拟内存页边界，判断进程在阻塞与就绪间的转换。移除原文误列的线程改写和加速比。 |
+| Berkeley EECS 16B Labs 7–8（`7d765ad`） | 按 Spring 2024 的 [Lab 7](https://links.eecs16b.org/lab7-note) 验证小车左右轮等速直行，按 [Lab 8](https://links.eecs16b.org/lab8-note) 划分录音，仅用训练集拟合 PCA 基底和类别质心，仅用留出集评估准确率。 |
+
+- `tests/seo.test.ts` 为每项新增英文、中文各一条定向回归。六条断言在 `29a5e58` 的正文上全部失败，在三项修正后全部通过。串行复跑 `npm run test:seo`（403/403）、`npm run test:ui`（30/30）、`tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`，均退出 0。生产构建生成 445/445 个静态页面。
+- `npm run data:generate` 生成 148 条搜索记录与 296 条课程版本记录。与评审版本相比，仅六份修订正文的版本条目更新，且逐条核对了正文 SHA-256。搜索索引与路由表逐字节不变。构建内再次生成后，三个派生文件的 SHA-256 均与构建前一致。
+- 本地生产服务复验完整 C06。32 个双语详情页与 8 个分类页返回 200。核对详情页唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD、此前修正内容及本轮六个实际 HTTP 响应的 `article`。双语课程 API 共核对 32 条记录，搜索共命中 32/32。`/api/docs` 返回 404，公开文件与构建输出未发现本内部说明。
+- 本轮核验覆盖公开实验规格、测试与站点生产输出。未运行课程实验、判题器或模拟器。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
