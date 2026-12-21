@@ -21,38 +21,38 @@ The weekly sequence below is a self-designed sequence through the public labs; i
 ### Week 1: Lab environment and access control
 
 - **Topic:** Ubuntu 20.04 VM or container setup, accounts, permissions, and Set-UID risks.
-- **Practice:** Install the SEED VM or container environment, take a clean snapshot, and complete the Environment Variable and Set-UID lab.
+- **Practice:** Set up a SEED virtual machine or container, save a clean snapshot, and review file ownership and Set-UID permissions in the sample configuration.
 - **Checkable output:** Setup log, environment snapshot name, and a permission/risk report for Set-UID behavior.
 
 ### Week 2: Software security and buffer-overflow defenses
 
 - **Topic:** Buffer overflow, stack layout, non-executable stack, and countermeasure evaluation.
-- **Practice:** Run the Buffer Overflow Attack Lab (Set-UID version) in the provided VM and record the countermeasure experiment results described in the handout.
-- **Checkable output:** A defense verification table showing how each tested protection changes the lab's observed behavior; no standalone exploit tutorial.
+- **Practice:** Read the Buffer Overflow Attack Lab (Set-UID) overview and check which memory protections are enabled in a local sample build.
+- **Checkable output:** A checklist recording each protection, where it is enabled, and what it protects.
 
 ### Week 3: Web security defenses
 
 - **Topic:** XSS, CSRF, SQL injection, and clickjacking mitigations.
-- **Practice:** Run the corresponding web labs on isolated local containers and verify fixes at the application and browser-policy level.
-- **Checkable output:** A vulnerability-class-to-fix checklist with before/after test evidence.
+- **Practice:** Read a Web lab overview and review the corresponding safeguards in a patched local sample and its browser configuration.
+- **Checkable output:** A table linking each safeguard to a configuration check or a regression test for expected behavior.
 
 ### Week 4: Network security in an isolated lab
 
 - **Topic:** Packet sniffing and spoofing, ARP cache poisoning, and local network defenses.
-- **Practice:** Complete one networking lab entirely inside a host-only virtual network and inspect the captured traffic.
+- **Practice:** Read a networking lab overview and inspect a capture of ordinary traffic in a host-only virtual network.
 - **Checkable output:** An annotated packet capture and a list of detection or prevention controls.
 
 ### Week 5: Firewalls, VPNs, and TLS/PKI
 
 - **Topic:** Firewall configuration, VPN tunneling, TLS, PKI, and certificate validation.
-- **Practice:** Configure a local firewall/VPN lab and complete the PKI/TLS exercises with a local certificate authority.
+- **Practice:** Review local firewall and VPN rules, test the expected allow and deny behavior, and check a TLS certificate chain issued by a local certificate authority.
 - **Checkable output:** Configuration files, a passing connectivity/blocking test matrix, and a certificate-chain review.
 
 ### Week 6: Cryptography implementation checks
 
 - **Topic:** Secret-key encryption modes, hash length extension, padding oracles, and random number generation.
-- **Practice:** Complete the secret-key encryption and hash labs, then write tests that detect nonce reuse and weak padding handling in sample code.
-- **Checkable output:** A cryptography misuse checklist and tests demonstrating detection of the related failure modes.
+- **Practice:** Read the encryption and hash lab overviews and check an example application against its library’s API guidance for nonces and authenticated encryption.
+- **Checkable output:** A checklist with the API requirement, the observed use, and any recommended correction.
 
 ### Week 7: System and mobile security
 
@@ -63,8 +63,8 @@ The weekly sequence below is a self-designed sequence through the public labs; i
 ### Week 8: Blockchain lab and portfolio review
 
 - **Topic:** Smart-contract reentrancy and cumulative lab review.
-- **Practice:** Complete the Smart Contract Reentrancy lab on a local test chain, fix the contract, and write regression tests; assemble the eight-week lab journal.
-- **Checkable output:** A patched contract, test output, and a consolidated report mapping each lab to its defense and verification method.
+- **Practice:** Read the Smart Contract Reentrancy overview, review the order of state updates and external calls in a corrected example, and check that expected transactions still pass.
+- **Checkable output:** A review of the corrected contract, test results, and a summary of the defensive checks across the eight weeks.
 
 ## Projects and Practice
 
@@ -73,12 +73,12 @@ The weekly sequence below is a self-designed sequence through the public labs; i
 The project publishes 41 lab pages across seven categories: Software Security (9), Networking (12), Web (5), System (2), Cryptography (8), Blockchain (3), and Mobile (2). Check each lab’s official page for its guide, setup files, and suggested time. The Week 1 [Environment Variable and Set-UID Lab](https://seedsecuritylabs.org/Labs_20.04/Software/Environment_Variable_and_SetUID/) lists `Labsetup.zip` and suggests 3 supervised hours. The [Buffer Overflow Lab](https://seedsecuritylabs.org/Labs_20.04/Software/Buffer_Overflow_Setuid/) also lists `Labsetup.zip` and suggests 2 supervised hours. It is a representative example from the [Software Security topic](https://seedsecuritylabs.org/Labs_20.04/Software/), with an [experimental guide](https://seedsecuritylabs.org/Labs_20.04/Files/Buffer_Overflow_Setuid/Buffer_Overflow_Setuid.pdf) and matching [textbook chapter](https://www.handsonsecurity.net/files/chapters/buffer_overflow_c.pdf).
 
 - **Setup steps:** Install the prebuilt Ubuntu 20.04 VM or container setup, take a snapshot, and follow the selected lab’s setup instructions. If the lab provides an archive, copy it into a local directory inside the VM and unpack it there. Check: the container or VM builds and the lab's starter commands run. Pitfall: unpacking in a shared folder causes permission and build failures.
-- **Lab steps:** Read the PDF overview, run the provided tasks and countermeasure experiments, and answer the lab questions. Check: the lab's stated observations reproduce and the report explains which defense changed the outcome. Pitfall: mixing Ubuntu 20.04 lab files with the retired 12.04 VM or treating beta blockchain labs as stable.
+- **Reading and verification:** Use the PDF overview to identify the controls discussed in the lab. Prepare a reading report or a configuration check that explains what each control protects and which evidence supports the conclusion. Pitfall: mixing Ubuntu 20.04 lab files with the retired 12.04 VM or treating beta blockchain labs as stable.
 - **Compatibility:** Apple Silicon machines use a VMware Fusion setup with Ubuntu 22.04 because the prebuilt 20.04 VM lacks VirtualBox support; ARM porting is still in progress and some labs are unsupported there. The Heartbleed lab requires the older Ubuntu 12.04 VM.
 
 ### Self-designed defensive exercises
 
-- **Fix verification report:** Steps: choose one web or software lab, apply a defense in the sample application, and rerun the lab's checks. Check: the defense blocks the failure while legitimate behavior still passes. Pitfall: breaking the application to make the failure disappear.
+- **Fix verification report:** Select a documented fix from a Web or software lab and verify the patched sample with targeted regression tests for expected behavior. Record the fix, the behavior covered, and the result. Pitfall: a fix that breaks legitimate application behavior.
 - **Configuration audit:** Steps: review kernel, service, and certificate settings touched by Weeks 5-7 and record them in a checklist. Check: every item lists the expected value, observed value, and rationale. Pitfall: applying host changes outside an isolated VM.
 
 ## Course Resources

@@ -420,7 +420,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'MIT 6.858 System Security Study Guide: Zoobar Labs & SecFS',
       description: 'MIT 6.858 / 6.5660 builds secure systems through papers and zoobar labs on privilege separation, symbolic execution, browser security, and WebAuthn.',
       prerequisites: 'MIT 6.1020 and 6.1800 (or equivalent programming and computer systems background) are the stated prerequisites; the labs use C and Python.',
-      steps: ['Read the threat-model papers and write a short threat model before starting the zoobar labs.', 'Complete the lab handouts with unmodified Makefile and grading scripts, documenting each trust boundary and the failure each fix blocks.', 'Use the symbolic execution lab to find bugs in supplied Python code, then verify fixes with regression tests; study the SecFS/SUNDR material as a design exercise.'],
+      steps: ['Read the threat-model papers and outline the trust boundaries in zoobar.', 'Prepare a reading report on the memory protections in the Lab 1 handout and verify the settings in a local sample build.', 'Review regression tests for a documented fix and read the SecFS/SUNDR material as a design case study.'],
       pitfalls: 'Never modify grading scripts or the Makefile, keep one semester\'s handouts and starter code together, snapshot the VM before each lab, and state which failure mode each defense blocks.',
       version: 'Spring 2023 is the latest public archive and lists five labs plus two quizzes. The 2022 archive\'s Lab 5 is the SecFS final lab based on SUNDR, not the 2023 ACME/WebAuthn lab.'
     },
@@ -428,7 +428,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'MIT 6.858 系统安全中文资料：Zoobar 实验与难度',
       description: 'MIT 6.858 / 6.5660 以研究论文与五个 zoobar 实验讲授安全系统构建，涵盖特权分离、符号执行、浏览器安全与 WebAuthn。',
       prerequisites: '先修要求为 MIT 6.1020 与 6.1800（或同等编程与计算机系统基础）；实验使用 C 与 Python。',
-      steps: ['先阅读威胁模型论文并写出简短威胁模型，再开始 zoobar 实验。', '使用未修改的 Makefile 与评测脚本完成实验讲义，记录每条信任边界以及修复所阻断的失效模式。', '用符号执行实验在提供的 Python 代码中找缺陷，并以回归测试验证修复；将 SecFS/SUNDR 材料作为设计练习阅读。'],
+      steps: ['阅读威胁模型论文，列出 zoobar 的信任边界。', '阅读 Lab 1 讲义并写一份内存防护阅读报告，核对本地示例构建的防护设置。', '复核已知修复的回归测试，并把 SecFS/SUNDR 资料作为设计案例阅读。'],
       pitfalls: '不要修改评测脚本或 Makefile；同一学期的讲义与起始代码要配套使用，每个实验前保存虚拟机快照，并说明每项防御阻断的失效模式。',
       version: 'Spring 2023 是最新公开归档，包含五个实验与两次测验。2022 归档的 Lab 5 是基于 SUNDR 的 SecFS 期末实验，与 2023 的 ACME/WebAuthn 实验不同。'
     }

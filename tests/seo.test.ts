@@ -718,3 +718,28 @@ test('SEED Labs presents the setup materials and time for each example lab', asy
     assert.doesNotMatch(html, /Each lab page provides|每个实验页面提供|<code>labsetup\.zip<\/code>/, locale)
   }
 })
+
+test('SEED and MIT 6.858 recommend defensive self-study deliverables', async () => {
+  const guide = courseGuides['system-security/MIT6.858']
+  for (const locale of ['en', 'zh'] as const) {
+    const coursePath = 'system-security/SEEDLabs'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const practice = [...html.matchAll(/<li><strong>(?:Practice:|练习：)<\/strong>(.*?)<\/li>/g)].map(([, text]) => text)
+    assert.equal(practice.length, 8, locale)
+    assert.doesNotMatch(practice.join(' '), /(?:complete|run) (?:the|one|a) [^.]*?(?:labs?|exercises)|(?:完成|运行)[^。]*?实验/i, locale)
+    assert.match(html, locale === 'en' ? /reading report or a configuration check/ : /阅读报告或配置检查/, locale)
+    assert.doesNotMatch(html, /run the provided tasks|rerun the lab&#39;s checks|运行提供任务|重跑实验检查/, locale)
+
+    const mitPath = 'system-security/MIT6.858'
+    const mit = await loadCourse(locale, mitPath)
+    const mitHtml = await markdownToHTML(mit.content.content, { locale: mit.contentLocale, coursePath: mitPath }, { removeFirstHeading: true })
+    assert.match(mitHtml, locale === 'en'
+      ? /Lab 1: Buffer overflows:<\/strong>[^<]*reading report/
+      : /Lab 1：缓冲区溢出：<\/strong>[^<]*阅读报告/, locale)
+    assert.doesNotMatch(mitHtml, /complete the required parts|完成要求的部分/, locale)
+    const steps = guide[locale]!.steps.join(' ')
+    assert.match(steps, locale === 'en' ? /reading report/ : /阅读报告/, locale)
+    assert.doesNotMatch(steps, /Complete the lab handouts|完成实验讲义/, locale)
+  }
+})

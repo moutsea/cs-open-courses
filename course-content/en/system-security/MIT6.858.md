@@ -51,8 +51,8 @@ The weekly sequence below is a self-designed study plan around the public readin
 ### Week 6: Symbolic execution and verification
 
 - **Topic:** Symbolic and concolic execution, bug finding, and verification.
-- **Practice:** Read the EXE and Knox papers plus the Lab 3 handout; run a symbolic execution exercise against supplied buggy Python code and record the branch conditions reached.
-- **Checkable output:** The symbolic execution tool or test outputs, a bug report for each discovered failure, and proposed fixes with regression tests.
+- **Practice:** Read the EXE and Knox papers and the Lab 3 handout. Review how the examples describe branch coverage and how a regression test can verify a documented fix.
+- **Checkable output:** A reading report with a coverage limitation and a regression test for the corrected behavior.
 
 ### Week 7: Web, network, and authentication security
 
@@ -72,7 +72,7 @@ The weekly sequence below is a self-designed study plan around the public readin
 
 The Spring 2023 archive lists five labs and no final project. Lab handouts specify deliverables and grading uses unmodified Makefile and grading scripts.
 
-- **Lab 1: Buffer overflows:** Steps: read the handout, explore zoobar, and complete the required parts and written analysis. Check: automated grading scripts on the provided Makefile and lab submission parts (part 1, part 2, all parts). Pitfalls: keep the starter code at the matching semester version and do not change grading scripts; frame the write-up around the memory-safety failure and the defense that blocks it.
+- **Lab 1: Buffer overflows:** Prepare a reading report on the memory-safety issue discussed in the handout and the role and limits of each mitigation. Verify which protections are enabled in a local sample build.
 - **Lab 2: Privilege separation and server-side sandboxing:** Steps: split zoobar into components with separate privileges, implement the required interfaces, and document each trust boundary. Check: parts 1-3 grading scripts. Pitfalls: an incomplete split leaves one component able to act for the whole application; test failure cases for each boundary.
 - **Lab 3: Symbolic execution:** Steps: build the symbolic execution tool on the provided skeleton, run it on the supplied Python examples, and explain the branches explored. Check: part 1 and final grading scripts. Pitfalls: path explosion and incorrect branch constraints; start with small programs and verify each discovered path.
 - **Lab 4: Browser security:** Review the lab handout and check browser defenses in a local zoobar instance. Check: regression tests for same-origin policy and cookie scope cover permitted and denied behavior. Pitfall: treating the origin and the cookie scope as the same boundary.
@@ -85,7 +85,7 @@ The 2022 archive offers a secure file system project as Lab 5 or as an alternati
 ### Self-designed defensive exercises
 
 - **Mitigation report:** Steps: pair each zoobar lab with a written list of the vulnerability class, the defense implemented, and a test that fails when the defense is removed. Check: every claim maps to a concrete test or configuration. Pitfall: describing a fix without demonstrating the blocked failure mode.
-- **Threat-model review:** Steps: review the threat model from Week 1 after finishing the labs and update assumptions. Check: each lab maps to one threat-model row. Pitfall: treating the model as static while the system design changes.
+- **Threat-model review:** Revisit the Week 1 threat model after reading the five lab handouts and update its assumptions. Map each topic to a trust boundary or security property. Pitfall: carrying forward assumptions after the system design changes.
 
 ## Resources
 
