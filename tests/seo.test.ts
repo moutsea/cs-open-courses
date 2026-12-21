@@ -1733,19 +1733,32 @@ for (const locale of ['en', 'zh'] as const) {
     const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
     const week8 = html.match(/<h4[^>]*>(?:Week 8|第 8 周)[\s\S]*?(?=<h4)/)?.[0] || ''
     const week10 = html.match(/<h4[^>]*>(?:Week 10|第 10 周)[\s\S]*?(?=<h3)/)?.[0] || ''
+    const docker = html.split('\n').find(line => line.startsWith('<li><strong>Docker')) || ''
+    assert.match(docker, locale === 'zh'
+      ? /<code>grader\/<\/code> 和 <code>public-tests\/<\/code>.+登录.+<code>course\/materials<\/code>.+预构建镜像.+挂载/
+      : /<code>grader\/<\/code> and <code>public-tests\/<\/code>.+<code>course\/materials<\/code>.+course login.+prebuilt image.+mount/)
     assert.match(week8, locale === 'zh'
-      ? /在课程 Docker 镜像内验证配置与功能点/
-      : /check the configuration and required language features inside the course Docker image/)
+      ? /有课程权限时，在课程 Docker 镜像内用 grader 验证配置与必做功能点/
+      : /With course access, use the grader in the course Docker image to check the configuration and required language features/)
     assert.match(week8, locale === 'zh'
       ? /<code>compilerlab\.yaml<\/code> 校验无误，必做功能点测试通过/
       : /<code>compilerlab\.yaml<\/code> validates and the required feature tests pass/)
     assert.doesNotMatch(week8, /算法题|algorithm tests|public suite/i)
+    assert.match(week8, locale === 'zh'
+      ? /无课程账号时，按公开功能点表自建正反例，检查合法程序的运行结果和非法程序的诊断/
+      : /Without a course account, write positive and negative cases from the public feature list and check the run output for valid programs and diagnostics for invalid programs/)
     assert.match(week10, locale === 'zh'
       ? /用自设计语言实现两道算法题，将源码登记到 <code>compilerlab\.yaml<\/code> 的 <code>algorithms<\/code> 列表/
       : /Implement both algorithms in the designed language and register the source files under <code>algorithms<\/code> in <code>compilerlab\.yaml<\/code>/)
     assert.match(week10, locale === 'zh'
-      ? /完整公开套件通过，包括功能点和两道算法题/
-      : /The full public suite passes, including the feature tests and both algorithm tasks/)
+      ? /有课程权限时，完整公开套件通过，包括功能点和两道算法题/
+      : /With course access, the full public suite passes, including the feature tests and both algorithm tasks/)
+    assert.match(week10, locale === 'zh'
+      ? /无课程账号时，运行两道算法题的公开样例，逐项比对实际输出和预期输出/
+      : /Without a course account, run the public samples for both algorithms and compare actual and expected outputs/)
+    assert.match(week10, locale === 'zh'
+      ? /把功能正反例和算法样例的结果记为自测/
+      : /record the feature case and algorithm sample results as self-tests/i)
   })
 }
 

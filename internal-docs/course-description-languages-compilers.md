@@ -166,3 +166,9 @@
 - 双语渲染回归覆盖三个流程、L0 和第 10 周。新增用例修前 0/2、修后 2/2，原有两项归档上传与 L0 标准输出回归同时通过。
 - 2026-12-22 对照斯坦福 [CS242 Fall 2026 课表](https://web.stanford.edu/class/cs242/materials.html)及保存的官方 HTML。课表列出 18 份讲义和 1 份 Haskell 笔记，第 8 讲为 [Continuations](https://web.stanford.edu/class/cs242/materials/lectures/lecture08.pdf)。评审匿名核验 19 份均返回 HTTP 200 和 `application/pdf`。双语页面补齐公开入口，区分 Canvas 中的当季作业与录像，并保留 [2019 作业归档](https://stanford-cs242.github.io/f19/assignments/)实践路线。
 - CS242 双语渲染回归覆盖讲义入口、数量、第 8 讲示例、当季课程权限和 2019 作业路线。新增用例修前 0/2、修后 2/2，原有两项 2019 期末项目回归同时通过。
+
+## 第二十一轮复审事实核对
+
+- 评审核对[上交 2026 实验开发指南](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/tutorial.html)第 207–215、239–242 和 272 行，确认官方本地评测所需的 `grader/` 与 `public-tests/` 随登录后获取的 `course/materials` 提供，预构建镜像运行时仍需挂载材料目录。本轮未取得教程正文，沿用该评审证据。另用已保存的[官方算法题页面](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/algorithm.html)核对前缀表达式求值和合并有序数组均提供公开输入与预期输出样例。未登录课程平台或运行受限 grader。
+- 双语课程正文保留有权限者第 8 周验证配置与必做功能、第 10 周完成两道算法题后运行完整公开套件的顺序。无课程账号者第 8 周按公开功能点表自建正反例，第 10 周比对两道算法题公开样例的实际与预期输出，并将结果记为自测。沿 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 核对展示链路，双语渲染回归修前 0/2、修后 2/2。
+- 串行验证通过：SEO 469/469、UI 30/30、gaps 124/124、lint、类型检查与生产构建 445/445。核对本卡 20 个生产课程页的周计划、H1、描述和 canonical，并确认上交双语页面包含两条验收路线和公开资源链接。重生成后 296 个课程正文哈希均匹配，本轮仅两个上交修订条目变化，搜索索引和目录路由逐字节一致。

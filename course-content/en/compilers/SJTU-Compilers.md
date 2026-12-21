@@ -26,7 +26,7 @@ Prepare the following:
 
 - **Compiler foundations:** lexing, parsing, AST design, symbol tables, type checking, an intermediate representation, instruction selection and register allocation. The lecture slides provide the theory; the lab requirements describe the minimum implementation.
 - **Target environment:** the grading image is Ubuntu 24.04 on `linux/amd64` and includes common toolchains. C/C++, Rust or another language with a reproducible build inside that image works. The grader executes `setup.sh`, `build.sh`, `compile.sh` and `run.sh` as separate Bash processes under root without sudo prompts.
-- **Docker:** build or load the course image, mount the project directory, and run the provided grader locally before using the remote pipeline. The course page provides a prebuilt image archive through the SJTU Netdisk link for enrolled students.
+- **Docker:** the official local grader needs `grader/` and `public-tests/` from `course/materials`, which requires a course login. Enrolled students can get the prebuilt image through SJTU Netdisk and still need to mount the materials directory. Without a course account, follow the self-tests in Weeks 8 and 10.
 - **Language specification:** write an EBNF grammar and define evaluation order, scoping, shadowing, negative division/modulo, string operations, array bounds, runtime errors and custom-type construction/access rules before coding.
 - **Scripting and Git:** a private GitLab repository named `compilerlab-2026`, a script-driven build, Python output checking, and Git commit history that demonstrates individual work. The pipeline expects a `submit` branch.
 
@@ -34,7 +34,7 @@ Prepare the following:
 
 The lab is a single project with three layers: required language features, optional advanced tasks, and two algorithm tests written in the designed language.
 
-1. **Compiler design and implementation (30% of the final grade):** design a typed, Turing-complete source language with a documented grammar and implement a compiler that produces a runnable artifact. Output: `docs/grammar.ebnf`, a design document, and the compiler built by `build.sh`. Check: all required features pass the official grader, invalid programs are rejected with diagnostics, and a clean build works in the course container.
+1. **Compiler design and implementation (30% of the final grade):** design a typed, Turing-complete source language with a documented grammar and implement a compiler that produces a runnable artifact. Output: `docs/grammar.ebnf`, a design document, and the compiler built by `build.sh`. Check that invalid programs are rejected with diagnostics and that a clean build works in a container. With course access, use the official grader to check all required features. Without a course account, use the positive and negative cases in Week 8.
 2. **Language feature completeness (15% of the final grade):** cover the required base semantics listed in the requirements: 64-bit signed integers, five arithmetic operators, six comparisons, defined negative division/modulo, ASCII strings with escapes, booleans and logic with short-circuit behavior, undefined-name rejection, at least three levels of lexical scope, shadowing rules, function scopes, conditionals, compile-time-unknown loops, user-defined functions and recursion, arrays with documented out-of-bounds behavior, custom types with static construction/access checks, stdin character input, stdout string output, string concatenation, equality and substring. Output: feature tests declared in `compilerlab.yaml`. Check: each feature has at least one test that compiles, runs and matches expected output or expected rejection.
 3. **Optional task selection (10% of the final grade):** choose one of three directions. **Deterministic parallelism** requires an ordered parallel map, adjustable parallel degree, and static safety rules. **Middle-end optimization** requires constant propagation, branch pruning, unreachable-block deletion and dead-code elimination, plus a report with before/after IR or CFGs, correctness comparisons and instruction/basic-block statistics; existing LLVM optimization output cannot substitute for the learner's own pass. **Variant custom types** requires constructors, pattern matching, static safety (wrong constructor, field mismatch, wrong type argument, missing branch, inconsistent branch types). Ungraded extensions include choosing and reporting an error deterministically when multiple errors occur in parallel and supporting recursive variant types. Output: tests in `compilerlab.yaml` and, for optimization, the required report.
 4. **Algorithm tests:** write solutions in the designed language for prefix-expression evaluation and merging two sorted arrays. The latter has 10 public and 90 hidden test cases; inputs use ACM-style stdin/stdout, values fit signed 64-bit integers, and division truncates toward zero. Output: source files listed under `algorithms` in `compilerlab.yaml`. Check: the local suite passes and hidden cases cover empty arrays, duplicates, negatives, single-element arrays and boundary values.
@@ -93,8 +93,8 @@ This ten-week plan is a self-designed preparation route based on the 2026 schedu
 #### Week 8: Packaging, grader and pipeline integration
 
 - **Topic:** `compilerlab.yaml`, `setup.sh`/`build.sh`/`compile.sh`/`run.sh`, container execution and GitLab CI.
-- **Practice:** Complete the repository layout and check the configuration and required language features inside the course Docker image.
-- **Checkable output:** `compilerlab.yaml` validates and the required feature tests pass.
+- **Practice:** Complete the repository layout. With course access, use the grader in the course Docker image to check the configuration and required language features. Without a course account, write positive and negative cases from the public feature list and check the run output for valid programs and diagnostics for invalid programs.
+- **Checkable output:** With course access, `compilerlab.yaml` validates and the required feature tests pass. Without a course account, save your test cases with their expected and actual results.
 
 #### Week 9: Optimization or optional advanced task
 
@@ -105,8 +105,8 @@ This ten-week plan is a self-designed preparation route based on the 2026 schedu
 #### Week 10: Algorithm tests, robustness and defense preparation
 
 - **Topic:** Prefix-expression evaluation, merging sorted arrays and hidden-test edge cases.
-- **Practice:** Implement both algorithms in the designed language and register the source files under `algorithms` in `compilerlab.yaml`. Test edge cases (empty arrays, duplicates, int64 limits), run the full public suite with the local grader in the course Docker image, and prepare a short architecture explanation.
-- **Checkable output:** The full public suite passes, including the feature tests and both algorithm tasks. Keep a clear commit history, finish the report and rehearse the defense.
+- **Practice:** Implement both algorithms in the designed language and register the source files under `algorithms` in `compilerlab.yaml`. Test edge cases (empty arrays, duplicates, int64 limits) and prepare a short architecture explanation. With course access, run the full public suite with the local grader in the course Docker image. Without a course account, run the public samples for both algorithms and compare actual and expected outputs.
+- **Checkable output:** With course access, the full public suite passes, including the feature tests and both algorithm tasks. Without a course account, record the feature case and algorithm sample results as self-tests. Keep a clear commit history, finish the report and rehearse the defense.
 
 ### Common Pitfalls
 
