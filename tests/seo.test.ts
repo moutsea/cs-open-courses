@@ -662,6 +662,22 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`USTC Compilers Lab2 and Lab4 list platform submissions (${locale})`, async () => {
+    const coursePath = 'compilers/USTC-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /^<li><strong>(?:Lab2 )/.test(line)) || ''
+    assert.match(item, locale === 'zh'
+      ? /阶段一在希冀提交 <code>answer\.pdf<\/code> 和实验仓库 URL.*阶段二、三在希冀提交实验仓库 URL/
+      : /Submit <code>answer\.pdf<\/code> and the lab repository URL on 希冀 for Stage 1.*repository URL on 希冀 for Stages 2 and 3/)
+    const lab4 = html.split('\n').find(line => line.startsWith('<li><strong>Lab4 ')) || ''
+    assert.match(lab4, locale === 'zh'
+      ? /在希冀提交实验仓库 URL 和实验报告，报告包含实现方法、正确性验证与性能验证/
+      : /On 希冀, submit the lab repository URL and a report covering the implementation, correctness checks and performance validation/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
