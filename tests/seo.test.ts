@@ -584,8 +584,8 @@ test('generative models and LLM pages document verified versions, projects, comp
       zh: [/2026 年春季/, /Tatsunori Hashimoto/, /Percy Liang/, /作业 1/, /FlashAttention2/, /Common Crawl/, /Modal/, /6\.25/, /Gradescope/]
     },
     'deep-generative-models/large-language-models/Full-Stack-Deep-Learning': {
-      en: [/Spring 2023/, /Charles Frye/, /askFSDL/, /FSDL 2022/, /no official grading/i],
-      zh: [/2023 年春季/, /Charles Frye/, /askFSDL/, /FSDL 2022/, /没有官方评分/]
+      en: [/Spring 2023/, /Charles Frye/, /askFSDL/, /FSDL 2022/, /graded on completion/],
+      zh: [/2023 年春季/, /Charles Frye/, /askFSDL/, /FSDL 2022/, /按完成度评分/]
     },
     'deep-generative-models/large-language-models/HuggingFace-LLM-Course': {
       en: [/Chapter 12/, /no certification is currently available/i, /SFTTrainer/, /Gradio/, /Argilla/, /Hugging Face account/],

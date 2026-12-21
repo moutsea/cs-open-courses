@@ -202,6 +202,31 @@ test('the generative models roadmap groups CMU 15-779 under its parent directory
   }
 })
 
+test('FSDL distinguishes the 2022 cohort project from the public self-study materials', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'Full-Stack-Deep-Learning']
+  const schedule = 'https://fullstackdeeplearning.com/course/2022/'
+  const announcement = `${schedule}announcement/#how-do-the-projects-work`
+  for (const [locale, access, project, practice] of [
+    ['en', /Public recordings.*free.*no account.*Self-study.*grading or a certificate.*2022 cohort.*certificate of completion/,
+      /teams of five.*four weeks.*graded on completion.*September 5.*October 10.*showcase.*deadline/i,
+      /2023 LLM Bootcamp.*askFSDL.*2022 labs.*self-designed/],
+    ['zh', /公开录像.*免费.*无需账号.*自学.*评分或证书.*2022 年同步班.*结业证书/,
+      /五人.*四周.*按完成度评分.*9 月 5 日.*10 月 10 日.*展示.*截止/,
+      /2023 年 LLM Bootcamp.*askFSDL.*2022 年实验.*自拟/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const paragraphs = elements(article, 'p')
+      const projectDetails = paragraphs.find(p => elements(p, 'a').some(a => a.properties.href === announcement))
+      assert.match(paragraphs.map(textContent).join('\n'), access)
+      assert.ok(projectDetails, 'the project details link to the cohort announcement')
+      assert.match(textContent(projectDetails), project)
+      assert.ok(elements(projectDetails, 'a').some(a => a.properties.href === schedule))
+      assert.match(paragraphs.map(textContent).join('\n'), practice)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {

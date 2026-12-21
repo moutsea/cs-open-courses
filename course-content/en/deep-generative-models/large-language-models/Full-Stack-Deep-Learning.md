@@ -16,7 +16,7 @@ Full Stack Deep Learning's free LLM Bootcamp (2023) and 2022 course cover prompt
 
 Checked 2026-12-21. The LLM Bootcamp is the Spring 2023 (April 2023) two-day in-person program in San Francisco; its recorded lectures and materials are free and clearly noted as recorded when tools and model capabilities were different. The instructors are Charles Frye, Sergey Karayev, and Josh Tobin, a team of UC Berkeley PhD alumni with industry experience. The broader Deep Learning Course page hosts the free FSDL 2022 lectures, labs, and links to 2021, 2020, 2019, and 2018 iterations. The site header also lists newer "Working with AI Agents" material from The Full Stack, which is separate from this guide.
 
-All recordings, slides, and public materials are free and require no account. There is no official grading, certificate, or enrollment. Independent learners work at their own pace and may contact the team at admin@fullstackdeeplearning.com for material questions.
+Public recordings, slides, and labs are free to use with no account. Self-study comes without grading or a certificate. The original 2022 cohort required registration and offered a certificate of completion. Independent learners may contact the team at admin@fullstackdeeplearning.com for material questions.
 
 ### Course Content
 
@@ -24,7 +24,9 @@ The LLM Bootcamp covers launching an LLM app in one hour, LLM foundations, promp
 
 ### Assignments and Projects
 
-Neither the LLM Bootcamp nor the 2022 course publishes graded assignments or an official final project. The closest guided work is the askFSDL project walkthrough and the FSDL labs; independent learners should treat a capstone as self-designed and label it as self-study.
+In the 2022 synchronous course, [teams of five](https://fullstackdeeplearning.com/course/2022/announcement/#how-do-the-projects-work) spent four weeks building an ML application. Course staff reviewed the proposal and final project, and the project was graded on completion. The [2022 schedule](https://fullstackdeeplearning.com/course/2022/) lists September 5 for group proposals and October 10 for the final showcase and submission deadline.
+
+The 2023 LLM Bootcamp offers the askFSDL walkthrough as a guided example. Independent learners can use it and the 2022 labs to prepare for a self-designed capstone.
 
 - **Steps and output:** Pick a narrow application, write a one-page specification with users and success metrics, build a small retrieval or tool-using pipeline, create an evaluation set, and deploy a working demo with a short model or system card.
 - **Check:** Run the evaluation set before and after each change, measure latency and cost per request, verify error and empty-result handling, and record exact prompts, model versions, and data sources. Confirm that secrets are not committed and that failures are visible in logs.
