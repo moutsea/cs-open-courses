@@ -192,6 +192,35 @@ test('machine learning, AI and data science rewrites keep complete metadata, fac
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS188 Project 5 covers all graded work and separates self-study outputs (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const project = sections.find(section => /^### Project 5[:：]/.test(section)) ?? ''
+    const week = sections.find(section => /^### (?:Week 7:|第 7 周：)/.test(section)) ?? ''
+    const tasks = locale === 'zh'
+      ? [/Q2[^\n]*非线性回归/, /Q5[^\n]*卷积/, /Q6[^\n]*因果掩码/]
+      : [/Q2[^\n]*nonlinear regression/i, /Q5[^\n]*convolution/i, /Q6[^\n]*causal mask/i]
+    const steps = project.match(/(?:Steps and output:|步骤与产出：)[^\n]*/)?.[0] ?? ''
+    const practice = week.match(/(?:Practice:|练习：)[^\n]*/)?.[0] ?? ''
+    assert.deepEqual(tasks.flatMap(task => [
+      ...(!task.test(steps) ? [`Project steps missing ${task}`] : []),
+      ...(!task.test(practice) ? [`Week 7 practice missing ${task}`] : [])
+    ]), [])
+    for (const line of [
+      project.match(/(?:Check:|检查方法：)[^\n]*/)?.[0] ?? '',
+      week.match(/(?:Checkable output:|可检查产出：)[^\n]*/)?.[0] ?? ''
+    ]) {
+      assert.match(line, /`python autograder\.py --no-graphics`/)
+    }
+    const submission = project.match(/(?:Official submission:|正式提交：)[^\n]*/)?.[0] ?? ''
+    assert.match(submission, /`models\.py`[^\n]*`train\.py`[^\n]*`losses\.py`/)
+    assert.match(submission, locale === 'zh' ? /Gradescope[^\n]*个人[^\n]*Q8/ : /Gradescope[^\n]*Q8[^\n]*individually/)
+    assert.match(week, locale === 'zh' ? /可检查产出[^\n]*Q8/ : /Checkable output[^\n]*Q8/)
+    for (const section of [project, week]) {
+      assert.match(section, locale === 'zh' ? /自学补充[^\n]*准确率报告/ : /Optional self-study[^\n]*accuracy report/)
+    }
+  })
+
   test(`CS50 Traffic lists the official experiment record in the project and weekly plan (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
     const sections = course.content.split(/(?=^#{2,3} )/m)
