@@ -114,6 +114,10 @@ for (const [slug, cases] of [
   ['CMU10-414', [
     ['en', cmu10414PrerequisitesEn, '10-414'],
     ['zh', '系统编程（15-213）、线性代数、微积分、概率论、基础证明、Python 和 C++、机器学习基础', '10-414']
+  ]],
+  ['CMU15-442', [
+    ['en', 'Systems programming (15-213), linear algebra, basic math, Python and C/C++, machine learning or AI', '15-442'],
+    ['zh', '系统编程（15-213）、线性代数、基础数学、Python 和 C/C++、机器学习或人工智能基础', '15-442']
   ]]
 ] as const) test(`${slug} prerequisites agree across course pages and APIs`, async t => {
   const route = `machine-learning-systems/${slug}`
