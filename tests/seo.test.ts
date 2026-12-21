@@ -852,6 +852,28 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A5 checks the browser tests and the written WASM rules (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.split('\n').find(line => line.startsWith('<li><strong>WebAssembly')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 5|第 5 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    assert.match(assignment, /45%/)
+    for (const section of [assignment, week]) {
+      assert.match(section, locale === 'zh'
+        ? /<code>mystery\.wat<\/code>[^。\n]*通过浏览器测试/
+        : /<code>mystery\.wat<\/code>[^.\n]*pass(?:es)? (?:the )?browser tests/)
+      assert.match(section, /<code>if<\/code>.*<code>for<\/code>.*<code>try<\/code>\/<code>except<\/code>/)
+      assert.match(section, locale === 'zh'
+        ? /类型规则与单步求值规则[^。\n]*<code>assign5\/written\/solution\.tex<\/code>/
+        : /typing and small-step evaluation rules[^.\n]*<code>assign5\/written\/solution\.tex<\/code>/)
+      assert.match(section, locale === 'zh' ? /控制流完整性/ : /control-flow integrity/)
+    }
+    assert.doesNotMatch(week, /Valid WebAssembly for all extension cases|所有扩展用例均有合法模块/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`CS242 A6 includes the Problem 1 written submission (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
