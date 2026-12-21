@@ -191,6 +191,20 @@ Generated SEO routes and 296 course revisions
 - 整卡生产预览复核 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、46 条正文段落断言及元数据。`/api/docs` 返回 404。375px 视口下 28 个课程和分类页均无文档级横向溢出。
 - 派生数据独立生成与构建内重建字节一致。296 条课程版本记录中只有 CS144 双语正文的哈希与提交时间更新，148 条搜索索引和目录路由无差异。
 
+## 第六轮评审返工
+
+2026-12-21 核对，修前版本为 `7c27842`。课程正文在双语 Markdown 修正，经 `loadCourse` 和 `markdownToHTML` 渲染。MIT 自学步骤在 `course-guides.ts` 修正，由 `CourseStudyGuide` 输出。页面模板和解析器保持原样。
+
+| 课程与提交 | 核验依据及修正 | 双语回归 |
+| --- | --- | --- |
+| MIT 6.824 · `344ec53` | 对照 [Spring 2026 MapReduce 讲义](https://pdos.csail.mit.edu/6.824/labs/lab-mr.html) 及起始库 `513cac0` 的 `src/Makefile`、`src/mr/mr_test.go`、`src/mr/util.go` 和 `src/tester1/daemonclnt.go`。`TestWc` 会调用新克隆中尚未构建的 `mrsequential`，后续实验的测试器也需要单独编译的服务。双语正文、周计划、实验和自学步骤统一从 `src` 使用 `mr`、`kvsrv1`、`lock1`、`raft1`、`rsm1`、`kvraft1` 和 `shardkv` 目标，保留 `RUN` 筛选。 | 修前 28 项失败，修后 28 项通过 |
+| CS346 · `2ec8042` | 按 [Spring 2015 RM 归档](https://web.archive.org/web/20260210182410/https://web.stanford.edu/class/cs346/2015/redbase-rm.html) 核对同一文件的定长记录及固定字节数的字符串属性，基础检查覆盖删除后槽位复用。按 [IX 归档的 Implementation Details](https://web.archive.org/web/20260210173044/https://web.stanford.edu/class/cs346/2015/redbase-ix.html) 核对插入分裂与惰性删除，允许保留欠满节点，移除空叶，完整再平衡为加分项。 | 修前 8 项失败，修后 8 项通过 |
+
+- 同一组 50 个断言在修前有 36 项按预期失败，14 项原有断言通过。修后 50 项全部通过。当前环境没有 Go 和 `make`，实验命令依据官方讲义、起始库源码和构建依赖核对，未运行 MIT 课程实验。
+- 串行通过 `npm run test:seo`（427/427）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。
+- 整卡生产预览核对 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、78 条正文段落断言及两版 MIT 自学指南。课程页的元数据、语言互链、JSON-LD 和八周计划通过检查，`/api/docs` 返回 404。28 个课程和分类页在 375px 下无文档级横向溢出。
+- `npm run data:generate` 与构建内重建的三个派生文件字节一致。296 条课程版本记录中仅四份修订正文的哈希和提交时间变化，148 条搜索索引及目录路由无差异。对 `origin/main` 的 `b191994` 检查了共享指南、SEO 用例和派生数据的三方合并预览，未发现冲突标记。本轮保留共同基线 `f1f8cb2`。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
