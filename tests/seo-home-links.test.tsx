@@ -1169,3 +1169,17 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(project.querySelector('a[href="https://cs50.me/cs50p"]'))
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R13 CS431 validates hazard protection before dereferencing (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs431'] }) }))
+    const assignment = courseSection(document, /^(Homework: Hazard pointers|作业：Hazard Pointer)/)
+    const pitfalls = assignment.lastElementChild?.textContent ?? ''
+    assert.match(pitfalls, locale === 'zh'
+      ? /加载.*发布.*校验.*清除.*新指针.*重试.*校验成功前.*不得解引用/
+      : /load.*publish.*validate.*clear.*retry with the new pointer.*do not dereference.*until validation succeeds/i)
+    assert.match(pitfalls, locale === 'zh'
+      ? /从共享结构移除.*退休.*仍.*保护.*没有.*保护.*回收/
+      : /remove.*from the shared structure.*retire.*still (?:be )?protected.*reclaim.*only when no hazard pointer protects/i)
+  })
+}
