@@ -63,4 +63,16 @@
 
 ## 验证记录
 
-（最终复验后补记精确命令输出、base/head SHA 与构建/静态页核对结果。）
+验证日期：2026-12-21。基线 base：`e60fed00a93adde377ed6108c0d8c77eb2db4610`。正文、指南、用例与本文档提交：`994ec0ca144a35cb413dd9606d25069cb35f2c5f`；派生数据提交：`7068676e85a6e35007b3fe18da5d55cc8ecb8c71`（最终 head 见 PR 记录，本说明的结果补记提交在其后）。
+
+- `npm run test:seo`：`# tests 202`、`# pass 202`、`# fail 0`（含本卡 2 个新用例；本卡用例覆盖 10 对页面的 H1、完整摘要、第三人称正文、SEO/OG/Twitter/canonical/语言互链、Course/WebPage JSON-LD、搜索索引与目录输出，以及 CS143/SJTU/PKU SA/CS242 等事实与内链断言）。
+- `npm run test:ui`：`# tests 30`、`# pass 30`、`# fail 0`。
+- `npm run test:gaps`：`# tests 124`、`# pass 124`、`# fail 0`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `npm run build`：退出码 0，Next.js 16.2.12 构建完成并生成静态课程页；耗时约 38.8s。构建内部的 `data:generate` 因基线为 squash 合并提交，会按 `e60fed0` 的提交时间为 28 个 essential-tools 文件重算 `lastModified`（内容哈希不变）；构建后已恢复 HEAD 中其他卡的修订条目，未将其带入本卡改动。`course-search-index.json` 与 `catalog-routes.json` 在构建后逐字节不变。
+- 派生数据核对：`course-revisions.json` 仅本卡 20 个文件键变化，`lastModified` 为正文提交时间 `2026-12-21T05:18:57.000Z`，哈希与正文一致；`course-search-index.json` 仅本卡 10 个路径变化（描述与摘要同步更新）；`catalog-routes.json` 逐字节不变。为遵守“勿覆盖别卡结果”，本卡未提交生成器因 squash 历史重算的 essential-tools 修订日期。
+- 静态构建页与 API 核对（`next start -p 3100` 实测）：本卡 20 个中英文课程页全部返回 200；20 个页面的 `<title>`、meta description、OG/Twitter description、canonical、en/zh/x-default 语言互链、JSON-LD `WebPage`/`Course` 的 name/description/url 均一致且通过去代码/URL 后的第一人称与旧自述扫描；20 个 article 可见正文均含 `Resource check: 2026-12-21` / `资料核对：2026-12-21`。`/api/en/courses`、`/api/zh/courses` 均 200 且含本卡 10 条路径；`/api/search` 对 CS242、Cambridge-Semantics、Tai-e、CS143、KECC、SJTU-Compilers、USTC-Compilers 的中英文请求均 200、无第一人称或联系方式残留。
+- 外部链接核对：本卡 20 个文件内 64 个去重 URL 全部返回 HTTP 200。页面源 Markdown 对第一人称（英文/中文）、“I took the version”、微信号/公众号/加微信/`liangtangjhz` 扫描均零命中；渲染后的中文 article 仍会出现 R 卡共享注入的 `liangtangjhz` 推广（已单列，不计入正文源文件）。
+- 内部文档隔离：`public/`、`course-content/`、`.next/server/`、`.next/static/` 未检出 `course-description-languages-compilers` 文件名或本文档标识；文档仅位于根目录 `internal-docs/`。
+- 差异检查：`git diff --check` 通过。
