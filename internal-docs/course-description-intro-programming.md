@@ -1,0 +1,126 @@
+# 编程入门系列课程简介双语重写（C03）
+
+2026-12-21 实施。Kandev 卡 `90ea5644-bf76-43b4-9184-6a4103bf6964`（C03，来源登记卡 `993bf2c1-13cb-4c14-b517-311722dc5e08`）。基线为本地 `origin/main` 与起点 `HEAD`：`e60fed00a93adde377ed6108c0d8c77eb2db4610`。卡面 2026-12-21 04:29 已解除对 C02（`f53e9c63-1cd0-457b-923f-07dd60a36a9c`）的依赖，本卡按独立原子卡开发，未等待上游，也未改动其他卡片内容。
+
+本次实现提交：
+
+- 正文、指南与测试：`80547e2b451a7f5540a9cb5a396d67ffc3b56d58`
+- 回归断言调整：`68510dfc4623e8eaf85c53996a51bef5ffeae1a2`
+- 派生数据：`fe677cf14ac532a1401361c1ca3ed06e229eda4c`
+- 分支：`feature/90ea5644-bf76-43b4-9-r3a`，目标分支 `main`。本卡单 PR、可单独回滚；合并与部署由「部署与验收」处理。
+- 本说明单独提交，最终 head 见 PR 记录。
+
+## 交付范围
+
+仅修改 `course-content/{en,zh}/programming-introduction/` 下 17 对双语页（含 `c/`、`cpp/`、`functional/`、`java/`、`python/`、`rust/` 子目录）、`src/data/course-guides.ts` 中同路径的 3 个已有条目、对应测试、派生数据与本说明。未改其他目录课程、通用 FAQ、页面模板、解析器、标题策略、更新流程、`src/data/course-videos.json` 或公开文档入口；未新增 `course-guides.ts` 指南条目。
+
+| 路径 | 英文 / 中文 | 本次处理 |
+| --- | --- | --- |
+| `programming-introduction/DeCal` | 重写 / 重写 | 对齐 2026 秋季 Fall 2026 第 0–11 周日程：Linux、Shell、包管理、systemd、网络、Web 服务器、GPG、Git/备份、Docker、Nix、Kubernetes（可选）；移除旧 Puppet/CUDA 描述与比较式第一人称；标明 2 学分 P/NP、Lab 0 申请、10 个实验、CalNet/OCF/Gradescope 权限 |
+| `programming-introduction/MIT-Missing-Semester` | 重写 / 重写 | 对齐 2026 IAP 九讲（1/12–1/23/2026）与 2026 官方练习；补齐每周练习与可检查产出；保留 2020 归档、自动更新块、中文字幕链接；删除“成为黑客”等口吻 |
+| `programming-introduction/c/CS50` | 重写 / 重写 | 对齐 CS50x 2026：11 周 + AI 讲座、10 个 Problem Set + Final Project、截止 2027-06-30；拆分 10 个 Problem Set 与最终项目的步骤/检查/易错点；标明 OpenCourseWare 免费、edX 提交、付费证书与最终项目 AI 规则；保留 @csfive、@figuretu 署名与全部原链接 |
+| `programming-introduction/c/Duke-Coursera-Intro-C` | 重写 / 重写 | 对齐 Coursera 四门课（19/20/21/24 小时，共 84 学时）、讲师、GDB/Valgrind/Git/Emacs 内容与官方排序/蒙特卡洛扑克项目；移除旧“Emacs 建议”与付费主观评价；标明免费注册、付费证书与旁听差异 |
+| `programming-introduction/cpp/AUT1400` | 重写 / 重写 | 注明无官方主页/大纲，来源为 GitHub `courseworks` 的 AP1400-2-HW1–HW7（Spring 2022）；核对 7 个作业实际主题（矩阵、加密货币模拟、BST、智能指针、咖啡继承体系、4 个 STL 题、Python 3 函数与绘图）、C++14/C++20、CMake/GoogleTest/Dockerfile；全部仓库链接公开 |
+| `programming-introduction/cpp/CS106B_CS106X` | 重写 / 重写 | 对齐 CS106B Autumn 2026 公开归档（`cs106b.1272`，28 讲、Assignments 0–7、两次期中一次期末、成绩比例）与 CS106X Autumn 2019 归档（7 个作业 + final project）、2022 冬季归档；逐项拆解 8 个作业步骤/检查/易错点；标明 Paperless/Ed/Gradescope/Canvas 权限；保留 @Andy-xiaokang 署名与全部原链接 |
+| `programming-introduction/cpp/CS106L` | 重写 / 重写 | 对齐 CS106L Fall 2026 归档（`cs106l.1272`，16 讲、14 个 106l.com 课堂活动、2 个作业）；把旧 WikiRacer/HashMap 更新为 A1 Ispell（C++20 ranges/algorithm）与 A2 Becoming a Librarian（SFML 3、五个 starter、两个 TODO）；标明 S/NC、14/14 活动与 2/2 作业、12/4/2026 接收截止、AI 使用规则；保留旧作业链接为历史页面 |
+| `programming-introduction/functional/CS3110` | 重写 / 重写 | 对齐教材 *OCaml Programming: Correct + Efficient + Beautiful*（©2026）、200+ 视频、1–4 星练习与公开解答仓库；保留原 H3 锚点与课程简史；公开 2025 秋季课程页，注明 2026 秋季网址核对返回 403、Canvas 受限、官方项目未公开，自拟项目明确标注 |
+| `programming-introduction/functional/Haskell-MOOC` | 重写 / 重写 | 对齐 haskell.mooc.fi 两段各 5 ECTS、16 讲、每讲 10–30 题、50%/80%/99% 评分阈值、Stack/GHC 9.2.8 与 `SetXTest.hs` 检查；Set 8 Graphics 标为官方练习，自拟综合项目单列；保留 @showtheunli 与原 CS61A 链接 |
+| `programming-introduction/java/COS126` | 重写 / 重写 | 对齐 Princeton Booksite（2024-09-24 修改）与两门 Coursera MOOC（Programming with a Purpose；Algorithms, Theory, and Machines）；补 N-Body、Percolation、Guitar Hero 三个 Booksite 官方作业的步骤/检查/易错点；核对 Coursera 注册与证书说明、Princeton 课程页 SSO 限制；保留原 Topics/Access 锚点 |
+| `programming-introduction/java/MIT 6.092` | 重写 / 重写 | 对齐 MIT OCW January IAP 2010（4 周、7 讲、7 个作业、讲师 Evan Jones/Adam Marcus/Eugene Wu）；拆解 GravityCalculator 至 Magic squares 的 7 个官方作业；注明无 OCW 录像、Think Java 教材链接、当前 JDK 与历史 Java 6 差异；保留 MIT 6.005/6.031 内链及三个社区仓库署名 |
+| `programming-introduction/python/CS50P` | 重写 / 重写 | 对齐当前 CS50P：10 周（0–9）、9 个 Problem Set（0–8）、Final Project 与截止 2027-06-30；逐项列出各 Problem Set 练习与最终项目文件/函数/测试/视频/README 要求；保留 2022 Bilibili、官方 YouTube、@csfive 署名；无教材按 unavailable 标记 |
+| `programming-introduction/python/CS61A` | 重写 / 重写 | 对齐 Fall 2026：不再教 Scheme，改用 Gleam；最终项目 Animator（Gleam 或 TypeScript）；保留 #9 中文指南标题与 CS61B 内链；更新编程语言、Math 1A 同期先修、300 分构成、四个项目与检查点；更新英文指南标题以去除 Scheme；标明课程平台与 checkoff/Provenance 权限；保留全部备份/录像/教材/个人资源链接与自动更新块 |
+| `programming-introduction/python/MIT6.100L` | 重写 / 重写 | 对齐 OCW Fall 2022（Dr. Ana Bell，26 讲，Problem Sets 0–5，Finger Exercises 与解答，原评分 45%/10%/45%）；补 12 周计划与自拟项目；保留三个 EECS 专业链接、B 站中文字幕、Feishu 指南与 @Alidme 署名 |
+| `programming-introduction/rust/CS110L` | 重写 / 重写 | 对齐 Spring 2021（Ryan Eberhardt/Julio Ballista，20 讲，2 学分 S/NC，项目/练习/参与 20/20/40/20，无考试）；按官方里程碑拆解 DEET Debugger 7 个里程碑与 Balancebeam 5 个里程碑；注明 `restricted/solutions`、Canvas、Slack 受限；保留 Spring 2020 归档、2020 录像、rCore 文档、@PKUFlyingPig 与 @fung-hwang 署名 |
+| `programming-introduction/rust/cs220` | 重写 / 重写 | 对齐 KAIST CS220 2024 Fall 公开仓库：五部分大纲、16 周日程、12 个作业目录（缺 05）、编程作业 40% + 考试 60%、`grade.sh`/`submit.sh`、允许 LLM；保留无视频与无教材事实（Rust Book/Slides 作为教材链接）；补齐 12 周计划与作业步骤/检查/易错点 |
+| `programming-introduction/rust/cs431` | 重写 / 重写 | 对齐 KAIST CS431 2024 Spring 公开仓库：16 周日程、作业 60% + 考试 40%、7 份 homework 文档、`cargo_asan`/`cargo_tsan`、2024 学期 `SeqCst` 说明；逐项拆解 list_set、linked_list、hello_server、Arc、hash_table、hazard_pointer、boc；保留原论文/视频/幻灯片/作业链接 |
+
+范围外未改动：其他目录课程、共享 FAQ 与 `src/data/category-guides.ts`、页面模板、解析器、`markdownProcessor`、全局标题策略、自动更新工作流、`course-videos.json`。
+
+## 对照来源与核对日
+
+上游参照 README 署名的 [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/)：核对 `master` 提交 `ea99fb127d15cceb553002a81fe3b8a4f38d0b30`（2026-12-09）下 `docs/编程入门/` 的 16 对文件，用于确认原来源、署名与章节范围；本仓库 `java/COS126` 为站内独立整理页，对照 Princeton Booksite 与 Coursera 核对。所有页面均按课程或项目一手资料重新组织事实，不逐句对应翻译。核对日期统一为 2026-12-21（本地日期口径）。
+
+| 路径 | 一手来源与版本（2026-12-21 核对） | 访问限制与保存要点 |
+| --- | --- | --- |
+| `programming-introduction/DeCal` | `https://decal.ocf.berkeley.edu/`、`/syllabus/`、`/labs/1/..11/`；Fall 2026 周次 0–11、2026 日程、CC BY-NC-SA 4.0、GitHub `0xcf/decal-labs` | 网站、讲义、Lab 0–11 公开；Ed、Gradescope、OCF 账号、CalNet VM 仅选课/校内；校外用自有 VM；无指定教材 |
+| `programming-introduction/MIT-Missing-Semester` | `https://missing.csail.mit.edu/`、`/2026/` 九讲、2026/2020 YouTube 播放列表、各讲官方练习与 2020 归档 | 全部讲义、练习、录像公开；无学分/证书/官方解答；无教材；中文翻译与字幕为社区镜像 |
+| `programming-introduction/c/CS50` | `https://cs50.harvard.edu/x/`（CS50x 2026）、`weeks/0..10`、`psets/0..9`、`project/`、`syllabus/`；截止 2027-06-30 | OpenCourseWare 免费；提交与成绩册需免费 edX 账号；付费证书/Harvard 学分另行；Problem Set 独立完成，AI 仅限最终项目并注明 |
+| `programming-introduction/c/Duke-Coursera-Intro-C` | `https://www.coursera.org/specializations/c-programming` 及四门课页面；19/20/21/24 小时共 84 学时；讲师 Andrew D. Hilton、Anne Bracy、Genevieve M. Lipp；排序与蒙特卡洛扑克 Applied Learning Project | Coursera 账号；页面列可免费注册，Coursera Plus/证书付费，免费旁听范围因课程而异 |
+| `programming-introduction/cpp/AUT1400` | GitHub 组织 `courseworks` 的 `AP1400-2-HW1`–`HW7`（Spring 2022）README/CMakeLists/源码；HW1 C++14，HW4/HW6 C++20；GoogleTest、Dockerfile；HW7 Python 3/matplotlib | 全部仓库公开；无官方主页、视频、教材或课表；无受限入口 |
+| `programming-introduction/cpp/CS106B_CS106X` | CS106B Autumn 2026 归档 `cs106b.1272`（Cynthia Bailey，28 讲，Assignments 0–7，成绩比例 25/20/20/25/5/5）；CS106X Autumn 2019 归档（Jerry Cain，7 作业 + final project）；CS106B 2022 冬季归档；Qt/Stanford C++ libraries | 页面、讲义、作业、reader PDF、YouTube/Bilibili 录像公开；Paperless、Ed、Gradescope、Canvas 视频、考试需斯坦福选课 |
+| `programming-introduction/cpp/CS106L` | CS106L Fall 2026 归档 `cs106l.1272`（Preston Seay/Emily Ai，1 学分，16 讲，14 个 106l.com 活动，A1 Ispell + A2 Becoming a Librarian，无考试，12/4/2026 截止）；`cs106l/cs106l-projects` README（C++20、SFML 3） | 页面、幻灯片、政策、106l.com 浏览与项目仓库公开；记录活动需登录；Ed、Paperless、官方评分需斯坦福选课 |
+| `programming-introduction/functional/CS3110` | `https://cs3110.github.io/textbook/`（©2026，关于页/目录/习题说明）、`github.com/cs3110/textbook-solutions`、200+ YouTube 视频（2020 工具链录制）、Cornell 2025fa 公开页；2026fa 页面返回 403 | 教材、PDF、视频、解答、Binder 公开；Canvas、官方作业/项目与课程考核仅康奈尔学生；无公开官方项目 |
+| `programming-introduction/functional/Haskell-MOOC` | `https://haskell.mooc.fi/`、Part 1/Part 2 共 16 讲、评分 50%/80%/99%、`github.com/moocfi/haskell-mooc` README（Stack、GHC 9.2.8、SetXTest.hs、ghc-9.6.6 分支）、Telegram | 讲义、测验、练习仓库公开；提交与申请学分需登录；无视频、无固定课表、无独立教材 |
+| `programming-introduction/java/COS126` | `https://introcs.cs.princeton.edu/java/` Booksite（2024-09-24）、lectures、assignments 与 checklists、Coursera `cs-programming-java` 与 `cs-algorithms-theory-machines`、Princeton Fall 2026 页面 | Booksite/代码/数据/作业公开；Coursera 需账号，课程页列免费注册，证书另计；Princeton 校内材料/部分归档需 CS SSO |
+| `programming-introduction/java/MIT 6.092` | OCW `6-092-introduction-to-programming-in-java-january-iap-2010` syllabus/lecture-notes/assignments 与 7 个作业 PDF；Think Java 链接 | OCW 公开、无登录；无录像；原环境 Java 6/Eclipse 过时，应使用当前 JDK；社区仓库单独列出 |
+| `programming-introduction/python/CS50P` | `https://cs50.harvard.edu/python/`、`weeks/0..9`、`psets/0..8`、`project/`；截止 2027-06-30；YouTube 2022 播放列表；B 站 2022 归档 | OpenCourseWare 免费；edX 提交/成绩册需账号；付费证书另行；无教材；学术诚信审核 |
+| `programming-introduction/python/CS61A` | `https://cs61a.org/fa26/`、syllabus、calendar、resources、projects/hog、cats、ants、animator、animator-ts、`whats-new`、Composing Programs、2019–2026 备份与 B 站录像 | 站点、项目说明、教材、历年题、视频链接公开；Gradescope、Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff、考试需选课；Askademia 外链可能需账号 |
+| `programming-introduction/python/MIT6.100L` | OCW `6-100l-introduction-to-cs-and-programming-using-python-fall-2022` material-by-lecture、syllabus、problem-sets（0–5）、finger-exercises、lecture-videos；原评分 45/10/45 | OCW 与 YouTube 公开；无学分/证书；教材为商业出版物但非必需；无公开官方项目；B 站/Feishu 为社区资源 |
+| `programming-introduction/rust/CS110L` | `https://reberhardt.com/cs110l/spring-2021/` 与 spring-2020 归档、course-information、project-1/project-2（里程碑 0–7 / 0–5）、周练习、公开视频与 2020 录像 | 页面、幻灯片、练习、项目说明、公开视频可访问；`restricted/solutions`、Canvas、Slack、官方评分需斯坦福选课；无教材 |
+| `programming-introduction/rust/cs220` | GitHub `kaist-cp/cs220` README（2024 Fall、Jeehoon Kang、16 周、五部分、40/60 评分、LLM 允许）、`src/assignments`（01–04、06–13）、`scripts/grade.sh` 与 `submit.sh`、Slides/Rust Book | 仓库、作业代码、本地测试、文档公开；gg 提交/考试/开发服务器需 KAIST 账号；无公开视频与答案 |
+| `programming-introduction/rust/cs431` | GitHub `kaist-cp/cs431` README（2024 Spring、16 周、60/40 评分）、`homework/doc/*.md`（7 项）、homework README（cargo_asan/cargo_tsan、fmt/clippy）、YouTube 播放列表、Slides、`kaist-cp.github.io/cs431` | 仓库、作业文档、本地测试、sanitizer 脚本、YouTube、Slides 公开；gg 提交、考试、出勤需 KAIST 选课；无单一必读教材 |
+
+### 来源链接审计
+
+- 现有 17 对页面中的 104 个唯一 URL 全部保留（含历史归档、社区镜像与个人仓库链接）；另加入官方当前版本、作业/大纲/练习入口等链接。
+- 2026-12-21 对原链接做 HTTP 核对：除 `https://cp.kaist.ac.kr/` 与 `https://cp.kaist.ac.kr/jeehoon.kang` 在本环境 TLS 握手失败、`https://ieeexplore.ieee.org/document/1291819` 返回 202 外，其余均返回 200/301 可达结果；新增关键链接（GitHub 仓库、OCW/Coursera/CS61A/CS50/CS106/CS110L 页面、课程练习、搜索等）核对返回 200。站点内部链接已由 `tests/course-links.test.ts` 与构建产物核对。
+
+## 内容与事实核对要点
+
+- **去除第一人称、亲历口吻与翻译腔：** 删除“my introductory course to Python”“I still remember…”“I've been writing C++…”“I benefited a lot”“觉得值”“无意中发现”“比预想更深入”等原句；中文删除“我推荐”“我的 Python 入门课”“我感觉”“当时”等；各页按课程自身主题重新组织，中英文独立成文而非逐句对译。全量页面源文件与 Description/摘要无旧自述、微信号或引流内容。
+- **CS61A 事实更新（#9 保留项）：** Fall 2026 官方 What's New 与项目页确认：不再教授 Scheme，函数式编程与解释器单元改用 Gleam；新增两周 AI 辅助应用开发单元，最终项目为 Animator（Gleam 或 TypeScript 两个版本）；保留 #9 确定的 `zh.title`「CS61A 中文自学指南（Python、递归与程序抽象）」与正文 `[CS61B](../../data-structures-algorithms/CS61B.md)` 内链；英文指南标题从 “Python, Scheme & Programming Abstractions” 更新为 “Python, Recursion & Program Abstractions”，避免与 2026 课程事实冲突；H1 与中文标题测试所保护的措辞不变。事实字段按官方大纲更新为 Math 1A 同期要求、Python/Gleam/SQL/JavaScript（TypeScript 可选），难度统一为三星 Intermediate（原中文三星、英文二星不一致）。
+- **其他关键事实修正：** DeCal 从旧 Puppet/CUDA 改为 2026 官方 Nix/Kubernetes 与 11 个实验主题；CS50x 由旧主观推荐改为 2026 十个 Problem Set 与 Final Project 具体清单；Duke 由旧 Emacs 主观建议改为四门 Coursera 课程与 84 学时、官方扑克项目；AUT1400 补全 HW2/5/6/7 的实际作业主题与 CMake/GoogleTest/Docker 情况；CS106B 由旧“9 个作业”改为当前 Autumn 2026 的 Assignments 0–7（同时保留 2022 冬季归档链接与 CS106X 2019 七作业 + final project）；CS106L 更新为 Fall 2026 两个新项目 Ispell 与 Becoming a Librarian（SFML 3）及 14 个活动；CS3110 按 2026 教材与公开页重写，标明 2026fa 403；Haskell MOOC 补全两段 16 讲、评分阈值与 Stack 检查命令；COS126 补全两门 Coursera MOOC 与 Booksite 官方作业清单；MIT 6.092 删除“学习过程很快、一天可完成”等主观判断，逐项列出 7 个官方作业；CS50P 删除“番外篇/平易近人”口吻，列出 9 个 Problem Set 与 Final Project 规范；MIT6.100L 补齐 Problem Sets 0–5、Finger Exercises 与原评分；CS110L 删除“神奇的语言/futures 优雅”等主观语句，按官方 20 讲与两项目里程碑重写；CS220 补全 2024 Fall 评分与作业 01–04、06–13；CS431 按 2024 Spring 的 7 份作业与 SeqCst 说明重写，删除“比预想深入”等口吻。
+- **每周学习计划：** 17 对页面均包含 7–12 周计划（DeCal 11、Missing Semester 9、CS50 11、Duke 8、AUT1400 7、CS106B 8、CS106L 8、CS3110 10、Haskell MOOC 8、COS126 10、MIT 6.092 7、CS50P 10、CS61A 12、MIT6.100L 12、CS110L 10、cs220 12、cs431 12 周）；每周固定包含主题、练习、可检查产出三项，数量与周标题一一对应。
+- **项目边界：** 有公开官方项目/作业的页面逐项拆解步骤、产出、检查与课程特有易错点，并明确标为官方；CS3110、Haskell MOOC、MIT6.100L、Duke 等无公开项目或仅有公开练习的页面单列自拟练习并注明“非官方”；CS50x/CS50P 最终项目、CS61A 四个项目与检查点、CS106B 8 个作业、CS106L 两个项目与活动、CS110L 两个项目、AUT1400 7 个作业、cs220 12 个作业、cs431 7 个作业、COS126 Booksite 作业、MIT 6.092 7 个作业、DeCal Lab 0–11 均保留官方边界。
+- **保留与违约检查：** H1、原路径、canonical、语言互链、所有原有内链（CS61A→CS61B、MIT 6.092→software-engineering/6031、课程路径等）与个人资源署名（@PKUFlyingPig、@InsideEmpire、@csfive、@figuretu、@Andy-xiaokang、@featherwit001、@showtheunli、@Alidme、@fung-hwang、@haidongji、@SinanTang、@sirrice、@Harbour-z）均保留。CS61A 与 Missing Semester 的自动更新块原样保留。未改共享 FAQ、解析器、模板、标题策略或更新流程。
+- **指南维护：** 仅更新 `programming-introduction/python/CS61A`、`programming-introduction/c/CS50`、`programming-introduction/c/Duke-Coursera-Intro-C` 三个既有同路径指南的 `updatedAt`、描述、步骤、易错点与版本说明；未新增其他指南条目，CS50P 与 Haskell MOOC 的无教材/无视频能力标记保持并通过既有测试。
+
+## 测试与派生数据
+
+新增/调整的回归测试：
+
+- `tests/seo.test.ts`：新增「programming-introduction rewrites keep complete metadata, weekly plans and official project boundaries」，覆盖 17 路径 × 2 语言的 SEO 标题/描述长度与完整句末标点、无截断省略号、无第一人称与旧自述、Course/FAQPage JSON-LD 一致性、事实来源（网站；AUT1400 为作业仓库）、7 周以上计划的主题/练习/可检查产出计数一致、2026-12-21 核对日期、课程特有事实词、生成搜索索引摘要完整且与 `course.summary`/`summaryEn` 一致，以及 CS61A 的 Gleam/Animator 现状、CS61B 内链与中文指南标题保留；同步更新 CS61A 英文指南标题断言。
+- `tests/seo-home-links.test.tsx`：同步 `coreGuides` 中 CS61A 英文指南标题，保留元数据、OG/Twitter、WebPage JSON-LD 与相关课程链接检查；CS61B/CS61C 标题保持。
+- `tests/course-facts.test.tsx`：更新 CS3110 首段摘要断言为新的双语句子，并保留对原有 `### Evaluation for course: Modern SICP` / `### A Brief History of CS 3110`（及中文）子标题、OCaml 语言与 Intermediate 难度的断言。
+
+派生数据命令与输出：
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+核对：
+
+- `src/data/generated/catalog-routes.json` 无 diff（0 字节变化）。
+- `course-search-index.json`：148 条中仅 17 条 `programming-introduction/*` 条目的 `description`/`descriptionEn`/`summary`/`summaryEn` 等字段变化，新摘要完整、无省略号、无第一人称/旧自述，且与课程详情 `course.summary`/`summaryEn` 一致；其他 131 条逐字节未变。
+- `course-revisions.json`：本卡 34 个正文文件 hash 与提交内容匹配，`lastModified` 为正文提交时间 `2026-12-21T07:52:13.000Z`（本地 2026-12-21 15:52）。运行生成脚本同时把 `en/zh essential-tools/` 28 个条目的 `lastModified` 从 PR #10 分支的旧时间刷新为基线提交 `e60fed0` 的提交时间 `2026-12-21T01:13:00.000Z`；这 28 条的 hash 未变、搜索索引未变、`catalog-routes.json` 未变，未手改生成文件。
+
+## 验证结果（2026-12-21）
+
+基线 base：`e60fed00a93adde377ed6108c0d8c77eb2db4610`。正文/指南/测试提交：`80547e2b451a7f5540a9cb5a396d67ffc3b56d58`、`68510dfc4623e8eaf85c53996a51bef5ffeae1a2`、派生数据 `fe677cf14ac532a1401361c1ca3ed06e229eda4c`。以下命令在最后一次内容/测试/数据提交后串行执行；构建前 load average 2.06、MemAvailable 21GiB。
+
+- `npm run test:seo`：退出码 0；`# tests 201`、`# pass 201`、`# fail 0`（包含本卡新增 17×2 路径回归）。
+- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`（含全部既有指南/Haskell/cs220 无视频断言）。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`（本卡无 UI 改动，额外回归）。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0；无输出。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 7.8s`；`✓ Generating static pages using 19 workers (445/445) in 14.2s`。构建内再次运行 `data:generate`，构建后 `git status` 仅剩未跟踪的本地 `node_modules` 符号链接，派生文件无额外变更。
+- 静态 HTML 核对（`.next/server/app/{en,zh}/course/programming-introduction/**/*.html`，34 页）：每页唯一 H1 与源文件标题一致；`<title>` 带 `| CS61B & Beyond` 后缀；meta description 非空且 ≤158 字符并以句末标点结束；OG/Twitter title/description 存在；canonical 与 en/zh/x-default 语言互链存在（`MIT 6.092` 的 canonical 按 URL 编码为 `MIT%206.092`）；JSON-LD 含 `WebPage`（url/name/description 清洁）、`Course`（name/description 与标题/SEO 一致）与 `FAQPage`；每页正文含 `2026-12-21`；CS61A 双语页保留指向 CS61B 的语言内链。机器扫描到的构建 HTML 残留均来自未合入的共享卡：17 个中文页均出现 `liangtangjhz`（R 卡 `markdownProcessor` 注入，本卡 Markdown 源文件零命中）、17 个中文页出现“我的学习”（F 卡公共组件）、12 个英文页出现 FAQ 模板 `Where do I find ...`（F 卡 `courseFacts`），不在本卡正文、摘要或元数据范围内。
+- 本地 HTTP（`next start -p 3100`）：`GET /api/en/courses`、`/api/zh/courses` 均返回 200，各 26 个分类、148 个唯一课程（分类展开含子分类重复展示 171 条），本卡 17 路径在两种语言下全部出现且 `title`/`description`/`summary` 无旧自述、第一人称、微信号或引流；`GET /api/search?q=CS61A&locale={en,zh}` 返回 200，首条命中 `programming-introduction/python/CS61A`；`/course/programming-introduction/python/CS61A`、`/zh/course/programming-introduction/python/CS61A`、`/course/programming-introduction/java/MIT%206.092` 与中文对应页均返回 200。服务随后已终止。
+- 内部文档隔离：本文件仅位于仓库根 `internal-docs/course-description-intro-programming.md`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 中未检出本文件名或正文特征串；构建路由表无 `/api/docs` 路由。
+- 既有相关测试全部保持：CS61A 中文指南标题与 CS61B 链接、Haskell MOOC 无视频与教材标题、CS50P 无教材、DeCal 无教材、COS126/CS50P 先修与缺省语言、搜索缺口索引均通过。
+
+## 其他卡尚未处理的来源（仅登记，不在本卡修改）
+
+- **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
+- **F 卡**：共享 FAQ/导航/页脚仍有 `Where do I find ...`、“我的学习”“我们的其他产品”等第一人称；本卡未改。
+- **C01/C02 及 C04–C12**：其他目录课程正文与摘要中的旧自述、第一人称由各自卡片处理；本卡未触碰。C02 依赖虽于 2026-12-21 04:29 解除，其分支尚未合入本卡基线，本卡在最新 `origin/main`（含 #9 与 C12）上独立交付。
+- **C12 派生数据日期**：基线 PR #10 合入后 `src/data/generated/course-revisions.json` 中 essential-tools 的旧分支日期与主线提交时间不一致；本卡按流程运行 `npm run data:generate` 后自动刷新为 `e60fed0` 时间，非覆盖内容结果。
+
+## 回滚
+
+回滚本卡时仅撤销本 PR 中的 34 个目标 Markdown、`src/data/course-guides.ts` 中 CS61A/CS50/Duke 三个条目、对应测试与本说明，并在回滚后的正文上重新运行 `npm run data:generate` 复核 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片、`catalog-routes.json` 与 `course-videos.json`。
