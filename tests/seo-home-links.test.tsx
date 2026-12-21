@@ -175,6 +175,30 @@ test('rewritten machine learning, AI and data science pages expose matching meta
   }
 })
 
+for (const { slug, resource } of [
+  { slug: 'CS229M', resource: '无指定教材' }
+]) {
+  test(`Chinese ${slug} omits unavailable textbooks from page and share titles`, async () => {
+    const params = Promise.resolve({ locale: 'zh', path: ['advanced-machine-learning', slug] })
+    const metadata = await courseMetadata({ params })
+    const document = renderPage('zh', await CoursePage({ params }))
+    const webPage = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap(script => (JSON.parse(script.textContent || '{}')['@graph'] ?? []) as Array<{ '@type': string, name?: string }>)
+      .find(item => item['@type'] === 'WebPage')
+    for (const [surface, title] of [
+      ['page', metadata.title],
+      ['Open Graph', metadata.openGraph?.title],
+      ['Twitter', metadata.twitter?.title],
+      ['WebPage', webPage?.name]
+    ] as const) {
+      assert.equal(typeof title, 'string', surface)
+      assert.match(String(title), /中文课程资料/, surface)
+      assert.doesNotMatch(String(title), /教材/, surface)
+    }
+    assert.ok(document.querySelector('article')?.textContent?.includes(resource))
+  })
+}
+
 for (const locale of ['en', 'zh'] as const) {
   test(`CS188 shows both prerequisite alternatives in the fact sheet and Course schema (${locale})`, async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['artificial-intelligence', 'CS188'] }) }))
