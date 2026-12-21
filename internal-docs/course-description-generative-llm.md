@@ -22,7 +22,7 @@
 | `deep-generative-models/MIT6.S978` | 重写 | 重写 | 对齐 Fall 2024 归档：Kaiming He、双周习题、研讨报告与 40% 期末项目（提案/展示/博客）；保留原链接 |
 | `deep-generative-models/large-language-models/CMU11-667` | 重写 | 重写 | 以 Fall 2025 归档（2025.cmu-llms.org，Jaromir Savelka、Yubin Kim）作为 11-667 主页和作业主入口，按归档作业页与日程列出 #0–#4 和小型项目。主站与其作业页标明属于 Spring 2026 11-766（Fernando Diaz、Daphne Ippolito），保留 100+ hours 元数据 |
 | `deep-generative-models/large-language-models/CMU11-711` | 重写 | 重写 | 以 Fall 2025（cmu-l3.github.io/anlp-fall2025，Sean Welleck）为主，保留 Fall 2024（Graham Neubig）原网站/作业链接及 100 hours；补齐 A1 Build Your Own LLaMa、A2 系统、A3 文献综述/基线复现、A4 项目与海报；原 2024 日程/作业页为空占位已注明 |
-| `deep-generative-models/large-language-models/CMU11-868` | 重写 | 重写 | 对齐 Fall 2026（站点标注 CMU 11868，Lei Li）：7 次作业（5 必做 + 2 选做）、44% 作业/44% 项目/10% 测验/2% 参与、PSC 排队与无旁听；保留 Syllabus、Assignments（`llmsystemhomework`）与 120 hours，FAQ 以正文链接保留 |
+| `deep-generative-models/large-language-models/CMU11-868` | 重写 | 重写 | 对齐 Fall 2026（站点标注 CMU 11868，Lei Li）：7 次作业（5 必做 + 2 选做）、44% 作业/44% 项目/10% 测验/2% 参与、PSC 排队与无旁听；保留 Syllabus、Assignments（`llmsystemhomework`）与 120 hours，FAQ 以正文链接保留。官方 Projects 页的中期和最终报告均无页数上限，6 页和 8 页是简洁篇幅示例，双语渲染同时核对截止日期 |
 | `deep-generative-models/large-language-models/CS224G` | 重写 | 重写 | 对齐 Winter 2026（John Whaley、Jan Jannink）：十周、四个双周冲刺、2-5 人团队、10/45/45 评分、3 月 19 日 Demo Day、无录像；保留原三链接 |
 | `deep-generative-models/large-language-models/CS324` | 重写 | 重写 | 对齐 Winter 2021-22 归档：Percy Liang 等、20% 论文评审 + 两个 40% 项目、ANLI/GPT-3 实验、OpenWebText-WordLength 与 CodaLab；保留原站点并补项目 PDF 与基础模型报告 |
 | `deep-generative-models/large-language-models/CS336` | 重写 | 重写 | 对齐 Spring 2026：Tatsunori Hashimoto、Percy Liang、5 次作业（A1-A5）、5 单元、Gradescope 与荣誉准则、GPU 自学价格与 Modal 赞助；无公开官方期末项目已注明；保留原链接 |

@@ -282,6 +282,24 @@ test('ETH LLM separates extension requests from the no-credit late-submission ru
   }
 })
 
+test('CMU 11-868 treats both project report lengths as examples', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'CMU11-868']
+  for (const [locale, steps, dates, reportLengths] of [
+    ['en', /^Steps and output:/, /midterm report.*November 4.*final report.*December 6/,
+      /Neither report has a page limit.*6 pages for the midterm and 8 for the final as examples/i],
+    ['zh', /^步骤与产出：/, /11 月 4 日前提交中期报告.*12 月 6 日前提交最终报告/,
+      /两份报告均无页数上限.*行文简洁.*中期 6 页、最终 8 页是篇幅示例/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const reports = elements(article, 'li').map(textContent).find(item => steps.test(item))
+      assert.ok(reports)
+      assert.match(reports, reportLengths)
+      assert.match(reports, dates)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {
