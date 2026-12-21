@@ -49,7 +49,8 @@ Fall 2026 includes three official projects developed for the course. Their publi
 ### Project B: Spam/Ham Classification
 
 - **Steps and output:** Build a binary classifier that distinguishes spam from ham emails, using the provided skeleton and features; evaluate accuracy and explain design choices in written responses. Output: trained classifier, accuracy report, and written analysis.
-- **Check:** Run public tests and check the grading portal output matches local DataHub results; inspect class balance and choose metrics beyond accuracy where appropriate; verify the notebook was saved before export.
+- **Check:** For self-study, run public tests locally and use cross-validation on the labeled training data. Inspect class balance and choose metrics beyond accuracy where appropriate. The official test-set accuracy is available only through Pensive.
+- **Separate submission:** Upload the `q8b` test predictions CSV to **Project B Test Set Predictions** on Pensive.
 - **Pitfalls:** Overfitting the training emails, leakage through text preprocessing, ignoring class imbalance, mis-exporting the notebook, and using prohibited LLM assistance outside allowed sections.
 
 Official homework sets HW1–HW8 and Projects A1/A2/B require individual work; collaboration may be discussed but code and answers must be written independently as stated in the syllabus. Self-learners can use the public notebooks for practice; official grading and hidden tests remain on course infrastructure.
@@ -127,8 +128,8 @@ This twelve-week sequence follows the public Fall 2026 lecture topics and homewo
 ### Week 12: Causal inference, wrapping up, and Project B
 
 - **Topic:** Causal inference, course wrap-up, and the Spam/Ham classification project (Lectures 27–28; Project B).
-- **Practice:** Distinguish correlation from causation in a small observational dataset; finish Project B, check class balance, and export/save the notebook for submission.
-- **Checkable output:** A causal diagram with assumptions labelled, completed Project B notebook passing public tests, and a final checklist of public/hidden-test and slip-day rules.
+- **Practice:** Distinguish correlation from causation in a small observational dataset. Finish Project B, check class balance, run local validation, and save the notebook before exporting.
+- **Checkable output:** A causal diagram with assumptions labelled, a Project B notebook passing public tests, and the `q8b` test predictions CSV. For official grading, submit the notebook ZIP as described above and send the CSV separately to **Project B Test Set Predictions** on Pensive. Review the slip-day rules before submitting.
 
 ## Resources
 

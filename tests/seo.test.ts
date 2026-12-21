@@ -308,6 +308,16 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(project, /`q5f`[^\n]*CSV[^\n]*Project A2 Test Set Predictions/)
     assert.match(project, locale === 'zh' ? /本地[^\n]*交叉验证[^\n]*测试集 RMSE 只能[^\n]*Pensive/ : /locally[^\n]*cross-validation[^\n]*test-set RMSE is available only through Pensive/)
   })
+  test(`Data 100 B submits q8b separately and lists it in Week 12 (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-science/Data100')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const project = sections.find(section => /^### Project B[:：]/.test(section)) ?? ''
+    const week = sections.find(section => /^### (?:Week 12:|第 12 周：)/.test(section)) ?? ''
+    for (const section of [project, week]) {
+      assert.match(section, /`q8b`[^\n]*CSV[^\n]*Project B Test Set Predictions/)
+    }
+    assert.match(project, locale === 'zh' ? /本地[^\n]*交叉验证[^\n]*测试集准确率只能[^\n]*Pensive/ : /locally[^\n]*cross-validation[^\n]*test-set accuracy is available only through Pensive/)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
