@@ -467,6 +467,23 @@ test('LHY Homework 1 submits defense prompts and separates the local study outpu
   }
 })
 
+test('LHY Homework 9 submits only the NTU COOL quiz', async t => {
+  const coursePath = 'deep-learning/LHY'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const homework = html.match(/<h3[^>]*>(?:Homework 9:|作业 9：)[^<]*<\/h3>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(homework, locale === 'zh'
+        ? /只需在 NTU COOL 完成并提交 19 题测验，含 16 道论文阅读题和 3 道编程题，无需提交代码/
+        : /The only submission is the 19-question NTU COOL quiz, which contains 16 paper-reading questions and 3 coding questions\. No code submission is required/)
+      assert.match(homework, locale === 'zh'
+        ? /运行 Colab 教程[^。]*训练[^。]*评估[^。]*。[^。]*用于回答测验中的编程题/
+        : /Run the Colab tutorial[^.]*train[^.]*evaluate[^.]*\. [^.]*inform your answers to the coding questions/)
+    })
+  }
+})
+
 test('CMU 10-414 final project allows teams of two or three and only a solo exception', async t => {
   const coursePath = 'machine-learning-systems/CMU10-414'
   for (const locale of ['en', 'zh'] as const) {

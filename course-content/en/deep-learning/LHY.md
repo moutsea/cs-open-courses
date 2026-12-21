@@ -59,8 +59,8 @@ The homeworks are the main project work of the course. Each homework has its own
 
 ### Homework 9: Flow Matching
 
-- **Steps and output:** Implement the flow-matching objective and sampler described in the PDF, train on the provided data, and evaluate generated samples with the requested metrics.
-- **Check:** Inspect loss curves, sample quality, and trajectory consistency; keep a fixed seed for visual comparisons.
+- **Steps and output:** The only submission is the 19-question NTU COOL quiz, which contains 16 paper-reading questions and 3 coding questions. No code submission is required.
+- **Check:** Run the Colab tutorial to train the models and evaluate the generated samples. Use the training curves, evaluation results, and sample comparisons to inform your answers to the coding questions.
 - **Pitfall:** Mismatched probability paths or sampling steps produce unstable samples, and skipping the numerical check of the objective makes the bug hard to locate.
 
 ### Self-Study Adaptation
