@@ -75,4 +75,31 @@ Generated SEO routes and 296 course revisions
 
 ## 验证记录
 
-（以下在最终正文提交与构建后补记实际输出。）
+验证日期：2026-12-22（本地时间）。基线 base：`b191994d4dc933eaf912c0849b5ca2e8432825d9`（`origin/main`，分支起点一致）。
+
+实现提交：
+
+- 正文、指南、测试与本说明：`128268d3d8c9af8570f046081b11662a0469b47f`
+- 派生数据：`99b6aacb5c128052b14bb561c85dbd6b9e0785df`
+- 验证对应的内容/数据 HEAD：`99b6aacb5c128052b14bb561c85dbd6b9e0785df`（本验证记录补记提交在其后）
+
+所有检查在最终内容与派生数据提交后串行执行。构建前观察到本机另一张卡片的 `next build` 重活正在运行（PID 2725809），按资源约定用 `pidwait` 等待其退出后再单独执行本卡构建；构建前 `MemAvailable` 约 21.9 GiB，无本卡并行重活或后台 AI。
+
+- `npm run test:seo`：退出码 0；`# tests 390`、`# pass 390`、`# fail 0`，`duration_ms 17870.027503`；本卡新增两项测试均通过（TAP 顶层 `ok 325`、`ok 326`）。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1496.027049`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 7.9s`；`✓ Generating static pages using 19 workers (445/445) in 16.5s`；保留既有的 Next.js `middleware` 命名弃用提示。构建会重跑 `data:generate`，构建后 `src/data/generated/` 无新增 diff；`git status` 仅剩未跟踪的 `node_modules` 符号链接（未提交）。
+
+### 静态 HTML 与本地生产服务
+
+- 静态 HTML（`.next/server/app/{en,zh}/course/<path>.html`，7 路径 × 2 语言 = 14 页）核对结果：`CHECKED=14 FAILURES=0`。逐页通过：`<title>` 含站点后缀且无省略号；`meta[name=description]`、`og:description`、`twitter:description` 三者一致且 ≤158 字符、以句末标点结束；`og:title`/`twitter:title` 与 SEO 标题一致；canonical 为对应路径的正式 URL；`hreflang` 含 en、zh、x-default；唯一 `<h1>` 与 Markdown H1 一致；可见正文含核对日期 `2026-12-22`；描述与页面首段摘要一致（`web-development/mitweb` 使用同路径指南描述，首段摘要仍为完整摘要）；JSON-LD `WebPage.name/description/url` 与 SEO 及 canonical 一致，`Course.name/description/url` 与 H1、SEO 及 canonical 一致；meta/JSON-LD/渲染正文无本卡旧自述（“I took the version”“in my opinion”“I recommend”“I personally”“coping with Node”“我的理解”“我推荐”“我选择”“我当时”等命中 0）。
+- 中文构建 HTML 每页出现 2 处 `liangtangjhz`（渲染后的推广 `div` 与 RSC payload，各 7 页共 14 处），来自基线共享 `src/lib/markdownProcessor.ts`（R 卡，未合入，不在本卡范围）；14 个 Markdown 源文件、摘要、SEO 描述、搜索索引与目录条目均无该字符串、微信号、加微信或 WeChat ID。
+- 本地生产服务（`npx next start -p 3199`）实测：14/14 双语详情页返回 HTTP 200 且含核对日期；4/4 分类页（`/en/courses/software-engineering`、`/zh/courses/software-engineering`、`/en/courses/web-development`、`/zh/courses/web-development`）返回 200；`/api/en/courses` 与 `/api/zh/courses` 返回 200 并包含本卡 7 个路径，`summary`/`summaryEn` 完整无省略号，`description` 为本卡正文 200 字符预览且无旧自述/联系方式；8/8 次搜索均返回 200 并命中预期路径（en/zh `CS571`、`CS142`、`CS169`、`Full Stack open`、`web.lab`、`17-803`、`6.031`）；`/api/docs` 返回 404。`/api/*/courses` 的 `description` 为截断的 Markdown 预览，沿用站点既有行为；搜索字段不含路径，省略小数点的 `6031` 不命中原有行为，带点的 `6.031` 正常命中 `software-engineering/6031`。
+
+### 派生数据与内部文档隔离
+
+- `npm run data:generate` 输出 `Generated 148 course search entries`、`Generated SEO routes and 296 course revisions`。
+- 与基线比较：`src/data/generated/catalog-routes.json` 无 diff；`course-search-index.json` 仅本卡 7 个路径条目更新；`course-revisions.json` 仅本卡 14 个文件键变化，`lastModified` 均为 `2026-12-21T18:01:51.000Z`（对应正文提交 `128268d` 的 `2026-12-22T02:01:51+08:00`），哈希与文件内容一致。
+- 内部文档 `internal-docs/course-description-software-web.md` 未进入 `public/`、`course-content/`、`.next/server/` 与 `.next/static/`；仓库无 `/api/docs` 路由，服务实测返回 404。
+- 本卡 14 个公开正文、课程指南、摘要与 SEO 描述扫描英文第一人称（`I/me/my/we/us/our`）与中文 `我/咱/笔者/本人/亲测` 均为 0 命中；`IAP`、`iOS`、URL 与代码标识符已按词边界排除。
