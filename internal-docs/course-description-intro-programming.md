@@ -321,6 +321,24 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖相对 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据、回归测试和核对记录。
 
+## 第十三轮评审返工与复验（2026-12-22）
+
+评审起点为 `13d63ba`，主线基线为 `b191994`。三处问题均来自双语课程 Markdown。正文经 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 进入详情页和静态 HTML。本轮修正正文，保留既有指南和渲染逻辑，回归检查读者实际看到的内容。
+
+| 提交 | 双语修正与官方依据 | 定向回归 |
+| --- | --- | --- |
+| `f0877fe` | 按 [CS50P Final Project](https://cs50.harvard.edu/python/project/#how-to-submit) 补齐可访问的演示视频、表单、README 中的视频 URL，以及从项目目录运行 `submit50 cs50/problems/2022/python/project` 和提交后打开成绩册确认结课。 | 两条修前失败、修后通过 |
+| `8ca74d4` | 按 KAIST CS431 的 [`hazard.rs`](https://github.com/kaist-cp/cs431/blob/main/homework/src/hazard_pointer/hazard.rs) 和 [`retire.rs`](https://github.com/kaist-cp/cs431/blob/main/homework/src/hazard_pointer/retire.rs) 修正加载指针、发布、校验及校验失败后重试的顺序。校验成功后才能解引用，移出共享结构后才退休，无 hazard pointer 保护时才回收。 | 两条修前失败、修后通过 |
+| `fd6c705` | 按 [Birthdays](https://cs50.harvard.edu/x/2026/psets/9/birthdays/#testing) 和 [Finance](https://cs50.harvard.edu/x/2026/psets/9/finance/) 区分 PS9 与第 9 周的验收。Birthdays 手动新增生日并查看表格，题面无 `check50`。密码哈希、交易记录、个性化功能和自动检查归 Finance。 | 两条修前失败、修后通过，既有个性化功能双语回归仍通过 |
+
+六条新增回归在修正前均因正文断言失败，修正后 6/6 通过。核对主机负载、可用内存和同机作业后，串行通过 `npm run test:seo`（494/494）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445，包含 `npm run data:generate`）和 `npx --no-install tsc --noEmit`。整卡通过 `git diff --check`。
+
+296 条课程修订记录仅更新六份目标正文，哈希与 Git 日期一致。148 条搜索记录和路由数据与评审起点一致。34 个编程入门静态页均通过 H1、canonical、en/zh/x-default 互链、标题、描述和结构化数据检查，六个目标页展示修正后的要求，CS61A 到 CS61B 的双语链接有效。Chromium 在 `localhost` 的生产服务上复验全部 34 页，375px 下均返回 200 且无横向溢出。双语课程 API 均返回 200，每种语言各含 17 门编程入门和 7 门系统安全课程。14 份系统安全正文及哈希与主线一致，对应静态页均已生成。
+
+MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标题一致。构建仍提示既有的 Next.js middleware 弃用警告。本轮核对官方要求和课程页渲染，未替学员提交项目或运行课程作业。
+
+复审覆盖相对 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据、回归测试和核对记录。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
