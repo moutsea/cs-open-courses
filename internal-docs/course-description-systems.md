@@ -1,0 +1,87 @@
+# 电子、计算机体系结构与系统基础课程简介重写
+
+2026-12-21 实施。Kandev 卡 `ce4d1981-1f01-4655-8609-df9986fbebc8`（C06）。本卡依赖清理记录显示对 C05 的依赖已于 2026-12-21 04:29 解除，按原子卡规则独立开发、验证与交付，不等待上游。基线为本分支起点与本地 `origin/main` `e60fed00a93adde377ed6108c0d8c77eb2db4610`（已包含 C12 essential-tools 合并提交）。分支 `feature/ce4d1981-1f01-4655-8-mj4`，目标分支 `main`。本卡单 PR、可单独回滚；合并与部署由「部署与验收」流程处理。
+
+本次实现提交：
+
+- 正文、指南与测试：见 `git log` 中首条 `[ce4d1981]` 功能提交
+- 派生数据：见紧随其后的 `chore(courses): regenerate systems course data [ce4d1981]`
+- 验证记录补记：见本文件最后一次 `docs(internal)` 提交
+
+## 交付范围
+
+仅修改 `course-content/{en,zh}/` 下 16 对双语页、`src/data/course-guides.ts` 中同路径的 6 个既有指南、`tests/seo.test.ts` 的本卡回归、`src/data/generated/` 派生数据和本说明。
+
+| 路径 | 英文正文 | 中文正文 | 本次处理 |
+| --- | --- | --- | --- |
+| `electronics-basics/EE16` | 重写 | 重写 | 以 EECS 16A/B 电路—信号—控制—分类主线重写；标注 2026-12-21 核对、CalNet 受限、16B Spring 2024 公开站点、2020 线上实验仓库、S1XT33N/Arduino 硬件环境，区分硬件实验与无套件自拟替代 |
+| `electronics-basics/Signals_and_Systems_AVO` | 重写 | 重写 | 对齐 MIT OCW RES.6-007 Spring 2011；列 26 套带解答习题、1982/第二版教材口径，明确无官方编程作业并区分自拟代码练习 |
+| `electronics-basics/signal` | 重写 | 重写 | 依据 Fall 2019 六个 Python 实验与公开仓库重写；标注 CalNet 受限，逐实验给出步骤/检查/易错点 |
+| `computer-architecture/CA` | 重写 | 重写 | 对齐 ETH Fall 2026 课程与 2026-12-06 更新的 Labs 1–4 + Bonus 5（存储层次、PIM、Ramulator2 调度、虚存、预取）；保留无指定教材事实字段与 Moodle 限制 |
+| `computer-architecture/CS61C` | 重写 | 重写 | 对齐 Fall 2026：Labs 0–8、Projects 1–3（snek、CS61Classify、CS61CPU）与可选 Lab 8/61kaChow，Venus/Logisim/Gradar 环境；保留 CS61C→CS61B 内链、Nand2Tetris 内链、Su20/Fa20 资料与全部署名 |
+| `computer-architecture/DDCA` | 重写 | 重写 | 对齐 Spring 2026 九个线下双人实验（Basys 3 + Vivado）、手册/报告硬截止与 Moodle；保留两本教材、讲义视频与 Spring 2023/2020 归档；更新指南 |
+| `computer-architecture/N2T` | 重写 | 重写 | 对齐 nand2tetris.org 12 个项目（Part I 硬件 1–6、Part II 软件 7–12）与软件套件 `.hdl/.tst/.cmp` 流程；保留中文教材引用链接定义与署名 |
+| `computer-architecture/Princeton-Computer-Architecture` | 重写 | 重写 | 核对 Coursera 课程页免费/不提供证书与模块范围；保留 Topics/Access 锚点，明确无公开项目并单列自拟流水线/Cache/预测器/乱序练习 |
+| `computer-systems-basics/COS217` | 重写 | 重写 | 对齐 Fall 2026 公开页 7 个作业（0–6）、armlab/gcc217/ARMv8 工具链与两本教材；保留 Fall 2023 归档链接，标注 Canvas/Ed/armlab 权限 |
+| `computer-systems-basics/CS110` | 重写 | 重写 | 核对 Winter 2022 页面与 Winter 2020 完整归档（7 个带解答 Lab、8 个 Assignment、校方教材 Saltzer & Kaashoek），区分作业 8 不计分背景；保留 @xuzheng465 署名与 CSAPP 补充资料链接 |
+| `computer-systems-basics/CSAPP` | 重写 | 重写 | CMU 站点直连超时，按 Internet Archive 快照（2026-12-21 获取）与检索页核对 Fall 2026 讲师、Spring 2026 L0–L8/50% 实验权重及 Autolab 限制；保留 Panopto、CS:APP 3e 11 Lab 链接并区分公开骨架与受限实验 |
+| `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、六个双人项目、设计评审与 README 判据；保留中文测试要求的 Fall 2020 projects 链接 |
+| `operating-systems/CS162` | 重写 | 重写 | 对齐 Fall 2026：Project 0 Pregame–Project 3 File Systems、Homework 0–6、Anderson & Dahlin 第 2 版；保留 Pintos 文档、论文、Quora 链接引用与北大实验记录，标注 bCourses/Autograder 限制 |
+| `operating-systems/HITOS` | 重写 | 重写 | 依据 icourse163 公开数据（41 讲、12 配套实验、3–5 学时/周、2020 归档学期）与蓝桥课程 115 的八个 Linux 0.11 实验单元；核对 Bochs/Ubuntu 替代环境与 as86/Bochs 易错点；保留 `100 hours+` 事实、@TonyWriting 署名 |
+| `operating-systems/MIT6.S081` | 重写 | 重写 | 区分 6.1810 Fall 2026（9 个 Lab、23 次作业）、Fall 2025 归档与 6.S081 Fall 2021 归档（11 个 Lab 含 thread、2021 版 xv6 book）；核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链、WSL2 与 MIT handin 限制；保留全部 xv6 资源、博客与署名引用 |
+| `operating-systems/NJUOS` | 重写 | 重写 | 对齐 Spring 2026：九 个 MiniLab M1–M9、评分比例、2026-07-02/2026-07-31 时间、Online Judge 限南大、Ubuntu 22.04/GCC 11.4.0/binutils 2.38/Make 4.3/4GB/SYS_PTRACE 环境与 AIGC 政策；注明 2022 归档 M1–M5+L0–L4 |
+
+范围外未改动：其他目录课程、通用 FAQ 与分类指南（`src/data/category-guides.ts`）、页面模板、解析器、渲染器、标题策略、自动更新流程与 `src/data/course-videos.json`。
+
+## 逐页来源、版本、核对日与受限入口
+
+除特别注明外，核对日期均为 2026-12-21。每页在元数据后以完整首段作为摘要（≤150 字符，无省略号），并在 `### Overview`/`### 概述` 或后文记录来源、具体版本、核对日与访问限制；每页含 8 周计划，每周固定包含主题、练习与可检查产出。
+
+| 路径 | 一手来源与核对版本 | 受限入口 / 实验环境 | 处理与保留理由 |
+| --- | --- | --- | --- |
+| `electronics-basics/EE16` | `inst.eecs.berkeley.edu/~ee16a/`（跳转 Spring 2026 CalNet 登录）、`eecs16b.org`（Spring 2024 日程/notes/lab notes）、`PKUFlyingPig/EE16A` README/labs | EE16A 与旧归档需 CalNet；EECS 16B 页面公开；硬件为 Arduino Leonardo、面包板、运放、S1XT33N 小车与 DataHub notebook | 不把旧“疫情远程 lab 适合自学”当作现状；公开 16B 站点与 GitHub notebook 可做练习，硬件替代明确标为自拟 |
+| `electronics-basics/Signals_and_Systems_AVO` | MIT OCW `res-6-007-signals-and-systems-spring-2011` 首页、assignments、readings | OCW 全站公开无需登录；B 站链接为第三方镜像；无官方编程实验 | 核对 26 套习题与解答、1982 教材引用及第二版说明；清除“老师名字就足够”口吻 |
+| `electronics-basics/signal` | `inst.eecs.berkeley.edu/~ee120/`（跳转 Spring 2026 CalNet）、`~ee120/fa19/`（CalNet）、`PKUFlyingPig/UCB-EE120` 六个 Lab notebook | 伯克利站点需 CalNet；公开 GitHub notebook 使用 numpy/scipy/matplotlib/scikit-learn | 逐 Lab 核对 Lab 1 Python、Lab 2 LTI 滤波、Lab 3 FFT、Lab 4 FastICA 心率、Lab 5 哈勃/音频去卷积、Lab 6 控制与倒立摆 |
+| `computer-architecture/CA` | `safari.ethz.ch/architecture/fall2026/` 首页与 labs 页（更新于 2026-12-06）、fall2025/fall2022 归档 | 课程 wiki、讲义、阅读、考试与 lab handout/code 公开；Moodle 提交/论坛受限；Fall 2026 实验室 w/ SystemVerilog 与 C 模拟器描述，实际 Labs 1–4 + Bonus 5 | 旧页“Fall 2025 当前”已过时；保留无指定教材字段以维持事实表与既有测试；不虚构未在页面出现的项目内容 |
+| `computer-architecture/CS61C` | `cs61c.org/fa26/`、`/fa26/projects/proj1..3`、`/fa26/labs/lab08`、policies、`/su26/` 归档、`61c-teach` starter 链接 | 课程页与讲义公开；bCourses 录像、Ed、Gradescope/Gradar、in-person 考试限选课学生；工具为 Venus、Logisim Evolution、Git、Java | 保留 CS61C→CS61B 内链与 N2T 内链；记录 Fall 2026 项目名/截止/Provenance，以及可选 61kaChow 沿用 Fall 2025；保留全部旧录像与三家署名 |
+| `computer-architecture/DDCA` | `safari.ethz.ch/ddca/spring2026/` 首页与 labs 页（更新于 2026-05-26）、spring2023/spring2020 归档 | wiki、slides、手册/报告模板、YouTube 公开；Moodle 提交与论坛、线下实验需 ETH 参与；Basys 3 + Vivado，九实验两人组 | 按 Spring 2026 实际实验名与顺序重写；指南同步更新；保留两本教材与旧归档 |
+| `computer-architecture/N2T` | `nand2tetris.org/course`、`project01`、Coursera Part I/II 页面 | 课程页与项目规格公开；Coursera 需账号；软件套件在 `nand2tetris/tools` 本地运行 | 旧页“10 projects”更正为官网 12 projects；保留中文教材引用链接与 @PKUFlyingPig 仓库 |
+| `computer-architecture/Princeton-Computer-Architecture` | Coursera `coursera.org/learn/comparch` 页面 JSON/描述 | Coursera 账号，页面称所有功能免费且不提供证书；无独立公开实验仓库 | 保留 Topics/Access 锚点和 Coursera 链接；明确自拟实践，不冒充官方作业 |
+| `computer-systems-basics/COS217` | `cs.princeton.edu/courses/archive/fall26/cos217/{info,classes,assignments,exams}.php`、assignment5/1/4 页、fall23 归档 | 课程页、作业说明、往年考试公开；Canvas/Ed/Zoom/电子保留与 armlab 提交限普林斯顿；armlab 上 gcc217 wrapper + ARMv8 + bash/Emacs/gdb/make/gprof | 对齐 Fall 2026 七个作业（0–6）与教材 K. N. King、Pyeatt/Ughetta；保留 fall23 归档链接与 Topics/Access 锚点 |
+| `computer-systems-basics/CS110` | `web.stanford.edu/class/cs110/`（Winter 2022）、`class/archive/cs/cs110/cs110.1204/`（Winter 2020）、YouTube Spring 2019、ScienceDirect 教材页 | 课程页/归档 Lab 与作业页公开；Gradescope/Ed/Canvas/Panopto 限斯坦福；C/C++、Unix、gdb、Valgrind、Make | 核对官方教材为 Saltzer & Kaashoek，CSAPP PDF 保留为补充参考；记录 7 labs + 8 assignments 与作业 8 取消计分背景；保留 @xuzheng465 署名 |
+| `computer-systems-basics/CSAPP` | Internet Archive 快照（`213/labs.html` 归档于 2026-05-20、`213/schedule.html` 归档于 2026-12-17、`syllabus.pdf` Spring 2026）、检索到的 Fall 2026 列表；`csapp.cs.cmu.edu` 链接 | 2026-12-21 直连 CMU 域名超时；Autolab/Canvas/Ed/Panopto 限 CMU；公开 CS:APP 3e 站点列 11 个 Lab 骨架 | 明确标注核对限制与来源；保留 Panopto 视频 URL、CS:APP 教材与 11 Lab 链接；指南同步 L0–L8/50% 事实 |
+| `operating-systems/COS318` | `cs.princeton.edu/courses/archive/fall20/cos318/`（info/schedule/projects/policies/project1）、fall21 归档；fall26 路径 404 | Fall 2020/2021 页面与项目说明公开；录像、Piazza、Canvas 不公开；环境 Bochs + GCC + Make + IA-32 汇编 + createimage | 保留中文测试要求的 fall20 projects 链接；纠正“设计评审与提交公开”的误解，强调 README/design review 判据；保留 Topics/Access 锚点 |
+| `operating-systems/CS162` | `cs162.org/` Fall 2026 首页/日程/resources、Pintos docs 与 proj-pregame/proj-userprog/proj-threads/proj-filesys、benpfaff 论文、PKU gitbook | 课程页、讲座 PDF、项目说明、Pintos 文档公开；bCourses 视频、Zoom、Ed、Gradescope、Autograder 限伯克利；环境为 Pintos + gdb + C/x86 | 对齐 Fall 2026 P0–P3 与 HW0–HW6，替代旧“4 projects/3 projects”混用；保留论文/Quora/PKU 记录链接与 Personal Resources 说明 |
+| `operating-systems/HITOS` | `icourse163.org/course/HIT-1002531008` 课程数据（41 讲、12 实验、3–5 学时/周、2020 学期）、`lanqiao.cn/courses/115` 八实验单元、`TonyWriting/Linux0.11` README | MOOC 公开可看、认证证书可选付费；蓝桥平台部分功能/SSH 可能需账号或会员；本地 Ubuntu + Bochs + as86/ld86 可复现；Linux 0.11 源码约两万行 | 保留 `100 hours+` 事实字段与全部资源/署名链接；纠正“只看视频”等旧口吻，实验步骤与 Bochs 易错点来自公开实验记录 |
+| `operating-systems/MIT6.S081` | `pdos.csail.mit.edu/6.1810/`（2026 首页/schedule/tools）、`/6.1810/2025/`、`/6.828/2021/schedule.html`、xv6 book 2021 PDF 与 mit-pdos xv6 仓库 | 课程站点、讲义、xv6、往年测验公开；Piazza、MIT handin 与线下考试限 MIT；QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils、make、WSL2/Linux VM | 保留 `Offered by: MIT` 以维持 provider 结构化数据；明确 Fall 2026 九实验/23 作业与 2021 十一实验（含 thread）/2021 版教材的配套关系；保留全部 xv6/博客/署名链接 |
+| `operating-systems/NJUOS` | `jyywiki.cn/OS/2026/` 首页/lectures、`/OS/2026/labs/Labs.md`、`/OS/2022/index.html` | 课程页面、视频、阅读、OSTEP 公开；Online Judge 与提交 token 仅南大选课学生；评测环境 Ubuntu 22.04 x86-64、GCC 11.4.0、binutils 2.38、Make 4.3、4GB 内存、SYS_PTRACE；含 AIGC 政策 | 对齐 2026 九 MiniLab M1–M9、成绩构成与截止日；注明 2022 归档 M1–M5+L0–L4；保留全部课程/视频/OSTEP/实验链接与教授要求说明 |
+
+## 内容与事实核对要点
+
+- **去除亲历口吻与翻译腔：** 删除“the best computer architecture course I have ever taken”“The name of the instructor…enough reason”“这门课最精华的部分…就更牛了”“之前一直听说…有幸…”“I had always heard…”等自述与宣传语气；全部改为围绕课程、版本、实验与检查点的第三人称客观说明。中英文按各自语言组织，不逐句翻译。
+- **每页摘要与元数据：** 摘要段均 ≤150 字符并以句号/。结束，无 `...`/`…`；6 个既有指南（`DDCA`、`CS61C`、`CSAPP`、`CS162`、`MIT6.S081`、`NJUOS`）的 `description` 同步重写为 ≤158 字符完整句并更新 `updatedAt: 2026-12-21`，CS61C 中英文标题保持既有测试要求不变。目录、搜索索引与 API 摘要由同一摘要生成。
+- **H1/锚点/链接保留：** 32 个文件 H1 与既有 H1–H3 标题逐条保留；CS61C 双语正文保留 `[CS61B](../data-structures-algorithms/CS61B.md)` 与 `Nand2Tetris` 链接；zh 保留 `./N2T.md` 内链；全部原有 URL 保留（脚本比对输出 `ALL LINKS AND HEADINGS PRESERVED`），并新增核对后的当前学期/归档来源链接。
+- **第一人称与旧自述扫描：** 对 32 个 Markdown 源文件、摘要、SEO 描述、搜索索引与目录摘要扫描英文 `I/me/my/we/us/our` 与中文 `我/咱/笔者/本人/亲测`，以及 `I took the version`、`微信号`、`加微信`、`liangtangjhz` 等残留；正文、摘要与元数据均零命中。人工排除的误报：EE16 H1 中的罗马数字 `I&II`、N2T 课程名 `Nand2Tetris I/II` 与 `Part I/II`、技术缩写 `I/O`、中文书名《程序员的自我修养》。
+- **电路/架构/系统/OS 实验环境：** EE16 核对 Arduino Leonardo、面包板、运放、S1XT33N 小车与 DataHub；EE120 核对 Python/NumPy/SciPy/scikit-learn 六个 notebook；DDCA 核对 Basys 3 + Vivado 九个线下实验；CS61C 核对 Venus、Logisim Evolution、Gradle/Gradescope 与 `61c-teach` starter；CA 核对 SystemVerilog/C 模拟器与 Fall 2026 Labs 1–4 + Bonus 5；COS217 核对 armlab/gcc217/ARMv8；CS110 核对 C/C++/Unix/gdb/Valgrind/Make；COS318 核对 Bochs/GCC/createimage/IA-32；HITOS 核对 Bochs/as86/Linux 0.11；CS162 核对 Pintos/gdb/C/x86；MIT6.S081 核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链；NJUOS 核对 Ubuntu 22.04 容器与本地测试。
+- **版本配套：** CS61C 标明 Fall 2026 与 Su26/Fa24/Fa20 归档；MIT 6.S081 区分 2021 6.S081（11 labs 含 thread + 2021 book）与 Fall 2026 6.1810（9 labs + 当前 book）、Fall 2025 归档；CSAPP 区分 15-213 L0–L8 与 CS:APP 3e 11 个公开骨架；CS162 以 Fall 2026 日程替代旧目录项目数；NJUOS 区分 2026 M1–M9 与 2022 M1–M5+L0–L4；COS318 标注 Fall 2026 归档 404；EE16/EE120 标注伯克利页需 CalNet；CSAPP 标注 CMU 直连超时与快照来源。
+- **项目与自拟练习边界：** 公开官方项目均按步骤/检查/易错点拆解（EE16 labs、CA/DDCA labs、CS61C projects、N2T 12 projects、COS217 7 assignments、CS110 7 labs + 8 assignments、CSAPP L0–L8、COS318 6 projects、CS162 P0–P3 + HW、HITOS 8 experiments、MIT6.S081 9 labs、NJUOS M1–M9）。无公开官方项目或受限的课程明确标注自拟练习：Princeton Computer Architecture、MIT 6.007 代码练习、EE16 无硬件替代，以及 CSAPP 在无法访问 Autolab 时使用公开 CS:APP 骨架。所有页面均含 8 周计划，每周含主题/练习/可检查产出，每页含课程特有易错点。
+
+## 其他卡尚未处理的来源（仅登记，不在本卡修改）
+
+- **R 卡：** `src/lib/markdownProcessor.ts` 仍在中文 `## 课程资源` 标题后注入 `liangtangjhz` 推广。本卡 32 个 Markdown 源文件均无 `liangtangjhz`/微信号/加微信，但构建后的中文页仍会出现该共享注入，由 R 处理。
+- **F 卡：** 共享 FAQ/页面组件中的第一人称文案（如 `CourseLearningActions.tsx`、`Footer.tsx`、`courseFacts.ts` 模板）未改动，由 F 处理。
+- **C01–C11 及其他卡：** 其余目录课程正文与本卡无关的共享文案不在范围，按各自卡片处理；最终合入卡再做全站双语复扫。
+
+## 测试与派生数据
+
+新增/扩展回归位于 `tests/seo.test.ts`：
+
+- `electronics, architecture, systems and OS rewrites keep complete metadata, weekly plans, clean wording and derived indexes`：对 16 路径 × 2 语言检查 SEO 标题/描述长度与句末标点/无省略号/无第一人称与旧自述/无联系方式、Course schema 与 canonical/OG/Twitter/语言互链、可见核对日期、8 周计划与三类标记数量、每页易错点、网站资源；核对生成搜索索引与目录条目的标题/摘要/完整性与指南日期/描述长度。
+- `systems rewrites document verified versions, lab environments, access limits and preserved facts`：逐路径核对版本、实验环境、受限入口与关键事实，并检查既有回归依赖的保留字段（CA 难度/无教材、EE16 链接、HITOS 学时、N2T 单一教材引用、CSAPP 视频、COS318 中文作业链接、MIT 提供方、CS61C→CS61B 与 N2T 内链）。
+- 未删除或放宽既有断言。
+
+派生数据流程：正文/指南/测试提交后执行 `npm run data:generate`，不改 `catalog-routes.json` 的预期结构，不手填日期或覆盖其他卡结果。
+
+## 验证记录
+
+待最终检查后补记真实输出、base/head SHA 与静态 HTML/API 核对结果。

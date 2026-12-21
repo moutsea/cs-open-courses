@@ -8,14 +8,79 @@
 - Difficulty: 🌟🌟🌟🌟🌟
 - Class Hour: 100 hours
 
-The highlight of this course is the six exciting labs that will allow you to use signals and systems theory to solve practical problems in Python. For example, in lab3 you will implement the FFT algorithm and compare the performance with Numpy's official implementation. In lab4 you will infer the heart rate by processing the video of fingers. Lab5 is the most awesome one where you will reduce the noise in the photos taken by the Hubble telescope to recover the brilliant and bright starry sky. In lab6 you will build a feedback system to stabilize the pole on the cart.
+Berkeley EE120 teaches signals and systems through six Python labs, from FFT and heart-rate sensing to Hubble deconvolution and control.
+
+### Overview
+
+Checked on 2026-12-21. The current EE120 site redirects to a CalNet-authenticated Spring 2026 page, and the archived Fall 2019 site also prompts for Berkeley login from this environment. The six Fall 2019 Jupyter labs are preserved in the public @PKUFlyingPig GitHub archive linked below, using Python with numpy, scipy, matplotlib, and scikit-learn. Treat those lab notebooks as the concrete practice; no current official offering is openly accessible without a Berkeley account.
+
+## Study Plan
+
+### Week 1: Signals, systems, and numerical tooling
+
+- **Topic:** Continuous/discrete signals, system properties, complex numbers, and the Python scientific stack.
+- **Practice:** Complete Lab 1 style exercises in NumPy: sample sinusoids/exponentials, plot signals, and check system properties.
+- **Checkable output:** A notebook with reproducible plots, sampling parameters, and a table testing linearity, time-invariance, causality, and stability.
+
+### Week 2: Convolution and LTI filtering
+
+- **Topic:** Convolution, impulse/frequency response, moving-average and edge-detector filters.
+- **Practice:** Implement moving-average and difference filters from scratch and compare with `scipy.signal`; inspect step and frequency responses.
+- **Checkable output:** Filter comparison plots and a script verifying numerical convolution equals the analytical impulse response on test signals.
+
+### Week 3: Fourier series and transforms
+
+- **Topic:** Fourier series, continuous-time Fourier transform, transform properties, and the uncertainty principle.
+- **Practice:** Derive and plot Fourier series coefficients for periodic waveforms; compute CTFT pairs and verify scaling/shift properties.
+- **Checkable output:** A formula-to-plot notebook with coefficients and transform properties checked numerically.
+
+### Week 4: Sampling and discrete-time Fourier analysis
+
+- **Topic:** Sampling theorem, aliasing, DTFT, DFT, and reconstruction.
+- **Practice:** Sample signals at several rates, recover them with sinc interpolation, and compare spectra.
+- **Checkable output:** Aliasing/reconstruction plots with sampling frequencies and measured recovery error.
+
+### Week 5: Fast Fourier transform
+
+- **Topic:** Cooley-Tukey FFT structure, complexity, and practical spectral analysis.
+- **Practice:** Implement a radix-2 FFT, validate against `numpy.fft.fft`, and time both implementations for several sizes.
+- **Checkable output:** An accuracy comparison plus runtime table showing O(N log N) scaling on power-of-two inputs.
+
+### Week 6: Biomedical and image applications
+
+- **Topic:** Independent component analysis for heart-rate estimation and Fourier deconvolution for blurred images/audio.
+- **Practice:** Extract a pulse signal from a finger-video dataset using FastICA; deblur a supplied image or audio signal and analyze noise amplification.
+- **Checkable output:** Recovered heart-rate estimate with spectrum plot, and deconvolution results with PSNR or waveform error before/after regularization.
+
+### Week 7: Laplace and z-transforms
+
+- **Topic:** ROC, poles/zeros, stability, transfer functions, and digital filter design.
+- **Practice:** Analyze rational system functions, plot pole-zero maps, and design a Butterworth filter with specified cutoff.
+- **Checkable output:** Stability table, pole-zero plots, and a filter response checked against design specifications.
+
+### Week 8: Feedback control
+
+- **Topic:** Feedback, root locus, PID control, stability margins, and an inverted pendulum on a cart.
+- **Practice:** Tune a PID controller in the Lab 6 notebook or a self-designed simulation; test disturbance rejection and pole locations.
+- **Checkable output:** Closed-loop response plot with rise time, overshoot, settling time, and an explanation of why all poles lie in the left half-plane.
+
+## Projects and Practice
+
+The official Fall 2019 labs are six Python notebooks with real datasets and prewritten helper functions; the public archive below contains the notebooks. Each lab is structured as a sequence of guided questions rather than an autograder project, so verify results by checking plots, expected signal properties, and numerical agreement with reference methods.
+
+- **Lab 1, Python for Signals and Systems:** Steps: run the notebook environment, practice NumPy/scipy plotting, and complete the warm-up questions. Check: all plots render and numerical answers match the provided checks. Pitfalls: radian/degree confusion and off-by-one indexing.
+- **Lab 2, LTI filtering:** Steps: build convolution and moving-average/edge filters, compare time and frequency views. Check: filtered outputs match hand-computed samples and filter frequency response follows the expected shape. Pitfalls: using circular instead of linear convolution and forgetting group delay.
+- **Lab 3, FFT:** Steps: implement recursive/iterative FFT, compare with NumPy, benchmark different input sizes. Check: relative error is small and runtime scales better than a naive DFT. Pitfalls: bit-reversal order, missing normalization, and timing startup overhead.
+- **Lab 4, Non-contact heart rate monitoring:** Steps: preprocess finger-video traces, apply FastICA, and extract the heart-rate peak in frequency. Check: recovered rate is stable across the selected window. Pitfalls: motion artifacts, wrong sampling frequency, and mixing independent components.
+- **Lab 5, Deconvolution:** Steps: model blur as convolution, invert in frequency domain, add regularization, and compare image/audio recovery. Check: recovery improves an objective metric without blowing up noise. Pitfalls: dividing by near-zero frequency bins and ignoring noise amplification.
+- **Lab 6, Control:** Steps: model a plant, compute root locus, tune PID gains, and optionally stabilize the inverted pendulum. Check: closed-loop poles are in the left half-plane and time-domain metrics meet the target. Pitfalls: confusing plant gain with controller gain and testing only one initial condition.
 
 ## Course Resources
 
-- Course Website: <https://inst.eecs.berkeley.edu/~ee120/fa19/>
-- Recordings: refer to the course website
-- Assignments: refer to the course website
+- Course Website: <https://inst.eecs.berkeley.edu/~ee120/fa19/>, <https://inst.eecs.berkeley.edu/~ee120/>
+- Recordings: refer to the course website (access may require a Berkeley account)
+- Assignments: 5 written problem sets and 6 programming labs, with details on the course website
 
 ## Personal Resources
 
-All the resources and assignments used by @PKUFlyingPig in this course are maintained in [PKUFlyingPig/UCB-EE120 - GitHub](https://github.com/PKUFlyingPig/UCB-EE120)
+The course notebooks and homework materials collected by @PKUFlyingPig are maintained in [PKUFlyingPig/UCB-EE120 - GitHub](https://github.com/PKUFlyingPig/UCB-EE120).

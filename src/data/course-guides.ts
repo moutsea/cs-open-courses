@@ -59,24 +59,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'operating-systems/MIT6.S081': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-21',
     source: 'https://pdos.csail.mit.edu/6.1810/',
     related: ['computer-architecture/CS61C', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'MIT 6.S081 / 6.1810: xv6 Operating Systems Guide',
-      description: 'Prepare for MIT 6.S081 / 6.1810 with C and RISC-V foundations, an xv6 lab study plan, debugging advice, and links to the official course materials.',
+      description: 'MIT 6.1810 (formerly 6.S081) teaches xv6 on RISC-V through nine public labs, from system calls and page tables to file systems and mmap.',
       prerequisites: 'Practice C pointers, memory layout, and basic RISC-V assembly. Computer architecture knowledge helps you follow the boundary between hardware and the kernel.',
-      steps: ['Build and boot xv6, then trace a system call from user space into the kernel.', 'Read the relevant xv6 chapter before each lab and draw the affected data structures.', 'Test one change at a time; explain how memory, locking, and process state interact before extending the kernel.'],
-      pitfalls: 'A bug may appear far from its cause. Track ownership and lock ordering, and distinguish virtual addresses from physical addresses when debugging.',
-      version: 'The course is now numbered 6.1810. Historical 6.S081 materials remain useful, but lab branches, instructions, and the xv6 book must match the chosen offering.'
+      steps: ['Run the RISC-V QEMU/GDB toolchain check, boot xv6, and finish Lab util before moving to Lab syscall.', 'Read the matching xv6 chapter before each lab, trace the affected data structures, and run make grade locally.', 'For Fall 2026, work through pgtbl, traps, cow, lock, net, fs, and mmap; use the 2021 6.S081 archive only with its matching book.'],
+      pitfalls: 'Locks, user-pointer validation, and page-table reference counts are common failure sources; keep one offering\'s labs and xv6 book together.',
+      version: 'Fall 2026 6.1810 lists nine labs and 23 homeworks; Fall 2025 and 2021 6.S081 archives remain available with their own lab lists and book editions.'
     },
     zh: {
       title: 'MIT 6.S081 / 6.1810 操作系统与 xv6 实验指南',
-      description: 'MIT 6.S081 / 6.1810 自学路线：C 与 RISC-V 先修准备、xv6 源码阅读、操作系统实验和调试方法，附官方课程及后续学习资源。',
+      description: 'MIT 6.1810（原 6.S081）用 RISC-V 版 xv6 讲授操作系统，九个公开实验覆盖系统调用、页表、锁、文件系统与 mmap。',
       prerequisites: '先熟悉 C 指针、内存布局与基础 RISC-V 汇编。具备计算机组成知识，更容易理解硬件与内核的边界。',
-      steps: ['编译并启动 xv6，追踪一次从用户态进入内核的系统调用。', '每次实验前阅读对应的 xv6 章节，画出涉及的数据结构。', '每次只验证一项改动，理清内存、锁与进程状态如何配合，再扩展内核。'],
-      pitfalls: '错误出现的位置可能不是根因。调试时记录资源归属和加锁顺序，并区分虚拟地址与物理地址。',
-      version: '课程现使用 6.1810 编号。历史 6.S081 材料仍可用于学习，但实验分支、题目说明和 xv6 教材应与所选学期一致。'
+      steps: ['完成 RISC-V QEMU/GDB 工具检查，启动 xv6，并在进入 Lab syscall 前完成 Lab util。', '每次实验前阅读对应 xv6 章节，画出涉及的数据结构，并在本地运行 make grade。', 'Fall 2026 依次完成 pgtbl、traps、cow、lock、net、fs、mmap；2021 的 6.S081 归档需与 2021 版教材配套。'],
+      pitfalls: '锁顺序、用户指针校验与页表引用计数是常见失败点；同一份实验与 xv6 教材必须来自同一学期。',
+      version: 'Fall 2026 的 6.1810 列出 9 个实验与 23 次作业；Fall 2025 与 2021 的 6.S081 归档保留各自实验列表和教材版本。'
     }
   },
   'programming-introduction/c/CS50': {
@@ -101,24 +101,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-architecture/CS61C': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://cs61c.org/',
     related: ['data-structures-algorithms/CS61B', 'computer-systems-basics/CSAPP', 'operating-systems/MIT6.S081', 'parallel-distributed-systems/CS149'],
     en: {
       title: 'CS61C Study Guide: Prerequisites, Projects & Textbook',
-      description: 'Berkeley CS61C is the third course of the CS61 series and the one that finally explains how a C program becomes RISC-V assembly running on real silicon. The material covers assembly programming, datapath design, pipelining, caches, virtual memory, and concurrency, which is why the course is rated four stars of difficulty and estimated at roughly one hundred hours. Four projects attack different layers of the machine: a C warm-up game, a fully connected neural network hand-written in RISC-V assembly for MNIST digits, a two-stage pipelined CPU built in Logisim, and a small NumPy replacement optimised with OpenMP and SIMD. The Summer 2026 site hosts the current labs and calendar, while the Summer 2020 and Fall 2020 recordings on YouTube and Bilibili match the older project set. It suits students who already finished CS61A and CS61B, and pairs naturally with CSAPP when you want the operating-system side of the same story.',
+      description: 'Berkeley CS61C connects C to RISC-V through Fall 2026 projects on C, assembly, Logisim CPU design, caches, virtual memory, and parallelism.',
       prerequisites: 'CS61A and CS61B are the stated prerequisites: you should already write recursive programs comfortably and know how to use a debugger before the C and assembly work begins.',
-      steps: ['Rebuild your C and pointer fundamentals first, then use one early lab to get comfortable with the course build, gdb, and its test scripts.', 'When the Summer 2020 or Fall 2020 recordings reach RISC-V, hand-write the small assembly exercises and treat the MNIST neural network project as the real checkpoint.', 'Study pipelining, caches, and virtual memory alongside the Logisim project, drawing the datapath and control signals before wiring anything.', 'Finish with the OpenMP and SIMD project, measuring speedup against the naive version instead of only making the tests pass.'],
-      pitfalls: 'A single mis-wired connection in Logisim can break the entire pipeline, so debug the datapath with waveforms and single stepping before you search for a finished project online.',
-      version: 'Summer 2026 is the current offering. The project list here follows the public Fall 2020 edition, and current semesters may reorder or replace the projects.'
+      steps: ['Finish Lab 0-2 and Project 1 snek to rebuild C, pointers, memory debugging, and Git submission habits.', 'Use Venus for Lab 3-4 and Project 2 CS61Classify; trace calling convention and heap/file handling.', 'Build the Logisim CPU for Project 3, then cover caches, virtual memory, and optional Lab 8/61kaChow for parallelism.'],
+      pitfalls: 'Logisim wiring, RISC-V calling-convention mistakes, and mixing project specs from different semesters cause most lost time; keep the Provenance log for Fall 2026 projects.',
+      version: 'Fall 2026 is current: Projects 1-3 are snek, CS61Classify, and CS61CPU, with optional Lab 8/61kaChow following Fall 2025; Su26, Fa24, and Fa20 archives remain linked.'
     },
     zh: {
       title: 'CS61C 计算机组成中文资料：先修、难度与教材',
-      description: '伯克利 CS61C 中文课程资料：C 语言如何变成 RISC-V 汇编并在 CPU 上执行，覆盖汇编、流水线、Cache 与虚存。四个 Project 从生命游戏做到汇编神经网络和 Logisim CPU，附先修、难度与官方视频对照。',
+      description: '伯克利 CS61C 以 Fall 2026 的 C、RISC-V 汇编、Logisim CPU、Cache、虚存与并行项目，把 C 程序与硬件层次连接起来。',
       prerequisites: '官方先修要求是 CS61A 与 CS61B：开始写 C 和汇编之前，你应当能熟练写递归程序，并会用调试器定位问题。',
-      steps: ['先补齐 C 语言与指针基础，用一个早期 Lab 熟悉课程构建方式、gdb 与测试脚本。', '跟着 Su20 或 Fa20 视频进入 RISC-V 部分时手写小编程题，把 MNIST 汇编神经网络当作真正的检验点。', '流水线、Cache、虚存三部分与 Logisim 项目同步推进，先画清数据通路和控制信号再动手连线。', '最后做 OpenMP 与 SIMD 项目，用加速比对比朴素实现，而不是只让测试通过。'],
-      pitfalls: 'Logisim 里一处连线错误就能让整条流水线跑不通，先用波形和单步把数据通路调清楚，再去网上找别人做完的版本。',
-      version: 'Summer 2026 是当前学期。此处的 Project 顺序以 Fall 2020 公开版本为例，最新学期可能调整或替换题目。'
+      steps: ['先完成 Lab 0–2 与 Project 1 snek，补齐 C、指针、内存调试与 Git 提交流程。', '用 Venus 完成 Lab 3–4 与 Project 2 CS61Classify，追踪调用约定、堆与文件操作。', '完成 Project 3 的 Logisim CPU，再学习 Cache、虚存与可选 Lab 8/61kaChow 并行内容。'],
+      pitfalls: 'Logisim 连线、RISC-V 调用约定错误以及混用不同学期项目说明最耗时；Fall 2026 项目需保留 Provenance 日志。',
+      version: 'Fall 2026 当前项目为 snek、CS61Classify、CS61CPU，另有沿用 Fall 2025 的可选 Lab 8/61kaChow；Su26、Fa24 与 Fa20 归档见正文。'
     }
   },
   'parallel-distributed-systems/MIT6.824': {
@@ -185,24 +185,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-systems-basics/CSAPP': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'http://csapp.cs.cmu.edu/',
     related: ['computer-architecture/CS61C', 'operating-systems/MIT6.S081', 'computer-networks/CS144', 'database-systems/15445'],
     en: {
       title: 'CSAPP Study Guide: Prerequisites, 11 Labs & Textbook',
-      description: 'CSAPP, also known as CMU 15-213, is the systems course that most other systems courses quietly assume you have taken. It is rated five stars and estimated at one hundred fifty hours, and it is broad by design: assembly, machine-level representation, processor architecture, caching, linking and loading, exceptions and signals, virtual memory, dynamic allocation, concurrency, and network programming. The textbook is Computer Systems: A Programmer Perspective, third edition, written by the CMU dean, and it rewards slow reading rather than skimming. Eleven open-source labs turn each chapter into code: Data Lab, Bomb Lab, Attack Lab, Arch Lab, Cache Lab, Shell Lab, Malloc Lab, and Proxy Lab among others. Prerequisites are CS61A and CS61B, and the recordings are available for learners who want a lecture track alongside the book.',
+      description: 'CMU 15-213/CSAPP covers machine code, caches, linking, concurrency, and networks through the CS:APP textbook and L0-L8 Autolab labs or public skeletons.',
       prerequisites: 'CS61A and CS61B are listed as preparation: you should be able to write C with pointers, read assembly output, and debug memory errors with a tool like gdb or valgrind.',
-      steps: ['Read the machine-level chapters with the book open next to a disassembler, then complete Data Lab and Bomb Lab to check your reading of registers and stack frames.', 'Do Cache Lab and the architecture lab in the same block, since miss rates and pipeline timing explain each other.', 'Work through linking and virtual memory, then attempt Malloc Lab and Shell Lab where the abstractions become real code.', 'Finish with Proxy Lab and one chapter of concurrency, writing a short note on what each lab taught you about the machine model.'],
-      pitfalls: 'The labs are famous and the answers are everywhere, so searching when stuck is easy; without hand-tracing the assembly and the cache simulations yourself, the course becomes a reading exercise with no lasting effect.',
-      version: 'The third edition of the textbook and the third-edition lab page are the stable reference; course pages and slide sets are revised over time.'
+      steps: ['Work L0 C Programming and L1 Data with a disassembler open, then solve L2 Bomb and L3 Attack using gdb traces.', 'Build L4 Cache and L5 Malloc, checking cache geometry, alignment, and allocator throughput.', 'Finish L6 Shell, L7 Proxy, and the final lab, or use the public 11 CS:APP lab skeletons after matching them to the chosen edition.'],
+      pitfalls: 'CMU hosts and Autolab are restricted and were unreachable during the 2026-12-21 check; verify current lab lists before mixing archived 2026 materials with older CS:APP skeletons.',
+      version: 'Archived Spring 2026 materials list L0-L8 (50% lab weight); Fall 2026 listings name Gibbons and Goldstein, while the public CS:APP 3e site provides 11 skeleton labs.'
     },
     zh: {
       title: 'CSAPP 中文学习指南：先修、11 个 Lab 与教材',
-      description: 'CSAPP 中文学习指南：CMU 15-213 的系统大课，覆盖汇编、缓存、链接、虚存、内存分配与并发，五星难度约 150 小时。第三版教材配 11 个开源 Lab，附先修、实验顺序与章节对照。',
+      description: 'CMU 15-213/CSAPP 用 CS:APP 教材与 L0–L8 实验或公开骨架，覆盖机器码、缓存、链接、并发与网络，附自学顺序与避坑。',
       prerequisites: '先修要求是 CS61A 与 CS61B：你需要能用 C 和指针写程序、看得懂反汇编输出，并会用 gdb 或 valgrind 定位内存错误。',
-      steps: ['读机器级表示几章时把反汇编器放在旁边，用 Data Lab 与 Bomb Lab 检验你对寄存器与栈帧的解读。', '把 Cache Lab 与体系结构实验放在同一阶段完成，缓存命中率与流水线时序可以互相解释。', '学完链接与虚拟内存后做 Malloc Lab 与 Shell Lab，这两章只有写出来才算真的理解抽象。', '最后做 Proxy Lab 并补一章并发，为每个实验写一小段关于机器模型的笔记。'],
-      pitfalls: '这门课 Labs 的答案网上唾手可得，卡住就搜最省事；不亲手推演汇编和缓存模拟，整门课就退化成一次没有后效的阅读体验。',
-      version: '以第三版教材与第三版实验页面为稳定参考；课程主页与讲义会随时间修订。'
+      steps: ['对照反汇编完成 L0 C Programming 与 L1 Data，再用 gdb 轨迹解决 L2 Bomb 与 L3 Attack。', '完成 L4 Cache 与 L5 Malloc，检查 Cache 几何结构、对齐与分配器吞吐。', '完成 L6 Shell、L7 Proxy 与最后一个实验，或在核对版本后使用 CS:APP 公开的 11 个 Lab 骨架。'],
+      pitfalls: 'CMU 站点与 Autolab 有访问限制，2026-12-21 核对时直连超时；混用归档 2026 材料与旧 CS:APP 骨架前应先核对当期实验清单。',
+      version: '归档 Spring 2026 材料列出 L0–L8（实验占 50%）；Fall 2026 列表显示 Gibbons 与 Goldstein 讲授，公开 CS:APP 3e 站点提供 11 个骨架实验。'
     }
   },
   'deep-learning/CS231': {
@@ -371,24 +371,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'operating-systems/CS162': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://cs162.org/',
     related: ['operating-systems/MIT6.S081', 'operating-systems/NJUOS', 'computer-systems-basics/CSAPP', 'computer-architecture/CS61C'],
     en: {
       title: 'CS162 Operating Systems Study Guide: Pintos Projects & Book',
-      description: 'Berkeley CS162 is the six-star operating systems course, and the estimate of two hundred hours is described as a floor rather than a target. Two things make it distinctive. The first is the textbook, Operating Systems: Principles and Practice in its second edition, which fills in the theoretical background that xv6-based courses leave thin. The second is Pintos, a teaching operating system of roughly ten thousand lines that several top US universities use, in which you add a thread scheduler, system calls, virtual memory, and a file system. Unlike the small focused labs of MIT 6.S081, Pintos emphasises design: each project leaves a large part of the interface up to you and together they come to around two thousand lines. Prerequisites are CS61A, CS61B, and CS61C, and the language mix is C with x86 assembly.',
+      description: 'Berkeley CS162 uses Anderson and Dahlin\'s textbook and Fall 2026 Pintos projects on user programs, threads, and file systems to teach kernel design.',
       prerequisites: 'CS61A, CS61B, and CS61C are the stated prerequisites, and you need fluent C plus enough x86 assembly reading skill to follow context switches and trap frames.',
-      steps: ['Read the threads and scheduling chapters of the textbook while studying the Pintos thread code and its alarm clock exercise.', 'Add system calls next, and write down the user and kernel memory layout before touching the handlers.', 'Tackle virtual memory with a page table design note first, since the frame and swap decisions are hard to change later.', 'Finish the file system project and keep a debugging log of every race or triple fault you hit along the way.'],
-      pitfalls: 'Pintos projects are open-ended and clock in at around two thousand lines, so starting to code without a written design for the interfaces guarantees rewrites after the first project.',
-      version: 'The cs162.org site follows the current offering; the textbook reference is the second edition of Operating Systems: Principles and Practice.'
+      steps: ['Read the threads/synchronization chapters, boot Pintos, and complete Project 0 Pregame with gdb and the practice syscall.', 'Implement Project 1 User Programs with strict user-pointer validation, then Project 2 Threads including alarm clock and priority scheduling.', 'Finish Project 3 File Systems and keep design notes for buffer cache, inode growth, and lock hierarchy.'],
+      pitfalls: 'Pintos interfaces are open-ended; skipping design documents, user-pointer checks, or lock ordering causes rewrites and race failures.',
+      version: 'Fall 2026 lists Projects 0-3 (Pregame, User Programs, Threads, File Systems) and Homework 0-6; the primary textbook is Anderson and Dahlin, 2nd edition.'
     },
     zh: {
       title: 'CS162 操作系统中文学习指南：Pintos 与教材',
-      description: '伯克利 CS162 中文学习指南：六星操统课，在约一万行的 Pintos 上加调度、系统调用、虚存与文件系统，200 小时以上。教材 Operating Systems: Principles and Practice，附先修与进度安排。',
+      description: '伯克利 CS162 结合 Anderson 与 Dahlin 教材和 Fall 2026 的 Pintos 用户程序、线程与文件系统项目，讲授内核设计与实现。',
       prerequisites: '先修要求是 CS61A、CS61B 与 CS61C：你需要扎实的 C 语言功底，并能读懂 x86 汇编，才能跟住上下文切换与陷入内核的过程。',
-      steps: ['读教材的线程与调度章节，同时研读 Pintos 的线程代码与 alarm clock 练习。', '接着补系统调用，动手前先把用户态与内核态的内存布局写清楚。', '做虚拟内存前先写一份页表设计说明，页框分配与换出策略后期很难改。', '完成文件系统项目，并把途中遇到的每个竞态与三重故障都记进调试日志。'],
-      pitfalls: 'Pintos 的接口是开放的、四个项目合计两千行，不先写好设计文档就开始敲代码，做到第二个项目几乎一定要推倒重来。',
-      version: 'cs162.org 随当前学期更新；教材参考 Operating Systems: Principles and Practice 第二版。'
+      steps: ['阅读线程与同步章节，启动 Pintos，并用 gdb 与练习系统调用完成 Project 0 Pregame。', '严格校验用户指针完成 Project 1 User Programs，再实现 Project 2 Threads 的闹钟与优先级调度。', '完成 Project 3 File Systems，并记录缓冲 Cache、inode 增长与锁层次的设计说明。'],
+      pitfalls: 'Pintos 接口开放；跳设计文档、用户指针校验或锁顺序会导致返工与竞态失败。',
+      version: 'Fall 2026 列出 Project 0–3（Pregame、User Programs、Threads、File Systems）与 Homework 0–6；主教材为 Anderson 与 Dahlin 第 2 版。'
     }
   },
   'compilers/CS143': {
@@ -455,24 +455,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'operating-systems/NJUOS': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://jyywiki.cn/OS/2026/',
     related: ['operating-systems/MIT6.S081', 'operating-systems/CS162', 'computer-systems-basics/CSAPP', 'parallel-distributed-systems/CS149'],
     en: {
       title: 'NJU OS Study Guide: MiniLabs, OSTEP & Chinese Lectures',
-      description: 'NJU OS, the Operating System Design and Implementation course at Nanjing University, is the first Chinese course on this site and it takes a genuinely different angle from the American offerings. Difficulty is four stars and the estimate is one hundred fifty hours. The lectures start from the idea that a program is a state machine, which turns concurrency into a model you can reason about, and then treat the operating system as a set of objects, namely processes and threads, address spaces, files, and devices, together with the system calls that manipulate them. The persistence section builds storage from a single bit upwards and abstracts device drivers before designing a file system. The textbook is Operating Systems: Three Easy Pieces. Assessment is five MiniLabs plus four OSLabs, and the MiniLabs run locally, so the closed grading server does not block self-study. The language is C.',
+      description: 'Nanjing University\'s 2026 operating systems course by Yanyan Jiang uses nine MiniLabs to teach concurrency, virtualization, and persistence with OSTEP.',
       prerequisites: 'Computer architecture plus solid C programming is the stated prerequisite: you need pointer arithmetic, manual memory management, and the willingness to read a hardware manual.',
-      steps: ['Watch the concurrency lectures first, then do the second MiniLab on coroutines to see context switching in under a hundred lines.', 'Study the object model lectures on processes and address spaces, and finish the corresponding MiniLab with your own tests.', 'Read the persistence lectures and complete the file system MiniLab, consulting the FAT specification rather than a tutorial.', 'Attempt at least one OSLab, and record the invariants each one depends on as a short checklist.'],
-      pitfalls: 'The labs are deliberately small and easy to test locally, so it is tempting to rush them; the coroutine and file system labs only pay off if you can explain every register the context switch saves.',
-      version: 'The Spring 2026 offering is the current version, with a 2022 archive available; lab lists change between years.'
+      steps: ['Set up the Linux workbench and complete M1 labyrinth and M2 pstree while testing locally.', 'Work through M3 sperf, M4 crepl, M5 mymalloc, and M6 gpt.c on linking, allocation, and synchronization.', 'Finish M7 httpd, M8 fsrecov, and M9 libkvdb for persistence and crash recovery; use the 2022 archive only as extra practice.'],
+      pitfalls: 'The Online Judge is limited to enrolled NJU students and AIGC rules apply; do not treat local passes as official grading or rush crash-consistency checks.',
+      version: 'Spring 2026 lists nine MiniLabs M1-M9 and a 2026-07-31 hard deadline; the 2022 archive uses M1-M5 and L0-L4.'
     },
     zh: {
       title: '南大 NJU OS 中文课程资料：MiniLab 与 OSTEP',
-      description: '南大 NJU OS 中文课程资料：以「程序就是状态机」讲并发，再把操作系统看作对象与系统调用，四星难度约 150 小时。教材 OSTEP，5 个 MiniLab 加 4 个 OSLab，附先修与实验顺序。',
+      description: '南京大学蒋炎岩 2026 春季操作系统课以九个 MiniLab 与 OSTEP 讲授并发、虚拟化与持久化，附每周计划与实验检查点。',
       prerequisites: '先修要求是计算机体系结构加扎实的 C 语言功底：需要熟练的指针运算、手动内存管理，以及愿意去读硬件手册的耐心。',
-      steps: ['先看并发部分，再做第二个协程 MiniLab，在不到百行代码里看清上下文切换。', '学进程与地址空间的对象模型，用自己写的测试完成对应 MiniLab。', '读可持久化部分并完成文件系统 MiniLab，直接查 FAT 规范而不是看教程。', '至少做满一个 OSLab，并把每个实验依赖的不变量整理成一份清单。'],
-      pitfalls: '实验刻意做得很小、本地就能测，容易一路快进；协程与文件系统两个 Lab 只有在你讲得清上下文切换保存了哪些寄存器时才算学到。',
-      version: 'Spring 2026 为当前版本，另有 2022 归档；实验列表逐年调整。'
+      steps: ['配置 Linux 工作区，本地完成 M1 labyrinth 与 M2 pstree 并测试。', '依次完成 M3 sperf、M4 crepl、M5 mymalloc 与 M6 gpt.c，覆盖链接、分配与同步。', '完成 M7 httpd、M8 fsrecov 与 M9 libkvdb 的持久化与崩溃恢复；2022 归档仅作额外练习。'],
+      pitfalls: 'Online Judge 仅对南大选课学生开放且需遵守 AIGC 政策；本地通过不等于官方评分，也不要跳过崩溃一致性检查。',
+      version: 'Spring 2026 列出 M1–M9 九个 MiniLab，硬截止 2026-07-31；2022 归档使用 M1–M5 与 L0–L4。'
     }
   },
   'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks': {
@@ -518,24 +518,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-architecture/DDCA': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://safari.ethz.ch/digitaltechnik/spring2026/',
     related: ['computer-architecture/CS61C', 'computer-systems-basics/CSAPP', 'operating-systems/MIT6.S081', 'parallel-distributed-systems/CS149'],
     en: {
       title: 'ETH Digital Design & Computer Architecture Guide',
-      description: 'The ETH digital design course is taught from the perspective of someone building a processor, and it starts lower than most architecture courses do: transistors and logic gates first, then combinational and sequential circuits, and only then microarchitecture, caches, and virtual memory. Difficulty is three stars with an estimate of one hundred hours, and the stated preparation is CS50 or an equivalent course, ideally with some C. There are nine labs using a Basys 3 FPGA board and AMD Vivado software, and by the end you deploy a complete CPU. The language work spans Verilog, MIPS and LC3 assembly, and C. Both textbooks are named on the site.',
+      description: 'ETH Zurich\'s DDCA builds a MIPS processor through nine Spring 2026 Basys 3 and Vivado labs, covering Verilog, assembly, and the memory hierarchy.',
       prerequisites: 'CS50 or an equivalent course, ideally with basic C, is the stated preparation; the labs also assume you are willing to learn Verilog from scratch.',
-      steps: ['Start with the combinational and sequential logic labs and keep the Basys 3 board or the Vivado simulator in the loop from the very first circuit.', 'Read the corresponding Harris and Harris chapter before each lab, since the design style in the book is what the labs expect.', 'Work the MIPS single cycle, multicycle, and pipelined CPU labs in that order and record the critical path for each design.', 'Finish with the cache and virtual memory labs, then compare your measured numbers against the claims in the textbook.'],
-      pitfalls: 'Skipping the Verilog and timing basics to reach the full CPU lab faster backfires: a processor that fails on hardware is almost always a timing or reset problem, not a decode bug.',
-      version: 'Spring 2026 is the current offering, with Spring 2023 and Spring 2020 archives still online.'
+      steps: ['Complete the circuit/FPGA and Verilog labs in order, keeping simulation and Basys 3 synthesis in the loop from the first circuit.', 'Build the ALU and its tests, then write MIPS assembly and verify register/memory traces.', 'Integrate the full CPU in Labs 8.1-8.2 and measure MIPS performance in Lab 9; use one semester\'s manuals and reports.'],
+      pitfalls: 'Skipping Verilog/timing basics to reach the CPU faster backfires; hardware failures are usually timing, reset, or constraint problems rather than decode logic.',
+      version: 'Spring 2026 is current with nine labs (Lab 8 in two sessions) using Basys 3 and Vivado; Spring 2023 and Spring 2020 archives remain online.'
     },
     zh: {
       title: 'ETH 数字设计与体系结构：DDCA 教材与实验',
-      description: 'ETH 数字设计与体系结构中文资料：从晶体管、逻辑门讲到微架构、缓存与虚存，三星难度约 100 小时。9 个 Lab 用 Basys 3 与 Vivado 搭出完整 MIPS CPU，教材 Harris 与 Patt，附先修与实验顺序。',
+      description: 'ETH 苏黎世联邦理工 DDCA 用九个 Spring 2026 的 Basys 3 与 Vivado 实验搭出 MIPS 处理器，覆盖 Verilog、汇编与存储层次。',
       prerequisites: '先修要求是 CS50 或同阶课程，最好有 C 语言基础；实验还需要你愿意从零学 Verilog。',
-      steps: ['从组合电路与时序电路实验开始，第一个电路起就让 Basys 3 开发板或 Vivado 仿真器参与验证。', '每个实验前先读 Harris 教材的对应章节，实验要求的设计风格就来自这本书。', '按单周期、多周期、流水线的顺序做 MIPS CPU 实验，每个版本都记录关键路径。', '最后做缓存与虚拟内存实验，把实测数据与教材给出的结论对照一遍。'],
-      pitfalls: '为了快点做到完整 CPU 实验而跳过 Verilog 与时序基础，结果板子上跑不通时往往不是译码写错，而是时序或复位问题。',
-      version: '官网当前学期为 Spring 2026，另有 Spring 2023 与 Spring 2020 归档可查。'
+      steps: ['按顺序完成电路/FPGA 与 Verilog 实验，从第一个电路起就用仿真和 Basys 3 综合验证。', '实现 ALU 及其测试，再编写 MIPS 汇编并核对寄存器/内存轨迹。', '在 Lab 8.1–8.2 集成完整 CPU，并在 Lab 9 测量 MIPS 性能；手册与报告模板需来自同一学期。'],
+      pitfalls: '跳过 Verilog/时序基础直奔 CPU 会适得其反；硬件跑不通往往是时序、复位或约束问题，而非译码逻辑。',
+      version: 'Spring 2026 为当前版本，九个实验（Lab 8 分两次）使用 Basys 3 与 Vivado；Spring 2023 与 Spring 2020 归档仍在线。'
     }
   },
   'computer-networks/topdown': {

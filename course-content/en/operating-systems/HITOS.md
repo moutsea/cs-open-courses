@@ -8,13 +8,76 @@
 - Course Difficulty: 🌟🌟🌟🌟
 - Estimated Study Hours: 100 hours+
 
-If you search on Zhihu for questions like "how to self-study operating systems", "recommended open courses for operating systems", "computer courses you wish you had discovered earlier", etc., the operating systems course by Professor Li Zhijun of Harbin Institute of Technology (HIT) is likely to appear in the high-rated answers. It's a relatively well-known and popular Chinese computer course.
+Li Zhijun's HIT operating systems course uses Linux 0.11 source, eight online labs, and a Bochs workflow to connect theory with code.
 
-This course excels at gently guiding students from their perspective. For instance, it starts from "humbly asking, what is an operating system" to "lifting the lid of the operating system piano", deriving the concept of processes from intuitive CPU management, and introducing memory management by initially "letting the program enter memory".
+### Overview
 
-The course emphasizes the combination of theory and practice. Operating systems are tangible, and Professor Li repeatedly stresses the importance of doing experiments. You won't fully grasp operating systems if you just watch videos and theorize. The course explains and conducts experiments based on actual Linux 0.11 source code (around 20,000 lines in total), with eight small labs and four projects.
+Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Institute of Technology, instructor Li Zhijun) is public and lists 41 lessons, 12 accompanying experiments, a 3-5 hour weekly load, and an optional paid certificate; the visible archived term is 2020. The official experiment platform is Lanqiao's course 115, *Operating System Principles and Practice*, which provides eight browser-based Linux 0.11 lab units: environment setup, booting, system calls, process tracing, kernel-stack context switching, address mapping and sharing, terminal control, and the proc file system. A local alternative is an Ubuntu/Linux host with a Linux 0.11 toolchain and the Bochs emulator, following public build notes; the course Bilibili playlist, Douban textbook pages, and @TonyWriting's Linux 0.11 Experiment repository are preserved below. Linux 0.11 is early production code (about 20,000 lines) rather than teaching code, so some lab sections require reading the source around non-essential historical quirks.
 
-Of course, this course also has minor imperfections. For example, Linux 0.11 is very early industrial code and not designed for teaching. Thus, there are some unavoidable obscure and difficult parts of the codebase in the projects, but they don't contribute much to the understanding of operating systems.
+## Study Plan
+
+### Week 1: What an operating system is and how it boots
+
+- **Topic:** OS interfaces, boot process, BIOS, bootsect/setup/head, and protected mode.
+- **Practice:** Complete the Lanqiao "熟悉实验环境" and "操作系统的引导" experiments; modify `bootsect.s` to print a banner and inspect the boot image in Bochs.
+- **Checkable output:** A bootable Linux 0.11 image printing the required message and a trace of the segment/mode transition.
+
+### Week 2: System calls and process basics
+
+- **Topic:** User/kernel separation, `int 0x80`, syscall table, and process creation.
+- **Practice:** Complete the "系统调用" experiment: add a syscall and write a small user program that invokes it.
+- **Checkable output:** A syscall that returns the expected value in user space, with a table of modified kernel files and test output.
+
+### Week 3: CPU management and process scheduling
+
+- **Topic:** Multiprocess images, `fork`, `schedule()`, time slices, and priority.
+- **Practice:** Complete the "进程运行轨迹的跟踪与统计" experiment: log process state changes and analyze the trace.
+- **Checkable output:** A trace log with state transitions and a summary of scheduling behavior under different workloads.
+
+### Week 4: Kernel threads and context switching
+
+- **Topic:** Thread/process distinction, kernel stacks, TSS, `switch_to`, and scheduling.
+- **Practice:** Complete the "基于内核栈切换的进程切换" experiment and compare it with the original Linux 0.11 switch.
+- **Checkable output:** Working kernel-stack-based switch demonstrated by two processes that alternate output without corrupting state.
+
+### Week 5: Synchronization and deadlock
+
+- **Topic:** Semaphores, critical sections, sleep/wakeup, race conditions, and deadlock.
+- **Practice:** Implement a producer-consumer or semaphore exercise on Linux 0.11 and test interleavings.
+- **Checkable output:** Stress-test log showing bounded buffer invariants hold and a written explanation of where interrupts/locks protect state.
+
+### Week 6: Memory management
+
+- **Topic:** Segmentation, paging, page tables, address translation, and memory sharing.
+- **Practice:** Complete the "地址映射与共享" experiment and map a shared memory region between processes.
+- **Checkable output:** Address-translation worksheet and a test showing shared data visible in both processes with protection intact.
+
+### Week 7: Device drivers and terminal control
+
+- **Topic:** I/O ports, keyboard/display, interrupt handling, and tty buffering.
+- **Practice:** Complete the "终端设备的控制" experiment by modifying terminal handling and verifying input/output behavior.
+- **Checkable output:** A terminal test transcript covering normal input, special keys, and output redirection/control codes.
+
+### Week 8: File systems and proc
+
+- **Topic:** Block devices, inode/directory structures, buffer cache, and proc pseudo-files.
+- **Practice:** Complete the "proc 文件系统的实现" experiment and read a proc entry from user space.
+- **Checkable output:** A user program that reads live kernel/process information from the implemented proc file, plus a review of the eight experiments.
+
+## Projects and Practice
+
+### Official experiment platform (Lanqiao course 115)
+
+The eight experiments are guided Linux 0.11 tasks on the Lanqiao platform (browser-accessible Linux environment). Some platform features or SSH access may require a Lanqiao account or paid membership; local reproduction on Ubuntu with Bochs is possible using public build notes, but should be labeled as a local adaptation of the official tasks.
+
+- **Experiment 1, Environment and OS boot:** Steps: inspect the provided Linux 0.11 workspace, edit `bootsect.s`, assemble/link, and boot in Bochs. Check: the expected boot banner appears and the system reaches the target state. Pitfalls: as86 syntax, trailing newline requirements, wrong image offsets, and Bochs config errors.
+- **Experiment 2, System calls:** Steps: locate the syscall table and handler, add a new syscall number and implementation, rebuild, and call it from a user program. Check: the user program receives the correct return value and the system still boots. Pitfalls: mismatched user/kernel headers and forgetting to copy arguments safely.
+- **Experiment 3, Process trace and statistics:** Steps: instrument process state transitions, run a multi-process workload, and analyze the log. Check: trace captures runnable/blocked/running states and statistics match observed behavior. Pitfalls: logging inside interrupt-sensitive code without protecting output.
+- **Experiment 4, Kernel-stack process switch:** Steps: rewrite switch logic using kernel stacks, update TSS/stack setup, and test two alternating processes. Check: output alternates and gdb/serial trace shows correct stack contents. Pitfalls: wrong stack layout, clobbered registers, and incorrect user return frame.
+- **Experiment 5, Address mapping and sharing:** Steps: inspect page tables, add a shared mapping, and verify read/write visibility and protection. Check: both processes observe shared writes and invalid addresses fault. Pitfalls: wrong page-table flags, not flushing/updating mappings, and confusion between linear and physical addresses.
+- **Experiment 6, Terminal control:** Steps: trace keyboard interrupt handling and tty queues, modify behavior as required, and test special keys/output. Check: terminal behavior matches the experiment specification. Pitfalls: race conditions between interrupt and read paths and mishandling control characters.
+- **Experiment 7, proc file system:** Steps: add a proc directory/entry exposing kernel state, implement read dispatch, and read it from a user program. Check: user program sees the expected live values. Pitfalls: buffer bounds, unsafe pointer access, and stale offsets on partial reads.
+- **Experiment 8, Synthesis/review:** Re-run the earlier experiments from a clean workspace and record build/run procedures. Check: each experiment's expected output is reproducible. Pitfalls: mixing per-experiment patches; keep a clean baseline and document each patch.
 
 ## Course Resources
 
@@ -26,4 +89,4 @@ Of course, this course also has minor imperfections. For example, Linux 0.11 is 
 
 ## Complementary Resources
 
-@TonyWriting has compiled the principles and implementations of the eight experimental assignments in this course at [TonyWriting/Linux0.11](https://github.com/TonyWriting/Linux0.11).
+@TonyWriting compiled the principles and implementations of the eight experimental assignments at [TonyWriting/Linux0.11](https://github.com/TonyWriting/Linux0.11).

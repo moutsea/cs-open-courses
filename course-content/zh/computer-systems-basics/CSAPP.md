@@ -8,32 +8,84 @@
 - 课程难度：🌟🌟🌟🌟🌟
 - 预计学时：150 小时
 
-CMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和代码功底。
+CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码、性能、存储层次、链接、并发和网络连接起来。
 
-这门课配合的教材由 CMU 计算机系主任 Bryant 教授执笔，也即所谓的 CSAPP。这也是我第一本认认真真一页一页读过去的计算机教材，虽然很难啃，但着实收获良多。
+### 概述
 
-北大购买了这门课的版权并开设了 Introduction to Computer System 这门课，但其实 CSAPP 所有的课程资源和实验代码都能在它的官方主页上访问到（具体参见下方链接）。
+2026-12-21 核对。本环境直接访问 `csapp.cs.cmu.edu` 与 `www.cs.cmu.edu/~213/` 超时，因此结合 2026-12-21 获取的 Internet Archive 快照与可检索的 CMU 页面核对：Fall 2026 列表显示 15-213/15-513 由 Phillip Gibbons 与 Seth Goldstein 讲授（14-513：Taha Khan），归档的 Spring 2026 大纲与实验页列出 Dave Andersen、Nathan Beckmann、Brian Railing 以及 L0–L8 实验序列（C Programming、Data、Bomb、Attack、Cache、Malloc checkpoint/final、Shell、Proxy 与最后一个实验），实验占总评 50%。Canvas、Ed、Autolab 与讲座录像需要 CMU 账号。CS:APP 第三版公开站点提供教材信息与 11 个开源 Lab 骨架，自学者使用旧骨架前需先核对当期要求。
 
-这门课由于过于出名，全世界的码农争相学习，导致其 Project 的答案在网上几乎唾手可得。但如果你真的想锻炼自己的代码能力，希望你不要借鉴任何第三方代码。
+## 每周自学计划
 
-认真学完这一门课，你对计算机系统的理解绝对会上升一个台阶。
+### 第 1 周：位、字节与 C 数据表示
+
+- **主题：** 无符号/补码算术、浮点数、位运算与 C 内存模型。
+- **练习：** 完成 L0 C Programming 并开始 L1 Data：在不触发未定义行为的前提下完成整数/浮点位运算题。
+- **可检查产出：** 通过边界测试的 Data Lab 风格位运算函数，以及整数/浮点边界表。
+
+### 第 2 周：机器级程序与控制流
+
+- **主题：** x86-64 寄存器、条件码、跳转、循环、过程调用与栈帧。
+- **练习：** 用 `gcc -S -O1` 编译小 C 函数并与反汇编对照追踪；开始 L2 Bomb。
+- **可检查产出：** 递归/循环的注释汇编讲解，以及带推理过程的 Bomb 阶段答案。
+
+### 第 3 周：过程、数据与代码攻击
+
+- **主题：** 调用约定、数组/结构体、内存安全与返回导向编程基础。
+- **练习：** 用 gdb 与 objdump 完成 L3 Attack，记录栈偏移与 payload 字节。
+- **可检查产出：** 通过给定目标的利用脚本与标注栈图。
+
+### 第 4 周：处理器体系结构与性能
+
+- **主题：** Y86-64/顺序与流水线处理器、冒险与代码优化。
+- **练习：** 完成流水线练习，并优化一个小 C 内核，同时检查生成的汇编。
+- **可检查产出：** 示例指令序列的周期数计算，以及记录实测加速比的优化说明。
+
+### 第 5 周：Cache 与存储层次
+
+- **主题：** 局部性、Cache 几何结构、冲突/容量缺失与矩阵分块。
+- **练习：** 完成 L4 Cache：编写缓存模拟器并优化转置/矩阵内核。
+- **可检查产出：** 给定轨迹上的模拟结果，以及优化内核的缺失率与运行时间改进。
+
+### 第 6 周：链接与虚拟内存
+
+- **主题：** 编译/汇编/链接、ELF 符号与重定位、动态库、分页与地址转换。
+- **练习：** 用 `readelf`/`ldd` 检查目标文件；开始 L5 Malloc，实现满足对齐与合并的分配器。
+- **可检查产出：** ELF/链接分析表，以及通过正确性与利用率测试的 Malloc checkpoint/final。
+
+### 第 7 周：异常控制流、进程与信号
+
+- **主题：** 异常、`fork`/`exec`/`wait`、信号、作业控制与 Shell。
+- **练习：** 完成 L6 Shell：内建命令、管道、重定向与健壮的信号处理。
+- **可检查产出：** 通过 Shell 测试套件，并写出作业控制状态转换对比。
+
+### 第 8 周：并发、网络与代理
+
+- **主题：** 线程、同步、竞态、Socket、HTTP 与代理缓存。
+- **练习：** 完成 L7 Proxy，处理并发与缓存；可选学习最后一个 L8 实验材料。
+- **可检查产出：** 在 valgrind 下通过正确性与并发测试的代理，以及锁与事件驱动权衡总结。
+
+## 项目与练习
+
+### 官方 15-213 实验与公开 CS:APP 骨架
+
+15-213 实验通过 Autolab 分发且仅限 CMU 学生，CS:APP 3e 则在下方保留的 Lab 链接公开 11 个实验骨架供自学。两者并非一一对应：归档的 2026 学期列出 L0–L8（含拆分的 Malloc 检查点与最后一个实验），教材站点列出 11 个 Lab 骨架；应固定一个版本并配套使用其说明与测试。
+
+- **C Programming / Data Lab：** 步骤：用给定 Makefile 构建，实现位级运算，测试边界并检查 `dlc`/driver 输出。检查：driver 全部通过且无未定义行为。易错点：使用禁用运算符、移位量等于字长、带符号溢出。
+- **Bomb Lab：** 步骤：用 gdb 运行、反汇编每个阶段、推断期望输入并验证。检查：全部阶段拆除且能解释每段逻辑。易错点：靠猜而不追踪比较指令、漏掉隐藏阶段。
+- **Attack Lab：** 步骤：检查漏洞函数、计算缓冲区/栈偏移、构造 payload 并在本地测试。检查：目标阶段达到指定控制流。易错点：字节序错误、栈对齐不对、ASLR 变化后仍用旧地址。
+- **Cache Lab：** 步骤：实现对应轨迹格式的缓存模拟器，与参考对比，再优化矩阵内核。检查：模拟器通过轨迹测试，内核满足缺失阈值。易错点：地址字段解析错误、写操作未更新 LRU、忽略块大小。
+- **Malloc Lab：** 步骤：选择分配器设计，实现头部/空闲链表/合并，再运行正确性与吞吐测试。检查：checkpoint 与 final 通过，满足对齐且无重叠。易错点：碎片化、负载对齐错误、边界标记计算错误。
+- **Shell Lab：** 步骤：解析作业、处理 `fork`/`exec`/`wait`、实现内建命令与作业控制，并用 driver 测试。检查：全部 trace 测试通过且无竞态或僵尸进程。易错点：信号处理器不安全、`waitpid` 标志错误、终端进程组处理不当。
+- **Proxy Lab：** 步骤：先实现兼容 HTTP/1.0 的代理，再加入缓存与并发，并用给定客户端/服务器脚本测试。检查：正确性与并发测试在高负载下通过。易错点：部分读写、无界缓冲区、缓存加锁错误、未校验请求。
+- **最后一个实验（L8）：** 归档学期在 Proxy 后还列有一个实验；使用归档材料时应按当期日程完成其给定测试。
+
+### 补充阅读
+
+如果第 7 章链接较难，可配合《程序员的自我修养：链接、装载与库》阅读链接、ELF 文件与动态库部分，并用 `readelf`/`nm` 验证书中的例子。
 
 ## 课程资源
 
-- 课程网站：<http://csapp.cs.cmu.edu/>
-- 课程视频：<https://www.bilibili.com/video/BV1iW411d7hd>
+- 课程网站：<http://csapp.cs.cmu.edu/>，[15-213 课程页](https://www.cs.cmu.edu/~213/)
+- 课程视频：<https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22b96d90ae-9871-4fae-91e2-b1627b43e25e%22>
 - 课程教材：Computer Systems: A Programmer's Perspective, 3/E
 - 课程作业：11 个 Project，[代码框架全部开源](http://csapp.cs.cmu.edu/3e/labs.html)
-
-英语有困难的同学可以参考B站UP主[九曲阑干](https://space.bilibili.com/354767108/)对 CSAPP 的[中文讲解](https://www.bilibili.com/video/BV1cD4y1D7uR)（据说CMU的中国留学生也在CMU的课堂上看这个视频呢）。另外如果大家在看完 CSAPP 后对书中的第七章链接有一定的疑问，推荐阅读《程序员的自我修养》这本书，书的副标题是链接，装载与库。这本书能够帮助我们完善对程序链接的理解，相信你在看完这本书以后可以对程序的链接，ELF 文件，动态库都将有一个更加深入的理解。十分推荐在读完 CSAPP，对计算机系统有一定的了解以后作为补充资料来阅读。
-
-有关 Lab 部分，同学们亦可参考 [Arthals](https://arthals.ink/about) 在北大计算机系统导论（ICS）课程中所做的详尽笔记：
-
-- [Data Lab](https://arthals.ink/blog/data-lab)
-- [Bomb Lab](https://arthals.ink/blog/bomb-lab)
-- [Attack Lab](https://arthals.ink/blog/attack-lab)
-- [Arch Lab](https://arthals.ink/blog/arch-lab)
-- [Cache Lab](https://arthals.ink/blog/cache-lab)
-- [Tsh Lab](https://arthals.ink/blog/tsh-lab)
-- [Malloc Lab](https://arthals.ink/blog/malloc-lab)
-- [Proxy Lab](https://arthals.ink/blog/proxy-lab)

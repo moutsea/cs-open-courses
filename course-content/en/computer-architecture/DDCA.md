@@ -8,9 +8,77 @@
 - Difficulty: 🌟🌟🌟
 - Class Hour: 100 hours
 
-In this course, Onur Mutlu, a great expert in the field of Computer Architecture, will teach you about digital circuits and computer architecture. The course is entirely from the perspective of a computer designer, starting with transistors and logic gates and extending to microarchitecture, caches, and virtual memory. It also covers many of the latest research advances in the field of computer architecture. After learning, you will master digital circuits, hardware description language Verilog, MIPS instruction set, CPU design and performance analysis, pipelining, cache, virtual memory, and so on.
+ETH Zurich's DDCA course builds a MIPS processor from transistors and Verilog through nine FPGA labs using a Basys 3 board and Vivado.
 
-There are 9 labs in the course. You will use the Basys 3 FPGA board and [Vivado](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html) to design and synthesize the circuits, starting from combinational and sequential circuits, and eventually assembly into a complete CPU. Except for assignment solutions, all the course materials are open source.
+### Overview
+
+Checked on 2026-12-21. The Spring 2026 offering (227-0003-10V) is taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and Vivado. Spring 2023 and Spring 2020 archives remain available.
+
+## Study Plan
+
+### Week 1: Number systems, logic gates, and Verilog
+
+- **Topic:** Binary/hex arithmetic, Boolean algebra, combinational gates, and basic Verilog modules.
+- **Practice:** Implement basic gates and a 2-to-1 mux in Verilog and test them with a testbench or waveform simulation.
+- **Checkable output:** A testbench output showing every truth-table row and a short note on bit-width mistakes found.
+
+### Week 2: Combinational building blocks and circuit drawing
+
+- **Topic:** Adders, comparators, decoders, multiplexers, and schematic capture.
+- **Practice:** Complete Lab 1 and Lab 3 style exercises: draw a basic circuit, map it to an FPGA, and write Verilog for combinational blocks.
+- **Checkable output:** Simulated schematics/Verilog modules passing the provided test vectors, with timing/area observations.
+
+### Week 3: Sequential logic and finite-state machines
+
+- **Topic:** Latches, flip-flops, clocks, setup/hold intuition, and FSM design.
+- **Practice:** Design a small FSM controller, encode its state table, and verify transitions on the Basys 3 board or simulator.
+- **Checkable output:** State-transition diagram, encoded Verilog, and a test sequence showing reset and every transition.
+
+### Week 4: ALU design and testing
+
+- **Topic:** Arithmetic/logic unit structure, status flags, and systematic test strategies.
+- **Practice:** Complete Lab 5 and Lab 6 style tasks: implement an ALU and build directed/random tests for edge cases.
+- **Checkable output:** ALU simulation/testbench report covering overflow, zero, negative, and shift/compare cases.
+
+### Week 5: MIPS ISA and assembly programming
+
+- **Topic:** MIPS registers, instruction formats, addressing modes, procedures, and calling conventions.
+- **Practice:** Write and trace small MIPS programs by hand; compare C constructs such as loops and arrays with their assembly lowering.
+- **Checkable output:** Annotated assembly programs with register/memory traces and expected outputs for at least three inputs.
+
+### Week 6: CPU datapath and control
+
+- **Topic:** Single-cycle MIPS datapath, control signals, and integrating the ALU/register file/memory.
+- **Practice:** Wire a small CPU in the simulator/FPGA and execute a minimal instruction sequence.
+- **Checkable output:** A datapath diagram plus simulation trace showing instruction fetch, decode, execute, memory, and write-back values.
+
+### Week 7: Pipelining, caches, and virtual memory
+
+- **Topic:** Pipeline hazards, cache organization, virtual memory, and performance analysis.
+- **Practice:** Pipeline the CPU or analyze a provided pipeline; simulate cache behavior and address translation on a small trace.
+- **Checkable output:** Hazard/forwarding table and cache/TLB calculations explaining miss rates and average access time.
+
+### Week 8: Full system integration and MIPS performance
+
+- **Topic:** System integration, FPGA constraints, performance measurement, and design tradeoffs.
+- **Practice:** Complete Lab 8.1/8.2 and Lab 9 style tasks: integrate the full system and measure MIPS performance.
+- **Checkable output:** Working integrated design demonstrated in simulation or on board, plus a performance table with cycle counts and bottlenecks.
+
+## Projects and Practice
+
+### Official Spring 2026 labs
+
+The nine labs (Lab 8 spans two sessions) are completed in pairs, require an in-person demonstration at the next lab session, and have hard report deadlines on Moodle. Manuals, reports, and slides are public on the lab page.
+
+1. **Lab 1, Drawing a Basic Circuit:** Steps: read the manual, draw the schematic, simulate, and demonstrate it. Check: circuit matches the required behavior and passes the in-class check. Pitfalls: missing ground/reference connections and mislabeled pins.
+2. **Lab 2, Mapping Your Circuit to FPGA:** Steps: add constraints, synthesize with Vivado, program the Basys 3 board, and verify inputs/outputs. Check: hardware behaves like simulation. Pitfalls: wrong pin constraints, clock/reset issues, and forgetting to set the top module.
+3. **Lab 3, Verilog for Combinational Circuits:** Steps: write synthesizable Verilog, run a testbench, and compare against truth tables. Check: all test vectors pass without latches. Pitfalls: incomplete `case` assignments creating latches and unintended bit widths.
+4. **Lab 4, Finite State Machines:** Steps: encode states, implement next-state/output logic, and verify reset and every transition. Check: simulation trace matches the state diagram. Pitfalls: missing reset and non-deterministic initial states.
+5. **Lab 5, Implementing an ALU:** Steps: implement arithmetic/logic/shift operations and flags, then test edge cases. Check: ALU passes directed tests and demonstration. Pitfalls: signed/unsigned confusion, overflow flag logic, and shift amount masking.
+6. **Lab 6, Testing the ALU:** Steps: build a testbench with directed and randomized vectors, diagnose failures, and fix the design. Check: test suite covers boundary cases and explains coverage. Pitfalls: only testing happy-path values and comparing against the same buggy model.
+7. **Lab 7, Writing Assembly Code:** Steps: translate the given C behavior into MIPS assembly, trace register values, and test on the simulator/board. Check: output matches the C reference on supplied inputs. Pitfalls: clobbering saved registers, stack alignment, and delay-slot assumptions.
+8. **Lab 8.1/8.2, Full System Integration:** Steps: combine CPU, memory, and I/O across two sessions and resolve interface/wiring errors. Check: the full system executes the test program and passes the in-class demonstration. Pitfalls: leaving integration until the last session and not keeping a working checkpoint.
+9. **Lab 9, The Performance of MIPS:** Steps: run the performance workload, collect cycle/instruction counts, and compute CPI/MIPS. Check: measurements are reproducible and bottlenecks identified. Pitfalls: mixing clock frequency units and ignoring instruction mix.
 
 ## Course Resources
 
@@ -18,4 +86,4 @@ There are 9 labs in the course. You will use the Basys 3 FPGA board and [Vivado]
 - Recordings: <https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2>
 - Textbook1: Patt and Patel, Introduction to Computing Systems
 - Textbook2: Harris and Harris, Digital Design and Computer Architecture (MIPS Edition)
-- Assignments: refer to the course website.
+- Assignments: see the [Spring 2026 labs](https://safari.ethz.ch/digitaltechnik/spring2026/doku.php?id=labs) or the course website.

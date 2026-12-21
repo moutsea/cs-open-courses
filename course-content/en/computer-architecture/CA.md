@@ -8,19 +8,85 @@
 - Difficulty Level: 🌟🌟🌟🌟
 - Estimated Study Time: 70+ hours
 
-This course, taught by Professor Onur Mutlu, delves into computer architecture. It appears to be an advanced course following [DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/), aimed at teaching how to design control and data paths hardware for a MIPS-like processor, how to execute machine instructions concurrently through pipelining and simple superscalar execution, and how to design fast memory and storage systems. According to student feedback, the course is at least more challenging than CS61C, and some of its content is cutting-edge. Bilibili uploaders recommend it as a supplement to Carnegie Mellon University's 18-447 course. The reading materials provided are extensive, akin to attending a semester's worth of lectures.
+ETH Zurich's Computer Architecture course pairs a MIPS-like pipelined processor and cycle-accurate C simulator with memory-system and PIM labs.
 
-The official website description is as follows:
-> "We will learn the fundamental concepts of the different parts of modern computing systems, as well as the latest major research topics in Industry and Academia. We will extensively cover memory systems (including DRAM and new Non-Volatile Memory technologies, memory controllers, flash memory), new paradigms like processing-in-memory, parallel computing systems (including multicore processors, coherence and consistency, GPUs), heterogeneous computing, interconnection networks, specialized systems for major data-intensive workloads (e.g., graph analytics, bioinformatics, machine learning), etc. We will focus on fundamentals as well as cutting-edge research. Significant attention will be given to real-life examples and tradeoffs, as well as critical analysis of modern computing systems."
+### Overview
 
-The programming practice involves using Verilog to design and simulate RT implementations of a MIPS-like pipeline processor to enhance theoretical course understanding. The initial experiments include Verilog CPU pipeline programming. Additionally, students will develop a cycle-accurate processor simulator in C and explore processor design options using this simulator.
+Checked on 2026-12-21. The current offering is Fall 2026 (227-2210-00L), taught by Onur Mutlu with Konstantina Koliogeorgi, Konstantinos Kanellopoulos, and teaching assistants. The official description covers control/datapath design for a MIPS-like processor, pipelining and simple superscalar execution, and memory/storage systems; the laboratory reinforces theory with a register-transfer implementation in SystemVerilog and a cycle-accurate C simulator. The Fall 2026 lab page (last modified 2026-12-06) lists four labs plus a bonus lab on memory hierarchy, a real processing-in-memory architecture, memory request scheduling with Ramulator2, advanced virtual memory features, and hardware prefetching. Handouts, lab code, schedules, readings, and exams are public; Moodle submissions and Q&A forums require an ETH account. Fall 2025 and Fall 2022 archives remain online.
+
+## Study Plan
+
+### Week 1: ISA and performance foundations
+
+- **Topic:** Instruction-set architecture, performance equations, Amdahl's law, and instruction mix analysis.
+- **Practice:** Express a workload's CPI and speedup under several clock-rate and parallelism assumptions; compare with the Fall 2026 lecture notes.
+- **Checkable output:** A worked performance model with assumptions, formulas, and a sensitivity plot for clock rate and CPI.
+
+### Week 2: Single-cycle datapath and control
+
+- **Topic:** Datapath components, control signals, and the execution of MIPS-like instructions.
+- **Practice:** Trace add, load, store, and branch instructions through a single-cycle datapath and tabulate every control signal.
+- **Checkable output:** A control-signal table and datapath diagram verified against a short hand-executed instruction sequence.
+
+### Week 3: Pipelining and hazards
+
+- **Topic:** Pipeline stages, structural/data/control hazards, forwarding, and stalls.
+- **Practice:** Execute a small instruction stream with and without forwarding; count stall cycles and calculate speedup.
+- **Checkable output:** Cycle-by-cycle pipeline table with hazard annotations and the resulting IPC calculation.
+
+### Week 4: Superscalar and out-of-order execution
+
+- **Topic:** Multiple-issue execution, register renaming, branch prediction, and exceptions.
+- **Practice:** Compare in-order, scoreboarded, and out-of-order schedules for the same dependency graph.
+- **Checkable output:** A scheduling table for each model with execution cycles, renamed registers, and the reason for each stall.
+
+### Week 5: Caches, DRAM, and the memory hierarchy
+
+- **Topic:** Cache organization, associativity, replacement, write policies, DRAM organization, and memory controllers.
+- **Practice:** Simulate a small cache trace and compute hit rate, misses, and average memory access time; connect measurements to the memory-hierarchy lab.
+- **Checkable output:** A cache simulation report with hit-rate table, AMAT calculation, and a short explanation of conflict and capacity misses.
+
+### Week 6: Processing-in-memory and memory scheduling
+
+- **Topic:** Near-data/PIM architectures, memory request scheduling, row-buffer locality, and Fairness/QoS tradeoffs.
+- **Practice:** Read the Fall 2026 Lab 2 and Lab 3 handouts; run the provided simulator and compare two scheduling policies on the supplied traces.
+- **Checkable output:** Plots/tables of latency, throughput, and fairness metrics with a statement of which policy wins and why.
+
+### Week 7: Virtual memory and prefetching
+
+- **Topic:** Address translation, TLBs, page-table walks, huge pages, and hardware prefetchers.
+- **Practice:** Work through the Lab 4 and bonus Lab 5 handouts; model TLB reach and prefetch accuracy on a trace.
+- **Checkable output:** TLB/page-walk calculations and a prefetcher evaluation table reporting coverage, accuracy, and timeliness.
+
+### Week 8: Parallel systems and review
+
+- **Topic:** Multicore processors, cache coherence, memory consistency, GPUs, interconnection networks, and data-intensive systems.
+- **Practice:** Summarize coherence/consistency protocols on small examples and review readings; complete one past exam under time limits.
+- **Checkable output:** A concept map linking coherence, consistency, and memory-system tradeoffs, plus a corrected past-exam attempt.
+
+## Projects and Practice
+
+### Official Fall 2026 labs
+
+The Fall 2026 labs are public handouts and code archives; submissions and Q&A run through Moodle, so self-learners can complete the coding/measurement work but cannot submit grades.
+
+- **Lab 1, Memory Hierarchy (due 22.10):** Steps: read the handout, build the supplied code, run the baseline workloads, and compare hierarchy configurations. Check: the report presents measured results and identifies the configuration with the best tradeoff for the chosen metric. Pitfalls: mixing simulator units, ignoring warm-up effects, and comparing configurations with different traces.
+- **Lab 2, Programming a Real Processing-in-Memory Architecture (due 6.11):** Steps: inspect the PIM API and starter code, port the workload to the PIM execution model, verify correctness on small inputs, then measure speedup. Check: results match CPU reference and performance data are reported. Pitfalls: assuming host memory accesses are free and forgetting data movement/transfer overhead.
+- **Lab 3, Memory Request Scheduling (due 21.11):** Steps: build the Ramulator2-based simulator with the supplied code, run the provided traces, and evaluate scheduling policies. Check: throughput/latency/fairness numbers are reproducible and tradeoffs explained. Pitfalls: changing queue depths or trace lengths between comparisons.
+- **Lab 4, Advanced Virtual Memory Features (due 04.12):** Steps: read the handout, enable the relevant address-translation mechanisms, run the workload, and analyze page-walk/TLB behavior. Check: functional tests pass and the report quantifies the effect of each mechanism. Pitfalls: counting TLB hits without page-walk cost and ignoring huge-page alignment constraints.
+- **Bonus Lab 5, Hardware Data Prefetcher Design and Analysis (due 06.01):** Steps: implement the specified prefetcher, collect coverage/accuracy metrics, and compare against the baseline. Check: implementation passes the provided checks and evaluation tables are complete. Pitfalls: overfitting to one trace and reporting only accuracy without timeliness.
+
+### Lecture programming practice
+
+The lecture description also covers a SystemVerilog register-transfer MIPS-like pipeline and a cycle-accurate C simulator. If the Fall 2026 lab set focuses on memory systems, build a small pipelined datapath or C simulator as a self-designed exercise and label it as such; keep the lab handouts from one semester together.
 
 ## Course Resources
 
-- Course Website: [Fall 2025 current offering](https://safari.ethz.ch/architecture/fall2025/doku.php?id=start), [Fall 2022 archive](https://safari.ethz.ch/architecture/fall2022/doku.php?id=start)
-- Course Videos: Official videos available on the course website. A [2020 version is available on Bilibili](https://www.bilibili.com/video/BV1Vf4y1i7YG/?vd_source=77d47fcb2bac41ab4ad02f265b3273cf).
+- Course Website: [Fall 2026 current offering](https://safari.ethz.ch/architecture/fall2026/doku.php?id=start), [Fall 2025 archive](https://safari.ethz.ch/architecture/fall2025/doku.php?id=start), [Fall 2022 archive](https://safari.ethz.ch/architecture/fall2022/doku.php?id=start)
+- Course Videos: Official videos are available on the course website. A [2020 version is available on Bilibili](https://www.bilibili.com/video/BV1Vf4y1i7YG/?vd_source=77d47fcb2bac41ab4ad02f265b3273cf).
 - Course Textbooks: No designated textbook; each lecture has an extensive bibliography for reading.
-- Course Assignments: See the [Fall 2025 Labs](https://safari.ethz.ch/architecture/fall2025/doku.php?id=labs), which focus on processors, memory systems, and caches.
+- Course Assignments: [Fall 2026 Labs](https://safari.ethz.ch/architecture/fall2026/doku.php?id=labs), [Fall 2025 Labs](https://safari.ethz.ch/architecture/fall2025/doku.php?id=labs)
 
 ## Resource Summary
+
 Some universities in China have introduced this course, so interested students can find additional resources through online searches.

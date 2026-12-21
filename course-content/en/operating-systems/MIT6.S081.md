@@ -8,37 +8,104 @@
 - Difficulty: 🌟🌟🌟🌟🌟
 - Class Hour: 150 hours
 
-This is the undergraduate operating system course at MIT, offered by the well-known PDOS Group. One of the instructors, Robert Morris, was once a famous hacker who created 'Morris', the first worm virus in the world.
+MIT 6.1810, formerly 6.S081, teaches operating systems through xv6 on RISC-V, with public labs on system calls, page tables, locks, and file systems.
 
-The predecessor of this course was the famous MIT6.828. The same instructors at MIT created an educational operating system called JOS based on x86, which has been adopted by many other famous universities. After the arrival of RISC-V, they built the RISC-V version of xv6 and offered MIT 6.S081. The course now uses the number 6.1810, with the current offering linked from the official course homepage. RISC-V is lightweight and user-friendly, so students can focus on operating-system design and implementation instead of x86 legacy complexity.
+### Overview
 
-The instructors have also written a [tutorial](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf), elaborately explaining the ideas of design and details of the implementation of xv6 operating system. 
+Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The current Fall 2026 offering (in-person lectures, midterm 2026-10-28, final 2026-12-16) lists nine labs: util, syscall, pgtbl, traps, cow, lock, net, fs, and mmap, plus 23 homeworks. The Fall 2025 archive remains online, and the Fall 2021 6.S081 archive preserves the earlier 11-lab sequence (including the thread lab) together with the 2021 xv6 book rev2 PDF and the Chinese lecture-translation resources below. Tools are RISC-V QEMU 7.2+, GDB 8.3+, RISC-V GCC/binutils, and make; Windows users are directed to WSL 2 or a Linux VM. The course site, lab handouts, xv6 source/book, and past quizzes are public, while Piazza, MIT handin, and in-person exams require MIT access.
 
-The teaching style of this course is also interesting, the instructors guided the students to understand the numerous technical challenges and design principles in the operating systems by going through the xv6 source code, instead of merely teaching theoretical knowledge. Weekly Labs will let you add new features to xv6, which focus on enhancing students' practical skills. There are 11 labs in total during the whole semester which give you the chance to understand every aspect of the operating systems, bringing a great sense of achievement. Each lab has a complete framework for testing, some tests are more than a thousand lines of code, which shows how much effort the instructors have made to teach this course well.
+## Study Plan
 
-In the second half of the course, the instructors will discuss a couple of classic papers in the operating system field, covering file systems, system security, networking, virtualization, and so on, giving you a chance to have a taste of the cutting edge research directions in the academic field.
+### Week 1: OS overview, C, and xv6 setup
+
+- **Topic:** System calls, processes, kernel/user separation, RISC-V calling convention, and xv6 build.
+- **Practice:** Complete the tools check, clone `mit-pdos/xv6-riscv`, boot xv6 in QEMU, and finish Lab util.
+- **Checkable output:** `make qemu` boot log and Lab util passing `make grade` with a one-page explanation of file descriptor/process flow.
+
+### Week 2: System calls and traps
+
+- **Topic:** Trapframes, `ecall`, kernel entry, syscall dispatch, and return to user space.
+- **Practice:** Complete Lab syscall and trace one syscall from user stub through `usys.S` into the kernel handler.
+- **Checkable output:** Lab syscall passing tests plus a trace diagram of register/trapframe handoff.
+
+### Week 3: Page tables and address spaces
+
+- **Topic:** Sv39 page tables, kernel direct map, user page tables, and `copyout`/`copyin`.
+- **Practice:** Complete Lab pgtbl: inspect page-table entries and implement the required page-table features.
+- **Checkable output:** Lab pgtbl tests passing and a page-table walk for a user virtual address with physical address calculation.
+
+### Week 4: Traps and interrupts
+
+- **Topic:** Trampoline, usertrap/kerneltrap, timer interrupts, and context saving.
+- **Practice:** Complete Lab traps: save/restore state and handle kernel/user trap paths; test edge cases.
+- **Checkable output:** Lab traps tests passing with a written checklist of saved registers and trapframe layout.
+
+### Week 5: Page faults and copy-on-write
+
+- **Topic:** Lazy allocation, fault handling, reference counts, and COW fork.
+- **Practice:** Complete Lab cow: track physical page references, copy on write, and free pages correctly.
+- **Checkable output:** Lab cow tests passing under repeated runs and a reference-count trace for one fork/write/exit cycle.
+
+### Week 6: Locking and multiprocessor scalability
+
+- **Topic:** Spinlocks, sleep/wakeup, lost wakeups, per-CPU data, and contention.
+- **Practice:** Complete Lab lock: replace coarse locking with per-bucket locks and test correctness plus contention.
+- **Checkable output:** Lab lock tests passing and timing evidence for `kalloctest`/`bcachetest` showing correct/improved behavior.
+
+### Week 7: Networking and device drivers
+
+- **Topic:** PCI, MMIO, virtio-net, packet receive/transmit rings, and interrupt handling.
+- **Practice:** Complete Lab net: initialize the NIC, implement `e1000_transmit` and receive, and test with `nettest`.
+- **Checkable output:** Lab net tests passing and a ring-buffer diagram showing producer/consumer indices.
+
+### Week 8: File systems, mmap, and review
+
+- **Topic:** Inodes, logging, buffer cache, directory links, and memory-mapped files.
+- **Practice:** Complete Labs fs and mmap; review past quizzes under time limits.
+- **Checkable output:** Labs fs/mmap passing `make grade`, plus corrected past-quiz answers and a summary of crash-consistency rules.
+
+## Projects and Practice
+
+### Official Fall 2026 labs
+
+Lab handouts and test frameworks are public; submission (MIT handin) and Piazza are restricted. Each lab runs with `make grade` (or the lab-specific test command); passing tests is necessary, but the written explanation of invariants and failure cases is part of the completion criteria.
+
+- **Lab util:** Steps: implement Unix utilities (`sleep`, `pingpong`, `primes`, `find`, `xargs`) using fork/exec/pipes. Check: all lab tests pass without zombies or descriptor leaks. Pitfalls: not closing unused pipe ends and failing to wait for children.
+- **Lab syscall:** Steps: add `trace` and `sysinfo` syscalls, update user stubs/headers, and copy data safely to user memory. Check: tests pass for valid/invalid pointers and masked syscall tracing. Pitfalls: trusting user pointers and forgetting to initialize/copy the `freemem`/`nproc` fields.
+- **Lab pgtbl:** Steps: inspect page tables, print page-table entries, and implement the required page-table mappings/checks. Check: lab tests pass and entries show expected permissions. Pitfalls: wrong PTE flags and forgetting the kernel's direct map.
+- **Lab traps:** Steps: inspect trapframe assembly, save/restore all required registers, and handle kernel/user traps. Check: tests pass for user/kernel trap paths and alarm handling. Pitfalls: clobbering registers across traps and returning to the wrong privilege mode.
+- **Lab cow:** Steps: add reference counts for physical pages, modify fork to share pages read-only, copy on write fault, and free correctly. Check: cow tests pass and memory does not run out. Pitfalls: double-freeing pages and mishandling write faults on pages with refcount 1.
+- **Lab lock:** Steps: profile contention, split the kernel allocator/buffer cache locks by bucket, and verify correctness. Check: lock tests pass and contention tests report improved counts/timing. Pitfalls: lock ordering deadlocks and forgetting to release a bucket lock on error paths.
+- **Lab net:** Steps: initialize PCI/virtio-net, set up transmit/receive queues, handle interrupts, and validate packets. Check: `nettest` passes and repeated runs do not drop/duplicate packets. Pitfalls: ring index wrap-around, missing memory barriers, and not notifying the device.
+- **Lab fs:** Steps: implement large/extent files and symbolic links in xv6's inode/block layer; handle logging and crash consistency. Check: `fs` tests pass after create/write/link/unlink scenarios. Pitfalls: block leaks, corrupted bitmap counts, and missing transaction boundaries.
+- **Lab mmap:** Steps: add VMA tracking, page-fault mapping, file-backed pages, and `munmap` cleanup. Check: mmap tests pass including protection bits and file writeback. Pitfalls: page-table/TLB cleanup, reference leaks, and incorrect offsets.
+
+### Historical 6.S081 2021 archive
+
+The Fall 2021 6.S081 archive includes an additional Lab thread (user-level threads), and its labs pair with the 2021 xv6 book rev2 PDF. Use one archive's labs and book together rather than mixing Fall 2026 and 2021 instructions.
 
 ## Course Resources
 
-- Course Website: [MIT 6.1810 current offering](https://pdos.csail.mit.edu/6.1810/), [MIT 6.S081 2021 archive](https://pdos.csail.mit.edu/6.828/2021/schedule.html)
+- Course Website: [MIT 6.1810 Fall 2026](https://pdos.csail.mit.edu/6.1810/), [Fall 2026 schedule](https://pdos.csail.mit.edu/6.1810/2026/schedule.html), [Fall 2026 tools](https://pdos.csail.mit.edu/6.1810/2026/tools.html)
+- Course Website Archives: [MIT 6.1810 Fall 2025 archive](https://pdos.csail.mit.edu/6.1810/2025/), [Fall 2025 schedule](https://pdos.csail.mit.edu/6.1810/2025/schedule.html), [MIT 6.S081 2021 archive](https://pdos.csail.mit.edu/6.828/2021/schedule.html)
 - Lecture Videos: <https://www.youtube.com/watch?v=L6YqHxYHa7A>, videos for each lecture can be found on the course website.
-- Translated documentation(Chinese) of Lecture videos: <https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/>
-- Text Book: [xv6 book (2021 edition)](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf)
-- Assignments: see the [current course schedule](https://pdos.csail.mit.edu/6.1810/) or the [Fall 2025 lab archive](https://pdos.csail.mit.edu/6.1810/2025/schedule.html); the historical 6.S081 labs remain available in the 2021 archive.
+- Translated documentation (Chinese) of Lecture videos: <https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/>
+- Text Book: [xv6 book (2021 edition)](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf); current Fall 2026 xv6 book: <https://mit-pdos.github.io/xv6-riscv-book/>; xv6 source: <https://github.com/mit-pdos/xv6-riscv>
+- Assignments: see the [Fall 2026 schedule](https://pdos.csail.mit.edu/6.1810/2026/schedule.html) or the [Fall 2025 lab archive](https://pdos.csail.mit.edu/6.1810/2025/schedule.html); the historical 2021 6.S081 labs remain available in the 2021 archive.
 
 ## xv6 Resources
 
 - [Detailed Explanation of xv6](https://space.bilibili.com/1040264970/)
-- [xv6 Documentation(Chinese)](https://th0ar.gitbooks.io/xv6-chinese/content/index.html)
+- [xv6 Documentation (Chinese)](https://th0ar.gitbooks.io/xv6-chinese/content/index.html)
 - [line-by-line walk-through of key xv6 source codes](https://www.youtube.com/playlist?list=PLbtzT1TYeoMhTPzyTZboW_j7TPAnjv9XB)
 - [Text Book Translation xv6-riscv-book-zh-cn](https://blog.betteryuan.top/archives/xv6-riscv-book-zh-cn)
 - [Text Book Translation SRC xv6-riscv-book-zh-cn](https://github.com/HelloYJohn/xv6-riscv-book-zh-cn)
 
 ## Complementary Resources
 
-All resources used and assignments implemented by @PKUFlyingPig when learning this course are in [PKUFlyingPig/MIT6.S081-2020fall - GitHub][github_pkuflyingpig].
+The resources used and assignments implemented by @PKUFlyingPig are in [PKUFlyingPig/MIT6.S081-2020fall - GitHub][github_pkuflyingpig].
 
-@[KuangjuX][KuangjuX] documented his [solutions][solution_kuangjux] with detailed explanations and complementary knowledge. Moreover, @[KuangjuX][KuangjuX] has reimplemented [the xv6 operating system in Rust][xv6-rust] which contains more detailed reviews and discussions about xv6.
+@[KuangjuX][KuangjuX] documented solutions in [KuangjuX/xv6-riscv-solution][solution_kuangjux] with detailed explanations and complementary knowledge. @[KuangjuX][KuangjuX] also reimplemented [the xv6 operating system in Rust][xv6-rust] with more detailed reviews and discussions about xv6.
 
 [github_pkuflyingpig]: https://github.com/PKUFlyingPig/MIT6.S081-2020fall
 [KuangjuX]: https://github.com/KuangjuX
@@ -55,3 +122,4 @@ All resources used and assignments implemented by @PKUFlyingPig when learning th
 - [解析Ta](https://blog.csdn.net/u013577996/article/details/108679997)
 - [PKUFlyingPig](https://github.com/PKUFlyingPig/MIT6.S081-2020fall)
 - [星遥见](https://www.cnblogs.com/weijunji/tag/XV6/)
+- [tzyt 的博客](https://ttzytt.com/tags/xv6/)

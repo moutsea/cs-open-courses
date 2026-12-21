@@ -8,23 +8,90 @@
 - 课程难度：🌟🌟🌟🌟🌟
 - 预计学时：150 小时
 
-麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向MIT本科生的操作系统课程。开设这门课的教授之一 —— Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris 就是出自他之手。
+MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实验覆盖系统调用、页表、锁与文件系统。
 
-这门课的前身是 MIT 著名的课程 6.828，MIT 的几位教授为了这门课曾专门开发了一个基于 x86 的教学用操作系统 JOS，被众多名校作为自己的操统课程实验。但随着 RISC-V 的横空出世，这几位教授又基于 RISC-V 开发了一个新的教学用操作系统 xv6，并开设了 MIT6.S081 这门课。课程目前使用 6.1810 编号，当前学期可从官方课程首页进入。由于 RISC-V 轻便易学的特点，学生不需要像此前 JOS 一样纠结于众多 x86 “特有的”为了兼容而遗留下来的复杂机制，而可以专注于操作系统层面的开发。
+### 概述
 
-这几位教授还专门写了一本[教程](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf)，详细讲解了 xv6 的设计思想和实现细节。
+2026-12-21 核对。课程自 2022 秋季起由 6.S081 改号为 6.1810。当前 Fall 2026（线下授课，期中 2026-10-28，期末 2026-12-16）列出 9 个实验：util、syscall、pgtbl、traps、cow、lock、net、fs、mmap，另有 23 次作业。Fall 2025 归档仍在线；Fall 2021 的 6.S081 归档保留较早的 11 个实验序列（含 thread 实验）、2021 版 xv6 book rev2 PDF 与下方中文视频翻译资料。工具需要 RISC-V QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils 与 make；Windows 用户按课程建议使用 WSL 2 或 Linux 虚拟机。课程站点、实验讲义、xv6 源码/教材与往年测验公开；Piazza、MIT handin 与线下考试仅限 MIT 成员。
 
-这门课的讲授也很有意思，老师会带着学生依照 xv6 的源代码去理解操作系统的众多机制和设计细节，而不是停留于理论知识。每周都会有一个 lab，让你在 xv6 上增加一些新的机制和特性，非常注重学生动手能力的培养。整个学期一共有 11 个 lab，让你全方位地深刻理解操作系统的每个部分，非常有成就感。而且所有的lab都有着非常完善的测试框架，有的测试代码甚至上千行，让人不得不佩服 MIT 的几位教授为了教好这门课所付出的心血。
+## 每周自学计划
 
-这门课的后半程会讲授操作系统领域的多篇经典论文，涉及文件系统、系统安全、网络、虚拟化等等多个主题，让你有机会接触到学界最前沿的研究方向。
+### 第 1 周：操作系统概览、C 与 xv6 环境
+
+- **主题：** 系统调用、进程、内核/用户隔离、RISC-V 调用约定与 xv6 构建。
+- **练习：** 完成工具检查，克隆 `mit-pdos/xv6-riscv`，在 QEMU 启动 xv6 并完成 Lab util。
+- **可检查产出：** `make qemu` 启动日志、Lab util 通过 `make grade`，以及一页文件描述符/进程流程说明。
+
+### 第 2 周：系统调用与陷入
+
+- **主题：** trapframe、`ecall`、内核入口、系统调用分发与返回用户态。
+- **练习：** 完成 Lab syscall，追踪一次系统调用从用户 stub 经 `usys.S` 到内核处理函数的路径。
+- **可检查产出：** Lab syscall 测试通过，以及寄存器/trapframe 交接追踪图。
+
+### 第 3 周：页表与地址空间
+
+- **主题：** Sv39 页表、内核直接映射、用户页表与 `copyout`/`copyin`。
+- **练习：** 完成 Lab pgtbl：检查页表项并实现实验要求的页表功能。
+- **可检查产出：** Lab pgtbl 测试通过，以及一个用户虚拟地址的页表遍历与物理地址计算。
+
+### 第 4 周：陷阱与中断
+
+- **主题：** trampoline、usertrap/kerneltrap、时钟中断与上下文保存。
+- **练习：** 完成 Lab traps：保存/恢复状态并处理内核/用户陷阱路径，测试边界情况。
+- **可检查产出：** Lab traps 测试通过，并列出保存寄存器与 trapframe 布局检查清单。
+
+### 第 5 周：缺页与写时复制
+
+- **主题：** 惰性分配、缺页处理、引用计数与 COW fork。
+- **练习：** 完成 Lab cow：维护物理页引用计数，写时复制并正确释放页。
+- **可检查产出：** Lab cow 重复运行测试通过，以及一次 fork/写/退出的引用计数轨迹。
+
+### 第 6 周：锁与多处理器扩展性
+
+- **主题：** 自旋锁、sleep/wakeup、丢失唤醒、per-CPU 数据与锁竞争。
+- **练习：** 完成 Lab lock：用分桶锁替代粗粒度锁，测试正确性与竞争表现。
+- **可检查产出：** Lab lock 测试通过，以及 `kalloctest`/`bcachetest` 的计时证据说明行为正确且竞争改善。
+
+### 第 7 周：网络与设备驱动
+
+- **主题：** PCI、MMIO、virtio-net、收发环与中断处理。
+- **练习：** 完成 Lab net：初始化网卡，实现 `e1000_transmit` 与接收逻辑，并用 `nettest` 测试。
+- **可检查产出：** Lab net 测试通过，以及展示生产/消费索引的环形缓冲区图。
+
+### 第 8 周：文件系统、mmap 与复习
+
+- **主题：** inode、日志、缓冲 Cache、目录链接与内存映射文件。
+- **练习：** 完成 Lab fs 与 Lab mmap，并限时复习往年测验。
+- **可检查产出：** Lab fs/mmap 通过 `make grade`，订正后的往年测验，以及崩溃一致性规则总结。
+
+## 项目与练习
+
+### 官方 Fall 2026 实验
+
+实验讲义与测试框架公开；提交（MIT handin）与 Piazza 仅限 MIT。每个实验使用 `make grade` 或实验专用测试命令；通过测试是必要条件，但能解释不变量与失败场景才算完成。
+
+- **Lab util：** 步骤：用 fork/exec/pipe 实现 `sleep`、`pingpong`、`primes`、`find`、`xargs` 等 Unix 工具。检查：全部实验测试通过且无僵尸进程或描述符泄漏。易错点：未关闭管道端点、未等待子进程。
+- **Lab syscall：** 步骤：添加 `trace` 与 `sysinfo` 系统调用，更新用户 stub/头文件，并安全复制到用户内存。检查：有效/无效指针与掩码系统调用跟踪测试通过。易错点：信任用户指针、忘记初始化/复制 `freemem`/`nproc` 字段。
+- **Lab pgtbl：** 步骤：检查页表、打印页表项并实现要求的映射/检查。检查：实验测试通过，页表项权限符合预期。易错点：PTE 标志位错误、忘记内核直接映射。
+- **Lab traps：** 步骤：检查 trapframe 汇编，保存/恢复全部必要寄存器，处理内核/用户陷阱。检查：用户/内核陷阱路径与 alarm 测试通过。易错点：跨陷阱破坏寄存器、返回错误特权级。
+- **Lab cow：** 步骤：为物理页添加引用计数，修改 fork 只读共享，缺页时复制并正确释放。检查：cow 测试通过且不会耗尽内存。易错点：重复释放页、引用计数为 1 时写入处理错误。
+- **Lab lock：** 步骤：分析竞争，把分配器/缓冲 Cache 锁拆成分桶锁并验证正确性。检查：锁测试通过，竞争测试显示计数/耗时改善。易错点：锁顺序导致死锁、错误路径忘记释放桶锁。
+- **Lab net：** 步骤：初始化 PCI/virtio-net，建立收发队列，处理中断并校验数据包。检查：`nettest` 通过且重复运行不丢包/重复包。易错点：环索引回绕、缺少内存屏障、忘记通知设备。
+- **Lab fs：** 步骤：在 xv6 inode/块层实现大文件/extent 与符号链接，并处理日志与崩溃一致性。检查：`fs` 测试通过，覆盖创建/写入/链接/删除场景。易错点：块泄漏、位图计数损坏、缺少事务边界。
+- **Lab mmap：** 步骤：添加 VMA 跟踪、缺页映射、文件支持页与 `munmap` 清理。检查：mmap 测试通过，覆盖保护位与文件写回。易错点：页表/TLB 未清理、引用泄漏、偏移计算错误。
+
+### 历史 6.S081 2021 归档
+
+Fall 2021 的 6.S081 归档多出 Lab thread（用户级线程），其实验与 2021 版 xv6 book rev2 PDF 配套。请使用同一归档的实验与教材，不要混用 Fall 2026 与 2021 的说明。
 
 ## 课程资源
 
-- 课程网站：[MIT 6.1810 官方当前学期](https://pdos.csail.mit.edu/6.1810/)、[MIT 6.S081 2021 归档](https://pdos.csail.mit.edu/6.828/2021/schedule.html)
+- 课程网站：[MIT 6.1810 Fall 2026](https://pdos.csail.mit.edu/6.1810/)、[Fall 2026 日程](https://pdos.csail.mit.edu/6.1810/2026/schedule.html)、[Fall 2026 工具](https://pdos.csail.mit.edu/6.1810/2026/tools.html)
+- 课程归档：[MIT 6.1810 Fall 2025 归档](https://pdos.csail.mit.edu/6.1810/2025/)、[Fall 2025 日程](https://pdos.csail.mit.edu/6.1810/2025/schedule.html)、[MIT 6.S081 2021 归档](https://pdos.csail.mit.edu/6.828/2021/schedule.html)
 - 课程视频：<https://www.youtube.com/watch?v=L6YqHxYHa7A>，每节课的链接详见课程网站
 - 课程视频翻译文档：<https://mit-public-courses-cn-translatio.gitbook.io/mit6-s081/>
-- 课程教材：[xv6 book（2021 版）](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf)
-- 课程作业：[当前学期课程安排](https://pdos.csail.mit.edu/6.1810/)与 [Fall 2025 实验归档](https://pdos.csail.mit.edu/6.1810/2025/schedule.html)，历史 6.S081 实验仍可通过 2021 归档访问。
+- 课程教材：[xv6 book（2021 版）](https://pdos.csail.mit.edu/6.828/2021/xv6/book-riscv-rev2.pdf)；Fall 2026 当前教材：<https://mit-pdos.github.io/xv6-riscv-book/>；xv6 源码：<https://github.com/mit-pdos/xv6-riscv>
+- 课程作业：[Fall 2026 课程安排](https://pdos.csail.mit.edu/6.1810/2026/schedule.html)或 [Fall 2025 实验归档](https://pdos.csail.mit.edu/6.1810/2025/schedule.html)，历史 6.S081 实验仍可通过 2021 归档访问。
 
 ## xv6 补充资源
 
@@ -38,7 +105,7 @@
 
 @PKUFlyingPig 在学习这门课中用到的所有资源和作业实现都汇总在 [PKUFlyingPig/MIT6.S081-2020fall - GitHub][github_pkuflyingpig] 中。
 
-@[KuangjuX] 编写了 MIT 6.S081 的 lab 的[题解][solution_kuangjux]，里面有详细的解法和补充知识。另外，@[KuangjuX] 还使用 Rust 语言重新实现了 xv6-riscv 操作系统：[xv6-rust]，里面对于 xv6-riscv 有更为详细的思考和讨论，感兴趣的同学可以看一下哦。
+@[KuangjuX] 编写了 MIT 6.S081 的 lab 的[题解][solution_kuangjux]，里面有详细的解法和补充知识。另外，@[KuangjuX] 还使用 Rust 语言重新实现了 xv6-riscv 操作系统：[xv6-rust]，里面对于 xv6-riscv 有更为详细的思考和讨论，感兴趣的同学可以看一下。
 
 [github_pkuflyingpig]: https://github.com/PKUFlyingPig/MIT6.S081-2020fall
 [KuangjuX]: https://github.com/KuangjuX

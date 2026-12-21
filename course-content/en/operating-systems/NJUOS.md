@@ -8,15 +8,77 @@
 - **Course Difficulty**: 🌟🌟🌟🌟
 - **Estimated Study Time**: 150 hours
 
-I had always heard that the operating system course taught by Professor Yanyan Jiang at Nanjing University was excellent. This semester, I had the opportunity to watch his lectures on Bilibili and gained a lot. As a young professor with rich coding experience, his teaching is full of a hacker's spirit. Often in class, he would start coding in the command line on a whim, and many important points were illustrated with vivid and straightforward code examples. What struck me most was when he implemented a mini executable file and a series of binary tools to help students better understand the design philosophy of dynamic link libraries, solving many problems that had puzzled me for years.
+Yanyan Jiang's Nanjing University operating systems course uses nine 2026 MiniLabs to teach concurrency, virtualization, and persistence.
 
-In the course, Prof. Jiang starts from the perspective that "programs are state machines" to establish an explainable model for the "root of all evil" concurrent programs. Based on this, he discusses common methods of concurrency control and strategies for dealing with concurrency bugs. Then, he views the operating system as a series of objects (processes/threads, address spaces, files, devices, etc.) and their APIs (system calls), combined with rich practical examples to show how operating systems use these objects to virtualize hardware resources and provide various services to application software. In the final part about persistence, he builds up various storage devices from 1-bit storage media and abstracts a set of interfaces through device drivers to facilitate the design and implementation of file systems. Although I have taken many operating system courses before, this unique approach has given me many unique perspectives on system software.
+### Overview
 
-In addition to its innovative theoretical instruction, the course's emphasis on practice is a key feature of Prof. Jiang's teaching. In class and through programming assignments, he subtly cultivates the ability to read source code and consult manuals, which are essential skills for computer professionals. During the fifth MiniLab, I read Microsoft's FAT file system manual in detail for the first time, gaining a very valuable experience.
+Checked on 2026-12-21. The current offering is Spring 2026 at jyywiki.cn/OS/2026/ (Yanyan Jiang; Tuesday/Thursday lectures; final exam 50%, midterm 10%, labs 40%; final exam 2026-07-02; lab hard deadline 2026-07-31). The 2026 lab list is M1 labyrinth, M2 pstree, M3 sperf, M4 crepl, M5 mymalloc, M6 gpt.c, M7 httpd, M8 fsrecov, and M9 libkvdb; the companion framework repository is `https://git.nju.edu.cn/jyy/os2026.git`. The Online Judge and submission tokens are limited to enrolled Nanjing University students, though the framework and tests can be run locally. The 2022 archive lists M1-M5 and L0-L4 (including pstree, libco, sperf, crepl, frecov, amgame, pmm, kmt, uproc, and vfs). The 2026 lab guide specifies an Ubuntu 22.04 x86-64 container with GCC 11.4.0, binutils 2.38, GNU Make 4.3, 4 GB memory, and `SYS_PTRACE`; the course also states an AIGC policy for lab work. Course pages, video archives, references, and OSTEP links are public.
 
-The programming assignments consist of 5 MiniLabs and 4 OSLabs. Unfortunately, the grading system is only open to students at Nanjing University. However, Professor Jiang generously allowed me to participate after I emailed him. I completed the 5 MiniLabs, and the overall experience was excellent. Particularly, the second coroutine experiment left a deep impression on me, where I experienced the beauty and "terror" of context switching in a small experiment of less than a hundred lines. Also, the MiniLabs can be easily tested locally, so the lack of a grading system should not hinder self-learning. Therefore, I hope others will not collectively "harass" the professor for access.
+## Study Plan
 
-Finally, I want to thank Professor Jiang again for designing and offering such an excellent operating system course, the first independently developed computer course from a domestic university included in this book. It's thanks to young, new-generation teachers like Professor Jiang, who teach with passion despite the heavy Tenure track evaluation, that many students have an unforgettable undergraduate experience. I also look forward to more such high-quality courses in China, which I will include in this book for the benefit of more people.
+### Week 1: OS overview and application/hardware views
+
+- **Topic:** Programs as state machines, OS objects, interrupts, and the hardware/software boundary.
+- **Practice:** Follow lectures 1-4 and trace a small program's system calls with `strace`; prepare the Linux programming environment.
+- **Checkable output:** A state-machine diagram of a file-I/O program and an `strace` log annotated with syscall entry/return points.
+
+### Week 2: Processes, address spaces, and early MiniLabs
+
+- **Topic:** Processes, fork/exec, virtual address space, and process inspection.
+- **Practice:** Complete M1 labyrinth and M2 pstree, testing locally on the 2026 framework.
+- **Checkable output:** Passing M1/M2 local tests and a process-tree snapshot compared with `pstree` output.
+
+### Week 3: C libraries, linking, and loading
+
+- **Topic:** libc, dynamic linking, ELF loading, and runtime relocation.
+- **Practice:** Complete M3 sperf and M4 crepl; inspect ELF sections/symbols with `readelf` and `nm`.
+- **Checkable output:** Passing M3/M4 tests and a written ELF/linking walkthrough explaining a loaded program's mappings.
+
+### Week 4: Concurrency and mutual exclusion
+
+- **Topic:** Multithreaded programming, atomic instructions, locks, and allocator concurrency.
+- **Practice:** Complete M5 mymalloc with a thread-safe allocator; stress-test with concurrent allocation workloads.
+- **Checkable output:** Passing M5 correctness tests, allocation/free sanity checks, and stress-test results without corruption.
+
+### Week 5: Synchronization
+
+- **Topic:** Condition variables, semaphores, locks, and blocked-wakeup reasoning.
+- **Practice:** Complete M6 gpt.c and reproduce synchronization exercises from lectures 15-16.
+- **Checkable output:** Passing M6 tests and a short proof sketch of the synchronization invariant.
+
+### Week 6: Concurrency bugs, parallelism, and async I/O
+
+- **Topic:** Races, deadlocks, parallel data structures, event loops, and HTTP serving.
+- **Practice:** Complete M7 httpd and run a small benchmark with concurrent clients.
+- **Checkable output:** Passing M7 tests, concurrent request log, and a note on blocking vs event-driven design.
+
+### Week 7: Persistence, devices, and file-system API
+
+- **Topic:** Device drivers, disks, file-system APIs, and crash recovery.
+- **Practice:** Complete M8 fsrecov and inspect file-system operations with tracing tools.
+- **Checkable output:** Passing M8 recovery tests and a checklist of on-disk invariants maintained across crashes.
+
+### Week 8: File-system implementation, security, and review
+
+- **Topic:** File-system implementation, databases, isolation/containers, and course synthesis.
+- **Practice:** Complete M9 libkvdb and review the 2022 archive labs/slides for additional practice.
+- **Checkable output:** Passing M9 tests, a final review sheet mapping every lab to its OS concept, and cleanup of build artifacts.
+
+## Projects and Practice
+
+### Official Spring 2026 labs
+
+All nine labs use the same Git workbench; `make` records work in `.shadow` and the course requires preserving Git/shadow history for grading. Self-learners cannot submit to the NJU Online Judge, but local test kits are available. Follow the course AIGC policy: AI may help with non-OS parts, while system-call interfaces and debugging observations must be done and understood independently.
+
+- **M1 labyrinth:** Steps: navigate the supplied program/state environment and implement the required path/search operations. Check: local tests pass on provided maps and edge cases. Pitfalls: not treating the program as a state machine and ignoring input-buffer limits.
+- **M2 pstree:** Steps: inspect process information, build the process tree, and print it in the required format. Check: output matches the reference tree for test processes. Pitfalls: pid/ppid races, zombie handling, and formatting differences.
+- **M3 sperf:** Steps: implement the specified profiler/performance observation exercise. Check: measured counts/timings agree with the test harness. Pitfalls: sampling overhead distorting results and misreading symbol/section data.
+- **M4 crepl:** Steps: implement the C read-eval-print loop/compile-run behavior required by the lab. Check: all input programs compile/run with correct statuses and outputs. Pitfalls: shell quoting, timeout/child cleanup, and compiler error handling.
+- **M5 mymalloc:** Steps: implement a thread-safe allocator with alignment, reuse, and safe metadata. Check: correctness/stress tests pass and memory is not corrupted. Pitfalls: free-list races, alignment errors, and coalescing bugs.
+- **M6 gpt.c:** Steps: build the required synchronization/concurrency program using the provided framework. Check: local tests pass under repeated runs. Pitfalls: lock ordering, lost wakeups, and assuming scheduling order.
+- **M7 httpd:** Steps: implement an HTTP server with concurrent request handling and robust parsing. Check: test client receives correct responses under concurrency. Pitfalls: partial reads, blocking writes, malformed request handling, and fd leaks.
+- **M8 fsrecov:** Steps: implement crash-consistent file-system operations and recovery logic; simulate crashes at test points. Check: recovery tests pass and invariants hold after replay. Pitfalls: ordering writes incorrectly and forgetting to fsync/commit metadata.
+- **M9 libkvdb:** Steps: implement the key-value persistence layer required by the lab, handling records and recovery. Check: supplied read/write/recovery tests pass. Pitfalls: torn writes, stale indexes, and resource leaks.
 
 ## Course Resources
 
@@ -27,4 +89,4 @@ Finally, I want to thank Professor Jiang again for designing and offering such a
 
 ## Resource Summary
 
-As per Professor Jiang's request, my assignment implementations are not open-sourced.
+As per Professor Jiang's request, the author's assignment implementations are not open-sourced.
