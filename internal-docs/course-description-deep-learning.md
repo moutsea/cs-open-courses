@@ -135,3 +135,22 @@ Generated SEO routes and 296 course revisions
 | CS230 第 8 周模块范围遗漏 Transformer 模块 | 双语渲染均将模块范围写成 2–3，各失败一次。 | [DeepLearning.AI 的 Sequence Models](https://www.coursera.org/learn/nlp-sequence-models) 将 Transformer 列在课程 5 的第 4 模块。双语范围改为 2–4，渲染断言通过。现有标题、摘要、资源归属和指南断言继续通过。 |
 
 本轮串行验证通过。`npm run test:seo` 225/225，`npm run test:ui` 30/30，`npm run test:gaps` 124/124，`tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build` 均退出 0。生产构建生成 445 个静态页，原卡 28 个静态详情页全部复核。构建重跑生成器后，派生文件无未提交差异。本轮派生改动仅涉及 AICS 搜索条目和 AICS、CS230 的四条修订记录。
+
+## 三次返工记录
+
+2026-12-21 核对本轮评审版本 `8bf0fd96589f6165953cec9ce7f9a9e6cab22ff3`。三项错误均来自双语 Markdown 正文，课程详情页经现有加载和渲染流程显示这些内容。三项修复各自提交，保留前两轮修复和现有解析、渲染、目录及搜索逻辑。
+
+| 评审问题 | 官方依据与修法 | 双语回归 |
+| --- | --- | --- |
+| LHY HW8 提交物，`a380631` | [Spring 2026 HW8 PDF 第 8、11 页](https://speech.ee.ntu.edu.tw/~hylee/ml/ml2026-course-data/hw8.pdf#page=8) 要求仅提交 NTU COOL 测验，包含 18 道论文阅读题和 2 道编程题。移除本节预测提交和榜单调参的说法，将对比测试时扩展设置列为自学练习。 | 修前两种语言的提交物断言均失败。修后确认仅提交测验、题数正确、额外实验标为自学，旧提交方式没有渲染。 |
+| CMU 10-414 期末项目组队，`17292ca` | [Fall 2026 Final Project 的 Groups](https://dlsyscourse.org/project/#groups) 要求 2–3 人，四人及以上不会获批。仅有充分理由的单人项目有机会破例。 | 修前两种语言均未正确说明人数上限。修后核对 2–3 人、四人及以上拒绝、仅单人可破例。 |
+| MIT 6.S191 正式项目要求，`7ddaa6c` | [2026 归档的课程简介、展示日程与评分 FAQ](https://introtodeeplearning.com/2026/index.html) 支持提案竞赛、项目展示及按提案完成情况评 P/D/F。将基线、改进、留出集对比和算力记录移至自拟项目。 | 修前两种语言的正式项目段均命中实验要求。修后正式项目段只说明提案竞赛与展示，评分口径保持不变，实验要求出现在自学段。 |
+
+串行验证结果如下。
+
+- `npm run test:seo` 234/234，`npm run test:ui` 30/30，`npm run test:gaps` 124/124，`node_modules/.bin/tsc --noEmit` 与 `npm run lint` 均退出 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build` 退出 0，生成 445 个静态页。复核原卡 28 个静态详情页的 H1、SEO 描述、canonical、双语互链、Course/WebPage/FAQPage 和可见核对日期，再逐节核对本轮 6 页的改动。构建保留 Next.js 对既有 `middleware` 文件约定的弃用提示。
+- 以固定本地端口运行生产构建，28 个目标详情页、4 个分类页、2 个目录 API 和 10 个搜索请求均通过。使用随机端口的试跑在英文路径触发 307 自跳转，固定端口复验全部返回 200。相关路由未修改。
+- `npm run data:generate` 生成 148 条搜索记录与 296 条课程修订。相比本轮评审版本，只有三门课的 6 条双语修订变化，目录路由和搜索索引保持一致。生产构建重跑生成器后无派生文件差异。
+
+完整复审范围仍从 `e60fed00a93adde377ed6108c0d8c77eb2db4610` 到本轮最终提交，覆盖全部 36 个文件和 14 对双语课程。
