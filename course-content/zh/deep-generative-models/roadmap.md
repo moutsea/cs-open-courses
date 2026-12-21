@@ -1,37 +1,43 @@
 # 深度生成模型学习路线
 
-近几年大语言模型成为大热的方向，也和笔者博士期间的课题非常相关。这篇路线图旨在分享笔者在熟悉和深入深度生成模型这一领域过程中学习和参考的各类课程资料，方便相关领域的从业者或者对生成模型的底层原理感兴趣的朋友共同学习。由于笔者科研之余时间有限，很多课程的实验并未完成，等后续有时间完成之后会在该目录下一一添加。
+本路线沿用 [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md) 的 Deep Generative Models Roadmap，原作者为 Yinmin Zhong（上游提交 [2b4ba63b](https://github.com/PKUFlyingPig/cs-self-learning/commit/2b4ba63b099265e21f17f5382e3d04a0afffc871)，2025-06-07）。路线保留原来的两条阅读主线，并于 2026-12-21 对照各课程官方页面核对更新；除标注为外部推荐的条目外，课程链接均指向本站中文指南。
 
-其实，大语言模型只是深度生成模型的一个分支，而其他生成模型例如 VAE，GAN，Diffusion Model，Flow 等等，都还在“生成”这一领域占有重要地位，所谓的 AIGC，就是泛指这一类技术。
-推荐学习下列课程：
+大语言模型只是深度生成模型的一个分支。VAE、GAN、Diffusion Model、Flow 等模型仍在“生成”领域占有重要地位，AIGC 泛指这一类技术。第一条主线通过模型、数学与动手训练建立生成模型基础；第二条主线沿语言模型的预训练、系统、应用、推理、对齐与多模态扩展展开。
 
-- [MIT 6.S184: Generative AI with Stochastic Differential Equations](./MIT6.S184.md): MIT IAP 小学期的 GenAI 入门课程，主要通过微分方程的视角讲解了 Flow Matching 和 Diffusion Model 背后的数学原理，并且配有简单的小实验让学生在实践中理解，适合对底层数学原理感兴趣的同学入门。
+## 生成模型基础
 
-- [MIT 6.S978: Deep Generative Models](./MIT6.S978.md)：研究生级别的生成模型研讨课，覆盖变分、自回归、对抗和扩散模型，并包含论文报告与期末项目。
+- [MIT 6.S184: Generative AI with Stochastic Differential Equations](./MIT6.S184.md)：MIT 2026 年 IAP 课程，从常微分与随机微分方程讲解流匹配和扩散模型，三个公开实验从零构建潜空间扩散模型。
+- [MIT 6.S978: Deep Generative Models](./MIT6.S978.md)：2024 年秋季研究生研讨课，覆盖 VAE、自回归、GAN、扩散、流匹配与应用论文，含双周习题与期末项目。
+- [Stanford CS236: Deep Generative Models](https://deepgenerativemodels.github.io/)：上游路线图补充的外部推荐，从概率建模视角系统讲解自回归模型、VAE、流、GAN、能量模型、得分匹配与扩散。
+- [UC Berkeley CS294-158: Deep Unsupervised Learning](./CS294-158.md)：2024 年春季课程，覆盖生成模型与自监督学习，含四次实现作业、期中考试与研究型期末项目。
+- [CMU 10-423/623/723: Generative AI](./CMU10423.md)：2026 年秋季课程，把 Transformer 语言模型、扩散、多模态生成、适配、安全与扩展训练连在一起，含团队项目与海报展示。
 
-- [UCB CS294-158-SP24: Deep Unsupervised Learning](./CS294-158.md)：涵盖生成模型和自监督学习，作业要求学生自己实现并训练模型，适合想通过实践掌握生成模型细节的学习者。
+## deep-generative-models/large-language-models 目录下的大语言模型课程
 
-- [CMU 10423: Generative AI](./CMU10423.md)：覆盖文本、代码、图像、Transformer、扩散模型、多模态生成，以及大规模训练中的工程问题。
+以下指南位于深度生成模型目录下嵌套的 `large-language-models` 子目录：
 
+- [Stanford CS336: Language Modeling from Scratch](./large-language-models/CS336.md)：2026 年春季课程，从零实现分词、Transformer 架构、系统优化、扩展律、数据管线与推理强化学习，作业需要较多 GPU 时间。
+- [Stanford CS224G: Building and Scaling LLM Applications](./large-language-models/CS224G.md)：2026 年冬季项目课程，以四个双周冲刺组织上下文工程、Agent 工作流、评测、生产部署、语音 AI 与 Demo Day。
+- [Hugging Face LLM Course](./large-language-models/HuggingFace-LLM-Course.md)：免费自定进度课程，通过 Notebook 与测验学习 Transformers、Datasets、Tokenizers、微调、模型分享、演示、数据集整理与推理模型强化学习。
+- [Full Stack Deep Learning: LLM Bootcamp](./large-language-models/Full-Stack-Deep-Learning.md)：2023 年 4 月免费 Bootcamp 录像与 2022 年课程，覆盖提示工程、增强语言模型、LLMOps、评测、部署与监控。
+- [Stanford CS324: Large Language Models](./large-language-models/CS324.md)：2021–2022 冬季归档课程，梳理 LLM 能力、危害、数据、安全、法律、建模、训练、并行、扩展与适配，含两个项目。
+- [CMU 11-868: Large Language Model Systems](./large-language-models/CMU11-868.md)：2026 年秋季系统课程，覆盖 GPU 算子、MiniTorch、Transformer、分布式训练、量化、服务部署与团队项目，含五次必做和两次选做作业。
+- [CMU 11-667: Large Language Models: Methods and Applications](./large-language-models/CMU11-667.md) 与 [CMU 11-711: Advanced NLP](./large-language-models/CMU11-711.md)：偏重模型与应用的课程，覆盖 LLM 训练、评测、适配、检索、对齐与研究项目。当前 cmu-llms.org 展示 2026 年春季 11-766，2025 年秋季是 11-667 最近一期。
+- [CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)](./CMU15-779.md)：系统课程，覆盖 GPU 编程、机器学习编译、图级优化、分布式训练与 LLM 服务，含每周论文阅读和团队项目。
 
-OpenAI 的 GPT 系列让大语言模型在 Scaling Law 的指引下展现出惊人的效果，在数学和代码领域取得了很大进展。如果你主要关注大语言模型这个方向，那么推荐如下课程：
+## 顶级 large-language-models 目录下的大语言模型课程
 
-- [Stanford CS336: Language Modeling from Scratch](./large-language-models/CS336.md)：从零实现 LLM 的核心组件，包括数据清洗、Tokenizer、Transformer、训练、评估和后训练。
+以下指南位于同级的 `large-language-models` 目录，侧重推理、Agent、对齐与多模态系统：
 
-- [Stanford CS224G：构建和扩展大语言模型应用](./large-language-models/CS224G.md)：通过项目学习 RAG、上下文工程、Agent、评测、部署、可观测性和产品迭代。
+- [UC Berkeley CS294/194-196: Large Language Model Agents](../large-language-models/Berkeley-LLM-Agents.md)：2024 年秋季系列讲座与公开 MOOC，覆盖推理、规划、工具调用、RAG、代码生成、机器人、评测、安全与多智能体系统。
+- [CMU 11-664/763: Inference Algorithms for Language Modeling](../large-language-models/CMU11-664.md)：2025 年秋季课程，实现解码、奖励引导元解码与带批处理、KV cache、投机解码的推理服务。
+- [CMU 11-777: Multimodal Machine Learning](../large-language-models/CMU11-777.md)：2024 年秋季项目制课程，覆盖多模态表示、融合、对齐、Transformer、生成、具身与视觉语言模型。
+- [ETH Zurich: Large Language Models](../large-language-models/ETH-LLM.md)：2025 年春季课程，从概率基础讲到微调、RAG、RLHF、安全与隐私，配有公开课程笔记。
+- [Peking University: Large Language Models and Alignment](../large-language-models/PKU-LLM-Alignment.md)：2025 年春季课程，覆盖预训练、SFT、RLHF、DPO、多模态对齐、CUDA 与 NVIDIA DPU 编程，含三次大作业。
+- [Tsinghua IIIS: Large Language Models from Scratch](../large-language-models/Tsinghua-LLM-From-Scratch.md)：2025 年秋季课程，覆盖 GPU 编程、Triton 算子、扩展律、优化器、数据筛选、Qwen 架构、后训练系统与团队项目。
 
-- [Hugging Face LLM Course](./large-language-models/HuggingFace-LLM-Course.md)：使用 Transformers、Datasets、Tokenizers、Accelerate 和 Hugging Face Hub 的实战课程。
+## 其他参考资料
 
-- [Full Stack Deep Learning：LLM Bootcamp](./large-language-models/Full-Stack-Deep-Learning.md)：覆盖模型选择、Prompt 和工具调用、LLMOps、评估、部署、监控和用户体验。
-
-- [Stanford CS324：大语言模型](./large-language-models/CS324.md)：系统梳理 LLM 的建模、理论、系统、应用、伦理和社会影响。
-
-- [CMU 11-868：Large Language Model Systems](./large-language-models/CMU11-868.md)：侧重 GPU 加速、分布式训练与推理、模型压缩、服务部署和大语言模型的系统级优化。
-
-- [CMU 11-667：Large Language Models: Methods and Applications](./large-language-models/CMU11-667.md) 和 [CMU 11-711：Advanced NLP](./large-language-models/CMU11-711.md)：更偏重上层算法、应用、论文阅读和大语言模型研究前沿。
-
-除了课程以外，还有很多不错的资料作为参考：
-
-- [Awesome-LLM](https://github.com/Hannibal046/Awesome-LLM): 大语言模型相关资料汇总
-- [LLMSys-PaperList](https://github.com/AmberLJC/LLMSys-PaperList): 大语言模型系统相关论文汇总
-- [MLsys-Guide](https://github.com/PKU-DAIR/Starter-Guide/blob/main/docs/systems/Readme.md): 深度学习系统入门指南
+- [Awesome-LLM](https://github.com/Hannibal046/Awesome-LLM)：大语言模型相关资料汇总。
+- [LLMSys-PaperList](https://github.com/AmberLJC/LLMSys-PaperList)：大语言模型系统相关论文汇总。
+- [MLsys-Guide](https://github.com/PKU-DAIR/Starter-Guide/blob/main/docs/systems/Readme.md)：深度学习系统入门指南。
