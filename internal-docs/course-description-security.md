@@ -127,6 +127,15 @@ Generated SEO routes and 296 course revisions
 - 串行验证全部通过。SEO 270/270，UI 30/30，TypeScript 和 lint 均退出 0，生产构建生成 445/445 页。构建仍有既存的 Next.js `middleware` 弃用提示。
 - 本地生产构建复验 14 个双语详情页、元数据及两项更正后的可见正文。2 个分类页、2 个课程 API 和 14 次按语言发起的搜索均通过，课程 API 摘要与生成索引一致，`/api/docs` 仍返回 404。14 页在 Chromium 的 390px 视口下均无横向溢出。相对 `c795bff` 的复审范围仍为 PR #14 全部 19 个文件。
 
+## PR #14 第四轮返工复验（2026-12-21）
+
+- `798a409` 修订 CSE365 双语资源汇总。复核 [Spring 2026 大纲](https://pwn.college/dojo/cse365-s2026/course/syllabus) 的 Course Communication、Getting Help 与 Academic Integrity。可讨论课程概念，禁止分享解题代码或在网上发布解答。删除前两题例外及秋季收紧的说法。
+- `2ce80fc` 修订 CSE466 双语检查点说明。复核 [Fall 2026 大纲](https://pwn.college/dojo/cse466-f2026/course/syllabus) 的 Module Scoring 和 Module 3 脚注，并在 [Fall 2026 dojo](https://pwn.college/cse466-f2026/) 确认 Reverse Engineering 有 36 题。通则为半数向下取整，第 3 模块再减两题，检查点达标线为 16 题。
+- 两个问题各有中英文渲染回归。四条在评审版本 `d9c23b6` 的正文上均因对应问题失败，修复后全部通过。
+- 两项正文提交后重新生成派生数据。四份正文的 SHA-256 及 Git 提交时间逐条匹配修订记录。148 条搜索记录与目录路由无变化，296 条修订中仅有四条更新。系统安全以外的派生数据与主线 `c795bff` 一致。
+- 串行运行 SEO 274/274、UI 30/30、TypeScript、lint 及生产构建 445/445，全部通过。构建仍提示 Next.js 的 `middleware` 文件命名已弃用。
+- 本地生产服务复验 14 个双语详情页的可见正文、元数据和 HTTP 响应，另验 2 个分类页、2 个课程 API 和 14 次双语搜索。14 页在 Chromium 的 390px 视口下无横向溢出。`/api/docs` 保持 404。复审范围仍为相对 `c795bff` 的全部 19 个文件。
+
 ## 回滚
 
 回滚本卡时撤销 14 个目标 Markdown、`src/data/course-guides.ts` 中 2 个同路径指南更新、`tests/seo.test.ts` 的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json`、`course-search-index.json` 与 `catalog-routes.json`，保留其他卡片结果。
