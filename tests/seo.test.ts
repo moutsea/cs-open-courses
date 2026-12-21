@@ -1157,3 +1157,18 @@ test('MIT 6.1600 Lab 5 states the official submissions and limits self-study to 
     assert.doesNotMatch(week + exercise, /complete Lab 5|rerun the fuzzer|crashing input|failing input|完成 Lab 5|重跑模糊测试|触发(?:缺陷的)?输入/i, locale)
   }
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  test('CSE365 renders the official Discord channel for each term (' + locale + ')', async () => {
+    const coursePath = 'system-security/CSE365'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const channels = [...html.matchAll(/<li>Chat on Discord\s*[（(]((?:Fall|Spring) \d{4})[^<]*<a href="https:\/\/discord\.com\/channels\/750635557666816031\/(\d+)"/g)]
+      .map(([, term, channel]) => [term, channel])
+    assert.deepEqual(channels, [
+      ['Fall 2026', '1539080464084762675'],
+      ['Spring 2026', '1460029930757951620'],
+      ['Spring 2025', '1328463339528913058']
+    ])
+  })
+}
