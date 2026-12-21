@@ -182,6 +182,22 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据及全部相关回归，包含历轮修复和保留的 C02 测试。
 
+## 第五轮评审返工与复验（2026-12-21）
+
+本轮以评审提交 `099fb7d` 为参照，分支已包含主线 `c795bff`。三处错误均来自课程 Markdown，经课程加载与 Markdown 渲染进入课程详情页和静态 HTML。双语修订均落在正文和对应周计划。
+
+| 提交 | 双语修正与官方依据 | 针对性回归 |
+| --- | --- | --- |
+| `009c9a6` | 按 AP1400-2-HW6 的 `562f8df6` 版 README、CMake 和测试源文件，分别在 `include/q1.h` 至 `include/q4.h` 对应命名空间实现四题。启用 `src/unit_test.cpp` 的用例并重新构建，第 6 周核对 GoogleTest 实际运行且通过 9 个测试。 | 2 条由失败转为通过 |
+| `d66186d` | 按 CS431 的 `0bc971aa` 版作业测试目录、Cargo 配置和评分说明，区分 `hash_table` 作业名与 `growable_array`、`split_ordered_list` 两个测试目标。同步作业与第 9 周在 `cargo`、`cargo_asan`、`cargo_tsan` 下的验收。 | 2 条由失败转为通过 |
+| `8ac3014` | 按 DeCal Lab 8 第 1–3 部分补分支与冲突处理、从 fork 发起 PR 及问答。选课学生在 Gradescope 提交 Git 练习记录、PR 链接和问答，校外自学者用自己的仓库与答题记录自查，备份或恢复实操标为自拟拓展。 | 2 条由失败转为通过 |
+
+串行运行 `npm run data:generate`、`npm run test:seo`（306/306）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 静态页）和 `npx --no-install tsc --noEmit`，均通过。SEO 套件包含全站课程正文内链检查、历轮回归和 C02 用例。本轮六条定向测试检查网站渲染的作业说明。
+
+重生成后，148 条搜索记录与路由文件和评审基线逐字节一致。296 条课程修订记录中仅本轮六份有变化，哈希及日期均与正文及其 Git 提交相符。构建后逐页核对了 34 个静态页的 H1、canonical、en/zh/x-default 互链、SEO 描述、结构化数据和 CS61A → CS61B 双语内链，确认六个目标页含修订后的要求。MIT 6.092 的 WebPage 标题仍保留已登记的 `%20`，解码后与 SEO 标题一致。构建仍有既存的 Next.js middleware 弃用警告。
+
+复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据和全部相关回归。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
