@@ -236,6 +236,13 @@ for (const { slug, expected } of [
       en: /^No formal prerequisites\. Prior coursework in machine learning and a strong foundation in linear algebra, multivariate calculus, probability, and programming are strongly recommended\.$/,
       zh: /^无硬性先修要求。强烈建议修过机器学习课程，并具备扎实的线性代数、多元微积分、概率和编程基础。$/
     }
+  },
+  {
+    slug: 'STAT8201',
+    expected: {
+      en: /^Probabilistic machine learning at the FoGM level or higher, deep learning at the AML level or higher, and experience programming in Python with a machine learning library\.$/,
+      zh: /^概率机器学习（达到 FoGM 或更高水平）、深度学习（达到 AML 或更高水平），以及使用 Python 和机器学习库编程的能力。$/
+    }
   }
 ]) {
   for (const locale of ['en', 'zh'] as const) {
