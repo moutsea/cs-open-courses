@@ -2159,3 +2159,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(completion, /fetches and updates|读取和更新/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review CS142 Project 7 checks registration and password login (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 7:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1]?.split('**')[0] || ''
+    const requirements = locale === 'en'
+      ? [/Problem 4.*15 points.*register.*log in with the correct password/, /reject.*duplicate login names.*empty required fields.*mismatched password confirmation.*incorrect passwords/, /test\/sessionInputApiTest\.js/]
+      : [/第 4 题.*15 分.*注册.*正确密码登录/, /拒绝.*重复登录名.*必填项为空.*两次密码不一致.*错误密码/, /test\/sessionInputApiTest\.js/]
+    for (const requirement of requirements) assert.match(completion, requirement)
+  })
+}
