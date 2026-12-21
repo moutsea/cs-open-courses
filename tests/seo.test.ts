@@ -192,6 +192,14 @@ test('machine learning, AI and data science rewrites keep complete metadata, fac
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS188 Week 1 includes the local search lecture (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
+    const week = course.content.split(/(?=^#{2,3} )/m).find(section => /^### (?:Week 1:|第 1 周：)/.test(section)) ?? ''
+    assert.match(week, locale === 'zh'
+      ? /主题[^\n]*局部搜索[^\n]*第 1–5 讲/
+      : /Topic[^\n]*local search[^\n]*Lectures 1–5/)
+  })
+
   test(`CS188 Project 1 applies optimality checks by algorithm (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS188')
     const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project 1[:：]/.test(section)) ?? ''
