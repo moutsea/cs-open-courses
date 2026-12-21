@@ -5,12 +5,17 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { JSDOM } from 'jsdom'
 import { renderToStaticMarkup } from 'react-dom/server'
+import type { ReactNode } from 'react'
 import { NextIntlClientProvider } from 'next-intl'
 import { NextRequest } from 'next/server'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { PathnameContext, SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { GET as getCourses } from '../src/app/api/[locale]/courses/route'
 import { GET as searchCourses } from '../src/app/api/search/route'
 import MDXRenderer from '../src/components/MDXRenderer'
+import CourseLearningActions from '../src/components/CourseLearningActions'
+import HomeLearningPanel from '../src/components/HomeLearningPanel'
+import AboutPage, { generateMetadata as aboutMetadata } from '../src/app/[locale]/about/page'
 import CourseFactSheet from '../src/components/CourseFactSheet'
 import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
@@ -20,9 +25,11 @@ import { loadCourse } from '../src/lib/coursePageData'
 import { parseMarkdownFile, type Course } from '../src/lib/courseParser'
 import { buildCourseFaq, extractCourseFacts, factSheetRows, formatStudyHours, type FactLocale } from '../src/lib/courseFacts'
 import { courseListSchema, courseSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
-import { buildDynamicRoutePath } from '../src/lib/pathUtils'
+import { buildDynamicRoutePath, localizedPath } from '../src/lib/pathUtils'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
 import type { CourseCatalogCategory, SearchResult } from '../src/lib/searchIndex'
+import enMessages from '../messages/en.json'
+import zhMessages from '../messages/zh.json'
 
 function sampleCourse(overrides: Partial<Course> = {}): Course {
   return {
@@ -1411,7 +1418,7 @@ test('FAQ questions are real headings and the summary keeps only phrasing conten
 
 test('LLM category FAQ accepts CMU machine learning coursework as a prerequisite', async t => {
   for (const [locale, question, prerequisite] of [
-    ['en', 'What should I learn before an LLM course?', /CMU 11-664 accepts[^.]*machine learning courses, including 10-401\/601\/701/],
+    ['en', 'What background is needed before an LLM course?', /CMU 11-664 accepts[^.]*machine learning courses, including 10-401\/601\/701/],
     ['zh', '学 LLM 之前要先补什么？', /CMU 11-664 接受[^。]*机器学习课程作为先修[^。]*10-401\/601\/701/]
   ] as const) {
     await t.test(locale, () => {
@@ -1431,7 +1438,7 @@ test('LLM category FAQ accepts CMU machine learning coursework as a prerequisite
 
 test('LLM application FAQ recommends Berkeley for agent topics and ETH for RAG', async t => {
   for (const [locale, question, agentTopics] of [
-    ['en', 'Do I need inference systems if I only build applications?', /tool (use|calling).*evaluation/i],
+    ['en', 'Are inference systems needed for application-only work?', /tool (use|calling).*evaluation/i],
     ['zh', '只做应用和 Agent，需要学推理系统吗？', /工具调用.*评测/]
   ] as const) {
     await t.test(locale, () => {
@@ -1451,5 +1458,162 @@ test('LLM application FAQ recommends Berkeley for agent topics and ETH for RAG',
         dom.window.close()
       }
     })
+  }
+})
+
+const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+
+function assertPublicCopyClean(text: string, locale: 'en' | 'zh', label: string) {
+  // Roman numerals and course names are not pronouns; exclude the documented title explicitly.
+  const normalized = text.replace(/Algorithms I & II/g, 'Algorithms 1 & 2')
+  assert.doesNotMatch(normalized, locale === 'zh' ? chineseFirstPerson : englishFirstPerson, label)
+}
+
+const publicMessages = { en: enMessages, zh: zhMessages } as const
+
+function renderPublicPage(locale: 'en' | 'zh', page: ReactNode): JSDOM {
+  const noop = () => {}
+  const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop }
+  const html = renderToStaticMarkup(
+    <AppRouterContext.Provider value={router}>
+      <PathnameContext.Provider value={localizedPath(locale)}>
+        <SearchParamsContext.Provider value={new URLSearchParams()}>
+          <NextIntlClientProvider locale={locale} messages={publicMessages[locale]} timeZone="UTC">{page}</NextIntlClientProvider>
+        </SearchParamsContext.Provider>
+      </PathnameContext.Provider>
+    </AppRouterContext.Provider>
+  )
+  return new JSDOM(html)
+}
+
+test('category guides and FAQs avoid first-person wording and keep visible FAQPage data in sync', () => {
+  for (const [slug, guide] of Object.entries(categoryGuides)) {
+    for (const locale of ['en', 'zh'] as const) {
+      assertPublicCopyClean(guide[locale], locale, `category guide ${slug}/${locale}`)
+      const items = categoryFaqs[slug]?.[locale]
+      assert.ok(items && items.length > 0, `${slug}/${locale} category FAQ`)
+      for (const item of items) {
+        assertPublicCopyClean(item.q, locale, `category question ${slug}/${locale}: ${item.q}`)
+        assertPublicCopyClean(item.a, locale, `category answer ${slug}/${locale}: ${item.q}`)
+      }
+      const dom = new JSDOM(renderToStaticMarkup(<CourseFaq items={items} locale={locale} />))
+      try {
+        const visible = [...dom.window.document.querySelectorAll('details')].map(details => ({
+          q: details.querySelector('summary h3')?.textContent ?? '',
+          a: details.querySelector('p')?.textContent ?? ''
+        }))
+        assert.deepEqual(visible, items.map(item => ({ q: item.q, a: item.a })))
+        assert.deepEqual(
+          faqSchema(items, locale).mainEntity.map(item => ({ q: item.name, a: item.acceptedAnswer.text })),
+          visible
+        )
+      } finally {
+        dom.window.close()
+      }
+    }
+  }
+
+  const guide = categoryGuides['data-structures-algorithms']
+  const faq = categoryFaqs['data-structures-algorithms']
+  assert.match(guide.en, /Spring 2026 offering lists seven homeworks/i)
+  assert.match(guide.zh, /Spring 2026 版公开了 7 次作业/)
+  assert.match(faq.en[0].a, /Spring 2026 offering lists seven homeworks/i)
+  assert.match(faq.zh[0].a, /Spring 2026 版公开 7 次作业/)
+  for (const text of [guide.en, guide.zh, faq.en[0].a, faq.zh[0].a]) {
+    assert.doesNotMatch(text, /fourteen labs|14 个 lab/i)
+  }
+})
+
+test('course FAQ asks where assignments are without first-person wording and preserves links and schema', () => {
+  const course = sampleCourse({ id: 'CS61B', slug: 'CS61B', title: 'CS61B', path: 'data-structures-algorithms/CS61B' })
+  const facts = extractCourseFacts(`## Resources
+- Course Website: [Course home](https://example.org/course)
+- Assignments: [Labs](https://example.org/labs)`, 'en')
+  const faq = buildCourseFaq(course, facts, 'en')
+  const assignment = faq.find(item => /assignments and labs/.test(item.q))
+  assert.equal(assignment?.q, 'Where are CS61B assignments and labs?')
+  for (const item of faq) assertPublicCopyClean(`${item.q}\n${item.a}`, 'en', 'course FAQ')
+
+  const expected = assignment!.a.replace(/https?:\/\//g, '')
+  const dom = new JSDOM(renderToStaticMarkup(<CourseFaq items={faq} locale="en" />))
+  try {
+    const details = [...dom.window.document.querySelectorAll('details')].find(item =>
+      item.querySelector('summary h3')?.textContent === assignment?.q)
+    assert.ok(details)
+    assert.equal(details.querySelector('p')?.textContent, expected)
+    assert.deepEqual(
+      [...details.querySelectorAll('p a')].map(link => link.getAttribute('href')),
+      ['https://example.org/labs', 'https://example.org/course']
+    )
+    assert.equal(
+      faqSchema(faq, 'en').mainEntity.find(item => item.name === assignment!.q)?.acceptedAnswer.text,
+      assignment!.a
+    )
+  } finally {
+    dom.window.close()
+  }
+})
+
+test('public page copy avoids first-person wording while keeping metadata, links, controls and fallback content', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const messages = publicMessages[locale]
+    assertPublicCopyClean(JSON.stringify(messages), locale, `messages/${locale}`)
+
+    const metadata = await aboutMetadata({ params: Promise.resolve({ locale }) })
+    assert.equal(metadata.title, locale === 'zh' ? '关于本站' : 'About')
+    assert.equal(typeof metadata.description, 'string')
+    assertPublicCopyClean(String(metadata.description), locale, `about metadata/${locale}`)
+
+    const aboutDom = renderPublicPage(locale, await AboutPage({ params: Promise.resolve({ locale }) }))
+    try {
+      const text = aboutDom.window.document.body.textContent ?? ''
+      assertPublicCopyClean(text, locale, `about page/${locale}`)
+      assert.ok(text.includes('cfjwlchangji@gmail.com'), 'about email preserved')
+      assert.ok(text.includes(locale === 'zh' ? '新加坡' : 'Singapore'), 'about location preserved')
+      assert.ok(text.includes(locale === 'zh' ? '其他项目' : 'Other Projects'), 'footer project section preserved')
+      assert.ok(aboutDom.window.document.querySelector(`footer a[href="${localizedPath(locale, '/about')}"]`), 'footer about link preserved')
+      assert.ok(aboutDom.window.document.querySelector(`footer a[href="${localizedPath(locale, '/courses')}"]`), 'footer courses link preserved')
+    } finally {
+      aboutDom.window.close()
+    }
+
+    const panelDom = renderPublicPage(locale, <HomeLearningPanel locale={locale} />)
+    try {
+      const text = panelDom.window.document.body.textContent ?? ''
+      assertPublicCopyClean(text, locale, `home learning panel/${locale}`)
+      assert.ok(text.includes(messages.home.learningPanel.chooseDescription), 'learning panel description preserved')
+      const hrefs = [...panelDom.window.document.querySelectorAll('a[href]')].map(link => link.getAttribute('href'))
+      for (const direction of ['programming-introduction', 'data-structures-algorithms', 'computer-systems-basics', 'machine-learning']) {
+        assert.ok(hrefs.includes(localizedPath(locale, `/courses/${direction}`)), `learning direction link ${direction}`)
+      }
+    } finally {
+      panelDom.window.close()
+    }
+
+    const actionDom = renderPublicPage(
+      locale,
+      <CourseLearningActions course={{ path: 'data-structures-algorithms/CS61B', title: 'CS61B', locale }} />
+    )
+    try {
+      const text = actionDom.window.document.body.textContent ?? ''
+      assertPublicCopyClean(text, locale, `course learning actions/${locale}`)
+      assert.match(text, locale === 'zh' ? /学习记录.*收藏.*进度/ : /Study progress.*Save.*Progress/)
+    } finally {
+      actionDom.window.close()
+    }
+
+    const fallbackDom = renderPublicPage(
+      locale,
+      <MDXRenderer content="<p>Fallback body</p>" locale={locale} isFallback title="Sample course" coursePath={['category', 'Sample']} />
+    )
+    try {
+      const text = fallbackDom.window.document.body.textContent ?? ''
+      assertPublicCopyClean(text, locale, `MDX fallback/${locale}`)
+      assert.match(text, locale === 'zh' ? /当前展示英文原版/ : /Chinese version is shown instead/)
+      assert.ok(text.includes('Fallback body'), 'fallback body still renders')
+    } finally {
+      fallbackDom.window.close()
+    }
   }
 })

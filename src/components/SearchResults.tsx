@@ -185,7 +185,7 @@ export default function SearchResults({ locale, query, page }: SearchResultsProp
           <p className="text-white/60 mb-6">
             {locale === 'zh'
               ? `没有找到与 “${query}” 匹配的课程，换个关键词试试？`
-              : `We couldn’t find results for “${query}”. Try another keyword?`}
+              : `No results found for “${query}”. Try another keyword?`}
           </p>
           <Link
             href={localizedPath(locale, '/courses')}

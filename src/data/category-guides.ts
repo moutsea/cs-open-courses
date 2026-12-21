@@ -9,8 +9,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '第一门编程课的目标是能独立写出几百行程序，而不是把语法表背完。完全零基础建议从 Python 入手：CS50P 约 30 到 40 小时，CS61A 约 50 小时，后者会顺带讲清抽象与解释器，也是 CS61B 的正式先修。想打牢 C 与内存的基础，Harvard 的 CS50x 只要 20 小时但节奏很快，之后可以接 Duke 的 C 程序设计专项。偏好 Java 可以看 Princeton COS126，它明确不要求编程基础。语言只是载体，选定一门后至少完成一个完整项目再考虑换。'
   },
   'data-structures-algorithms': {
-    en: 'Data structures and algorithms underpin everything that follows, and the main variable in choosing is how comfortable you already are with a language. CS61B is the balanced entry at about 60 hours in Java: fourteen labs implement the structures by hand and three projects put you inside a thousand-line codebase. MIT 6.006 is the more theoretical route, 100 hours plus in Python, followed by 6.046 for design and analysis. For interview preparation, Princeton’s Algorithms I & II condenses the core into roughly 60 hours of Java.',
-    zh: '数据结构与算法是后续所有课程的地基，选课时真正的变量是「你现在的语言熟练度」。CS61B 是最平衡的入口：约 60 小时、Java，从配置 IDEA 讲起，14 个 lab 手写绝大部分数据结构，3 个 Project 让你接触上千行工程代码，先修只有 CS61A。想更偏理论可以走 MIT 6.006，100 小时以上、Python，课堂讲解比同类课更细，之后接 6.046 学算法设计与分析。如果目标是面试与刷题，Princeton 的 Algorithms I & II 把核心内容压进 60 小时的 Java 实现里，密度更友好。'
+    en: 'Data structures and algorithms underpin everything that follows, and the main variable in choosing is how comfortable you already are with a language. CS61B is the balanced entry at about 60 hours in Java: the Spring 2026 offering lists seven homeworks plus projects, including two larger design and programming projects, and assignment schedules vary by semester. MIT 6.006 is the more theoretical route, 100 hours plus in Python, followed by 6.046 for design and analysis. For interview preparation, Princeton’s Algorithms I & II condenses the core into roughly 60 hours of Java.',
+    zh: '数据结构与算法是后续所有课程的地基，选课时真正的变量是「你现在的语言熟练度」。CS61B 是最平衡的入口：约 60 小时、Java，从配置 IDEA 讲起；Spring 2026 版公开了 7 次作业与多个项目（含 2 个大型项目），具体作业安排每学期会调整，先修只有 CS61A。想更偏理论可以走 MIT 6.006，100 小时以上、Python，课堂讲解比同类课更细，之后接 6.046 学算法设计与分析。如果目标是面试与刷题，Princeton 的 Algorithms I & II 把核心内容压进 60 小时的 Java 实现里，密度更友好。'
   },
   'machine-learning': {
     en: 'The commonest mistake in learning machine learning is starting with a course that is too theoretical and stalling on the mathematics. Coursera’s Machine Learning is the smoothest first step at about 100 hours in Python, assuming a little AI background, and it makes supervised learning, evaluation, and tuning concrete. Stanford CS229 is the graduate version from the same instructor: also 100 hours, but requiring calculus, probability, and real mathematical maturity, teaching derivations rather than library calls. Berkeley CS189 sits in between and expects CS188 and CS70 first.',
@@ -119,23 +119,23 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '入门课学完之后接着学什么？', a: '接着学数据结构与算法，比如 CS61B，再补系统基础如 CSAPP。入门阶段先选定一门语言并完成一个完整项目，比同时开几门课有效得多。' }
     ],
     en: [
-      { q: 'Which programming course should I start with?', a: 'With no background, start with CS50P or CS61A — roughly 30 to 50 hours, both in Python, and CS61A is the official prerequisite for CS61B. For C, Harvard CS50x takes about 20 hours but moves fast.' },
-      { q: 'Should my first language be Python or C?', a: 'Python gets you writing useful programs sooner, via CS50P or CS61A. C builds a mental model of memory and pointers; Duke’s C specialisation is the systematic route at about 110 hours and four stars.' },
-      { q: 'Can I take CS61B with no programming experience?', a: 'Not comfortably. CS61B lists CS61A as its prerequisite. It does teach Java and IDE setup from scratch, but without prior programming practice the projects are hard to follow.' },
+      { q: 'Which programming course is the best starting point?', a: 'With no background, start with CS50P or CS61A — roughly 30 to 50 hours, both in Python, and CS61A is the official prerequisite for CS61B. For C, Harvard CS50x takes about 20 hours but moves fast.' },
+      { q: 'Is Python or C the better first language?', a: 'Python gets you writing useful programs sooner, via CS50P or CS61A. C builds a mental model of memory and pointers; Duke’s C specialisation is the systematic route at about 110 hours and four stars.' },
+      { q: 'Can CS61B be taken with no programming experience?', a: 'Not comfortably. CS61B lists CS61A as its prerequisite. It does teach Java and IDE setup from scratch, but without prior programming practice the projects are hard to follow.' },
       { q: 'What comes after an introductory course?', a: 'Data structures and algorithms, such as CS61B, then systems fundamentals such as CSAPP. Finish one language and one complete project before adding a second course.' }
     ]
   },
   'data-structures-algorithms': {
     zh: [
-      { q: '数据结构与算法先学哪门？', a: '有 CS61A 基础就直接学 CS61B，60 小时、Java，14 个 lab 手写数据结构；想更偏理论可以选 MIT 6.006，但它要求先修计算机导论，且公认较难。' },
+      { q: '数据结构与算法先学哪门？', a: '有 CS61A 基础就直接学 CS61B，60 小时、Java，Spring 2026 版公开 7 次作业与多个项目（每学期安排会调整）；想更偏理论可以选 MIT 6.006，但它要求先修计算机导论，且公认较难。' },
       { q: '算法课程需要什么数学基础？', a: '6.006 与 6.046 需要一定的离散数学和概率直觉，CS170 明确要求先修 CS61B 与 CS70。如果没学过证明，建议先补离散数学再开始。' },
       { q: '零基础能直接学 CS61B 吗？', a: '需要先修 CS61A。CS61B 会从 IDEA 配置和 Java 语法讲起，但没有编程基础仍会吃力，建议先完成 CS61A 或 CS50 再开始，否则后期的 Project 会卡住。' },
       { q: '只想刷题面试该选哪门？', a: 'Princeton 的 Algorithms I & II 只需 CS61A、约 60 小时、Java 实现，内容密度对刷题最友好；CS61B 的工程训练更完整但投入更大，两者可以搭配：先用 CS61B 打底，再用 Algo 强化。' }
     ],
     en: [
-      { q: 'Which data structures course should I take first?', a: 'With CS61A behind you, take CS61B: about 60 hours in Java with fourteen labs that implement the structures yourself. MIT 6.006 is the more theoretical option but expects an intro CS course.' },
+      { q: 'Which data structures course comes first?', a: 'With CS61A behind you, take CS61B: about 60 hours in Java, and the Spring 2026 offering lists seven homeworks plus mini-projects and two larger projects; assignment schedules vary by semester. MIT 6.006 is the more theoretical option but expects an intro CS course.' },
       { q: 'How much mathematics do algorithms courses need?', a: 'MIT 6.006 and 6.046 assume some discrete mathematics and probability intuition; CS170 explicitly requires CS61B and CS70. If you have never written proofs, revise discrete mathematics first.' },
-      { q: 'Can I start CS61B from zero?', a: 'CS61B requires CS61A. It does walk through IDE setup and Java syntax, but without prior programming practice the projects are steep. Finish CS61A or CS50 first.' },
+      { q: 'Can CS61B be started from zero?', a: 'CS61B requires CS61A. It does walk through IDE setup and Java syntax, but without prior programming practice the projects are steep. Finish CS61A or CS50 first.' },
       { q: 'Which course is best for interview preparation?', a: 'Princeton’s Algorithms I & II needs only CS61A and takes about 60 hours of Java, which is the friendliest density for interview practice. CS61B trains engineering habits more thoroughly but costs more time.' }
     ]
   },
@@ -147,7 +147,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: 'CS189 和 CS229 怎么选？', a: 'CS189 是伯克利的入门课，要求先修 CS188 与 CS70、100 小时、Python；CS229 是研究生课，更偏理论推导。想先建立直觉选 CS189，想做研究选 CS229，两者难度都是四星。' }
     ],
     en: [
-      { q: 'Which machine learning course should I take first?', a: 'Start with Coursera’s Machine Learning: about 100 hours in Python, covering supervised learning, evaluation, and tuning. Move to Stanford CS229 for derivations, but it assumes calculus and probability.' },
+      { q: 'Which machine learning course comes first?', a: 'Start with Coursera’s Machine Learning: about 100 hours in Python, covering supervised learning, evaluation, and tuning. Move to Stanford CS229 for derivations, but it assumes calculus and probability.' },
       { q: 'What background does CS229 require?', a: 'Calculus, probability, Python, and real mathematical maturity, with roughly 100 hours of work. It is taught through course notes and derivations, and the assignments are not public.' },
       { q: 'Can a beginner learn machine learning?', a: 'You need Python and basic mathematics first. Coursera’s Machine Learning is friendly but still expects some AI background and Python fluency, so finish a programming course and linear algebra beforehand.' },
       { q: 'CS189 or CS229?', a: 'CS189 is Berkeley’s introduction and requires CS188 plus CS70 over about 100 hours. CS229 is a graduate course built on derivations. Choose CS189 for intuition, CS229 for research depth.' }
@@ -161,10 +161,10 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: 'NLP 和图神经网络该学哪门？', a: '自然语言处理看 Stanford 的 CS224n，图数据看 CS224w，CS224n 要求熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助。两门课程各约 80 小时。' }
     ],
     en: [
-      { q: 'Which deep learning course should I start with?', a: 'Stanford CS230 or Hung-yi Lee’s course, both about 80 hours in Python and assuming basic machine learning. For vision specifically, UMich EECS 498-007 is a solid alternative.' },
+      { q: 'Which deep learning course is the best starting point?', a: 'Stanford CS230 or Hung-yi Lee’s course, both about 80 hours in Python and assuming basic machine learning. For vision specifically, UMich EECS 498-007 is a solid alternative.' },
       { q: 'What does CS231n require?', a: 'CS231n requires Python proficiency, college calculus, linear algebra, and basic probability and statistics. It takes about 80 hours and has a four-star rating. Assignments have you write convolutions and backpropagation by hand, so learn NumPy and PyTorch first.' },
       { q: 'What are the prerequisites for deep reinforcement learning?', a: 'CS285 requires CS189 or equivalent and assumes familiarity with reinforcement learning, numerical optimization, and machine learning. CS188 material is recommended for reviewing Markov decision processes. The lectures are formula-heavy, so weak machine learning foundations will slow you down quickly.' },
-      { q: 'Should I take CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. CS224n requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Both courses take about 80 hours.' }
+      { q: 'CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. CS224n requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Both courses take about 80 hours.' }
     ]
   },
   'operating-systems': {
@@ -175,10 +175,10 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '没有 C 基础能学操作系统吗？', a: '不建议直接开始。绝大多数课程要求扎实的 C 功底，哈工大 OS 的先修只写 C 语言，可以作为过渡，但仍需先补指针、内存布局和汇编。' }
     ],
     en: [
-      { q: 'Which operating systems course should I take first?', a: 'To lower the entry cost, look at NJU OS or HIT OS: 150 and 100 hours, both in C. For the most respected labs, pick MIT 6.S081, which works inside xv6 on RISC-V.' },
+      { q: 'Which operating systems course comes first?', a: 'To lower the entry cost, look at NJU OS or HIT OS: 150 and 100 hours, both in C. For the most respected labs, pick MIT 6.S081, which works inside xv6 on RISC-V.' },
       { q: 'What does MIT 6.S081 require?', a: 'Computer architecture, solid C, and RISC-V assembly, with about 150 hours and a five-star rating. Starting the labs without C and systems background is painful.' },
       { q: 'Why is CS162 considered so hard?', a: 'It requires CS61A, CS61B, and CS61C, runs 200 hours and up with no ceiling, and has you build a kernel in C and x86 assembly. It is the heaviest course in this group.' },
-      { q: 'Can I take an OS course without C experience?', a: 'Not directly. Nearly every course assumes solid C. HIT OS lists only C as a prerequisite and can serve as a bridge, but you still need pointers, memory layout, and some assembly.' }
+      { q: 'Is an OS course feasible without C experience?', a: 'Not directly. Nearly every course assumes solid C. HIT OS lists only C as a prerequisite and can serve as a bridge, but you still need pointers, memory layout, and some assembly.' }
     ]
   },
   compilers: {
@@ -189,9 +189,9 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '国内的编译原理课怎么选？', a: 'PKU 编译原理实践从空文件夹构建 SysY 到 RISC-V 的编译器，60 小时、自由度最高；南大只需离散数学、80 小时，适合先跑通前端流程；SJTU 与 USTC 用 C++，分别 150 与 100 小时。' }
     ],
     en: [
-      { q: 'Which compilers course should I take first?', a: 'Start with NJU’s course: only discrete mathematics required, about 80 hours of Java, and it covers the whole front end. Then attempt CS143 and a full COOL compiler targeting MIPS.' },
+      { q: 'Which compilers course comes first?', a: 'Start with NJU’s course: only discrete mathematics required, about 80 hours of Java, and it covers the whole front end. Then attempt CS143 and a full COOL compiler targeting MIPS.' },
       { q: 'What background does compiler study need?', a: 'At minimum data structures and systems fundamentals. CS143 explicitly requires computer architecture, and the PKU, SJTU, and USTC courses all assume systems knowledge plus C++ or Java.' },
-      { q: 'Can I jump straight into CS143?', a: 'Not advisable. CS143 runs about 150 hours, assumes computer architecture, and has you write lexing, parsing, semantic analysis, and code generation. Build systems foundations first.' },
+      { q: 'Can CS143 be taken directly?', a: 'Not advisable. CS143 runs about 150 hours, assumes computer architecture, and has you write lexing, parsing, semantic analysis, and code generation. Build systems foundations first.' },
       { q: 'How do the Chinese compilers courses differ?', a: 'PKU’s course builds a SysY to RISC-V compiler from an empty folder in about 60 hours with maximum freedom; SJTU and USTC use C++ at 150 and 100 hours and stay closer to a full implementation.' }
     ]
   },
@@ -203,7 +203,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '计算机体系结构和组成原理是一回事吗？', a: '不完全相同。DDCA 与 Nand2Tetris 偏组成与数字设计，CS61C 讲程序到硬件的映射，Princeton 的 Computer Architecture 更偏体系结构，要求数字逻辑与汇编基础。' }
     ],
     en: [
-      { q: 'How should I start learning computer architecture?', a: 'Begin with Nand2Tetris: no prerequisites, about 40 hours, building a CPU from NAND gates and then a compiler and small OS — the clearest path from gates to programs.' },
+      { q: 'How is computer architecture best learned from the start?', a: 'Begin with Nand2Tetris: no prerequisites, about 40 hours, building a CPU from NAND gates and then a compiler and small OS — the clearest path from gates to programs.' },
       { q: 'What is the difference between CS61C and Nand2Tetris?', a: 'N2T gives a three-star overview from the bottom up. CS61C goes deeper, requires CS61A and CS61B, and uses C and RISC-V to cover pipelining, caches, and virtual memory in 100 hours.' },
       { q: 'What does DDCA assume?', a: 'CS50 or an equivalent course, ideally with C experience. DDCA uses Verilog, MIPS, and LC3 assembly across about 100 hours at three stars, and leads into ETH’s Computer Architecture.' },
       { q: 'Which architecture course is the hardest?', a: 'CS61C demands CS61A and CS61B first and is four stars; ETH Computer Architecture builds on DDCA, adds Verilog and C/C++, and runs about 70 hours and up.' }
@@ -217,7 +217,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: 'CS168 的作业是什么形式？', a: '三个 Python Project，主题分别是 traceroute、路由和传输，配合伯克利自编的在线教材。难度三星、约 140 小时，侧重 Internet 的设计原则与核心协议。' }
     ],
     en: [
-      { q: 'Which networking course should I take first?', a: 'For an overall picture, start with the Top-Down Approach lectures: about 40 hours with almost no coding prerequisite. Then take CS168 for routing and transport, or go straight to CS144.' },
+      { q: 'Which networking course comes first?', a: 'For an overall picture, start with the Top-Down Approach lectures: about 40 hours with almost no coding prerequisite. Then take CS168 for routing and transport, or go straight to CS144.' },
       { q: 'What does CS144 require?', a: 'Some systems fundamentals and CS106L-level C++, with about 100 hours and a five-star rating. You implement reliable transfer, reassembly, and connection management in C++ from scratch.' },
       { q: 'Which networking course suits complete beginners?', a: 'Both Top-Down Approach versions ask only for basic systems knowledge, run about 40 hours, and specify no programming language. CS168 by contrast requires CS61B first.' },
       { q: 'What are CS168 assignments like?', a: 'Three Python projects on traceroute, routing, and transport, alongside Berkeley’s own online textbook. It is a three-star, roughly 140-hour course focused on Internet design principles.' }
@@ -230,7 +230,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: 'CS110 和 CSAPP 有什么区别？', a: 'CSAPP 覆盖更广，从汇编一路讲到网络与并发，Project 强度大；CS110 更聚焦系统编程，用 C/C++ 配合 Unix、GDB、Valgrind 讲进程、内存与并发，150 小时，对调试能力要求极高。' }
     ],
     en: [
-      { q: 'Which systems course should I start with?', a: 'With data structures done, COS217 is a reasonable start at about 110 hours in C and ARM64 assembly. CSAPP goes further but requires CS61A and CS61B and has hard projects.' },
+      { q: 'Which systems course is the best starting point?', a: 'With data structures done, COS217 is a reasonable start at about 110 hours in C and ARM64 assembly. CSAPP goes further but requires CS61A and CS61B and has hard projects.' },
       { q: 'What background does CSAPP need?', a: 'CS61A and CS61B, plus C as the working language, with about 150 hours and a five-star rating. Without C and data structures you will stall in the assembly and linking chapters.' },
       { q: 'CS110 or CSAPP?', a: 'CSAPP covers more ground, from assembly through networking and concurrency. CS110 focuses on systems programming with C/C++ plus Unix, GDB, and Valgrind, and demands stronger debugging skills.' }
     ]
@@ -242,7 +242,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '数据科学和机器学习先学哪个？', a: '先学 Data100 建立数据处理与评估的直觉，再学机器学习课程。数学可以边学边补线性代数，不必等全部学完才动手写代码。' }
     ],
     en: [
-      { q: 'Which data science course should I take first?', a: 'Berkeley Data100: about 80 hours in Python, covering cleaning, feature extraction, visualisation, and the basics of inference and machine learning while you get fluent in Pandas and NumPy.' },
+      { q: 'Which data science course comes first?', a: 'Berkeley Data100: about 80 hours in Python, covering cleaning, feature extraction, visualisation, and the basics of inference and machine learning while you get fluent in Pandas and NumPy.' },
       { q: 'What does Data100 assume?', a: 'Data8, CS61A, and linear algebra. Without programming experience, start with CS61A — otherwise the Pandas assignments and the visualisation work become a struggle.' },
       { q: 'Data science or machine learning first?', a: 'Take Data100 first to build intuition for handling data and evaluating results, then move to a machine learning course. You can study linear algebra alongside rather than before.' }
     ]
@@ -256,7 +256,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
     en: [
       { q: 'Which advanced machine learning course comes first?', a: 'For probabilistic modelling, CMU 10-708 on graphical models; for theory, CS229M. Both assume you have already completed machine learning and deep learning, so neither is a first ML course.' },
       { q: 'What mathematics do these courses assume?', a: 'Probability, linear algebra, and convex optimisation at minimum, with statistical inference and Bayesian methods effectively required. CS229M and STA4273 demand the strongest proof skills.' },
-      { q: 'Can I start with graphical models directly?', a: 'Not really. CMU 10-708 lists machine learning, deep learning, and reinforcement learning as prerequisites, and variational inference is a hard first wall. Finish a core ML course first.' }
+      { q: 'Can graphical models be studied directly?', a: 'Not really. CMU 10-708 lists machine learning, deep learning, and reinforcement learning as prerequisites, and variational inference is a hard first wall. Finish a core ML course first.' }
     ]
   },
   'advanced-mathematics': {
@@ -278,8 +278,8 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '想理解大模型原理该学哪门？', a: '可以看 Karpathy 的《神经网络：从零到英雄》，约 19 小时，要求基本 Python 和深度学习概念，会带你手写反向传播并实现一个 GPT，偏工程实现。' }
     ],
     en: [
-      { q: 'Which AI course should I start with?', a: 'For a systematic treatment, CS188: about 50 hours in Python, requiring CS70. To test the waters, Harvard CS50 AI takes roughly 30 hours with twelve assignments and needs only basic probability and Python.' },
-      { q: 'Do I need CS70 before CS188?', a: 'CS70 is the listed prerequisite. Markov decision processes and Bayesian networks rely on conditional independence and probability, so revise that part of CS70 first if you have not seen it.' },
+      { q: 'Which AI course is the best starting point?', a: 'For a systematic treatment, CS188: about 50 hours in Python, requiring CS70. To test the waters, Harvard CS50 AI takes roughly 30 hours with twelve assignments and needs only basic probability and Python.' },
+      { q: 'Is CS70 required before CS188?', a: 'CS70 is the listed prerequisite. Markov decision processes and Bayesian networks rely on conditional independence and probability, so revise that part of CS70 first if you have not seen it.' },
       { q: 'Which course explains how language models work?', a: 'Neural Networks: Zero to Hero, about 19 hours, assuming basic Python and deep learning concepts. It walks through backpropagation by hand and builds a GPT from scratch — engineering rather than theory.' }
     ]
   },
@@ -290,9 +290,9 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '零基础可以学图形学吗？', a: '至少要会 C++ 并掌握线性代数。GAMES101 的先修写的就是线性代数、高等数学和 C++，缺哪项都建议先补，否则作业里的矩阵变换很吃力；CMU 15-462 还要求向量微积分。' }
     ],
     en: [
-      { q: 'Which graphics course should I take first?', a: 'GAMES101: it asks for linear algebra, some calculus, and C++, runs about 80 hours, and covers rasterisation, geometry, light transport, and animation in one pass. GAMES202 builds on it.' },
+      { q: 'Which graphics course comes first?', a: 'GAMES101: it asks for linear algebra, some calculus, and C++, runs about 80 hours, and covers rasterisation, geometry, light transport, and animation in one pass. GAMES202 builds on it.' },
       { q: 'GAMES202 or GAMES103?', a: 'Choose GAMES202 for real-time rendering and ray tracing, which requires GAMES101 first. Choose GAMES103 for physically based simulation, which assumes college physics, C#, and basic graphics.' },
-      { q: 'Can I study graphics with no background?', a: 'You need C++ and linear algebra at minimum. GAMES101 lists linear algebra, advanced mathematics, and C++, and skipping them makes the matrix transformations in the assignments painful.' }
+      { q: 'Can graphics be studied with no background?', a: 'You need C++ and linear algebra at minimum. GAMES101 lists linear algebra, advanced mathematics, and C++, and skipping them makes the matrix transformations in the assignments painful.' }
     ]
   },
   'machine-learning-systems': {
@@ -302,9 +302,9 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '学 ML 系统需要先学体系结构吗？', a: '需要。CMU 15-442 与 15-779 都要求系统基础，内容涉及 GPU 编程、内存层次与算子优化，先修一门体系结构或 CSAPP 级别的课程会顺利很多，尤其是缓存与并发的直觉。' }
     ],
     en: [
-      { q: 'Which ML systems course should I start with?', a: 'CMU 10-414: about 100 hours in Python and C++, building a miniature deep learning framework starting from automatic differentiation. It assumes systems programming, linear algebra, calculus, probability, basic proofs, and machine learning basics.' },
+      { q: 'Which ML systems course is the best starting point?', a: 'CMU 10-414: about 100 hours in Python and C++, building a miniature deep learning framework starting from automatic differentiation. It assumes systems programming, linear algebra, calculus, probability, basic proofs, and machine learning basics.' },
       { q: 'CMU 15-442 or 10-414?', a: '10-414 focuses on frameworks and automatic differentiation at three stars. 15-442 adds GPU programming, distributed training, and ML compilation with CUDA, runs past 100 hours, and is five stars.' },
-      { q: 'Do I need computer architecture first?', a: 'Yes for the harder ones. CMU 15-442 and 15-779 assume systems fundamentals and cover GPUs, memory hierarchies, and kernel optimisation, so an architecture or CSAPP-level course helps a lot.' }
+      { q: 'Is computer architecture required first?', a: 'Yes for the harder ones. CMU 15-442 and 15-779 assume systems fundamentals and cover GPUs, memory hierarchies, and kernel optimisation, so an architecture or CSAPP-level course helps a lot.' }
     ]
   },
   'parallel-distributed-systems': {
@@ -316,7 +316,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
     en: [
       { q: 'Parallel or distributed first?', a: 'Take CMU 15-418 / Stanford CS149 first: about 150 hours in C++, assuming computer architecture and working C++. Then move to MIT 6.824 for consistency and fault tolerance.' },
       { q: 'What does MIT 6.824 require?', a: 'Computer architecture and parallel programming experience. You implement MapReduce, Raft, and a sharded key-value service in Go over roughly 200 hours, and the debugging load is severe.' },
-      { q: 'Do I need parallel computing before distributed systems?', a: 'Not strictly, but strongly advised. The 6.824 labs involve concurrency and performance, and without parallel programming experience races and timeouts become blockers.' }
+      { q: 'Is parallel computing required before distributed systems?', a: 'Not strictly, but strongly advised. The 6.824 labs involve concurrency and performance, and without parallel programming experience races and timeouts become blockers.' }
     ]
   },
   'programming-languages-design': {
@@ -338,7 +338,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '软件工程课一定要组队做项目吗？', a: '不一定。CS169 用 Ruby/Rails 走完整的敏捷交付流程，可能涉及团队协作；6.031 以个人练习和代码质量为主；CMU 17-803 则偏实证研究方法。' }
     ],
     en: [
-      { q: 'Which software engineering course should I take?', a: 'For code quality, MIT 6.031: about 100 hours in Java, organised around freedom from bugs, ease of change, and understandability. For agile practice and cloud delivery, take UCB CS169.' },
+      { q: 'Which software engineering course is the best choice?', a: 'For code quality, MIT 6.031: about 100 hours in Java, organised around freedom from bugs, ease of change, and understandability. For agile practice and cloud delivery, take UCB CS169.' },
       { q: 'What does MIT 6.031 require?', a: 'One programming language, with Java as the working language, about 100 hours at four stars. Data structures experience helps, since the course leans on abstraction and specification design.' },
       { q: 'Do these courses require team projects?', a: 'Not all. CS169 runs a full agile delivery process with Ruby on Rails; 6.031 centres on individual exercises and code quality; CMU 17-803 is about empirical research methods.' }
     ]
@@ -350,7 +350,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '安全课需要什么编程基础？', a: '多数需要 C、汇编与操作系统基础。6.858 要求体系结构和对系统的初步了解，CS161 要求 CS61 三件套，MIT 6.1600 则只需离散数学、编程与系统基础。' }
     ],
     en: [
-      { q: 'Which systems security course should I take first?', a: 'MIT 6.858 for the systems side: about 150 hours of labs against the Zoobar application, covering buffer overflows and privilege separation. UCB CS161 covers more but requires CS61A, CS61B, CS61C.' },
+      { q: 'Which systems security course comes first?', a: 'MIT 6.858 for the systems side: about 150 hours of labs against the Zoobar application, covering buffer overflows and privilege separation. UCB CS161 covers more but requires CS61A, CS61B, CS61C.' },
       { q: 'Can a beginner study security?', a: 'SEED Labs is the entry point: no prerequisites, virtual machine and Docker lab environments, open lecture notes, and topics from software and web to OS and mobile security in about 150 hours.' },
       { q: 'What programming background do security courses need?', a: 'Most assume C, assembly, and operating systems. 6.858 asks for architecture and basic systems knowledge, CS161 the CS61 sequence, while MIT 6.1600 needs discrete maths, programming, and systems basics.' }
     ]
@@ -362,7 +362,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '只学前端该看哪门？', a: '想只学前端可以看 CS571，主题是用 React 与 React Native 构建界面，每周约 2 小时讲座加 4 到 10 小时作业，难度三星、共 12 周；想补全栈再看 CS142 或 Full Stack open。' }
     ],
     en: [
-      { q: 'Which web development course should I start with?', a: 'Helsinki’s Full Stack open: two stars with open-ended hours, building single-page apps and REST APIs in React and Node.js. It asks only for solid programming skills and Git basics.' },
+      { q: 'Which web development course is the best starting point?', a: 'Helsinki’s Full Stack open: two stars with open-ended hours, building single-page apps and REST APIs in React and Node.js. It asks only for solid programming skills and Git basics.' },
       { q: 'What does Full Stack open assume?', a: 'Good programming skills, basic networking and database knowledge, and working Git knowledge. The course is in JavaScript, so learn syntax and asynchronous programming first if JS is new.' },
       { q: 'Which course is best for front end only?', a: 'CS571 covers building UI with React and React Native, roughly two hours of lectures and four to ten hours of assignments weekly. Add CS142 or Full Stack open later for the backend picture.' }
     ]
@@ -375,9 +375,9 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '零基础可以学数据库系统吗？', a: 'Caltech 的 CS122 与 Stanford 的 CS346 都没有硬性先修要求，但难度五星、各约 150 小时，用 Java 或 C++ 从零实现数据库，仍需要扎实的编程能力，不建议作为第一门数据库课。' }
     ],
     en: [
-      { q: 'Which database course should I take first?', a: 'For internals, CMU 15-445: about 100 hours in C++, with four projects covering a buffer pool, a B+ tree, query execution, and concurrency control. For a wider sweep including SQL optimisation and recovery, CS186.' },
+      { q: 'Which database course comes first?', a: 'For internals, CMU 15-445: about 100 hours in C++, with four projects covering a buffer pool, a B+ tree, query execution, and concurrency control. For a wider sweep including SQL optimisation and recovery, CS186.' },
       { q: 'What does 15-445 require?', a: 'C++, data structures and algorithms, and CSAPP-level systems knowledge, roughly 100 hours at four stars. Without C++ and a systems course the projects are brutal.' },
-      { q: 'Which course is best if I only want SQL?', a: 'These courses all centre on the database engine. CS186’s projects exercise SQL and query optimisation more directly; if you only write queries, learn SQL basics first.' },
+      { q: 'Which course is best for learning SQL only?', a: 'These courses all centre on the database engine. CS186’s projects exercise SQL and query optimisation more directly; if you only write queries, learn SQL basics first.' },
       { q: 'Can a beginner take a database systems course?', a: 'Caltech CS122 and Stanford CS346 list no hard prerequisites, but both are five stars at about 150 hours and have you implement a database in Java or C++. Solid programming skills are still required.' }
     ]
   },
@@ -389,10 +389,10 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '零基础可以学这些课吗？', a: '不建议。这些课默认你已学过深度学习并有 PyTorch 经验，15-779 还建议了解 CUDA 与机器学习基础。先完成一门深度学习课再进入会稳很多。' }
     ],
     en: [
-      { q: 'Which generative models course should I start with?', a: 'MIT 6.S184: about 20 hours, deriving diffusion and flow matching from stochastic differential equations, with only deep learning and calculus as prerequisites. Move to CMU 15-779 for the systems side.' },
+      { q: 'Which generative models course is the best starting point?', a: 'MIT 6.S184: about 20 hours, deriving diffusion and flow matching from stochastic differential equations, with only deep learning and calculus as prerequisites. Move to CMU 15-779 for the systems side.' },
       { q: 'What mathematics do diffusion models need?', a: 'Calculus and linear algebra. 6.S184 explicitly asks for comfort with calculus and leans heavily on differential equations and probability notation; basic stochastic processes help.' },
-      { q: 'How do I choose among the LLM courses?', a: 'Choose Stanford CS336 to build a language model from scratch, CMU 10-423 for a broader generative-AI survey, CMU 11-667 or 11-711 for modelling and NLP, CMU 11-868 or 15-779 for systems, and Stanford CS224G or the Hugging Face course for applications.' },
-      { q: 'Can I take these with no background?', a: 'Not really. They assume deep learning coursework and PyTorch experience, and 15-779 also suggests CUDA and machine learning basics. Finish a deep learning course first.' }
+      { q: 'How to choose among the LLM courses?', a: 'Choose Stanford CS336 to build a language model from scratch, CMU 10-423 for a broader generative-AI survey, CMU 11-667 or 11-711 for modelling and NLP, CMU 11-868 or 15-779 for systems, and Stanford CS224G or the Hugging Face course for applications.' },
+      { q: 'Can these be taken with no background?', a: 'Not really. They assume deep learning coursework and PyTorch experience, and 15-779 also suggests CUDA and machine learning basics. Finish a deep learning course first.' }
     ]
   },
   'large-language-models': {
@@ -404,11 +404,11 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '多模态方向从哪门入手？', a: 'CMU 11-777。它从单模态表示、融合与对齐讲到 Transformer、生成、具身和 Agent，并以完整项目为主；先具备深度学习和 PyTorch 经验再选，否则项目会很难推进。' }
     ],
     en: [
-      { q: 'What should I learn before an LLM course?', a: 'Finish one machine learning and one deep learning course, then get comfortable with Transformers and Python/PyTorch. ETH Zürich explicitly expects probability, linear algebra, computational complexity, and machine learning; CMU 11-664 accepts machine learning courses, including 10-401/601/701 and 10-715, in addition to NLP and deep learning options.' },
+      { q: 'What background is needed before an LLM course?', a: 'Finish one machine learning and one deep learning course, then get comfortable with Transformers and Python/PyTorch. ETH Zürich explicitly expects probability, linear algebra, computational complexity, and machine learning; CMU 11-664 accepts machine learning courses, including 10-401/601/701 and 10-715, in addition to NLP and deep learning options.' },
       { q: 'Which course has you train a language model from scratch?', a: 'Tsinghua IIIS’s Large Language Models from Scratch. Its four assignments cover Transformer inference, Triton kernels, pretraining a 100M model, and supervised fine-tuning a 0.6B model, plus a 40% group project. You need to be comfortable with CUDA and training debugging.' },
-      { q: 'Do I need inference systems if I only build applications?', a: 'Not at the start. Start with Berkeley’s LLM Agents for agent tool use and evaluation. For RAG, see the ETH Zürich lecture materials. When latency, throughput, or cost becomes the bottleneck, add CMU 11-664 for batching, KV caching, and speculative decoding.' },
-      { q: 'Where should I study alignment and evaluation?', a: 'PKU’s Large Language Models and Alignment is the most focused: its assignments cover Transformers and LoRA, reward modelling and DPO, and DPU programming. ETH Zürich places RLHF, security attacks, and privacy evaluation in one course, which is a better first overview.' },
-      { q: 'Which course should I take for multimodal work?', a: 'CMU 11-777. It moves from unimodal representations and fusion/alignment through Transformers, generation, embodiment, and agents, and is organised around a full project. Take it after deep learning and PyTorch experience.' }
+      { q: 'Are inference systems needed for application-only work?', a: 'Not at the start. Start with Berkeley’s LLM Agents for agent tool use and evaluation. For RAG, see the ETH Zürich lecture materials. When latency, throughput, or cost becomes the bottleneck, add CMU 11-664 for batching, KV caching, and speculative decoding.' },
+      { q: 'Where are alignment and evaluation covered?', a: 'PKU’s Large Language Models and Alignment is the most focused: its assignments cover Transformers and LoRA, reward modelling and DPO, and DPU programming. ETH Zürich places RLHF, security attacks, and privacy evaluation in one course, which is a better first overview.' },
+      { q: 'Which course covers multimodal work?', a: 'CMU 11-777. It moves from unimodal representations and fusion/alignment through Transformers, generation, embodiment, and agents, and is organised around a full project. Take it after deep learning and PyTorch experience.' }
     ]
   },
   'electronics-basics': {
@@ -418,7 +418,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '计算机专业需要学电子基础吗？', a: '不是必修。但想读懂硬件、信号处理或做嵌入式方向，EE16 与信号与系统能补上从物理层到算法的直觉，通常放在系统基础课之后学。' }
     ],
     en: [
-      { q: 'Which electronics course should I start with?', a: 'EE16A&B: no prerequisites, Berkeley’s freshman electrical engineering sequence, 150 hours but coherent, with remote labs. It teaches how circuits gather information and support prediction.' },
+      { q: 'Which electronics course is the best starting point?', a: 'EE16A&B: no prerequisites, Berkeley’s freshman electrical engineering sequence, 150 hours but coherent, with remote labs. It teaches how circuits gather information and support prediction.' },
       { q: 'What mathematics do signals and systems courses need?', a: 'MIT 6.007 asks for calculus and linear algebra over 50 to 70 hours at two stars. UCB EE120 is stricter: it also expects CS61A, CS70, and probability, runs 100 hours, and is five stars.' },
       { q: 'Does a CS student need electronics?', a: 'It is not compulsory, but if you care about hardware, signal processing, or embedded work, EE16 and signals and systems fill in the physics-to-algorithm layer. Take them after systems basics.' }
     ]
@@ -431,10 +431,10 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '写课程报告需要学 LaTeX 吗？', a: '建议学。LaTeX 在公式、交叉引用和参考文献上远优于普通编辑器，计算机方向的论文与报告基本都用它，入门成本不高但长期收益明显。' }
     ],
     en: [
-      { q: 'Which developer tool should I learn first?', a: 'Git, then Vim. Git’s internal model is worth reading the first chapters of Pro Git for, while Vim rewards daily repetition. Starting either one half-understood causes avoidable damage.' },
+      { q: 'Which developer tool should be learned first?', a: 'Git, then Vim. Git’s internal model is worth reading the first chapters of Pro Git for, while Vim rewards daily repetition. Starting either one half-understood causes avoidable damage.' },
       { q: 'What is the difference between CMake and GNU Make?', a: 'Make is lower level: a Makefile describes dependencies and build commands. CMake generates platform-specific build files that then call Make or another build system. Learn Make first.' },
       { q: 'Is Docker worth the time?', a: 'Yes. Environment setup drains enthusiasm faster than anything else, and Docker packages an application with its dependencies so it runs identically elsewhere. The official docs plus practice are enough.' },
-      { q: 'Do I need LaTeX for course reports?', a: 'It is worth learning. LaTeX handles formulas, cross-references, and bibliographies far better than word processors, and computer science reports and papers almost all use it.' }
+      { q: 'Is LaTeX needed for course reports?', a: 'It is worth learning. LaTeX handles formulas, cross-references, and bibliographies far better than word processors, and computer science reports and papers almost all use it.' }
     ]
   },
   'mathematics-basics': {
