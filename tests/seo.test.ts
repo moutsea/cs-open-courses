@@ -1455,6 +1455,11 @@ checkReviewedCourseSections('computer-networks/CS168', [
     [/仅向 Gradescope 提交 <code>dv_router\.py<\/code>/]]
 ])
 
+checkReviewedCourseSections('database-systems/CS122', [
+  ['Week 7', [/<strong>Checkable output:<\/strong>.*the corresponding WAL record is durable before the dirty page is written back/],
+    [/<strong>可检查产出：<\/strong>.*脏页在其日志记录强制落盘之前不会被换出/]]
+])
+
 checkReviewedCourseSections('database-systems/15445', [
   ['Project 0', [/<strong>Check:<\/strong> Remove the <code>DISABLED_<\/code> prefix from the test names/],
     [/<strong>检查：<\/strong> 去掉测试名前的 <code>DISABLED_<\/code> 前缀/]]
