@@ -565,17 +565,17 @@ export const courseGuides: Record<string, CourseGuide> = {
     related: ['computer-networks/CS144', 'computer-networks/topdown_ustc', 'operating-systems/MIT6.S081', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'Computer Networking Top-Down: Kurose & Ross Guide',
-      description: 'Kurose and Ross offer free lectures, quizzes, and Wireshark labs for Computer Networking: A Top-Down Approach, with no coding projects.',
+      description: 'Kurose and Ross offer free lectures, quizzes, Wireshark labs, and public coding exercises for Computer Networking: A Top-Down Approach.',
       prerequisites: 'Basic computer systems knowledge is expected; no programming language is required because the companion site focuses on reading, online questions, and packet analysis.',
-      steps: ['Read each chapter and watch the matching online lectures with the knowledge checks open.', 'Complete the 9.0 Wireshark labs from Getting Started through HTTP, DNS, TCP, UDP, IP, NAT, DHCP, Ethernet/ARP, 802.11 WiFi, 5G, and TLS.', 'Predict header fields before opening each trace, then write a short packet-journey report.', 'Pair the companion site with Stanford CS144 when an implementation project is needed.'],
+      steps: ['Read each chapter and watch the matching online lectures with the knowledge checks open.', 'Complete the 9.0 Wireshark labs from Getting Started through HTTP, DNS, TCP, UDP, IP, NAT, DHCP, Ethernet/ARP, 802.11 WiFi, 5G, and TLS.', 'Predict header fields before opening each trace, then write a short packet-journey report.', 'Try a public coding exercise, or follow Stanford CS144 for a complete TCP/IP stack.'],
       pitfalls: 'The online lectures are still based on the 8th edition while the textbook is in its 9th edition, HTTP/3 and VPNs can hide traffic, and instructor solutions are not public.',
       version: 'The textbook is the 9th edition (Pearson, 2025); Wireshark labs are version 9.0, while lecture videos are being updated from the 8th edition.'
     },
     zh: {
       title: 'UMass 自顶向下计算机网络：教材与 Wireshark',
-      description: 'Kurose 与 Ross《自顶向下方法》配套站提供免费网课、章节测试与 Wireshark 抓包实验，没有编程项目。',
+      description: 'Kurose 与 Ross《自顶向下方法》配套站提供免费网课、章节测试、Wireshark 抓包实验和公开编程练习。',
       prerequisites: '需要一定计算机系统基础；课程不要求编程语言，配套站以阅读、在线练习与抓包分析为主。',
-      steps: ['阅读各章并对照知识点自测观看在线讲座。', '依次完成 9.0 版 Wireshark 实验：Getting Started、HTTP、DNS、TCP、UDP、IP、NAT、DHCP、Ethernet/ARP、802.11 WiFi、5G 与 TLS。', '打开抓包前先预测首部字段，完成后写一份简短的数据包旅程报告。', '需要实现项目时搭配斯坦福 CS144。'],
+      steps: ['阅读各章并对照知识点自测观看在线讲座。', '依次完成 9.0 版 Wireshark 实验：Getting Started、HTTP、DNS、TCP、UDP、IP、NAT、DHCP、Ethernet/ARP、802.11 WiFi、5G 与 TLS。', '打开抓包前先预测首部字段，完成后写一份简短的数据包旅程报告。', '从公开编程练习中选择一项，或通过斯坦福 CS144 实现完整 TCP/IP 协议栈。'],
       pitfalls: '在线讲座仍基于第 8 版而教材已是第 9 版，HTTP/3 与 VPN 可能隐藏流量，官方答案不公开。',
       version: '教材为第 9 版（Pearson，2025）；Wireshark 实验为 9.0 版，讲座视频正在从第 8 版更新。'
     }

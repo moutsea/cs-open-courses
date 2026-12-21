@@ -16,7 +16,7 @@ Checked on 2026-12-21. This is the authors' companion website for the textbook *
 
 The online video lectures are still based on the 8th edition and are being updated to the 9th edition; chapters 1–7 have lecture links (a few sections in chapters 5 and 6 are still missing, and chapters 7 onward are marked as forthcoming), while chapter 8 on network security has no linked lecture yet. The knowledge checks and interactive problems pair with the videos. Wireshark labs in version 9.0 are freely downloadable as PDF and Word files, with a trace archive (`wireshark-traces-9e.zip`). Their topics are Getting Started, HTTP, DNS, TCP, UDP, IP, NAT, DHCP, Ethernet and ARP, 802.11 WiFi (Basic and WiFi Radio), 5G (Radio, and Finding and Joining), and TLS; the 9.0 labs are substantially the same as the 8.1 labs and use newer trace files. Instructor solutions are distributed by the publisher only, not on the public site.
 
-The course requires basic computer systems knowledge and specifies no programming language. There are no graded programming projects or deadlines on the companion site; it is best used for protocol intuition and packet analysis, optionally paired with Stanford's [CS144](./CS144.en.md) for a from-scratch implementation course. The 9th-edition site explicitly notes that the textbook can be accessed as an online book, a hardcopy rental, or a purchased hardcopy.
+The course requires basic computer systems knowledge and specifies no programming language. The companion site's public programming exercises have no centralized grading or deadlines. The site supports protocol intuition and packet analysis, optionally paired with Stanford's [CS144](./CS144.en.md) for a from-scratch implementation course. The 9th-edition site explicitly notes that the textbook can be accessed as an online book, a hardcopy rental, or a purchased hardcopy.
 
 ## Study Plan
 
@@ -70,7 +70,7 @@ The course requires basic computer systems knowledge and specifies no programmin
 
 ## Projects and Practice
 
-The companion site has no official graded programming assignments or course project. The Wireshark labs are the closest activity to coursework, and the author-provided materials are free for self-study; solutions exist only for instructors through the publisher. The practice below is self-designed and not part of an official syllabus or grade.
+The [Programming Assignments](https://gaia.cs.umass.edu/kurose_ross/programming.php) page offers exercises including Webserver, UDP Pinger, reliable data transfer (RDT), and Distance Vector. The programming exercises and Wireshark labs are public, with solutions available to instructors. The practice below is self-designed and not part of an official syllabus or grade.
 
 ### Official Wireshark labs (9.0 edition)
 
@@ -81,16 +81,16 @@ The companion site has no official graded programming assignments or course proj
 ### Self-designed practice (not official assignments)
 
 - **Packet-journey report:** Capture one full page load from a browser, identify the DNS, TCP, TLS, and HTTP steps, and write a one-page trace of the messages and delays. Check the result against Chapters 1–3 and the Wireshark TLS lab; a common pitfall is attributing connection setup delay to server processing without checking timestamps.
-- **Protocol comparison notes:** Use the interactive problems and knowledge checks to compare TCP and UDP behavior on the same trace. Because this companion site has no implementation projects, pair this theory track with [CS144](./CS144.en.md) if a coding deliverable is needed.
+- **Protocol comparison notes:** Use the interactive problems and knowledge checks to compare TCP and UDP behavior on the same trace. For a sequence of labs that builds a complete protocol stack, pair this track with [CS144](./CS144.en.md).
 
 ## Course Resources
 
 - Course Website: <https://gaia.cs.umass.edu/kurose_ross/index.php>
 - Recordings: <https://gaia.cs.umass.edu/kurose_ross/lectures.php>
 - Textbooks: *Computer Networking: A Top-Down Approach*, 9th edition (Pearson, 2025); the online lectures were recorded for the 8th edition and are being updated
-- Assignments: <https://gaia.cs.umass.edu/kurose_ross/wireshark.php>
+- Assignments: [Wireshark labs](https://gaia.cs.umass.edu/kurose_ross/wireshark.php) and [public programming exercises](https://gaia.cs.umass.edu/kurose_ross/programming.php)
 - Other materials: [knowledge checks](https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/), [interactive end-of-chapter problems](https://gaia.cs.umass.edu/kurose_ross/interactive/), [interactive animations](https://gaia.cs.umass.edu/kurose_ross/animations.php), [PowerPoint slides](https://gaia.cs.umass.edu/kurose_ross/ppt.php)
-- Compared with Stanford's [CS144](./CS144.en.md), this companion site has no hardcore programming assignments, so it covers the principles and protocol-analysis side of networking while CS144 supplies the C++ implementation track.
+- Use the companion site for protocol analysis and standalone coding exercises. Stanford [CS144](./CS144.en.md) provides a sequence of C++ labs for building a complete stack.
 
 ## Personal Resources
 

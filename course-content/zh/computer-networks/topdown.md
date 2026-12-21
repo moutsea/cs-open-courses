@@ -16,7 +16,7 @@ Kurose 与 Ross 的《计算机网络：自顶向下方法》配套站，提供�
 
 在线视频仍基于第 8 版，正在更新到第 9 版：第 1–7 章有讲座链接（第 5、6 章仍缺少数小节，第 7 章之后标注为后续补充），第 8 章网络安全暂时没有对应讲座。知识点自测和交互练习可与视频配套使用。Wireshark 9.0 版实验可免费下载 PDF 与 Word 文档，并附 `wireshark-traces-9e.zip` 抓包文件；主题包括 Getting Started、HTTP、DNS、TCP、UDP、IP、NAT、DHCP、Ethernet 与 ARP、802.11 WiFi（Basic 与 WiFi Radio）、5G（Radio，以及 Finding and Joining）与 TLS。9.0 版与 8.1 版内容基本相同，但使用更新的抓包文件。实验答案仅通过出版社向授课教师提供，公开页面没有答案。
 
-课程要求具备基础计算机系统知识，不指定编程语言。配套站没有计分的编程项目或截止日期，适合建立协议直觉与抓包分析能力；若需要从零实现协议栈，可搭配斯坦福 [CS144](./CS144.md)。9 版站点说明教材可通过在线书、纸质书租赁或购买纸质书获取。
+课程要求具备基础计算机系统知识，不指定编程语言。配套站提供公开编程练习，没有统一评分或截止日期，适合建立协议直觉与抓包分析能力；若需要从零实现协议栈，可搭配斯坦福 [CS144](./CS144.md)。9 版站点说明教材可通过在线书、纸质书租赁或购买纸质书获取。
 
 ## 每周自学计划
 
@@ -70,7 +70,7 @@ Kurose 与 Ross 的《计算机网络：自顶向下方法》配套站，提供�
 
 ## 项目与练习
 
-配套站没有官方计分的编程作业或课程项目。最接近课程作业的是 Wireshark 实验；作者提供的公开材料可供自学使用，答案仅通过出版社向授课教师提供。下面的自拟练习不属于官方大纲或评分。
+配套站的[编程作业](https://gaia.cs.umass.edu/kurose_ross/programming.php)包括 Webserver、UDP Pinger、可靠数据传输（RDT）和距离向量路由（Distance Vector）。编程作业和 Wireshark 实验均可自学，答案仅供教师使用。下面的自拟练习不属于官方大纲或评分。
 
 ### 官方 Wireshark 实验（9.0 版）
 
@@ -81,16 +81,16 @@ Kurose 与 Ross 的《计算机网络：自顶向下方法》配套站，提供�
 ### 自拟练习（非官方作业）
 
 - **数据包旅程报告：** 抓取一次完整的浏览器页面加载，识别 DNS、TCP、TLS 与 HTTP 各步骤，写一页消息与时延记录。对照第 1–3 章和 Wireshark TLS 实验检查结果；常见误区是没看时间戳就把连接建立时延归因于服务器处理。
-- **协议对比笔记：** 用交互练习与知识点自测在同一份抓包上比较 TCP 与 UDP 行为。该配套站没有实现项目，如需编程交付物可搭配 [CS144](./CS144.md)。
+- **协议对比笔记：** 用交互练习与知识点自测在同一份抓包上比较 TCP 与 UDP 行为。若想完成连贯的协议栈实现，可搭配 [CS144](./CS144.md)。
 
 ## 课程资源
 
 - 课程网站：<https://gaia.cs.umass.edu/kurose_ross/index.php>
 - 课程视频：<https://gaia.cs.umass.edu/kurose_ross/lectures.php>
 - 课程教材：《Computer Networking: A Top-Down Approach》第 9 版（Pearson，2025）；在线讲座基于第 8 版录制，正在更新到第 9 版
-- 课程作业：<https://gaia.cs.umass.edu/kurose_ross/wireshark.php>
+- 课程作业：[Wireshark 实验](https://gaia.cs.umass.edu/kurose_ross/wireshark.php)与[公开编程练习](https://gaia.cs.umass.edu/kurose_ross/programming.php)
 - 其他材料：[知识点自测](https://gaia.cs.umass.edu/kurose_ross/knowledgechecks/)、[交互式章末练习](https://gaia.cs.umass.edu/kurose_ross/interactive/)、[交互动画](https://gaia.cs.umass.edu/kurose_ross/animations.php)、[PowerPoint 课件](https://gaia.cs.umass.edu/kurose_ross/ppt.php)
-- 与斯坦福 [CS144](./CS144.md) 相比，本配套站没有硬核编程作业，适合先建立网络原理与协议分析能力，再由 CS144 补上 C++ 协议栈实现。
+- 配套站可用来练习协议分析和单项实现，斯坦福 [CS144](./CS144.md) 提供连贯的 C++ 协议栈实验。
 
 ## 资源汇总
 

@@ -1038,6 +1038,24 @@ for (const locale of ['en', 'zh'] as const) {
       : /Checkpoint 4 没有起始分支和测试目标[^\n]*Checkpoint 7 运行全量测试/)
     assert.doesNotMatch(course.content, /check[04]-startercode|\x60check[47]\x60/)
   })
+
+  test('second review: ' + locale + '/topdown lists the public programming exercises', async () => {
+    const { course } = await loadCourse(locale, 'computer-networks/topdown')
+    assert.match(course.content, /programming\.php[^\n]*Webserver[^\n]*UDP Pinger[^\n]*RDT[^\n]*Distance Vector/)
+    assert.match(course.content, locale === 'en' ? /no centralized grading/ : /没有统一评分/)
+    assert.doesNotMatch(course.content, /no implementation projects|no hardcore programming assignments|没有实现项目|没有硬核编程作业/)
+  })
+
+  test('second review: ' + locale + '/topdown describes public coding exercises across metadata', async () => {
+    const path = 'computer-networks/topdown'
+    const { course, facts } = await loadCourse(locale, path)
+    const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+    for (const description of [metadata.description, metadata.openGraph?.description, metadata.twitter?.description, courseSchema(course, locale, facts).description]) {
+      assert.ok(description)
+      assert.match(description, locale === 'en' ? /public coding exercises/ : /公开编程练习/)
+      assert.doesNotMatch(description, /no coding projects|没有编程项目/)
+    }
+  })
 }
 
 test('second review: en/CS144 separates successive RTTs from the autocorrelation lags', async () => {
