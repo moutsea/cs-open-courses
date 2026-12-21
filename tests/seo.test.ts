@@ -693,6 +693,18 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS143 Spring 2026 submissions use myth and the correct PA commands (${locale})`, async () => {
+    const coursePath = 'compilers/CS143'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const submission = html.split('\n').find(line => line.includes('<code>myth</code>')) || ''
+    assert.match(submission, /PA1–PA4[^.。]*<code>make submit<\/code>/)
+    assert.match(submission, /PA5[^.。]*<code>\/afs\/ir\/class\/cs143\/bin\/pa_submit PA5<\/code>/)
+    assert.doesNotMatch(html, /\brice\b/i)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

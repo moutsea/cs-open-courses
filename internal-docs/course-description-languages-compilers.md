@@ -76,3 +76,7 @@
 - 外部链接核对：本卡 20 个文件内 64 个去重 URL 全部返回 HTTP 200。页面源 Markdown 对第一人称（英文/中文）、“I took the version”、微信号/公众号/加微信/`liangtangjhz` 扫描均零命中；渲染后的中文 article 仍会出现 R 卡共享注入的 `liangtangjhz` 推广（已单列，不计入正文源文件）。
 - 内部文档隔离：`public/`、`course-content/`、`.next/server/`、`.next/static/` 未检出 `course-description-languages-compilers` 文件名或本文档标识；文档仅位于根目录 `internal-docs/`。
 - 差异检查：`git diff --check` 通过。
+
+## 第四轮复审事实核对
+
+- CS143 的 PA1–PA4 讲义规定在 myth 的作业目录执行 `make submit`。PA5 讲义给出 `/afs/ir/class/cs143/bin/pa_submit PA5`。双语正文保留公开学习者的本地验证建议。
