@@ -42,7 +42,8 @@ Fall 2026 includes three official projects developed for the course. Their publi
 ### Project A2: Predicting Housing Prices in Cook County
 
 - **Steps and output:** Specify and fit a linear model for housing prices, analyse residuals and error, and propose model improvements. Output: fitted model, error analysis, plots, and written discussion.
-- **Check:** Run public tests, compare training and held-out error, verify design-matrix dimensions, and check that conclusions follow from the reported metrics rather than selected examples.
+- **Check:** For self-study, run public tests locally, compare training error with k-fold cross-validation RMSE on labeled data, and verify the design-matrix dimensions. The official test-set RMSE is available only through Pensive.
+- **Separate submission:** Upload the `q5f` test predictions CSV to **Project A2 Test Set Predictions** on Pensive.
 - **Pitfalls:** Data leakage from target-derived features, overfitting via excessive polynomial terms without validation, using the test set for decisions, and failing to export/save the notebook before submitting to the autograder.
 
 ### Project B: Spam/Ham Classification

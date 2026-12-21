@@ -302,6 +302,12 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(workflow, locale === 'zh' ? /Pensive 自动提交的书面答案 PDF/ : /Pensive also submitted the written-answer PDF/)
     assert.match(project, /`q1bii`[^\n]*`q1cii`[^\n]*PDF[^\n]*Project A1 Plot Sketch/)
   })
+  test(`Data 100 A2 sends the q5f CSV to Pensive for test RMSE (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-science/Data100')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project A2[:：]/.test(section)) ?? ''
+    assert.match(project, /`q5f`[^\n]*CSV[^\n]*Project A2 Test Set Predictions/)
+    assert.match(project, locale === 'zh' ? /本地[^\n]*交叉验证[^\n]*测试集 RMSE 只能[^\n]*Pensive/ : /locally[^\n]*cross-validation[^\n]*test-set RMSE is available only through Pensive/)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
