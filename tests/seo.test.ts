@@ -737,6 +737,20 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`SJTU compiler lab late submissions retain a percentage of the original score (${locale})`, async () => {
+    const coursePath = 'compilers/SJTU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const submission = html.split('\n').find(line => /Submission and delivery|提交与答辩/.test(line)) || ''
+    assert.match(submission, locale === 'zh'
+      ? /迟交三天内按 90%、一周内按 80%、超过一周按 70% 计分/
+      : /Late submissions retain 90% of the original lab score within three days, 80% after three days and up to one week, and 70% after one week/)
+    if (locale === 'en') assert.match(submission, /score of 55 becomes 44 if submitted four days late/)
+    assert.doesNotMatch(submission, /late penalties of/i)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
