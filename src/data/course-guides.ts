@@ -367,7 +367,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: '官方先修要求相当于 CS106A/B 的 Python/NumPy 编程、CS109/MATH151 的概率论，以及 MATH51/CS205L 的多元微积分和线性代数；课程推导节奏较快。',
       steps: ['先读公开主讲义中的监督学习部分，把每个更新公式在纸上推完再写代码。', '用 NumPy 实现线性/逻辑回归、高斯判别分析、一个小型核模型与 MLP，并为每个梯度做数值检查。', '继续学习泛化、正则化、EM、PCA 与 ICA，再阅读扩散模型、基础模型和大语言模型章节，写下每章的假设清单。', '最后学习强化学习并完成可复现的自拟项目；当前作业不公开，推导与实验需要自行核对。'],
       pitfalls: '作业与当前课程文档仅对斯坦福成员开放，只看视频而不推导、不写代码，数学内容很难真正掌握。请把同一学期的讲义与视频配套使用，也不要把自拟练习当成官方作业。',
-      version: '2026-12-21 核对：2026 年夏季页面列出 Jehangir Amjad 与 Anand Avati，2026 年春季归档页列出滕宇与 Chris Ré。公开主讲义（Tengyu Ma、Andrew Ng，2026-08-23 更新）与 2022 年春季 YouTube 视频可访问；Canvas、Ed 与 Google Docs 链接需要斯坦福登录。'
+      version: '2026-12-21 核对：2026 年夏季页面列出 Jehangir Amjad 与 Anand Avati，2026 年春季归档页列出马腾宇与 Chris Ré。公开主讲义（Tengyu Ma、Andrew Ng，2026-08-23 更新）与 2022 年春季 YouTube 视频可访问；Canvas、Ed 与 Google Docs 链接需要斯坦福登录。'
     }
   },
   'advanced-machine-learning/roadmap': {

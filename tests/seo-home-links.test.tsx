@@ -175,6 +175,19 @@ test('rewritten machine learning, AI and data science pages expose matching meta
   }
 })
 
+for (const { path, selector } of [
+  { path: 'machine-learning/CS229', selector: 'article' },
+  { path: 'machine-learning/CS229', selector: 'section[aria-labelledby="study-guide-title"]' },
+  { path: 'advanced-machine-learning/CS229M', selector: 'article' }
+]) {
+  test(`Chinese ${path} renders Tengyu Ma's correct name in ${selector}`, async () => {
+    const document = renderPage('zh', await CoursePage({ params: Promise.resolve({ locale: 'zh', path: path.split('/') }) }))
+    const content = document.querySelector(selector)?.textContent ?? ''
+    assert.match(content, selector === 'article' ? /马腾宇（Tengyu Ma）/ : /马腾宇与 Chris Ré/)
+    assert.doesNotMatch(content, /滕宇/)
+  })
+}
+
 test('core course pages use guide titles in metadata, WebPage data and related links without changing English or CS61C', async () => {
   for (const guide of coreGuides) {
     const coursePath = guide.segments.join('/')
