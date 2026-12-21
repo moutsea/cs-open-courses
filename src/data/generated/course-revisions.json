@@ -472,8 +472,8 @@
     "lastModified": "2026-12-21T08:49:43.000Z"
   },
   "en/programming-introduction/cpp/CS106B_CS106X.md": {
-    "hash": "5e529b1af2da2689248be22d21ca8e3effc6871c57ff5c1d8f3f6e3ce25889c3",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "0b073b0300db558ea5deb2f8a7718700e28cc3a392d2534a43e39b211b531254",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "en/programming-introduction/cpp/CS106L.md": {
     "hash": "adb9be8a0485a843014deeb344e4d67d632057521d06c55944a044e2ebc506e7",
@@ -492,12 +492,12 @@
     "lastModified": "2026-12-21T09:29:46.000Z"
   },
   "en/programming-introduction/java/MIT 6.092.md": {
-    "hash": "7439c41f550d9d71fd8a955d1bd6007b08f1d5af15151f95ff5ebc7b09bfb698",
-    "lastModified": "2026-12-21T09:29:46.000Z"
+    "hash": "3e6f2fe0cf9b22682a1ba8b99f77bba83fe4c421e7a297723b9f256a4f430664",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "en/programming-introduction/python/CS50P.md": {
-    "hash": "1b0dbadaf2316c3c89395d2ea1f397f33806bda51da8d0f3dc345cbc89942ea6",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "a1db938396da4aba97d8ff22283ad6a6bd4a539efa5979c9ea3048554e814dfa",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "en/programming-introduction/python/CS61A.md": {
     "hash": "bd3f23bee6e54578d1ca55d44023f28cf235e9c323c8fc596ebb137345df18af",
@@ -1064,8 +1064,8 @@
     "lastModified": "2026-12-21T08:49:43.000Z"
   },
   "zh/programming-introduction/cpp/CS106B_CS106X.md": {
-    "hash": "6dab917bed78ddac4fc8003265329d3fb61d10f77f66c9abe8ae6777a52b99f5",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "d07115f6f6e76040bb57d8e3c770e304822d12d5db74be98d46925d0314ba15f",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "zh/programming-introduction/cpp/CS106L.md": {
     "hash": "83b88eb649166a41001938a1726fbe55e0cb40330ac792ea4fc28dcc34f60fa1",
@@ -1084,12 +1084,12 @@
     "lastModified": "2026-12-21T09:29:46.000Z"
   },
   "zh/programming-introduction/java/MIT 6.092.md": {
-    "hash": "6e0af9382c12fd79a7db525b35de32bd066f2248cdd2f0eb36205b6fb8c12fdf",
-    "lastModified": "2026-12-21T09:29:46.000Z"
+    "hash": "c1cf7fdf50445f1f60153032f5d8ece0cacaa084a8f31db7743da13914dc6328",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "zh/programming-introduction/python/CS50P.md": {
-    "hash": "76f24017c585fec8ad23eac20f8335dc4c14c816eb016b2ce84dece48d2f913a",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "af0ddeb0797cb25329f244615b6b570c58ba95d9da588ed52f05822d88d4b99a",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "zh/programming-introduction/python/CS61A.md": {
     "hash": "f2a55c55b0082e372c31e55f57913102c1552a551c2de3ce678b5add41fd6a32",

@@ -148,6 +148,23 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据与相关回归，包含首轮修复及合入主线时保留的 C02 测试。
 
+## 第三轮评审返工与复验（2026-12-21）
+
+本轮以评审提交 `23a1095` 为参照，主线仍为已合入的 `c795bff`。错误来自双语课程 Markdown，随正文进入课程详情页和静态 HTML。保留前两轮修复，沿用课程页面渲染测试验证本轮四个问题。
+
+| 提交 | 双语修正与官方依据 | 回归 |
+| --- | --- | --- |
+| `cd63903` | 按 Stanford CS106B 2026 秋季 Assignment 6 的分项和提交清单，补齐 The Labyrinth、Doubly Linked List Warmup、Particle System 和五个提交文件，同步第 6 周。 | 2 条由失败转为通过 |
+| `3e877cb` | 按 Harvard CS50P Coke Machine 的测试示例修正第 2 周。首次输入 30 后仍显示 `Amount Due: 50` 并继续收币，有效金额至少 50 美分时结束并显示找零。 | 2 条由失败转为通过 |
+| `6eecf0c` | 按 MIT OCW Assignment 6 PDF 第 1–2 页补齐非矩形 `Sprite` 和单个 `ArrayList<Mover>`，同步第 6 周验收。两个 `Bouncer` 反弹，两个 `StraightMover` 直行移出窗口。 | 2 条由失败转为通过 |
+| `99fb195` | 按 MIT OCW Assignment 3 PDF 名单及 `Marathon.java` 骨架，将跑者人数改为 16。 | 2 条由失败转为通过 |
+
+按正文提交重跑 `npm run data:generate`。仅 CS106B/X、CS50P 和 MIT 6.092 的六份双语修订记录更新，哈希和时间与正文及其最新 Git 提交一致。148 条搜索记录和路由文件与评审基线逐字节一致。
+
+串行通过 `npm run test:seo`（292/292，含八条新回归）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 静态页）和 `npx --no-install tsc --noEmit`。34 个课程静态页逐页核对 H1、canonical、en/zh/x-default 互链、SEO 与结构化数据，CS61A → CS61B 的两条内链均保留。MIT 6.092 的 WebPage 标题保留已登记的 `%20`，解码后与 SEO 标题一致。
+
+复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据及全部相关回归，包含前两轮修复及合入主线时保留的 C02 测试。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
