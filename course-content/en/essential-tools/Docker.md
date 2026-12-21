@@ -17,7 +17,7 @@ Learners who want to understand container internals can study [rubber-docker](ht
 Practical checkpoints and pitfalls:
 
 - Confirm that the Docker client and daemon work, then pull and run a small image before building a custom `Dockerfile`.
-- Build an image from a `Dockerfile`, run it, and check that files written inside the container disappear after the container is removed unless a named volume or bind mount is used.
+- Build an image from a `Dockerfile`, run it, and check that files in the container's writable layer disappear when the container is removed. Plain `docker rm` keeps anonymous volumes by default, including those created from an image's `VOLUME` declaration. For persistent data, use a named volume or bind mount.
 - Distinguish images (read-only templates) from containers (running instances). On Windows and macOS, also check file-sharing permissions when mounting host directories and confirm the container image architecture matches the host.
 
 *Resource check: 2026-12-21*

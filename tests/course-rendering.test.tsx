@@ -150,6 +150,25 @@ test('final course rendering preserves anchors on removed titles and sanitizes t
   assert.equal(elements(article, 'h2')[0].properties.id, 'user-content-resources')
 })
 
+test('both Docker articles distinguish the writable layer from anonymous volumes', async t => {
+  const coursePath = 'essential-tools/Docker'
+  for (const [locale, layer, volume, durable] of [
+    ['zh', /删除容器.*可写层.*消失/, /docker rm.*默认保留.*匿名卷/, /持久化.*具名卷或绑定挂载/],
+    ['en', /files in the container.s writable layer disappear.*container is removed/, /docker rm.*keeps anonymous volumes by default/, /persistent data.*named volume or bind mount/],
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const checkpoint = elements(document, 'li').map(textContent).find(item =>
+        locale === 'zh' ? item.includes('具名卷') : item.includes('named volume'))
+      assert.ok(checkpoint)
+      assert.match(checkpoint, layer)
+      assert.match(checkpoint, volume)
+      assert.match(checkpoint, durable)
+    })
+  }
+})
+
 test('both Scoop tutorials retain all commands, headings and syntax highlighting after sanitization', async () => {
   for (const locale of ['en', 'zh']) {
     const markdown = await readFile(`course-content/${locale}/essential-tools/Scoop.md`, 'utf8')

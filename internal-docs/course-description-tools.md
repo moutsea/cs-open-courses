@@ -90,6 +90,10 @@
 - 静态 HTML 核对 28/28，覆盖可见正文、核对日期、H1、canonical、语言互链及结构化数据。本地 HTTP 核对 Scoop、workflow、tools 双语页面，6/6 返回 200 并通过正文断言。
 - 本轮差异通过 `git diff --check`。全卡检查按原样接受英文 CMake 页在二次评审前已有的 CRLF 行尾，文件未改动。
 
+### 第三轮返工复核（2026-12-21）
+
+- Docker 双语检查点将删除范围明确为容器可写层，并说明普通 `docker rm` 默认保留匿名卷。核对 [Docker 卷文档](https://docs.docker.com/engine/storage/volumes/#named-and-anonymous-volumes)与 [Postgres 16 镜像定义](https://github.com/docker-library/postgres/blob/master/16/bookworm/Dockerfile#L195)。用本机已有的 `postgres:16-alpine` 隔离验证，在其声明的数据卷和容器可写层中各写一个标记。普通 `docker rm` 后重新挂载原匿名卷，卷内标记仍在，新容器中没有可写层标记。测试资源已清理。正文渲染断言修前两种语言均失败，修后均通过。
+
 ### 复扫残留（归其他卡/共享组件，本卡未改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。
