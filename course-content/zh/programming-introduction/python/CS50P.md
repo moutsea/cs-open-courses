@@ -71,8 +71,8 @@
 
 ### Problem Set 8：面向对象编程（官方）
 
-- **步骤与产出：** 完成 Seasons of Love、Cookie Jar 与 CS50 Shirtificate，按说明定义带属性、方法、校验与继承的类。
-- **检查方法：** 运行 `pytest test_jar.py`，核对只读属性 `capacity` 和 `size`、非法容量及存取边界。
+- **步骤与产出：** 完成 Seasons of Love 和 Cookie Jar。CS50 Shirtificate 用 `fpdf2` 生成 `shirtificate.pdf`，继承 `FPDF` 可选。
+- **检查方法：** 运行 `pytest test_jar.py`，核对只读属性 `capacity` 和 `size`、非法容量及存取边界。打开 `shirtificate.pdf`，检查标题、衬衫图和姓名的位置。
 - **易错点：** 使用可变默认参数、漏查容量或取出数量，以及修改类属性而非实例属性。
 
 ### Final Project（官方）
@@ -128,8 +128,8 @@
 
 ### 第 8 周：面向对象编程
 - **主题：** 类、对象、方法、属性、继承与封装。
-- **练习：** 完成 Problem Set 8（Seasons of Love、Cookie Jar、CS50 Shirtificate）。
-- **可检查产出：** 运行 `pytest test_jar.py` 检查只读属性 `capacity` 和 `size` 及存取边界。
+- **练习：** 完成 Problem Set 8（Seasons of Love、Cookie Jar、CS50 Shirtificate）。Shirtificate 继承 `FPDF` 可选。
+- **可检查产出：** 运行 `pytest test_jar.py` 检查只读属性 `capacity` 和 `size` 及存取边界。打开 `shirtificate.pdf` 检查个性化排版。
 
 ### 第 9 周：其他内容
 - **主题：** 集合、全局变量、常量、类型提示、`argparse` 及其他 Python 特性。
