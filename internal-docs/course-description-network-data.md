@@ -164,6 +164,20 @@ Generated SEO routes and 296 course revisions
 - 在本地生产预览复核原卡 22 个课程页、6 个分类页、2 个课程 API 和 22 个搜索结果。检查课程页 H1、SEO 元数据、语言互链、JSON-LD、核对日期和八周计划，对可见正文应用 36 条双语段落断言并复查前两轮的其他条目。`/api/docs` 返回 404。Chrome 在 375px 视口核对了全部 28 个课程和分类页，未发现文档级横向溢出。
 - 独立运行 `npm run data:generate` 与构建内重新生成的三个文件字节一致，共 148 条搜索索引和 296 条课程版本记录。本轮仅更新六份修订正文的版本哈希和提交时间，搜索索引与目录路由保持一致。
 
+## 第四轮评审返工
+
+2026-12-21 核对。三项均来自课程源 Markdown，经 `loadCourse` 读取和 `markdownToHTML` 渲染。在 `ea16f54` 的正文上运行新增断言，复现 5 项失败。中文 WAL 段落原已正确，作为第 6 项对照用例通过。
+
+| 课程与提交 | 来源及修正 | 回归 |
+| --- | --- | --- |
+| CS122 WAL · `e1b6afd` | 按 [Caltech CS122 Assignment 7（作业归档目录）](https://web.archive.org/web/20250320073904/https://courses.cms.caltech.edu/cs122/assignments/) 的 WAL 规则，英文第 7 周要求对应 WAL 记录先持久化，再写回脏页。 | 英文从失败转为通过，中文持续通过 |
+| CS168 traceroute · `7a776a3` | [Fall 2026 Project 1A](https://fa26.cs168.io/proj1/proj1a/) 的起始包在 `util.py:105` 定义 `sendto`。`traceroute.py:110–113` 只打印空结果并返回空列表。双语第 1 周使用 `sendsock.sendto` 与 `recvsock.recv_select`，并明确先实现探测再运行命令验证回包。 | 双语各 1 项从失败转为通过 |
+| CS122 课程侧重 · `04548c2` | Caltech CS122 Assignment 3–4 分别练习计划代价估计与连接顺序优化。[CMU 15-445 Spring 2026 Project 3 归档](https://web.archive.org/web/20261201/https://15445.courses.cs.cmu.edu/spring2026/project3/) 已包含 SQL 执行和优化器规则。两版概述均改为说明 CS122 的侧重。 | 双语各 1 项从失败转为通过 |
+
+- 串行运行 `npm run test:seo` 387/387、`npm run test:ui` 30/30、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`，构建生成 445 页。
+- 本地生产预览复核整卡 22 个双语课程页、6 个分类页、2 个课程 API 与 22 个搜索结果。复核页面元数据、语言互链、JSON-LD、八周计划、42 条正文段落断言和前轮的其他修订。`/api/docs` 返回 404。Chrome 在 375px 下检查 28 个课程和分类页，均无文档级横向溢出。
+- 独立生成与构建内重建的三个派生文件字节一致。296 条课程版本记录中仅四份修订正文的哈希与提交时间更新，148 条搜索索引与目录路由保持一致。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
