@@ -1452,7 +1452,11 @@ checkReviewedCourseSections('computer-networks/CS144', [
 
 checkReviewedCourseSections('computer-networks/CS168', [
   ['Project 2', [/submit only <code>dv_router\.py<\/code> to Gradescope/i],
-    [/仅向 Gradescope 提交 <code>dv_router\.py<\/code>/]]
+    [/仅向 Gradescope 提交 <code>dv_router\.py<\/code>/]],
+  ['Week 1', [/<code>sendsock\.sendto<\/code>.*<code>recvsock\.recv_select<\/code>/,
+    /Implement probes with increasing TTLs.*then run <code>sudo python3 traceroute\.py cmu\.edu<\/code> to check the replies/],
+    [/<code>sendsock\.sendto<\/code>.*<code>recvsock\.recv_select<\/code>/,
+      /先实现 TTL 递增的探测逻辑，再运行 <code>sudo python3 traceroute\.py cmu\.edu<\/code> 验证回包/], [/send_packet/]]
 ])
 
 checkReviewedCourseSections('database-systems/CS122', [
