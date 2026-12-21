@@ -60,7 +60,7 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 
 - **Topic:** Symmetric and asymmetric cryptography, hashing, digital signatures, GnuPG key management, file permissions, and safe secret handling.
 - **Practice:** Complete Lab 7 using GnuPG to encrypt, decrypt, sign, and verify a file; inspect file modes for exposed secrets.
-- **Checkable output:** Ciphertext and decrypted plaintext that match, a verified signature, and a note identifying which file permissions should be tightened.
+- **Checkable output:** The decrypted output matches the original file. Separately, the signature verifies, and a note identifies which file permissions should be tightened.
 
 ### Week 8: Version control and backups
 

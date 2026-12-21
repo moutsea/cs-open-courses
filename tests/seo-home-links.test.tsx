@@ -432,3 +432,15 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('DeCal rework Lab 7 compares original and decrypted files and verifies the signature (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 7|第 7 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+    assert.match(output, locale === 'zh' ? /原始文件与解密输出一致/ : /decrypted output matches the original file/)
+    assert.match(output, locale === 'zh' ? /签名验证成功/ : /signature verifies/)
+    assert.doesNotMatch(output, /ciphertext|密文/i)
+  })
+}
