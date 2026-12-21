@@ -961,3 +961,22 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R9 CS50x includes the required Finance personal touch (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] }) }))
+    const assignment = courseSection(document, /^Problem Set 9/)
+    const week = courseSection(document, /^(Week 9\b|第 9 周)/)
+    const chinese = locale === 'zh'
+    assert.match(assignment.firstElementChild?.textContent ?? '', chinese
+      ? /至少一项个性化功能.*修改密码.*增加.*余额.*持仓.*同等规模/
+      : /at least one personal touch.*chang(e|ing).*password.*add(ing)?.*cash.*portfolio.*comparable scope/i)
+    const check = assignment.children[1]?.textContent ?? ''
+    assert.match(check, chinese ? /手动验证.*个性化功能/ : /manually.*personal touch/i)
+    assert.match(check, /check50/)
+    assert.match(week.children[1]?.textContent ?? '', chinese ? /Finance 个性化功能/ : /Finance personal touch/i)
+    assert.match(week.lastElementChild?.textContent ?? '', chinese
+      ? /Finance.*至少一项.*手动验证.*个性化功能/
+      : /Finance.*at least one.*manually verified.*personal touch/i)
+  })
+}
