@@ -369,6 +369,15 @@ test('CMU 11-711 identifies the Fall 2025 edition in both languages', async t =>
   }
 })
 
+test('CMU 10-623 and 10-723 assign 30% to all six homework assignments together', async () => {
+  const document = await renderCoursePage('en', ['deep-generative-models', 'CMU10423'])
+  const article = elements(document, 'article')[0]
+  const grading = elements(article, 'p').map(textContent).find(p => p.startsWith('Grading for 10-423'))
+  assert.ok(grading)
+  assert.match(grading, /10-623 and 10-723[^.]*six homework assignments, including Homework 623,[^.]*together account for 30% of the course grade/)
+  assert.doesNotMatch(grading, /Homework 623, worth 30%/)
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {
