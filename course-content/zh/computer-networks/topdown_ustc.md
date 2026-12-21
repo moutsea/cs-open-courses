@@ -28,8 +28,8 @@ B 站简介说明：上课用的小版 PDF 通过夸克网盘分享 2020 年与 
 ### 第 2 周：应用层
 
 - **主题：** HTTP、FTP、电子邮件、DNS、P2P 文件分发与 CDN 基础。
-- **练习：** 阅读第 2 章并观看对应讲次，然后用浏览器开发者工具或 `curl -v` 与 `tcpdump`/Wireshark 跟踪一次 HTTP 页面加载和一次 DNS 解析。
-- **可检查产出：** 标注过的 HTTP 请求/响应首部，以及显示迭代查询与递归查询的 DNS 解析记录（自拟抓包练习，非官方实验）。
+- **练习：** 阅读第 2 章并观看对应讲次。用浏览器开发者工具或 `curl -v` 查看一次 HTTP 请求，再用 `tcpdump` 或 Wireshark 单独抓取 `nslookup` 向本地 DNS 解析器发出的明文 DNS 查询。
+- **可检查产出：** 标注 HTTP 请求和响应的首部，再标注客户端 DNS 查询及解析器的响应，注明查询名、记录类型和应答内容。抓包范围不包括解析器的上游迭代查询。客户端视角见 [Wireshark DNS v9.0](https://www-net.cs.umass.edu/wireshark-labs/Wireshark_DNS_v9.pdf) 第 1 页。本项为自拟抓包练习。
 
 ### 第 3 周：传输层
 

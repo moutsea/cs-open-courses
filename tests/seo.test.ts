@@ -1557,6 +1557,9 @@ checkReviewedCourseSections('database-systems/15445', [
 ])
 
 checkReviewedCourseSections('computer-networks/topdown_ustc', [
+  ['Week 2', [/<code>nslookup<\/code>.*local DNS resolver/, /client.s DNS query and the resolver.s response/, /upstream iterative queries.*outside this capture/],
+    [/<code>nslookup<\/code>.*本地 DNS 解析器/, /客户端 DNS 查询及解析器的响应/, /抓包范围不包括.*上游迭代查询/],
+    [/trace showing iterative and recursive queries|显示迭代查询与递归查询的 DNS 解析记录/]],
   ['(?:Self-designed packet capture exercise|自拟抓包练习)', [/label the actual link-layer header/, /SLL or SLL2 for Linux <code>any<\/code>/],
     [/按实际的链路层头标注/, /Linux <code>any<\/code> 接口对应 SLL 或 SLL2/], [/label the Ethernet,|标注以太网、/]],
   ['(?:Self-designed routing calculation|自拟路由计算练习)', [/Set a finite infinity metric/, /16 hops in RIP/, /mark the destination unreachable when its metric reaches that limit/],

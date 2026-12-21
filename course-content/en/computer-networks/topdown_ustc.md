@@ -28,8 +28,8 @@ The Bilibili description notes that the small lecture PDFs are shared through Qu
 ### Week 2: The application layer
 
 - **Topic:** HTTP, FTP, email, DNS, peer-to-peer file distribution, and CDN basics.
-- **Practice:** Read Chapter 2, watch the matching lectures, then trace one HTTP page load and one DNS lookup with browser developer tools or `curl -v` and `tcpdump` or Wireshark.
-- **Checkable output:** Annotated HTTP request/response headers and a DNS resolution trace showing iterative and recursive queries (a self-designed capture, not an official lab).
+- **Practice:** Read Chapter 2 and watch the matching lectures. Use browser developer tools or `curl -v` to inspect one HTTP request. Separately, use `tcpdump` or Wireshark to capture an `nslookup` query to your local DNS resolver over plain DNS.
+- **Checkable output:** Annotate the HTTP request and response headers, then label the client’s DNS query and the resolver’s response with the query name, record type, and answer. The resolver’s upstream iterative queries are outside this capture. See page 1 of [Wireshark DNS v9.0](https://www-net.cs.umass.edu/wireshark-labs/Wireshark_DNS_v9.pdf) for the client-side view. This is a self-designed exercise.
 
 ### Week 3: The transport layer
 
