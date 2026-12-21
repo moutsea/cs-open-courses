@@ -392,24 +392,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'compilers/CS143': {
-    updatedAt: '2026-10-23',
-    source: 'http://web.stanford.edu/class/cs143/',
+    updatedAt: '2026-12-21',
+    source: 'https://web.stanford.edu/class/cs143/',
     related: ['computer-architecture/CS61C', 'compilers/NJU-Compilers', 'compilers/CS420', 'operating-systems/MIT6.S081'],
     en: {
       title: 'Stanford CS143 Compilers Study Guide: COOL, MIPS & Labs',
-      description: 'Stanford CS143 teaches compilers by making you write one, and the target is deliberately concrete: you implement a compiler for COOL, the Classroom Object-Oriented Language designed for this course, translating it to MIPS assembly that executes on the SPIM emulator. Difficulty is five stars and the estimate is one hundred fifty hours. The theory follows the organisation of the Dragon Book, covering lexical analysis, parsing, semantic analysis, runtime environments, register allocation, optimisation, and code generation, and the practical side mirrors it in four stages, three for the front end and one for the back end. The programming work grows gradually, and the optimiser is left open so that stronger students can go much further. Prerequisites include computer architecture, since you need to reason about registers and calling conventions. The language is Java or C++, depending on the assignment scaffolding.',
-      prerequisites: 'Computer architecture is the stated prerequisite: you should understand registers, the stack, and calling conventions, because the back end emits MIPS by hand rather than through a library.',
-      steps: ['Read the lexical analysis chapters and finish the lexer for COOL, testing it against the provided reference token output.', 'Build the parser and verify the abstract syntax tree with the supplied tree printer before starting semantic analysis.', 'Implement the type checker including inheritance and the class hierarchy, then do code generation for a small subset first.', 'Leave optimisation until the pipeline works end to end, then choose one optimisation and measure its effect on the test suite.'],
-      pitfalls: 'Passing the parser tests can hide a wrong abstract syntax tree, so rely on the tree printer output rather than on the fact that no error was reported; later phases fail far from the real cause.',
-      version: 'The Stanford course page tracks the current offering; the linked recordings correspond to an earlier run, so check that the assignment numbering matches.'
+      description: 'Stanford CS143 builds a COOL compiler in C++ with Flex, Bison, semantic analysis and MIPS code generation on SPIM, through four labs and an optional optimizer.',
+      prerequisites: 'Computer architecture is the stated prerequisite: registers, stack frames and calling conventions matter because the backend emits MIPS directly.',
+      steps: ['Finish PA1 with Flex and check the token stream on valid and invalid COOL programs.', 'Complete PA2 with Bison and inspect the AST with the supplied tree printer before moving on.', 'Implement PA3 semantic analysis, including inheritance, scoping, typing and AST annotations.', 'Complete PA4 MIPS code generation, then attempt the optional PA5 optimizer only after the full pipeline is correct.'],
+      pitfalls: 'Passing parser tests can hide a wrong AST, and PA4 is roughly twice the size of PA3, so verify tree output early and start code generation as soon as the runtime interface is clear.',
+      version: 'Spring 2026 public handouts: four written and four programming assignments plus optional PA5 extra credit. Canvas, Ed and Gradescope are restricted; the linked recording is a third-party earlier run.'
     },
     zh: {
       title: '斯坦福 CS143 编译原理中文资料：COOL 与 Lab',
-      description: '斯坦福 CS143 中文资料：为 COOL 语言写编译器并生成 MIPS 汇编在 SPIM 上运行，五星难度约 150 小时。理论按龙书展开，5 个书面作业加 5 个编程作业，附先修与四阶段顺序。',
-      prerequisites: '先修要求是计算机体系结构：你需要理解寄存器、栈与调用约定，因为后端要手写生成 MIPS，而不是调库。',
-      steps: ['读词法分析章节并完成 COOL 词法分析器，用官方参考 token 输出逐条比对。', '实现语法分析，先用课程给的语法树打印工具确认抽象语法树，再进入语义分析。', '做含继承与类层次检查的类型检查，然后先为一个小子集生成代码。', '等整条流程跑通后再做优化，选择一项优化并用测试集量化它的效果。'],
-      pitfalls: '语法分析测试通过可能掩盖了错误的抽象语法树，务必看树打印结果而不是只看「没报错」，否则后续阶段出错的位置离根因很远。',
-      version: '以斯坦福课程页当前学期为准；配套视频录制于较早一轮，使用前请核对作业编号是否一致。'
+      description: '斯坦福 CS143 用 C++ 为 COOL 语言实现词法、语法、语义分析与 MIPS 代码生成，含 4 次编程作业与选做优化，五星难度约 150 小时，附先修与实验顺序。',
+      prerequisites: '先修要求是计算机体系结构：需要理解寄存器、栈帧与调用约定，因为后端直接生成 MIPS 汇编。',
+      steps: ['用 Flex 完成 PA1，在合法与非法 COOL 程序上核对 token 流。', '用 Bison 完成 PA2，并先用课程提供的树打印工具检查 AST，再进入下一阶段。', '实现 PA3 语义分析，覆盖继承、作用域、类型检查与 AST 标注。', '完成 PA4 MIPS 代码生成；整条流水线正确后再选做 PA5 优化。'],
+      pitfalls: '语法测试通过可能掩盖错误的 AST，PA4 代码量约为 PA3 的两倍；应尽早检查树输出，并在读懂运行时接口后立即开始代码生成。',
+      version: '2026 春季公开讲义为 4 次书面作业、4 次编程作业加选做 PA5 加分。Canvas、Ed、Gradescope 仅限选课学生；所链录像为较早一轮的第三方录制。'
     }
   },
   'system-security/MIT6.858': {
@@ -581,24 +581,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'programming-languages-design/Cambridge-Semantics': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://www.cl.cam.ac.uk/teaching/2324/Semantics/',
     related: ['compilers/CS143', 'compilers/USTC-Compilers', 'data-structures-algorithms/CS170', 'system-security/MIT6.858'],
     en: {
       title: 'Cambridge Semantics of Programming Languages Guide',
-      description: 'Cambridge teaches programming language semantics the structural way, and this is one of the few courses in programming language theory with recordings available to the public. Difficulty is three stars and the estimate is twenty to thirty hours, with about twelve hours of lecture, so it is short but dense. The prerequisite is elementary discrete mathematics including logic and proof method, plus some basic functional programming, because the exercises are in OCaml. The course starts from the operational semantics of a small imperative language defined by BNF, builds formal type systems and rule based proofs by structural induction, then moves to subtyping, functions, and concurrency. Only past exam questions are public.',
-      prerequisites: 'Elementary discrete mathematics, including logic and proof method, plus some basic functional programming is the stated preparation, and the work is done in OCaml.',
-      steps: ['Watch the opening lectures on the operational semantics of the BNF defined imperative language, and write the derivation rules out yourself.', 'Do the structural induction exercises until a proof by rule induction feels routine, since everything later depends on it.', 'Study the typing rules and the progress and preservation arguments next, reading the matching chapter of Types and Programming Languages.', 'Finish with subtyping, function handling, and concurrency semantics, then attempt the public past paper questions under time pressure.'],
-      pitfalls: 'This is only about twelve hours of lecture, so it is easy to watch in a week and assume you understood it; without writing the proofs yourself the induction never becomes mechanical.',
-      version: 'Taught in the 2023/24 academic year according to the latest course page; tutorial sheets and solutions are visible to Cambridge students only.'
+      description: 'Cambridge Semantics teaches operational semantics and type systems in 12 lectures, with public 2023/24 notes, slides, videos and ML model code.',
+      prerequisites: 'The course belongs to Part IB CST; elementary discrete mathematics with logic and proof methods plus basic functional programming is recommended. Model implementations use OCaml, Standard ML and Java.',
+      steps: ['Watch the opening lectures on transition systems and structural operational semantics, then write the inference rules and derivations by hand.', 'Practice structural and rule induction until type safety proofs for the simple imperative language are routine.', 'Study functions, data, references and subtyping, checking each extension against the operational and typing rules.', 'Finish with semantic equivalence and concurrency, then attempt public past-paper questions under timed conditions.'],
+      pitfalls: 'Twelve lectures are dense: watching without writing derivations and proofs leaves the induction mechanical only on paper. Some solution notes and supervision sheets are restricted to Cambridge staff and students.',
+      version: 'The latest public page is 2023/24. Notes, slides, 12 YouTube lectures and L1/L2 model code are public; Moodle, supervisions and locked solution notes require Cambridge access.'
     },
     zh: {
       title: '剑桥 程序语言语义学：OCaml 与类型系统',
-      description: '剑桥程序语言语义学中文资料：用 BNF、结构归纳与类型系统严谨地讲操作语义与指称语义，三星难度 20–30 小时。教材为 TAPL 与 Winskel，习题只公开历年考题、答案不公开，附先修与阅读顺序。',
-      prerequisites: '先修要求是基础离散数学（含逻辑与证明方法）加上一点函数式编程基础；课程作业用 OCaml 完成。',
-      steps: ['先看 BNF 定义的简单命令式语言的操作语义几讲，把推导规则自己抄写一遍。', '把结构归纳相关习题做到熟练，后面所有证明都建立在这一步上。', '接着学类型规则与 progress、preservation 论证，同步读 Types and Programming Languages 的对应章节。', '最后处理子类型、函数与并发语义，再限时做公开的历年考题。'],
-      pitfalls: '正课只有约 12 小时，很容易一周刷完就以为懂了；不亲手写证明，结构归纳永远停留在「看得懂」的层面。',
-      version: '官网 Latest 页面为 2023/24 学年；习题（supervision）与答案仅校内可见。'
+      description: '剑桥程序语言语义学用 12 讲讲操作语义、类型系统与结构归纳，公开 2023/24 讲义、幻灯片、录像与 OCaml/SML 模型代码，三星难度 20–30 小时。',
+      prerequisites: '课程属于 Part IB CST；建议具备含逻辑与证明方法的基础离散数学及一点函数式编程基础。模型代码使用 OCaml、Standard ML 与 Java。',
+      steps: ['先看迁移系统与结构化操作语义几讲，亲手写出推理规则和推导。', '把结构归纳与规则归纳练熟，直到能独立完成简单命令式语言的类型安全证明。', '学习函数、数据、引用与子类型，每个扩展都回到操作语义和类型规则核对。', '最后处理语义等价与并发，再限时完成公开的往年试题。'],
+      pitfalls: '正课只有 12 讲，只看录像不写推导和证明，结构归纳会停留在纸面；部分答案和 supervision 题纸仅限剑桥师生。',
+      version: '最新公开页面为 2023/24 学年。讲义、幻灯片、12 讲 YouTube 录像与 L1/L2 模型代码公开；Moodle、supervision 与带锁答案需要剑桥账号。'
     }
   },
   'system-security/Bitcoin-Cryptocurrency': {
@@ -623,24 +623,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'compilers/USTC-Compilers': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://ustc-compiler-principles.github.io/2023',
     related: ['compilers/CS143', 'programming-languages-design/Cambridge-Semantics', 'computer-architecture/CS61C', 'operating-systems/MIT6.S081'],
     en: {
       title: 'USTC Compiler Principles: LightIR & Six Labs',
-      description: 'The USTC compiler course is the most complete free compiler construction sequence in this collection, because it does not stop at the frontend. Theory covers lexical and syntax analysis, syntax directed translation, intermediate code, runtime management, and both machine independent and machine specific optimisation. The labs then build a real compiler for Cminusf in C++, using LightIR, a subset of LLVM, as the intermediate representation, which is far closer to industry practice than a toy three address code. Across six labs you write the Flex and Bison frontend, generate LightIR, emit Loongson assembly, optimise the IR, and finish with register allocation. Difficulty is four stars at around one hundred hours.',
+      description: 'USTC Compiler Principles pairs theory with six C++ labs building a Cminusf compiler on Flex/Bison, LightIR and a Loongson backend.',
       prerequisites: 'Data structures, a computer systems foundation, and C++ are the stated prerequisites, and the Cminusf framework itself is written in C++.',
-      steps: ['Do Lab 1 with Flex and Bison for the frontend, and diff your token and parse output against the automated test scripts before continuing.', 'Move to Lab 2 and generate LightIR, reading the LLVM subset documentation the course provides rather than guessing at the IR syntax.', 'Do Lab 3, the Loongson assembly backend, and check it against the reference outputs over the full script suite.', 'Finish Labs 4 to 6 in order: intermediate code optimisation, machine independent optimisation, then register allocation, measuring every change.'],
-      pitfalls: 'Chasing the automated test score without reading the tutorial makes the later optimisation labs unmanageable, because a semantically wrong IR passes shallow tests and fails the deep ones.',
-      version: 'The 2023 course site and its textbook pages are the current public release; slides and lab frameworks are open source.'
+      steps: ['Complete Lab 1 with Flex and Bison, submitting the parser and answered reading questions.', 'Complete Lab 2 in stages: LightIR warmup, visitor traversal, then Cminusf to LightIR generation.', 'Complete Lab 3 with the Loongson cross toolchain and stack-based backend, checking generated programs against tests.', 'Do Lab 4 Mem2Reg/SSA with dominators and phi conversion, then Lab 5 machine-independent optimization and Lab 6 register allocation from the textbook framework.'],
+      pitfalls: 'Staged tests and warmups matter: skipping them makes Lab 4 domination and Mem2Reg bugs much harder to isolate. Full 2023 lecture recordings require USTC authentication.',
+      version: '2023 course site and textbook resource page are the latest public edition. The 2023 announcements covered Lab0-4 and the innovation lab; Lab5-6 frameworks are on the textbook page. Lab submissions use the Xiji platform.'
     },
     zh: {
       title: '中科大 编译原理：LightIR 与 6 个实验',
-      description: '中科大编译原理中文资料：理论覆盖词法到机器相关优化，实验用 C++ 的 Cminusf 框架分 6 个 Lab 做出带 LLVM 子集 LightIR 与龙芯后端的编译器，四星难度约 100 小时，附先修与实验顺序。',
+      description: '中科大编译原理覆盖词法到优化，六个 C++ 实验用 Flex/Bison、LightIR 与龙芯后端实现 Cminusf 编译器，四星难度约 100 小时，附先修与实验顺序。',
       prerequisites: '先修要求是数据结构、计算机系统基础与 C++ 编程基础；实验框架 Cminusf 本身也用 C++ 编写。',
-      steps: ['Lab 1 用 Flex 与 Bison 实现前端，词法与语法输出先与自动化测试脚本逐条对齐再往下做。', 'Lab 2 生成 LightIR 前先读课程给的 LLVM 子集文档，不要靠猜 IR 语法。', 'Lab 3 实现龙芯汇编后端，用课程提供的参考输出把整套脚本跑通。', 'Lab 4 到 Lab 6 依次做中间代码优化、机器无关优化与寄存器分配，每步都量化前后差异。'],
-      pitfalls: '只盯着自动化测试分数而不读实验教程，后面的优化实验会完全做不动：语义错的 IR 能骗过浅层测试，却过不了完整用例。',
-      version: '以 2023 版课程网站与教材页面为准，课件与实验框架均开源。'
+      steps: ['Lab 1 用 Flex 与 Bison 实现 Cminusf 解析器，并提交思考题答案。', 'Lab 2 按预热、访问者模式、Cminusf 到 LightIR 生成的阶段推进。', 'Lab 3 配置龙芯交叉工具链并实现栈式后端，用测试核对生成程序。', 'Lab 4 完成支配树与 Mem2Reg/SSA 转换，再按教材资源页完成 Lab 5 机器无关优化与 Lab 6 寄存器分配。'],
+      pitfalls: '分阶段测试和预热不能跳过，否则 Lab 4 的支配树与 Mem2Reg 错误很难定位；2023 完整课堂录像需要中国科大统一身份认证。',
+      version: '以 2023 课程网站与教材资源页为最新公开版。2023 公告发布到 Lab4 与创新实验，Lab5–6 框架列在教材资源页；实验通过希冀平台提交。'
     }
   },
   'machine-learning-systems/MLC': {

@@ -3,31 +3,130 @@
 ## Descriptions
 
 - Offered by: Nanjing University
-- Prerequisite: Discrete Mathematics
+- Prerequisite: Discrete Mathematics, C and Java fundamentals, Data Structures and Algorithms
 - Programming Languages: Java
 - Difficulty: 🌟🌟🌟
 - Learning Hours: 80
 
-The compiler principles course at Nanjing University utilizes the popular ANTLR (ANother Tool for Language Recognition) v4 programming language parsing and code generation tool to aid in teaching. This tool allows users to focus on designing lexical or syntactic analysis while ANTLR 4 generates repetitive template code. IDE plugins are also available, enabling real-time visualization of the parse tree for easier student comprehension.
+NJU Compilers uses ANTLR 4, Java and LLVM 13 to build a SysY-to-RISC-V compiler in 8–10 labs, with public 2024 docs, videos and exercises.
 
-ANTLR 4 is an LL parser generator, which, compared to LR and LALR parser generators, can handle a narrower scope of grammars. However, its generated parsers have the advantage of being easier to understand and use. Additionally, its support for "infinite lookahead" scanning improves handling of narrow grammar scopes.
+### Overview
 
-The instructor delivers lectures on compiler design in a humorous and engaging manner, incorporating diagrams and real-life examples to maintain student interest. The course begins with small practical examples using ANTLR 4 and then fills in the underlying theory. This lets students approach theory with concrete questions in mind and makes the material easier to retain.
+**Resource check: 2026-12-21.** The public documentation site currently displays the 2024 edition of the Nanjing University Software Institute compilers course, with 2023 and 2022 material hidden behind comments in its navigation. The 2024 course runs for software-engineering undergraduates and lists its teaching platform as a public documentation site, GitHub repositories for slides, demonstrations and problem sets, and a Bilibili collection of lecture recordings.
 
-The theoretical part follows the rhythm outlined in the "Dragon Book," covering topics such as lexical analysis, syntax analysis, semantic analysis, runtime environments, register allocation, code optimization, and generation.
+The course starts with ANTLR 4 and gradually fills in the theory behind lexing, parsing, attributes and code generation. The 2024 lecture sequence covers ANTLR lexer generation, regular expressions and automata, handwritten lexers, ANTLR parsing, context-free grammars, LL(1), ANTLR's ALL(*) and precedence-climbing ideas, symbol tables, attribute grammars, LLVM IR, IR generation for expressions and control flow (including backpatching), RISC-V assembly, LR(0), SLR/LR(1)/LALR(1), instruction selection and register allocation. The theoretical reading follows the Dragon Book, with supplementary books on ANTLR 4 and compilers.
 
-The practical aspect is the highlight of this course, guiding students step by step to implement their own compiler from simple to complex.
+Assessment in the 2024 edition divides into written homework (about ten voluntary problem sets worth 0 points), labs (60%, eight to ten experiments) and a two-hour open-book final exam (40%). The public lab index lists L0 environment setup, L1 lexer, L2 parser with error recovery, highlighting and formatting, L3 type checking, L4 LLVM IR for `main` and expressions, L5 functions and control flow, L6 RISC-V code generation with register allocation, plus optional L7 static checker and L8 arrays. Lab reports may account for part of an experiment's score; late submissions within 72 hours receive 70% credit.
 
-The instructor is extremely generous, allowing even non-university students to access the Online Judge and participate in course discussions. The instructor also meticulously organizes study materials from previous years, making them easily accessible on the course website.
+The lab toolkit is specific: JDK 11, ANTLR Parser Generator 4.9.1, LLVM 13.0.1 through JavaCPP 1.5.7, GNU Make, a modified RARS simulator that counts executed loads and stores, and the `oj.compilers.cpl.icu` online judge. The documented evaluation environment is Ubuntu 20.04. Slides, demo repositories, problem sets with reference answers, lab manuals and the 2024 Bilibili recordings are public. OJ accounts are issued to enrolled students, and external learners must follow the account-application instructions on the course lab page; written homework is submitted through the restricted Teaching Square platform. Discussion-platform access changes between terms, so the course site's current notice is the authoritative entry.
 
-The course has previously made its discussion space available to external learners so they could ask questions and read exchanges with instructors and teaching assistants. The platform, access policy, and invitation links change between semesters; when external access is offered, use the entry published on the course website instead of a year-specific invitation.
+### Prerequisites and Preparation
 
-The biggest takeaway is that there is no longer a sense of difficulty or uncertainty in implementing a compiler. Upon completing the course, students have a preliminary and effective approach that enables them to face challenges confidently.
+The 2024 course-information page lists C, Java, discrete mathematics (proof strategies, sets and relations), data structures and algorithms (stacks, trees, depth-first search, basic graph algorithms, greedy methods) and familiarity with observer/visitor design patterns. Java is required for the labs, and C is needed to understand the source language conventions.
+
+Prepare the environment carefully:
+
+- **Java and ANTLR:** install JDK 11 and `antlr-4.9.1-complete.jar` at the location expected by the lab scripts. Put the jar in `CLASSPATH` and create an `antlr4` alias or IDE plugin. Version mismatches cause grammar or runtime failures that are unrelated to the compiler logic.
+- **LLVM Java bindings:** install LLVM 13.0.1, the matching JavaCPP jars and the platform-specific jar. Labs 4–6 use the Java LLVM API to emit and translate IR; do not substitute newer or older jar versions.
+- **RISC-V simulator:** use the course's modified RARS jar. It reports executed load/store counts, which the judge uses to check register allocation efficiency.
+- **Git discipline:** each lab uses a branch (`lab1`, `lab2`, …), and the OJ pulls the repository and inspects commit history for independent work. Configure the Makefile, `submit.sh` and `.gitignore` before coding. Generated files should not be committed accidentally.
+- **Testing:** start from the public sample programs and the lab manuals' expected outputs. Lab1 writes to standard error, Lab2 writes to standard output; mixing those streams fails the judge even when token output is correct.
+
+### Assignments and Project Work
+
+The labs build one SysY compiler in stages. Since each stage reuses the previous one, keep a working baseline and tag it before adding a new phase.
+
+1. **L0 — Environment and workflow:** create the repository from the course initialization script, verify Git history, student information and OJ submission script, and keep the path free of spaces or Chinese characters. Check: `make submit` packages the project and a trivial submission reaches the OJ.
+2. **L1 — Lexer:** implement a SysY lexer with ANTLR 4. Output: token lines or lexical errors on standard error, with hex/octal integers converted to decimal. Check: all token classes and error cases match the required format.
+3. **L2 — Parser and tooling:** write `SysYParser.g4` using `tokenVocab`, report all syntax errors, then implement syntax highlighting (ANSI colors and rainbow brackets) and code formatting on standard output. Check: error recovery reports every syntax error; valid programs produce the exact colored/formatted output.
+4. **L3 — Type checking:** check declarations, function signatures, scopes, arrays, expression types and return statements. Output: semantic error reports with type numbers or `No semantic errors in the program!` on standard error. Check: each error class has a test program and valid programs remain quiet.
+5. **L4 — LLVM IR for main and expressions:** add LLVM Java bindings and translate `main` and constant/arithmetic expressions to LLVM IR. Output: a `.ll` file accepted by LLVM tools. Check: compile with `clang`, run the result and compare return values.
+6. **L5 — Functions and control flow:** translate function definitions and calls, `if`/`if-else`, nested `while`, `break`, `continue` and short-circuit logical expressions. Output: LLVM IR. Check: run compiled programs for each construct, especially nested loops and short-circuit side effects.
+7. **L6 — RISC-V code generation and register allocation:** translate LLVM IR to RV32 assembly and implement register allocation (linear scan is suggested), then run under RARS. Output: assembly accepted by the judge and simulator. Check: functional tests pass and load/store counts stay within the judge's efficiency threshold.
+8. **L7 — Optional static checker:** extend analysis checks beyond the required type checker. Output: documented diagnostics and tests. Check: no regressions in L3–L6.
+9. **L8 — Optional arrays:** extend the compiler with array support. Output: IR, assembly and test programs. Check: array indexing, initialization and nested arrays behave like C.
+
+The written problem sets in the public repository can be used for exam preparation; answers are marked as reference material and may contain errors. For self-study, label any extra compiler feature or test suite as self-designed; do not assume it matches the official OJ scoring.
+
+### Weekly Self-Study Plan
+
+This ten-week plan follows the 2024 public lecture sequence and lab releases. It is a self-designed schedule, not the official semester calendar.
+
+#### Week 1: Course overview, environment and ANTLR
+
+- **Topic:** Compiler structure, course workflow, L0 setup and ANTLR 4 basics.
+- **Practice:** Initialize the lab repository, build the LLVM/RARS environment and run the sample lexer grammar.
+- **Checkable output:** A compiled sample project and a successful local packaging test.
+
+#### Week 2: Lexical analysis
+
+- **Topic:** Regular expressions, finite automata, ANTLR lexer rules and L1 requirements.
+- **Practice:** Implement the SysY lexer, with comments, numeric bases and all error types.
+- **Checkable output:** L1 output matches the sample format on valid and invalid programs; decimal conversion is verified.
+
+#### Week 3: Parsing and AST construction
+
+- **Topic:** Context-free grammars, ANTLR parser rules, operator precedence and L2 error recovery.
+- **Practice:** Write `SysYParser.g4`, integrate it with the lexer, and implement error reporting for multiple errors in one file.
+- **Checkable output:** All syntax-error samples report every error with the correct line number and type B prefix.
+
+#### Week 4: Semantic analysis and type checking
+
+- **Topic:** Symbol tables, scopes, function signatures, type rules and L3 diagnostics.
+- **Practice:** Implement a visitor-based type checker and cover every error type in the lab manual.
+- **Checkable output:** Semantic error suite passes and clean programs print the required success message.
+
+#### Week 5: LLVM IR fundamentals
+
+- **Topic:** LLVM modules, functions, basic blocks, SSA values and the Java LLVM API.
+- **Practice:** Configure the LLVM jars, emit IR for `main` with constant expressions, and run it with `clang`/`lli`.
+- **Checkable output:** L4 main/expression tests compile and execute with expected return values.
+
+#### Week 6: IR for expressions and control flow
+
+- **Topic:** IR generation for variables, functions, `if`, `while`, `break`/`continue` and short-circuit logic.
+- **Practice:** Build basic blocks and branch targets systematically; implement backpatching for nested control flow.
+- **Checkable output:** L5 programs compile and run correctly, with tests for nested loops and skipped side effects.
+
+#### Week 7: RISC-V assembly and ABI
+
+- **Topic:** RV32 instructions, stack frames, calling conventions, RARS and L6 requirements.
+- **Practice:** Emit correct but unoptimized RV32 assembly for simple functions and expressions.
+- **Checkable output:** Generated assembly runs under RARS and passes part 1 of L6.
+
+#### Week 8: Register allocation and backend completion
+
+- **Topic:** Liveness, interference, linear scan allocation and load/store cost.
+- **Practice:** Implement linear scan allocation, check RARS load/store statistics and fix spills.
+- **Checkable output:** All L6 functional tests pass and execution costs meet the OJ limits.
+
+#### Week 9: LR parsing and instruction selection topics
+
+- **Topic:** LR(0), SLR, LR(1), LALR(1), instruction selection and register allocation theory.
+- **Practice:** Work through the LR and code-generation problem sets; optionally implement L7's static checker.
+- **Checkable output:** Written solutions to the problem sets and, if attempted, L7 tests passing.
+
+#### Week 10: Review, optional arrays and submission
+
+- **Topic:** Course review, optional L8 arrays and OJ workflow.
+- **Practice:** Implement L8 if time permits, rerun all lab branches, and submit through the OJ using the documented account procedure.
+- **Checkable output:** A clean repository, submission package and a table of OJ results across labs.
+
+### Common Pitfalls
+
+- **Using the wrong tool versions.** ANTLR 4.9.1, JDK 11, LLVM 13.0.1 and the matching JavaCPP jars are tightly coupled; upgrades are not drop-in replacements.
+- **Mixing output streams.** L1 requires standard error while L2 requires standard output. Verify with shell redirection instead of trusting the terminal visually.
+- **Reporting only the first syntax or semantic error.** The labs require all detectable errors; ANTLR error-recovery configuration and AST checks must collect every error.
+- **Skipping Git and Makefile conventions.** The grader builds through the Makefile and inspects commit history, and missing generated reports or wrong branch names lose points even when code works locally.
+- **Ignoring register allocation cost.** L6 uses executed load/store counts as a pass criterion; naive spilling may be functionally correct but still fail.
+- **Assuming external access is unconditional.** OJ accounts require the application procedure on the course lab page, and discussion-platform invitations are semester-dependent. External learners should verify current entry rules before relying on the OJ.
 
 ## Course Resources
 
-- Course Website: <http://docs.compilers.cpl.icu/>
-- Course Discussion: If external access is offered, use the entry published on the course website
-- Recordings: <https://space.bilibili.com/479141149/lists/2312309>
-- Textbook: Compilers: Principles, Techniques and Tools (Dragon Book)
-- Assignments: 10 written assignments + 8~10 programming labs
+- Course Website: [Compiler@NJU-SE 2024 documentation](http://docs.compilers.cpl.icu/), [slides and demo-code repository](https://github.com/courses-at-nju-by-hfwei/compilers-lectures)
+- Recordings: [2024 Compilers Bilibili collection](https://space.bilibili.com/479141149/lists/2312309)
+- Textbook: *Compilers: Principles, Techniques, and Tools* (Dragon Book, undergraduate edition); ANTLR 4 and LLVM references are listed on the course site
+- Assignments: [2024 lab guide, OJ instructions and account application](http://docs.compilers.cpl.icu/#/2024/lab), [problem-set repository](https://github.com/courses-at-nju-by-hfwei/compilers-problem-set), [Online Judge](https://oj.compilers.cpl.icu/)
+- Course Discussion: if external access is offered, use the entry published on the course website
+
+Resource check: 2026-12-21.

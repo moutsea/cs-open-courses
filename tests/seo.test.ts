@@ -410,6 +410,170 @@ test('essential-tools Git distinguishes default and shallow clones in the articl
   assert.doesNotMatch(entry.description, /每次克隆都包含完整历史/)
 })
 
+test('programming-languages-design and compilers pages keep original titles, clean third-person content and complete metadata', async () => {
+  const courses = [
+    ['programming-languages-design/CS242', 'CS242 Programming Languages', 'CS242 Programming Languages'],
+    ['programming-languages-design/Cambridge-Semantics', 'Cambridge: Semantics of Programming Languages', 'Cambridge: Semantics of Programming Languages'],
+    ['programming-languages-design/NJU-SoftwareAnalysis', 'NJU Software Analysis', 'NJU 软件分析'],
+    ['programming-languages-design/PKU-SoftwareAnalysis', 'PKU Software Analysis', '北京大学 软件分析技术'],
+    ['compilers/CS143', 'Stanford CS143: Compilers', 'Stanford CS143: Compilers'],
+    ['compilers/CS420', 'CS420: Compiler Design', 'CS420: Compiler Design'],
+    ['compilers/NJU-Compilers', 'NJU Compilers', 'NJU 编译原理'],
+    ['compilers/PKU-Compilers', 'PKU Compiler Principles Practice', 'PKU 编译原理实践'],
+    ['compilers/SJTU-Compilers', 'SJTU Compiler Principles', 'SJTU 编译原理'],
+    ['compilers/USTC-Compilers', 'USTC: Principles and Techniques of Compiler', 'USTC: Principles and Techniques of Compiler']
+  ] as const
+  const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const oldWording = [
+    /I took the version/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i,
+    /why I wrote/i, /my college/i, /my laptop/i, /我的理解/, /我推荐/, /我选择/, /我的学院/,
+    /我当时/, /本人不承担/, /与本人毫无关系/, /我需要安装/, /我告诉你/
+  ]
+  // Chinese course pages receive a shared contact promo after the 课程资源 heading
+  // from markdownProcessor; keep that out-of-scope injection out of the article scan
+  // and assert instead that the submitted Markdown has no contact residue.
+  const contactPromo = /公众号|加微信|微信号|WeChat ID|liangtangjhz/i
+  const htmlParser = unified().use(rehypeParse, { fragment: true })
+  const blockTags: Record<string, true> = {
+    address: true, article: true, aside: true, blockquote: true, dd: true, div: true, dl: true, dt: true,
+    figcaption: true, figure: true, footer: true, h1: true, h2: true, h3: true, h4: true, h5: true, h6: true,
+    hr: true, li: true, main: true, nav: true, ol: true, p: true, pre: true, section: true, table: true,
+    td: true, th: true, tr: true, ul: true
+  }
+  const visibleText = (node: Root | RootContent): string => {
+    if (node.type === 'text') return node.value
+    if (node.type === 'element' && ['pre', 'code', 'script', 'style', 'template'].includes(node.tagName)) return ''
+    const text = 'children' in node ? node.children.map(visibleText).join('') : ''
+    return node.type === 'element' && blockTags[node.tagName] ? ` ${text} ` : text
+  }
+  const assertClean = (value: string, label: string) => {
+    assert.doesNotMatch(value, firstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(value, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldWording) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  const searchEntries = await buildSearchIndex()
+  for (const locale of ['en', 'zh'] as const) {
+    for (const [coursePath, enTitle, zhTitle] of courses) {
+      const filePath = `course-content/${locale}/${coursePath}.md`
+      const markdown = await readFile(filePath, 'utf8')
+      const label = `${locale}/${coursePath}`
+      assert.match(markdown, locale === 'zh' ? /资料核对：2026-12-21/ : /Resource check: 2026-12-21/, `${label}: visible check date`)
+      assert.match(markdown, locale === 'zh' ? /^### 自学周计划$/m : /^### Weekly Self-Study Plan$/m, `${label}: study plan heading`)
+      assert.match(markdown, locale === 'zh' ? /^### 常见误区$/m : /^### Common Pitfalls$/m, `${label}: pitfalls heading`)
+      assert.ok((markdown.match(locale === 'zh' ? /^- \*\*可检查产出：\*\*/gm : /^- \*\*Checkable output:\*\*/gm) || []).length >= 8, `${label}: checkable outputs`)
+      assert.doesNotMatch(markdown, contactPromo, `${label}: contact or promotion residue`)
+
+      const loaded = await loadCourse(locale, coursePath)
+      assert.equal(loaded.course.title, locale === 'zh' ? zhTitle : enTitle, `${label}: H1 title`)
+      const summary = locale === 'zh' ? loaded.course.summary : loaded.course.summaryEn
+      assert.ok(summary && summary.length <= 150 && !summary.includes('...'), `${label}: complete summary`)
+      assertClean(summary, `${label}: summary`)
+      assert.doesNotMatch(summary, contactPromo, `${label}: summary contact residue`)
+
+      const html = await markdownToHTML(loaded.course.content, { locale, coursePath }, { removeFirstHeading: true })
+      const rendered = htmlParser.parse(html)
+      const body = visibleText(rendered)
+      assert.match(body, locale === 'zh' ? /资料核对：2026-12-21/ : /Resource check: 2026-12-21/, `${label}: visible check date`)
+      assertClean(body, `${label}: rendered body`)
+
+      const seo = getCourseSeo(loaded.course, locale, loaded.facts)
+      assert.ok(seo.description.length <= 158, `${label}: description length`)
+      assertClean(seo.description, `${label}: SEO description`)
+      assert.doesNotMatch(seo.description, contactPromo, `${label}: SEO contact residue`)
+      const schema = courseSchema(loaded.course, locale, loaded.facts)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.name, loaded.course.title, `${label}: Course schema name`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const search = searchEntries.find(entry => entry.path === coursePath)
+      assert.ok(search, `${label}: search entry`)
+      for (const value of [search.title, search.titleEn, search.description, search.descriptionEn, search.summary!, search.summaryEn!]) {
+        assert.ok(value, `${label}: search metadata`)
+        assertClean(value, `${label}: search metadata`)
+        assert.doesNotMatch(value, contactPromo, `${label}: search contact residue`)
+      }
+      const categorySlug = coursePath.split('/')[0]
+      const catalogEntry = buildCourseCatalog(locale).find(category => category.slug === categorySlug)
+        ?.courses.find(course => course.path === coursePath)
+      assert.ok(catalogEntry, `${label}: catalog entry`)
+      assert.ok(catalogEntry.description && catalogEntry.summary, `${label}: catalog text`)
+      assertClean(catalogEntry.description, `${label}: catalog description`)
+      assertClean(catalogEntry.summary, `${label}: catalog summary`)
+      assert.doesNotMatch(catalogEntry.description, contactPromo, `${label}: catalog contact residue`)
+      assert.doesNotMatch(catalogEntry.summary, contactPromo, `${label}: catalog summary contact residue`)
+    }
+  }
+})
+
+test('language and compiler pages record verified version, access and course-specific corrections', async () => {
+  const expectations: Array<[string, string, RegExp, RegExp]> = [
+    ['programming-languages-design/CS242', 'en', /Fall 2026/, /Fall 2019/],
+    ['programming-languages-design/CS242', 'zh', /2026 秋季/, /2019 秋季/],
+    ['programming-languages-design/Cambridge-Semantics', 'en', /2023\/24/, /supervision/i],
+    ['programming-languages-design/Cambridge-Semantics', 'zh', /2023\/24/, /supervision/i],
+    ['programming-languages-design/NJU-SoftwareAnalysis', 'en', /Tai-e/, /educational email/i],
+    ['programming-languages-design/NJU-SoftwareAnalysis', 'zh', /Tai-e/, /教育邮箱/],
+    ['programming-languages-design/PKU-SoftwareAnalysis', 'en', /Fall 2026/, /JavaSMT/],
+    ['programming-languages-design/PKU-SoftwareAnalysis', 'zh', /2026 秋季/, /JavaSMT/],
+    ['compilers/CS143', 'en', /Spring 2026/, /four written assignments/i],
+    ['compilers/CS143', 'zh', /2026 春季/, /4 次书面作业/],
+    ['compilers/CS420', 'en', /KECC/, /RISC-V/],
+    ['compilers/CS420', 'zh', /KECC/, /RISC-V/],
+    ['compilers/NJU-Compilers', 'en', /2024/, /4\.9\.1/],
+    ['compilers/NJU-Compilers', 'zh', /2024/, /4\.9\.1/],
+    ['compilers/PKU-Compilers', 'en', /Koopa IR/, /maxxing\/compiler-dev/],
+    ['compilers/PKU-Compilers', 'zh', /Koopa IR/, /maxxing\/compiler-dev/],
+    ['compilers/SJTU-Compilers', 'en', /2026/, /CompilerLab/],
+    ['compilers/SJTU-Compilers', 'zh', /2026/, /CompilerLab/],
+    ['compilers/USTC-Compilers', 'en', /2023/, /Mem2Reg/],
+    ['compilers/USTC-Compilers', 'zh', /2023/, /Mem2Reg/]
+  ] as const
+  for (const [coursePath, locale, version, detail] of expectations) {
+    const { course, facts } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, version, `${locale}/${coursePath}: version`)
+    assert.match(html, detail, `${locale}/${coursePath}: verified detail`)
+    if (coursePath === 'compilers/CS143') {
+      assert.equal(course.programmingLanguage, 'C++', `${locale}/${coursePath}: current language`)
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      assert.doesNotMatch(markdown, locale === 'zh' ? /5 个书面作业加 5 个编程作业/ : /5 written assignments \+ 5 programming labs/i)
+    }
+    if (coursePath === 'compilers/SJTU-Compilers') {
+      assert.match(html, locale === 'zh' ? /自行设计源语言/ : /design their own source language|design a typed, Turing-complete source language/i, `${locale}/${coursePath}: 2026 self-designed lab`)
+      assert.doesNotMatch(html, /gitee\.com\/east-china-normal-university/i, `${locale}/${coursePath}: stale lab link`)
+    }
+    if (coursePath === 'programming-languages-design/CS242') {
+      assert.equal(facts.resources.some(resource => resource.kind === 'video' && resource.available !== false), false, `${locale}/${coursePath}: no public video`)
+    }
+    if (coursePath === 'programming-languages-design/PKU-SoftwareAnalysis') {
+      assert.equal(facts.resources.some(resource => resource.kind === 'textbook' && resource.available !== false), false, `${locale}/${coursePath}: no textbook`)
+      assert.match(html, locale === 'zh' ? /href="\/zh\/course\/programming-languages-design\/NJU-SoftwareAnalysis"/ : /href="\/course\/programming-languages-design\/NJU-SoftwareAnalysis"/, `${locale}/${coursePath}: NJU internal link`)
+    }
+  }
+  const guides = courseGuides as Record<string, { updatedAt: string; en?: { description: string }; zh?: { description: string } }>
+  for (const key of ['compilers/CS143', 'programming-languages-design/Cambridge-Semantics', 'compilers/USTC-Compilers']) {
+    assert.equal(guides[key]?.updatedAt, '2026-12-21', `${key}: guide update date`)
+  }
+  assert.match(guides['compilers/CS143']?.en?.description || '', /four labs/)
+  assert.doesNotMatch(guides['compilers/CS143']?.zh?.description || '', /5 个书面作业加 5 个编程作业/)
+  assert.doesNotMatch(guides['programming-languages-design/Cambridge-Semantics']?.en?.description || '', /denotational/)
+  assert.doesNotMatch(guides['programming-languages-design/Cambridge-Semantics']?.zh?.description || '', /指称语义/)
+  assert.match(guides['compilers/USTC-Compilers']?.en?.description || '', /six C\+\+ labs/)
+})
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

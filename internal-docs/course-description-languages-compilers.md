@@ -1,0 +1,66 @@
+# 程序设计语言与编译原理课程简介双语清理（C04）
+
+核对日期：2026-12-21。任务卡 `c3632cb2-5a2a-4cee-92db-5f177810e052`（`csopencourses-seo-20261217-04-languages-compilers`），登记基线 `origin/main` 为 `5852ac343ad65b4770442e432fa8a147c4858d91`。
+
+## 依赖与基线
+
+- 卡面 2026-12-21 04:29 明确记录：**已解除对 C03「重写编程入门系列双语课程简介」（`90ea5644-bf76-43b4-9184-6a4103bf6964`）的依赖**，按原子卡规则可独立开发与上线，不等待上游。
+- 开工核对：C03 仍为 `CREATED`，未检索到其最终评审 PASS 或合入 `origin/main` 的记录；按上述依赖清理说明不阻塞，本卡不假设拥有 C03 提交。
+- 开工 `git fetch origin main` 后，本地 `origin/main` 与 `HEAD` 均为 `e60fed00a93adde377ed6108c0d8c77eb2db4610`（包含 #10 essential-tools 清理及 #9 标题提交）；本卡分支为 `feature/c3632cb2-5a2a-4cee-9-wnl`。
+
+范围仅限 `course-content/{en,zh}/` 下的 `programming-languages-design` 4 对、`compilers` 6 对，共 10 对 20 个页面；同时维护 `src/data/course-guides.ts` 中同路径的 3 条已有指南、针对性用例、派生数据与本说明。未改其他目录课程、通用 FAQ、页面模板、解析器、标题策略或更新流程；未新增框架、队列或配置。
+
+## 对照来源
+
+上游底本：README 署名的 [cs-self-learning](https://github.com/pkuflyingpig/cs-self-learning/)（2026-12-21 从 `master`（commit `ea99fb127d15cceb553002a81fe3b8a4f38d0b30`）核对 `docs/编程语言设计与分析/` 与 `docs/编译原理/` 共 20 个文件）。所有页面均按课程自身主题重新组织，不逐句翻译、不替换代词或套用统一模板。
+
+一手资料（均于 2026-12-21 实际访问核对）：
+
+- **Stanford CS242**：[Fall 2026 课程页](https://web.stanford.edu/class/cs242/)、[syllabus](https://web.stanford.edu/class/cs242/materials.html)、[policy](https://web.stanford.edu/class/cs242/policy.html)、[staff](https://web.stanford.edu/class/cs242/staff.html)、[past exams](https://web.stanford.edu/class/cs242/exams.html)、[Fall 2019 归档](https://stanford-cs242.github.io/f19/)及其 [assignments](https://stanford-cs242.github.io/f19/assignments/)、[final](https://stanford-cs242.github.io/f19/assignments/final/)、[starter repo](https://github.com/stanford-cs242/f19-assignments)、[设计论文](https://arxiv.org/abs/1904.06750)。
+- **Cambridge Semantics of Programming Languages**：[2023/24 课程页](https://www.cl.cam.ac.uk/teaching/2324/Semantics/)、[course materials](https://www.cl.cam.ac.uk/teaching/2324/Semantics/materials.html)、[past papers](https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-SemanticsofProgrammingLanguages.html)、[YouTube playlist](https://www.youtube.com/playlist?list=PL-2hPK7m5S3hVagseKDPxCBZEqg0PqZhs)（核对标题与 12 讲列表）、官方材料页列出的 `notes.pdf`、`slides.pdf`、L1/L2 模型代码链接。
+- **NJU Software Analysis**：[课程主页/讲义](https://tai-e.pascal-lab.net/lectures.html)、[实验概述](https://tai-e.pascal-lab.net/intro/overview.html)、[配置指南](https://tai-e.pascal-lab.net/intro/setup.html)、[OJ 指南](https://tai-e.pascal-lab.net/intro/online-judge.html)、[自制用例说明](https://tai-e.pascal-lab.net/intro/selfmade-testcases.html)、[PA1–PA8](https://tai-e.pascal-lab.net/intro/overview.html) 各页、[Tai-e assignments](https://github.com/pascal-lab/Tai-e-assignments)、[Bilibili 录像](https://www.bilibili.com/video/BV1b7411K7P4/)。
+- **PKU Software Analysis**：[Fall 2026 主页](https://xiongyingfei.github.io/SA_new/2026/)、[lectures](https://xiongyingfei.github.io/SA_new/2026/lectures.html)、[assignments](https://xiongyingfei.github.io/SA_new/2026/assignments.html)（核对 16 次作业）、[materials](https://xiongyingfei.github.io/SA_new/2026/materials.html)、[2020 archive](https://xiongyingfei.github.io/SA/2020/main.htm)、[SA lab handout](https://github.com/Flying2019/sa-lab-handout)（A1–A5、B1/B2 文档与评分说明）、[2020 燕云直播归档](https://liveclass.org.cn/cloudCourse/#/courseDetail/8mI06L2eRqk8GcsW)。
+- **Stanford CS143**：[课程页](https://web.stanford.edu/class/cs143/)、[syllabus](https://web.stanford.edu/class/cs143/syllabus.html)、[course info](https://web.stanford.edu/class/cs143/course_info.html)、PA1–PA5 PDF、WA1–WA4 与答案链接、COOL 参考手册与 SPIM 手册；核对旧社区仓库 `skyzluo/CS143-Compilers-Stanford` 返回 HTTP 404。
+- **KAIST CS420**：[cs420 仓库](https://github.com/kaist-cp/cs420)（README/issue 公告，最后提交 2025-04-03）、[KECC 仓库](https://github.com/kaist-cp/kecc-public)、[KECC User's Manual](https://github.com/kaist-cp/kecc-public/blob/main/bin/README.md)、[YouTube playlist](https://www.youtube.com/playlist?list=PL5aMzERQ_OZ8RWqn-XiZLXm1IJuaQbXp0)、[Google Slides](https://docs.google.com/presentation/d/1SqtU-Cn60Sd1jkbO0OSsRYKPMIkul0eZoYG9KpMugFE/edit?usp=sharing)。
+- **NJU Compilers**：[2024 课程文档](http://docs.compilers.cpl.icu/)、`2024/intro`、`2024/lab`、`2024/lab-all/lab-all`、`2024/lab0`–`lab6`、[课件仓库](https://github.com/courses-at-nju-by-hfwei/compilers-lectures)、[习题仓库](https://github.com/courses-at-nju-by-hfwei/compilers-problem-set)、[2024 Bilibili 合集](https://space.bilibili.com/479141149/lists/2312309)、[OJ](https://oj.compilers.cpl.icu/)。
+- **PKU Compilers**：[在线文档](https://pku-minic.github.io/online-doc/#/)与 [online-doc 仓库](https://github.com/pku-minic/online-doc)（`master` 最后提交 2026-11-18）；核对 `preface/lab`、`lv0`–`lv9`、`lv9+`、`misc-app-ref/oj`、`misc-app-ref/environment`、`misc-app-ref/examples`、[Koopa 库](https://github.com/pku-minic/koopa)、[kira-rs](https://github.com/pku-minic/kira-rs)、[@MaxXing 博客](https://blog.maxxsoft.net/index.php/archives/145/)。
+- **SJTU Compilers**：[2026 课程页](https://ipads.se.sjtu.edu.cn/courses/compilers/)（`print.html` 含完整正文）、[Schedule](https://ipads.se.sjtu.edu.cn/courses/compilers/Schedule.html)、[General Information](https://ipads.se.sjtu.edu.cn/courses/compilers/General_Information.html)、[2026 实验要求 PDF](https://ipads.se.sjtu.edu.cn/courses/compilers/assets/2026%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E8%AF%BE%E7%A8%8B%E5%AE%9E%E9%AA%8C%E8%A6%81%E6%B1%82.pdf)（页面标注最后修订 2026-10-16）、[points](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/points.html)、[tutorial](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/tutorial.html)、[algorithm](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/algorithm.html)、[Prior Materials](https://ipads.se.sjtu.edu.cn/courses/compilers/Prior_Materials.html)、虎书中英文 PDF。
+- **USTC Compilers**：[2023 课程页](https://ustc-compiler-principles.github.io/2023)、[教材与实验资源页](https://ustc-compiler-principles.github.io/textbook)、`lab0`–`lab4` 页、[实验平台介绍](https://ustc-compiler-principles.github.io/2023/exp_platform_intro/)、[FAQ](https://ustc-compiler-principles.github.io/2023/faq/)、[Bilibili 实验要点总览](https://www.bilibili.com/video/BV1D7421N7c4)。
+
+## 逐页改动与人工复核
+
+各页保留原 H1、原路径、原元数据字段、原有二级标题锚点（含 CS143 的 `Collection of Course Resources` / `资源汇总`、PKU Compilers 新增的资源段、PKU SA 到 NJU SA 的中英文内链）、语言互链与可用的内链；每页新增 `Resource check`/`资料核对` 日期、版本与受限入口说明、8–12 周自学安排（含主题、练习、可检查产出）、项目步骤与完成判据、课程特有避坑。
+
+| 路径 | 主要改动 | 保留与核对要点 |
+| --- | --- | --- |
+| `programming-languages-design/CS242` | 区分 Fall 2026 现行课程与公开的 Fall 2019 归档；写明 7 次编程作业、期中/期末比例、2 天迟交政策、独立完成要求与 Canvas 录像限制；按 2019 八次作业与期末四选一拆解产出与检查点。 | 保留 H1、原元数据、TAPL 与 arXiv 论文链接、2019 归档/作业/仓库链接；确认无公开视频，未虚报录像。 |
+| `programming-languages-design/Cambridge-Semantics` | 按 2023/24 大纲重写主题（移除旧版“指称语义”误述）；区分公开讲义、幻灯片、12 讲 YouTube 录像、L1/L2 模型代码与受限的 Moodle/supervision/带锁答案；列出 8 组自拟证明与实现练习。 | 保留 H1、原始先修/语言/学时字段、TAPL/Winskel 教材与往年题链接；确认课程属 Part IB CST、12 讲、3 小时 supervisions。 |
+| `programming-languages-design/NJU-SoftwareAnalysis` | 按公开课程页重写 16 讲与 8 个 Tai-e 作业（A1–A8）；补充 Java 17/Soot 前端限制、OJ 仅教育邮箱注册与排队、教师教学包受限；给出 10 周安排与自拟扩展。 | 保留 H1、Java/60 小时等字段、课程/作业/OJ 链接；更新 B 站链接去除追踪参数；核对 A6 六种上下文选择器、A7/A8 开放度。 |
+| `programming-languages-design/PKU-SoftwareAnalysis` | 更新至 Fall 2026 公开版：16 次作业、20+40+40 评分、A1–A5/B1/B2 实验（含 JavaSMT/Z3、Docker grader、符号执行限制）与自选项目；保留到 NJU SA 的中英文内链；单列教学网/问卷/展示受限。 | 保留 H1、Java/Python/60 小时字段、2020 归档与燕云录像链接；确认无教材（`Course Textbook: None`），更新 2026 课程/讲义/作业/材料/实验仓库链接。 |
+| `compilers/CS143` | 按 2026 春季公开页面更正为 C++ 实现、4 次书面作业 + 4 次编程作业 + 选做 PA5（最多 6% 加分）；补齐 PA1–PA4 产出与判据、SPIM/运行时接口、10 周安排；移除已 404 的旧社区仓库链接并保留署名说明。 | 保留 H1、150 小时/五星等字段、课程网站、B 站第三方录像与龙书参考；保留 `Collection of Course Resources`/`资源汇总` 原锚点；同步更新 `course-guides.ts` 指南事实与版本。 |
+| `compilers/CS420` | 按公开 README/KECC 手册重写为 AST 打印 → SSA IR → CFG 化简/Mem2Reg/GVN/死代码 → RISC-V 汇编与 Csmith/creduce 流程；写明 2025 公开版、KAIST SSO/GG 限制、禁止公开 fork 与测试栈大小。 | 保留 H1、原元数据、课程仓库、YouTube 播放列表、slides/KECC/LLVM 与 README `#textbook`/`#homework-60` 链接。 |
+| `compilers/NJU-Compilers` | 更新至 2024 公开文档：Java 11、ANTLR 4.9.1、LLVM 13.0.1、RARS、Ubuntu 20.04；列出 L0–L6 与选做 L7/L8、60% 实验 + 40% 开卷期末、OJ 账号申请与平台限制；保留“讨论入口以课程网站为准”。 | 保留 H1、Java/80 小时字段、龙书教材、2024 课件/习题/视频/OJ 链接；先修字段补充官方 C/Java/数据结构要求；针对 OJ 申请与输出流等避坑。 |
+| `compilers/PKU-Compilers` | 将原先第一人称博客长摘录改写为第三人称：Lv0–Lv9 分阶段产出、Koopa IR 两阶段设计、Docker 镜像、CLI/构建契约、OJ 私有仓库与 HTTPS 限制；新增公开资源段并保留 @MaxXing、@PKUFlyingPig 署名。 | 保留 H1、原元数据、原 H2 `Descriptions`/`课程简介`、@MaxXing GitHub、博客、在线文档链接；核对文档仓库 2026-11-18 更新及 2022 截止时间/TODO 评分说明，不冒充当前学期安排。 |
+| `compilers/SJTU-Compilers` | 按 2026 学年重写：课程讲座与课表、60% 占比的新实验（自设计源语言、实现语言不限、基础语义下限、三项选做、两道算法题与 90 个隐藏点、`compilerlab.yaml`/四脚本/GitLab 流水线/截止 2027-01-03/线下答辩）；明确旧 Tiger 六实验与旧 Gitee 链接已过时并移除该链接。 | 保留 H1、150 小时/四星等字段、课程网站、虎书中英文 PDF；先修与编程语言字段按 2026 事实更新；核对要求 PDF、功能点/算法/指南/Prior Materials 全部返回 200。 |
+| `compilers/USTC-Compilers` | 按 2023 公开版与教材资源页重写：Lab1 Flex/Bison、Lab2 LightIR 分阶段、Lab3 龙芯栈式后端、Lab4 支配树/Mem2Reg/SSA、Lab5 机器无关优化、Lab6 寄存器分配与建木杯；更正 Lab4 旧概述；单列校内 SSO 录像、希冀平台与公开 B 站总览的区别。 | 保留 H1、原元数据、2023 课程页、`https://ustc-compiler-principles.github.io/textbook` 作为 assignment 资源（满足既有事实测试）、教材信息与 B 站链接；同步更新 `course-guides.ts` 指南。 |
+
+人工复核证据：
+
+- 20 个 Markdown 文件正文（去除代码与 URL 后）第一人称英文命中 0、中文第一人称命中 0、旧自述/联系方式命中 0；H1 与全部原有 H2 标题与基线逐字一致。
+- 每页均含可见核对日期 2026-12-21、版本/受限入口说明、周计划（8–12 周）与不少于 8 条可检查产出。
+- PKU SA 中英文到 NJU SA 的内链保留并通过渲染断言；其余原有效内部链接保持；外部 URL 集合共 64 个，全部返回 HTTP 200（已移除 404 的 `skyzluo/CS143-Compilers-Stanford` 与过时的 SJTU Gitee Tiger 仓库链接）。
+- `course-guides.ts` 中 CS143、Cambridge-Semantics、USTC-Compilers 三条已有指南更新 `updatedAt` 与事实，描述不超过 158 字符；其余路径指南不新增、不触碰。
+
+## 派生数据流程
+
+正文、用例与说明提交后执行 `npm run data:generate`（不手改生成文件），核对 `src/data/generated/catalog-routes.json` 无变化、`course-revisions.json` 仅本卡 20 个正文文件哈希/日期变化、`course-search-index.json` 仅本卡 10 个路径条目的描述/摘要变化，并且不覆盖其他卡结果。
+
+## 其他卡尚未处理的来源（仅登记，不在本卡修改）
+
+- **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 20 个 Markdown 源文件零命中，但渲染后的中文课程页仍会出现该共享注入（由既有 `course-rendering` 测试固定）。
+- **F 卡/共享组件**：`src/data/category-guides.ts` 仍含旧 SJTU“C++、150 小时、六个实验”与 CS143“Java 或 C++/5 书面 + 5 编程”等描述；共享 FAQ/分类指南、页面模板与页脚未改。
+- **其他课程正文卡 C01–C12**：扫描其余 276 个 `course-content` 课程 Markdown（去代码与 URL）仍有英文第一人称 121 处、中文第一人称 91 处、`I took the version` 1 处（`en/data-structures-algorithms/CS61B.md`），由各自卡片处理；本卡未触碰其文件。
+
+## 验证记录
+
+（最终复验后补记精确命令输出、base/head SHA 与构建/静态页核对结果。）
