@@ -484,6 +484,29 @@ test('LHY Homework 9 submits only the NTU COOL quiz', async t => {
   }
 })
 
+test('Stanford CS230 caps each eligible late submission regardless of the late-day balance', async t => {
+  const coursePath = 'deep-learning/CS230'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const assessment = html.match(/<h2[^>]*>(?:Course Format, Assessment, and Access|课程形式、考核与访问)<\/h2>([\s\S]*?)(?=<h2\b)/)?.[1] ?? ''
+      assert.match(assessment, locale === 'zh'
+        ? /全学期共有 6 个免罚迟交日/
+        : /6 penalty-free late days for the entire term/)
+      assert.match(assessment, locale === 'zh'
+        ? /无论还剩多少免罚迟交日，允许迟交的单份作业最多晚 3 天/
+        : /Each assignment that allows late work can be submitted at most 3 days late, regardless of how many penalty-free days remain/)
+      assert.match(assessment, locale === 'zh'
+        ? /超出免罚额度后，每迟交一天扣课程总评的 2%/
+        : /Each late day beyond the allowance deducts 2% from the final course grade/)
+      assert.match(assessment, locale === 'zh'
+        ? /最终报告、海报与考试不接受迟交/
+        : /The final report, poster, and exam accept no late work/)
+    })
+  }
+})
+
 test('Stanford CS230 project proposal requires both Gradescope and Ed submissions', async t => {
   const coursePath = 'deep-learning/CS230'
   for (const locale of ['en', 'zh'] as const) {
