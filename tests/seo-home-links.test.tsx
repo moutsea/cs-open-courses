@@ -105,6 +105,37 @@ test('data structures category page adds the CS61B body link only where intended
   }
 })
 
+test('deep learning category FAQ shows CS231n and CS285 prerequisites in both languages', async t => {
+  const cases = {
+    en: [
+      ['What does CS231n require?', /Python.*college calculus.*linear algebra.*basic probability and statistics/i, /machine learning/i],
+      ['What are the prerequisites for deep reinforcement learning?', /CS189 or equivalent.*reinforcement learning.*numerical optimization.*machine learning.*CS188.*recommended.*Markov decision processes/i, /requires? CS188/i]
+    ],
+    zh: [
+      ['CS231n 需要什么基础？', /Python.*大学微积分.*线性代数.*基础概率与统计/, /机器学习/],
+      ['强化学习课程需要什么先修？', /CS189 或同等基础.*强化学习.*数值优化.*机器学习.*建议.*CS188.*马尔可夫决策过程/, /要求先修 CS188/]
+    ]
+  } as const
+  for (const locale of ['en', 'zh'] as const) {
+    const document = renderPage(locale, await CategoryPage({ params: Promise.resolve({ locale, category: ['deep-learning'] }) }))
+    const faq = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .map(script => JSON.parse(script.textContent ?? ''))
+      .find(schema => schema['@type'] === 'FAQPage')
+    assert.ok(faq)
+    for (const [question, expected, outdated] of cases[locale]) {
+      await t.test(`${locale} ${question}`, () => {
+        const heading = [...document.querySelectorAll('section[aria-labelledby="category-faq"] summary h3')]
+          .find(node => node.textContent === question)
+        const answer = heading?.closest('details')?.querySelector('p')?.textContent ?? ''
+        assert.match(answer, expected)
+        assert.doesNotMatch(answer, outdated)
+        assert.equal(faq.mainEntity.find((item: { name: string }) => item.name === question)?.acceptedAnswer.text, answer)
+      })
+    }
+    document.defaultView?.close()
+  }
+})
+
 const coreGuides = [
   {
     segments: ['data-structures-algorithms', 'CS61B'],

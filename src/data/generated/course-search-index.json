@@ -1253,8 +1253,8 @@
     "id": "deep-learning-CS224n",
     "title": "CS224n: Natural Language Processing",
     "titleEn": "CS224n: Natural Language Processing",
-    "description": "# CS224n: Natural Language Processing ## 课程简介 - 所属大学：Stanford - 先修要求：深度学习基础 + Python - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 Stanford 的 NLP 入门课程，由自然语言处理领域的巨佬 Chris Manning 领衔教授。内容覆盖了词向量、RNN、LSTM、Seq...",
-    "descriptionEn": "# CS224n: Natural Language Processing ## Course Overview - University：Stanford - Prerequisites：Fundations of Deep Learning + Python - Programming Language：Python - Course Difficulty：🌟🌟🌟🌟 - Estimated...",
+    "description": "# CS224n: Natural Language Processing ## 课程简介 - 所属大学：Stanford - 先修要求：熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 ### 概述 斯坦福 CS224n 围绕深度学习自然语言处理，从词向量与注意力讲到 Tran...",
+    "descriptionEn": "# CS224n: Natural Language Processing ## Course Overview - University：Stanford - Prerequisites：Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps - Program...",
     "university": "Stanford",
     "path": "deep-learning/CS224n",
     "programmingLanguage": "Python",
@@ -1266,15 +1266,15 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford 的 NLP 入门课程，由自然语言处理领域的巨佬 Chris Manning 领衔教授。内容覆盖了词向量、RNN、LSTM、Seq2Seq 模型、机器翻译、注意力机制、Transformer 等等 NLP 领域的核心知识点。 5 个编程作业难度循序渐进，分别是词向量、word2vec...",
-    "summaryEn": "CS224n is an introductory course in Natural Language Processing (NLP) offered by Stanford and led by renowned NLP expert Chris Manning. The course cov..."
+    "summary": "斯坦福 CS224n 围绕深度学习自然语言处理，从词向量与注意力讲到 Transformer、大语言模型训练、推理与评测。",
+    "summaryEn": "Stanford CS224n covers natural language processing with deep learning, from word vectors to Transformers, LLM training, reasoning, and evaluation."
   },
   {
     "id": "deep-learning-CS224w",
     "title": "CS224w: Machine Learning with Graphs",
     "titleEn": "CS224w: Machine Learning with Graphs",
-    "description": "# CS224w: Machine Learning with Graphs ## 课程简介 - 所属大学：Stanford - 先修要求：深度学习基础 + Python - 编程语言：Python, LaTeX - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 Stanford 的图神经网络入门课，这门课我没有上过，但众多做 GNN 的朋友都向我力荐过这门课，想必 Stanford 的课质...",
-    "descriptionEn": "# CS224w: Machine Learning with Graphs ## Descriptions - Offered by: Stanford - Prerequisites: fundamental machine learning + Python - Programming Language: Python, LaTeX - Difficulty: 🌟🌟🌟🌟 - Class ...",
+    "description": "# CS224w: Machine Learning with Graphs ## 课程简介 - 所属大学：Stanford - 先修要求：相当于 CS107/CS145 的编程能力、CS109 概率论、基础线性代数与 Python - 编程语言：Python, LaTeX - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 ### 概述 斯坦福 CS224w 讲解图机器学习，包括节点嵌入、...",
+    "descriptionEn": "# CS224w: Machine Learning with Graphs ## Descriptions - Offered by: Stanford - Prerequisites: programming at CS107/CS145 level, probability at CS109 level, basic linear algebra, Python - Programmin...",
     "university": "Stanford",
     "path": "deep-learning/CS224w",
     "programmingLanguage": "Python, LaTeX",
@@ -1286,14 +1286,14 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford 的图神经网络入门课，这门课我没有上过，但众多做 GNN 的朋友都向我力荐过这门课，想必 Stanford 的课质量还是一如既往地有保证的。另外就是这门课的授课老师非常年轻帅气:)",
-    "summaryEn": "Stanford's Introduction to Graph Neural Networks course, I haven't taken this course, but many friends who are focusing on GNN have recommended it to ..."
+    "summary": "斯坦福 CS224w 讲解图机器学习，包括节点嵌入、图神经网络、知识图谱、关系型深度学习以及图生成模型。",
+    "summaryEn": "Stanford CS224w teaches graph machine learning: node embeddings, graph neural networks, knowledge graphs, relational learning, and graph generation."
   },
   {
     "id": "deep-learning-CS230",
-    "title": "Coursera: Deep Learning",
+    "title": "CS230",
     "titleEn": "CS230",
-    "description": "# Coursera: Deep Learning ## 课程简介 - 所属大学：Stanford - 先修要求：机器学习基础 + Python - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 吴恩达在 Coursera 开设的另一门网红课程，学习者无数，堪称圣经级的深度学习入门课。深入浅出的讲解，眼花缭乱的 Project。从最基础的神经网络，到 CNN, R...",
+    "description": "# CS230 ## 课程简介 - 所属大学：Stanford - 先修要求：Python 编程与线性代数（矩阵与向量乘法）；可同时选修 CS229 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 ### 概述 斯坦福 CS230 是吴恩达与 Kian Katanforoosh 讲授的翻转课堂深度学习课程，线上模块使用 DeepLearning.AI 在 Co...",
     "descriptionEn": "# CS230 ## Descriptions - Offered by: Stanford - Prerequisites: Python programming and linear algebra (matrix and vector multiplication); CS 229 may be taken concurrently - Programming Language: Pyt...",
     "university": "Stanford",
     "path": "deep-learning/CS230",
@@ -1306,15 +1306,15 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "吴恩达在 Coursera 开设的另一门网红课程，学习者无数，堪称圣经级的深度学习入门课。深入浅出的讲解，眼花缭乱的 Project。从最基础的神经网络，到 CNN, RNN，再到最近大热的 Transformer。学完这门课，你将初步掌握深度学习领域必备的知识和技能，并且可以在 Kaggle 中参...",
+    "summary": "斯坦福 CS230 是吴恩达与 Kian Katanforoosh 讲授的翻转课堂深度学习课程，线上模块使用 DeepLearning.AI 在 Coursera 开设的深度学习专项课程。",
     "summaryEn": "Stanford CS230 is a flipped deep learning course pairing weekly in-person lectures with DeepLearning.AI's Deep Learning Specialization on Coursera."
   },
   {
     "id": "deep-learning-CS231",
     "title": "CS231n: CNN for Visual Recognition",
     "titleEn": "CS231n: CNN for Visual Recognition",
-    "description": "# CS231n: CNN for Visual Recognition ## 课程简介 - 所属大学：Stanford - 先修要求：机器学习基础 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 Stanford 的 CV 入门课，由计算机领域的巨佬李飞飞院士领衔教授（CV 领域划时代的著名数据集 ImageNet 的研究团队），但其内容相对基础且友好，如果上...",
-    "descriptionEn": "# CS231n: CNN for Visual Recognition ## Course Introduction - Offered by: Stanford - Prerequisites: Foundations of Machine Learning - Programming Languages：Python - Course Difficulty：🌟🌟🌟🌟 - Estimate...",
+    "description": "# CS231n: CNN for Visual Recognition ## 课程简介 - 所属大学：Stanford - 先修要求：Python、大学微积分、线性代数、基础概率与统计 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 ### 概述 斯坦福 CS231n 讲解计算机视觉深度学习，涵盖卷积网络、注意力、检测与分割、生成模型、三维视觉及视觉语言系统...",
+    "descriptionEn": "# CS231n: CNN for Visual Recognition ## Course Introduction - Offered by: Stanford - Prerequisites: Python, college calculus, linear algebra, and basic probability and statistics - Programming Langu...",
     "university": "Stanford",
     "path": "deep-learning/CS231",
     "programmingLanguage": "Python",
@@ -1326,15 +1326,15 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford 的 CV 入门课，由计算机领域的巨佬李飞飞院士领衔教授（CV 领域划时代的著名数据集 ImageNet 的研究团队），但其内容相对基础且友好，如果上过 CS230 的话可以直接上手 Project 作为练习。",
-    "summaryEn": "Stanford's CV introductory class, led by the giant of the computer field, Fei-Fei Li (the research team of the epoch-making famous dataset ImageNet in..."
+    "summary": "斯坦福 CS231n 讲解计算机视觉深度学习，涵盖卷积网络、注意力、检测与分割、生成模型、三维视觉及视觉语言系统。",
+    "summaryEn": "Stanford CS231n covers computer vision deep learning: CNNs, attention, detection, segmentation, generative models, 3D vision, and vision-language AI."
   },
   {
     "id": "deep-learning-CS285",
     "title": "CS285: Deep Reinforcement Learning",
     "titleEn": "CS285: Deep Reinforcement Learning",
-    "description": "# CS285: Deep Reinforcement Learning ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS188, CS189 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 CS285 这一课程现由 Sergey Levine 教授讲授，课程内容覆盖了深度强化学习领域的各方面内容，适合有一定机器学习基础的同学进行学习，具...",
-    "descriptionEn": "# CS285: Deep Reinforcement Learning ## Course Overview - University：UC Berkeley - Prerequisites：CS188, CS189 - Programming Language：Python - Course Difficulty：🌟🌟🌟🌟 - Estimated Hours：80 hours The C...",
+    "description": "# CS285: Deep Reinforcement Learning ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS189 或同等基础；熟悉强化学习、数值优化与机器学习 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 ### 概述 加州大学伯克利分校 CS285 讲解深度强化学习，从模仿学习、策略梯度到 Actor-Critic、...",
+    "descriptionEn": "# CS285: Deep Reinforcement Learning ## Course Overview - University：UC Berkeley - Prerequisites：CS189 or equivalent; familiarity with reinforcement learning, numerical optimization, and machine lea...",
     "university": "UC Berkeley",
     "path": "deep-learning/CS285",
     "programmingLanguage": "Python",
@@ -1346,15 +1346,15 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CS285 这一课程现由 Sergey Levine 教授讲授，课程内容覆盖了深度强化学习领域的各方面内容，适合有一定机器学习基础的同学进行学习，具体要求包括了解马尔可夫决策过程（MDP）等。整门课程中含有较多的公式，上课前需要有一定的心理准备。此外，教授会根据每年最新的研究进展更新课程内容以及作业...",
-    "summaryEn": "The CS285 course, currently taught by Professor Sergey Levine, covers various aspects of deep reinforcement learning. It is suitable for students with..."
+    "summary": "加州大学伯克利分校 CS285 讲解深度强化学习，从模仿学习、策略梯度到 Actor-Critic、基于模型方法、大模型强化学习与离线强化学习。",
+    "summaryEn": "UC Berkeley CS285 covers deep reinforcement learning, from imitation learning and policy gradients to actor-critic, model-based, LLM, and offline RL."
   },
   {
     "id": "deep-learning-EECS498-007",
     "title": "UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision",
     "titleEn": "UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision",
-    "description": "# UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision ## 课程简介 - 所属大学：UMich - 先修要求：Python基础，矩阵论(熟悉矩阵求导即可)，微积分 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60～80 小时 UMich 的 Computer Vision 课，课程视频和作业质...",
-    "descriptionEn": "# UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision ## Course Introduction - Offered by: UMich - Prerequisites: Basic Python, Matrix Theory (familiarity with matrix derivation is suffi...",
+    "description": "# UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision ## 课程简介 - 所属大学：UMich - 先修要求：Python、微积分、线性代数与基础概率；具备数据结构基础更佳 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60～80 小时 ### 概述 密歇根大学 EECS 498-007 / ...",
+    "descriptionEn": "# UMich EECS 498-007 / 598-005: Deep Learning for Computer Vision ## Course Introduction - Offered by: UMich - Prerequisites: Python, calculus, linear algebra, and basic probability; data structures...",
     "university": "UMich",
     "path": "deep-learning/EECS498-007",
     "programmingLanguage": "Python",
@@ -1366,14 +1366,14 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "UMich 的 Computer Vision 课，课程视频和作业质量极高，涵盖的主题非常全，同时 Assignments 的难度由浅及深，覆盖了 CV 主流模型发展的全阶段，是一门非常好的 Computer Vision 入门课。 你在每个 Assignment 里会跟随 Handouts 搭建与...",
-    "summaryEn": "The University of Michigan's Computer Vision course is of exceptionally high quality, with its videos and assignments covering an extensive range of t..."
+    "summary": "密歇根大学 EECS 498-007 / 598-005 通过六个 PyTorch 作业与一个 Mini-Project 讲解计算机视觉深度学习，从分类器延伸到生成模型。",
+    "summaryEn": "Michigan EECS 498-007 / 598-005 teaches computer vision deep learning with six PyTorch assignments and a mini-project, from classifiers to generation."
   },
   {
     "id": "deep-learning-LHY",
     "title": "国立台湾大学：李宏毅机器学习",
     "titleEn": "National Taiwan University: Machine Learning by Hung-yi Lee",
-    "description": "# 国立台湾大学：李宏毅机器学习 ## 课程简介 - 所属大学：國立台灣大學 - 先修要求：熟练掌握 Python - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 李宏毅老师是国立台湾大学的教授，其风趣幽默的授课风格深受大家喜爱，并且尤其喜欢在 PPT 中插入宝可梦等动漫元素，是个非常可爱的老师。 这门课挂着机器学习的牌子，但其课程内容之广实在令人咋舌。202...",
+    "description": "# 国立台湾大学：李宏毅机器学习 ## 课程简介 - 所属大学：國立台灣大學 - 先修要求：熟练掌握 Python - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 ### 概述 台湾大学李宏毅机器学习课程聚焦生成式人工智能、大语言模型、AI Agent、高效推理与模型适配，配十次作业与 Colab、Kaggle 实战。 ## 课程范围、版本与访问 2026...",
     "descriptionEn": "# National Taiwan University: Machine Learning by Hung-yi Lee ## Course Overview - University: National Taiwan University - Prerequisites: Proficiency in Python - Programming Language: Python - Cour...",
     "university": "National Taiwan University",
     "path": "deep-learning/LHY",
@@ -1386,15 +1386,15 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "李宏毅老师是国立台湾大学的教授，其风趣幽默的授课风格深受大家喜爱，并且尤其喜欢在 PPT 中插入宝可梦等动漫元素，是个非常可爱的老师。 这门课挂着机器学习的牌子，但其课程内容之广实在令人咋舌。2023 年及更早版本曾包含 Regression、Classification、CNN、Self-Atte...",
-    "summaryEn": "Professor Hung-yi Lee, a professor at National Taiwan University, is known for his humorous and engaging teaching style. He often incorporates fun ele..."
+    "summary": "台湾大学李宏毅机器学习课程聚焦生成式人工智能、大语言模型、AI Agent、高效推理与模型适配，配十次作业与 Colab、Kaggle 实战。",
+    "summaryEn": "Hung-yi Lee's National Taiwan University machine learning course covers generative AI, LLMs, agents, inference, and adaptation through ten homeworks."
   },
   {
     "id": "deep-learning-MIT6.S191",
     "title": "MIT 6.S191：深度学习导论",
     "titleEn": "MIT 6.S191: Introduction to Deep Learning",
-    "description": "# MIT 6.S191：深度学习导论 ## 课程简介 - 所属大学：MIT - 先修要求：会写 Python，并具备基础微积分或线性代数知识 - 编程语言：Python、PyTorch、TensorFlow - 课程难度：🌟🌟🌟 - 预计学时：40-60 学时 MIT 6.S191 是一门紧凑的深度学习基础与应用入门课。课程从神经网络、损失函数、反向传播和优化开始，再通过计算机视觉、序列建...",
-    "descriptionEn": "# MIT 6.S191: Introduction to Deep Learning ## Course Overview - University: MIT - Prerequisites: Python programming and basic calculus or linear algebra - Programming Language: Python, PyTorch, Ten...",
+    "description": "# MIT 6.S191：深度学习导论 ## 课程简介 - 所属大学：MIT - 先修要求：基础微积分与线性代数，Python 经验有帮助但不作要求 - 编程语言：Python、PyTorch、TensorFlow - 课程难度：🌟🌟🌟 - 预计学时：40-60 学时 ### 概述 MIT 6.S191 是一门紧凑的深度学习训练营，覆盖神经网络、序列建模、计算机视觉、生成式人工智能、强化学...",
+    "descriptionEn": "# MIT 6.S191: Introduction to Deep Learning ## Course Overview - University: MIT - Prerequisites: Calculus and linear algebra (Python optional) - Programming Language: Python, PyTorch, TensorFlow - ...",
     "university": "MIT",
     "path": "deep-learning/MIT6.S191",
     "programmingLanguage": "Python, PyTorch, TensorFlow",
@@ -1406,14 +1406,14 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 6.S191 是一门紧凑的深度学习基础与应用入门课。课程从神经网络、损失函数、反向传播和优化开始，再通过计算机视觉、序列建模、生成模型和语言模型等例子，把知识落到可运行的模型上。 它适合作为 CS230、CS224n 或专门 LLM 课程之前的第一门深度学习课。讲座和实验材料会让学习者较快训...",
-    "summaryEn": "MIT 6.S191 is a compact introduction to deep-learning foundations and applications. It starts with neural networks, loss functions, backpropagation, a..."
+    "summary": "MIT 6.S191 是一门紧凑的深度学习训练营，覆盖神经网络、序列建模、计算机视觉、生成式人工智能、强化学习与配套软件实验。",
+    "summaryEn": "MIT 6.S191 is a compact deep learning bootcamp covering neural networks, sequence models, vision, generative AI, RL, and hands-on software labs."
   },
   {
     "id": "deep-learning-fastai",
     "title": "fast.ai：面向程序员的实用深度学习",
     "titleEn": "fast.ai: Practical Deep Learning for Coders",
-    "description": "# fast.ai：面向程序员的实用深度学习 ## 课程简介 - 所属大学：fast.ai - 先修要求：有一定编程经验，会 Python，掌握高中数学基础 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：50 学时以上 《Practical Deep Learning for Coders》是一门以项目为先的深度学习课程。它会先带着学习者训练出有用的模型，再逐步解释计算机视...",
+    "description": "# fast.ai：面向程序员的实用深度学习 ## 课程简介 - 所属大学：fast.ai - 先修要求：有一定编程经验，会 Python，掌握高中数学基础 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：50 学时以上 ### 概述 fast.ai《面向程序员的实用深度学习》以项目驱动方式，用 PyTorch 与 fastai 讲解视觉、自然语言、表格数据、推荐系统与模型...",
     "descriptionEn": "# fast.ai: Practical Deep Learning for Coders ## Course Overview - University: fast.ai - Prerequisites: At least some programming experience, Python, and basic high-school mathematics - Programming ...",
     "university": "fast.ai",
     "path": "deep-learning/fastai",
@@ -1426,8 +1426,8 @@
     "category": "deep-learning",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "《Practical Deep Learning for Coders》是一门以项目为先的深度学习课程。它会先带着学习者训练出有用的模型，再逐步解释计算机视觉、自然语言处理、表格数据、推荐系统和部署等主题。课程使用现代 Python 工具，鼓励先动手实验，不必等到学完一长串理论才开始做项目。 它很适...",
-    "summaryEn": "Practical Deep Learning for Coders is a project-first deep-learning course. It teaches learners to build useful models early, then opens up the ideas ..."
+    "summary": "fast.ai《面向程序员的实用深度学习》以项目驱动方式，用 PyTorch 与 fastai 讲解视觉、自然语言、表格数据、推荐系统与模型部署。",
+    "summaryEn": "fast.ai Practical Deep Learning for Coders teaches applied deep learning with PyTorch and fastai through vision, NLP, tabular data, and deployment."
   },
   {
     "id": "electronics-basics-EE16",
@@ -1851,8 +1851,8 @@
     "id": "machine-learning-systems-AICS",
     "title": "智能计算系统",
     "titleEn": "Intelligent Computing Systems",
-    "description": "# 智能计算系统 ## 课程简介 - 所属大学：中国科学院大学 - 先修要求：体系结构，深度学习 - 编程语言：Python, C++, BCL - 课程难度：🌟🌟🌟 - 预计学时：100 小时+ 智能计算系统是智能的核心物质载体，每年全球要制造数以十亿计的智能计算系统（包括智能手机、智能服务器、智能可穿戴设备等），需要大量的智能计算系统的设计者和开发者。智能计算系统人才的培养直接关系到我国...",
-    "descriptionEn": "# Intelligent Computing Systems ## Course Overview - University: University of Chinese Academy of Sciences - Prerequisites: Computer Architecture, Deep Learning - Programming Languages: Python, C++,...",
+    "description": "# 智能计算系统 ## 课程简介 - 所属大学：中国科学院大学 - 先修要求：线性代数、概率论与数理统计、计算机组成原理 - 编程语言：Python, C++, BCL - 课程难度：🌟🌟🌟 - 预计学时：100 小时+ ### 概述 《智能计算系统》是贯通人工智能软硬件栈的课程，覆盖深度学习、PyTorch 框架、深度学习处理器、智能编程语言 BCL 与大模型实验。 ## 课程范围、版...",
+    "descriptionEn": "# Intelligent Computing Systems ## Course Overview - University: University of Chinese Academy of Sciences - Prerequisites: Linear algebra, probability and statistics, computer organization - Progra...",
     "university": "University of Chinese Academy of Sciences",
     "path": "machine-learning-systems/AICS",
     "programmingLanguage": "Python, C++, BCL",
@@ -1864,15 +1864,15 @@
     "category": "machine-learning-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "智能计算系统是智能的核心物质载体，每年全球要制造数以十亿计的智能计算系统（包括智能手机、智能服务器、智能可穿戴设备等），需要大量的智能计算系统的设计者和开发者。智能计算系统人才的培养直接关系到我国智能产业的核心竞争力。因此，对智能计算系统的认识和理解是智能时代计算机类专业学生培养方案中不可或缺的重要...",
-    "summaryEn": "Intelligent computing systems serve as the backbone for global AI, producing billions of devices annually, including smartphones, servers, and wearabl..."
+    "summary": "《智能计算系统》是贯通人工智能软硬件栈的课程，覆盖深度学习、PyTorch 框架、深度学习处理器、智能编程语言 BCL 与大模型实验。",
+    "summaryEn": "Intelligent Computing Systems is a full-stack AI computing course covering deep learning, PyTorch, deep learning processors, BCL, and LLM labs."
   },
   {
     "id": "machine-learning-systems-CMU10-414",
     "title": "CMU 10-414/714: Deep Learning Systems",
     "titleEn": "CMU 10-414/714: Deep Learning Systems",
-    "description": "# CMU 10-414/714: Deep Learning Systems ## 课程简介 - 所属大学：CMU - 先修要求：系统入门(eg.15-213)、深度学习入门、基本的数学知识 - 编程语言：Python, C++ - 课程难度：🌟🌟🌟 - 预计学时：100小时 深度学习的快速发展和广泛使用很大程度上得益于一系列简单好用且强大的编程框架，例如 Pytorch 和 Tensor...",
-    "descriptionEn": "# CMU 10-414/714: Deep Learning Systems ## Course Overview - University: Carnegie Mellon University (CMU) - Prerequisites: Introduction to Systems (e.g., 15-213), Basics of Deep Learning, ...",
+    "description": "# CMU 10-414/714: Deep Learning Systems ## 课程简介 - 所属大学：CMU - 先修要求：系统编程（15-213）、线性代数、微积分、概率论、基础证明、Python 和 C++、机器学习基础 - 编程语言：Python, C++ - 课程难度：🌟🌟🌟 - 预计学时：100小时 ### 概述 深度学习框架让模型开发更便捷，但其内部实现仍鲜为人知；本课...",
+    "descriptionEn": "# CMU 10-414/714: Deep Learning Systems ## Course Overview - Prerequisites: Systems programming (15-213), linear algebra, calculus, probability, basic proofs, Python, C++, machine learning basics ...",
     "university": "Carnegie Mellon University (CMU)",
     "path": "machine-learning-systems/CMU10-414",
     "programmingLanguage": "Python, C++",
@@ -1884,15 +1884,15 @@
     "category": "machine-learning-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "深度学习的快速发展和广泛使用很大程度上得益于一系列简单好用且强大的编程框架，例如 Pytorch 和 Tensorflow 等等。但大多数从业者只是这些框架的“调包侠”，对于这些框架内部的细节实现却了解甚少。如果你希望从事深度学习底层框架的开发，或者只是像我一样好奇这些框架的内部实现，那么这门课将会...",
-    "summaryEn": "The rise of deep learning owes much to user-friendly frameworks like PyTorch and TensorFlow. Yet, many users remain unfamiliar with these frameworks' ..."
+    "summary": "深度学习框架让模型开发更便捷，但其内部实现仍鲜为人知；本课程从零构建 Needle 框架，覆盖自动微分、GPU 加速与神经网络模块。",
+    "summaryEn": "The rise of deep learning owes much to frameworks such as PyTorch and TensorFlow, yet their internals remain unfamiliar to many practitioners."
   },
   {
     "id": "machine-learning-systems-CMU15-442",
     "title": "CMU 15-442/642：机器学习系统",
     "titleEn": "CMU 15-442/642: Machine Learning Systems",
-    "description": "# CMU 15-442/642：机器学习系统 ## 课程简介 - 所属大学: CMU - 先修要求: 计算机系统入门（如 15-213）、深度学习入门、基础数学知识 - 编程语言: Python、C++、CUDA（PTX）、TIRx - 课程难度: 🌟🌟🌟🌟🌟 - 预计学时: 100 小时以上 一门全栈机器学习系统课程，涵盖自动微分、现代 GPU 编程、分布式模型训练、大语言模型推理和机器...",
-    "descriptionEn": "# CMU 15-442/642: Machine Learning Systems ## Descriptions - Offered by: CMU - Prerequisites: Intro to Computer Systems (e.g., 15-213), Intro to Deep Learning, Basic Math - Programming Languages: Py...",
+    "description": "# CMU 15-442/642：机器学习系统 ## 课程简介 - 所属大学: CMU - 先修要求: 系统编程（15-213）、线性代数、基础数学、Python 和 C/C++、机器学习或人工智能基础 - 编程语言: Python、C++、CUDA（PTX）、TIRx - 课程难度: 🌟🌟🌟🌟🌟 - 预计学时: 100 小时以上 ### 概述 CMU 15-442/642 是覆盖全栈的机...",
+    "descriptionEn": "# CMU 15-442/642: Machine Learning Systems ## Descriptions - Prerequisites: Systems programming (15-213), linear algebra, basic math, Python and C/C++, machine learning or AI - Offered by: CMU - Pro...",
     "university": "CMU",
     "path": "machine-learning-systems/CMU15-442",
     "programmingLanguage": "Python, C++, CUDA (PTX), TIRx",
@@ -1904,15 +1904,15 @@
     "category": "machine-learning-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "一门全栈机器学习系统课程，涵盖自动微分、现代 GPU 编程、分布式模型训练、大语言模型推理和机器学习编译抽象。课程作业包括构建自动微分框架、实现分布式训练机制，以及面向 NVIDIA Blackwell 硬件优化 FP16 GEMM 算子。",
-    "summaryEn": "A full-stack machine learning systems course covering automatic differentiation, modern GPU programming, distributed model training, LLM inference, an..."
+    "summary": "CMU 15-442/642 是覆盖全栈的机器学习系统课程，内容涵盖自动微分、GPU 内核、分布式训练、大语言模型服务与机器学习编译。",
+    "summaryEn": "CMU 15-442/642 covers machine learning systems: automatic differentiation, GPU kernels, distributed training, LLM serving, and compilation."
   },
   {
     "id": "machine-learning-systems-EML",
     "title": "MIT6.5940: TinyML and Efficient Deep Learning Computing",
     "titleEn": "MIT6.5940: TinyML and Efficient Deep Learning Computing",
-    "description": "# MIT6.5940: TinyML and Efficient Deep Learning Computing ## 课程简介 - 所属大学：MIT - 先修要求：体系结构、深度学习基础、 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：50小时 这门课由 MIT 的 [Song Han](https://hanlab.mit.edu/songhan) 教授讲授，侧重于...",
-    "descriptionEn": "# MIT6.5940: TinyML and Efficient Deep Learning Computing ## Descriptions - Offered by: MIT - Prerequisites: Computer architecture, Deep Learning - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟 -...",
+    "description": "# MIT6.5940: TinyML and Efficient Deep Learning Computing ## 课程简介 - 所属大学：MIT - 先修要求：计算机体系结构（6.191）、机器学习入门（6.390） - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：50小时 ### 概述 MIT 6.5940 讲解高效深度学习计算，涵盖剪枝、量化、神经网络架构搜索...",
+    "descriptionEn": "# MIT6.5940: TinyML and Efficient Deep Learning Computing ## Descriptions - Offered by: MIT - Prerequisites: Computer architecture (6.191) and introductory machine learning (6.390) - Programming Lan...",
     "university": "MIT",
     "path": "machine-learning-systems/EML",
     "programmingLanguage": "Python",
@@ -1924,15 +1924,15 @@
     "category": "machine-learning-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课由 MIT 的 Song Han 教授讲授，侧重于高效的机器学习训练、推理技术。学生需要有一定的深度学习方面的知识基础。 课程主要分为三个部分，首先讲授了让神经网络轻量化的各种关键技术，例如剪枝、量化、蒸馏、网络架构搜索等等。有了这些基础之后，课程第二部分会讲授面向特定领域场景的各种高效优化技...",
-    "summaryEn": "This course, taught by MIT Professor Song Han, focuses on efficient machine learning techniques. Students are expected to have a pre-requisite of deep..."
+    "summary": "MIT 6.5940 讲解高效深度学习计算，涵盖剪枝、量化、神经网络架构搜索、知识蒸馏、大语言模型高效部署与分布式训练。",
+    "summaryEn": "MIT 6.5940 covers efficient deep learning: pruning, quantization, architecture search, distillation, LLM deployment, and distributed training."
   },
   {
     "id": "machine-learning-systems-MLC",
     "title": "Machine Learning Compilation",
     "titleEn": "Machine Learning Compilation",
-    "description": "# Machine Learning Compilation ## 课程简介 - 所属大学：Bilibili 大学 - 先修要求：机器学习/深度学习基础 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：30小时 这门课是机器学习编译领域的顶尖学者陈天奇在2022年暑期开设的一门在线课程。其实机器学习编译无论在工业界还是学术界仍然是一个非常前沿且快速更迭的领域，国内外此前还没有...",
-    "descriptionEn": "# Machine Learning Compilation ## Course Overview - University: Online course - Prerequisites: Foundations in Machine Learning/Deep Learning - Programming Language: Python - Difficulty: 🌟🌟🌟 - Estima...",
+    "description": "# Machine Learning Compilation ## 课程简介 - 所属大学：在线课程 - 先修要求：Python 与 NumPy；了解一种深度学习框架（PyTorch、TensorFlow 或 JAX）；有 C/CUDA 系统编程经验更佳 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：30 小时 ### 概述 《Machine Learning Compi...",
+    "descriptionEn": "# Machine Learning Compilation ## Course Overview - University: Online course - Prerequisites: Python and NumPy; background in a deep learning framework (PyTorch, TensorFlow, or JAX); systems progra...",
     "university": "Online course",
     "path": "machine-learning-systems/MLC",
     "programmingLanguage": "Python",
@@ -1944,8 +1944,8 @@
     "category": "machine-learning-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课是机器学习编译领域的顶尖学者陈天奇在2022年暑期开设的一门在线课程。其实机器学习编译无论在工业界还是学术界仍然是一个非常前沿且快速更迭的领域，国内外此前还没有为这个方向专门开设的相关课程。因此如果对机器学习编译感兴趣想有个全貌性的感知的话，可以学习一下这门课。 本课程主要以 Apache T...",
-    "summaryEn": "This course, offered by top scholar Chen Tianqi during the summer of 2022, focuses on the field of machine learning compilation. As of now, this area ..."
+    "summary": "《Machine Learning Compilation》是陈天奇 2022 年暑期开设的在线课程，讲解 Apache TVM 抽象、TensorIR 调度与计算图优化如何把模型编译到多种硬件。",
+    "summaryEn": "Machine Learning Compilation is a 2022 online course by Tianqi Chen on Apache TVM abstractions, TensorIR, and graph optimization for deployment."
   },
   {
     "id": "machine-learning-CS189",
