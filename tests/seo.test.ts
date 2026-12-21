@@ -997,6 +997,25 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers documents archive submission and the L0 stdout check (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const git = html.split('\n').find(line => /<strong>(?:Git and submission|Git discipline|Git 规范)/.test(line)) || ''
+    const lab0 = html.split('\n').find(line => line.startsWith('<li><strong>L0')) || ''
+    assert.doesNotMatch(git, /pulls the repository|拉取仓库/)
+    assert.match(git, /<code>lab0<\/code>.*<code>lab1<\/code>/)
+    assert.match(git, locale === 'zh' ? /保留编译时自动生成的 Git 提交记录/ : /preserve the Git commits created automatically during compilation/)
+    assert.match(git, locale === 'zh'
+      ? /<code>make submit<\/code>.*打包并自动上传.*手动上传 <code>submit\.zip<\/code>/
+      : /<code>make submit<\/code>.*package and automatically upload.*manually upload <code>submit\.zip<\/code>/)
+    assert.match(lab0, locale === 'zh'
+      ? /<code>src\/Main\.java<\/code>.*从命令行参数读取文件路径.*原样输出到.*<code>stdout<\/code>/
+      : /<code>src\/Main\.java<\/code>.*file path from the command line.*unchanged to <code>stdout<\/code>/)
+    assert.match(lab0, /<code>make run FILEPATH=hello\.txt<\/code>.*<code>cat hello\.txt<\/code>/)
+    assert.match(lab0, locale === 'zh' ? /多余的换行/ : /extra newline/)
+  })
+
   test(`NJU Compilers L4 covers both IR checks (${locale})`, async () => {
     const coursePath = 'compilers/NJU-Compilers'
     const { course } = await loadCourse(locale, coursePath)
