@@ -8,7 +8,9 @@
 
 - 正文、指南、测试与本说明初稿：`1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`
 - 派生数据：`d415434554fc2eebb4fcc2b20ea63de9040c5158`
-- 最终验证记录补记提交见本文件后续提交，最终 head 见 PR。
+- 首次验证记录：`d2bbc7c833a97d5240eb333eb8168b8d7beed30d`
+- 合并最新 `main`（`b191994d4dc933eaf912c0849b5ca2e8432825d9`，含 C11 PR #14）：`f534665e678ca482374f6df5a7f6ef21a78fa0ed`；`tests/seo.test.ts` 尾部冲突保留本卡与 C11 两侧全部用例及本卡 `courseCatalog` 导入，`course-guides.ts` 与派生数据保留两卡内容。
+- 本次验证记录补记提交见本文件后续提交，最终 head 见 PR。
 
 ## 交付范围
 
@@ -65,14 +67,14 @@
 
 ## 验证结果（2026-12-21）
 
-验证对应 base `f1f8cb23e8bb1da2aeb65b535d713d4af000ca74`，内容提交 `1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`，派生数据提交 `d415434554fc2eebb4fcc2b20ea63de9040c5158`。所有检查在最后代码/数据提交后串行执行，未并行运行重活；构建前 load average 2.69，MemAvailable 21GiB。
+首次验证基线为 `f1f8cb23e8bb1da2aeb65b535d713d4af000ca74`（内容提交 `1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`，派生数据提交 `d415434554fc2eebb4fcc2b20ea63de9040c5158`），首次 SEO 结果为 334/334。合入最新 `origin/main`（`b191994d4dc933eaf912c0849b5ca2e8432825d9`，PR #14）后的合并提交 `f534665e678ca482374f6df5a7f6ef21a78fa0ed` 上重新串行执行全部检查，以下为合并后最终结果，未并行运行重活；构建前 load average 3.20，MemAvailable 21GiB。
 
-- `npm run test:seo`：退出码 0；`# tests 334`、`# pass 334`、`# fail 0`，`duration_ms 21088.968716`（含本卡新增 2 项回归及全部既有课程/SEO 断言）。
-- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`，`duration_ms 1413.821579`。
-- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1701.764095`（无 UI 代码改动，执行作回归确认）。
+- `npm run test:seo`：退出码 0；`# tests 390`、`# pass 390`、`# fail 0`，`duration_ms 20790.41439`（含本卡新增 2 项回归、C11 安全课程回归及全部既有课程/SEO 断言）。
+- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`，`duration_ms 1972.699009`。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1793.56237`（无 UI 代码改动，执行作回归确认）。
 - `./node_modules/.bin/tsc --noEmit`：退出码 0。
 - `npm run lint`：退出码 0（`eslint` 无告警输出）。
-- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 9.2s`；`✓ Generating static pages using 19 workers (445/445) in 17.5s`；保留基线已有的 Next.js `middleware` 文件约定弃用提示；构建内嵌的 `data:generate` 未产生额外派生文件差异，构建后 `git status` 干净。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 4.6s`；`✓ Generating static pages using 19 workers (445/445) in 18.0s`；保留基线已有的 Next.js `middleware` 文件约定弃用提示；构建内嵌的 `data:generate` 未产生额外派生文件差异，构建后 `git status` 干净。
 - 派生数据命令与输出：
 
 ```text
@@ -84,7 +86,7 @@ Generated 148 course search entries
 Generated SEO routes and 296 course revisions
 ```
 
-- `src/data/generated/catalog-routes.json` 无 diff；`course-search-index.json` 仅 6 路径 × 2 语言的 12 条目标记录更新；`course-revisions.json` 仅 12 条目标正文记录更新哈希与 `lastModified`，日期均为内容提交时间 `2026-12-21T13:55:37.000Z`，其余 284 条记录不变。
+- `src/data/generated/catalog-routes.json` 无 diff；本卡派生提交相对内容提交仅更新 6 路径 × 2 语言的 12 条目标搜索记录与 12 条目标正文修订记录，`lastModified` 均为内容提交时间 `2026-12-21T13:55:37.000Z`；合入 `main` 后再次运行 `npm run data:generate` 无新增 diff，C11 的派生结果原样保留。
 
 ### 静态 HTML 与 HTTP 核对
 
