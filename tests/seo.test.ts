@@ -504,6 +504,21 @@ test('CMU 15-442 project requires the poster, code and MLSys 2025 PDF on Autolab
   }
 })
 
+test('CMU 10-414 project check-in requires a graded Gradescope submission after the meeting', async t => {
+  const coursePath = 'machine-learning-systems/CMU10-414'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const project = html.match(/<h2[^>]*>(?:Final Project|期末项目)<\/h2>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(project, locale === 'zh'
+        ? /10 分钟讨论。会后，由一名组员在 2026 年 11 月 16 日 23:59 前将助教反馈 PDF 上传到 Gradescope 的 Project Check-in 作业，并在提交中添加全体组员/
+        : /10-minute discussion with the mentor TA\. After the meeting, one group member must upload the TA feedback PDF to the Project Check-in assignment on Gradescope by 11:59 p\.m\. on November 16, 2026, and add all group members to the submission/)
+      assert.match(project, locale === 'zh' ? /中期检查按完成情况计分/ : /The check-in is graded for completion/)
+    })
+  }
+})
+
 test('CMU 10-414 final project allows teams of two or three and only a solo exception', async t => {
   const coursePath = 'machine-learning-systems/CMU10-414'
   for (const locale of ['en', 'zh'] as const) {
