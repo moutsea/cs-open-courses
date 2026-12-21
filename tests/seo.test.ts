@@ -834,3 +834,23 @@ for (const locale of ['en', 'zh'] as const) {
       : /The full public suite passes, including the feature tests and both algorithm tasks/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A6 includes the Problem 1 written submission (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.split('\n').find(line => line.startsWith('<li><strong>Linear Types')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 6|第 6 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    assert.match(assignment, locale === 'zh'
+      ? /Wadler.*第 1 题（占作业 20%）.*给出示例程序的类型或解释为何无法定型/
+      : /Wadler.*Problem 1 \(20% of the assignment\).*give each example program’s type or explain why it cannot be typed/)
+    assert.match(assignment, locale === 'zh'
+      ? /产出：第 1 题书面答案与通过测试的两部分程序/
+      : /Output is the Problem 1 write-up and both tested programs/)
+    assert.match(week, /Wadler[\s\S]*<code>Concat<\/code>/)
+    assert.match(week, locale === 'zh'
+      ? /可检查产出：<\/strong> 第 1 题书面答案齐备，两组测试通过/
+      : /Checkable output:<\/strong> The Problem 1 write-up is complete and both test suites pass/)
+  })
+}

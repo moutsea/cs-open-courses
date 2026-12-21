@@ -93,3 +93,7 @@
 
 - [剑桥 2023/24 Semantics 大纲](https://www.cl.cam.ac.uk/teaching/2324/Semantics/)将 Paper 6 第 9、10 题列为笔试，并单列 3 小时建议辅导。[剑桥本科教学说明](https://www.undergraduate.study.cam.ac.uk/courses/how-will-i-be-taught)说明辅导不计分。双语作业段落分别说明笔试和辅导，保留材料权限说明和自拟练习。
 - [上交 2026 实验算法题说明](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/algorithm.html)说明本地 grader 从 `public-tests/suite.yaml` 读取公开算法用例，并按 `compilerlab.yaml` 的 `algorithms` 条目编译源码。双语第 8 周只检查配置和必做功能点，第 10 周实现并登记两道算法题后再用完整公开套件验收。
+
+## 第七轮复审事实核对
+
+- [CS242 Fall 2019 A6](https://stanford-cs242.github.io/f19/assignments/assign6/) 第 1.1 节占作业 20%，要求阅读 Wadler，解释线性类型的观点并判断示例程序能否定型。Submission 要求提交 `assign6.zip` 和第 1 题书面答案。双语作业清单与第 6 周均核验书面答案和两组程序测试。
