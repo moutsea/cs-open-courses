@@ -4,6 +4,12 @@
 
 本卡为单卡单 PR，分支 `feature/1e21fa70-c0a3-431d-9-pgr`，目标分支 `main`。合并与部署由「部署与验收」流程处理，本卡不建集成分支，不等待父卡统一发布。每个提交信息均带本卡号 `[1e21fa70]`。
 
+实现提交：
+
+- 正文、指南、测试与本说明初稿：`1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`
+- 派生数据：`d415434554fc2eebb4fcc2b20ea63de9040c5158`
+- 最终验证记录补记提交见本文件后续提交，最终 head 见 PR。
+
 ## 交付范围
 
 仅修改 `course-content/{en,zh}/` 下 `computer-graphics/` 的 6 对双语页、同路径既有指南 `computer-graphics/GAMES101`、`tests/seo.test.ts` 的针对性回归、`src/data/generated/` 派生数据与本说明。范围外未改：其他目录课程、共享分类指南与 FAQ（`src/data/category-guides.ts`）、页面模板、解析器、标题策略、自动更新流程、`src/data/course-videos.json`。
@@ -57,6 +63,45 @@
 - **F 卡 / 共享文案：** `src/data/category-guides.ts` 中 computer-graphics 分类指南与 FAQ 仍保留旧的 GAMES101/GAMES103 先修口径（如 GAMES103 写“需要大学物理、C#”），共享 FAQ 模板中的第一人称问句与其他目录课程文案亦未在本卡范围内处理，归 F 与对应课程卡。
 - **其他课程卡：** 其他目录课程正文中的旧自述与译写由 C01–C12 各卡负责，本卡未触碰。
 
-## 验证结果（提交后补记）
+## 验证结果（2026-12-21）
 
-待最终提交后补充实测输出、base/head SHA、构建 HTML/API/搜索核对与内部文档隔离结果。
+验证对应 base `f1f8cb23e8bb1da2aeb65b535d713d4af000ca74`，内容提交 `1e7a03cd267d267890fbeed3f1b7b9fe0fbda447`，派生数据提交 `d415434554fc2eebb4fcc2b20ea63de9040c5158`。所有检查在最后代码/数据提交后串行执行，未并行运行重活；构建前 load average 2.69，MemAvailable 21GiB。
+
+- `npm run test:seo`：退出码 0；`# tests 334`、`# pass 334`、`# fail 0`，`duration_ms 21088.968716`（含本卡新增 2 项回归及全部既有课程/SEO 断言）。
+- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`，`duration_ms 1413.821579`。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1701.764095`（无 UI 代码改动，执行作回归确认）。
+- `./node_modules/.bin/tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0（`eslint` 无告警输出）。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 9.2s`；`✓ Generating static pages using 19 workers (445/445) in 17.5s`；保留基线已有的 Next.js `middleware` 文件约定弃用提示；构建内嵌的 `data:generate` 未产生额外派生文件差异，构建后 `git status` 干净。
+- 派生数据命令与输出：
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+- `src/data/generated/catalog-routes.json` 无 diff；`course-search-index.json` 仅 6 路径 × 2 语言的 12 条目标记录更新；`course-revisions.json` 仅 12 条目标正文记录更新哈希与 `lastModified`，日期均为内容提交时间 `2026-12-21T13:55:37.000Z`，其余 284 条记录不变。
+
+### 静态 HTML 与 HTTP 核对
+
+- 静态构建 HTML（`.next/server/app/{en,zh}/course/computer-graphics/` 共 12 页，`STATIC_HTML_CHECKED=12 FAILURES=0`）：每页唯一 H1 与课程 `title` 一致；`<title>` 含对应 SEO 标题及站点后缀；`meta[name=description]`、OG/Twitter 标题与描述、canonical、`en`/`zh`/`x-default` 语言互链与 `getCourseSeo` 一致；描述 ≤158 字符、有句末标点、无省略号；JSON-LD `WebPage.name/description/url/inLanguage`、`Course.name/description/url/sameAs`、`FAQPage.mainEntity` 数量与页面 FAQ 一致；文章可见正文含 `2026-12-21`，无第一人称/旧自述/微信号。
+- 站点地图核对：12 个目标路径的英文与中文条目 `lastmod` 均为 `2026-12-21T13:55:37.000Z`，与正文修订记录一致。
+- `next start -p 3107` 实际 HTTP 核对（`HTTP_PAGES_CHECKED=12 FAILURES=0`）：12 个目标详情页全部 200；`/courses/computer-graphics` 与 `/zh/courses/computer-graphics` 200 且包含 6 门课程；`/api/en/courses` 与 `/api/zh/courses` 200 且 `computer-graphics` 分类含 6 条目标记录、摘要/描述干净；6 组查询 × 2 语言共 12 次搜索 API 均命中预期路径（`15-362`、`CS148`、`GAMES101`、`GAMES103`、`GAMES202`、`00106501`）；`/api/docs` 与 `/internal-docs/course-description-graphics.md` 均返回 404。
+- 内部文档隔离：`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 对文件名 `course-description-graphics`、正文标题“计算机图形学双语课程简介重写”与外部标识 `csopencourses-seo-20261217-04-graphics` 均为 0 命中；`src/app` 与构建路由无 `/api/docs`；本文仅位于根目录 `internal-docs/`。
+
+### 公开正文复扫与归属
+
+- 本卡 12 个 Markdown 源文件、课程摘要、SEO 描述、目录、搜索索引与课程 API：英文第一人称、中文“我/咱/笔者/本人/亲测”、旧自述与微信号/引流均为 0 命中；构建 HTML 的文章可见正文中，本卡新增正文与旧自述为 0 命中，中文页的共享渲染器注入见下一项（测试与静态扫描分别核对）。人工排除的误报包括 `@indevn`、`C++`、`SDF`、`SVGF`、`SSAA`、`WebGL` 等领域缩写、URL 与代码标识符；GAMES202 第 8 周标题原拟使用罗马数字 `I`，已改写为 `part 1` 以避免第一人称误报；USTC 两页仅将原 CRLF 行尾统一为 LF，并移除 B 站链接的 `spm_id`/`vd_source` 跟踪参数；GAMES103 链接文字中的拼写 `Unoffical` 更正为 `Unofficial`（URL 未变）。
+- **R 卡（共享渲染器）：** 中文构建页在 `## 课程资源` 后仍出现 `添加微信liangtangjhz免费领取互联网大厂面试资料`，来自基线 `src/lib/markdownProcessor.ts`，本卡 12 个源文件与派生摘要零命中，待 R 卡修复。
+- **F 卡（共享组件/文案）：** 完整 HTML 中仍可见共享组件的 `My learning`/`我的学习`、`We Also Build`/`我们的其他产品` 与共享 FAQ 模板问句（如 `Where do I find ... assignments and labs?`），不属于课程正文与课程摘要，待 F 卡处理；`src/data/category-guides.ts` 的 computer-graphics 分类指南/FAQ 仍保留旧的 GAMES103 先修口径（大学物理、C#）与 GAMES101 统一 C++ 表述，归共享分类文案卡处理。
+- **其他课程卡：** 其他目录课程正文尚未由本卡清理，按各课程卡与最终合入卡安排复扫；本卡未改动其他目录文件。
+
+### 已知核对限制
+
+- CMU `15362/15462.courses.cs.cmu.edu` 在本环境直连超时，Fall 2026 学期信息由公开搜索索引到的官方页面/课堂 slides 片段与直接抓取的公开 GitHub Scotty3D README、A0–A5 规格交叉核对；上线前如需更高保证可在可直连网络复访官网。
+- GAMES101 作业 3 的 UCSB PDF 链接与 BBS 更正帖替换链接在核对时返回 404，作业 3 任务由课程安排与公开镜像材料交叉核对；`Final_Project.pdf` 下载中途超时，仅核对已取得的发布日期与选题片段。
+- GAMES202 作业 4/5 PDF 来自 BBS 链接与公开镜像，作业 5 的百度云输入数据未下载；GAMES103 的阿里云盘 PPT 未登录下载，Unity 工程包仅核对页面链接与 PDF 要求，未运行 Unity 模拟。
