@@ -1056,6 +1056,17 @@ for (const locale of ['en', 'zh'] as const) {
       assert.doesNotMatch(description, /no coding projects|没有编程项目/)
     }
   })
+
+  test('second review: ' + locale + '/MIT6.824 distinguishes the schedule from earlier videos', async () => {
+    const { course } = await loadCourse(locale, 'parallel-distributed-systems/MIT6.824')
+    assert.match(course.content, locale === 'en'
+      ? /Spring 2026 schedule[^\n]*lists lecture notes, readings, and labs/
+      : /Spring 2026 日程[^\n]*列出讲义、阅读材料和实验/)
+    assert.match(course.content, locale === 'en'
+      ? /earlier lecture videos[^\n]*mit-public-courses-cn-translatio\.gitbook\.io/
+      : /较早课程的[^\n]*中文翻译视频[^\n]*mit-public-courses-cn-translatio\.gitbook\.io/)
+    assert.doesNotMatch(course.content, /links are provided from each lecture|每讲链接见/)
+  })
 }
 
 test('second review: en/CS144 separates successive RTTs from the autocorrelation lags', async () => {

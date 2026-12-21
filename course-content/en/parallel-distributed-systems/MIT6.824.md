@@ -110,7 +110,8 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 
 - Course Website: [MIT 6.5840 Spring 2026](https://pdos.csail.mit.edu/6.824/), [2025 archive](http://nil.csail.mit.edu/6.5840/2025/), [2024 archive](http://nil.csail.mit.edu/6.5840/2024/), [2023 archive](http://nil.csail.mit.edu/6.5840/2023/), [2022 archive](http://nil.csail.mit.edu/6.824/2022/), [2021 archive](http://nil.csail.mit.edu/6.824/2021/), [2020 archive](http://nil.csail.mit.edu/6.824/2020/)
 - Information: [General information and grading](https://pdos.csail.mit.edu/6.824/general.html)
-- Lecture Videos: links are provided from each lecture on the [Spring 2026 schedule](https://pdos.csail.mit.edu/6.824/schedule.html); a Chinese translation of the earlier lecture videos is available at [MIT 6.824 中文翻译](https://mit-public-courses-cn-translatio.gitbook.io/mit6-824/)
+- Course materials: the [Spring 2026 schedule](https://pdos.csail.mit.edu/6.824/schedule.html) lists lecture notes, readings, and labs.
+- Lecture Videos: see the earlier lecture videos with [Chinese translation](https://mit-public-courses-cn-translatio.gitbook.io/mit6-824/).
 - Textbook: None; reading is from classic papers such as MapReduce, GFS, Paxos, Raft, ZooKeeper, Spanner, and SUNDR
 - Assignments: [Spring 2026 schedule and five labs](https://pdos.csail.mit.edu/6.824/schedule.html), with individual lab pages for [Lab 1 MapReduce](https://pdos.csail.mit.edu/6.824/labs/lab-mr.html), [Lab 2 KV server](https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html), [Lab 3 Raft](https://pdos.csail.mit.edu/6.824/labs/lab-raft1.html), [Lab 4 KV Raft](https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html), and [Lab 5 Sharded KV](https://pdos.csail.mit.edu/6.824/labs/lab-shard1.html)
 - Archive materials: the 2021 site preserves the earlier Lab 1–4 sequence and is the basis of the community lab notes below; do not mix 2021 lab instructions with the Spring 2026 repository.

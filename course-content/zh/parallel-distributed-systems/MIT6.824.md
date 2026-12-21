@@ -110,7 +110,8 @@ Spring 2026 实验时间表：Lab 1 MapReduce（2026-02-13）、Lab 2 Key/Value 
 
 - 课程网站：[MIT 6.5840 Spring 2026](https://pdos.csail.mit.edu/6.824/)、[2025 归档](http://nil.csail.mit.edu/6.5840/2025/)、[2024 归档](http://nil.csail.mit.edu/6.5840/2024/)、[2023 归档](http://nil.csail.mit.edu/6.5840/2023/)、[2022 归档](http://nil.csail.mit.edu/6.824/2022/)、[2021 归档](http://nil.csail.mit.edu/6.824/2021/)、[2020 归档](http://nil.csail.mit.edu/6.824/2020/)
 - 课程信息：[General information 与评分说明](https://pdos.csail.mit.edu/6.824/general.html)
-- 课程视频：每讲链接见 [Spring 2026 日程](https://pdos.csail.mit.edu/6.824/schedule.html)；较早课程的[中文翻译视频](https://mit-public-courses-cn-translatio.gitbook.io/mit6-824/)可参考
+- 课程资料：[Spring 2026 日程](https://pdos.csail.mit.edu/6.824/schedule.html)列出讲义、阅读材料和实验。
+- 课程视频：可参考较早课程的[中文翻译视频](https://mit-public-courses-cn-translatio.gitbook.io/mit6-824/)。
 - 课程教材：无，以经典论文为主（MapReduce、GFS、Paxos、Raft、ZooKeeper、Spanner、SUNDR 等）
 - 课程作业：[Spring 2026 日程与五个实验](https://pdos.csail.mit.edu/6.824/schedule.html)，各实验页面为 [Lab 1 MapReduce](https://pdos.csail.mit.edu/6.824/labs/lab-mr.html)、[Lab 2 KV 服务器](https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html)、[Lab 3 Raft](https://pdos.csail.mit.edu/6.824/labs/lab-raft1.html)、[Lab 4 KV Raft](https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html) 与 [Lab 5 分片 KV](https://pdos.csail.mit.edu/6.824/labs/lab-shard1.html)
 - 归档资料：2021 站点保留较早的 Lab 1–4 序列，也是下方社区笔记的基础；不要把 2021 实验说明与 Spring 2026 仓库混用。
