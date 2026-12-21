@@ -168,3 +168,18 @@ Generated SEO routes and 296 course revisions
 三项聚焦测试各在旧正文上复现两个语言断言失败，修改后各通过两个语言断言。串行验证通过，SEO 243/243、UI 30/30、搜索缺口 124/124，类型检查、lint 和生产构建均退出 0。生产构建生成 445 个静态页，保留 Next.js 对现有 `middleware` 文件约定的弃用提示。原卡 28 个中英文详情页的 SEO 元数据和结构化数据均复核通过，本轮作业段落在生产构建页中核对 6/6 通过。
 
 生成器产出 148 条搜索记录和 296 条课程修订。本轮只更新 LHY 的两条双语修订，搜索索引和目录路由保持一致。生产构建重跑生成器后，派生文件无差异。完整复审范围为 `e60fed00a93adde377ed6108c0d8c77eb2db4610` 到最终本地 HEAD，包含 36 个文件和 14 对双语课程。
+
+## 五次返工记录
+
+2026-12-21 对照第五次评审版本 `037c0f6736c532093ed35853b005f09eddc16bbb`。两项漏交均源于双语 Markdown 正文缺少提交步骤。课程详情页经 `loadCourse` 加载正文、`markdownToHTML` 转换，再由 `MDXRenderer` 显示。本轮在课程项目段落补齐交付要求，沿用现有加载与渲染流程。官方网页直连未成功，依据留存的官方原页核对。
+
+| 评审问题 | 官方依据与修法 | 双语回归 |
+| --- | --- | --- |
+| CMU 15-442 海报文件和源码漏交，`fae3ef0` | [Spring 2026 Logistics](https://mlsyscourse.org/logistics) 要求展示截止前将海报文件上传 Autolab，报告截止前向 Autolab 提交项目源码和 MLSys 2025 格式 PDF。补充在 Autolab 标记组员为协作者，并在报告中列出全体组员。 | 旧正文的中英文断言各失败一次。修后两个语言均通过，生产 HTML 核对了海报、源码、PDF 和组员标记。 |
+| CMU 10-414 中期检查作业漏交，`b37c829` | [Fall 2026 Final Project 的 Project Check-in](https://dlsyscourse.org/project/#project-check-in) 要求会后由一名组员在 2026 年 11 月 16 日 23:59 前，将助教反馈 PDF 上传到 Gradescope 的 Project Check-in 作业，并添加全体组员。正文补充了这些步骤及按完成情况计分的要求。 | 旧正文的中英文断言各失败一次。修后两个语言均通过，生产 HTML 核对了会后提交、提交人、文件、入口、截止时间和组员。 |
+
+两项聚焦回归共四个语言子测试，旧正文全部失败，修后全部通过。串行验证通过，`npm run test:seo` 249/249，`npm run test:ui` 30/30，`npm run test:gaps` 124/124，`node_modules/.bin/tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build` 均退出 0。生产构建生成 445 个静态页，保留 Next.js 对现有 `middleware` 文件约定的弃用提示。
+
+生产 HTML 核对本轮四页的项目提交步骤，结果为 4/4。完整复核原卡 28 页的 H1、SEO 元数据、canonical、双语互链、Course/WebPage/FAQPage 和可见核对日期，另将目录和搜索索引的语言对应摘要与生产 HTML 正文概述逐一比对，两项复核均为 28/28。生成器产出 148 条搜索记录和 296 条修订，仅两门课程的四条双语修订发生变化。目录路由和搜索索引保持一致，生产构建重跑生成器后无派生文件差异。
+
+完整复审范围从共同基线 `e60fed00a93adde377ed6108c0d8c77eb2db4610` 到最终提交，覆盖 36 个文件和 14 对双语课程。沿用 PR #12。
