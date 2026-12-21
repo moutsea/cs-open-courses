@@ -233,7 +233,7 @@ export const courseGuides: Record<string, CourseGuide> = {
     en: {
       title: 'CS224n NLP Study Guide: Assignments, GPT-2 Project & Notes',
       description: 'Stanford CS224n teaches NLP with deep learning through four assignments and a GPT-2 or custom final project, with public handouts and 2024 videos.',
-      prerequisites: 'The official Winter 2026 prerequisite is proficiency in Python; assignments use NumPy and PyTorch, and prior deep-learning experience helps with backpropagation and attention.',
+      prerequisites: 'Winter 2026 requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Assignments use NumPy and PyTorch.',
       steps: ['Follow the Winter 2026 schedule: implement word vectors and neural network foundations in Assignments 1–2 and verify gradients numerically.', 'Build self-attention and Transformer components in Assignment 3, then run the LLM benchmarking and evaluation tasks in Assignment 4.', 'For the final project, choose the default GPT-2 build with three downstream tasks or a custom language project; complete the proposal, milestone, report, and poster.', 'Keep one offering\'s handouts and starter code together because old assignments are not accepted.'],
       pitfalls: 'Assignments change every year, so old solutions and old project descriptions are misleading. Public 2024 videos and handouts can support self-study, but Gradescope grading, current Canvas videos, and Ed require Stanford enrollment; copying another group\'s code violates the course policy.',
       version: 'Verified 2026-12-21 against the Stanford Winter 2026 CS224n site. Public 2024 lecture videos and current handouts are open; current lectures, Canvas, Ed, and Gradescope require Stanford access, and project teams receive compute credits from listed sponsors.'
@@ -241,7 +241,7 @@ export const courseGuides: Record<string, CourseGuide> = {
     zh: {
       title: 'CS224n 自然语言处理中文资料：作业与 GPT-2 项目',
       description: '斯坦福 CS224n 深度学习自然语言处理指南：4 次作业加 GPT-2 或自选期末项目，公开讲义与 2024 视频可自学，附先修与项目步骤。',
-      prerequisites: '2026 年冬季学期官方先修要求为熟练使用 Python；作业使用 NumPy 与 PyTorch，具备深度学习基础更便于理解反向传播与注意力。',
+      prerequisites: '2026 年冬季学期要求熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助。作业使用 NumPy 与 PyTorch。',
       steps: ['按 2026 年冬季学期日程，在作业 1–2 中实现词向量与神经网络基础，并用数值方法检查梯度。', '在作业 3 中实现自注意力与 Transformer 组件，在作业 4 中完成大语言模型基准测试与评估任务。', '期末项目可选择实现 GPT-2 并完成三个下游任务的默认题目，或自选语言项目；按提案、里程碑、报告与海报推进。', '同一学期的讲义与起始代码配套使用，旧年份作业不计分。'],
       pitfalls: '作业每年变化，旧解答与旧项目说明会误导学习。公开的 2024 年视频与讲义可以支持自学，但 Gradescope 评分、当期 Canvas 视频与 Ed 需要斯坦福选课权限；查看其他小组代码违反课程规定。',
       version: '2026-12-21 对照斯坦福 Winter 2026 CS224n 官网核对。2024 年公开讲座视频与当期讲义可访问；当期课堂、Canvas、Ed 与 Gradescope 需要斯坦福权限，项目团队可获得页面所列赞助商的算力额度。'

@@ -3,7 +3,7 @@
 ## Course Overview
 
 - University: MIT
-- Prerequisites: Python programming and basic calculus or linear algebra
+- Prerequisites: Calculus and linear algebra (Python optional)
 - Programming Language: Python, PyTorch, TensorFlow
 - Course Difficulty: 🌟🌟🌟
 - Estimated Study Hours: 40-60 hours

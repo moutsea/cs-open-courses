@@ -6,18 +6,23 @@ import { tmpdir } from 'node:os'
 import { JSDOM } from 'jsdom'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { NextIntlClientProvider } from 'next-intl'
+import { NextRequest } from 'next/server'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { GET as getCourses } from '../src/app/api/[locale]/courses/route'
+import { GET as searchCourses } from '../src/app/api/search/route'
 import MDXRenderer from '../src/components/MDXRenderer'
 import CourseFactSheet from '../src/components/CourseFactSheet'
 import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
 import CourseStudyGuide from '../src/components/CourseStudyGuide'
-import { categoryFaqs } from '../src/data/category-guides'
+import { categoryFaqs, categoryGuides } from '../src/data/category-guides'
+import { loadCourse } from '../src/lib/coursePageData'
 import { parseMarkdownFile, type Course } from '../src/lib/courseParser'
 import { buildCourseFaq, extractCourseFacts, factSheetRows, formatStudyHours, type FactLocale } from '../src/lib/courseFacts'
 import { courseListSchema, courseSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
+import type { CourseCatalogCategory, SearchResult } from '../src/lib/searchIndex'
 
 function sampleCourse(overrides: Partial<Course> = {}): Course {
   return {
@@ -32,6 +37,72 @@ async function readCourse(locale: FactLocale, route: string): Promise<Course> {
     id: route, path: route, slug: route.split('/').pop()!
   })
 }
+
+test('CS224n and MIT 6.S191 prerequisites agree across course pages and APIs', async t => {
+  const cases = [
+    {
+      slug: 'CS224n',
+      en: 'Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps',
+      zh: '熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助',
+      guide: true
+    },
+    {
+      slug: 'MIT6.S191',
+      en: 'Calculus and linear algebra (Python optional)',
+      zh: '基础微积分与线性代数，Python 经验有帮助但不作要求',
+      guide: false
+    }
+  ]
+  for (const { slug, guide, ...expected } of cases) {
+    for (const locale of ['en', 'zh'] as const) {
+      await t.test(`${locale}/${slug}`, async () => {
+        const route = `deep-learning/${slug}`
+        const { course, facts, faq } = await loadCourse(locale, route)
+        const prerequisites = expected[locale]
+        assert.equal(facts.prerequisites, prerequisites)
+        const question = faq.find(item => (locale === 'zh' ? /先修要求/ : /prerequisites/).test(item.q))
+        assert.ok(question)
+        assert.ok(question.a.includes(prerequisites))
+        assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+        assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text, question.a)
+
+        const dom = new JSDOM(renderToStaticMarkup(<>
+          <CourseFactSheet rows={factSheetRows(course, facts, locale)} resources={facts.resources} locale={locale} />
+          <CourseFaq items={faq} locale={locale} />
+          {guide && <CourseStudyGuide coursePath={route} courses={[]} locale={locale} />}
+        </>))
+        const { document } = dom.window
+        assert.ok([...document.querySelectorAll('dd')].some(row => row.textContent === prerequisites))
+        assert.ok([...document.querySelectorAll('details p')].some(answer => answer.textContent === question.a))
+        if (guide) assert.ok(document.querySelector('#study-guide-title + p')?.textContent?.includes(prerequisites))
+        dom.window.close()
+
+        const catalogResponse = await getCourses(new Request(`https://example.com/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+        assert.equal(catalogResponse.status, 200)
+        const catalog: CourseCatalogCategory[] = await catalogResponse.json()
+        const entry = catalog.find(category => category.slug === 'deep-learning')?.courses.find(item => item.path === route)
+        assert.ok(entry)
+        assert.ok(entry.description.includes(prerequisites))
+
+        const query = slug === 'MIT6.S191' ? '6.S191' : slug
+        const searchResponse = await searchCourses(new NextRequest(`https://example.com/api/search?q=${query}&locale=${locale}`))
+        assert.equal(searchResponse.status, 200)
+        const { results }: { results: SearchResult[] } = await searchResponse.json()
+        const result = results.find(item => item.course.path === route)?.course
+        assert.ok(result)
+        assert.equal(locale === 'zh' ? result.description : result.descriptionEn, entry.description)
+      })
+    }
+  }
+  await t.test('deep-learning category guide and FAQ', () => {
+    const guide = categoryGuides['deep-learning']
+    const faq = categoryFaqs['deep-learning']
+    assert.match(guide.en, /MIT 6\.S191 requires calculus and linear algebra\. Python is optional/)
+    assert.match(guide.zh, /MIT 6\.S191 要求微积分和线性代数，Python 可选/)
+    assert.ok(faq.en.some(item => item.a.includes(cases[0].en)))
+    assert.ok(faq.zh.some(item => item.a.includes(cases[0].zh)))
+  })
+})
 
 test('resource fragments survive extraction, fact sheet links and rendered FAQ links', async () => {
   const cases = [

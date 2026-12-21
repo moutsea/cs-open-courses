@@ -17,8 +17,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '机器学习入门最容易踩的坑是先看太理论的课，然后在数学上卡住。Coursera 的 Machine Learning 是最平滑的第一门，100 小时、Python，需要一点 AI 入门和 Python 熟练度，把监督学习、评估和调参讲得足够具体；Stanford 的 CS229 是同一位讲者的研究生版本，同样 100 小时，但要求高数、概率论和较深厚的数学功底，讲的是算法背后的推导而不是调包。伯克利的 CS189 介于两者之间，但要先修 CS188 与 CS70。想先建立直觉，就按 Machine Learning、CS189、CS229 的顺序走。'
   },
   'deep-learning': {
-    en: 'Deep learning courses are chosen by the application you care about, not by which one covers the most ground. For a first pass, MIT 6.S191 is the compact foundations course, fast.ai is the most project-first route, and Stanford CS230 or Hung-yi Lee’s machine learning course gives a broader survey in Python. Then specialise: CS231n and UMich EECS 498-007 for computer vision, CS224n for natural language processing, CS224w for graph data, and CS285 for reinforcement learning. All of them assume working PyTorch skills and paper-reproduction assignments, so revise backpropagation first.',
-    zh: '深度学习课的选择取决于你想深入哪个应用方向，而不是哪门「更全」。第一遍入门可以选 MIT 6.S191 这类紧凑的基础课，或选 fast.ai 这种项目驱动路线；想系统浏览更多主题，再看 Stanford CS230 或台大李宏毅机器学习。之后按方向分流：计算机视觉看 CS231n 与 UMich 的 EECS 498-007，自然语言处理看 CS224n，图数据看 CS224w，强化学习看 CS285。这些课都假设你能写 PyTorch，作业以复现经典模型为主，提前把反向传播补一遍会轻松很多。'
+    en: 'Deep learning courses are chosen by the application you care about, not by which one covers the most ground. For a first pass, MIT 6.S191 is the compact foundations course, fast.ai is the most project-first route, and Stanford CS230 or Hung-yi Lee’s machine learning course gives a broader survey in Python. Then specialise: CS231n and UMich EECS 498-007 for computer vision, CS224n for natural language processing, CS224w for graph data, and CS285 for reinforcement learning. MIT 6.S191 requires calculus and linear algebra. Python is optional.',
+    zh: '深度学习课的选择取决于你想深入哪个应用方向，而不是哪门「更全」。第一遍入门可以选 MIT 6.S191 这类紧凑的基础课，或选 fast.ai 这种项目驱动路线；想系统浏览更多主题，再看 Stanford CS230 或台大李宏毅机器学习。之后按方向分流：计算机视觉看 CS231n 与 UMich 的 EECS 498-007，自然语言处理看 CS224n，图数据看 CS224w，强化学习看 CS285。MIT 6.S191 要求微积分和线性代数，Python 可选。'
   },
   'advanced-machine-learning': {
     en: 'This is the research-level shelf: it assumes you already know machine learning and want depth rather than coverage. CMU 10-708 builds probabilistic graphical models up to variational inference and MCMC, and connects them to neural networks and reinforcement learning; CS229M (STATS214) treats learning as a theory problem with generalisation bounds. Both expect prior coursework in machine learning, deep learning, and statistics, and the difficulty ratings start at five stars. Close your gaps in probability and convex optimisation first, then pick one thread and finish it.',
@@ -158,13 +158,13 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
       { q: '深度学习入门学哪门课？', a: '想快速建立基础可以先学 MIT 6.S191，想边做项目边学可以选 fast.ai；已经有机器学习基础，再看 Stanford CS230 或台大李宏毅机器学习。想做视觉可以接 UMich 的 EECS 498-007。' },
       { q: 'CS231n 需要什么基础？', a: '先修写的是机器学习基础，编程语言 Python，预计 80 小时、难度四星。作业要手写卷积与反向传播，最好先熟悉 NumPy 和 PyTorch。' },
       { q: '强化学习课程需要什么先修？', a: 'CS285 明确要求先修 CS188 与 CS189，还需要了解马尔可夫决策过程。课程公式较多，机器学习基础不牢会很难跟上进度。' },
-      { q: 'NLP 和图神经网络该学哪门？', a: '自然语言处理看 Stanford 的 CS224n，图数据看 CS224w，两门都要求深度学习基础和 Python、各约 80 小时。按你手头的项目方向选一门即可。' }
+      { q: 'NLP 和图神经网络该学哪门？', a: '自然语言处理看 Stanford 的 CS224n，图数据看 CS224w，CS224n 要求熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助。两门课程各约 80 小时。' }
     ],
     en: [
       { q: 'Which deep learning course should I start with?', a: 'Stanford CS230 or Hung-yi Lee’s course, both about 80 hours in Python and assuming basic machine learning. For vision specifically, UMich EECS 498-007 is a solid alternative.' },
       { q: 'What does CS231n require?', a: 'Basic machine learning and Python, with about 80 hours and a four-star rating. Assignments have you write convolutions and backpropagation by hand, so learn NumPy and PyTorch first.' },
       { q: 'What are the prerequisites for deep reinforcement learning?', a: 'CS285 explicitly requires CS188 and CS189, plus familiarity with Markov decision processes. The lectures are formula-heavy, so weak machine learning foundations will slow you down quickly.' },
-      { q: 'Should I take CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. Both assume deep learning basics and Python, and both run about 80 hours — pick by your project.' }
+      { q: 'Should I take CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. CS224n requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Both courses take about 80 hours.' }
     ]
   },
   'operating-systems': {
