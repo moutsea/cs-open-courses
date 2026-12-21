@@ -30,7 +30,7 @@ Spring 2026 实验时间表：Lab 1 MapReduce（2026-02-13）、Lab 2 Key/Value 
 
 - **主题：** GFS 的复制与故障处理、Paxos 共识以及 at-most-once RPC 语义。
 - **练习：** 阅读 GFS 与 Paxos 论文以及第 3–4 讲笔记；完成 Lab 1 后在 `src/kvsrv1` 中实现 Lab 2 与其锁服务。
-- **可检查产出：** `cd src/kvsrv1 && go test -v -race -run Reliable` 与并发、锁测试通过；重复 RPC 返回缓存结果而不是重复执行。
+- **可检查产出：** `cd src/kvsrv1 && go test -v -race -run Reliable` 与并发、锁测试通过；重发 `Put` 收到 `ErrVersion` 时，客户端返回 `ErrMaybe`。
 
 ### 第 3 周：Raft 领导者选举与日志复制
 
@@ -47,19 +47,19 @@ Spring 2026 实验时间表：Lab 1 MapReduce（2026-02-13）、Lab 2 Key/Value 
 ### 第 5 周：分布式事务、复制与 KV Raft
 
 - **主题：** 两阶段提交、Spanner、链式复制、乐观并发控制与状态机复制。
-- **练习：** 阅读 2PC 章节、Spanner、FaRM 与第 11–14 讲笔记，在 `src/kvraft1` 中实现 Lab 4A（RSM）与 4B–4C（快照与重复客户端请求处理）。
+- **练习：** 阅读 2PC 章节、Spanner、FaRM 与第 11–14 讲笔记，在 `src/kvraft1` 中完成 Lab 4A 的复制状态机。4B 实现无快照的容错键值服务，4C 加入快照。
 - **可检查产出：** `cd src/kvraft1/rsm && go test -v -race -run 4A` 与完整 `kvraft1` 测试通过，客户端命令不会被重复应用。
 
 ### 第 6 周：形式化验证、缓存与分片基础
 
 - **主题：** IronFleet 验证、Facebook Memcached、AWS Lambda、Ray 与分片键值服务架构。
-- **练习：** 阅读第 15–18 讲笔记并开始在 `src/shardkv1` 中实现 Lab 5，完成 5A：配置跟踪、分片分配与查询处理。
-- **可检查产出：** `cd src/shardkv1 && go test -timeout 15m -v -race -run 5A` 通过，并用时间线说明分片组如何获知新配置。
+- **练习：** 阅读第 15–18 讲笔记并开始在 `src/shardkv1` 中实现 Lab 5，完成 5A，在组间迁移分片以应用新配置。
+- **可检查产出：** `cd src/shardkv1 && go test -timeout 15m -v -race -run 5A` 通过，并用时间线说明每个分片何时迁入新组。
 
 ### 第 7 周：分片迁移与挑战任务
 
 - **主题：** 分片搬迁、请求去重、旧分片垃圾回收以及重配置期间的客户端行为。
-- **练习：** 实现 Lab 5B–5D：在组间迁移分片、持久化状态、回收旧分片并处理并发配置变更。
+- **练习：** 完成 Lab 5B 的控制器故障恢复、5C 的并发控制器处理和 5D 的自选扩展。
 - **可检查产出：** `go test -timeout 15m -v -race` 在 `shardkv1` 上全部通过（含不可靠网络与挑战测试），并用表格列出迁移期间每个分片的状态变化。
 
 ### 第 8 周：分叉一致性、拜占庭容错与期末项目
@@ -78,9 +78,9 @@ Spring 2026 实验时间表：Lab 1 MapReduce（2026-02-13）、Lab 2 Key/Value 
 
 ### Lab 2：Key/Value 服务器
 
-- **步骤：** 在 `src/kvsrv1` 实现 `Put`、`Get`、`Append` RPC，使操作在响应丢失后仍满足 at-most-once；再实现 `src/kvsrv1/lock` 中的锁服务。
+- **步骤：** 在 `src/kvsrv1` 实现 `Get` 和带版本的 `Put`，再用这两个操作实现 `src/kvsrv1/lock` 中的锁服务。
 - **检查：** 运行 `cd src/kvsrv1 && go test -v -race -run Reliable`、并发测试与大量 put 客户端的内存测试；锁测试在 `src/kvsrv1/lock` 下运行 `go test -v -race -run Reliable`。
-- **易错点：** 响应丢失后的重试必须返回先前结果而不是再次追加；无限保存所有回复会导致内存超限，应按客户端序号记录并谨慎清理；Acquire RPC 重试时锁服务必须保持幂等。
+- **易错点：** 重发 `Put` 收到 `ErrVersion` 时，客户端返回 `ErrMaybe`，因为先前的写入可能已成功。首次发送就收到 `ErrVersion` 则表示写入未生效。
 
 ### Lab 3：Raft
 
@@ -90,13 +90,13 @@ Spring 2026 实验时间表：Lab 1 MapReduce（2026-02-13）、Lab 2 Key/Value 
 
 ### Lab 4：容错 Key/Value 服务
 
-- **步骤：** 在 `src/kvraft1/rsm` 中实现 4A，让复制状态机向 Raft 提交命令并按序处理已应用消息；再在 KV 服务器中实现 4B 快照压缩与 4C 重复客户端请求检测。
-- **检查：** 运行 `cd src/kvraft1/rsm && go test -v -race -run 4A` 与完整 `cd src/kvraft1 && go test -v -race`；所有部分都要能承受领导者变更、网络分区与快照。
-- **易错点：** 只应用已提交条目，follower 在应用前不能回复；客户端重试需按客户端 ID 与序号去重；安装快照时不能破坏 Raft 节点状态，也不能与服务自身的锁发生死锁。
+- **步骤：** 在 `src/kvraft1/rsm` 中实现 4A，让复制状态机向 Raft 提交命令并按序处理已应用消息；4B 实现无快照的容错键值服务，4C 加入快照。
+- **检查：** 运行 `cd src/kvraft1/rsm && go test -v -race -run 4A` 与完整 `cd src/kvraft1 && go test -v -race`；检查领导者变更、网络分区，以及 4C 的快照处理。
+- **易错点：** 只应用已提交条目，follower 在应用前不能回复；安装快照时不能破坏 Raft 节点状态，也不能与服务自身的锁发生死锁。
 
 ### Lab 5：分片 Key/Value 服务
 
-- **步骤：** 在 `src/shardkv1` 中分四部分实现：5A 配置与查询处理；5B 按配置号迁移分片；5C 回收旧分片；5D 并发重配置等挑战功能。服务复用 Lab 2 的键值服务器与 Lab 4 的 RSM/Raft 实现。
+- **步骤：** 在 `src/shardkv1` 中分四部分实现：5A 在组间迁移分片，5B 实现控制器故障恢复，5C 处理并发控制器，5D 完成自选扩展。服务复用 Lab 2 的键值服务器与 Lab 4 的 RSM/Raft 实现。
 - **检查：** 运行 `cd src/shardkv1 && go test -timeout 15m -v -race -run 5A`，再用同样超时运行完整测试；也可在 `src` 下用 `make RUN="-run TestInitQuery5A" shardkv` 运行单个测试；静态测试会检查代码结构。
 - **易错点：** 分片迁移必须带正确配置号，并由新属主确认后才能删除旧分片；重配置期间出现重复分片时不能返回不一致数据；at-most-once 语义要跨分片交接保持，分片管理器与 KV 服务之间的加锁顺序要避免死锁。
 

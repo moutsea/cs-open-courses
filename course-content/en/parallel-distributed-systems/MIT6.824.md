@@ -30,7 +30,7 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 
 - **Topic:** Replication and failure in GFS, consensus with Paxos, and at-most-once RPC semantics.
 - **Practice:** Read the GFS and Paxos papers and Lecture 3–4 notes. Complete Lab 1 if needed, then implement Lab 2 in `src/kvsrv1` and its lock service.
-- **Checkable output:** `cd src/kvsrv1 && go test -v -race -run Reliable` and the concurrent and lock tests pass; duplicate RPCs return cached replies rather than applying twice.
+- **Checkable output:** `cd src/kvsrv1 && go test -v -race -run Reliable` and the concurrent and lock tests pass; if a retransmitted `Put` receives `ErrVersion`, the client returns `ErrMaybe`.
 
 ### Week 3: Raft leader election and log replication
 
@@ -47,19 +47,19 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 ### Week 5: Distributed transactions, replication, and KV Raft
 
 - **Topic:** Two-phase commit, Spanner, chain replication, optimistic concurrency control, and state-machine replication.
-- **Practice:** Read the 2PC chapter, Spanner, FaRM, and Lectures 11–14 notes. Implement Lab 4A (RSM) and 4B–4C (snapshotting and duplicate client requests) in `src/kvraft1`.
+- **Practice:** Read the 2PC chapter, Spanner, FaRM, and Lectures 11–14 notes. Implement the RSM in Lab 4A. Part 4B builds the fault-tolerant key/value service without snapshots. Part 4C adds snapshots.
 - **Checkable output:** `cd src/kvraft1/rsm && go test -v -race -run 4A` and the full `kvraft1` suite pass, with no duplicate application of client commands.
 
 ### Week 6: Verification, caches, and sharding basics
 
 - **Topic:** IronFleet verification, Memcached at Facebook, AWS Lambda, Ray, and sharded key/value architecture.
-- **Practice:** Read Lectures 15–18 notes and start Lab 5 in `src/shardkv1`. Implement 5A: configuration tracking, shard assignment, and query handling.
-- **Checkable output:** `cd src/shardkv1 && go test -timeout 15m -v -race -run 5A` passes, and a configuration-change timeline shows how shard groups learn new assignments.
+- **Practice:** Read Lectures 15–18 notes and start Lab 5 in `src/shardkv1`. In 5A, move shards between groups when the configuration changes.
+- **Checkable output:** `cd src/shardkv1 && go test -timeout 15m -v -race -run 5A` passes, and a configuration-change timeline shows when each shard moves to its new group.
 
 ### Week 7: Shard migration and challenge features
 
 - **Topic:** Shard movement, deduplication, garbage collection of obsolete shards, and client behavior during reconfiguration.
-- **Practice:** Implement Lab 5B–5D: transfer shards between groups, persist state, garbage-collect old shards, and handle concurrent configuration changes.
+- **Practice:** In Lab 5B, recover from a controller failure. In 5C, handle concurrent controllers. In 5D, choose an extension.
 - **Checkable output:** `go test -timeout 15m -v -race` passes for `shardkv1`, including unreliable-network and challenge tests; a table lists each shard's state transitions during migration.
 
 ### Week 8: Fork consistency, Byzantine faults, and final project
@@ -78,9 +78,9 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 
 ### Lab 2: Key/Value Server
 
-- **Steps:** Implement `Put`, `Get`, and `Append` RPCs in `src/kvsrv1` so operations are at-most-once despite lost replies, then implement the lock service in `src/kvsrv1/lock`.
+- **Steps:** Implement `Get` and versioned `Put` in `src/kvsrv1`. Then build the lock service in `src/kvsrv1/lock` using those operations.
 - **Check:** Run `cd src/kvsrv1 && go test -v -race -run Reliable`, the concurrent test, and the memory-use test with many put clients; lock tests run with `go test -v -race -run Reliable` in `src/kvsrv1/lock`.
-- **Pitfalls:** Retries after a lost reply must return the earlier result without reapplying an append; remembering every reply indefinitely inflates memory, so track per-client sequence numbers and prune state carefully; the lock server must remain idempotent when an Acquire RPC is retried.
+- **Pitfalls:** If a retransmitted `Put` receives `ErrVersion`, the client returns `ErrMaybe` because the earlier attempt may have succeeded. On the first attempt, a received `ErrVersion` means the write did not take effect.
 
 ### Lab 3: Raft
 
@@ -90,13 +90,13 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 
 ### Lab 4: Fault-tolerant Key/Value Service
 
-- **Steps:** Implement 4A in `src/kvraft1/rsm` to make the replicated state machine submit commands to Raft and deliver applied messages in order; then implement 4B snapshot compaction and 4C duplicate client detection in the KV server.
-- **Check:** Run `cd src/kvraft1/rsm && go test -v -race -run 4A` and the full `cd src/kvraft1 && go test -v -race` suite; all parts must survive leader changes, network partitions, and snapshots.
-- **Pitfalls:** Apply only committed entries and never let a follower reply before it has applied an entry; client retries must be deduplicated by client ID and sequence number; snapshot installation must not disturb the Raft peer's state or deadlock with the service's own locks.
+- **Steps:** Implement 4A in `src/kvraft1/rsm` to make the replicated state machine submit commands to Raft and deliver applied messages in order. Part 4B builds the fault-tolerant key/value service without snapshots. Part 4C adds snapshots.
+- **Check:** Run `cd src/kvraft1/rsm && go test -v -race -run 4A` and the full `cd src/kvraft1 && go test -v -race` suite; check leader changes and network partitions, plus snapshot handling in 4C.
+- **Pitfalls:** Apply only committed entries and never let a follower reply before it has applied an entry; snapshot installation must not disturb the Raft peer's state or deadlock with the service's own locks.
 
 ### Lab 5: Sharded Key/Value Service
 
-- **Steps:** Implement `src/shardkv1` in four parts: 5A configuration and query handling; 5B shard movement by configuration number; 5C garbage collection of obsolete shards; 5D challenge features such as concurrent reconfigurations. The service builds on the Lab 2 key/value server and the Lab 4 RSM/Raft implementation.
+- **Steps:** Implement `src/shardkv1` in four parts. In 5A, move shards between groups. In 5B, recover from a controller failure. In 5C, handle concurrent controllers. In 5D, choose an extension. The service builds on the Lab 2 key/value server and the Lab 4 RSM/Raft implementation.
 - **Check:** Run `cd src/shardkv1 && go test -timeout 15m -v -race -run 5A`, then the full suite with the same timeout. Individual tests can be run with `make RUN="-run TestInitQuery5A" shardkv` from `src`; static tests check structure.
 - **Pitfalls:** Each shard must migrate with the correct configuration number and be acknowledged by its new owner before deletion; duplicate shards during reconfiguration must not serve inconsistent data; at-most-once semantics must survive shard handoff, and lock ordering between the shard manager and KV service must avoid deadlocks.
 

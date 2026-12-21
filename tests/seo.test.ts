@@ -952,6 +952,41 @@ test('network, distributed and database rewrites document verified versions, acc
   }
 })
 
+function checkReviewedCourseSections(
+  coursePath: string,
+  sections: Array<[heading: string, en: RegExp[], zh: RegExp[], forbidden?: RegExp[]]>
+) {
+  for (const [heading, en, zh, forbidden = []] of sections) {
+    for (const [locale, patterns] of [['en', en], ['zh', zh]] as const) {
+      test(`reviewed course wording: ${locale}/${coursePath} ${heading}`, async () => {
+        const { content, contentLocale } = await loadCourse(locale, coursePath)
+        const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+        const headingPattern = heading.startsWith('Week ') && locale === 'zh'
+          ? new RegExp(`^第 ${heading.slice(5)} 周[：:]`)
+          : heading === 'Checkpoint 3' ? /^Checkpoints? 2 (?:and|与) 3[：:]/ : new RegExp(`^${heading}[：:]`)
+        const section = html.split(/<h[23][^>]*>/).find(part => headingPattern.test(part))
+        assert.ok(section, `missing section: ${heading}`)
+        for (const pattern of patterns) assert.match(section, pattern)
+        for (const pattern of forbidden) assert.doesNotMatch(section, pattern)
+      })
+    }
+  }
+}
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
+  ['Week 2', [/retransmitted <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/],
+    [/重发 <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/]],
+  ['Lab 2', [/<code>Get<\/code>.*versioned <code>Put<\/code>/, /retransmitted <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/],
+    [/<code>Get<\/code>.*带版本的 <code>Put<\/code>/, /重发 <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/]],
+  ['Week 5', [/4B.*without snapshots.*4C.*adds snapshots/], [/4B.*无快照.*4C.*加入快照/]],
+  ['Lab 4', [/4B.*without snapshots.*4C.*adds snapshots/], [/4B.*无快照.*4C.*加入快照/]],
+  ['Week 6', [/5A.*move shards between groups/], [/5A.*在组间迁移分片/]],
+  ['Week 7', [/5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/],
+    [/5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]],
+  ['Lab 5', [/5A.*move shards between groups.*5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/],
+    [/5A.*在组间迁移分片.*5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]]
+])
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
