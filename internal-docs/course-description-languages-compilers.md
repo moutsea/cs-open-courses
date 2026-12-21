@@ -81,3 +81,4 @@
 
 - CS143 的 PA1–PA4 讲义规定在 myth 的作业目录执行 `make submit`。PA5 讲义给出 `/afs/ir/class/cs143/bin/pa_submit PA5`。双语正文保留公开学习者的本地验证建议。
 - SJTU 2026 实验要求第 11、13 页及评分点中的 `parallel-deterministic-error` 与 `variant-recursive-type` 均列为不影响评分的附加项。双语正文保留其余选做要求和总评比例。
+- CS242 Fall 2019 的四份期末说明分别规定 Lean 证明压缩包、RLU 代码压缩包（仅加分项需要 `final.pdf`）、NFStar 源代码与书面 PDF、DLang 程序压缩包与单独提交的书面 PDF。第 10 周按所选方向准备交付物，自学设计说明仍单列。
