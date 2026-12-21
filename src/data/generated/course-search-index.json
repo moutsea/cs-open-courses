@@ -348,11 +348,11 @@
     "id": "compilers-SJTU-Compilers",
     "title": "SJTU 编译原理",
     "titleEn": "SJTU Compiler Principles",
-    "description": "# SJTU 编译原理 ## 课程简介 - 所属大学：上海交通大学 - 先修要求：计算机系统基础、数据结构与算法、编程基础 - 编程语言：C++（课程示例与教材）；2026 实验实现语言不限 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 上海交大编译原理（2026）讲授词法、类型、IR、优化与代码生成；实验改为自行设计源语言并实现编译器，附 GitLab 提交、要求与周计划。 ###...",
+    "description": "# SJTU 编译原理 ## 课程简介 - 所属大学：上海交通大学 - 先修要求：计算机系统基础、数据结构与算法、编程基础 - 编程语言：C（教材示例），2026 年实验实现语言不限 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 上海交大编译原理（2026）讲授词法、类型、IR、优化与代码生成；实验改为自行设计源语言并实现编译器，附 GitLab 提交、要求与周计划。 ### 课程概...",
     "descriptionEn": "# SJTU Compiler Principles ## Course Introduction - Offered by: Shanghai Jiao Tong University - Prerequisites: Basic Computer Systems, Data Structures and Algorithms, Programming Fundamentals - Prog...",
     "university": "Shanghai Jiao Tong University",
     "path": "compilers/SJTU-Compilers",
-    "programmingLanguage": "C++ (lecture examples and textbook); lab implementation language unrestricted (2026)",
+    "programmingLanguage": "C (textbook examples), with no restriction on the 2026 lab implementation language",
     "difficulty": "Intermediate",
     "duration": {
       "value": 150,

@@ -10,6 +10,7 @@ import { allowsAdminHost, canonicalRedirect } from '../src/lib/canonicalRedirect
 import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
 import { courseSchema, courseListSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
+import { factSheetRows } from '../src/lib/courseFacts'
 import { loadCourse } from '../src/lib/coursePageData'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
@@ -924,6 +925,27 @@ test('PKU Software Analysis A1 separates analyzer output from grading bounds', a
       ? /参考答案[^。]*<code>id: L \.\. U<\/code>[^。]*判分/
       : /reference answer file[^.]*<code>id: L \.\. U<\/code>[^.]*grading/, locale)
   }
+})
+
+const sjtuCoursePath = 'compilers/SJTU-Compilers'
+const sjtuLanguageFacts = {
+  en: 'C (textbook examples), with no restriction on the 2026 lab implementation language',
+  zh: 'C（教材示例），2026 年实验实现语言不限'
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`SJTU distinguishes the textbook's C examples from the 2026 lab language choice (${locale})`, async () => {
+    const { course, facts } = await loadCourse(locale, sjtuCoursePath)
+    const language = sjtuLanguageFacts[locale]
+    assert.equal(course.programmingLanguage, language)
+    assert.equal(factSheetRows(course, facts, locale).find(row => row.label === (locale === 'zh' ? '编程语言' : 'Language'))?.value, language)
+    const html = await markdownToHTML(course.content, { locale, coursePath: sjtuCoursePath }, { removeFirstHeading: true })
+    assert.ok(html.includes(`<li>${locale === 'zh' ? '编程语言：' : 'Programming Language: '}${language}</li>`))
+  })
+}
+
+test('SJTU search index preserves the textbook and lab language distinction', () => {
+  assert.equal(searchIndex.find(entry => entry.path === sjtuCoursePath)?.programmingLanguage, sjtuLanguageFacts.en)
 })
 
 test('SJTU compiler lab weights all five components against the final course grade', async () => {

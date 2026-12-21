@@ -4,7 +4,7 @@
 
 - Offered by: Shanghai Jiao Tong University
 - Prerequisites: Basic Computer Systems, Data Structures and Algorithms, Programming Fundamentals
-- Programming Language: C++ (lecture examples and textbook); lab implementation language unrestricted (2026)
+- Programming Language: C (textbook examples), with no restriction on the 2026 lab implementation language
 - Course Difficulty: 🌟🌟🌟🌟
 - Class Hour: 150 hours
 
