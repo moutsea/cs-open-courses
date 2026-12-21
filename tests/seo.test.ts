@@ -601,6 +601,21 @@ test('SJTU compiler lab weights all five components against the final course gra
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS143 PA1 and PA4 use the student's implementation (${locale})`, async () => {
+    const coursePath = 'compilers/CS143'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const pa1 = html.split('\n').find(line => line.startsWith('<li><strong>PA1 ')) || ''
+    const pa4 = html.split('\n').find(line => line.startsWith('<li><strong>PA4 ')) || ''
+    assert.match(pa1, /<code>cool\.flex<\/code>.*<code>test\.cl<\/code>.*<code>make lexer<\/code>/)
+    assert.doesNotMatch(pa1, /lexer\.flex/)
+    assert.match(pa4, /<code>cgen<\/code>.*<code>\.\/mycoolc file\.cl<\/code>.*<code>file\.s<\/code>.*SPIM/)
+    assert.match(pa4, locale === 'zh' ? /<code>coolc<\/code> 是参考编译器/ : /<code>coolc<\/code> is the reference compiler/)
+    assert.match(html, /<h4[^>]*>[^<]*(?:Week 8|第 8 周)[^<]*<\/h4>[\s\S]*?<code>mycoolc<\/code>[^\n]*SPIM/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
