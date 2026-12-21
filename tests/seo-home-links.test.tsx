@@ -667,3 +667,20 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week.lastElementChild?.textContent ?? '', nineTests)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R5 CS431 hash_table names the two sanitizer test targets (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs431'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Homework: Lock-free hash table|作业：无锁哈希表)/)
+    const week = courseSection(document, /^(Week 9|第 9 周)/)
+    const overview = [...document.querySelectorAll('article p')].find(p => p.textContent?.includes('cargo test --test <module>'))?.textContent ?? ''
+    assert.match(overview, /hash_table.*growable_array.*split_ordered_list/)
+    assert.match(assignment.firstElementChild?.textContent ?? '', /homework\/doc\/hash_table\.md/)
+    for (const text of [assignment.children[1]?.textContent ?? '', week.lastElementChild?.textContent ?? '']) {
+      assert.match(text, /growable_array.*split_ordered_list/)
+      assert.match(text, /cargo_asan.*cargo_tsan/)
+      assert.doesNotMatch(text, /(?:--test\s+hash_table|hash_table\s+(?:test module|测试模块))/)
+    }
+  })
+}
