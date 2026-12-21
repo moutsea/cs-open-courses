@@ -1375,8 +1375,8 @@ test('computer graphics pages document verified versions, projects, environments
       excluded: [/The latest public offering is Spring 2026/i, /最新公开学期为 Spring 2026/]
     },
     'computer-graphics/CS148': {
-      en: [/Fall 2026/, /Ron Fedkiw/, /NVIDIA Auditorium/, /CS 107/, /MATH 51/, /Blender/, /Python/, /50% homework and 50% final project/, /Mastery Points/, /Zoom/, /Canvas/, /Panopto/, /project proposal is due November 9/i, /HW1 Blender Setup/, /HW8 Texturing/, /ray tracer/i, /Fundamentals of Computer Graphics/, /2026-12-21/],
-      zh: [/2026 年秋季/, /Ron Fedkiw/, /NVIDIA Auditorium/, /CS 107/, /MATH 51/, /Blender/, /Python/, /作业 50% 与期末项目 50%/, /Mastery Points/, /Zoom/, /Canvas/, /Panopto/, /11 月 9 日/, /HW1 配置 Blender/, /HW8 纹理/, /光线追踪器/, /Fundamentals of Computer Graphics/, /2026-12-21/],
+      en: [/Fall 2026/, /Ron Fedkiw/, /NVIDIA Auditorium/, /CS 107/, /MATH 51/, /Blender/, /Python/, /50% homework and 50% final project/, /Mastery Points/, /Zoom/, /Canvas/, /Panopto/, /project proposal is due November 9/i, /HW1 Blender Setup/, /HW8 Texturing/, /Fundamentals of Computer Graphics/, /2026-12-21/],
+      zh: [/2026 年秋季/, /Ron Fedkiw/, /NVIDIA Auditorium/, /CS 107/, /MATH 51/, /Blender/, /Python/, /作业 50% 与期末项目 50%/, /Mastery Points/, /Zoom/, /Canvas/, /Panopto/, /11 月 9 日/, /HW1 配置 Blender/, /HW8 纹理/, /Fundamentals of Computer Graphics/, /2026-12-21/],
       excluded: [/less in-depth compared to GAMES101/i, /比起 GAMES101 浅/]
     },
     'computer-graphics/GAMES101': {
@@ -1462,6 +1462,26 @@ test('computer graphics pages document verified versions, projects, environments
   }
 
   assert.equal(courseGuides['computer-graphics/GAMES101'].updatedAt, '2026-12-21')
+})
+
+test('CS148 distinguishes Cycles project deliverables from ray tracer exercises', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+    const line = (label: string) => course.content.split('\n').find(text => text.startsWith(label)) || ''
+    const en = locale === 'en'
+    assert.match(line(en ? '- **HW6' : '- **HW6'), en
+      ? /nine render passes.*motion blur.*depth of field.*volume rendering/i
+      : /9 个渲染通道.*运动模糊.*景深.*体渲染/)
+    assert.match(line('- **HW7'), en ? /sketch.*from scratch.*materials.*lighting.*advanced/i : /草图.*从零.*材质.*灯光.*高级/)
+    assert.match(line('- **HW8'), en ? /UV unwrap.*two.*reference.*prototype/i : /UV 展开.*参考.*原型/)
+    const project = line(en ? '- **Final Project:' : '- **期末项目：')
+    assert.match(project, en
+      ? /Blender Cycles.*main.*report.*different camera angle.*without textures.*packed.*\.blend/
+      : /Blender Cycles.*主图.*报告.*另一视角.*无纹理.*打包.*\.blend/)
+    assert.doesNotMatch(project, /implement a ray tracer|实现光线追踪器/)
+    const finalWeek = course.content.split(en ? '### Week 10:' : '### 第 10 周：')[1]?.split('\n## ')[0] || ''
+    assert.match(finalWeek, en ? /Main.*report.*different camera angle.*without textures.*\.blend/ : /主图.*报告.*另一视角.*无纹理.*\.blend/)
+  }
 })
 
 const securityCoursePaths = [
