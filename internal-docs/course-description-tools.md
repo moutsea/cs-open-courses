@@ -94,6 +94,8 @@
 
 - Docker 双语检查点将删除范围明确为容器可写层，并说明普通 `docker rm` 默认保留匿名卷。核对 [Docker 卷文档](https://docs.docker.com/engine/storage/volumes/#named-and-anonymous-volumes)与 [Postgres 16 镜像定义](https://github.com/docker-library/postgres/blob/master/16/bookworm/Dockerfile#L195)。用本机已有的 `postgres:16-alpine` 隔离验证，在其声明的数据卷和容器可写层中各写一个标记。普通 `docker rm` 后重新挂载原匿名卷，卷内标记仍在，新容器中没有可写层标记。测试资源已清理。正文渲染断言修前两种语言均失败，修后均通过。
 
+- Scoop 双语页在添加 versions bucket 的示例前补充 Git 前置步骤。PowerShell 7.4.20 隔离执行 [Scoop 的 `add_bucket`](https://github.com/ScoopInstaller/Scoop/blob/master/lib/buckets.ps1#L123-L127)，模拟未安装 Git 时确认函数返回 1 并给出 `Git is required for buckets` 提示。正文渲染断言修前两种语言均失败，修后均通过，并确认原有两行命令及三个 PowerShell 代码块保留。
+
 ### 复扫残留（归其他卡/共享组件，本卡未改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 在中文“课程资源”标题后注入 `liangtangjhz` 的推广仍在。本卡 14 对文章无该标题、构建页零命中；全站构建 HTML 仍有 127 个中文课程页含该注入，需由 R 处理。

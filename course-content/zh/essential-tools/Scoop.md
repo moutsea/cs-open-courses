@@ -44,7 +44,7 @@ irm get.scoop.sh -outfile 'install.ps1'
 
 ### 如何安装 Python 2？
 
-已过时或停止维护的软件会从 [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) 移出，放到 [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions)。需要旧版本时手动添加 versions bucket 后安装：
+已过时或停止维护的软件会从 [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) 移出，放到 [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions)。如果尚未安装 Git，先运行 `scoop install git`。然后添加 versions bucket 并安装旧版本：
 
 ```powershell
 scoop bucket add versions

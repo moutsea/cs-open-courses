@@ -194,6 +194,27 @@ test('the Chinese Scoop tutorial uses the installer parameter in its prose and c
   assert.match(install ?? '', /# 执行安装，-ScoopDir 指定 Scoop 安装路径\n\.\\install\.ps1 -ScoopDir 'C:\\Scoop'/)
 })
 
+test('both Scoop tutorials tell readers without Git to install it before adding the versions bucket', async t => {
+  const coursePath = 'essential-tools/Scoop'
+  for (const [locale, prerequisite] of [
+    ['zh', /如果尚未安装 Git.*先运行 scoop install git/],
+    ['en', /If Git is not installed.*run scoop install git first/],
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(coursePath.split('/'), locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true }))
+      const blocks = document.children.filter((node): node is Element => node.type === 'element')
+      const example = blocks.findIndex(node => node.tagName === 'pre' && textContent(node).includes('scoop bucket add versions'))
+      assert.ok(example > 0)
+      assert.equal(textContent(blocks[example]).trim(), 'scoop bucket add versions\nscoop install python27')
+      const preceding = blocks[example - 1]
+      assert.equal(preceding.tagName, 'p')
+      assert.match(textContent(preceding), prerequisite)
+      assert.ok(elements(preceding, 'code').some(code => textContent(code) === 'scoop install git'))
+    })
+  }
+})
+
 test('both workflow articles link to the official Cubox free-plan limits', async t => {
   const coursePath = 'essential-tools/workflow'
   for (const [locale, pricing] of [['zh', 'https://cubox.pro/pricing/'], ['en', 'https://cubox.cc/pricing/']] as const) {

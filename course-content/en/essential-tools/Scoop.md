@@ -44,7 +44,7 @@ Upstream Java 8 downloads are no longer offered from the previous source. The [o
 
 ### How to Install Python 2?
 
-Outdated software is moved from [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) to [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions). Add the versions bucket and install the specific version:
+Outdated software is moved from [ScoopInstaller/Main](https://github.com/ScoopInstaller/Main) to [ScoopInstaller/Versions](https://github.com/ScoopInstaller/Versions). If Git is not installed, run `scoop install git` first. Then add the versions bucket and install the specific version.
 
 ```powershell
 scoop bucket add versions
