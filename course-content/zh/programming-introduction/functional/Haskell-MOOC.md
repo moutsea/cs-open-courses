@@ -37,7 +37,7 @@
 ### 第 1 周：表达式、类型与递归
 - **主题：** 第 1–2 讲：Haskell 表达式与类型、程序结构、缩进、递归、守卫、列表、`Maybe`、`Either` 与模式匹配。
 - **练习：** 配置 Stack 与 GHCi，阅读第 1–2 讲，完成 Set 1 与 Set 2 练习。
-- **可检查产出：** `stack runhaskell Set1Test.hs` 与 `Set2Test.hs` 通过，且练习完成比例至少 50%。
+- **可检查产出：** 在练习目录中运行 `stack runhaskell Set1Test.hs` 检查第 1 组。第 2 组拆为 `Set2a.hs` 和 `Set2b.hs`，分别运行 `stack runhaskell Set2aTest.hs` 和 `stack runhaskell Set2bTest.hs` 检查。至少完成 50% 的练习，并确认已完成题目的测试通过。
 
 ### 第 2 周：高阶函数与类型类
 - **主题：** 第 3–4 讲：部分应用、lambda、列表推导式、fold、元组、类型类、类型约束与标准类型类。

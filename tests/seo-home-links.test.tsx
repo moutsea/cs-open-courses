@@ -779,3 +779,16 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week(8).textContent ?? '', locale === 'zh' ? /11 月 10 日.*std::optional/ : /November 10.*std::optional/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R7 Haskell MOOC uses both Set 2 test files (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'functional', 'Haskell-MOOC'] }) }))
+    const week = courseSection(document, /^(Week 1\b|第 1 周)/).textContent ?? ''
+    assert.match(week, /Set2a\.hs/)
+    assert.match(week, /Set2b\.hs/)
+    for (const set of ['1', '2a', '2b']) {
+      assert.match(week, new RegExp('stack runhaskell Set' + set + 'Test\\.hs'))
+    }
+    assert.doesNotMatch(week, /\bSet2Test\.hs\b/)
+  })
+}

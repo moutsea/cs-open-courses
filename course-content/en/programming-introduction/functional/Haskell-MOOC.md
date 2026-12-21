@@ -37,7 +37,7 @@ This eight-week plan covers the 16 lectures at two lectures per week. The offici
 ### Week 1: Expressions, types, and recursion
 - **Topic:** Lectures 1–2: Haskell expressions and types, program structure, indentation, recursion, guards, lists, `Maybe`, `Either`, and pattern matching.
 - **Practice:** Set up Stack and GHCi, read Lectures 1–2, and complete the exercises in Sets 1 and 2.
-- **Checkable output:** Passing results from `stack runhaskell Set1Test.hs` and `Set2Test.hs` with at least 50% of exercises solved.
+- **Checkable output:** From the exercises directory, run `stack runhaskell Set1Test.hs` for Set 1. Set 2 is split into `Set2a.hs` and `Set2b.hs`. Run `stack runhaskell Set2aTest.hs` and `stack runhaskell Set2bTest.hs` separately. Solve at least 50% of the exercises and verify that your solutions pass their tests.
 
 ### Week 2: Higher-order functions and type classes
 - **Topic:** Lectures 3–4: partial application, lambdas, list comprehensions, folds, tuples, type classes, constraints, and standard type classes.
