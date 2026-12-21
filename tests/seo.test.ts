@@ -3,12 +3,19 @@ import { test } from 'node:test'
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { NextRequest } from 'next/server'
+import { unified } from 'unified'
+import rehypeParse from 'rehype-parse'
+import type { Root, RootContent } from 'hast'
 import { allowsAdminHost, canonicalRedirect } from '../src/lib/canonicalRedirect'
 import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
 import { courseSchema, courseListSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
 import { loadCourse } from '../src/lib/coursePageData'
+import { markdownToHTML } from '../src/lib/markdownProcessor'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
+import { absoluteUrl, localizedPath } from '../src/lib/seo'
+import { buildCourseCatalog, buildSearchIndex } from '../src/lib/searchIndex'
+import { generateMetadata } from '../src/app/[locale]/course/[...path]/page'
 import { courseGuides } from '../src/data/course-guides'
 import searchIndex from '../src/data/generated/course-search-index.json'
 import revisions from '../src/data/generated/course-revisions.json'
@@ -541,6 +548,194 @@ test('course structured data describes the category it belongs to', async () => 
     const { course } = await loadCourse('en', path)
     assert.ok(courseSchema(course, 'en').about, `${path} 缺 about`)
   }
+})
+
+test('essential-tools articles keep original H1, third-person content, clean metadata and derived indexes', async () => {
+  const expectedTitles = [
+    ['CMake', 'CMake', 'CMake'],
+    ['Docker', 'Docker', 'Docker'],
+    ['Emacs', 'Emacs', 'Emacs'],
+    ['GNU_Make', 'GNU Make', 'GNU Make'],
+    ['Git', 'Git', 'Git'],
+    ['GitHub', 'GitHub', 'GitHub'],
+    ['LaTeX', 'LaTeX', 'LaTeX'],
+    ['Scoop', 'Scoop', 'Scoop'],
+    ['Vim', 'Vim', 'Vim'],
+    ['information-retrieval', 'Information Retrieval', '信息检索'],
+    ['thesis', 'Thesis Writing', '毕业论文'],
+    ['tools', 'Practical Toolbox', '实用工具箱'],
+    ['vpn', 'GFW', '翻墙'],
+    ['workflow', 'workflow', 'workflow']
+  ] as const
+  const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const oldDescriptions = [
+    /I took the version/i,
+    /as I understand/i,
+    /in my opinion/i,
+    /I recommend/i,
+    /I chose/i,
+    /I graduated/i,
+    /my college/i,
+    /my laptop/i,
+    /why I wrote/i,
+    /why can't i find/i,
+    /how do i install/i,
+    /nothing to do with me/i,
+    /我的理解/,
+    /我推荐/,
+    /我选择/,
+    /我的笔记本/,
+    /我的学院/,
+    /我当时/,
+    /本人不承担/,
+    /与本人毫无关系/,
+    /我需要安装/,
+    /我告诉你/,
+    /女神向你挥手/,
+    /手把手教你/,
+    /公众号/,
+    /加微信/,
+    /微信号/,
+    /WeChat ID/i,
+    /liangtangjhz/i
+  ]
+  const htmlParser = unified().use(rehypeParse, { fragment: true })
+  const blockTags: Record<string, true> = {
+    address: true, article: true, aside: true, blockquote: true, dd: true, div: true, dl: true, dt: true,
+    figcaption: true, figure: true, footer: true, h1: true, h2: true, h3: true, h4: true, h5: true, h6: true,
+    hr: true, li: true, main: true, nav: true, ol: true, p: true, pre: true, section: true, table: true,
+    td: true, th: true, tr: true, ul: true
+  }
+  const visibleText = (node: Root | RootContent): string => {
+    if (node.type === 'text') return node.value
+    if (node.type === 'element' && ['pre', 'code', 'script', 'style', 'template'].includes(node.tagName)) return ''
+    const text = 'children' in node ? node.children.map(visibleText).join('') : ''
+    return node.type === 'element' && blockTags[node.tagName] ? ` ${text} ` : text
+  }
+  const assertClean = (value: string, label: string) => {
+    assert.doesNotMatch(value, firstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(value, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldDescriptions) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    for (const [slug, enTitle, zhTitle] of expectedTitles) {
+      const coursePath = `essential-tools/${slug}`
+      const filePath = `course-content/${locale}/${coursePath}.md`
+      const markdown = await readFile(filePath, 'utf8')
+      const label = `${locale}/${coursePath}`
+      assert.match(markdown, locale === 'zh' ? /资料核对：\d{4}-\d{2}-\d{2}/ : /Resource check: \d{4}-\d{2}-\d{2}/, `${label}: visible resource check date`)
+      assert.doesNotMatch(markdown, /liangtangjhz|微信号|加微信|WeChat ID/i, `${label}: contact or promotion residue`)
+
+      const loaded = await loadCourse(locale, coursePath)
+      assert.equal(loaded.course.title, locale === 'zh' ? zhTitle : enTitle, `${label}: H1 title`)
+      const html = await markdownToHTML(loaded.course.content, { locale, coursePath }, { removeFirstHeading: true })
+      const rendered = htmlParser.parse(html)
+      assertClean(visibleText(rendered), `${label}: rendered body`)
+
+      const summary = locale === 'zh' ? loaded.course.summary : loaded.course.summaryEn
+      assert.ok(summary && summary.length <= 150, `${label}: complete description summary`)
+      const seo = getCourseSeo(loaded.course, locale, loaded.facts)
+      assert.equal(seo.description, summary, `${label}: meta description uses the article overview`)
+      assert.ok(seo.description.length <= 158, `${label}: description limit`)
+      assertClean(seo.description, `${label}: SEO description`)
+      const schema = courseSchema(loaded.course, locale, loaded.facts)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.name, loaded.course.title, `${label}: Course schema name`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+    }
+  }
+
+  const searchEntries = (await buildSearchIndex()).filter(entry => entry.category === 'essential-tools')
+  assert.equal(searchEntries.length, expectedTitles.length)
+  for (const entry of searchEntries) {
+    assert.ok(entry.description && entry.descriptionEn, `${entry.path}: search descriptions`)
+    assert.ok(entry.summary && entry.summaryEn, `${entry.path}: search summaries`)
+    for (const value of [entry.title, entry.titleEn, entry.description, entry.descriptionEn, entry.summary!, entry.summaryEn!]) {
+      assertClean(value, `${entry.path}: search index`)
+    }
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    const category = buildCourseCatalog(locale).find(item => item.slug === 'essential-tools')
+    assert.ok(category, `${locale}: essential-tools catalog category`)
+    assert.equal(category.courses.length, expectedTitles.length, `${locale}: catalog entries`)
+    for (const entry of category.courses) {
+      assert.ok(entry.description && entry.summary, `${locale} ${entry.path}: catalog description/summary`)
+      assertClean(entry.description, `${locale} ${entry.path}: catalog description`)
+      assertClean(entry.summary!, `${locale} ${entry.path}: catalog summary`)
+    }
+  }
+})
+
+test('Emacs articles and the Chinese catalog distinguish Lisp extensions from C commands', async t => {
+  const coursePath = 'essential-tools/Emacs'
+  for (const [locale, implementation] of [
+    ['zh', /部分基础命令由 C 实现.*许多命令和扩展用 Emacs Lisp 编写/],
+    ['en', /Many commands and extensions are written in Emacs Lisp.*some basic commands are implemented in C/i],
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+      assert.match(html, implementation)
+    })
+  }
+  await t.test('Chinese catalog description', () => {
+    const entry = buildCourseCatalog('zh').find(category => category.slug === 'essential-tools')
+      ?.courses.find(course => course.path === coursePath)
+    assert.ok(entry)
+    assert.match(entry.description, /部分基础命令由 C 实现/)
+    assert.doesNotMatch(entry.description, /都用 Lisp/)
+  })
+})
+
+test('essential-tools Git explains how to preserve local work before cleaning', async () => {
+  const coursePath = 'essential-tools/Git'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, locale === 'zh' ? /备份分支只保留已提交的历史/ : /A backup branch only preserves committed history/, locale)
+    assert.match(html, locale === 'zh'
+      ? /用 <code>git status<\/code> 检查工作区，将未提交的改动和未跟踪的文件另存到仓库外。用 <code>git clean -nd<\/code> 预览/
+      : /<code>git status<\/code> and save uncommitted changes and untracked files outside the repository\. Preview .* with <code>git clean -nd<\/code>/, locale)
+  }
+})
+
+test('essential-tools information retrieval uses the GitHub fork-count qualifier', async () => {
+  for (const [locale, keywords] of [['en', 'keywords'], ['zh', '关键词']] as const) {
+    const markdown = await readFile(`course-content/${locale}/essential-tools/information-retrieval.md`, 'utf8')
+    assert.ok(markdown.includes(`\`forks:>=10 <${keywords}>\``), locale)
+    assert.doesNotMatch(markdown, /`fork:>=10\b/, locale)
+  }
+  const verification = await readFile('internal-docs/course-description-tools.md', 'utf8')
+  assert.match(verification, /`forks:>=10`/)
+  assert.doesNotMatch(verification, /`fork:>=10`/)
+})
+
+test('essential-tools Git distinguishes default and shallow clones in the articles and search index', async () => {
+  const coursePath = 'essential-tools/Git'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, locale === 'zh'
+      ? /默认克隆包含源仓库中可用的完整历史，浅克隆（如 <code>--depth 1<\/code>）只保留指定深度的历史/
+      : /By default, a clone includes the full history available from the source repository\. A shallow clone, for example with <code>--depth 1<\/code>, limits the history to the requested depth/, locale)
+  }
+  const entry = (await buildSearchIndex()).find(course => course.path === coursePath)
+  assert.ok(entry)
+  assert.match(entry.description, /默认克隆包含源仓库中可用的完整历史，浅克隆/)
+  assert.doesNotMatch(entry.description, /每次克隆都包含完整历史/)
 })
 
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {

@@ -1,20 +1,30 @@
 # Git
 
+## 简介
+
+Git 是分布式版本控制系统，用于管理源码历史、分支与协作；学习时先理解暂存区、分支和提交模型，再使用高级命令。
+
 ## 为什么使用 Git
 
-Git 是一款分布式的代码版本控制工具，Linux 之父 Linus 嫌弃当时主流的中心式的版本控制工具太难用还要花钱，就自己开发出了 Git 用来维护 Linux 的版本（给大佬跪了）。
+Git 是分布式版本控制系统，由 Linux 内核的创建者 Linus Torvalds 于 2005 年发起，用于管理 Linux 内核源码。默认克隆包含源仓库中可用的完整历史，浅克隆（如 `--depth 1`）只保留指定深度的历史。提交、分支和合并可以先在本地完成，再与远程仓库同步。
 
-Git 的设计非常优雅，但初学者通常因为很难理解其内部逻辑因此会觉得非常难用。对 Git 不熟悉的初学者很容易出现因为误用命令将代码给控制版本控制没了的状况（好吧是我）。
-
-但相信我，和 Vim 一样，Git 是一款你最终掌握之后会感叹“它值得！”的神器。
+Git 的设计清晰，但初学者如果不了解暂存区、分支指针和提交历史的关系，容易在误用命令后丢失工作。理解内部模型之后再使用图形界面或高级命令，排查问题会更从容。
 
 ## 如何学习 Git
 
-和 Vim 不同，我不建议初学者在一知半解的情况下贸然使用 Git，因为它的内部逻辑并不能熟能生巧，而是需要花时间去理解。我推荐的学习路线如下：
+可参考以下顺序：
 
-1. 阅读这篇 [Git tutorial](https://missing.csail.mit.edu/2020/version-control/)，视频的话可以看这个[尚硅谷Git教程](https://www.bilibili.com/video/BV1vy4y1s7k6)
-2. 阅读这本开源书籍 [Pro Git](https://git-scm.com/book/en/v2) 的 Chapter1 - Chapter5，是的没错，学 Git 需要读一本书（捂脸）。
-3. [Learn Git Branching](https://learngitbranching.js.org/) 是一个交互式的 Git 学习网站, 可以帮助你快速上手 Git 的使用。
-4. 此时你已经掌握了 Git 的原理和绝大部分用法，接下来就可以在实践中反复巩固 Git 的命令了。但用好它同样是一门哲学，我个人觉得这篇[如何写好 Commit Message](https://chris.beams.io/git-commit) 的博客非常值得一读。
-5. 好的此时你已经爱上了 Git，你已经不满足于学会它了，你想自己实现一个 Git！巧了，我当年也有这样的想法，[这篇 tutorial](https://wyag.thb.lt/) 可以满足你！
-6. 什么？光实现一个 Git 无法满足你？小伙子/小仙女有前途，巧的是我也喜欢造轮子，这两个 GitHub 项目 [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) 和 [project-based-learning](https://github.com/practical-tutorials/project-based-learning) 收录了你能想到的各种造轮子教程，比如：自己造个编辑器、自己写个虚拟机、自己写个 docker、自己写个 TCP 等等等等。
+1. 先阅读 [MIT Missing Semester 的版本控制教程](https://missing.csail.mit.edu/2020/version-control/)，或观看[尚硅谷 Git 教程](https://www.bilibili.com/video/BV1vy4y1s7k6)。
+2. 阅读开源书籍 [Pro Git](https://git-scm.com/book/en/v2) 第 1 至第 5 章。
+3. 用交互式网站 [Learn Git Branching](https://learngitbranching.js.org/) 练习分支与合并。
+4. 掌握基本操作后，在真实项目中反复实践，并阅读[如何写好 Commit Message](https://chris.beams.io/git-commit)。
+5. 想理解内部实现时，可跟随[从零实现 Git 的教程](https://wyag.thb.lt/)动手练习。
+6. 对编辑器、虚拟机、Docker、TCP 等更多“造轮子”主题感兴趣，可查阅 [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) 与 [project-based-learning](https://github.com/practical-tutorials/project-based-learning)。
+
+实操检查点与避坑：
+
+- 在临时仓库中依次练习暂存、提交、创建和切换分支、合并，并用 `git log --oneline --graph` 检查历史。
+- 备份分支只保留已提交的历史。执行 `git reset --hard` 或 `git clean -fd` 前，先用 `git status` 检查工作区，将未提交的改动和未跟踪的文件另存到仓库外。用 `git clean -nd` 预览清理范围，确认后再清理。执行 `git push --force` 前，保留即将被改写的历史的备份分支或远程副本。
+- 初学阶段不必急于使用复杂 rebase，先分清工作区、暂存区和仓库三个区域。
+
+*资料核对：2026-12-21*

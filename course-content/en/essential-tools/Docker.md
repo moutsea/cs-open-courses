@@ -1,15 +1,23 @@
 # Docker
 
+## Description
+
+Docker packages applications and dependencies into images and runs them as containers, making environments easier to reproduce across machines.
+
 ## Why Docker
 
-The main obstacle when using software/tools developed by others is often the hassle of setting up the environment. This configuration headache can significantly dampen your enthusiasm for software and programming. While virtual machines can solve some of these issues, they are cumbersome and might not be worth simulating an entire operating system for a single application's configuration.
-
-[Docker](https://www.docker.com/) has changed the game by making environment configuration (potentially) less painful. In essence, Docker uses lightweight "containers" instead of an entire operating system to support an application's configuration. Applications, along with their environment configurations, are packaged into images that can freely run on different platforms in containers, saving considerable time and effort for everyone.
+Setting up dependencies for software written by others is often the slowest part of trying a project. Virtual machines isolate an entire operating system, which is heavy when only one application's environment is needed. [Docker](https://www.docker.com/) packages an application with its runtime dependencies into an image and runs it as a container. Containers share the host OS kernel rather than booting a separate system, so the same image can run across platforms with a more consistent environment.
 
 ## How to learn Docker
 
-The [official Docker documentation](https://docs.docker.com/) is the best starting point, but the best teacher is often yourself—try using Docker to experience its convenience. Docker has rapidly developed in the industry and is already quite mature. You can download its desktop version and use the graphical interface.
+The [official Docker documentation](https://docs.docker.com/) is the primary reference. Docker Desktop provides a graphical interface on supported desktop systems for running containers, inspecting images, and managing volumes; command-line users can work with Docker Engine directly.
 
-If you're like me, reinventing the wheel, consider building a [Mini Docker](https://github.com/PKUFlyingPig/rubber-docker) yourself to deepen your understanding.
+Learners who want to understand container internals can study [rubber-docker](https://github.com/PKUFlyingPig/rubber-docker), which implements a small container runtime. The [KodeKloud Docker for the Absolute Beginner](https://kodekloud.com/courses/docker-training-course-for-the-absolute-beginner/) course covers basic functionality through hands-on exercises and offers a free cloud practice environment; related cloud courses such as Kubernetes on the same platform are paid and include a corresponding lab environment.
 
-[KodeKloud Docker for the Absolute Beginner](https://kodekloud.com/courses/docker-training-course-for-the-absolute-beginner/) offers a comprehensive introduction to Docker's basic functionalities with numerous hands-on exercises. It also provides a free cloud environment for practice. While other cloud-related courses, such as Kubernetes, may require payment, I highly recommend them. The explanations are detailed, suitable for beginners, and come with a corresponding Kubernetes lab environment, eliminating the need for complex setups.
+Practical checkpoints and pitfalls:
+
+- Confirm that the Docker client and daemon work, then pull and run a small image before building a custom `Dockerfile`.
+- Build an image from a `Dockerfile`, run it, and check that files in the container's writable layer disappear when the container is removed. Plain `docker rm` keeps anonymous volumes by default, including those created from an image's `VOLUME` declaration. For persistent data, use a named volume or bind mount.
+- Distinguish images (read-only templates) from containers (running instances). On Windows and macOS, also check file-sharing permissions when mounting host directories and confirm the container image architecture matches the host.
+
+*Resource check: 2026-12-21*
