@@ -792,3 +792,23 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week, /\bSet2Test\.hs\b/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R7 CS61A separates Ants and Animator self-study checks from Gradescope (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] }) }))
+    const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+    const ants = courseSection(document, /^(Project|项目) 3[:：]/)
+    const animator = courseSection(document, /^(Project|项目) 4[:：]/)
+    for (const section of [ants, animator, week(7), week(9), week(10), week(11)]) {
+      assert.match(section.textContent ?? '', /(?:[Ee]nrolled students|选课者)[^\n。]*Gradescope/)
+      const output = [...section.querySelectorAll('li')].find(item => /^(?:Checkable output:|可检查产出：)/.test(item.textContent ?? ''))
+      if (output) assert.doesNotMatch(output.textContent ?? '', /submit|提交/i)
+    }
+    assert.match(week(7).textContent ?? '', /local tests and GUI|本地测试与 GUI/)
+    assert.match(week(9).textContent ?? '', /local interpreter tests|本地解释器测试/)
+    assert.match(animator.textContent ?? '', /Phase 2 grading tests are not included|Phase 2 评分测试未随项目提供/)
+    assert.match(week(10).textContent ?? '', /browser|浏览器/)
+    assert.match(week(10).textContent ?? '', /animation.*sliders.*(?:save|saving).*reload|动画.*滑块.*保存.*刷新/)
+    assert.doesNotMatch(week(10).textContent ?? '', /interface tests green|界面测试通过/)
+  })
+}

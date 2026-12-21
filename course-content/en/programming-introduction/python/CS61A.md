@@ -16,7 +16,7 @@ Resource check: 2026-12-21. This page follows the Fall 2026 offering of CS 61A a
 
 The CS61 series starts with CS61A and continues with [CS61B](../../data-structures-algorithms/CS61B.md) on data structures and algorithms and CS61C on computer architecture. Math 1A is a corequisite and may be taken concurrently; there is no formal programming prerequisite, but the syllabus states that learners without prior programming experience typically need more time and recommends [CS10](https://cs10.org/sp22/) or AP Computer Science A preparation. Learners seeking a gentler introduction can compare Berkeley CS10 or Harvard [CS50](https://csdiy.wiki/编程入门/C/CS50/), and can return to CS61A later.
 
-Access checked 2026-12-21: the Fall 2026 course site, syllabus, calendar, resources, project specifications, past exams and study guides, lecture video links, and the online textbook *Composing Programs* are public. Backups for Spring 2026, Fall 2024, Spring 2022, and Fall 2020 are also linked below, along with Spring 2024 and Fall 2022 Bilibili recordings. Gradescope, Ed, PrairieLearn/PrairieTest, Preceptor and Provenance, checkoff interviews, labs, discussions, quizzes, and exams require Berkeley enrollment or course platform access. Askademia links from the lecture calendar are external and may require an account.
+Access checked 2026-12-21: the Fall 2026 course site, syllabus, calendar, resources, project specifications, past exams and study guides, lecture video links, and the online textbook *Composing Programs* are public. Backups for Spring 2026, Fall 2024, Spring 2022, and Fall 2020 are also linked below, along with Spring 2024 and Fall 2022 Bilibili recordings. Enrolled students upload project checkpoints and final submissions to Gradescope. Access to Ed, PrairieLearn/PrairieTest, Preceptor and Provenance, checkoff interviews, labs, discussions, quizzes, and exams require Berkeley enrollment or course platform access. Askademia links from the lecture calendar are external and may require an account.
 
 ## Projects and Assessments
 
@@ -37,13 +37,13 @@ The four projects below are official Fall 2026 CS61A assignments. Project work m
 ### Project 3: Ants Vs. SomeBees (official)
 
 - **Steps and output:** Implement the tower-defense game in `ants.py` across Phase 1 (basic gameplay), Phase 2 (more ants), and Phase 3 (water and might). Checkpoint 1 is due October 16, checkpoint 2 is due October 21, and the complete project is due October 23, 2026; the project is worth 25 points.
-- **Check:** Run the local tests and GUI, verify each ant's action against the game rules, and confirm that only `ants.py` is edited.
+- **Check:** For self-study, run the local tests and GUI, verify each ant's action against the game rules, and confirm that only `ants.py` is edited. Enrolled students upload both checkpoints and the complete project to Gradescope.
 - **Pitfalls:** Forgetting to call the superclass constructor in a subclass, updating health or food in the wrong order, returning incorrect damage or blocking behavior, and breaking existing ants while adding new ones.
 
 ### Project 4: Animator, Gleam or TypeScript (official)
 
 - **Steps and output:** Choose either the Gleam version or the TypeScript version of the Animator web application. In Phase 1 (Problems 1–8), implement the interpreter for the drawing language in `src/`; in Phase 2 (Problems 9–11), implement the animation interface; in Phase 3 (Problems 12–14), create an extension, deploy the app, and record a demonstration. Checkpoint 1 is due November 19, checkpoint 2 is due November 24, and the complete project is due December 2, 2026; the project is worth 30 points.
-- **Check:** Run the provided tests for each phase, verify checkpoint submissions, confirm the extension runs in the browser, and follow the project page's current collaboration, Provenance, AI-use, and coding-agent rules.
+- **Check:** For self-study, run the supplied Phase 1 interpreter tests. Phase 2 grading tests are not included in the starter project. The supplied Phase 2 checks verify that required interface elements exist. Try each interface feature in the browser against the specification and confirm the extension runs. Enrolled students upload both checkpoints and the complete project to Gradescope. Follow the project page's collaboration, Provenance, AI-use, and coding-agent rules.
 - **Pitfalls:** Mixing the two language versions after starting, ignoring evaluation limits or error handling in the interpreter, choosing an extension that is too large, and failing to follow the current AI-assistant policy for the application project.
 
 There is also an optional Hog Strategy Contest due October 12, 2026; it is an extra contest, not one of the four required projects.
@@ -84,8 +84,8 @@ This twelve-week plan follows the Fall 2026 lecture topics, homework releases, a
 
 ### Week 7: Efficiency and functional programming in Gleam
 - **Topic:** Efficiency, functional programming, algebraic data types, immutable data, and Gleam (Lectures 24, 27–29); Lab 8; Homework 7; Ants checkpoints and completion.
-- **Practice:** Complete Homework 7 in Gleam, finish Ants Phase 1 by October 16 and Phase 2 by October 21, and submit the complete Ants project by October 23.
-- **Checkable output:** Gleam homework tests passing, Ants tests and GUI checks passing, and both Ants checkpoints submitted.
+- **Practice:** Complete Homework 7 in Gleam and finish all three Ants phases. Enrolled students submit Phase 1 by October 16, Phases 1–2 by October 21, and the complete project by October 23 on Gradescope.
+- **Checkable output:** Gleam homework tests pass, and all required Ants local tests and GUI checks pass.
 
 ### Week 8: Interpreters and web applications
 - **Topic:** Interpreters, web applications, browsers, and applications (Lectures 30–33); Lab 9; Homework 8; Animator released.
@@ -94,18 +94,18 @@ This twelve-week plan follows the Fall 2026 lecture topics, homework releases, a
 
 ### Week 9: SQL fundamentals and Animator checkpoint
 - **Topic:** SQL, tables, aggregation, and databases (Lectures 34–37); Lab 10; Homework 9; Animator Checkpoint 1.
-- **Practice:** Complete Homework 9 SQL queries, finish Animator interpreter problems 1–8, and submit Checkpoint 1 by November 19.
-- **Checkable output:** SQL homework queries passing and Animator Checkpoint 1 submitted with interpreter tests green.
+- **Practice:** Complete Homework 9 SQL queries and finish Animator interpreter problems 1–8. Enrolled students submit Checkpoint 1 to Gradescope by November 19.
+- **Checkable output:** SQL homework queries pass and the local interpreter tests for Animator problems 1–8 pass.
 
 ### Week 10: SQL aggregation, search, and Animator interface
 - **Topic:** SQL aggregation, databases, search, and ethics (Lectures 36–40); Lab 11; Homework 10; Animator Checkpoint 2.
-- **Practice:** Finish Animator interface problems 9–11 and submit Checkpoint 2 by November 24; complete SQL aggregation practice.
-- **Checkable output:** SQL aggregation tests passing and Animator Checkpoint 2 submitted with interface tests green.
+- **Practice:** Finish Animator interface problems 9–11 and complete SQL aggregation practice. Enrolled students submit Checkpoint 2 to Gradescope by November 24.
+- **Checkable output:** SQL aggregation tests and Animator’s local interface element checks pass. In the browser, verify animation, both sliders, and that saved drawings survive a reload.
 
 ### Week 11: Animator extension and deployment
 - **Topic:** Application extension, deployment, and demonstration (Project 4 Phase 3).
-- **Practice:** Implement Animator Problems 12–14, deploy the application, record the demonstration, and verify all project tests.
-- **Checkable output:** Complete Animator project passing local tests with an extension, deployment link, and demonstration recording ready for the December 2 deadline.
+- **Practice:** Implement Animator Problems 12–14, deploy the application, and record the demonstration. Enrolled students submit the complete project to Gradescope by December 2.
+- **Checkable output:** Available local tests pass, the extension and existing interface features work in the browser, and the deployment link and demonstration recording are ready.
 
 ### Week 12: Review and final exam preparation
 - **Topic:** Course synthesis, past final exam questions, and study guides.

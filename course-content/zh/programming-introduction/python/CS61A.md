@@ -16,7 +16,7 @@
 
 伯克利 CS61 系列以 CS61A 为起点，后续是讲数据结构与算法的 [CS61B](../../data-structures-algorithms/CS61B.md) 和讲计算机体系结构的 CS61C。Math 1A 是核心先修/同期课程，可以同时修读；课程没有正式编程先修，但大纲指出没有编程经验的学生通常需要更多时间，并建议有 [CS10](https://cs10.org/sp22/) 或 AP Computer Science A 基础。想先适应入门节奏的学习者也可对比伯克利 CS10 或哈佛 [CS50](https://csdiy.wiki/编程入门/C/CS50/)。
 
-2026-12-21 核对访问条件：2026 年秋季课程网站、大纲、日历、资源页、项目说明、历年考试与复习指南、讲座视频链接和在线教材 *Composing Programs* 均公开。下方还保留 Spring 2026、Fall 2024、Spring 2022 与 Fall 2020 备份，以及 Spring 2024、Fall 2022 的 B 站录像。Gradescope、Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff 面试、Lab、Discussion、Quiz 与考试需要伯克利选课或课程平台权限；课程日历中的 Askademia 链接属于外部站点，可能需要账号。
+2026-12-21 核对访问条件：2026 年秋季课程网站、大纲、日历、资源页、项目说明、历年考试与复习指南、讲座视频链接和在线教材 *Composing Programs* 均公开。下方还保留 Spring 2026、Fall 2024、Spring 2022 与 Fall 2020 备份，以及 Spring 2024、Fall 2022 的 B 站录像。选课者通过 Gradescope 提交项目 checkpoint 和完整项目。Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff 面试、Lab、Discussion、Quiz 与考试需要伯克利选课或课程平台权限；课程日历中的 Askademia 链接属于外部站点，可能需要账号。
 
 ## 项目与考核
 
@@ -37,13 +37,13 @@
 ### 项目 3：Ants Vs. SomeBees（官方）
 
 - **步骤与产出：** 在 `ants.py` 中实现塔防游戏：Phase 1 基础玩法、Phase 2 更多蚂蚁、Phase 3 水域与强化。Checkpoint 1 于 2026-10-16 截止，Checkpoint 2 于 2026-10-21 截止，完整项目于 2026-10-23 截止，满分 25 分。
-- **检查方法：** 运行本地测试与 GUI，按游戏规则核对每种蚂蚁的行动，并确认只修改 `ants.py`。
+- **检查方法：** 自学者运行本地测试与 GUI，按游戏规则核对每种蚂蚁的行动，并确认只修改 `ants.py`。选课者将两次 checkpoint 和完整项目上传到 Gradescope。
 - **易错点：** 子类忘记调用父类构造器、生命值或食物更新顺序错误、伤害或阻挡行为返回值不对，以及添加新蚂蚁时破坏已有蚂蚁。
 
 ### 项目 4：Animator（Gleam 或 TypeScript 版本）（官方）
 
 - **步骤与产出：** 从 Animator 的 Gleam 版或 TypeScript 版中任选其一。Phase 1（Problem 1–8）在 `src/` 实现绘图语言解释器；Phase 2（Problem 9–11）实现动画界面；Phase 3（Problem 12–14）完成扩展、部署应用并录制演示。Checkpoint 1 于 2026-11-19 截止，Checkpoint 2 于 2026-11-24 截止，完整项目于 2026-12-02 截止，满分 30 分。
-- **检查方法：** 每个阶段运行提供的测试并提交 checkpoint，确认扩展能在浏览器中运行，并遵守项目页面的合作、Provenance、AI 使用与编码代理规则。
+- **检查方法：** 自学者运行随项目提供的 Phase 1 解释器测试。Phase 2 评分测试未随项目提供，随附检查只确认必需的界面元素存在。按题目说明在浏览器中逐项验证界面行为，并确认扩展可运行。选课者将两次 checkpoint 和完整项目上传到 Gradescope。遵守项目页面的合作、Provenance、AI 使用与编码代理规则。
 - **易错点：** 中途混用两个语言版本、忽略解释器的求值限制与错误处理、扩展范围过大，以及未遵守软件应用项目当前的 AI 助手规则。
 
 另有一个可选的 Hog Strategy Contest，2026-10-12 截止，属于附加竞赛，不计入 4 个必做项目。
@@ -84,8 +84,8 @@
 
 ### 第 7 周：效率与 Gleam 函数式编程
 - **主题：** 效率、函数式编程、代数数据类型、不可变数据与 Gleam（第 24、27–29 讲）；Lab 8；Homework 7；Ants checkpoint 与完整提交。
-- **练习：** 完成 Gleam 版 Homework 7；10 月 16 日前完成 Ants Phase 1，10 月 21 日前完成 Phase 2，10 月 23 日前提交完整项目。
-- **可检查产出：** Gleam 作业测试通过、Ants 测试与 GUI 检查通过、两次 checkpoint 均已提交。
+- **练习：** 完成 Gleam 版 Homework 7 和 Ants 的三个阶段。选课者通过 Gradescope 于 10 月 16 日前提交 Phase 1、10 月 21 日前提交 Phase 1–2、10 月 23 日前提交完整项目。
+- **可检查产出：** Gleam 作业测试通过，Ants 必做题的本地测试与 GUI 检查通过。
 
 ### 第 8 周：解释器与 Web 应用
 - **主题：** 解释器、Web 应用、浏览器与应用（第 30–33 讲）；Lab 9；Homework 8；发布 Animator。
@@ -94,18 +94,18 @@
 
 ### 第 9 周：SQL 基础与 Animator Checkpoint 1
 - **主题：** SQL、表、聚合与数据库（第 34–37 讲）；Lab 10；Homework 9；Animator Checkpoint 1。
-- **练习：** 完成 Homework 9 的 SQL 查询，完成 Animator 解释器 Problem 1–8，并在 11 月 19 日前提交 Checkpoint 1。
-- **可检查产出：** SQL 作业查询通过，Animator Checkpoint 1 提交且解释器测试通过。
+- **练习：** 完成 Homework 9 的 SQL 查询和 Animator 解释器 Problem 1–8。选课者于 11 月 19 日前将 Checkpoint 1 上传到 Gradescope。
+- **可检查产出：** SQL 作业查询通过，Animator Problem 1–8 的本地解释器测试通过。
 
 ### 第 10 周：SQL 聚合、搜索与 Animator 界面
 - **主题：** SQL 聚合、数据库、搜索与伦理（第 36–40 讲）；Lab 11；Homework 10；Animator Checkpoint 2。
-- **练习：** 完成 Animator 界面 Problem 9–11，11 月 24 日前提交 Checkpoint 2，并练习 SQL 聚合题。
-- **可检查产出：** SQL 聚合测试通过，Animator Checkpoint 2 提交且界面测试通过。
+- **练习：** 完成 Animator 界面 Problem 9–11，并练习 SQL 聚合题。选课者于 11 月 24 日前将 Checkpoint 2 上传到 Gradescope。
+- **可检查产出：** SQL 聚合测试和 Animator 的本地界面元素检查通过。在浏览器里核对动画、两个滑块，以及保存的绘图在刷新后仍能恢复。
 
 ### 第 11 周：Animator 扩展与部署
 - **主题：** 应用扩展、部署与演示（项目 4 Phase 3）。
-- **练习：** 实现 Animator Problem 12–14，部署应用，录制演示，并跑完全部项目测试。
-- **可检查产出：** 完整 Animator 项目通过本地测试，具备扩展、部署链接与演示录像，可在 12 月 2 日前提交。
+- **练习：** 实现 Animator Problem 12–14，部署应用并录制演示。选课者于 12 月 2 日前将完整项目上传到 Gradescope。
+- **可检查产出：** 随项目提供的本地测试通过，扩展与原有界面功能在浏览器中均能运行，并备有部署链接与演示录像。
 
 ### 第 12 周：复习与期末准备
 - **主题：** 课程综合、历年期末题与复习指南。
