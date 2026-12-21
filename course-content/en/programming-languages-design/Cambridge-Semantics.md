@@ -32,7 +32,7 @@ Before the first lecture, review:
 
 ### Assignments and Project Work
 
-The assessed work for Cambridge students is the written examination plus supervisions. Supervision sheets and exam solution notes require Cambridge access. Self-learners can use the public materials to build their own checkable exercises.
+The written assessment is Paper 6, Questions 9 and 10. The syllabus recommends three hours of supervisions, which are ungraded. Supervision sheets and exam solution notes require Cambridge access. Self-learners can use the public materials to build their own checkable exercises.
 
 The following self-designed exercises follow the twelve lectures and the two model languages:
 

@@ -799,3 +799,15 @@ test('preview copies are closed off: no public workers.dev host and noindex ever
     assert.equal(shouldNoindex(host), true, host)
   }
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  test('Cambridge Semantics separates the written exam from ungraded supervisions (' + locale + ')', async () => {
+    const coursePath = 'programming-languages-design/Cambridge-Semantics'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assessment = html.match(/<h3[^>]*>(?:Assignments and Project Work|作业与自拟练习)<\/h3>\s*<p>([^<]*)/)?.[1] || ''
+    assert.match(assessment, locale === 'zh'
+      ? /笔试对应 Paper 6 的第 9、10 题。官方建议安排 3 小时辅导，辅导不计分/
+      : /written assessment is Paper 6, Questions 9 and 10\. The syllabus recommends three hours of supervisions, which are ungraded/)
+  })
+}

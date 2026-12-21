@@ -88,3 +88,7 @@
 - [SJTU 2026 实验提交指南](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/handin.html)的评分点按迟交时长折算原分。三天内保留 90%，超过三天至一周保留 80%，超过一周保留 70%。示例中原分 55、迟交四天，最终为 44 分。英文据此修正，中文保留原文并纳入回归。
 - [USTC 2023 Lab0](https://ustc-compiler-principles.github.io/2023/lab0/)的实验内容要求生成 `Test.ll` 并完成 Git 练习，提交内容要求在希冀上传 `answer.pdf` 与提交 `2023_warm_up_b` 的 GitLab 仓库链接。双语正文列出仓库必备的 `warm_up.txt`、`readme.md` 和 `Test.ll`。
 - [USTC 2023 建木杯赛事说明](https://ustc-compiler-principles.github.io/2023/innovative-lab/)的比赛内容要求将 SysY 编译为龙芯汇编，考核标准要求汇报功能测试通过率和性能分数，并由评委给出答辩分数。双语实验清单与第 11 周采用相同赛题，自拟扩展单列。
+
+## 第六轮复审事实核对
+
+- [剑桥 2023/24 Semantics 大纲](https://www.cl.cam.ac.uk/teaching/2324/Semantics/)将 Paper 6 第 9、10 题列为笔试，并单列 3 小时建议辅导。[剑桥本科教学说明](https://www.undergraduate.study.cam.ac.uk/courses/how-will-i-be-taught)说明辅导不计分。双语作业段落分别说明笔试和辅导，保留材料权限说明和自拟练习。
