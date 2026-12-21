@@ -1461,7 +1461,9 @@ checkReviewedCourseSections('computer-networks/CS168', [
 
 checkReviewedCourseSections('database-systems/CS122', [
   ['Week 7', [/<strong>Checkable output:<\/strong>.*the corresponding WAL record is durable before the dirty page is written back/],
-    [/<strong>可检查产出：<\/strong>.*脏页在其日志记录强制落盘之前不会被换出/]]
+    [/<strong>可检查产出：<\/strong>.*脏页在其日志记录强制落盘之前不会被换出/]],
+  ['(?:Overview|概述)', [/CS122 emphasizes cost estimation and join-order optimization/],
+    [/CS122 侧重代价估计与连接顺序优化/], [/15-445 does not cover|15-445 未覆盖/]]
 ])
 
 checkReviewedCourseSections('database-systems/15445', [
