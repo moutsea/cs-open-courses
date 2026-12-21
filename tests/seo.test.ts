@@ -484,6 +484,20 @@ test('LHY Homework 9 submits only the NTU COOL quiz', async t => {
   }
 })
 
+test('Stanford CS230 project proposal requires both Gradescope and Ed submissions', async t => {
+  const coursePath = 'deep-learning/CS230'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const project = html.match(/<h2[^>]*>(?:Final Project|期末项目)<\/h2>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(project, locale === 'zh'
+        ? /在 Gradescope 提交提案 PDF[^。]*在 Ed 填写用于匹配导师的项目选题表/
+        : /submit the proposal PDF on Gradescope[^.]*complete the project topic form on Ed for mentor matching/)
+    })
+  }
+})
+
 test('CMU 15-442 project requires the poster, code and MLSys 2025 PDF on Autolab', async t => {
   const coursePath = 'machine-learning-systems/CMU15-442'
   for (const locale of ['en', 'zh'] as const) {
