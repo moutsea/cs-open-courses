@@ -12,7 +12,7 @@ MIT 6.858 / 6.5660 以研究论文与 zoobar 实验讲授安全系统构建，�
 
 ### 概述
 
-2026-12-21 核对。MIT 6.858 于 2023 年改用 6.5660 编号，最新公开归档为 Spring 2023。课程围绕近年研究论文讨论威胁模型、真实系统攻击与防御方法。五个实验基于 zoobar Web 应用：Lab 1 缓冲区溢出、Lab 2 特权分离与服务端沙箱、Lab 3 符号执行、Lab 4 浏览器安全、Lab 5 HTTPS 与 WebAuthn（ACME 与 WebAuthn）。Spring 2023 的成绩构成为实验 55%、两次测验 35%、课堂参与与阅读题 10%。课程没有教材，阅读材料包括 SUNDR、OKWS、EXE 以及 iOS/Android 安全等论文。Spring 2022 归档的安排不同：其 Lab 5 是基于 SUNDR 论文的安全文件系统（SecFS）期末实验，并提供期末项目选项，归档中列出了往届期末项目。课程课件、讲义、阅读材料与 2023 年录像链接公开；Piazza、Gradescope 与线下测验仅限 MIT 参与者。
+2026-12-21 核对。MIT 6.858 于 2023 年改用 6.5660 编号。本文以 Spring 2023 学期为准。课程围绕近年研究论文讨论威胁模型、真实系统攻击与防御方法。五个实验基于 zoobar Web 应用：Lab 1 缓冲区溢出、Lab 2 特权分离与服务端沙箱、Lab 3 符号执行、Lab 4 浏览器安全、Lab 5 HTTPS 与 WebAuthn（ACME 与 WebAuthn）。Spring 2023 的成绩构成为实验 55%、两次测验 35%、课堂参与与阅读题 10%。课程没有教材，阅读材料包括 SUNDR、OKWS、EXE 以及 iOS/Android 安全等论文。Spring 2022 归档的安排不同：其 Lab 5 是基于 SUNDR 论文的安全文件系统（SecFS）期末实验，并提供期末项目选项，归档中列出了往届期末项目。课程课件、讲义、阅读材料与 2023 年录像链接公开；Piazza、Gradescope 与线下测验仅限 MIT 参与者。
 
 ## 每周自学计划
 
@@ -89,11 +89,11 @@ Spring 2023 归档列出五个实验，不设期末项目。实验讲义给出�
 
 ## 课程资源
 
-- 课程网站：[6.5660 Spring 2023 最新公开归档](https://css.csail.mit.edu/6.858/)、[6.858 2022 归档](https://css.csail.mit.edu/6.858/2022/)
+- 课程网站：[6.5660 Spring 2023 日历](https://css.csail.mit.edu/6.858/2023/)、[课程站点与历年入口](https://css.csail.mit.edu/6.858/)、[6.858 2022 归档](https://css.csail.mit.edu/6.858/2022/)
 - 课程视频：Spring 2023 日历列有 Panopto 录像链接，播放需登录。
 - 课程教材：无
 - 课程作业：[Spring 2023 五个实验](https://css.csail.mit.edu/6.858/2023/labs/lab1.html)、[Spring 2022 Lab 5 SecFS](https://css.csail.mit.edu/6.858/2022/labs/lab5.html)、[SecFS 起始框架](https://github.com/mit-pdos/secfs-skeleton)、[SUNDR 论文](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)
 
 ## 开放情况
 
-2026-12-21 核对。Spring 2023 日历公开，Spring 2023 与 Spring 2022 的课程站点、讲义、课件、论文与实验说明也可公开访问。匿名打开首个 Panopto 录像链接时跳转到登录页，播放需登录。Piazza、Gradescope 提交、Zoom 答疑与线下测验仅限 MIT 课程参与者。最新公开归档为 Spring 2023，更早学期可从站点的 Previous years 菜单进入。
+2026-12-21 核对。Spring 2023 日历公开，Spring 2023 与 Spring 2022 的课程站点、讲义、课件、论文与实验说明也可公开访问。匿名打开首个 Panopto 录像链接时跳转到登录页，播放需登录。Piazza、Gradescope 提交、Zoom 答疑与线下测验仅限 MIT 课程参与者。其他学期可从课程站点的 Previous years 菜单进入。

@@ -12,7 +12,7 @@ MIT 6.858 / 6.5660 builds secure systems through research papers and zoobar labs
 
 ### Overview
 
-Checked on 2026-12-21. MIT 6.858 moved to the 6.5660 number in 2023, and Spring 2023 is the latest public archive. Lectures examine threat models, attacks on real systems, and defenses through recent research papers. Five labs use the zoobar web application: Lab 1 Buffer overflows, Lab 2 Privilege separation and server-side sandboxing, Lab 3 Symbolic execution, Lab 4 Browser security, and Lab 5 HTTPS and WebAuthn (ACME and WebAuthn). Spring 2023 grading is 55% labs, 35% two quizzes, and 10% participation and reading questions. There is no textbook; readings are papers such as SUNDR, OKWS, EXE, and iOS/Android security. The Spring 2022 archive differs: its Lab 5 was a secure file system (SecFS) final lab built from the SUNDR paper, with an alternative final project option, and past final projects are listed there. Slides, lecture notes, readings, and 2023 video links are public; Piazza, Gradescope, and in-person quizzes are restricted to MIT participants.
+Checked on 2026-12-21. MIT 6.858 moved to the 6.5660 number in 2023. This guide follows the Spring 2023 offering. Lectures examine threat models, attacks on real systems, and defenses through recent research papers. Five labs use the zoobar web application: Lab 1 Buffer overflows, Lab 2 Privilege separation and server-side sandboxing, Lab 3 Symbolic execution, Lab 4 Browser security, and Lab 5 HTTPS and WebAuthn (ACME and WebAuthn). Spring 2023 grading is 55% labs, 35% two quizzes, and 10% participation and reading questions. There is no textbook; readings are papers such as SUNDR, OKWS, EXE, and iOS/Android security. The Spring 2022 archive differs: its Lab 5 was a secure file system (SecFS) final lab built from the SUNDR paper, with an alternative final project option, and past final projects are listed there. Slides, lecture notes, readings, and 2023 video links are public; Piazza, Gradescope, and in-person quizzes are restricted to MIT participants.
 
 ## Study Plan
 
@@ -89,11 +89,11 @@ The 2022 archive offers a secure file system project as Lab 5 or as an alternati
 
 ## Resources
 
-- Course Website: [6.5660 Spring 2023 latest public archive](https://css.csail.mit.edu/6.858/), [6.858 Spring 2022 archive](https://css.csail.mit.edu/6.858/2022/)
+- Course Website: [6.5660 Spring 2023 calendar](https://css.csail.mit.edu/6.858/2023/), [course site and other terms](https://css.csail.mit.edu/6.858/), [6.858 Spring 2022 archive](https://css.csail.mit.edu/6.858/2022/)
 - Lecture Videos: the Spring 2023 course calendar lists Panopto recordings. Playback requires signing in.
 - Textbooks: None
 - Assignments: [Spring 2023 labs](https://css.csail.mit.edu/6.858/2023/labs/lab1.html) (five labs), [Spring 2022 Lab 5 SecFS](https://css.csail.mit.edu/6.858/2022/labs/lab5.html), [SecFS skeleton](https://github.com/mit-pdos/secfs-skeleton), [SUNDR paper](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)
 
 ## Access
 
-Checked on 2026-12-21. The Spring 2023 calendar is public, along with the Spring 2023 and Spring 2022 course sites, lecture notes, slides, paper readings, and lab handouts. Opening the first Panopto recording anonymously redirected to a sign-in page. Playback requires signing in. Piazza, Gradescope submissions, Zoom office hours, and in-person quizzes are limited to MIT course participants. The latest public archive is Spring 2023. Older terms are linked from the site’s Previous years menu.
+Checked on 2026-12-21. The Spring 2023 calendar is public, along with the Spring 2023 and Spring 2022 course sites, lecture notes, slides, paper readings, and lab handouts. Opening the first Panopto recording anonymously redirected to a sign-in page. Playback requires signing in. Piazza, Gradescope submissions, Zoom office hours, and in-person quizzes are limited to MIT course participants. The course site’s Previous years menu links to other offerings.

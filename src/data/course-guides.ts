@@ -414,7 +414,7 @@ export const courseGuides: Record<string, CourseGuide> = {
   },
   'system-security/MIT6.858': {
     updatedAt: '2026-12-21',
-    source: 'https://css.csail.mit.edu/6.858/',
+    source: 'https://css.csail.mit.edu/6.858/2023/',
     related: ['operating-systems/MIT6.S081', 'parallel-distributed-systems/MIT6.824', 'system-security/CS161', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'MIT 6.858 System Security Study Guide: Zoobar Labs & SecFS',
@@ -422,7 +422,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: 'MIT 6.1020 and 6.1800 (or equivalent programming and computer systems background) are the stated prerequisites; the labs use C and Python.',
       steps: ['Read the threat-model papers and outline the trust boundaries in zoobar.', 'Prepare a reading report on the memory protections in the Lab 1 handout and verify the settings in a local sample build.', 'Review regression tests for a documented fix and read the SecFS/SUNDR material as a design case study.'],
       pitfalls: 'Never modify grading scripts or the Makefile, keep one semester\'s handouts and starter code together, snapshot the VM before each lab, and state which failure mode each defense blocks.',
-      version: 'Spring 2023 is the latest public archive and lists five labs plus two quizzes. The 2022 archive\'s Lab 5 is the SecFS final lab based on SUNDR, not the 2023 ACME/WebAuthn lab.'
+      version: 'This guide follows Spring 2023, which lists five labs and two quizzes. The 2022 archive\'s Lab 5 is the SecFS final lab based on SUNDR, not the 2023 ACME/WebAuthn lab.'
     },
     zh: {
       title: 'MIT 6.858 系统安全中文资料：Zoobar 实验与难度',
@@ -430,7 +430,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: '先修要求为 MIT 6.1020 与 6.1800（或同等编程与计算机系统基础）；实验使用 C 与 Python。',
       steps: ['阅读威胁模型论文，列出 zoobar 的信任边界。', '阅读 Lab 1 讲义并写一份内存防护阅读报告，核对本地示例构建的防护设置。', '复核已知修复的回归测试，并把 SecFS/SUNDR 资料作为设计案例阅读。'],
       pitfalls: '不要修改评测脚本或 Makefile；同一学期的讲义与起始代码要配套使用，每个实验前保存虚拟机快照，并说明每项防御阻断的失效模式。',
-      version: 'Spring 2023 是最新公开归档，包含五个实验与两次测验。2022 归档的 Lab 5 是基于 SUNDR 的 SecFS 期末实验，与 2023 的 ACME/WebAuthn 实验不同。'
+      version: '本指南采用 Spring 2023 归档，包含五个实验与两次测验。2022 归档的 Lab 5 是基于 SUNDR 的 SecFS 期末实验，与 2023 的 ACME/WebAuthn 实验不同。'
     }
   },
   'parallel-distributed-systems/CS149': {

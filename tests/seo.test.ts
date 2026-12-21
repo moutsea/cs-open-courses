@@ -665,7 +665,7 @@ test('system-security rewrites document verified versions, access limits and pre
   const mit6858 = courseGuides['system-security/MIT6.858']
   assert.equal(mit6858.en.title, 'MIT 6.858 System Security Study Guide: Zoobar Labs & SecFS')
   assert.equal(mit6858.zh?.title, 'MIT 6.858 系统安全中文资料：Zoobar 实验与难度')
-  assert.equal(mit6858.source, 'https://css.csail.mit.edu/6.858/')
+  assert.equal(mit6858.source, 'https://css.csail.mit.edu/6.858/2023/')
   const bitcoinGuide = courseGuides['system-security/Bitcoin-Cryptocurrency']
   assert.equal(bitcoinGuide.en.title, 'Princeton Bitcoin & Cryptocurrency Technologies Guide')
   assert.equal(bitcoinGuide.zh?.title, '普林斯顿 比特币与加密货币技术：教材免费')
@@ -742,4 +742,19 @@ test('SEED and MIT 6.858 recommend defensive self-study deliverables', async () 
     assert.match(steps, locale === 'en' ? /reading report/ : /阅读报告/, locale)
     assert.doesNotMatch(steps, /Complete the lab handouts|完成实验讲义/, locale)
   }
+})
+
+test('MIT 6.858 links the selected Spring 2023 archive in both languages', async () => {
+  const coursePath = 'system-security/MIT6.858'
+  const archive = 'https://css.csail.mit.edu/6.858/2023/'
+  const guide = courseGuides[coursePath]
+  for (const locale of ['en', 'zh'] as const) {
+    const { content, contentLocale, facts } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, /href="https:\/\/css\.csail\.mit\.edu\/6\.858\/2023\/"[^>]*>[^<]*Spring 2023/, locale)
+    assert.equal(facts.resources.find(resource => resource.kind === 'website')?.url, archive, locale)
+    assert.match(guide[locale]!.version, /Spring 2023/, locale)
+    assert.doesNotMatch(html + guide[locale]!.version, /latest public archive|最新公开归档/i, locale)
+  }
+  assert.equal(guide.source, archive)
 })
