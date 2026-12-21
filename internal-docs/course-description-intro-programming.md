@@ -303,6 +303,24 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖相对 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据和相关回归。
 
+## 第十二轮评审返工与复验（2026-12-22）
+
+评审起点为 `b6de17f`，主线基线为 `b191994`。两项 P1 的缺漏均来自双语课程 Markdown。正文经 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 进入课程详情页及静态 HTML。本轮在正文补齐要求，并针对详情页实际渲染的内容编写回归。
+
+| 提交 | 双语修正与官方依据 | 定向回归 |
+| --- | --- | --- |
+| `4e2e00e` | 按 [CS50x PS0](https://cs50.harvard.edu/x/2026/psets/0/#preliminary-course-setup) 和 [CS50P PS0](https://cs50.harvard.edu/python/psets/0/#what-to-do)，在访问说明与 PS0 补齐 GitHub 登录、授权 CS50、同意授课方访问提交和加入课程。 | 4 条修前失败、修后通过 |
+| `4620902` | 按 [Bitcoin Price Index](https://cs50.harvard.edu/python/psets/4/bitcoin/#before-you-begin)，在 CS50P 访问说明、PS4 与第 4 周补齐 CoinCap 注册与 v3 API 密钥。用 `python bitcoin.py 1` 验证实际 API 请求，题面的 `check50` 使用模拟响应。 | 2 条修前失败、修后通过 |
+| `407262f` | 按 [Songs](https://cs50.harvard.edu/x/2026/psets/7/songs/#spotify-wrapped) 和 [Fiftyville](https://cs50.harvard.edu/x/2026/psets/7/fiftyville/#specification)，在 CS50x PS7 与第 7 周明确 Songs 的 8 个 SQL 文件和写有反思的 `answers.txt`，以及 Fiftyville 逐条注释的 `log.sql` 和按模板填写的 `answers.txt`。 | 4 条修前失败、修后通过 |
+
+修改前 10 条定向回归均因正文断言失败，修改后 10/10 通过。核对主机负载、可用内存及同机作业后，串行通过 `npm run data:generate`、`npm run test:seo`（488/488）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445）和 `npx --no-install tsc --noEmit`。整卡通过 `git diff --check`。
+
+296 条课程修订记录仅更新四份目标正文，哈希和日期与正文及 Git 提交一致。148 条搜索记录和路由数据与评审起点逐字节一致。34 个静态课程页均通过 H1、canonical、en/zh/x-default 互链、SEO 标题与描述及结构化数据检查。四个目标页展示修正后的要求，CS61A 到 CS61B 的双语链接仍有效。Chromium 在 `localhost` 的生产服务上复验了全部 34 页，375px 下均返回 200 且无横向溢出。生产 API `/api/en/courses` 和 `/api/zh/courses` 均返回 200，每种语言各含 17 门编程入门和 7 门系统安全课程。14 份系统安全正文及哈希与主线一致，对应静态页均已生成。
+
+浏览器复验时，服务绑定到 `127.0.0.1` 会触发英文页面重定向循环，改为绑定并访问 `localhost` 后通过。MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标题一致。构建仍提示既有的 Next.js middleware 弃用警告。此次复验核对课程说明与站点渲染，未使用个人 GitHub 或 CoinCap 凭据提交作业或调用第三方 API。
+
+复审覆盖相对 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据、回归测试和核对记录。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
