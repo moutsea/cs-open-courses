@@ -1484,6 +1484,69 @@ test('CS148 distinguishes Cycles project deliverables from ray tracer exercises'
   }
 })
 
+test('CS148 HW3-HW5 and the weekly plan match the Blender exercises in both locales', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+    const en = locale === 'en'
+    const assignment = (label: string, nextLabel: string) => course.content.split(label)[1]?.split(nextLabel)[0] || ''
+    const week = (label: string) => course.content.split(label)[1]?.split(/\n### /)[0] || ''
+
+    const hw3 = assignment(en ? '- **HW3 — Ray Tracing:**' : '- **HW3 光线追踪：**', en ? '- **HW4 —' : '- **HW4 光照')
+    assert.match(hw3, /scene\.ray_cast/)
+    assert.match(hw3, en ? /complete.*SimpleRT.*Python/i : /补全.*SimpleRT.*Python/)
+    assert.match(hw3, en ? /six checkpoints/i : /六个检查点/)
+    for (const effect of en ? [/shadow/i, /BRDF/i, /reflection/i, /Fresnel/i, /transmission/i] : [/阴影/, /BRDF/, /反射/, /Fresnel/, /透射/]) {
+      assert.match(hw3, effect)
+    }
+    assert.doesNotMatch(hw3, en ? /^(?:Implement camera rays|Implement a basic ray tracer)/im : /^(?:生成相机光线并实现.*求交|实现基础光线追踪器)/m)
+
+    const hw4 = assignment(en ? '- **HW4 — Lighting and Shading:**' : '- **HW4 光照与着色：**', en ? '- **HW5 —' : '- **HW5')
+    assert.match(hw4, en ? /Cycles.*materials.*lighting.*compose/i : /Cycles.*材质.*灯光.*构图/)
+    assert.doesNotMatch(hw4, en ? /implement local illumination/i : /实现局部光照/)
+
+    const hw5 = assignment(en ? '- **HW5 — Global Illumination:**' : '- **HW5 全局光照：**', en ? '- **HW6 —' : '- **HW6')
+    assert.match(hw5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
+    assert.match(hw5, /SimpleRT/)
+    assert.match(hw5, en ? /three.*480 × 480.*renders.*sampling code/i : /三张.*480 × 480.*渲染图.*采样代码/)
+    assert.doesNotMatch(hw5, en ? /Cycles|path tracing|photon mapping/i : /Cycles|路径追踪|光子映射/)
+
+    const week3 = week(en ? '### Week 3:' : '### 第 3 周：')
+    assert.match(week3, /scene\.ray_cast/)
+    assert.match(week3, en ? /six checkpoints/i : /六个检查点/)
+    assert.doesNotMatch(week3, en ? /Implement a basic ray tracer/i : /实现基础光线追踪器/)
+
+    const week4 = week(en ? '### Week 4:' : '### 第 4 周：')
+    assert.match(week4, en ? /Cycles.*materials.*lighting.*composition/i : /Cycles.*材质.*灯光.*构图/)
+
+    const week5 = week(en ? '### Week 5:' : '### 第 5 周：')
+    assert.match(week5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
+    assert.match(week5, /SimpleRT/)
+    assert.match(week5, en ? /sampling code/i : /采样代码/)
+    assert.doesNotMatch(week5, /Cycles/)
+  }
+})
+
+test('GAMES202 scopes WebGL to Assignments 0-4 and describes Assignment 5 as C++/CMake', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-graphics/GAMES202')
+    const en = locale === 'en'
+    const environment = course.content.split(en ? '## Assignments, Environment, and Checks' : '## 作业、环境与检查方法')[1]?.split(en ? '\n- **Assignment 0' : '\n- **作业 0')[0] || ''
+    assert.match(course.content, en
+      ? /WebGL starter packages.*Assignment 0.*Assignments 1–4/
+      : /WebGL.*作业 0.*作业 1–4/)
+    assert.doesNotMatch(course.content, en
+      ? /WebGL starter packages.*Assignments 1–5/
+      : /WebGL 框架.*作业 1–5/)
+
+    const assignment5 = course.content.split(en ? '- **Assignment 5 —' : '- **作业 5：')[1]?.split(en ? '\n- **Final' : '\n- **期末大作业')[0] || ''
+    assert.match(environment, /CMake\/C\+\+17/)
+    assert.match(environment, /src\/main\.cpp/)
+    assert.match(environment, en ? /reads and writes EXR/i : /读取 EXR.*写入 EXR/)
+    assert.match(assignment5, /src\/denoiser\.cpp/)
+    assert.doesNotMatch(assignment5, /WebGL|browser|浏览器/)
+  }
+})
+
 test('GAMES103 shows Ohio State on both course pages and search API responses', async () => {
   const path = 'computer-graphics/GAMES103'
   for (const locale of ['en', 'zh'] as const) {
@@ -2129,60 +2192,3 @@ for (const [slug, checks] of [
     for (const check of checks) assert.match(visiblePractice, check)
   })
 }
-
-test('CS148 HW3-HW5 and the weekly plan match the Blender exercises in both locales', async () => {
-  for (const locale of ['en', 'zh'] as const) {
-    const { course } = await loadCourse(locale, 'computer-graphics/CS148')
-    const en = locale === 'en'
-    const assignment = (label: string, nextLabel: string) => course.content.split(label)[1]?.split(nextLabel)[0] || ''
-    const week = (label: string) => course.content.split(label)[1]?.split(/\n### /)[0] || ''
-
-    const hw3 = assignment(en ? '- **HW3 — Ray Tracing:**' : '- **HW3 光线追踪：**', en ? '- **HW4 —' : '- **HW4 光照')
-    assert.match(hw3, /scene\.ray_cast/)
-    assert.match(hw3, en ? /six checkpoints/i : /六个检查点/)
-    for (const effect of en ? [/shadow/i, /BRDF/i, /reflection/i, /Fresnel/i, /transmission/i] : [/阴影/, /BRDF/, /反射/, /Fresnel/, /透射/]) {
-      assert.match(hw3, effect)
-    }
-    assert.doesNotMatch(hw3, en ? /^(?:Implement camera rays|Implement a basic ray tracer)/im : /^(?:生成相机光线并实现.*求交|实现基础光线追踪器)/m)
-
-    const hw4 = assignment(en ? '- **HW4 — Lighting and Shading:**' : '- **HW4 光照与着色：**', en ? '- **HW5 —' : '- **HW5')
-    assert.match(hw4, en ? /Cycles.*materials.*lighting.*compose/i : /Cycles.*材质.*灯光.*构图/)
-    assert.doesNotMatch(hw4, en ? /implement local illumination/i : /实现局部光照/)
-
-    const hw5 = assignment(en ? '- **HW5 — Global Illumination:**' : '- **HW5 全局光照：**', en ? '- **HW6 —' : '- **HW6')
-    assert.match(hw5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
-    assert.doesNotMatch(hw5, en ? /path tracing|photon mapping/i : /路径追踪|光子映射/)
-
-    const week3 = week(en ? '### Week 3:' : '### 第 3 周：')
-    assert.match(week3, /scene\.ray_cast/)
-    assert.match(week3, en ? /six checkpoints/i : /六个检查点/)
-    assert.doesNotMatch(week3, en ? /Implement a basic ray tracer/i : /实现基础光线追踪器/)
-
-    const week4 = week(en ? '### Week 4:' : '### 第 4 周：')
-    assert.match(week4, en ? /Cycles.*materials.*lighting.*composition/i : /Cycles.*材质.*灯光.*构图/)
-
-    const week5 = week(en ? '### Week 5:' : '### 第 5 周：')
-    assert.match(week5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
-  }
-})
-
-test('GAMES202 scopes WebGL to Assignments 0-4 and describes Assignment 5 as C++/CMake', async () => {
-  for (const locale of ['en', 'zh'] as const) {
-    const { course } = await loadCourse(locale, 'computer-graphics/GAMES202')
-    const en = locale === 'en'
-    const environment = course.content.split(en ? '## Assignments, Environment, and Checks' : '## 作业、环境与检查方法')[1]?.split(en ? '\n- **Assignment 0' : '\n- **作业 0')[0] || ''
-    assert.match(course.content, en
-      ? /WebGL starter packages.*Assignment 0.*Assignments 1–4/
-      : /WebGL.*作业 0.*作业 1–4/)
-    assert.doesNotMatch(course.content, en
-      ? /WebGL starter packages.*Assignments 1–5/
-      : /WebGL 框架.*作业 1–5/)
-
-    const assignment5 = course.content.split(en ? '- **Assignment 5 —' : '- **作业 5：')[1]?.split(en ? '\n- **Final' : '\n- **期末大作业')[0] || ''
-    assert.match(environment, /CMake\/C\+\+17/)
-    assert.match(environment, /src\/main\.cpp/)
-    assert.match(environment, en ? /reads and writes EXR/i : /读取 EXR.*写入 EXR/)
-    assert.match(assignment5, /src\/denoiser\.cpp/)
-    assert.doesNotMatch(assignment5, /WebGL|browser|浏览器/)
-  }
-})
