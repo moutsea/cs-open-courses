@@ -255,6 +255,17 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(project, /two working programs with command-line interfaces|两个可运行的命令行程序/)
   })
 
+  test(`CS50 Crossword distinguishes the local run from optional check50 (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project 3[:：]/.test(section)) ?? ''
+    const check = project.match(/(?:Check:|检查方法：)[^\n]*/)?.[0] ?? ''
+    assert.match(check, /\x60python generate\.py data\/structure1\.txt data\/words1\.txt\x60/)
+    assert.match(check, locale === 'zh'
+      ? /另行安装[^\n]*\x60check50 ai50\/projects\/2024\/x\/crossword\x60/
+      : /\x60check50 ai50\/projects\/2024\/x\/crossword\x60[^\n]*after installing check50 separately/)
+    assert.doesNotMatch(check, /the provided tests|自带测试/)
+  })
+
   test(`CS50 Traffic lists the official experiment record in the project and weekly plan (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
     const sections = course.content.split(/(?=^#{2,3} )/m)
