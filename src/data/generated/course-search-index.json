@@ -368,7 +368,7 @@
     "id": "compilers-USTC-Compilers",
     "title": "USTC: Principles and Techniques of Compiler",
     "titleEn": "USTC: Principles and Techniques of Compiler",
-    "description": "# USTC: Principles and Techniques of Compiler ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：数据结构、计算机系统基础、C++ 编程基础 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 中科大编译原理覆盖词法到优化，六个 C++ 实验用 Flex/Bison、LightIR 与龙芯后端逐步实现 Cminus...",
+    "description": "# USTC: Principles and Techniques of Compiler ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：数据结构、计算机系统基础、C++ 编程基础 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 中科大编译原理使用 Flex/Bison、LightIR 与龙芯后端实现 Cminusf 编译器。附 2023 归档自学计...",
     "descriptionEn": "# USTC: Principles and Techniques of Compiler ## Descriptions - Offered by: University of Science and Technology of China (USTC) - Prerequisites: Data Structures, Computer Systems Fundamentals, C++ ...",
     "university": "University of Science and Technology of China (USTC)",
     "path": "compilers/USTC-Compilers",
@@ -381,8 +381,8 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "中科大编译原理覆盖词法到优化，六个 C++ 实验用 Flex/Bison、LightIR 与龙芯后端逐步实现 Cminusf 编译器；2023 公开课件、教材与实验文档，附周计划。",
-    "summaryEn": "USTC Compiler Principles pairs theory with six C++ labs that build a Cminusf compiler using Flex/Bison, LightIR and a Loongson backend."
+    "summary": "中科大编译原理使用 Flex/Bison、LightIR 与龙芯后端实现 Cminusf 编译器。附 2023 归档自学计划、教材的六个 C++ 实验框架和 2026 秋季 Lab 4 要求。",
+    "summaryEn": "The 2023 archive and six C++ lab frameworks cover Cminusf, LightIR and the Loongson backend. Fall 2026 Lab 4 adds loop detection and LICM."
   },
   {
     "id": "computer-architecture-CA",

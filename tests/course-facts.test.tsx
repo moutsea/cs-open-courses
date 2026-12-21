@@ -427,6 +427,53 @@ test('Cambridge Semantics distinguishes the self-study archive from the 2026/27 
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`USTC Compilers separates the 2023 archive from the Fall 2026 lab requirements (${locale})`, async t => {
+    const coursePath = 'compilers/USTC-Compilers'
+    const current = 'https://ustc-compiler-2026.github.io/homepage/'
+    const archive = 'https://ustc-compiler-principles.github.io/2023'
+    const { course, facts } = await loadCourse(locale, coursePath)
+    const body = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+
+    await t.test('course content and resources', () => {
+      const dom = new JSDOM(body)
+      const { document } = dom.window
+      const lab4 = document.querySelector(`a[href="${current}lab4/"]`)
+      assert.ok(lab4)
+      const requirements = lab4.closest('p')?.textContent || ''
+      assert.match(requirements, locale === 'zh'
+        ? /2026.*阶段一.*支配分析.*Mem2Reg.*阶段二.*循环检测.*LICM/
+        : /2026.*Stage 1.*dominator analysis.*Mem2Reg.*Stage 2.*loop detection.*LICM/)
+      const archiveLab4 = [...document.querySelectorAll('ol li')].find(item => item.textContent?.startsWith('Lab4 '))
+      assert.ok(archiveLab4)
+      assert.match(archiveLab4.parentElement?.previousElementSibling?.textContent || '',
+        locale === 'zh' ? /2023.*归档/ : /2023 archive/)
+      assert.match(archiveLab4.textContent || '', /Mem2Reg.*SSA/)
+      assert.doesNotMatch(archiveLab4.textContent || '', /LICM/)
+      assert.doesNotMatch(document.body.textContent || '', /latest public|最新公开/i)
+      const sites = facts.resources.filter(item => item.kind === 'website').map(item => item.url)
+      assert.deepEqual(sites, [current, archive])
+      assert.equal(courseSchema(course, locale, facts).sameAs, current)
+      dom.window.close()
+    })
+
+    await t.test('self-study guide and official schedule link', () => {
+      const guide = renderToStaticMarkup(<CourseStudyGuide coursePath={coursePath} courses={[course]} locale={locale} />)
+      const dom = new JSDOM(guide)
+      const section = dom.window.document.querySelector('section[aria-labelledby="study-guide-title"]')
+      assert.ok(section)
+      assert.match(section.querySelector('ol')?.textContent || '',
+        locale === 'zh' ? /2023.*归档.*Lab 4.*Mem2Reg/ : /2023 archive.*Lab 4.*Mem2Reg/)
+      assert.match(section.textContent || '', locale === 'zh'
+        ? /2026 秋季.*Lab 4.*阶段一.*Mem2Reg.*阶段二.*循环检测.*LICM/
+        : /Fall 2026.*Lab 4.*Stage 1.*Mem2Reg.*Stage 2.*loop detection.*LICM/)
+      assert.doesNotMatch(section.textContent || '', /latest public|最新公开/i)
+      assert.equal(section.querySelector('a')?.getAttribute('href'), current)
+      dom.window.close()
+    })
+  })
+}
+
 test('bare USTC and MIT resource URLs reach fact sheets, FAQ links and Course schema', async () => {
   for (const locale of ['en', 'zh'] as const) {
     for (const [route, website] of [

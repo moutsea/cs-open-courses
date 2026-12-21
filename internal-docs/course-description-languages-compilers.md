@@ -25,7 +25,7 @@
 - **NJU Compilers**：[2024 课程文档](http://docs.compilers.cpl.icu/)、`2024/intro`、`2024/lab`、`2024/lab-all/lab-all`、`2024/lab0`–`lab6`（L2 报全量语法错误。L3 同句多种错误报一次，同类错误逐次报告）、`2024/lab8`（一维数组传参，输出 LLVM IR，含 `combine` 样例）、[课件仓库](https://github.com/courses-at-nju-by-hfwei/compilers-lectures)、[习题仓库](https://github.com/courses-at-nju-by-hfwei/compilers-problem-set)、[2024 Bilibili 合集](https://space.bilibili.com/479141149/lists/2312309)、[OJ](https://oj.compilers.cpl.icu/)。
 - **PKU Compilers**：[在线文档](https://pku-minic.github.io/online-doc/#/)与 [online-doc 仓库](https://github.com/pku-minic/online-doc)（`master` 最后提交 2026-11-18）；核对 `preface/lab`、`lv0`–`lv9`、`lv9+`、`misc-app-ref/oj`、`misc-app-ref/environment`、`misc-app-ref/examples`、[Koopa 库](https://github.com/pku-minic/koopa)、[kira-rs](https://github.com/pku-minic/kira-rs)、[@MaxXing 博客](https://blog.maxxsoft.net/index.php/archives/145/)。
 - **SJTU Compilers**：[2026 课程页](https://ipads.se.sjtu.edu.cn/courses/compilers/)（`print.html` 含完整正文）、[Schedule](https://ipads.se.sjtu.edu.cn/courses/compilers/Schedule.html)、[General Information](https://ipads.se.sjtu.edu.cn/courses/compilers/General_Information.html)、[2026 实验要求 PDF](https://ipads.se.sjtu.edu.cn/courses/compilers/assets/2026%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E8%AF%BE%E7%A8%8B%E5%AE%9E%E9%AA%8C%E8%A6%81%E6%B1%82.pdf)（页面标注最后修订 2026-10-16）、[points](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/points.html)、[tutorial](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/tutorial.html)、[algorithm](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/algorithm.html)、[Prior Materials](https://ipads.se.sjtu.edu.cn/courses/compilers/Prior_Materials.html)、虎书中英文 PDF。
-- **USTC Compilers**：[2023 课程页](https://ustc-compiler-principles.github.io/2023)、[教材与实验资源页](https://ustc-compiler-principles.github.io/textbook)、`lab0`–`lab4` 页（Lab2 核对「提交内容」，Lab4 核对「提交方式」，均通过希冀提交）、[实验平台介绍](https://ustc-compiler-principles.github.io/2023/exp_platform_intro/)、[FAQ](https://ustc-compiler-principles.github.io/2023/faq/)、[Bilibili 实验要点总览](https://www.bilibili.com/video/BV1D7421N7c4)。
+- **USTC Compilers**：[李诚老师 2026 秋季课程主页](https://ustc-compiler-2026.github.io/homepage/)、[2026 Lab 4](https://ustc-compiler-2026.github.io/homepage/lab4/)、[2023 课程归档](https://ustc-compiler-principles.github.io/2023)、[教材与实验资源页](https://ustc-compiler-principles.github.io/textbook)、`lab0`–`lab4` 页（Lab2 核对「提交内容」，Lab4 核对「提交方式」，均通过希冀提交）、[实验平台介绍](https://ustc-compiler-principles.github.io/2023/exp_platform_intro/)、[FAQ](https://ustc-compiler-principles.github.io/2023/faq/)、[Bilibili 实验要点总览](https://www.bilibili.com/video/BV1D7421N7c4)。
 
 ## 逐页改动与人工复核
 
@@ -123,3 +123,8 @@
 ## 第十二轮复审事实核对
 
 - [上交 2026 课程说明](https://ipads.se.sjtu.edu.cn/courses/compilers/print.html)第 182、229 行列出 Appel 的 *Modern Compiler Implementation in C*，第 376 行说明实验实现语言不限。[作者的配套代码页](https://www.cs.princeton.edu/~appel/modern/c/project.html)对应 C 版。双语编程语言字段区分教材示例与实验选型，回归覆盖正文、事实栏和生成的搜索索引。
+
+## 第十三轮复审事实核对
+
+- 2026-12-21 核对[李诚老师 2026 秋季课程主页](https://ustc-compiler-2026.github.io/homepage/)及 [Lab 4](https://ustc-compiler-2026.github.io/homepage/lab4/)。阶段一为支配分析与 Mem2Reg，阶段二要求在 `LoopDetection.cpp` 和 `LICM.cpp` 中完成循环检测与循环不变代码外提。2026 框架已提供 phi 指令的后端翻译。
+- 中英文正文和导读都将原实验步骤标为 [2023 归档](https://ustc-compiler-principles.github.io/2023)自学路线，保留教材实验框架下载。官网入口指向 2026 秋季班。双语回归覆盖实验阶段、归档清单、官网入口及 `Course.sameAs`。

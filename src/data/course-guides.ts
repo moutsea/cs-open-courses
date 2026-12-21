@@ -645,23 +645,23 @@ export const courseGuides: Record<string, CourseGuide> = {
   },
   'compilers/USTC-Compilers': {
     updatedAt: '2026-12-21',
-    source: 'https://ustc-compiler-principles.github.io/2023',
+    source: 'https://ustc-compiler-2026.github.io/homepage/',
     related: ['compilers/CS143', 'programming-languages-design/Cambridge-Semantics', 'computer-architecture/CS61C', 'operating-systems/MIT6.S081'],
     en: {
       title: 'USTC Compiler Principles: LightIR & Six Labs',
-      description: 'USTC Compiler Principles pairs theory with six C++ labs building a Cminusf compiler on Flex/Bison, LightIR and a Loongson backend.',
+      description: 'Study Cminusf through six C++ labs using the 2023 archive and textbook frameworks. Fall 2026 Lab 4 adds loop detection and LICM.',
       prerequisites: 'Data structures, a computer systems foundation, and C++ are the stated prerequisites, and the Cminusf framework itself is written in C++.',
-      steps: ['Complete Lab 1 with Flex and Bison, submitting the parser and answered reading questions.', 'Complete Lab 2 in stages: LightIR warmup, visitor traversal, then Cminusf to LightIR generation.', 'Complete Lab 3 with the Loongson cross toolchain and stack-based backend, checking generated programs against tests.', 'Do Lab 4 Mem2Reg/SSA with dominators and phi conversion, then Lab 5 machine-independent optimization and Lab 6 register allocation from the textbook framework.'],
+      steps: ['Start with Lab 1 in the 2023 archive. Use Flex and Bison, then check the parser and answer the reading questions.', 'Complete Lab 2 in stages: LightIR warmup, visitor traversal, then Cminusf to LightIR generation.', 'Complete Lab 3 with the Loongson cross toolchain and stack-based backend, checking generated programs against tests.', 'For the 2023 archive, do Lab 4 Mem2Reg/SSA with dominators and phi conversion. Then use the textbook frameworks for Lab 5 machine-independent optimization and Lab 6 register allocation.'],
       pitfalls: 'Staged tests and warmups matter: skipping them makes Lab 4 domination and Mem2Reg bugs much harder to isolate. Full 2023 lecture recordings require USTC authentication.',
-      version: '2023 course site and textbook resource page are the latest public edition. The 2023 announcements covered Lab0-4 and the innovation lab; Lab5-6 frameworks are on the textbook page. Lab submissions use the Xiji platform.'
+      version: 'Li Cheng’s Fall 2026 course site has the lecture schedule and lab handouts. Lab 4 Stage 1 requires dominator analysis and Mem2Reg. Stage 2 requires loop detection and LICM. The 2023 archive covers Labs 0–4 and the innovation lab. The textbook page provides Lab 5 and Lab 6 frameworks.'
     },
     zh: {
       title: '中科大 编译原理：LightIR 与 6 个实验',
-      description: '中科大编译原理覆盖词法到优化，六个 C++ 实验用 Flex/Bison、LightIR 与龙芯后端实现 Cminusf 编译器，四星难度约 100 小时，附先修与实验顺序。',
+      description: '用中科大 2023 课程归档与教材的六个 C++ 实验框架学习 Cminusf 编译器，另附 2026 秋季 Lab 4 的 Mem2Reg、循环检测与 LICM 要求。',
       prerequisites: '先修要求是数据结构、计算机系统基础与 C++ 编程基础；实验框架 Cminusf 本身也用 C++ 编写。',
-      steps: ['Lab 1 用 Flex 与 Bison 实现 Cminusf 解析器，并提交思考题答案。', 'Lab 2 按预热、访问者模式、Cminusf 到 LightIR 生成的阶段推进。', 'Lab 3 配置龙芯交叉工具链并实现栈式后端，用测试核对生成程序。', 'Lab 4 完成支配树与 Mem2Reg/SSA 转换，再按教材资源页完成 Lab 5 机器无关优化与 Lab 6 寄存器分配。'],
+      steps: ['从 2023 归档的 Lab 1 开始，用 Flex 与 Bison 实现 Cminusf 解析器，并完成思考题。', 'Lab 2 按预热、访问者模式、Cminusf 到 LightIR 生成的阶段推进。', 'Lab 3 配置龙芯交叉工具链并实现栈式后端，用测试核对生成程序。', '按 2023 归档的 Lab 4 完成支配树、Mem2Reg/SSA 转换与 phi 消解，再用教材框架做 Lab 5 机器无关优化与 Lab 6 寄存器分配。'],
       pitfalls: '分阶段测试和预热不能跳过，否则 Lab 4 的支配树与 Mem2Reg 错误很难定位；2023 完整课堂录像需要中国科大统一身份认证。',
-      version: '以 2023 课程网站与教材资源页为最新公开版。2023 公告发布到 Lab4 与创新实验，Lab5–6 框架列在教材资源页；实验通过希冀平台提交。'
+      version: '李诚老师的 2026 秋季课程主页提供该学期安排。Lab 4 阶段一要求支配分析与 Mem2Reg，阶段二要求循环检测与 LICM。2023 归档的公告覆盖 Lab 0–4 与创新实验，Lab 5–6 框架可从教材页下载。'
     }
   },
   'machine-learning-systems/MLC': {

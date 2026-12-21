@@ -8,13 +8,13 @@
 - Difficulty: 🌟🌟🌟🌟
 - Class Hour: 100 hours
 
-USTC Compiler Principles pairs theory with six C++ labs that build a Cminusf compiler using Flex/Bison, LightIR and a Loongson backend.
+The 2023 archive and six C++ lab frameworks cover Cminusf, LightIR and the Loongson backend. Fall 2026 Lab 4 adds loop detection and LICM.
 
 ### Overview
 
-**Resource check: 2026-12-21.** The latest public course site is the 2023 edition, taught by Li Cheng with a team of teaching assistants. The 2023 announcement page lists class meetings in weeks 1–15, seven written homework sets from the textbook, labs released from September through December 2023, and an optional Jianmu Cup innovation lab. The course site describes the class as covering compiler construction principles with modern tooling: LLVM and a Loongson backend inside the self-designed "Jianmu" teaching framework.
+**Resource check: 2026-12-21.** Li Cheng’s Fall 2026 course site publishes lecture and lab information and is linked in Course Resources. The archived 2023 announcement page lists class meetings in weeks 1–15, seven written homework sets from the textbook, labs released from September through December 2023, and an optional Jianmu Cup innovation lab. The course site describes the class as covering compiler construction principles with modern tooling: LLVM and a Loongson backend inside the self-designed "Jianmu" teaching framework.
 
-The public textbook-resource page lists six lab frameworks and handouts: Lab1 language parser, Lab2 automatic IR generation, Lab3 LA64 code generation, Lab4 conversion to SSA IR (Mem2Reg), Lab5 machine-independent optimization and Lab6 register allocation. Note that the 2023 course announcements explicitly released Lab0–Lab4 and the innovation lab; Lab5 and Lab6 are listed on the textbook page as framework downloads rather than as 2023 announcement entries. Older descriptions that label Lab4 as generic intermediate-code optimization should be corrected to Mem2Reg/SSA conversion.
+The public textbook-resource page lists six lab frameworks and handouts: Lab1 language parser, Lab2 automatic IR generation, Lab3 LA64 code generation, Lab4 conversion to SSA IR (Mem2Reg), Lab5 machine-independent optimization and Lab6 register allocation. Note that the 2023 course announcements explicitly released Lab0–Lab4 and the innovation lab; Lab5 and Lab6 are listed on the textbook page as framework downloads rather than as 2023 announcement entries. The textbook’s Lab4 matches the Mem2Reg/SSA work in the 2023 self-study checklist below.
 
 The official textbook page publishes lecture downloads, the lab framework archives, an online compiler-construction MOOC link and the public Bilibili overview video. The 2023 course site publishes lecture slides and lab pages directly. Access boundaries matter: full 2023 class recordings on `v.ustc.edu.cn` require USTC unified identity authentication, and the 2023 site itself states that requirement; written assignments and lab code are submitted through the USTC 希冀 platform at `cscourse.ustc.edu.cn`, where accounts follow student IDs and late homework is not accepted. The public Bilibili video linked here is the lab-notes overview, not a complete replacement for the SSO-protected lecture captures.
 
@@ -33,7 +33,9 @@ Prepare the following:
 
 ### Assignments and Project Work
 
-The six labs build a Cminusf compiler pipeline. Each lab has local automated tests; submission releases may use staged deadlines, so check the current lab page for the exact stage closing dates.
+[Fall 2026 Lab 4](https://ustc-compiler-2026.github.io/homepage/lab4/) has two stages. Stage 1 covers dominator analysis and Mem2Reg. Stage 2 covers loop detection and loop-invariant code motion (LICM). The 2026 framework already handles phi instructions in the backend.
+
+This self-study checklist follows the 2023 archive and the textbook resources. Labs 1–6 build a Cminusf compiler pipeline. Consult the corresponding lab materials for local tests and staged requirements.
 
 1. **Lab0 — Environment and platform:** configure Linux and LLVM/Clang. Generate `Test.ll` and complete the Git exercises. Output: `answer.pdf` and the GitLab repository `2023_warm_up_b` containing `warm_up.txt`, `readme.md` and `Test.ll`. Check: upload `answer.pdf` and submit the repository URL on 希冀.
 2. **Lab1 — Lexer and parser:** write a Cminusf lexer with Flex and parser with Bison, handle comments and error recovery, and answer the reading questions in `answer.pdf`. Output: parser source, answer PDF and repository URL submitted on 希冀. Check: the provided parser tests accept valid Cminusf and report syntax errors with expected behavior.
@@ -48,7 +50,7 @@ A self-study capstone could combine Lab5 and Lab6 into a measured optimization p
 
 ### Weekly Self-Study Plan
 
-This twelve-week plan follows the 2023 public lecture topics and the six lab pages. It is a self-designed order, not the official 2023 semester calendar.
+This twelve-week self-study plan follows the archived 2023 lecture topics and the six lab frameworks from the textbook.
 
 #### Week 1: Introduction, compiler structure and lexical analysis
 
@@ -123,7 +125,7 @@ This twelve-week plan follows the 2023 public lecture topics and the six lab pag
 
 ### Common Pitfalls
 
-- **Assuming Lab4 is generic optimization.** The current textbook page defines Lab4 as Mem2Reg/SSA conversion; Lab5 and Lab6 cover optimization and register allocation separately in the downloadable framework.
+- **Mixing Lab4 requirements across editions.** The 2023 self-study checklist focuses on Mem2Reg/SSA conversion in Lab4. Fall 2026 Lab4 also requires loop detection and LICM in its second stage.
 - **Skipping the staged checkpoints.** Labs 2 and 3 use multi-stage deadlines and partial tests; passing the final suite is much harder if warmups and lower-level tests were skipped.
 - **Ignoring frontend semantics.** Cminusf's type rules, scoping and error handling are documented in the course pages. A parser that accepts invalid programs will produce malformed IR later.
 - **Building a backend before understanding the calling convention.** Stack frames, argument passing and return values must match the framework's runtime tests; debug small functions before full programs.
@@ -132,7 +134,8 @@ This twelve-week plan follows the 2023 public lecture topics and the six lab pag
 
 ## Course Resources
 
-- Course Website: [USTC Principles and Techniques of Compiler 2023](https://ustc-compiler-principles.github.io/2023)
+- Course Website: [USTC Principles and Techniques of Compiler, Fall 2026](https://ustc-compiler-2026.github.io/homepage/)
+- Course Website: [USTC Principles and Techniques of Compiler, 2023 archive](https://ustc-compiler-principles.github.io/2023)
 - Recordings: [Compiler lab overview on Bilibili](https://www.bilibili.com/video/BV1D7421N7c4); full 2023 class recordings require USTC unified authentication
 - Textbook: 陈意云、张昱《编译原理》（第 3 版，高等教育出版社，2014）；李诚、徐伟《现代编译器设计与实现》（实验讲义版，2023）；Aho et al., *Compilers: Principles, Techniques, and Tools*
 - Assignments: [Textbook resources and Lab 1–6 framework downloads](https://ustc-compiler-principles.github.io/textbook)
