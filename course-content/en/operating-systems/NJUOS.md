@@ -54,9 +54,9 @@ Checked on 2026-12-21. The current offering is Spring 2026 at jyywiki.cn/OS/2026
 
 ### Week 7: Persistence, devices, and file-system API
 
-- **Topic:** Device drivers, disks, file-system APIs, and crash recovery.
-- **Practice:** Complete M8 fsrecov and inspect file-system operations with tracing tools.
-- **Checkable output:** Passing M8 recovery tests and a checklist of on-disk invariants maintained across crashes.
+- **Topic:** Device drivers, disks, file-system APIs, and the FAT32 on-disk layout.
+- **Practice:** Complete [M8 fsrecov](https://jyywiki.cn/OS/2026/labs/M8.md) by recovering BMP files from a quick-formatted FAT32 image.
+- **Checkable output:** One output line per recovered file, with SHA-1 followed by the filename. Both the SHA-1 and filename match the expected values.
 
 ### Week 8: File-system implementation, security, and review
 
@@ -77,7 +77,7 @@ All nine labs use the same Git workbench; `make` records work in `.shadow` and t
 - **M5 mymalloc:** Steps: implement a thread-safe allocator with alignment, reuse, and safe metadata. Check: correctness/stress tests pass and memory is not corrupted. Pitfalls: free-list races, alignment errors, and coalescing bugs.
 - **M6 gpt.c:** Steps: build the required synchronization/concurrency program using the provided framework. Check: local tests pass under repeated runs. Pitfalls: lock ordering, lost wakeups, and assuming scheduling order.
 - **M7 httpd:** Steps: implement an HTTP server with concurrent request handling and robust parsing. Check: test client receives correct responses under concurrency. Pitfalls: partial reads, blocking writes, malformed request handling, and fd leaks.
-- **M8 fsrecov:** Steps: implement crash-consistent file-system operations and recovery logic; simulate crashes at test points. Check: recovery tests pass and invariants hold after replay. Pitfalls: ordering writes incorrectly and forgetting to fsync/commit metadata.
+- **M8 fsrecov:** Recover complete BMP files from a quick-formatted FAT32 disk image. Compute each recovered file’s SHA-1 with `sha1sum` and write to standard output one line per file, with the checksum first and the filename second. Verify that both the SHA-1 and filename match the reference output. Check file boundaries and filenames when a line differs.
 - **M9 libkvdb:** Steps: implement the key-value persistence layer required by the lab, handling records and recovery. Check: supplied read/write/recovery tests pass. Pitfalls: torn writes, stale indexes, and resource leaks.
 
 ## Course Resources

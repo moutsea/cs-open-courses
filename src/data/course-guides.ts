@@ -483,7 +483,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'NJU OS Study Guide: MiniLabs, OSTEP & Chinese Lectures',
       description: 'Nanjing University\'s 2026 operating systems course by Yanyan Jiang uses nine MiniLabs to teach concurrency, virtualization, and persistence with OSTEP.',
       prerequisites: 'Computer architecture plus solid C programming is the stated prerequisite: you need pointer arithmetic, manual memory management, and the willingness to read a hardware manual.',
-      steps: ['Set up the Linux workbench and complete M1 labyrinth and M2 pstree while testing locally.', 'Work through M3 sperf, M4 crepl, M5 mymalloc, and M6 gpt.c on linking, allocation, and synchronization.', 'Finish M7 httpd, M8 fsrecov, and M9 libkvdb for persistence and crash recovery; use the 2022 archive only as extra practice.'],
+      steps: ['Set up the Linux workbench and complete M1 labyrinth and M2 pstree while testing locally.', 'Work through M3 sperf, M4 crepl, M5 mymalloc, and M6 gpt.c on linking, allocation, and synchronization.', 'Finish M7 httpd. In M8 fsrecov, recover BMP files from a quick-formatted FAT32 image and output SHA-1 then filename on each line. Verify that both the SHA-1 and filename match. Finish M9 libkvdb for persistence and crash recovery. Use the 2022 archive for extra practice.'],
       pitfalls: 'The Online Judge is limited to enrolled NJU students and AIGC rules apply; do not treat local passes as official grading or rush crash-consistency checks.',
       version: 'Spring 2026 lists nine MiniLabs M1-M9 and a 2026-07-31 hard deadline; the 2022 archive uses M1-M5 and L0-L4.'
     },
@@ -491,7 +491,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: '南大 NJU OS 中文课程资料：MiniLab 与 OSTEP',
       description: '南京大学蒋炎岩 2026 春季操作系统课以九个 MiniLab 与 OSTEP 讲授并发、虚拟化与持久化，附每周计划与实验检查点。',
       prerequisites: '先修要求是计算机体系结构加扎实的 C 语言功底：需要熟练的指针运算、手动内存管理，以及愿意去读硬件手册的耐心。',
-      steps: ['配置 Linux 工作区，本地完成 M1 labyrinth 与 M2 pstree 并测试。', '依次完成 M3 sperf、M4 crepl、M5 mymalloc 与 M6 gpt.c，覆盖链接、分配与同步。', '完成 M7 httpd、M8 fsrecov 与 M9 libkvdb 的持久化与崩溃恢复；2022 归档仅作额外练习。'],
+      steps: ['配置 Linux 工作区，本地完成 M1 labyrinth 与 M2 pstree 并测试。', '依次完成 M3 sperf、M4 crepl、M5 mymalloc 与 M6 gpt.c，覆盖链接、分配与同步。', '完成 M7 httpd。M8 fsrecov 从快速格式化的 FAT32 镜像恢复 BMP 文件，每行先输出 SHA-1 再输出文件名，SHA-1 与文件名均须匹配。用 M9 libkvdb 练习持久化与崩溃恢复。2022 归档用于补充练习。'],
       pitfalls: 'Online Judge 仅对南大选课学生开放且需遵守 AIGC 政策；本地通过不等于官方评分，也不要跳过崩溃一致性检查。',
       version: 'Spring 2026 列出 M1–M9 九个 MiniLab，硬截止 2026-07-31；2022 归档使用 M1–M5 与 L0–L4。'
     }

@@ -1995,8 +1995,8 @@ test('systems rewrites document verified versions, lab environments, access limi
       [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /六个双人项目/]],
     ['operating-systems/CS162', [/Fall 2026/, /Project 0 Pregame/, /Project 1 User Programs/, /Project 2 Threads/, /Project 3 File Systems/, /Homework 0-6/],
       [/Fall 2026/, /Project 0 Pregame/, /Project 1 User Programs/, /Project 2 Threads/, /Project 3 File Systems/, /Homework 0–6/]],
-    ['operating-systems/HITOS', [/41 lessons/, /12 accompanying experiments/, /Linux 0\.11/, /Bochs/, /eight .*lab|eight browser-based/i],
-      [/41 讲/, /12 个配套实验/, /Linux 0\.11/, /Bochs/, /八个/]],
+    ['operating-systems/HITOS', [/41 lessons/, /12 accompanying experiments/, /Linux 0\.11/, /Bochs/, /nine browser-based Linux 0\.11 lab units/],
+      [/41 讲/, /12 个配套实验/, /Linux 0\.11/, /Bochs/, /九个/]],
     ['operating-systems/MIT6.S081', [/Fall 2026/, /nine labs/, /Fall 2025 archive/, /2021 6\.S081 archive|Fall 2021 6\.S081 archive/i, /QEMU 7\.2\+/, /GDB 8\.3\+/, /thread lab/],
       [/Fall 2026/, /9 个实验/, /Fall 2025 归档/, /6\.S081 2021 归档|Fall 2021 的 6\.S081 归档/, /QEMU 7\.2\+/, /GDB 8\.3\+/, /thread 实验/]],
     ['operating-systems/NJUOS', [/Spring 2026/, /M1 labyrinth/, /M9 libkvdb/, /Online Judge/, /Ubuntu 22\.04/, /GCC 11\.4\.0/, /2026-07-31/],
@@ -2111,5 +2111,48 @@ test('Chinese CSAPP renders the restored baseline links and credits', async () =
   for (const url of [courseVideo, panopto]) {
     assert.ok(html.includes(`href="${url}"`), url)
     assert.ok(facts.resources.some(resource => resource.kind === 'video' && resource.url === url), url)
+  }
+})
+
+test('NJU M8 lessons and guides require FAT32 BMP recovery with matched SHA-1 and filenames', async () => {
+  const coursePath = 'operating-systems/NJUOS'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const week = course.content.match(/^### (?:Week 7:|第 7 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    const project = course.content.split('\n').find(line => line.startsWith('- **M8 fsrecov')) ?? ''
+    const guide = courseGuides[coursePath][locale].steps.find(step => step.includes('M8 fsrecov')) ?? ''
+    const quickFormat = /quick[- ]formatted|快速格式化/i
+    const bothMatch = /both the SHA-1 and (?:the )?filename match|SHA-1 与文件名均须匹配/i
+    for (const [section, copy] of [['week 7', week], ['M8 project', project], ['guide', guide]]) {
+      const label = `${locale}: ${section}`
+      for (const fact of [quickFormat, /FAT32/, /BMP/, bothMatch]) assert.match(copy, fact, label)
+      assert.doesNotMatch(copy, /\breplay\b|崩溃重放|重放后/i, label)
+    }
+    assert.match(project, /sha1sum.*standard output.*one line per file|sha1sum.*标准输出.*逐行/, locale)
+  }
+})
+
+test('HIT OS lists all nine Lanqiao experiments and labels the synthesis as self-designed', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'operating-systems/HITOS')
+    const experiments = course.content.match(/^- \*\*(?:Experiment \d|实验 \d).*$/gm) ?? []
+    assert.deepEqual(experiments.map(line => Number(line.match(/\d+/)?.[0])), [1, 2, 3, 4, 5, 6, 7, 8, 9], locale)
+    const titles = locale === 'en'
+      ? [/Environment setup/, /OS boot/, /System calls/, /Process trace/, /Kernel-stack process switch/, /Semaphore implementation/, /Address mapping/, /Terminal control/, /proc file system/]
+      : [/熟悉实验环境/, /操作系统的引导/, /系统调用/, /进程运行轨迹的跟踪与统计/, /基于内核栈切换的进程切换/, /信号量的实现和应用/, /地址映射与共享/, /终端设备的控制/, /proc文件系统的实现/]
+    for (const [index, title] of titles.entries()) assert.match(experiments[index], title, locale)
+    assert.match(course.content, /^- \*\*(?:Self-designed synthesis and review|自拟综合复习)/m, locale)
+    assert.match(course.content, /nine browser-based Linux 0\.11 lab units|九个基于浏览器的 Linux 0\.11 实验单元/, locale)
+  }
+})
+
+test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'operating-systems/MIT6.S081')
+    const lab = course.content.split('\n').find(line => line.startsWith('- **Lab fs')) ?? ''
+    for (const fact of [/doubly-indirect|二级间接块/, /symbolic links|符号链接/, /bigfile[^.。]*(?:65803 blocks|65803 个块)/, /symlinktest/, /usertests -q/]) {
+      assert.match(lab, fact, locale)
+    }
+    assert.doesNotMatch(lab, /\bextent\b/i, locale)
   }
 })

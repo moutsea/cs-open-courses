@@ -8,11 +8,11 @@
 - Course Difficulty: 🌟🌟🌟🌟
 - Estimated Study Hours: 100 hours+
 
-Li Zhijun's HIT operating systems course uses Linux 0.11 source, eight online labs, and a Bochs workflow to connect theory with code.
+Li Zhijun's HIT operating systems course uses Linux 0.11 source, nine online labs, and a Bochs workflow to connect theory with code.
 
 ### Overview
 
-Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Institute of Technology, instructor Li Zhijun) is public and lists 41 lessons, 12 accompanying experiments, a 3-5 hour weekly load, and an optional paid certificate; the visible archived term is 2020. The official experiment platform is Lanqiao's course 115, *Operating System Principles and Practice*, which provides eight browser-based Linux 0.11 lab units: environment setup, booting, system calls, process tracing, kernel-stack context switching, address mapping and sharing, terminal control, and the proc file system. A local alternative is an Ubuntu/Linux host with a Linux 0.11 toolchain and the Bochs emulator, following public build notes; the course Bilibili playlist, Douban textbook pages, and @TonyWriting's Linux 0.11 Experiment repository are preserved below. Linux 0.11 is early production code (about 20,000 lines) rather than teaching code, so some lab sections require reading the source around non-essential historical quirks.
+Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Institute of Technology, instructor Li Zhijun) is public and lists 41 lessons, 12 accompanying experiments, a 3-5 hour weekly load, and an optional paid certificate; the visible archived term is 2020. The official experiment platform is Lanqiao's course 115, *Operating System Principles and Practice*, which provides nine browser-based Linux 0.11 lab units covering environment setup, OS boot, system calls, process tracing and statistics, kernel-stack context switching, semaphore implementation and use, address mapping and sharing, terminal control, and the proc file system. A local alternative is an Ubuntu/Linux host with a Linux 0.11 toolchain and the Bochs emulator, following public build notes; the course Bilibili playlist, Douban textbook pages, and @TonyWriting's Linux 0.11 Experiment repository are preserved below. Linux 0.11 is early production code (about 20,000 lines) rather than teaching code, so some lab sections require reading the source around non-essential historical quirks.
 
 ## Study Plan
 
@@ -43,7 +43,7 @@ Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Instit
 ### Week 5: Synchronization and deadlock
 
 - **Topic:** Semaphores, critical sections, sleep/wakeup, race conditions, and deadlock.
-- **Practice:** Implement a producer-consumer or semaphore exercise on Linux 0.11 and test interleavings.
+- **Practice:** Complete the semaphore implementation and application experiment on Linux 0.11. Test producer-consumer interleavings.
 - **Checkable output:** Stress-test log showing bounded buffer invariants hold and a written explanation of where interrupts/locks protect state.
 
 ### Week 6: Memory management
@@ -62,22 +62,26 @@ Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Instit
 
 - **Topic:** Block devices, inode/directory structures, buffer cache, and proc pseudo-files.
 - **Practice:** Complete the "proc 文件系统的实现" experiment and read a proc entry from user space.
-- **Checkable output:** A user program that reads live kernel/process information from the implemented proc file, plus a review of the eight experiments.
+- **Checkable output:** A user program that reads live kernel/process information from the implemented proc file, plus a self-designed review of the nine experiments.
 
 ## Projects and Practice
 
 ### Official experiment platform (Lanqiao course 115)
 
-The eight experiments are guided Linux 0.11 tasks on the Lanqiao platform (browser-accessible Linux environment). Some platform features or SSH access may require a Lanqiao account or paid membership; local reproduction on Ubuntu with Bochs is possible using public build notes, but should be labeled as a local adaptation of the official tasks.
+The nine experiments are guided Linux 0.11 tasks on the Lanqiao platform (browser-accessible Linux environment). Some platform features or SSH access may require a Lanqiao account or paid membership; local reproduction on Ubuntu with Bochs is possible using public build notes, but should be labeled as a local adaptation of the official tasks.
 
-- **Experiment 1, Environment and OS boot:** Steps: inspect the provided Linux 0.11 workspace, edit `bootsect.s`, assemble/link, and boot in Bochs. Check: the expected boot banner appears and the system reaches the target state. Pitfalls: as86 syntax, trailing newline requirements, wrong image offsets, and Bochs config errors.
-- **Experiment 2, System calls:** Steps: locate the syscall table and handler, add a new syscall number and implementation, rebuild, and call it from a user program. Check: the user program receives the correct return value and the system still boots. Pitfalls: mismatched user/kernel headers and forgetting to copy arguments safely.
-- **Experiment 3, Process trace and statistics:** Steps: instrument process state transitions, run a multi-process workload, and analyze the log. Check: trace captures runnable/blocked/running states and statistics match observed behavior. Pitfalls: logging inside interrupt-sensitive code without protecting output.
-- **Experiment 4, Kernel-stack process switch:** Steps: rewrite switch logic using kernel stacks, update TSS/stack setup, and test two alternating processes. Check: output alternates and gdb/serial trace shows correct stack contents. Pitfalls: wrong stack layout, clobbered registers, and incorrect user return frame.
-- **Experiment 5, Address mapping and sharing:** Steps: inspect page tables, add a shared mapping, and verify read/write visibility and protection. Check: both processes observe shared writes and invalid addresses fault. Pitfalls: wrong page-table flags, not flushing/updating mappings, and confusion between linear and physical addresses.
-- **Experiment 6, Terminal control:** Steps: trace keyboard interrupt handling and tty queues, modify behavior as required, and test special keys/output. Check: terminal behavior matches the experiment specification. Pitfalls: race conditions between interrupt and read paths and mishandling control characters.
-- **Experiment 7, proc file system:** Steps: add a proc directory/entry exposing kernel state, implement read dispatch, and read it from a user program. Check: user program sees the expected live values. Pitfalls: buffer bounds, unsafe pointer access, and stale offsets on partial reads.
-- **Experiment 8, Synthesis/review:** Re-run the earlier experiments from a clean workspace and record build/run procedures. Check: each experiment's expected output is reproducible. Pitfalls: mixing per-experiment patches; keep a clean baseline and document each patch.
+- **Experiment 1, Environment setup:** Inspect the Linux 0.11 workspace, build the unmodified system, and verify that the supplied environment boots it. Check the toolchain and emulator configuration if the baseline fails.
+- **Experiment 2, OS boot:** Steps: edit `bootsect.s`, assemble/link, and boot in Bochs. Check: the expected boot banner appears and the system reaches the target state. Pitfalls: as86 syntax, trailing newline requirements, wrong image offsets, and Bochs config errors.
+- **Experiment 3, System calls:** Steps: locate the syscall table and handler, add a new syscall number and implementation, rebuild, and call it from a user program. Check: the user program receives the correct return value and the system still boots. Pitfalls: mismatched user/kernel headers and forgetting to copy arguments safely.
+- **Experiment 4, Process trace and statistics:** Steps: instrument process state transitions, run a multi-process workload, and analyze the log. Check: trace captures runnable/blocked/running states and statistics match observed behavior. Pitfalls: logging inside interrupt-sensitive code without protecting output.
+- **Experiment 5, Kernel-stack process switch:** Steps: rewrite switch logic using kernel stacks, update TSS/stack setup, and test two alternating processes. Check: output alternates and gdb/serial trace shows correct stack contents. Pitfalls: wrong stack layout, clobbered registers, and incorrect user return frame.
+- **Experiment 6, Semaphore implementation and application:** Implement semaphores and use them to synchronize a bounded producer-consumer buffer. Check for correct blocking and wakeups when the buffer is full or empty. Watch for lost wakeups and concurrent updates to the semaphore count.
+- **Experiment 7, Address mapping and sharing:** Steps: inspect page tables, add a shared mapping, and verify read/write visibility and protection. Check: both processes observe shared writes and invalid addresses fault. Pitfalls: wrong page-table flags, not flushing/updating mappings, and confusion between linear and physical addresses.
+- **Experiment 8, Terminal control:** Steps: trace keyboard interrupt handling and tty queues, modify behavior as required, and test special keys/output. Check: terminal behavior matches the experiment specification. Pitfalls: race conditions between interrupt and read paths and mishandling control characters.
+- **Experiment 9, proc file system:** Steps: add a proc directory/entry exposing kernel state, implement read dispatch, and read it from a user program. Check: user program sees the expected live values. Pitfalls: buffer bounds, unsafe pointer access, and stale offsets on partial reads.
+### Self-designed practice
+
+- **Self-designed synthesis and review:** Re-run the earlier experiments from a clean workspace and record build/run procedures. Check: each experiment's expected output is reproducible. Pitfalls: mixing per-experiment patches; keep a clean baseline and document each patch.
 
 ## Course Resources
 
@@ -89,4 +93,4 @@ The eight experiments are guided Linux 0.11 tasks on the Lanqiao platform (brows
 
 ## Complementary Resources
 
-@TonyWriting compiled the principles and implementations of the eight experimental assignments at [TonyWriting/Linux0.11](https://github.com/TonyWriting/Linux0.11).
+@TonyWriting compiled notes and implementations for eight assignments in the separate collection [TonyWriting/Linux0.11](https://github.com/TonyWriting/Linux0.11).
