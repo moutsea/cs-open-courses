@@ -251,6 +251,22 @@ Generated SEO routes and 296 course revisions
 
 复审范围为相对 `f1f8cb2` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据及相关回归。
 
+## 第九轮评审返工与复验（2026-12-21）
+
+评审起点为 `2190651`，主线基线为 `f1f8cb2`。三处问题来自双语课程 Markdown，经 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 进入课程详情页和静态 HTML。修正落在课程正文，回归检查页面实际展示的要求。
+
+| 提交 | 双语修正与官方依据 | 定向回归 |
+| --- | --- | --- |
+| `f1d866b` | 按 Stanford Spring 2021 [第 1 周](https://reberhardt.com/cs110l/spring-2021/assignments/week-1-exercises/)、[第 2 周](https://reberhardt.com/cs110l/spring-2021/assignments/week-2-exercises/)和[第 7 周](https://reberhardt.com/cs110l/spring-2021/assignments/week-7-exercises/)题面，第 1 周用公开 C/C++ 示例完成分析和 PDF，第 2 周完成 Hello World、Shopping List、所有权问答和 Guess the Word，第 7 周完成多线程 Farm。分别核对 Gradescope、受邀请的 SUNet ID 仓库和 `git push` 提交条件。第 8 周保留 Balancebeam 的被动健康检查。 | 2 条由失败转为通过 |
+| `7a2ad35` | 按 [Haskell MOOC Grading](https://haskell.mooc.fi/) 区分学分与成绩。Part 1 和 Part 2 均须逐讲完成至少 50% 的练习才能取得该部分学分，成绩档位另列为 50% 得 3 分、80% 得 4 分和 99% 得 5 分。同步练习验收与第 4、8 周产出，保留 Set 2 的两条测试命令。 | 2 条由失败转为通过 |
+| `c257bee` | 按 [Harvard CS50x 2026 Finance](https://cs50.harvard.edu/x/2026/psets/9/finance/#personal-touch)，在 PS9 步骤与第 9 周练习、产出中要求至少实现一项个性化功能。列出修改密码、增加账户余额、从持仓页直接买卖已持有的股票或同等规模功能，并在既有自动检查外手动走通所选功能。 | 2 条由失败转为通过 |
+
+六条定向回归在修改前因正文断言全部失败，修改后 6/6 通过。核对主机负载、可用内存和其他全量作业后，串行通过 `npm run data:generate`、`npm run test:seo`（410/410）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445）和 `npx --no-install tsc --noEmit`。
+
+296 条课程修订记录仅六份目标正文更新，哈希与 Git 日期一一对应。148 条搜索记录和路由数据与评审起点逐字节一致。34 个课程静态页通过 H1、canonical、en/zh/x-default 互链、SEO 描述与结构化数据检查，六个目标页展示修正后的周计划，CS61A → CS61B 双语链接仍有效。生产构建的 `/api/en/courses` 和 `/api/zh/courses` 均返回 200，编程入门类各 17 门。MIT 6.092 的 WebPage 标题仍保留已登记的编码空格，解码后与 SEO 标题一致。构建仍提示既有的 Next.js middleware 弃用警告。
+
+复审覆盖相对 `f1f8cb2` 的全部 41 个文件，包括 17 对课程页、3 个既有指南、派生数据和相关回归。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
