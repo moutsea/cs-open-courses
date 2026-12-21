@@ -65,8 +65,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 8: Version control and backups
 
 - **Topic:** Git workflows, history inspection, remotes, and backup strategy.
-- **Practice:** Complete Lab 8 by creating or cloning a repository, committing work, inspecting history, and configuring a backup.
-- **Checkable output:** A repository with a clean history, `git log` output, and evidence of a successful backup or restore test.
+- **Practice:** Complete Lab 8 Parts 1–3. Work on a Git branch and resolve a merge conflict, open a pull request from a fork, and answer the lab questions. A backup or restore drill is a self-designed extension.
+- **Checkable output:** Enrolled students use Gradescope to submit the `git log` excerpt, the `git diff` command and output, the PR link, and their answers. Independent learners can self-check the same evidence using their own practice repository and written answers.
 
 ### Week 9: Containers with Docker
 

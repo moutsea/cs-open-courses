@@ -684,3 +684,17 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R5 DeCal Lab 8 checks branches, conflicts, a pull request and answers (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 8|第 8 周)/)
+    const practice = week.children[1]?.textContent ?? ''
+    const output = week.lastElementChild?.textContent ?? ''
+    assert.match(practice, locale === 'zh' ? /分支.*合并冲突.*PR.*问答/ : /branch.*merge conflict.*pull request.*questions/i)
+    assert.match(practice, locale === 'zh' ? /备份.*自拟/ : /backup.*self-designed/i)
+    assert.match(output, locale === 'zh' ? /选课学生.*Gradescope.*PR 链接.*问答/ : /enrolled.*Gradescope.*PR link.*answers/i)
+    assert.match(output, locale === 'zh' ? /校外自学.*自查/ : /independent learners.*self-check/i)
+  })
+}
