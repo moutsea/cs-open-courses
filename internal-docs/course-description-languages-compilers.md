@@ -172,3 +172,8 @@
 - 评审核对[上交 2026 实验开发指南](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/tutorial.html)第 207–215、239–242 和 272 行，确认官方本地评测所需的 `grader/` 与 `public-tests/` 随登录后获取的 `course/materials` 提供，预构建镜像运行时仍需挂载材料目录。本轮未取得教程正文，沿用该评审证据。另用已保存的[官方算法题页面](https://ipads.se.sjtu.edu.cn/courses/compilers/labs/algorithm.html)核对前缀表达式求值和合并有序数组均提供公开输入与预期输出样例。未登录课程平台或运行受限 grader。
 - 双语课程正文保留有权限者第 8 周验证配置与必做功能、第 10 周完成两道算法题后运行完整公开套件的顺序。无课程账号者第 8 周按公开功能点表自建正反例，第 10 周比对两道算法题公开样例的实际与预期输出，并将结果记为自测。沿 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 核对展示链路，双语渲染回归修前 0/2、修后 2/2。
 - 串行验证通过：SEO 469/469、UI 30/30、gaps 124/124、lint、类型检查与生产构建 445/445。核对本卡 20 个生产课程页的周计划、H1、描述和 canonical，并确认上交双语页面包含两条验收路线和公开资源链接。重生成后 296 个课程正文哈希均匹配，本轮仅两个上交修订条目变化，搜索索引和目录路由逐字节一致。
+
+## 第二十二轮复审事实核对
+
+- 对照保存的斯坦福 [PA1 讲义](https://web.stanford.edu/class/cs143/handouts/PA1.pdf)第 3、6 节、[PA2 讲义](https://web.stanford.edu/class/cs143/handouts/PA2.pdf)第 2、6 节与 [PA4 讲义](https://web.stanford.edu/class/cs143/handouts/PA4.pdf)第 2、4 节。课程工程在 `myth` 上通过 `pa_fetch` 获取。PA1 在工程里运行 `make lexer`，并与 `myth` 上的参考 lexer 比对。PA2 的 AST 包和树打印工具随工程提供。PA4 的 `mycoolc` 默认把课程参考 lexer、parser、语义分析器和学生的 `cgen` 串起来。
+- 双语课程正文和导读都说明课程工具的前提。第 1 周按公开规范手列期望 token、错误类别与行号，再对照自写扫描器。第 8 周用自写前端和生成器输出独立汇编，在本地 SPIM 对照期望结果并记录为自测。沿 `loadCourse`、`markdownToHTML`、`MDXRenderer` 核对正文，导读由 `CourseStudyGuide` 读取并展示。以评审 HEAD `d584bc2` 为修前对照，两项双语回归修前 0/2、修后 2/2。未登录 `myth`、执行 `pa_fetch` 或运行受限评测。

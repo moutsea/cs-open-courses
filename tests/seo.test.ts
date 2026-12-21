@@ -977,6 +977,47 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS143 distinguishes restricted course tools from account-free self-tests (${locale})`, async () => {
+    const coursePath = 'compilers/CS143'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const pa1 = html.split('\n').find(line => line.startsWith('<li><strong>PA1 ')) || ''
+    const pa4 = html.split('\n').find(line => line.startsWith('<li><strong>PA4 ')) || ''
+    const week1 = html.split(/<h4[^>]*>(?:Week 1|第 1 周)[^<]*<\/h4>/)[1]?.split('<h4')[0] || ''
+    const week8 = html.split(/<h4[^>]*>(?:Week 8|第 8 周)[^<]*<\/h4>/)[1]?.split('<h4')[0] || ''
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, `${locale}: CS143 study guide exists`)
+
+    assert.match(pa1, locale === 'zh'
+      ? /有课程权限[^。]*<code>myth<\/code>[^。]*<code>pa_fetch<\/code>[^。]*<code>make lexer<\/code>[^。]*课程参考 lexer/
+      : /with course access[^.]*<code>myth<\/code>[^.]*<code>pa_fetch<\/code>[^.]*<code>make lexer<\/code>[^.]*course reference lexer/i)
+    assert.match(pa4, locale === 'zh'
+      ? /<code>mycoolc<\/code> 默认接入课程参考前端[^。]*有课程权限/
+      : /official <code>mycoolc<\/code> uses the course reference front end by default[^.]*course access/)
+    assert.match(week1, locale === 'zh'
+      ? /无账号时[^。]*按公开规范手列期望 token[^。]*对照自写扫描器输出[^。]*记录为自测/
+      : /without an account[^.]*list expected tokens and error classes[^.]*compare a self-written scanner[^.]*record the result as a self-test/i)
+    assert.match(week8, locale === 'zh'
+      ? /无课程账号时[^。]*自写前端[和与]代码生成器[^。]*生成汇编[^。]*本地 SPIM[^。]*预期输出[^。]*记录为自测/
+      : /without an account[^.]*implement your own front end and code generator[^.]*generate assembly[^.]*local SPIM[^.]*expected results[^.]*recording the work as self-tests/i)
+
+    assert.match(guide.steps[0], locale === 'zh'
+      ? /有课程权限[^。]*myth[^。]*pa_fetch[^。]*make lexer[^。]*课程参考 lexer/
+      : /with course access[^.]*myth[^.]*pa_fetch[^.]*make lexer[^.]*course reference lexer/i)
+    assert.match(guide.steps[0], locale === 'zh'
+      ? /无权限[^。]*期望 token[^。]*自写扫描器[^。]*自测/
+      : /without access[^.]*expected tokens[^.]*self-written scanner[^.]*self-test/i)
+    assert.match(guide.steps[3], locale === 'zh'
+      ? /有课程权限[^。]*myth[^。]*pa_fetch[^。]*mycoolc[^。]*课程参考前端/
+      : /with course access[^.]*myth[^.]*pa_fetch[^.]*mycoolc[^.]*course reference front end/i)
+    assert.match(guide.steps[3], locale === 'zh'
+      ? /无权限[^。]*自写前端[^。]*代码生成器[^。]*独立汇编[^。]*本地 SPIM/ : /without access[^.]*self-contained front end[^.]*code generator[^.]*standalone assembly[^.]*local SPIM/i)
+    assert.match(guide.steps[3], /out_int\(1 \+ 2\).*3/)
+    assert.match(guide.steps[3], /(?:self-test|自测)/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`Cambridge past questions are public and solution notes require Raven (${locale})`, async () => {
     const coursePath = 'programming-languages-design/Cambridge-Semantics'
     const { course } = await loadCourse(locale, coursePath)

@@ -420,17 +420,17 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'Stanford CS143 Compilers Study Guide: COOL, MIPS & Labs',
       description: 'Stanford CS143 builds a COOL compiler in C++ with Flex, Bison, semantic analysis and MIPS code generation on SPIM, through four labs and an optional optimizer.',
       prerequisites: 'Computer architecture is the stated prerequisite: registers, stack frames and calling conventions matter because the backend emits MIPS directly.',
-      steps: ['Finish PA1 with Flex and check the token stream on valid and invalid COOL programs.', 'Complete PA2 with Bison and inspect the AST with the supplied tree printer before moving on.', 'Implement PA3 semantic analysis, including inheritance, scoping, typing and AST annotations.', 'Complete PA4 MIPS code generation, then attempt the optional PA5 optimizer only after the full pipeline is correct.'],
-      pitfalls: 'Passing parser tests can hide a wrong AST, and PA4 is roughly twice the size of PA3, so verify tree output early and start code generation as soon as the runtime interface is clear.',
-      version: 'Spring 2026 public handouts: four written and four programming assignments plus optional PA5 extra credit. Canvas, Ed and Gradescope are restricted; the linked recording is a third-party earlier run.'
+      steps: ['With course access, fetch the project on myth with pa_fetch, run make lexer in the project and compare the scanner written by the student with the course reference lexer on myth; without access, list expected tokens, error classes and line numbers from the COOL specification, compare a self-written scanner and record a self-test.', 'Use Bison for PA2. The supplied AST package and tree printer require the course project; without access, inspect the structured AST written by the student against the grammar and label it a self-test.', 'Implement PA3 semantic analysis, including inheritance, scoping, typing and AST annotations.', 'With course access, fetch the project on myth with pa_fetch and run mycoolc, which uses the course reference front end by default and invokes the cgen written by the student. Without access, write a self-contained front end and code generator, emit standalone assembly with an entry point and required input/output, and run it in local SPIM. Compare a small program calling out_int(1 + 2) with expected output 3 and record it as a self-test. Attempt the optional PA5 optimizer only after the full pipeline is correct.'],
+      pitfalls: 'Course tools and the supplied project are not included in public PDFs. Passing parser tests can hide a wrong AST, and PA4 is roughly twice the size of PA3, so verify your AST output early and start code generation as soon as the runtime interface is clear.',
+      version: 'Spring 2026 public handouts: four written and four programming assignments plus optional PA5 extra credit. Course tools, Canvas, Ed and Gradescope require Stanford course access; label local self-tests as self-tests, not official grades. The linked recording is a third-party earlier run.'
     },
     zh: {
       title: '斯坦福 CS143 编译原理中文资料：COOL 与 Lab',
       description: '斯坦福 CS143 用 C++ 为 COOL 语言实现词法、语法、语义分析与 MIPS 代码生成，含 4 次编程作业与选做优化，五星难度约 150 小时，附先修与实验顺序。',
       prerequisites: '先修要求是计算机体系结构：需要理解寄存器、栈帧与调用约定，因为后端直接生成 MIPS 汇编。',
-      steps: ['用 Flex 完成 PA1，在合法与非法 COOL 程序上核对 token 流。', '用 Bison 完成 PA2，并先用课程提供的树打印工具检查 AST，再进入下一阶段。', '实现 PA3 语义分析，覆盖继承、作用域、类型检查与 AST 标注。', '完成 PA4 MIPS 代码生成；整条流水线正确后再选做 PA5 优化。'],
-      pitfalls: '语法测试通过可能掩盖错误的 AST，PA4 代码量约为 PA3 的两倍；应尽早检查树输出，并在读懂运行时接口后立即开始代码生成。',
-      version: '2026 春季公开讲义为 4 次书面作业、4 次编程作业加选做 PA5 加分。Canvas、Ed、Gradescope 仅限选课学生；所链录像为较早一轮的第三方录制。'
+      steps: ['有课程权限时，在 myth 用 pa_fetch 获取工程后运行 make lexer，并与 myth 上的课程参考 lexer 比对；无权限时按 COOL 规范手列期望 token、错误类别和行号，对照自写扫描器并记录为自测。', '用 Bison 完成 PA2。课程 AST 包和树打印工具需要官方工程；无权限时按文法检查自写结构化 AST 输出，并标为自测。', '实现 PA3 语义分析，覆盖继承、作用域、类型检查与 AST 标注。', '有课程权限时，在 myth 用 pa_fetch 获取工程后运行 mycoolc；它默认接入课程参考前端并调用自己的 cgen。无权限时自写前端和代码生成器，生成带程序入口和所需 I/O 支持的独立汇编并在本地 SPIM 运行。用调用 out_int(1 + 2) 的小程序核对输出是否为预期的 3，并记录为自测。整条流水线正确后再选做 PA5 优化。'],
+      pitfalls: '公开 PDF 不含课程工程和专用工具。语法测试通过可能掩盖错误的 AST，PA4 代码量约为 PA3 的两倍；应尽早检查自己的树输出，并在读懂运行时接口后立即开始代码生成。',
+      version: '2026 春季公开讲义为 4 次书面作业、4 次编程作业加选做 PA5 加分。课程工具、Canvas、Ed、Gradescope 仅限有斯坦福课程权限者使用；本地自测不要标为官方评测或成绩。所链录像为较早一轮的第三方录制。'
     }
   },
   'system-security/MIT6.858': {
