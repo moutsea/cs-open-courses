@@ -132,6 +132,22 @@ Generated SEO routes and 296 course revisions
 
 复审范围覆盖本卡 17 对课程简介、3 个既有指南条目、派生数据与全部相关测试。
 
+## 第二轮评审返工与复验（2026-12-21）
+
+本轮以评审提交 `3b8a1c3` 为参照，沿用已合入的主线 `c795bff`。问题出在课程 Markdown 的作业说明，修正在双语源文及相应周计划。回归覆盖课程加载、Markdown 渲染和课程详情页输出。
+
+| 提交 | 双语修正 | 针对性回归 |
+| --- | --- | --- |
+| `b4a5dad` | CS50x Trivia 在浏览器验两种题型的对错反馈。Homepage 同时使用 Bootstrap、自写 `styles.css` 和 JavaScript，核验至少四页互通、`specification.txt` 与 HTML。移除这两题的 `check50` 指引。 | 2 条由失败转为通过 |
+| `e302f64` | COS126 NBody 通过命令行读取 `T` 和 `Δt`，从标准输入读天体数据并向标准输出写终态。GuitarHero 用 `StdDraw` 处理 37 个按键，实时波形为加分项。 | 4 条由失败转为通过 |
+| `5a3a77a` | MIT 6.092 作业编号对齐 OCW 的 1–7。Magic squares 对每个文件必查各行和，列和对角线选做。 | 4 条由失败转为通过 |
+
+重跑 `npm run data:generate` 后，仅 CS50、COS126 和 MIT 6.092 的六份双语正文修订记录更新。148 条搜索记录与路由文件逐字节一致。生成并构建后复核结果相同。
+
+串行完成 `npm run test:seo`（284/284）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 静态页）和 `npx --no-install tsc --noEmit`，全部通过。对 34 页构建产物逐页核对 H1、canonical、en/zh/x-default 互链、SEO 与结构化数据，并确认 CS61A → CS61B 双语内链。MIT 6.092 的 WebPage 标题继续保留此前已登记的 `%20`，解码后与 SEO 标题一致。
+
+复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据与相关回归，包含首轮修复及合入主线时保留的 C02 测试。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
