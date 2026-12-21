@@ -751,6 +751,22 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`USTC Compilers Lab0 lists warmup files and platform submissions (${locale})`, async () => {
+    const coursePath = 'compilers/USTC-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab = html.split('\n').find(line => line.startsWith('<li><strong>Lab0 ')) || ''
+    assert.match(lab, locale === 'zh'
+      ? /生成 <code>Test\.ll<\/code>，完成 Git 练习/
+      : /Generate <code>Test\.ll<\/code> and complete the Git exercises/)
+    assert.match(lab, /<code>2023_warm_up_b<\/code>[^.。]*<code>warm_up\.txt<\/code>[^.。]*<code>readme\.md<\/code>[^.。]*<code>Test\.ll<\/code>/)
+    assert.match(lab, locale === 'zh'
+      ? /检查：在希冀上传 <code>answer\.pdf<\/code> 并提交该仓库链接/
+      : /Check: upload <code>answer\.pdf<\/code> and submit the repository URL on 希冀/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
