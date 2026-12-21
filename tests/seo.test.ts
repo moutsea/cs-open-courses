@@ -1385,8 +1385,8 @@ test('computer graphics pages document verified versions, projects, environments
       excluded: [/well-known graphics course in China/i, /国内相当有名/, /just as I did/i, /相信你会和我一样/]
     },
     'computer-graphics/GAMES103': {
-      en: [/2021/, /Huamin Wang/, /Oregon State University/, /Style3D/, /Unity/, /C#/, /Leapfrog/, /Angry Bunny/, /Cloth Simulation/, /Bouncy House/, /Pool Ripples/, /PBD/, /St\. Venant–Kirchhoff/, /Laplacian/, /conjugate-gradient/, /@indevn/, /SmartChair|CES-Alpha/, /closed/, /2026-12-21/],
-      zh: [/2021/, /王华民/, /Style3D/, /Unity/, /C#/, /Leapfrog/, /Angry Bunny/, /Cloth Simulation/, /Bouncy House/, /Pool Ripples/, /PBD/, /有限元/, /Laplacian/, /共轭梯度/, /@indevn/, /SmartChair|CES-Alpha/, /关闭/, /2026-12-21/],
+      en: [/2021/, /Huamin Wang/, /Ohio State University/, /Style3D/, /Unity/, /C#/, /Leapfrog/, /Angry Bunny/, /Cloth Simulation/, /Bouncy House/, /Pool Ripples/, /PBD/, /St\. Venant–Kirchhoff/, /Laplacian/, /conjugate-gradient/, /@indevn/, /SmartChair|CES-Alpha/, /closed/, /2026-12-21/],
+      zh: [/2021/, /王华民/, /俄亥俄州立大学/, /Style3D/, /Unity/, /C#/, /Leapfrog/, /Angry Bunny/, /Cloth Simulation/, /Bouncy House/, /Pool Ripples/, /PBD/, /有限元/, /Laplacian/, /共轭梯度/, /@indevn/, /SmartChair|CES-Alpha/, /关闭/, /2026-12-21/],
       excluded: [/excellent resource for learning about physical simulation/i, /很棒的学习资源/]
     },
     'computer-graphics/GAMES202': {
@@ -1481,6 +1481,23 @@ test('CS148 distinguishes Cycles project deliverables from ray tracer exercises'
     assert.doesNotMatch(project, /implement a ray tracer|实现光线追踪器/)
     const finalWeek = course.content.split(en ? '### Week 10:' : '### 第 10 周：')[1]?.split('\n## ')[0] || ''
     assert.match(finalWeek, en ? /Main.*report.*different camera angle.*without textures.*\.blend/ : /主图.*报告.*另一视角.*无纹理.*\.blend/)
+  }
+})
+
+test('GAMES103 shows Ohio State on both course pages and search API responses', async () => {
+  const path = 'computer-graphics/GAMES103'
+  for (const locale of ['en', 'zh'] as const) {
+    const response = await search(new NextRequest(
+      'http://localhost/api/search?q=GAMES103%20Ohio&locale=' + locale
+    ))
+    assert.equal(response.status, 200)
+    const { results } = await response.json() as { results: Array<{ course: { path: string; university: string } }> }
+    assert.match(results.find(result => result.course.path === path)?.course.university || '', /Ohio State University/)
+    const { course } = await loadCourse(locale, path)
+    const university = locale === 'en' ? /Ohio State University/ : /俄亥俄州立大学/
+    assert.match(course.university || '', university)
+    assert.match(course.content, university)
+    assert.doesNotMatch(course.content, /Oregon State University/)
   }
 })
 

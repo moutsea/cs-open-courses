@@ -2,7 +2,7 @@
 
 ## Course Introduction
 
-- **University**: Style3D / Oregon State University (OSU)
+- **University**: Style3D / Ohio State University (OSU)
 - **Prerequisites**: Linear algebra, calculus, programming (C/C++/C#/JavaScript), and basic graphics knowledge; college physics is helpful for mechanics.
 - **Programming Language**: C#
 - **Course Difficulty**: 🌟🌟🌟🌟
@@ -14,7 +14,7 @@ GAMES103 introduces physics-based computer animation through rigid bodies, cloth
 
 ## Scope, Version, and Access
 
-The official course page, slides list, homework pages, and lab PDFs were checked on 2026-12-21. GAMES103 is the 2021 physics-based animation course by Huamin Wang (Oregon State University and Style3D). It ran for 12 lectures from November 2021 into January 2022 and is archived as a completed offering.
+The official course page, slides list, homework pages, and lab PDFs were checked on 2026-12-21. GAMES103 is the 2021 physics-based animation course by Huamin Wang (Ohio State University and Style3D). It ran for 12 lectures from November 2021 into January 2022 and is archived as a completed offering.
 
 The syllabus has four main areas: rigid body simulation; particle systems, springs, constraints, and cloth; finite-element elastic bodies; and fluid simulation. The opening lectures review vector, matrix, and tensor calculus. Rather than teaching one commercial physics engine, the course explains the algorithms behind simulation engines and their trade-offs.
 
