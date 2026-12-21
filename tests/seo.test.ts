@@ -919,8 +919,8 @@ test('system-security rewrites document verified versions, access limits and pre
       [/Fall 2026/, /六个 Python 3 实验/, /Lab 0 密码破解/, /Lab 1 Merkle 树/, /Lab 2 随机性缺陷/, /Lab 3 性能与侧信道/, /Lab 4 隔离/, /Lab 5 模糊测试/, /6\.1200/, /6\.1210/, /6\.1800/, /mit-pdos\/6\.1600-labs/, /Gradescope/, /Piazza/, /PKUFlyingPig\/MIT6\.1600/]],
     ['system-security/MIT6.858', [/Spring 2023/, /6\.5660/, /Lab 1 Buffer overflows/, /Lab 2 Privilege separation and server-side sandboxing/, /Lab 3 Symbolic execution/, /Lab 4 Browser security/, /Lab 5 HTTPS and WebAuthn/, /ACME/, /WebAuthn/, /SecFS/, /SUNDR/, /mit-pdos\/secfs-skeleton/, /usenix\.org\/legacy\/event\/osdi04/, /Piazza/, /Gradescope/],
       [/Spring 2023/, /6\.5660/, /Lab 1 缓冲区溢出/, /Lab 2 特权分离与服务端沙箱/, /Lab 3 符号执行/, /Lab 4 浏览器安全/, /Lab 5 HTTPS 与 WebAuthn/, /ACME/, /WebAuthn/, /SecFS/, /SUNDR/, /mit-pdos\/secfs-skeleton/, /usenix\.org\/legacy\/event\/osdi04/, /Piazza/, /Gradescope/]],
-    ['system-security/SEEDLabs', [/1,180 institutes/, /40\+ labs/, /41 lab pages/, /Software Security \(9\)/, /Networking \(12\)/, /Blockchain \(3\)/, /Mobile \(2\)/, /SEED Labs 2\.0/, /Ubuntu 20\.04/, /Ubuntu 22\.04/, /VMware Fusion/, /third edition/i, /50 hours/, /seed-labs\/seed-labs/, /LaPhilosophie\/seedlab/],
-      [/1180 家机构/, /40 多个实验/, /41 个实验页面/, /软件安全 9 个/, /网络安全 12 个/, /区块链 3 个/, /移动安全 2 个/, /SEED Labs 2\.0/, /Ubuntu 20\.04/, /Ubuntu 22\.04/, /VMware Fusion/, /第 3 版/, /50 小时/, /seed-labs\/seed-labs/, /LaPhilosophie\/seedlab/]]
+    ['system-security/SEEDLabs', [/1,180 institutes/, /40\+ labs/, /46 lab pages/, /Software Security \(9\)/, /Networking \(17, including 5 DNS labs\)/, /Blockchain \(3\)/, /Mobile \(2\)/, /SEED Labs 2\.0/, /Ubuntu 20\.04/, /Ubuntu 22\.04/, /VMware Fusion/, /third edition/i, /50 hours/, /seed-labs\/seed-labs/, /LaPhilosophie\/seedlab/],
+      [/1180 家机构/, /40 多个实验/, /46 个实验页面/, /软件安全 9 个/, /网络安全 17 个/, /区块链 3 个/, /移动安全 2 个/, /SEED Labs 2\.0/, /Ubuntu 20\.04/, /Ubuntu 22\.04/, /VMware Fusion/, /第 3 版/, /50 小时/, /seed-labs\/seed-labs/, /LaPhilosophie\/seedlab/]]
   ]
   for (const [coursePath, enPatterns, zhPatterns] of cases) {
     for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
@@ -1182,5 +1182,19 @@ for (const locale of ['en', 'zh'] as const) {
       ? /March 17[^.]*all four parts[^.]*Part 4[^.]*Exercises 10–12/
       : /3 月 17 日[^。]*全部四部分[^。]*第 4 部分[^。]*练习 10–12/)
     assert.match(lab, /<code>make check-lab2<\/code>/)
+  })
+
+  test('SEED Labs includes DNS lab pages in both rendered counts (' + locale + ')', async () => {
+    const coursePath = 'system-security/SEEDLabs'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const counts = html.match(locale === 'en'
+      ? /<p>[^<]*(?:Networking \(\d+[^)]*\)|\d+ lab pages)[^<]*/g
+      : /<p>[^<]*(?:网络安全 \d+ 个|\d+ 个实验页面)[^<]*/g) || []
+    assert.equal(counts.length, 2)
+    for (const paragraph of counts) {
+      assert.match(paragraph, locale === 'en' ? /Networking \(17, including 5 DNS labs\)/ : /网络安全 17 个/)
+      assert.match(paragraph, locale === 'en' ? /46 (?:listed labs|lab pages)/ : /46 个实验页面/)
+    }
   })
 }
