@@ -207,6 +207,16 @@ PR #11，本轮起点 `40ca137ac14a3b14f0f7a6254f4794de65f0e10f`。完整复审�
 - 296 条修订中仅 CS229M 双语页更新，两页正文哈希与源文件匹配，站点地图 `lastmod` 均为最新正文提交时间 `2026-12-21T05:49:12.000Z`。148 条搜索索引中仅 CS229M 的 `description` 与 `descriptionEn` 更新，显示用摘要与目录路由保持不变。
 - 复核原范围 24 个静态详情页的 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ JSON-LD、核对日期、旧自述清理及站点地图。保留对前轮修复的断言，并在本轮两个构建页逐一核实先修字段、可见 FAQ、两类 JSON-LD、评分比例、两种报告格式和第 8 周产出。两种语言的目录 API 均返回 148 条，范围内各 12 条摘要与课程数据一致。每种语言各抽查 10 次搜索，命中预期课程且与目录一致。公开产物未检出本核验记录。
 
+## 第八轮复审返工（2026-12-21）
+
+沿用 PR #11。本轮从 `675ed4226db9ed6aa1253e5c6002a78f362d37f3` 起，完整复审仍从 `5852ac343ad65b4770442e432fa8a147c4858d91` 起算，覆盖原 12 对双语页和历轮修复。
+
+- 第六轮修正先修要求后，中文索引的 `description` 在课程网址中的 `sta4273` 之前截断。搜索 API 使用生成索引，两种语言均匹配双语摘要，现有匹配字段不含路径或 ID。提交 `3b2faa1` 将中文简介首句的课程号写为 `STA4273`，经生成脚本进入索引的中文 `summary`。H1、双语先修要求、英文正文、解析器与检索逻辑均保持不变。
+- `tests/seo.test.ts` 直接调用搜索 API 的 GET 处理器，验证两种拼写在两个 locale 下均返回 200，并命中 `advanced-machine-learning/STA4273`。修前两种语言的 `STA4273` 均返回 200 和 0 条结果，`STA 4273` 均可命中。重生成后 4 项全部通过，带空格的写法保持可搜。
+- 正文提交后串行运行 `npm run data:generate`、`npm run test:seo`、`npm run test:ui`、`./node_modules/.bin/tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。SEO 240/240，UI 30/30，类型与 lint 退出 0，静态生成 445/445。构建保留既有的 Next.js `middleware` 弃用提示。
+- 148 条搜索索引中仅中文 STA4273 的 `summary` 变化。296 条修订中仅同页的正文哈希与时间更新，站点地图 `lastmod` 对应正文提交时间 `2026-12-21T06:32:29.000Z`。目录路由文件逐字节不变。
+- 复核原范围 24 个静态详情页的标题、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ JSON-LD、核对日期、旧自述清理、站点地图及前轮返工断言。STA4273 保留原 H1，双语速览、FAQ 与结构化数据中的先修口径一致。两种语言的目录 API 各返回 148 条，范围内各 12 条摘要与详情页数据一致，每种语言各抽查 12 次搜索且均命中预期课程。公开产物未检出本核验记录。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
