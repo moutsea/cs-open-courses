@@ -104,6 +104,50 @@ test('CS224n and MIT 6.S191 prerequisites agree across course pages and APIs', a
   })
 })
 
+test('AICS prerequisites agree across course pages and APIs', async t => {
+  const route = 'machine-learning-systems/AICS'
+  for (const [locale, prerequisites, query] of [
+    ['en', 'Linear algebra, probability and statistics, computer organization', 'Intelligent Computing Systems'],
+    ['zh', '线性代数、概率论与数理统计、计算机组成原理', '智能计算系统']
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course, facts, faq } = await loadCourse(locale, route)
+      assert.equal(facts.prerequisites, prerequisites)
+      const question = faq.find(item => (locale === 'zh' ? /先修要求/ : /prerequisites/).test(item.q))
+      assert.ok(question)
+      assert.ok(question.a.includes(prerequisites))
+      assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+      assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text, question.a)
+
+      const dom = new JSDOM(renderToStaticMarkup(<>
+        <CourseFactSheet rows={factSheetRows(course, facts, locale)} resources={facts.resources} locale={locale} />
+        <CourseFaq items={faq} locale={locale} />
+      </>))
+      try {
+        const { document } = dom.window
+        assert.ok([...document.querySelectorAll('dd')].some(row => row.textContent === prerequisites))
+        assert.ok([...document.querySelectorAll('details p')].some(answer => answer.textContent === question.a))
+      } finally {
+        dom.window.close()
+      }
+
+      const catalogResponse = await getCourses(new Request(`https://example.com/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+      assert.equal(catalogResponse.status, 200)
+      const catalog: CourseCatalogCategory[] = await catalogResponse.json()
+      const entry = catalog.find(category => category.slug === 'machine-learning-systems')?.courses.find(item => item.path === route)
+      assert.ok(entry)
+      assert.ok(entry.description.includes(prerequisites))
+
+      const searchResponse = await searchCourses(new NextRequest(`https://example.com/api/search?q=${encodeURIComponent(query)}&locale=${locale}`))
+      assert.equal(searchResponse.status, 200)
+      const { results }: { results: SearchResult[] } = await searchResponse.json()
+      const result = results.find(item => item.course.path === route)?.course
+      assert.ok(result)
+      assert.equal(locale === 'zh' ? result.description : result.descriptionEn, entry.description)
+    })
+  }
+})
+
 test('AICS labels the archived resources by purpose and links the textbook in both FAQs', async t => {
   const base = 'https://web.archive.org/web/'
   const origin = 'https://novel.ict.ac.cn/aics/kcjj/'

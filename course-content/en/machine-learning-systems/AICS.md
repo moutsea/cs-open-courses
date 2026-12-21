@@ -3,7 +3,7 @@
 ## Course Overview
 
 - University: University of Chinese Academy of Sciences
-- Prerequisites: Computer Architecture, Deep Learning
+- Prerequisites: Linear algebra, probability and statistics, computer organization
 - Programming Languages: Python, C++, BCL
 - Course Difficulty: 🌟🌟🌟
 - Estimated Hours: 100+ hours
