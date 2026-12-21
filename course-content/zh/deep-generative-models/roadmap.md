@@ -23,6 +23,9 @@
 - [Stanford CS324: Large Language Models](./large-language-models/CS324.md)：2021–2022 冬季归档课程，梳理 LLM 能力、危害、数据、安全、法律、建模、训练、并行、扩展与适配，含两个项目。
 - [CMU 11-868: Large Language Model Systems](./large-language-models/CMU11-868.md)：2026 年秋季系统课程，覆盖 GPU 算子、MiniTorch、Transformer、分布式训练、量化、服务部署与团队项目，含五次必做和两次选做作业。
 - [CMU 11-667: Large Language Models: Methods and Applications](./large-language-models/CMU11-667.md) 与 [CMU 11-711: Advanced NLP](./large-language-models/CMU11-711.md)：偏重模型与应用的课程，覆盖 LLM 训练、评测、适配、检索、对齐与研究项目。当前 cmu-llms.org 展示 2026 年春季 11-766，2025 年秋季是 11-667 最近一期。
+
+## `deep-generative-models` 目录下的大语言模型系统课程
+
 - [CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)](./CMU15-779.md)：系统课程，覆盖 GPU 编程、机器学习编译、图级优化、分布式训练与 LLM 服务，含每周论文阅读和团队项目。
 
 ## 顶级 large-language-models 目录下的大语言模型课程

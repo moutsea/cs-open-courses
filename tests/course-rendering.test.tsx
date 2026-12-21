@@ -182,6 +182,26 @@ test('CMU 11-667 uses the Fall 2025 archive for the course page and FAQ assignme
   }
 })
 
+test('the generative models roadmap groups CMU 15-779 under its parent directory', async t => {
+  const path = ['deep-generative-models', 'roadmap']
+  for (const [locale, prefix, section] of [
+    ['en', '', 'Large language model systems in deep-generative-models'],
+    ['zh', '/zh', 'deep-generative-models 目录下的大语言模型系统课程']
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(path, locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath: path.join('/') }))
+      const target = `${prefix}/course/deep-generative-models/CMU15-779`
+      const listIndex = document.children.findIndex(node => elements(node, 'a').some(link => link.properties.href === target))
+      assert.ok(listIndex >= 0, target)
+      const heading = document.children.slice(0, listIndex).reverse()
+        .find(node => node.type === 'element' && node.tagName === 'h2')
+      assert.ok(heading)
+      assert.equal(textContent(heading), section)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {

@@ -23,6 +23,9 @@ These guides live in the nested `large-language-models` directory under deep gen
 - [Stanford CS324: Large Language Models](./large-language-models/CS324.md): archived Winter 2021-22 survey of LLM capabilities, harms, data, security, legality, modelling, training, parallelism, scaling, and adaptation, with two projects.
 - [CMU 11-868: Large Language Model Systems](./large-language-models/CMU11-868.md): Fall 2026 systems course on GPU kernels, MiniTorch, transformers, distributed training, quantization, serving, and a team project; five required and two optional assignments.
 - [CMU 11-667: Large Language Models: Methods and Applications](./large-language-models/CMU11-667.md) and [CMU 11-711: Advanced NLP](./large-language-models/CMU11-711.md): model- and application-focused courses covering LLM training, evaluation, adaptation, retrieval, alignment, and research projects. The current cmu-llms.org page hosts Spring 2026 11-766; Fall 2025 is the latest 11-667 offering.
+
+## Large language model systems in `deep-generative-models`
+
 - [CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)](./CMU15-779.md): systems course on GPU programming, ML compilation, graph optimization, distributed training, and LLM serving with weekly paper reviews and a team project.
 
 ## Large language models in the top-level `large-language-models` directory
