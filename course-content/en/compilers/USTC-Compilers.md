@@ -42,7 +42,7 @@ The six labs build a Cminusf compiler pipeline. Each lab has local automated tes
 5. **Lab4 — Mem2Reg and SSA:** complete `Dominators.cpp` to compute the dominator tree and `Mem2Reg.cpp` to promote memory variables to SSA values, then convert phi instructions to copy statements so the existing backend can process them. Output: optimized IR and passing pass tests. On 希冀, submit the lab repository URL and a report covering the implementation, correctness checks and performance validation. Check: local tests verify semantic equivalence and show measurable IR/performance improvement.
 6. **Lab5 — Machine-independent optimization:** implement the optimization pass framework listed on the textbook resource page (common subexpression/constant propagation/dead code or equivalent). Output: optimization pass and tests. Check: optimized programs produce identical results and fewer instructions.
 7. **Lab6 — Register allocation:** implement register allocation on the backend framework. Output: allocator and generated code. Check: correctness tests pass and the generated backend uses registers rather than spilling every value.
-8. **Jianmu Cup innovation lab (optional):** extend the compiler or build an original compilation tool for the innovation track. Output: proposal, implementation and report. Check: follow the innovation-lab page's own submission requirements; treat extra optimizations outside lab instructions as self-designed work.
+8. **Jianmu Cup innovation lab (optional):** use the course framework to compile SysY to Loongson assembly. Output: a working SysY compiler with a Loongson backend. The competition evaluates the functional test pass rate, performance score and defense.
 
 A self-study capstone could combine Lab5 and Lab6 into a measured optimization pipeline, or add one new Cminusf feature (for example a new control-flow construct) with tests across frontend, IR and backend. Clearly label such work as self-designed rather than official lab credit.
 
@@ -112,9 +112,8 @@ This twelve-week plan follows the 2023 public lecture topics and the six lab pag
 
 #### Week 11: Innovation lab or capstone extension
 
-- **Topic:** Jianmu Cup topics or self-designed extension.
-- **Practice:** Choose an extension, write a short design note, implement it with tests and measure its effect.
-- **Checkable output:** Extension code, tests and report, clearly marked as self-designed or innovation-track work.
+- **Jianmu Cup:** Use the course framework to compile SysY to Loongson assembly. Run the competition tests, report the functional test pass rate and performance score, and prepare for the defense.
+- **Self-designed extension:** Write a short design note, implement and test the extension, and report the measured results.
 
 #### Week 12: Integration and platform submission
 
