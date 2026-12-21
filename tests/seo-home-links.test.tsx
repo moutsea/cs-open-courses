@@ -893,3 +893,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(activity, locale === 'zh' ? /自学.*运行结果/ : /Self-study.*output/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 MIT 6.100L assigns Hangman for Problem Set 2 (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'MIT6.100L'] }) }))
+    const week5 = courseSection(document, /^(Week 5|第 5 周)/)
+    const week6 = courseSection(document, /^(Week 6|第 6 周)/)
+    assert.match(week5.textContent ?? '', /Problem Set 2.*Hangman/)
+    assert.match(week5.lastElementChild?.textContent ?? '', /test_ps2_student\.py/)
+    assert.match(week5.textContent ?? '', /self-designed.*tuples|自拟.*元组/)
+    assert.match(week6.lastElementChild?.textContent ?? '', /Hangman.*test_ps2_student\.py/)
+  })
+}

@@ -56,13 +56,13 @@ This twelve-week plan covers the 26 lectures at roughly two or three per week an
 
 ### Week 5: Tuples, lists, mutability, and aliasing
 - **Topic:** Lambda functions, tuples, lists, list mutation, aliasing, and cloning (Lectures 9–11).
-- **Practice:** Complete Finger Exercises 8–10 and Practice/Problem Set 2 exercises on lists and tuples.
-- **Checkable output:** Passing tests demonstrating list cloning versus aliasing and tuple-based functions.
+- **Practice:** Complete Finger Exercises 8–10 and start Problem Set 2 (Hangman), using functions and loops. Add self-designed exercises on lists and tuples.
+- **Checkable output:** Use `test_ps2_student.py` to check the Hangman helper functions. Test the separate examples on list cloning, aliasing, and tuples.
 
 ### Week 6: Comprehensions, testing, and exceptions
 - **Topic:** List comprehensions, testing and debugging, exceptions, and assertions (Lectures 12–13).
-- **Practice:** Complete Problem Set 2, write assertions and exception tests for earlier code, and run with deliberately broken inputs.
-- **Checkable output:** A tested program with explicit exception handling and a debugging log identifying one fixed bug.
+- **Practice:** Finish Problem Set 2 (Hangman). For self-designed practice, add assertions and exception tests to earlier code and try invalid inputs.
+- **Checkable output:** Run Hangman against the assignment’s sample interactions and run `test_ps2_student.py`. Record one fix from the separate debugging practice.
 
 ### Week 7: Dictionaries and recursion
 - **Topic:** Dictionaries, recursion, and recursion on non-numeric data (Lectures 14–16).
