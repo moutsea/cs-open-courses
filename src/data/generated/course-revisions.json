@@ -564,16 +564,16 @@
     "lastModified": "2026-12-21T07:13:14.000Z"
   },
   "en/system-security/MIT6.1600.md": {
-    "hash": "8bec5524fd348adae7a9012e9ba9548fa476f452dbf770132f8352e7633b68db",
-    "lastModified": "2026-12-21T07:42:01.000Z"
+    "hash": "8721d5fa73cd9ad941806b60ebff7cf396e8acac9971e4064883a6dcad09d399",
+    "lastModified": "2026-12-21T08:18:09.000Z"
   },
   "en/system-security/MIT6.858.md": {
-    "hash": "1b7cb1397010003748a20b8c126f7497452109aa9fa9f5de8c076fe1594b2e6c",
-    "lastModified": "2026-12-21T07:42:01.000Z"
+    "hash": "7b9936286f16249b2d5377c07987bddb33514c044e3f989a43c19bf83a2aa600",
+    "lastModified": "2026-12-21T08:18:09.000Z"
   },
   "en/system-security/SEEDLabs.md": {
-    "hash": "8116571a338a49c96f73a02e7f32ac0ec43d88a812ff2433ffcab49fcee3ef49",
-    "lastModified": "2026-12-21T07:42:59.000Z"
+    "hash": "c27a861ae799a8c40ff746a8cf5b2d498a4e9af5043bfcfe7370945c18d9cfe7",
+    "lastModified": "2026-12-21T08:14:59.000Z"
   },
   "en/web-development/CS142.md": {
     "hash": "20469eb3dee321b376d2001a14da05e03ae8d682c7ef09e7a9a06ebe23a0a402",
@@ -1156,16 +1156,16 @@
     "lastModified": "2026-12-21T07:13:14.000Z"
   },
   "zh/system-security/MIT6.1600.md": {
-    "hash": "ee6e4e0c7d234c4e627bab685ef38c7615d2d5b29473c14144b6396f3442a763",
-    "lastModified": "2026-12-21T07:42:01.000Z"
+    "hash": "c0d4bb5bdb613d34bd047b05390172a22b612f3ebedcb61ed72694c03e642e09",
+    "lastModified": "2026-12-21T08:18:09.000Z"
   },
   "zh/system-security/MIT6.858.md": {
-    "hash": "ad7801c046a3d0d6fcdabfa7a10e3e1ede025893777e698d347567a54f63274d",
-    "lastModified": "2026-12-21T07:42:01.000Z"
+    "hash": "0bf79763739722e6d77a74842cb9706c4f0faf8c8386e07649fda0b2755fc1f8",
+    "lastModified": "2026-12-21T08:18:09.000Z"
   },
   "zh/system-security/SEEDLabs.md": {
-    "hash": "5f7247d7469a5a2b4b91baf918f544253a14fa4ce01eec75c6bbd80f587289f8",
-    "lastModified": "2026-12-21T07:42:59.000Z"
+    "hash": "3f70b82f52f784805b3876db20a89b79428db1d211a64abdb6c07ba035423922",
+    "lastModified": "2026-12-21T08:14:59.000Z"
   },
   "zh/web-development/CS142.md": {
     "hash": "ec1fb7769e93ca2239b4b89feb37747c7525f8d25251e9c9806008ae5075f062",
