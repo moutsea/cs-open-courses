@@ -244,6 +244,25 @@ test('study guide renders nothing without a guide or related courses, but keeps 
   dom.window.close()
 })
 
+test('Cambridge Semantics distinguishes the self-study archive from the 2026/27 page', async () => {
+  const coursePath = 'programming-languages-design/Cambridge-Semantics'
+  for (const locale of ['en', 'zh'] as const) {
+    const course = await readCourse(locale, coursePath)
+    const body = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const guide = renderToStaticMarkup(<CourseStudyGuide coursePath={coursePath} courses={[course]} locale={locale} />)
+    for (const [section, html] of [['body', body], ['guide', guide]]) {
+      const label = `${locale}: ${section}`
+      assert.match(html, locale === 'zh' ? /2023\/24[^。]*归档/ : /2023\/24 archive/, label)
+      assert.match(html, /2026\/27/, label)
+      assert.doesNotMatch(html, /latest public|最新公开|当前能核对到的是 2023\/24/i, label)
+      assert.match(html, /href="https:\/\/www\.cl\.cam\.ac\.uk\/teaching\/2324\/Semantics\/"/, label)
+    }
+    assert.match(body, /href="https:\/\/www\.cl\.cam\.ac\.uk\/teaching\/2627\/Semantics\/"/, locale)
+    assert.equal(courseSchema(course, locale, extractCourseFacts(course.content, locale)).sameAs,
+      'https://www.cl.cam.ac.uk/teaching/2324/Semantics/', locale)
+  }
+})
+
 test('bare USTC and MIT resource URLs reach fact sheets, FAQ links and Course schema', async () => {
   for (const locale of ['en', 'zh'] as const) {
     for (const [route, website] of [

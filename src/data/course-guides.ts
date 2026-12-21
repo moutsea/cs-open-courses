@@ -590,7 +590,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: 'The course belongs to Part IB CST; elementary discrete mathematics with logic and proof methods plus basic functional programming is recommended. Model implementations use OCaml, Standard ML and Java.',
       steps: ['Watch the opening lectures on transition systems and structural operational semantics, then write the inference rules and derivations by hand.', 'Practice structural and rule induction until type safety proofs for the simple imperative language are routine.', 'Study functions, data, references and subtyping, checking each extension against the operational and typing rules.', 'Finish with semantic equivalence and concurrency, then attempt public past-paper questions under timed conditions.'],
       pitfalls: 'Twelve lectures are dense: watching without writing derivations and proofs leaves the induction mechanical only on paper. Some solution notes and supervision sheets are restricted to Cambridge staff and students.',
-      version: 'The latest public page is 2023/24. Notes, slides, 12 YouTube lectures and L1/L2 model code are public; Moodle, supervisions and locked solution notes require Cambridge access.'
+      version: 'This self-study guide uses the 2023/24 archive. Cambridge also publishes a 2026/27 course page. The archive has public notes, slides, 12 YouTube lectures and L1/L2 model code. Moodle, supervisions and locked solution notes require Cambridge access.'
     },
     zh: {
       title: '剑桥 程序语言语义学：OCaml 与类型系统',
@@ -598,7 +598,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: '课程属于 Part IB CST；建议具备含逻辑与证明方法的基础离散数学及一点函数式编程基础。模型代码使用 OCaml、Standard ML 与 Java。',
       steps: ['先看迁移系统与结构化操作语义几讲，亲手写出推理规则和推导。', '把结构归纳与规则归纳练熟，直到能独立完成简单命令式语言的类型安全证明。', '学习函数、数据、引用与子类型，每个扩展都回到操作语义和类型规则核对。', '最后处理语义等价与并发，再限时完成公开的往年试题。'],
       pitfalls: '正课只有 12 讲，只看录像不写推导和证明，结构归纳会停留在纸面；部分答案和 supervision 题纸仅限剑桥师生。',
-      version: '最新公开页面为 2023/24 学年。讲义、幻灯片、12 讲 YouTube 录像与 L1/L2 模型代码公开；Moodle、supervision 与带锁答案需要剑桥账号。'
+      version: '本自学指南采用 2023/24 学年归档。剑桥也已公开 2026/27 学年课程页。归档提供公开讲义、幻灯片、12 讲 YouTube 录像与 L1/L2 模型代码。Moodle、supervision 与带锁答案需要剑桥账号。'
     }
   },
   'system-security/Bitcoin-Cryptocurrency': {

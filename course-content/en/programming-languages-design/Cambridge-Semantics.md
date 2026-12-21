@@ -12,7 +12,7 @@ Cambridge Semantics teaches operational semantics and type systems through proof
 
 ### Overview
 
-**Resource check: 2026-12-21.** The latest public course page is the 2023/24 edition, taught by Dr Neel Krishnaswami for Part IB Computer Science. It runs in Michaelmas with 12 in-person lectures, three suggested supervision hours, and written examination questions on Paper 6 (Questions 9 and 10). The same page notes that the course prepares students for Part II Hoare Logic and Model Checking and Types.
+**Resource check: 2026-12-21.** This self-study plan uses the 2023/24 archive. Cambridge also publishes a [2026/27 course page](https://www.cl.cam.ac.uk/teaching/2627/Semantics/). In 2023/24, Dr Neel Krishnaswami taught the course for Part IB Computer Science. It runs in Michaelmas with 12 in-person lectures, three suggested supervision hours, and written examination questions on Paper 6 (Questions 9 and 10). The same page notes that the course prepares students for Part II Hoare Logic and Model Checking and Types.
 
 The 2023/24 syllabus takes a structural, operational approach rather than a survey of every semantic framework. Its twelve lectures cover transition systems and structural operational semantics for a simple imperative language (2 lectures); formal type systems (2); mathematical, structural and rule-based induction leading to type safety proofs (2); functions with call-by-name and call-by-value plus recursive definitions (2); products, sums, records and references (1); record subtyping and object encoding (1); semantic equivalence and congruence (1); and shared-variable concurrency, mutex semantics and serializability (1). The public syllabus does not list denotational semantics as a lecture topic, so older descriptions that claim otherwise should not be used as a topic list.
 
@@ -106,7 +106,7 @@ This eight-week plan is self-designed around the 2023/24 lectures and public mat
 - **Leaving out definitions in type safety.** Progress depends on specifying normal forms and stuck states; skipping those definitions makes the proof vacuously true or plainly wrong.
 - **Assuming supervision sheets are public.** Recent solution notes and Moodle are restricted. Use the public notes, model implementations and past questions, and label your own exercises as self-designed.
 - **Treating equivalence as textual identity.** Semantic equivalence allows different phrases to behave identically in all contexts; the congruence property must be justified by the operational rules.
-- **Checking only one edition.** The public page is the 2023/24 course. Verify the official page before assuming a later year has identical lectures or assessment.
+- **Checking only one edition.** Check the official syllabus and assessment for the academic year you plan to follow.
 
 ## Course Resources
 
