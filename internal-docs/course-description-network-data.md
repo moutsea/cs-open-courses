@@ -110,13 +110,28 @@ Generated SEO routes and 296 course revisions
 
 - 22 个双语课程页（11 路径 × 2 语言）全部返回 200；每页唯一 H1 与 `course.title` 一致；`<title>` 包含 `getCourseSeo.title`；`meta[name=description]`、`og:description`、`twitter:description` 与 `getCourseSeo.description` 一致；`og:title`/`twitter:title` 包含 SEO 标题；canonical 与 `en`/`zh`/`x-default` 语言互链一致；JSON-LD 的 `WebPage`、`Course` 字段与 SEO/页面一致；`FAQPage.mainEntity` 数量与答案逐条与 `buildCourseFaq` 输出一致；每页可见正文包含核对日期 `2026-12-21` 并渲染 8 个周计划标题。
 - `/api/en/courses` 与 `/api/zh/courses` 返回 200：两种语言各 11 个本卡路径全部存在；`summary`/`summaryEn` 与课程解析结果一致、长度 ≤150、以句末标点结束、无省略号；API 条目中无旧自述、第一人称或联系方式/引流。
-- 6 个分类目录页（`computer-networks`、`parallel-distributed-systems`、`database-systems` × 中英文）返回 200，均包含本卡全部课程链接；目录卡片摘要来自更新后的搜索索引。
+- 6 个分类目录页（`computer-networks`、`parallel-distributed-systems`、`database-systems` × 中英文）返回 200，对比表均包含对应课程链接。课程摘要在搜索索引与课程 API 中核对。
 - CS346 最终产物包含新措辞 `file input/output` / `文件输入/输出`，不含旧 `file I/O` / `文件 I/O`；内部文档隔离检查：`public/`、`course-content/`、`src/data/generated/`、`.next/static/`、`.next/server/` 均未检出本文件名或正文特征串，`/api/docs` 返回 404，构建路由表无 `/api/docs`。
 - 本卡 22 个 Markdown 源文件、摘要、SEO 描述、指南描述与课程 API 条目扫描无第一人称/旧自述/微信号/引流残留。构建后的中文页每页仍出现 1 处 R 卡共享注入 `添加微信liangtangjhz免费领取互联网大厂面试资料`；中英文共享 UI/FAQ 仍有 F 卡的 `Where do I find …`、`我的学习`（`My learning`）、`我们的其他产品`（`We Also Build…`）及 `ping -i` 代码参数等；这些均不属于本卡正文，由 R/F 卡处理。
 
 ### 责任边界复扫
 
 本卡 11 对双语页的源文件、摘要、SEO 描述、目录条目、搜索索引与课程 API 输出：英文真实第一人称/旧自述/微信号/引流零命中，中文真实第一人称零命中；构建 HTML 的剩余命中仅来自其他卡共享来源（R 卡渲染注入、F 卡共享 FAQ/组件文案）与代码参数/RSC 脚本误报。最终合入卡再在全站双语复扫中统计并区分。
+
+## 首轮评审返工
+
+2026-12-21 按首轮评审修正三项课程事实。缺陷均来自双语 Markdown，课程页通过 `loadCourse` 读取正文，再由 `markdownToHTML` 渲染。页面模板和解析器保持原样。
+
+| 课程与提交 | 正文修正及依据 | 回归结果 |
+| --- | --- | --- |
+| MIT 6.824 · `13867d6` | Spring 2026 Lab 2 使用 `Get` 和带版本的 `Put`，重发 `Put` 收到 `ErrVersion` 时返回 `ErrMaybe`。Lab 4B 无快照，4C 加入快照。Lab 5A–5D 分别对应组间分片迁移、控制器故障恢复、并发控制器和自选扩展。同步修正周计划。核对 [Lab 2](https://pdos.csail.mit.edu/6.824/labs/lab-kvsrv1.html)、[Lab 4](https://pdos.csail.mit.edu/6.824/labs/lab-kvraft1.html) 和 [Lab 5](https://pdos.csail.mit.edu/6.824/labs/lab-shard1.html)。 | 修前 14 项失败，修后 14 项通过 |
+| CS144 · `2524789` | Checkpoint 1 使用 `Reassembler::insert` 和 `count_bytes_pending`。Checkpoint 3 仅在通告窗口非零时为超时重传将 RTO 翻倍。Checkpoint 6 和第 7 周说明无匹配路由或 TTL 耗尽时丢包即可。核对 [Checkpoint 1 第 4 页](https://cs144.github.io/assignments/check1.pdf#page=4)、[Checkpoint 3 第 4 页](https://cs144.github.io/assignments/check3.pdf#page=4) 和 [Checkpoint 6 第 6 页](https://cs144.github.io/assignments/check6.pdf#page=6)。 | 修前 8 项失败，修后 8 项通过 |
+| CS168 · `9eaa850` | Fall 2026 Project 2 仅向 Gradescope 提交 `dv_router.py`。核对 [Project 2 的 Submission and Grading](https://fa26.cs168.io/proj2/#submission-and-grading)。 | 修前 2 项失败，修后 2 项通过 |
+
+- 在各项修正前运行对应的新增用例。三项共 24 个用例按预期全部失败，在修正后的正文上全部通过。
+- 正文版本 `9eaa850` 已串行通过 `npm run test:seo`（287/287）、`npm run test:ui`（30/30）、`npx tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。
+- 本地生产服务复核原卡 22 个双语课程页的 H1、SEO 元数据、语言互链、JSON-LD、核对日期与八周计划，并再次将 24 条段落用例应用到六份修订后的可见正文。6 个分类目录页和 2 个课程 API 均返回 200，覆盖原卡全部课程。API 摘要与解析结果一致，`/api/docs` 返回 404。
+- `npm run data:generate` 及构建内的生成步骤均完成，输出 148 条搜索索引与 296 条课程版本记录。本轮只更新六份修订正文的版本哈希与提交时间，搜索索引和目录路由无差异。
 
 ## 回滚
 
