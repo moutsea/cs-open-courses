@@ -968,8 +968,8 @@
     "id": "deep-generative-models-CMU10423",
     "title": "CMU 10-423/623/723：生成式人工智能",
     "titleEn": "CMU 10-423/623/723: Generative AI",
-    "description": "# CMU 10-423/623/723：生成式人工智能 ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：机器学习、深度学习、概率论，以及扎实的 Python 或 PyTorch 基础 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：100 学时以上 CMU 的生成式人工智能课程研究如何为文本、代码、图像和其...",
-    "descriptionEn": "# CMU 10-423/623/723: Generative AI ## Course Overview - University: Carnegie Mellon University - Prerequisites: Machine learning, deep learning, probability, and solid Python or PyTorch experience ...",
+    "description": "# CMU 10-423/623/723：生成式人工智能 ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：须修过 10-301、10-315、10-601、10-701、10-715、11-485、11-685 或 11-785 中的一门 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：100 学时以上 ##...",
+    "descriptionEn": "# CMU 10-423/623/723: Generative AI ## Course Overview - University: Carnegie Mellon University - Prerequisites: One of 10-301, 10-315, 10-601, 10-701, 10-715, 11-485, 11-685, or 11-785 - Programmin...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/CMU10423",
     "programmingLanguage": "Python, PyTorch",
@@ -981,8 +981,8 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CMU 的生成式人工智能课程研究如何为文本、代码、图像和其他数据构建并扩展生成模型。课程把自回归语言模型和 Transformer 与变分方法、扩散模型、多模态生成、模型评估，以及大规模训练中的工程问题联系起来。 它很适合放在通用深度学习课和专门的 LLM 课程之间。作业和课程项目要求把数学思想实现...",
-    "summaryEn": "CMU's Generative AI course studies how generative models are built and scaled for text, code, images, and other data. The material connects autoregres..."
+    "summary": "CMU 2026 年秋季生成式人工智能课程，覆盖 Transformer 语言模型、扩散模型、多模态生成、模型适配与扩展训练。",
+    "summaryEn": "CMU's Fall 2026 Generative AI course covers transformer language models, diffusion, multimodal generation, adaptation, and scaling."
   },
   {
     "id": "deep-generative-models-CMU15-779",
@@ -1001,15 +1001,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "一门面向系统与性能优化的课程，讲解高层机器学习模型如何被分解、编译并在异构加速器和分布式环境中高效执行。内容包括 GPU 与 CUDA 编程、机器学习编译、计算图优化、分布式训练、自动并行化，以及大语言模型服务与推理加速。课程包含每周论文阅读和小组系统项目。",
-    "summaryEn": "A systems-focused course on how high-level machine learning models are compiled and executed efficiently on accelerators and distributed infrastructur..."
+    "summary": "CMU 机器学习系统专题：覆盖 GPU 编程、机器学习编译、并行训练与大语言模型服务，以 2025 年秋季公开课表为准。",
+    "summaryEn": "A CMU systems course on GPU programming, ML compilation, parallel training, and LLM serving, checked against the Fall 2025 public schedule."
   },
   {
     "id": "deep-generative-models-CS294-158",
     "title": "UC Berkeley CS294-158：深度无监督学习",
     "titleEn": "UC Berkeley CS294-158: Deep Unsupervised Learning",
-    "description": "# UC Berkeley CS294-158：深度无监督学习 ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：扎实掌握概率论、优化和深度学习 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 Berkeley CS294-158 研究在缺少标注数据时如何进行深度生成建模和自...",
-    "descriptionEn": "# UC Berkeley CS294-158: Deep Unsupervised Learning ## Course Overview - University: University of California, Berkeley - Prerequisites: Significant experience with probability, optimisation, and de...",
+    "description": "# UC Berkeley CS294-158：深度无监督学习 ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：扎实掌握概率论、优化和深度学习 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 ### 概述 伯克利 2024 年春季深度无监督学习课程，覆盖生成模型、自监督学...",
+    "descriptionEn": "# UC Berkeley CS294-158: Deep Unsupervised Learning ## Course Overview - University: University of California, Berkeley - Prerequisites: Significant experience with probability, optimization, and de...",
     "university": "University of California, Berkeley",
     "path": "deep-generative-models/CS294-158",
     "programmingLanguage": "Python, PyTorch",
@@ -1021,15 +1021,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Berkeley CS294-158 研究在缺少标注数据时如何进行深度生成建模和自监督学习。课程主题包括自回归模型、流模型、潜变量模型、GAN、扩散模型、表示学习和多模态模型，并通过专题内容涉及大语言模型。 这门课实践性很强：作业要求自己实现并训练模型，期末项目则把所学方法变成一个独立的研究型实验。...",
-    "summaryEn": "Berkeley CS294-158 studies deep generative models and self-supervised learning when labelled data is limited or unavailable. Topics include autoregres..."
+    "summary": "伯克利 2024 年春季深度无监督学习课程，覆盖生成模型、自监督学习、四次实现作业与自主研究项目。",
+    "summaryEn": "Berkeley's Spring 2024 deep unsupervised learning course covers generative models, self-supervision, four implementation assignments, and a project."
   },
   {
     "id": "deep-generative-models-MIT6.S184",
     "title": "MIT6.S184: Generative AI with Stochastic Differential Equations",
     "titleEn": "MIT6.S184: Generative AI with Stochastic Differential Equations",
-    "description": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## 课程简介 - 所属大学：MIT - 先修要求：Basic understanding of deep learning, and be comfortable with calculus and linear algebra - 编程语言：Python (w...",
-    "descriptionEn": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## Course Introduction - University: MIT - Prerequisites: Basic understanding of deep learning, and be comfortable with calculus a...",
+    "description": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## 课程简介 - 所属大学：MIT - 先修要求：线性代数、多元微积分、基础概率论，熟悉 Python 并具备一定 PyTorch 经验 - 编程语言：Python（PyTorch） - 课程难度：🌟🌟🌟🌟 - 预计学时：20 ### 概述 MIT 2026...",
+    "descriptionEn": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## Course Introduction - University: MIT - Prerequisites: Linear algebra, multivariate calculus, basic probability theory, and famil...",
     "university": "MIT",
     "path": "deep-generative-models/MIT6.S184",
     "programmingLanguage": "Python (with PyTorch)",
@@ -1041,15 +1041,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程是由 MIT CSAIL 的 IAP 小学期开办的扩散模型入门课程。该课程由 MIT 学生 Peter Holderrieth 和 Ezra Erives 主讲，从微分方程的视角深入浅出地讲解了扩散模型和流匹配模型的数学理论基础，并且配以实践让学生从零构建扩散模型，最后通过讲座介绍其在分子设...",
-    "summaryEn": "This course is an introductory diffusion model course offered during MIT's IAP term by MIT CSAIL. Taught by MIT students Peter Holderrieth and Ezra Er..."
+    "summary": "MIT 2026 年 IAP 课程从常微分与随机微分方程推导流匹配和扩散模型，并用三个实验从零构建潜空间扩散模型。",
+    "summaryEn": "MIT's IAP 2026 course derives flow matching and diffusion models from ODEs and SDEs, with three labs building a latent diffusion model."
   },
   {
     "id": "deep-generative-models-MIT6.S978",
     "title": "MIT 6.S978：深度生成模型",
     "titleEn": "MIT 6.S978: Deep Generative Models",
-    "description": "# MIT 6.S978：深度生成模型 ## 课程简介 - 所属大学：MIT - 先修要求：研究生水平的深度学习，以及计算机视觉或自然语言处理基础 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 MIT 6.S978 是一门研究生研讨课，讨论深度生成模型的理论、应用和研究前沿。课程覆盖变分自编码器、自回归模型、GAN、扩散模型，以及视觉、...",
-    "descriptionEn": "# MIT 6.S978: Deep Generative Models ## Course Overview - University: MIT - Prerequisites: Graduate-level deep learning and either computer vision or natural-language processing - Programming Langua...",
+    "description": "# MIT 6.S978：深度生成模型 ## 课程简介 - 所属大学：MIT - 先修要求：研究生水平的深度学习（6.S898 或 6.7960 或同等课程），以及计算机视觉（6.8300/6.8301）或自然语言处理（6.8610/6.8611）基础 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 ### 概述 MIT 2024 年秋...",
+    "descriptionEn": "# MIT 6.S978: Deep Generative Models ## Course Overview - University: MIT - Prerequisites: Graduate-level deep learning (6.S898 or 6.7960 or equivalent) and computer vision (6.8300/6.8301) or natura...",
     "university": "MIT",
     "path": "deep-generative-models/MIT6.S978",
     "programmingLanguage": "Python, PyTorch",
@@ -1061,15 +1061,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 6.S978 是一门研究生研讨课，讨论深度生成模型的理论、应用和研究前沿。课程覆盖变分自编码器、自回归模型、GAN、扩散模型，以及视觉、机器人、生物和材料等方向的应用。 这门课偏研究：需要阅读论文、做报告、完成习题和期末项目。它适合想建立 LLM 之外的生成模型全景知识的学习者，但不适合作为...",
-    "summaryEn": "MIT 6.S978 is a graduate seminar on the theory, applications, and research frontiers of deep generative models. The syllabus covers variational autoen..."
+    "summary": "MIT 2024 年秋季研究生研讨课，通过论文、习题和期末项目梳理变分、自回归、GAN、扩散与流模型。",
+    "summaryEn": "MIT's Fall 2024 seminar surveys variational, autoregressive, GAN, diffusion, and flow models through papers, problem sets, and a project."
   },
   {
     "id": "deep-generative-models-large-language-models-CMU11-667",
     "title": "CMU11-667: Large Language Models: Methods and Applications",
     "titleEn": "CMU11-667: Large Language Models: Methods and Applications",
     "description": "# CMU11-667: Large Language Models: Methods and Applications ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：具备机器学习基础（相当于 CMU 的 10-301/10-601）和自然语言处理基础（相当于 11-411/11-611）；熟练掌握 Python，熟悉 PyTorch 等深度...",
-    "descriptionEn": "# CMU11-667: Large Language Models: Methods and Applications ## Course Overview - University: Carnegie Mellon University - Prerequisites: Solid background in machine learning (equivalent to CMU 10...",
+    "descriptionEn": "# CMU11-667: Large Language Models: Methods and Applications ## Course Overview - University: Carnegie Mellon University - Prerequisites: Solid background in machine learning (equivalent to CMU 10-3...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/large-language-models/CMU11-667",
     "programmingLanguage": "Python",
@@ -1082,15 +1082,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该研究生课程全面介绍了大型语言模型（LLM）的方法与应用，涵盖从基础架构到前沿技术的广泛主题。课程内容包括： 基础知识：语言模型的网络架构、训练、推理和评估方法。 进阶主题：模型解释性、对齐方法、涌现能力，以及在语言任务和非文本任务中的应用。 扩展技术：大规模预训练技术、模型部署优化，以及高效的训练...",
-    "summaryEn": "This graduate-level course provides a comprehensive overview of methods and applications of Large Language Models (LLMs), covering a wide range of top..."
+    "summary": "CMU 11-667（2025 年秋季）系统讲解大语言模型架构、数据、评测、适配、检索增强、效率与对齐。",
+    "summaryEn": "CMU 11-667 (Fall 2025) surveys LLM architectures, data, evaluation, adaptation, retrieval, efficiency, and alignment."
   },
   {
     "id": "deep-generative-models-large-language-models-CMU11-711",
     "title": "CMU 11-711: Advanced Natural Language Processing (ANLP)",
     "titleEn": "CMU 11-711: Advanced Natural Language Processing (ANLP)",
-    "description": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## 课程简介 * 所属大学：Carnegie Mellon University * 先修要求：无硬性先修要求，但需具备 Python 编程经验，以及概率论和线性代数基础；有神经网络使用经验者更佳。 * 编程语言：Python * 课程难度：🌟🌟🌟🌟 * 预计学时：100 学时...",
-    "descriptionEn": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## Course Overview * University: Carnegie Mellon University * Prerequisites: No strict prerequisites, but students should have experience ...",
+    "description": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## 课程简介 * 所属大学: Carnegie Mellon University * 先修要求: 无硬性先修要求，但需具备 Python 编程经验，以及概率论和线性代数基础；有神经网络使用经验者更佳。 * 编程语言: Python * 课程难度: 🌟🌟🌟🌟 * 预计学时: 1...",
+    "descriptionEn": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## Course Overview * University: Carnegie Mellon University * Prerequisites: No hard prerequisites; programming experience in Python and kno...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/large-language-models/CMU11-711",
     "programmingLanguage": "Python",
@@ -1103,18 +1103,18 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该课程为研究生级别的 NLP 入门与进阶课程，覆盖从词表征、序列建模，到注意力机制、Transformer 架构，再到大规模语言模型预训练、指令微调与复杂推理、多模态和安全性等前沿主题。与其他同类课程相比，本课程： 内容全面且紧跟最新研究：除经典算法外，深入讲解近年热门的大模型方法（如 LLaMa、...",
-    "summaryEn": "This is a graduate-level course covering both foundational and advanced topics in Natural Language Processing (NLP). The syllabus spans word represent..."
+    "summary": "CMU 高级自然语言处理（2025 年秋季）覆盖 Transformer 实现、预训练、微调、检索、多模态、强化学习与研究报告项目。",
+    "summaryEn": "CMU Advanced NLP (Fall 2025) covers transformer implementation, pretraining, fine-tuning, retrieval, multimodal models, RL, and a research project."
   },
   {
     "id": "deep-generative-models-large-language-models-CMU11-868",
     "title": "CMU 11-868: Large Language Model Systems",
     "titleEn": "CMU 11-868: Large Language Model Systems",
-    "description": "# CMU 11-868: Large Language Model Systems ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：强烈建议已修读 Deep Learning (11785) 或 Advanced NLP (11-611 或 11-711) - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：120 学时 ...",
-    "descriptionEn": "# CMU 11-868: Large Language Model Systems ## Course Overview - University: Carnegie Mellon University - Prerequisites: Strongly recommended to have taken Deep Learning (11-785) or Advanced NLP (1...",
+    "description": "# CMU 11-868: Large Language Model Systems ## 课程简介 - 所属大学: Carnegie Mellon University - 先修要求: 强烈建议已修读 Deep Learning（11-785）或 Advanced NLP（11-611 或 11-711）；需要具备 Python 与 C/C++ 编程能力，以及线性代数、微积分、概率统计基础。...",
+    "descriptionEn": "# CMU 11-868: Large Language Model Systems ## Course Overview - University: Carnegie Mellon University - Prerequisites: Strongly recommended to have taken Deep Learning (11-785) or Advanced NLP (11-...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/large-language-models/CMU11-868",
-    "programmingLanguage": "Python",
+    "programmingLanguage": "Python, C/C++, CUDA",
     "difficulty": "Intermediate",
     "duration": {
       "value": 120,
@@ -1124,15 +1124,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该课程面向研究生开设，聚焦“从算法到工程”的大语言模型系统构建全过程。课程内容包括但不限于： GPU 编程与自动微分：掌握 CUDA kernel 调用、并行编程基础，以及深度学习框架设计原理。 模型训练与分布式系统：学习高效的训练算法、通信优化（ZeRO、FlashAttention）、分布式训练...",
-    "summaryEn": "This graduate-level course focuses on the full stack of large language model (LLM) systems — from algorithms to engineering. The curriculum covers, bu..."
+    "summary": "CMU 2026 年秋季大语言模型系统课程，通过作业与团队项目实现 GPU 算子、MiniTorch、Transformer、分布式训练与服务部署。",
+    "summaryEn": "CMU's Fall 2026 LLM systems course builds GPU kernels, MiniTorch, transformers, distributed training, and serving through assignments and a project."
   },
   {
     "id": "deep-generative-models-large-language-models-CS224G",
     "title": "Stanford CS224G：构建和扩展大语言模型应用",
     "titleEn": "Stanford CS224G: Building and Scaling LLM Applications",
-    "description": "# Stanford CS224G：构建和扩展大语言模型应用 ## 课程简介 - 所属大学：Stanford University - 先修要求：具备较好的编程能力，了解机器学习或 LLM 基础，并对构建软件产品感兴趣 - 编程语言：Python、JavaScript 或 TypeScript - 课程难度：🌟🌟🌟🌟 - 预计学时：80 学时以上 Stanford CS224G 是一门以项目...",
-    "descriptionEn": "# Stanford CS224G: Building and Scaling LLM Applications ## Course Overview - University: Stanford University - Prerequisites: Comfortable programming, basic machine learning or LLM knowledge, and i...",
+    "description": "# Stanford CS224G：构建和扩展大语言模型应用 ## 课程简介 - 所属大学：Stanford University - 先修要求：熟练掌握 Python（相当于 CS106B），具备机器学习基础（CS221、CS229 或同等课程），并有 PyTorch、TensorFlow 或 JAX 经验；建议了解 API 与 LLM。具备丰富 LLM 实践经验者可通过教师许可入学。 - ...",
+    "descriptionEn": "# Stanford CS224G: Building and Scaling LLM Applications ## Course Overview - University: Stanford University - Prerequisites: Python proficiency (CS106B or equivalent), ML fundamentals (CS221, CS22...",
     "university": "Stanford University",
     "path": "deep-generative-models/large-language-models/CS224G",
     "programmingLanguage": "Python, JavaScript or TypeScript",
@@ -1145,14 +1145,14 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford CS224G 是一门以项目为中心、专门讲如何构建生产级大语言模型应用的课程。它覆盖模型课程容易忽略的应用层：Prompt 与上下文工程、检索增强生成、工具调用与 Agent 循环、评测、可靠性、多模态和语音应用、部署、可观测性，以及产品迭代。 这门课适合与 CS336 或 CMU ...",
-    "summaryEn": "Stanford CS224G is a project-based course about building production-ready applications with large language models. It covers the application layer tha..."
+    "summary": "斯坦福 CS224G（2026 年冬季）为期十周，以双周冲刺和 Demo Day 训练构建生产级大语言模型应用。",
+    "summaryEn": "Stanford CS224G (Winter 2026) is a ten-week, sprint-based course on building production LLM applications from context engineering to Demo Day."
   },
   {
     "id": "deep-generative-models-large-language-models-CS324",
     "title": "Stanford CS324：大语言模型",
     "titleEn": "Stanford CS324: Large Language Models",
-    "description": "# Stanford CS324：大语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：机器学习、自然语言处理和基础深度学习知识 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 学时以上 Stanford CS324 是一门覆盖面很广的大语言模型导论，把模型、理论、系统、应用、伦理和社会影响放在同一套框架中讨论。它适合帮助学习...",
+    "description": "# Stanford CS324：大语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：机器学习、自然语言处理和基础深度学习知识 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 学时以上 ### 概述 斯坦福归档课程 CS324（2021–2022 冬季）通过讲座、论文评审以及评估和构建语言模型的两个项目梳理大语言模型。 ...",
     "descriptionEn": "# Stanford CS324: Large Language Models ## Course Overview - University: Stanford University - Prerequisites: Machine learning, natural language processing, and basic deep-learning experience - Prog...",
     "university": "Stanford University",
     "path": "deep-generative-models/large-language-models/CS324",
@@ -1166,15 +1166,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford CS324 是一门覆盖面很广的大语言模型导论，把模型、理论、系统、应用、伦理和社会影响放在同一套框架中讨论。它适合帮助学习者建立领域地图：基础模型如何训练，如何适配和评估，具备什么能力与局限，以及部署之后会带来哪些安全和治理问题。 这门课是归档课程，更适合当作基础综述来学习，而不是...",
-    "summaryEn": "Stanford CS324 is a broad introduction to large language models that connects modelling, theory, systems, applications, ethics, and societal impact. I..."
+    "summary": "斯坦福归档课程 CS324（2021–2022 冬季）通过讲座、论文评审以及评估和构建语言模型的两个项目梳理大语言模型。",
+    "summaryEn": "Stanford's archived CS324 (Winter 2021-22) surveys LLMs through lectures, paper reviews, and two projects on evaluating and building language models."
   },
   {
     "id": "deep-generative-models-large-language-models-CS336",
     "title": "Stanford CS336：从零开始构建语言模型",
     "titleEn": "Stanford CS336: Language Modeling from Scratch",
-    "description": "# Stanford CS336：从零开始构建语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：熟练掌握 Python 与 PyTorch，具备概率论、线性代数和基础系统知识 - 编程语言：Python、PyTorch、CUDA - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时以上 Stanford CS336 采用类似「从零构建操作系统」的路...",
-    "descriptionEn": "# Stanford CS336: Language Modeling from Scratch ## Course Overview - University: Stanford University - Prerequisites: Strong Python and PyTorch skills, probability, linear algebra, and basic system...",
+    "description": "# Stanford CS336：从零开始构建语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：熟练掌握 Python 与 PyTorch，具备概率统计、微积分、线性代数、机器学习与基础系统知识 - 编程语言：Python、PyTorch、CUDA - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时以上 ### 概述 斯坦福 CS336（202...",
+    "descriptionEn": "# Stanford CS336: Language Modeling from Scratch ## Course Overview - University: Stanford University - Prerequisites: Strong Python and PyTorch skills, probability and statistics, calculus, linear ...",
     "university": "Stanford University",
     "path": "deep-generative-models/large-language-models/CS336",
     "programmingLanguage": "Python, PyTorch, CUDA",
@@ -1187,16 +1187,16 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford CS336 采用类似「从零构建操作系统」的路线学习大语言模型。课程不会把预训练模型当成黑盒，而是要求学生逐步实现语言模型的主要环节：训练数据的收集与清洗、Tokenizer、Transformer 架构、训练与优化、评估和后训练。想从算法、算子和系统层面理解 LLM，而不只是会调用...",
-    "summaryEn": "Stanford CS336 takes the operating-systems-from-scratch approach to large language models. Instead of treating a pretrained model as a black box, stud..."
+    "summary": "斯坦福 CS336（2026 年春季）从零构建语言模型，覆盖分词、Transformer、系统优化、扩展律、数据处理与推理强化学习。",
+    "summaryEn": "Stanford CS336 (Spring 2026) builds a language model from scratch across tokenization, transformers, systems, scaling, data, and reasoning RL."
   },
   {
     "id": "deep-generative-models-large-language-models-Full-Stack-Deep-Learning",
     "title": "Full Stack Deep Learning：LLM Bootcamp",
     "titleEn": "Full Stack Deep Learning: LLM Bootcamp",
-    "description": "# Full Stack Deep Learning：LLM Bootcamp ## 课程简介 - 所属大学：Full Stack Deep Learning / UC Berkeley 社区 - 先修要求：熟悉 Python，了解基础深度学习，并有软件开发经验 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60 学时以上 Full Stack Deep Learning...",
-    "descriptionEn": "# Full Stack Deep Learning: LLM Bootcamp ## Course Overview - University: Full Stack Deep Learning / UC Berkeley community - Prerequisites: Comfortable Python, basic deep learning, and familiarity w...",
-    "university": "Full Stack Deep Learning / UC Berkeley community",
+    "description": "# Full Stack Deep Learning：LLM Bootcamp ## 课程简介 - 所属大学：Full Stack Deep Learning（加州大学伯克利分校博士校友团队） - 先修要求：具备 Python 编程经验；有机器学习、前端或后端开发经验更佳 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60 学时以上 ### 概述 Full Stack ...",
+    "descriptionEn": "# Full Stack Deep Learning: LLM Bootcamp ## Course Overview - University: Full Stack Deep Learning (UC Berkeley PhD alumni team) - Prerequisites: Python programming experience; experience with machi...",
+    "university": "Full Stack Deep Learning (UC Berkeley PhD alumni team)",
     "path": "deep-generative-models/large-language-models/Full-Stack-Deep-Learning",
     "programmingLanguage": "Python",
     "difficulty": "Intermediate",
@@ -1208,14 +1208,14 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Full Stack Deep Learning 关注 AI 产品从实验到上线的完整工程生命周期。LLM Bootcamp 涵盖模型和 GPU 选择、Prompt 工程、检索与工具调用、LLMOps、评估、部署、监控和用户体验；完整课程还会延伸到数据收集、训练和持续改进。 它适合作为「从 Noteb...",
-    "summaryEn": "Full Stack Deep Learning focuses on the engineering lifecycle around AI-powered products. The LLM Bootcamp covers model and GPU selection, prompt engi..."
+    "summary": "Full Stack Deep Learning 的免费 LLM Bootcamp（2023）与 2022 课程覆盖提示工程、检索、LLMOps、评估、部署和机器学习运维。",
+    "summaryEn": "Full Stack Deep Learning's free LLM Bootcamp (2023) and 2022 course cover prompts, retrieval, LLMOps, evaluation, deployment, and ML operations."
   },
   {
     "id": "deep-generative-models-large-language-models-HuggingFace-LLM-Course",
     "title": "Hugging Face LLM Course",
     "titleEn": "Hugging Face LLM Course",
-    "description": "# Hugging Face LLM Course ## 课程简介 - 所属大学：Hugging Face - 先修要求：熟练掌握 Python，并了解基础机器学习或深度学习 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：60-80 学时 Hugging Face LLM Course 是一门以工具和代码为中心的自学课程，介绍现代自然语言处理和大语言模型。课程会带着学习者使...",
+    "description": "# Hugging Face LLM Course ## 课程简介 - 所属大学：Hugging Face - 先修要求：熟练掌握 Python，并了解基础机器学习或深度学习 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：60-80 学时 ### 概述 Hugging Face 免费自定进度 LLM 课程，通过 Notebook 与测验学习 Transformers、Da...",
     "descriptionEn": "# Hugging Face LLM Course ## Course Overview - University: Hugging Face - Prerequisites: Good Python skills and basic deep-learning or machine-learning knowledge - Programming Language: Python - Cou...",
     "university": "Hugging Face",
     "path": "deep-generative-models/large-language-models/HuggingFace-LLM-Course",
@@ -1229,15 +1229,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Hugging Face LLM Course 是一门以工具和代码为中心的自学课程，介绍现代自然语言处理和大语言模型。课程会带着学习者使用 Transformers、Datasets、Tokenizers、Accelerate 以及 Hugging Face Hub，从传统 NLP 基础逐步过渡到微...",
-    "summaryEn": "The Hugging Face LLM Course is a self-paced, library-driven introduction to modern natural-language processing and large language models. It teaches t..."
+    "summary": "Hugging Face 免费自定进度 LLM 课程，通过 Notebook 与测验学习 Transformers、Datasets、Tokenizers、微调、演示和推理模型。",
+    "summaryEn": "Hugging Face's free, self-paced LLM Course teaches Transformers, Datasets, Tokenizers, fine-tuning, demos, and reasoning models with quizzes."
   },
   {
     "id": "deep-generative-models-roadmap",
     "title": "深度生成模型学习路线",
     "titleEn": "Deep Generative Models Roadmap",
-    "description": "# 深度生成模型学习路线 近几年大语言模型成为大热的方向，也和笔者博士期间的课题非常相关。这篇路线图旨在分享笔者在熟悉和深入深度生成模型这一领域过程中学习和参考的各类课程资料，方便相关领域的从业者或者对生成模型的底层原理感兴趣的朋友共同学习。由于笔者科研之余时间有限，很多课程的实验并未完成，等后续有时间完成之后会在该目录下一一添加。 其实，大语言模型只是深度生成模型的一个分支，而其他生成模型例...",
-    "descriptionEn": "# Deep Generative Models Roadmap In recent years, large language models (LLMs) have become a hot topic, which is also highly relevant to the author’s PhD research. This roadmap aims to share various ...",
+    "description": "# 深度生成模型学习路线 本路线沿用 [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md) 的 Deep Generative Models Roa...",
+    "descriptionEn": "# Deep Generative Models Roadmap This roadmap follows the Deep Generative Models Roadmap from [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E...",
     "university": "",
     "path": "deep-generative-models/roadmap",
     "programmingLanguage": "",
@@ -1731,7 +1731,7 @@
     "id": "large-language-models-Berkeley-LLM-Agents",
     "title": "UC Berkeley CS294/194-196：Large Language Model Agents",
     "titleEn": "UC Berkeley CS294/194-196: Large Language Model Agents",
-    "description": "# UC Berkeley CS294/194-196：Large Language Model Agents ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：强烈建议先具备机器学习与深度学习经验，例如修过 CS182、CS188、CS189 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：100 学时 这门 ...",
+    "description": "# UC Berkeley CS294/194-196：Large Language Model Agents ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：强烈建议先具备机器学习与深度学习经验，例如修过 CS182、CS188、CS189 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：100 学时 ###...",
     "descriptionEn": "# UC Berkeley CS294/194-196: Large Language Model Agents ## Course Overview - University: University of California, Berkeley - Prerequisites: Students are strongly encouraged to have experience with...",
     "university": "University of California, Berkeley",
     "path": "large-language-models/Berkeley-LLM-Agents",
@@ -1744,8 +1744,8 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门 2024 年秋季的系列讲座由 Dawn Song 主持，每周邀请工业界或学界的研究者主讲，把 LLM Agent 当作一个系统问题来讲。课程从 Agent 需要的能力出发，覆盖推理、规划与工具调用，再进入 Agent 基础设施、检索增强生成、代码生成、多模态与机器人 Agent、评测、隐私安全...",
-    "summaryEn": "This Fall 2024 lecture series, led by Dawn Song with guest speakers from industry and academia, treats LLM agents as a systems problem. It starts from..."
+    "summary": "伯克利 2024 年秋季课程把 LLM Agent 作为系统来讨论推理、工具调用、RAG、代码生成、机器人、评测、安全与多智能体协作。",
+    "summaryEn": "Berkeley's Fall 2024 course treats LLM agents as systems: reasoning, tools, RAG, code generation, robotics, evaluation, safety, and multi-agent work."
   },
   {
     "id": "large-language-models-CMU11-664",
@@ -1764,14 +1764,14 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门研究生课关注模型训练完成之后发生的事：推理。课程系统梳理解码方法、推理阶段的推理与搜索、工具调用以及 inference-time scaling，重点不是读论文，而是把每类方法实现出来、测出差异。后半程会讲到系统侧：请求批处理、KV cache、投机解码、硬件瓶颈与部署取舍。 考核由三次实现量...",
-    "summaryEn": "This graduate course focuses on what happens after a language model is trained: the inference process. It surveys decoding methods, reasoning-time tec..."
+    "summary": "CMU 11-664/763（2025 年秋季）通过三次作业与共享任务讲解解码、元解码、推理、工具调用和推理服务系统。",
+    "summaryEn": "CMU 11-664/763 (Fall 2025) surveys decoding, meta-decoding, reasoning, tools, and inference systems through three homeworks and a shared server task."
   },
   {
     "id": "large-language-models-CMU11-777",
     "title": "CMU 11-777：Multimodal Machine Learning",
     "titleEn": "CMU 11-777: Multimodal Machine Learning",
-    "description": "# CMU 11-777：Multimodal Machine Learning ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：未明确列出；项目作业默认具备深度学习、Transformer 与 Python/PyTorch 经验 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 CMU 11-7...",
+    "description": "# CMU 11-777：Multimodal Machine Learning ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：未明确列出；项目作业默认具备深度学习、Transformer 与 Python/PyTorch 经验 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 ### 概述 ...",
     "descriptionEn": "# CMU 11-777: Multimodal Machine Learning ## Course Overview - University: Carnegie Mellon University - Prerequisites: Not explicitly listed; the project work assumes deep learning, Transformer, and...",
     "university": "Carnegie Mellon University",
     "path": "large-language-models/CMU11-777",
@@ -1784,14 +1784,14 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CMU 11-777 研究如何把文本、图像、视频、音频和动作整合到共享表示与推理系统中。2024 年秋季版本从单模态表示、融合与分裂讲到对齐与 grounding、Transformer、生成、具身与推理，后段还涉及如何与视觉语言模型交互以及 Agent。即使只跟公开的阅读列表，它也是一张相当完整的...",
-    "summaryEn": "CMU 11-777 studies how to integrate text, images, video, audio, and actions into shared representations and reasoning systems. The Fall 2024 edition r..."
+    "summary": "CMU 2024 年秋季多模态机器学习课程以项目为主，覆盖表示、融合、对齐、Transformer、生成、具身与视觉语言模型。",
+    "summaryEn": "CMU's Fall 2024 Multimodal ML course is project-based, covering representations, fusion, alignment, transformers, generation, embodiment, and VLMs."
   },
   {
     "id": "large-language-models-ETH-LLM",
     "title": "ETH Zürich：Large Language Models",
     "titleEn": "ETH Zürich: Large Language Models",
-    "description": "# ETH Zürich：Large Language Models ## 课程简介 - 所属大学：ETH Zurich - 先修要求：没有正式先修，但需要熟悉概率论、线性代数、计算复杂性以及机器学习 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时 ETH Zürich 2025 年春季的这门课从语言模型的形式化基础讲起，一路推到当前主流的系统与应用。前半程...",
+    "description": "# ETH Zürich：Large Language Models ## 课程简介 - 所属大学：ETH Zurich - 先修要求：没有正式先修，但需要熟悉概率论、线性代数、计算复杂性以及机器学习 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时 ### 概述 苏黎世联邦理工 2025 年春季 LLM 课程从概率基础讲到微调、RAG、RLHF、安全与隐私...",
     "descriptionEn": "# ETH Zürich: Large Language Models ## Course Overview - University: ETH Zurich - Prerequisites: No formal prerequisites, but students are expected to be comfortable with probability theory, linear ...",
     "university": "ETH Zurich",
     "path": "large-language-models/ETH-LLM",
@@ -1804,14 +1804,14 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "ETH Zürich 2025 年春季的这门课从语言模型的形式化基础讲起，一路推到当前主流的系统与应用。前半程包括概率定义、n-gram 与循环语言模型、Transformer、Tokenizer 和文本生成；后半程进入迁移学习与参数高效微调、上下文学习与指令微调、多模态、检索增强生成、面向推理的强...",
-    "summaryEn": "ETH Zürich’s Spring 2025 course starts from the formal foundations of language models and works up to the systems and applications that dominate curre..."
+    "summary": "苏黎世联邦理工 2025 年春季 LLM 课程从概率基础讲到微调、RAG、RLHF、安全与隐私，并配有公开课程笔记。",
+    "summaryEn": "ETH Zurich's Spring 2025 LLM course moves from probabilistic foundations to fine-tuning, RAG, RLHF, security, and privacy using public notes."
   },
   {
     "id": "large-language-models-PKU-LLM-Alignment",
     "title": "北京大学：Large Language Models and Alignment",
     "titleEn": "Peking University: Large Language Models and Alignment",
-    "description": "# 北京大学：Large Language Models and Alignment ## 课程简介 - 所属大学：Peking University - 先修要求：未明确列出；建议先具备深度学习、Transformer 架构和 Python 基础，否则作业会比较吃力 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 这门 2025 年春季课程沿着大模型开发的主...",
+    "description": "# 北京大学：Large Language Models and Alignment ## 课程简介 - 所属大学：Peking University - 先修要求：未明确列出；建议先具备深度学习、Transformer 架构和 Python 基础，否则作业会比较吃力 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 ### 概述 北京大学 2025 年春季课...",
     "descriptionEn": "# Peking University: Large Language Models and Alignment ## Course Overview - University: Peking University - Prerequisites: Not explicitly listed; students should be comfortable with deep learning,...",
     "university": "Peking University",
     "path": "large-language-models/PKU-LLM-Alignment",
@@ -1824,15 +1824,15 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门 2025 年春季课程沿着大模型开发的主线讲：预训练、监督微调，再到基于人类反馈的强化学习。内容包括大模型基础架构、预训练、推理与思维链、推理与微调、参数高效微调、强化学习精要、策略优化、RLHF 和直接偏好优化；后几讲把对齐扩展到具身与多模态模型，再转向 NVIDIA 训练架构、CUDA 编程...",
-    "summaryEn": "This 2025 Spring course follows the main path of LLM development: pretraining, supervised fine-tuning, and reinforcement learning from human feedback...."
+    "summary": "北京大学 2025 年春季课程沿大模型预训练、微调、RLHF、DPO、多模态对齐以及 CUDA 与 DPU 编程展开。",
+    "summaryEn": "Peking University's Spring 2025 course follows LLM pretraining, fine-tuning, RLHF, DPO, multimodal alignment, CUDA, and NVIDIA DPU programming."
   },
   {
     "id": "large-language-models-Tsinghua-LLM-From-Scratch",
     "title": "清华 IIIS：Large Language Models from Scratch",
     "titleEn": "Tsinghua IIIS: Large Language Models from Scratch",
     "description": "# 清华 IIIS：Large Language Models from Scratch ## 课程简介 - 所属大学：Tsinghua University - 先修要求：未列出正式先修；需要熟悉 Python 与 PyTorch，具备深度学习和线性代数基础，作业还会用到 CUDA 与 Triton - 编程语言：Python、PyTorch、CUDA、Triton - 课程难度：🌟🌟🌟🌟🌟...",
-    "descriptionEn": "# Tsinghua IIIS: Large Language Models from Scratch ## Course Overview - University: Tsinghua University - Prerequisites: No formal prerequisites are listed. You should be comfortable with Python an...",
+    "descriptionEn": "# Tsinghua IIIS: Large Language Models from Scratch ## Course Overview - University: Tsinghua University - Prerequisites: No formal prerequisites are listed. Students should be comfortable with Pyth...",
     "university": "Tsinghua University",
     "path": "large-language-models/Tsinghua-LLM-From-Scratch",
     "programmingLanguage": "Python, PyTorch, CUDA, Triton",
@@ -1844,8 +1844,8 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这是 2025 年秋季开设的「从零实现大语言模型」课程。前半程先讲 GPU 编程与对 GPU 友好的架构设计，再进入注意力机制的各种变体、超参数调节与 scaling law、优化器和数据筛选；最后几讲拆解 Qwen 系列模型的构建方式与后训练系统，把训练的数学原理和真正跑起一次大模型所需的工程细节...",
-    "summaryEn": "This Fall 2025 course takes the “build it yourself” route through large language models. The lectures begin with GPU programming and GPU-friendly arch..."
+    "summary": "清华 IIIS 2025 年秋季课程覆盖 LLM 推理、Triton 算子、100M 模型预训练、0.6B 模型微调与团队项目。",
+    "summaryEn": "Tsinghua IIIS's Fall 2025 course builds LLM inference, Triton kernels, a 100M pretraining run, a 0.6B SFT pipeline, and a team project."
   },
   {
     "id": "machine-learning-systems-AICS",
