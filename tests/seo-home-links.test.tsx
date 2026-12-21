@@ -194,6 +194,14 @@ for (const locale of ['en', 'zh'] as const) {
       ? /推荐[^\n]*CS 61A、CS 61B 和 CS 70/
       : /CS 61A, CS 61B, and CS 70 is recommended/)
   })
+
+  test(`CS188 links the lecture calendar from the materials and resources (${locale})`, async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['artificial-intelligence', 'CS188'] }) }))
+    const url = 'https://inst.eecs.berkeley.edu/~cs188/fa26/#course-calendar'
+    assert.equal(document.querySelectorAll(`article p a[href="${url}"]`).length, 1)
+    assert.equal(document.querySelectorAll(`article li a[href="${url}"]`).length, 1)
+    assert.equal(document.querySelectorAll('a[href="https://inst.eecs.berkeley.edu/~cs188/fa26/calendar/"]').length, 0)
+  })
 }
 
 for (const { path, selector } of [
