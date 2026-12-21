@@ -2156,3 +2156,17 @@ test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 
     assert.doesNotMatch(lab, /\bextent\b/i, locale)
   }
 })
+
+test('Nand2Tetris Projects 9 and 12 require a chosen Jack app and Pong integration', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-architecture/N2T')
+    const weekSeven = course.content.match(/^### (?:Week 7:|第 7 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    const weekEight = course.content.match(/^### (?:Week 8:|第 8 周：)[\s\S]*?(?=^## )/m)?.[0] ?? ''
+    assert.match(weekSeven, /Project 9[^\n]*Jack application of your choice|项目 9[^\n]*自选 Jack 应用/, locale)
+    assert.match(weekSeven, /(?:VM Emulator|VM 模拟器)/, locale)
+    assert.match(weekEight, /projects\/11\/Pong[^\n]*(?:compile|编译)[^\n]*(?:VM Emulator|VM 模拟器)/, locale)
+    const practice = course.content.match(/^## (?:Projects and Practice|项目与练习)[\s\S]*?(?=^## )/m)?.[0] ?? ''
+    assert.match(practice, /depend on the project|按各项目说明/, locale)
+    assert.doesNotMatch(weekEight + practice, /\bTetris\b|俄罗斯方块|Each project folder|每个项目文件夹带有/, locale)
+  }
+})

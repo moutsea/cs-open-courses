@@ -55,21 +55,21 @@ Checked on 2026-12-21. The official nand2tetris.org course page lists 12 project
 ### Week 7: High-level language and compiler I (Projects 9-10)
 
 - **Topic:** Jack language syntax, recursive-descent parsing, XML tokenizer, and syntax analyzer.
-- **Practice:** Write the Jack tokenizer/parser and validate generated XML against supplied comparison files.
-- **Checkable output:** All Project 10 parser tests match the `.xml` comparison outputs for classes containing arrays, expressions, and methods.
+- **Practice:** For [Project 9](https://www.nand2tetris.org/project09), build a Jack application of your choice, compile it with the supplied Jack compiler, and run it in the VM Emulator. For Project 10, write the tokenizer and parser and compare their XML output with the supplied reference files.
+- **Checkable output:** The Project 9 application behaves as intended in the VM Emulator. All Project 10 parser tests match the `.xml` comparison outputs for classes containing arrays, expressions, and methods.
 
 ### Week 8: Compiler II and operating system (Projects 11-12)
 
 - **Topic:** Code generation for expressions, control flow, subroutines, and a small OS (Math, String, Array, Memory, Screen, Keyboard, Output, Sys).
-- **Practice:** Generate VM code for Jack programs and implement OS classes with the standard test programs; run Tetris on the complete system.
-- **Checkable output:** Compiled Jack programs pass VM emulator tests and the OS test suite, with Tetris running on the self-built computer.
+- **Practice:** Generate VM code for Jack programs and implement the OS classes. For [Project 12](https://www.nand2tetris.org/project12), copy the eight implemented OS `.jack` files into `projects/11/Pong`, compile the directory, then run Pong in the VM Emulator.
+- **Checkable output:** Individual OS class tests pass, and Pong runs correctly with the compiled OS classes.
 
 ## Projects and Practice
 
-All 12 projects are official and have public specifications on nand2tetris.org. Each project folder ships starter files and comparison scripts; completion means the supplied tests pass without relying on built-in chips you were supposed to implement.
+All 12 projects are official and have public specifications on nand2tetris.org. The supplied files and checks depend on the project. Use its specification to find the starter files, test programs, and comparisons where provided.
 
 - **Part I, Hardware (Projects 1-6):** Steps: read the project page and book chapter, implement each chip/tool in the supplied skeleton, run the hardware simulator/CPU emulator tests, and record failures. Check: every `.tst`/`.cmp` comparison succeeds and clocked chips behave correctly. Pitfalls: leaving built-in chip names in place so the simulator silently substitutes its own implementation, forgetting that sequential chips need a clock, and not checking multi-bit bit-widths. For the assembler, check symbol resolution and numeric constants.
-- **Part II, Software (Projects 7-12):** Steps: build the VM translator incrementally, test arithmetic before branching/calls, then implement the compiler and OS classes one by one. Check: supplied VM/OS test programs produce expected outputs and error messages; run the full Tetris integration at the end. Pitfalls: wrong stack-pointer updates, missing `return` stack cleanup, confusing static/local/argument segments, mismatched label scopes, and not testing OS functions with edge cases (negative numbers, division by zero, memory exhaustion).
+- **Part II, Software (Projects 7-12):** Steps: build the VM translator incrementally, test arithmetic before branching/calls, build the Project 9 Jack application, then implement the compiler and OS classes one by one. Verify the supplied VM and OS tests. Compile `projects/11/Pong` with the implemented OS classes and run it in the VM Emulator for the final integration check. Pitfalls: wrong stack-pointer updates, missing `return` stack cleanup, confusing static/local/argument segments, mismatched label scopes, and not testing OS functions with edge cases (negative numbers, division by zero, memory exhaustion).
 
 ## Course Resources
 
