@@ -180,6 +180,20 @@ Generated SEO routes and 296 course revisions
 - 生成结果含 296 条修订，只有本轮改动的 8 页更新。逐页核对了正文哈希和最新正文提交时间 `2026-12-21T04:20:58.000Z`。148 条搜索索引和目录路由文件逐字节不变。
 - 复核原范围 24 个静态详情页的 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理和站点地图 `lastmod`。8 个返工页均渲染本轮修正，前四轮已核实的修改保留。两种语言的目录 API 均返回 200 和 148 条课程，原范围 12 个摘要均与课程数据一致。每种语言各抽查 10 条搜索，均命中预期课程且摘要与目录一致。公开产物未检出本核验记录。
 
+## 第六轮复审返工（2026-12-21）
+
+PR #11，本轮起点 `40ca137ac14a3b14f0f7a6254f4794de65f0e10f`。完整复审仍从 `5852ac343ad65b4770442e432fa8a147c4858d91` 起算，覆盖原 12 对双语页及前五轮修复。两项问题都源于课程简介的先修字段，同一字段用于课程速览、先修 FAQ 和 Course JSON-LD。仅修改这两个字段的双语正文，通用模板与解析器保持不变。
+
+| 问题 | 正文与回归提交 | 修正依据与结果 | 定向回归通过数（修前 → 修后） |
+| --- | --- | --- | --- |
+| STA4273 将贝叶斯推断和强化学习列作先修 | `e78bac6` | [Winter 2021 大纲第 2 页](https://www.cs.toronto.edu/~cmaddis/courses/sta4273_w21/syllabus.pdf#page=2)区分硬性要求与建议背景。双语明确无硬性先修，强烈建议修过机器学习并具备扎实的线性代数、多元微积分、概率和编程基础。 | 0/2 → 2/2 |
+| STAT8201 将图模型列作先修并遗漏编程要求 | `26d1e0b` | [Spring 2019 归档](https://web.archive.org/web/20250116194940/http://stat.columbia.edu/~cunningham/teaching/GR8201/)的 Prerequisites 与正文详述一致。双语写明概率机器学习（FoGM 或以上）、深度学习（AML 或以上），以及使用 Python 和机器学习库编程。 | 0/2 → 2/2 |
+
+- `tests/seo-home-links.test.tsx` 新增四项实际课程页面渲染回归。各自用旧正文复现速览字段错误，修后验证速览、可见 FAQ 与 `Course.coursePrerequisites` 和 `FAQPage` JSON-LD 一致。
+- 正文提交后串行运行 `npm run data:generate`、`npm run test:seo`、`npm run test:ui`、`./node_modules/.bin/tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。SEO 232/232、UI 30/30，类型检查与 lint 退出 0，生成 445/445 个静态页。构建仍提示既有的 Next.js `middleware` 弃用。
+- 296 条修订中仅四个本轮正文的哈希与时间改变。四页站点地图 `lastmod` 与最新正文提交一致，STA4273 为 `2026-12-21T05:01:43.000Z`，STAT8201 为 `2026-12-21T05:02:48.000Z`。148 条搜索索引中仅两门课的双语 `description` / `descriptionEn` 更新，显示用摘要与目录路由保持不变。
+- 静态产物复核覆盖原范围 24 页的 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ JSON-LD、核对日期、旧自述清理、站点地图及前轮返工断言。本轮四页逐一核对速览、可见 FAQ、Course 和 FAQPage JSON-LD。两种语言的目录 API 各返回 148 条，范围内 12 条摘要与课程数据一致。每种语言各抽查 10 次搜索，均命中预期课程且与目录一致。公开产物未检出本核验记录。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
