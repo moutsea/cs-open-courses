@@ -206,45 +206,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'deep-learning/CS231': {
-    updatedAt: '2026-10-23',
-    source: 'http://cs231n.stanford.edu/',
+    updatedAt: '2026-12-21',
+    source: 'https://cs231n.stanford.edu/',
     related: ['deep-learning/CS224n', 'deep-learning/CS230', 'machine-learning/CS229', 'deep-learning/EECS498-007'],
     en: {
       title: 'CS231n Study Guide: Computer Vision Assignments & Notes',
-      description: 'CS231n is the Stanford course on convolutional networks for visual recognition, and its material is deliberately friendly: four stars of difficulty, an estimated eighty hours, and Python throughout. The syllabus is an introduction to computer vision built on deep learning, which is why an existing machine learning foundation matters more here than raw coding speed. There is no textbook, so the course site and its schedule page carry the whole thing, and assessment comes from three programming assignments. If you have already taken CS230 you can skip much of the preparation and go straight into the projects as practice. The lectures are mirrored on Bilibili, which makes the video track easy to follow, and the official schedule page is the reliable source for which assignment runs in which week, since the assignment set is revised between offerings.',
-      prerequisites: 'The stated prerequisite is machine learning foundations, and the markdown explicitly notes that students who already took CS230 can move straight into the projects.',
-      steps: ['Open the official schedule page first and write down the three assignments and their order for the semester you are following.', 'Watch the computer vision and convolutional network lectures in the video track before starting assignment one, not after getting stuck.', 'Complete the three assignments in order, and for each one record the metric you reached plus one failure case you inspected by hand.', 'If you have already taken CS230, start from the assignments immediately; otherwise spend a week on machine learning foundations first.'],
-      pitfalls: 'Copying a framework one-liner for convolution or backprop removes the only part of this course that is hard to learn elsewhere, which is deriving and debugging the gradients yourself.',
-      version: 'Use the current semester on the official site for the assignment set and schedule; the archived recordings pair with older assignment versions.'
+      description: 'Stanford CS231n covers computer vision deep learning with three assignments, a midterm, and a final project on CNNs, attention, detection, and generation.',
+      prerequisites: 'The official Spring 2026 prerequisites are Python, college calculus, linear algebra, and basic probability and statistics; machine learning background is helpful but not required.',
+      steps: ['Work through the Spring 2026 schedule in order, implementing kNN, linear classifiers, backpropagation, and a small CNN before using pretrained models.', 'Complete the three public assignments with local tests and record validation metrics plus one inspected failure case per assignment.', 'Use the public project instructions to define a vision problem, establish a baseline, add ablations, and prepare milestones, report, and poster.', 'Keep one offering together: Spring 2026 handouts, slides, and project dates differ from older archives.'],
+      pitfalls: 'Copying a framework call for convolution or backpropagation skips the core skill; official grading, the midterm, and the poster session require Stanford enrollment.',
+      version: 'Verified 2026-12-21 against the Stanford Spring 2026 CS231n site. Schedule, assignments, and project pages are public; current videos, Ed, Canvas, and Gradescope require enrollment, and older YouTube recordings pair with older assignment sets.'
     },
     zh: {
       title: 'CS231n 计算机视觉中文课程资料：作业与难度',
-      description: 'CS231n 中文课程资料：斯坦福计算机视觉入门课，用深度学习讲视觉识别，四星难度约 80 小时，全程 Python。无教材，官方 schedule 加三个编程作业就是全部内容，附先修、视频与作业顺序。',
-      prerequisites: '先修要求是机器学习基础；markdown 里明确提到，已学过 CS230 的同学可以直接上手 Project 作为练习。',
-      steps: ['先打开官方 schedule 页面，把所选学期的三个作业及其顺序抄下来。', '动手前先把视频里计算机视觉与卷积网络相关章节看完，不要卡住了才回头补课。', '按顺序完成三个作业，每个都记录达到的指标和一个亲手检查过的失败案例。', '已学过 CS230 的可直接从作业切入；否则先花一周补机器学习基础再开始。'],
-      pitfalls: '用框架一行调用代替卷积或反向传播，就把这门课唯一难以替代的部分——自己推导并调试梯度——直接删掉了。',
-      version: '作业集合与日程以官网当前学期为准；视频录制对应较早的作业版本，混用前请先核对。'
+      description: '斯坦福 CS231n 计算机视觉深度学习指南：3 次作业、期中考试与期末项目，覆盖卷积网络、注意力、检测、分割与生成模型。',
+      prerequisites: '2026 年春季学期官方先修要求为 Python、大学微积分、线性代数与基础概率统计；机器学习基础有帮助但非必需。',
+      steps: ['按 Spring 2026 日程顺序学习，先实现 kNN、线性分类器、反向传播与小型 CNN，再使用预训练模型。', '用本地测试完成 3 次公开作业，每次记录验证指标并亲手检查一个失败案例。', '按公开项目说明确定视觉问题、建立基线、补充消融，并准备里程碑、报告与海报。', '同一轮学习使用同一学期材料；2026 年春季学期的讲义、课件与项目日期和旧归档不同。'],
+      pitfalls: '用框架调用代替卷积或反向传播会跳过核心能力；官方评分、期中考试与海报展示需要斯坦福选课权限。',
+      version: '2026-12-21 对照斯坦福 Spring 2026 CS231n 官网核对。日程、作业与项目页公开；当期视频、Ed、Canvas 与 Gradescope 需选课权限，旧版 YouTube 录像对应旧作业版本。'
     }
   },
   'deep-learning/CS224n': {
-    updatedAt: '2026-10-23',
-    source: 'http://web.stanford.edu/class/cs224n/index.html',
+    updatedAt: '2026-12-21',
+    source: 'https://web.stanford.edu/class/cs224n/',
     related: ['deep-learning/CS231', 'deep-learning/CS224w', 'machine-learning/CS229', 'deep-learning/CS230'],
     en: {
-      title: 'CS224n NLP Study Guide: Assignments, SQuAD Project & Notes',
-      description: 'CS224n is the Stanford natural language processing course and the most common entry point into modern NLP, rated four stars and estimated at eighty hours. It moves from word vectors and the word2vec objective through recurrent networks, LSTMs, sequence-to-sequence models, machine translation, attention, and the Transformer, so the arc ends exactly where contemporary language modelling begins. There is no textbook; the lecture notes and five programming assignments carry the weight. The assignments progress from word vectors to word2vec, dependency parsing, machine translation, and fine-tuning a Transformer, and the final project trains a question answering model on the SQuAD dataset. The course assumes deep learning foundations plus Python, so a prior deep learning course saves considerable time. Recordings are widely mirrored on Bilibili.',
-      prerequisites: 'The stated prerequisites are deep learning foundations plus Python: you should already have trained a neural network, understand backpropagation, and be comfortable with PyTorch or a comparable framework.',
-      steps: ['Watch the word vector and word2vec lectures, then finish assignment one and two and verify your gradients before tuning anything.', 'Study the recurrent and attention lectures before the dependency parsing assignment, drawing the computation graph for each model.', 'Do the machine translation assignment with the provided training loop, and record BLEU scores for every change you make.', 'Finish with Transformer fine-tuning, then scope the SQuAD final project narrowly enough to report a baseline and one improvement.'],
-      pitfalls: 'It is easy to finish the assignments by filling in blanks without ever reading the training loop, which leaves you unable to explain why the model converges or where the loss actually comes from.',
-      version: 'The official index page tracks the current offering; assignment numbers and starter code differ between years, so keep one semester together.'
+      title: 'CS224n NLP Study Guide: Assignments, GPT-2 Project & Notes',
+      description: 'Stanford CS224n teaches NLP with deep learning through four assignments and a GPT-2 or custom final project, with public handouts and 2024 videos.',
+      prerequisites: 'Winter 2026 requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Assignments use NumPy and PyTorch.',
+      steps: ['Follow the Winter 2026 schedule: implement word vectors and neural network foundations in Assignments 1–2 and verify gradients numerically.', 'Build self-attention and Transformer components in Assignment 3, then run the LLM benchmarking and evaluation tasks in Assignment 4.', 'For the final project, choose the default GPT-2 build with three downstream tasks or a custom language project; complete the proposal, milestone, report, and poster.', 'Keep one offering\'s handouts and starter code together because old assignments are not accepted.'],
+      pitfalls: 'Assignments change every year, so old solutions and old project descriptions are misleading. Public 2024 videos and handouts can support self-study, but Gradescope grading, current Canvas videos, and Ed require Stanford enrollment; copying another group\'s code violates the course policy.',
+      version: 'Verified 2026-12-21 against the Stanford Winter 2026 CS224n site. Public 2024 lecture videos and current handouts are open; current lectures, Canvas, Ed, and Gradescope require Stanford access, and project teams receive compute credits from listed sponsors.'
     },
     zh: {
-      title: 'CS224n 自然语言处理中文资料：作业与 SQuAD 项目',
-      description: 'CS224n 中文资料：斯坦福 NLP 入门课，从词向量、RNN 讲到注意力与 Transformer，四星难度约 80 小时。五个作业加一个 SQuAD 问答大作业，无教材，附先修、作业顺序与视频用法。',
-      prerequisites: '官方先修要求是深度学习基础加 Python：你应当训练过神经网络、理解反向传播，并能熟练使用 PyTorch 一类的框架。',
-      steps: ['看完词向量与 word2vec 两讲，完成前两个作业，先验证梯度再调参。', '在依存句法分析作业前学完 RNN 与注意力部分，为每个模型画出计算图。', '做机器翻译作业时保留课程给的训练循环，每改一处就记录一次 BLEU 变化。', '最后做 Transformer 微调，并把 SQuAD 大作业范围收窄到能交付一个基线加一项改进。'],
-      pitfalls: '只填空完成作业而从不读训练循环，最后会说不清模型为什么收敛、损失究竟从哪来。',
-      version: '以官网当前学期为准；不同年份的作业编号与骨架代码不同，请把同一学期的材料放在一起使用。'
+      title: 'CS224n 自然语言处理中文资料：作业与 GPT-2 项目',
+      description: '斯坦福 CS224n 深度学习自然语言处理指南：4 次作业加 GPT-2 或自选期末项目，公开讲义与 2024 视频可自学，附先修与项目步骤。',
+      prerequisites: '2026 年冬季学期要求熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助。作业使用 NumPy 与 PyTorch。',
+      steps: ['按 2026 年冬季学期日程，在作业 1–2 中实现词向量与神经网络基础，并用数值方法检查梯度。', '在作业 3 中实现自注意力与 Transformer 组件，在作业 4 中完成大语言模型基准测试与评估任务。', '期末项目可选择实现 GPT-2 并完成三个下游任务的默认题目，或自选语言项目；按提案、里程碑、报告与海报推进。', '同一学期的讲义与起始代码配套使用，旧年份作业不计分。'],
+      pitfalls: '作业每年变化，旧解答与旧项目说明会误导学习。公开的 2024 年视频与讲义可以支持自学，但 Gradescope 评分、当期 Canvas 视频与 Ed 需要斯坦福选课权限；查看其他小组代码违反课程规定。',
+      version: '2026-12-21 对照斯坦福 Winter 2026 CS224n 官网核对。2024 年公开讲座视频与当期讲义可访问；当期课堂、Canvas、Ed 与 Gradescope 需要斯坦福权限，项目团队可获得页面所列赞助商的算力额度。'
     }
   },
   'data-structures-algorithms/CS170': {
@@ -350,24 +350,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'machine-learning/CS229': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://cs229.stanford.edu/',
     related: ['deep-learning/CS231', 'deep-learning/CS230', 'machine-learning/CS189', 'machine-learning/ML'],
     en: {
       title: 'CS229 Machine Learning Study Guide: Notes, Math & Difficulty',
-      description: 'CS229 is the Stanford graduate machine learning course, and it is the one to take when you are no longer satisfied with calling library functions. Difficulty is four stars and the estimate is around one hundred hours, but the real cost is mathematical: advanced calculus, linear algebra, and probability are assumed from the first lecture. The course develops supervised learning, generalised linear models, generative learning algorithms, kernel methods and support vector machines, learning theory, and reinforcement learning from a derivation-first perspective. There is no textbook because the course notes serve that role, and they are unusually polished and are the main reason self-study works here. Note that assignments and problem sets are not open to the public, so your practice has to come from the notes, the lecture recordings, and reimplementing the derivations. Prerequisites include Python and solid mathematics.',
-      prerequisites: 'Advanced mathematics, probability theory, and Python are the stated prerequisites, together with genuinely solid mathematical maturity: expect matrix calculus and probabilistic derivations from week one.',
-      steps: ['Read the supervised learning and generalised linear model notes with the recordings, deriving each update rule on paper before coding anything.', 'Work through the generative learning and naive Bayes notes, then compare the discriminative and generative formulations on the same dataset.', 'Study the kernels and support vector machine notes, implementing the dual and checking the KKT conditions numerically.', 'Finish with learning theory and reinforcement learning, writing a short summary of every bound you meet so the assumptions stay visible.'],
-      pitfalls: 'Because assignments are not public, it is tempting to watch the lectures only; without deriving and coding the updates yourself, the mathematical content slides off within a month.',
-      version: 'Course notes and lecture recordings are updated by offering; use the current official site and keep one year of notes together for consistency.'
+      description: 'Stanford CS229 is a graduate machine-learning course with public lecture notes and recordings but restricted problem sets; self-study needs strong math.',
+      prerequisites: 'The official prerequisites are Python/NumPy programming at CS106A/B level, probability at CS109/MATH151 level, and multivariable calculus plus linear algebra at MATH51/CS205L level; derivations move quickly.',
+      steps: ['Read the public main notes for supervised learning and derive each update rule before coding it.', 'Implement linear and logistic regression, GDA, a small kernel model, and a NumPy MLP, checking every gradient numerically.', 'Study generalization, regularization, EM, PCA and ICA, then read the diffusion, foundation-model, and LLM chapters with written assumption summaries.', 'Finish with reinforcement learning and a reproducible self-study project; current problem sets are restricted, so verify every derivation and experiment independently.'],
+      pitfalls: 'Problem sets and current course documents are restricted to Stanford affiliates; watching recordings without deriving and coding leaves the mathematics fragile. Keep one offering’s notes and videos together and do not present self-designed exercises as official assignments.',
+      version: 'Checked 2026-12-21. The Summer 2026 site lists Jehangir Amjad and Anand Avati; the Spring 2026 archive lists Tengyu Ma and Chris Ré. The public main notes (Tengyu Ma and Andrew Ng, updated 2026-08-23) and Spring 2022 YouTube recordings are open; Canvas, Ed, and Google Docs links require Stanford login.'
     },
     zh: {
       title: 'CS229 机器学习中文资料：讲义、数学要求与难度',
-      description: 'CS229 中文学习资料：斯坦福研究生机器学习课，从监督学习、GLM 推到核方法、学习理论与强化学习，四星难度约 100 小时。无教材、课程 notes 极佳、作业不公开，附数学先修与自学路线。',
-      prerequisites: '先修要求是高等数学、概率论与 Python，并且需要相当扎实的数学功底：第一周就要面对矩阵求导与概率推导。',
-      steps: ['配合视频读监督学习与广义线性模型的 notes，先在纸上推完每个更新公式再写代码。', '读生成式学习与朴素贝叶斯部分，在同一份数据上对比判别式与生成式两种建模方式。', '学核方法与支持向量机时自己实现对偶形式，并用数值方法验证 KKT 条件。', '最后处理学习理论与强化学习，为遇到的每个界写一段小结，把前提假设显式记下来。'],
-      pitfalls: '因为作业不公开，很容易只把视频看完；不亲手推导并实现更新公式，这些数学内容一个月内就会忘干净。',
-      version: '讲义与视频会随学期更新，请以官网当前版本为准，并把同一年的 notes 放在一起使用。'
+      description: '斯坦福 CS229 研究生机器学习课程：公开讲义与视频可自学，当前作业与课程文档仅对斯坦福成员开放，自学期需扎实数学基础。',
+      prerequisites: '官方先修要求相当于 CS106A/B 的 Python/NumPy 编程、CS109/MATH151 的概率论，以及 MATH51/CS205L 的多元微积分和线性代数；课程推导节奏较快。',
+      steps: ['先读公开主讲义中的监督学习部分，把每个更新公式在纸上推完再写代码。', '用 NumPy 实现线性/逻辑回归、高斯判别分析、一个小型核模型与 MLP，并为每个梯度做数值检查。', '继续学习泛化、正则化、EM、PCA 与 ICA，再阅读扩散模型、基础模型和大语言模型章节，写下每章的假设清单。', '最后学习强化学习并完成可复现的自拟项目；当前作业不公开，推导与实验需要自行核对。'],
+      pitfalls: '作业与当前课程文档仅对斯坦福成员开放，只看视频而不推导、不写代码，数学内容很难真正掌握。请把同一学期的讲义与视频配套使用，也不要把自拟练习当成官方作业。',
+      version: '2026-12-21 核对：2026 年夏季页面列出 Jehangir Amjad 与 Anand Avati，2026 年春季归档页列出马腾宇与 Chris Ré。公开主讲义（Tengyu Ma、Andrew Ng，2026-08-23 更新）与 2022 年春季 YouTube 视频可访问；Canvas、Ed 与 Google Docs 链接需要斯坦福登录。'
+    }
+  },
+  'advanced-machine-learning/roadmap': {
+    updatedAt: '2026-12-21',
+    source: 'https://franxyao.github.io/',
+    related: ['advanced-machine-learning/CMU10-708', 'advanced-machine-learning/CS229M', 'advanced-machine-learning/STA4273', 'advanced-machine-learning/STAT8201'],
+    en: {
+      title: 'Advanced Machine Learning Roadmap: Bayesian Reading Path',
+      description: 'A research-oriented reading roadmap for probabilistic machine learning, arranged by Yao Fu around Bayesian textbooks, inference, and graphical models.',
+      prerequisites: 'The path assumes prior coursework in machine learning, NLP, computer vision, or reinforcement learning, plus comfort with probability and linear algebra; it is aimed at readers preparing for research-level reading.',
+      steps: ['Keep a reading log that records each chapter, definition, and open question.', 'Use contrastive reading: place two treatments of the same topic side by side and compare assumptions, notation, and conclusions.', 'Cross-check textbook derivations against papers and the CMU 10-708 graphical-models materials.', 'Move to advanced topics only after exact inference, MCMC, and variational inference feel familiar.'],
+      pitfalls: 'Reading only summaries or skipping the probability prerequisites makes later variational and MCMC chapters opaque; the roadmap is one Bayesian-oriented order, not the only valid path.',
+      version: 'Checked 2026-12-21. The reading order and attribution follow Yao Fu’s roadmap as carried in cs-self-learning; book references were kept in their original sequence.'
+    },
+    zh: {
+      title: '机器学习进阶路线图：贝叶斯与概率方法阅读顺序',
+      description: '面向科研阅读的机器学习进阶路线：按 Yao Fu 的推荐顺序整理贝叶斯教材、推断与图模型书籍，保留作者署名与对比阅读方法。',
+      prerequisites: '读者应已学习机器学习、NLP、计算机视觉或强化学习基础，并具备概率论与线性代数基础；本路线面向准备进入研究级阅读的学习者。',
+      steps: ['建立阅读日志，记录每章的定义、推导与未解决问题。', '采用对比阅读：把两本书对同一主题的论述并排比较假设、记号与结论。', '把教材推导与论文及 CMU 10-708 概率图模型材料相互核对。', '在精确推断、MCMC 与变分推断熟练后，再进入更进阶的主题。'],
+      pitfalls: '只看摘要或跳过概率基础会让后续变分推断与 MCMC 章节难以理解；这条路线只是贝叶斯方向的一种推荐顺序，不是唯一有效路径。',
+      version: '2026-12-21 核对：阅读次序与作者归属沿用 cs-self-learning 收录的 Yao Fu 路线图，书目顺序保持原样。'
     }
   },
   'operating-systems/CS162': {
@@ -644,24 +665,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'machine-learning-systems/MLC': {
-    updatedAt: '2026-10-23',
-    source: 'https://mlc.ai/summer22-zh/',
+    updatedAt: '2026-12-21',
+    source: 'https://mlc.ai/summer22',
     related: ['deep-learning/CS231', 'deep-learning/CS224n', 'machine-learning/CS229', 'parallel-distributed-systems/CS149'],
     en: {
       title: 'Machine Learning Compilation: TVM Notebook Course',
-      description: 'Machine learning compilation barely existed as a taught subject when Chen Tianqi recorded this course in the summer of 2022, which is exactly why it is worth your time. Difficulty is three stars and the estimate is thirty hours, and the prerequisite is a foundation in machine learning or deep learning; Python is the working language. The course uses Apache TVM, which Chen co-created, to show how models written in TensorFlow, PyTorch, or JAX are transformed through a set of abstractions and optimisation algorithms into higher performance deployment code for varied hardware. It deliberately stays at the level of macro concepts, and every lecture ships with a Jupyter Notebook that demonstrates the idea in code. All materials are open source in Chinese and English.',
-      prerequisites: 'A foundation in machine learning or deep learning is the stated prerequisite, and Python is the working language since every lecture ships as a Jupyter Notebook.',
-      steps: ['Start with the lecture on how a model becomes an executable graph, and run its notebook locally instead of reading the stored output.', 'Work the abstraction lectures next, tracing how a TensorFlow, PyTorch, or JAX model is expressed in the TVM abstractions.', 'Do the scheduling and optimisation notebooks, measuring latency before and after each transformation on your own machine.', 'Finish with the deployment and integration lectures, and complete at least two of the assignment notebooks in the public repository.'],
-      pitfalls: 'Reading the notebooks like slides feels productive but teaches almost nothing, because the whole point is seeing which optimisation actually changes measured performance on your hardware.',
-      version: 'Recorded in the summer of 2022; both Chinese and English versions of the materials and recordings are open source.'
+      description: 'Chen Tianqi\'s 2022 Machine Learning Compilation course uses Apache TVM notebooks to teach TensorIR, end-to-end models, GPU acceleration, and graph passes.',
+      prerequisites: 'The stated prerequisites are Python and NumPy plus background in a deep-learning framework such as PyTorch, TensorFlow, or JAX; C/CUDA systems experience is helpful but not required.',
+      steps: ['Run the TensorIR exercise from Episode 3 and check the transformed tensor function against the provided tests.', 'Complete Assignment 1 by migrating a PyTorch Fashion-MNIST model to Relax with BlockBuilder and emit_te, then schedule conv2d and compare outputs.', 'Work through the GPU acceleration episodes on a CUDA machine or cloud notebook, or document layout choices when hardware is unavailable.', 'Finish with graph optimization, operator fusion, and a small measured compilation capstone; label it as self-study because the course has no verified official final project.'],
+      pitfalls: 'Reading notebooks without running and measuring them misses the point; TVM APIs change, so pin the environment. The 2022 course has no verified official final project, and recordings are published in Chinese and English on Bilibili and YouTube.',
+      version: 'Verified 2026-12-21 against the Summer 2022 course sites and public mlc-ai/notebooks repository. The ten episodes are open in Chinese and English; official grading is not part of this self-study course.'
     },
     zh: {
       title: 'MLC 机器学习编译：陈天奇 TVM 课程',
-      description: 'MLC 机器学习编译中文资料：陈天奇 2022 暑期课，讲如何把 PyTorch、JAX 等模型用 Apache TVM 的抽象与优化变换成适配硬件的部署形态，三星难度约 30 小时。每讲配 Notebook，中英文资源全开源。',
-      prerequisites: '先修要求是机器学习或深度学习基础；编程语言为 Python，每讲都以 Jupyter Notebook 代码演示。',
-      steps: ['先看模型如何变成可执行计算图那一讲，并在本地跑通它的 notebook，而不是只看输出。', '接着看抽象相关的几讲，追踪一个 TensorFlow 或 PyTorch 模型怎样被表达成 TVM 的抽象。', '做调度与优化的 notebook，在本机测每次变换前后的时延。', '最后看部署与集成部分，并在公开仓库里至少完成两个作业 notebook。'],
-      pitfalls: '把 notebook 当课件读很轻松，但学不到东西：这门课的关键是看到哪个优化真正改变了你自己硬件上的实测性能。',
-      version: '2022 年暑期录制；中英文课程资源与录像均已开源。'
+      description: '陈天奇 2022 暑期机器学习编译课程：用 Apache TVM Notebook 讲解 TensorIR、端到端模型、GPU 加速与计算图优化，中英文资源开源。',
+      prerequisites: '课程先修要求为 Python 与 NumPy，并了解 PyTorch、TensorFlow 或 JAX 等深度学习框架；具备 C/CUDA 系统编程经验更佳但非必需。',
+      steps: ['完成第 3 讲的 TensorIR 练习，并用提供的测试检查变换后的张量函数。', '完成作业 1：用 BlockBuilder 与 emit_te 把 PyTorch Fashion-MNIST 模型迁移为 Relax 模块，对 conv2d 应用调度并核对输出。', '在有 CUDA 机器或云 Notebook 时完成 GPU 加速两讲；没有硬件时记录线程绑定与共享内存布局的选择。', '最后学习计算图优化与算子融合，并完成一个小型可测量的编译综合项目；课程没有核实到官方期末项目，需标注为自学。'],
+      pitfalls: '只读 Notebook 而不运行、不测量，就失去课程意义；TVM API 会变化，需要固定环境。2022 年课程没有核实到官方期末项目，录像以中英文在 Bilibili 与 YouTube 发布。',
+      version: '2026-12-21 对照 2022 年暑期课程页面与公开 mlc-ai/notebooks 仓库核对。10 讲中英文材料均开源；该自学课程不包含官方评分。'
     }
   },
   'web-development/mitweb': {
