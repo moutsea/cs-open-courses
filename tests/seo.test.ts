@@ -1440,6 +1440,10 @@ checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
 ])
 
 checkReviewedCourseSections('computer-networks/CS144', [
+  ['Week 3', [/<code>origin\/check2-startercode<\/code>.*receiver message tests/],
+    [/<code>origin\/check2-startercode<\/code>.*接收端消息测试/], [/handshake|握手|真实 TCP 对端|tcp_ipv4|tcp_native/]],
+  ['Week 4', [/<code>origin\/check3-startercode<\/code>.*§4\.1\.2.*<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>.*handshake/],
+    [/<code>origin\/check3-startercode<\/code>.*§4\.1\.2.*<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>.*握手/]],
   ['Checkpoint 1', [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/],
     [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/]],
   ['Checkpoint 3', [/double the RTO only on a timeout retransmission with a nonzero advertised window/],
