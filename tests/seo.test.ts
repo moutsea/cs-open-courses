@@ -680,3 +680,14 @@ test('MIT xv6 study plans and guides use matching Fall 2026 lab branches', async
     assert.match(guide.version, archivedCount, locale)
   }
 })
+
+test('Nand2Tetris Project 7 tests VM input and translated assembly in their respective emulators', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-architecture/N2T')
+    const weekFive = course.content.match(/^### (?:Week 5:|第 5 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    const output = weekFive.split('\n').find(line => /Checkable output|可检查产出/.test(line)) ?? ''
+    assert.match(output, /VM (?:Emulator|模拟器)[^.;。；]*`\.vm`/i, locale)
+    const cpuCheck = output.match(/CPU (?:Emulator|模拟器).*/i)?.[0] ?? ''
+    for (const extension of ['.asm', '.tst', '.cmp']) assert.ok(cpuCheck.includes(extension), `${locale}: ${extension}`)
+  }
+})

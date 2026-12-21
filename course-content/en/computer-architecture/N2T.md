@@ -44,7 +44,7 @@ Checked on 2026-12-21. The official nand2tetris.org course page lists 12 project
 
 - **Topic:** Stack arithmetic, memory segments, push/pop translation, and VM emulator.
 - **Practice:** Implement an VM translator for arithmetic and memory commands; test on supplied `.vm` programs.
-- **Checkable output:** Translated `.asm` programs run correctly on the VM emulator and compare with expected outputs.
+- **Checkable output:** Use the VM Emulator to run the supplied `.vm` programs. In the CPU Emulator, test the translated `.asm` with the supplied `.tst` scripts and verify the results against the `.cmp` files.
 
 ### Week 6: Virtual machine II (Project 8)
 
