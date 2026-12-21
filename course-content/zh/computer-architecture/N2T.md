@@ -37,8 +37,8 @@ Nand2Tetris 用 12 个官方项目从与非门搭到 Jack 编译器与操作系�
 ### 第 4 周：计算机体系结构（项目 5）
 
 - **主题：** CPU 数据通路、指令译码、寄存器、内存映射与屏幕/键盘 I/O。
-- **练习：** 连接 Hack CPU 与 Computer 芯片，并在 CPU 模拟器中运行机器语言程序。
-- **可检查产出：** CPU 测试通过，且一个小程序正确执行，能追踪 A/D/PC 数值。
+- **练习：** 按[项目 5](https://www.nand2tetris.org/project05)的要求，用提供的脚本分别测试 `Memory.hdl` 和 `CPU.hdl`，再连接 Computer 芯片。用硬件模拟器加载 `Computer.hdl` 并运行提供的整机测试。
+- **可检查产出：** Memory 和 CPU 的单元测试通过。`Add.hack`、`Max.hack` 和 `Rect.hack` 的结果分别与对应的 `.cmp` 文件一致。
 
 ### 第 5 周：虚拟机 I（项目 7）
 

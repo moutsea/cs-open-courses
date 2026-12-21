@@ -2172,3 +2172,14 @@ test('Nand2Tetris Projects 9 and 12 require a chosen Jack app and Pong integrati
     assert.doesNotMatch(weekEight + practice, /\bTetris\b|俄罗斯方块|Each project folder|每个项目文件夹带有/, locale)
   }
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`Nand2Tetris Project 5 tests the implemented Computer in the Hardware Simulator (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'computer-architecture/N2T')
+    const weekFour = course.content.match(/^### (?:Week 4:|第 4 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    assert.match(weekFour, /(?:test `Memory\.hdl` and `CPU\.hdl` separately|分别测试 `Memory\.hdl` 和 `CPU\.hdl`)[^\n]*(?:Hardware Simulator|硬件模拟器)[^\n]*Computer\.hdl/, locale)
+    const output = weekFour.split('\n').find(line => /Checkable output|可检查产出/.test(line)) ?? ''
+    assert.match(output, /Add\.hack[^\n]*Max\.hack[^\n]*Rect\.hack[^\n]*\.cmp/, locale)
+    assert.doesNotMatch(weekFour, /CPU (?:emulator|模拟器)/i, locale)
+  })
+}

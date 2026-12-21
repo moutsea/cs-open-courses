@@ -37,8 +37,8 @@ Checked on 2026-12-21. The official nand2tetris.org course page lists 12 project
 ### Week 4: Computer architecture (Project 5)
 
 - **Topic:** CPU datapath, instruction decoding, registers, memory map, and screen/keyboard I/O.
-- **Practice:** Wire the Hack CPU and computer chip, then run machine-language programs in the CPU emulator.
-- **Checkable output:** CPU tests pass and a small program executes correctly with traceable A/D/PC values.
+- **Practice:** In [Project 5](https://www.nand2tetris.org/project05), test `Memory.hdl` and `CPU.hdl` separately with the supplied scripts before wiring the Computer chip. Use the Hardware Simulator to load `Computer.hdl` and run the supplied whole-computer tests.
+- **Checkable output:** Memory and CPU unit tests pass. The results for `Add.hack`, `Max.hack`, and `Rect.hack` all match their respective `.cmp` files.
 
 ### Week 5: Virtual machine I (Project 7)
 
