@@ -87,13 +87,13 @@ MIT 6.1600 以认证、传输、平台、软件与人因五层框架讲授计算
 ## 课程资源
 
 - 课程网站：[Fall 2026 当前学期](https://61600.csail.mit.edu/)、[Fall 2026 日历](https://61600.csail.mit.edu/2026/)、[Fall 2023 归档](https://61600.csail.mit.edu/2023/)、[Fall 2022 归档](https://61600.csail.mit.edu/2022/)
-- 课程视频：参见 [2026 日历](https://61600.csail.mit.edu/2026/)，各讲附 Panopto 录像链接
+- 课程视频：[2026 日历](https://61600.csail.mit.edu/2026/)列有 Panopto 录像链接，播放需登录。
 - 课程教材：没有指定教材，每节课有 notes
 - 课程作业：[Calendar 与 Labs](https://61600.csail.mit.edu/2026/)，起始仓库 [mit-pdos/6.1600-labs](https://github.com/mit-pdos/6.1600-labs)
 
 ## 开放情况
 
-2026-12-21 核对。课程页面、日历、讲义、课件与实验起始仓库公开；日历中链接的 Panopto 录像可从站点访问。Piazza 讨论、Gradescope 提交与线下测验仅限 MIT 课程成员。Fall 2023 与 Fall 2022 日历继续作为归档保留。
+2026-12-21 核对。日历公开，课程页面、讲义、课件和实验起始仓库也可公开访问。匿名打开首个 Panopto 录像链接时跳转到登录页，播放需登录。Piazza 讨论、Gradescope 提交与线下测验仅限 MIT 课程成员。Fall 2023 与 Fall 2022 日历继续作为归档保留。
 
 ## 资源汇总
 

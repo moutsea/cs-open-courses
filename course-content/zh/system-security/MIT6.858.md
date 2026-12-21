@@ -90,10 +90,10 @@ Spring 2023 归档列出五个实验，不设期末项目。实验讲义给出�
 ## 课程资源
 
 - 课程网站：[6.5660 Spring 2023 最新公开归档](https://css.csail.mit.edu/6.858/)、[6.858 2022 归档](https://css.csail.mit.edu/6.858/2022/)
-- 课程视频：详见课程日历；Spring 2023 各讲附 Panopto 录像
+- 课程视频：Spring 2023 日历列有 Panopto 录像链接，播放需登录。
 - 课程教材：无
 - 课程作业：[Spring 2023 五个实验](https://css.csail.mit.edu/6.858/2023/labs/lab1.html)、[Spring 2022 Lab 5 SecFS](https://css.csail.mit.edu/6.858/2022/labs/lab5.html)、[SecFS 起始框架](https://github.com/mit-pdos/secfs-skeleton)、[SUNDR 论文](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)
 
 ## 开放情况
 
-2026-12-21 核对。Spring 2023 与 Spring 2022 课程站点、讲义、课件、论文阅读材料、实验说明及链接的讲座录像均可公开阅读。Piazza、Gradescope 提交、Zoom 答疑与线下测验仅限 MIT 课程参与者。最新公开归档为 Spring 2023，更早学期可从站点的 Previous years 菜单进入。
+2026-12-21 核对。Spring 2023 日历公开，Spring 2023 与 Spring 2022 的课程站点、讲义、课件、论文与实验说明也可公开访问。匿名打开首个 Panopto 录像链接时跳转到登录页，播放需登录。Piazza、Gradescope 提交、Zoom 答疑与线下测验仅限 MIT 课程参与者。最新公开归档为 Spring 2023，更早学期可从站点的 Previous years 菜单进入。

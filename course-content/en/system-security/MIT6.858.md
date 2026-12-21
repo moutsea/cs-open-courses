@@ -90,10 +90,10 @@ The 2022 archive offers a secure file system project as Lab 5 or as an alternati
 ## Resources
 
 - Course Website: [6.5660 Spring 2023 latest public archive](https://css.csail.mit.edu/6.858/), [6.858 Spring 2022 archive](https://css.csail.mit.edu/6.858/2022/)
-- Lecture Videos: linked from the course calendar; Spring 2023 lectures include Panopto recordings
+- Lecture Videos: the Spring 2023 course calendar lists Panopto recordings. Playback requires signing in.
 - Textbooks: None
 - Assignments: [Spring 2023 labs](https://css.csail.mit.edu/6.858/2023/labs/lab1.html) (five labs), [Spring 2022 Lab 5 SecFS](https://css.csail.mit.edu/6.858/2022/labs/lab5.html), [SecFS skeleton](https://github.com/mit-pdos/secfs-skeleton), [SUNDR paper](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/li_j/li_j.pdf)
 
 ## Access
 
-Checked on 2026-12-21. The Spring 2023 and Spring 2022 course sites, lecture notes, slides, paper readings, lab handouts, and linked lecture videos are publicly readable. Piazza, Gradescope submissions, Zoom office hours, and in-person quizzes are limited to MIT course participants. The latest public archive is Spring 2023; older terms are linked from the site's Previous years menu.
+Checked on 2026-12-21. The Spring 2023 calendar is public, along with the Spring 2023 and Spring 2022 course sites, lecture notes, slides, paper readings, and lab handouts. Opening the first Panopto recording anonymously redirected to a sign-in page. Playback requires signing in. Piazza, Gradescope submissions, Zoom office hours, and in-person quizzes are limited to MIT course participants. The latest public archive is Spring 2023. Older terms are linked from the site’s Previous years menu.

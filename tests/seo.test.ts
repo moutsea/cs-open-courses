@@ -692,3 +692,18 @@ test('MIT security guides keep the reviewed lab practice defensive', async () =>
     }
   }
 })
+
+test('MIT security guides distinguish public calendars from Panopto playback', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    for (const slug of ['MIT6.1600', 'MIT6.858']) {
+      const coursePath = 'system-security/' + slug
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const label = locale + '/' + slug
+      assert.match(html, locale === 'zh'
+        ? /日历公开[^<]*匿名打开首个 Panopto 录像链接时跳转到登录页[^<]*播放需登录/
+        : /calendar is public[^<]*first Panopto recording[^<]*sign-in page[^<]*Playback requires signing in/, label)
+      assert.doesNotMatch(html, /recordings are viewable from the site|linked lecture videos are publicly readable|Panopto 录像可从站点访问|讲座录像均可公开阅读/, label)
+    }
+  }
+})
