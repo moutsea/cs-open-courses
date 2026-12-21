@@ -1,23 +1,23 @@
 {
   "en/advanced-machine-learning/CMU10-708.md": {
-    "hash": "157a50fb52db28920a1b50458e7f63a4b61389d075980c44ef4022c96005f41a",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "db095e7e5eee3e2e90bc73d92e1659f184d77dd78532a6791e7d0ca54720b1f9",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "en/advanced-machine-learning/CS229M.md": {
-    "hash": "601ea6692a54cf80a608a486de7ebb8e407aa89725975bd0e6029228cca09f6b",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "283235ba5b65cd71bd728eb996737e5d0180382f5965671dba7cd12ad70377d3",
+    "lastModified": "2026-12-21T05:49:12.000Z"
   },
   "en/advanced-machine-learning/STA4273.md": {
-    "hash": "d1acbf48a6a35b0e6199efa6679f2a053b9befe6461943a29d9d9cf674be6e76",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "1ab2c6aa72b0cc0b32b2668cefa7f6de24049f82dfaa1cde40e779e5ec616e6c",
+    "lastModified": "2026-12-21T05:01:43.000Z"
   },
   "en/advanced-machine-learning/STAT8201.md": {
-    "hash": "02d70b41a4a37f05a07aade5b3c42d12be01a7b3320ea7821aab4e23821c7139",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "999c11eb513ee4466beeabbb09da4c78f4dca5fcb11f03f045e07d53ad7b3df7",
+    "lastModified": "2026-12-21T05:02:48.000Z"
   },
   "en/advanced-machine-learning/roadmap.md": {
-    "hash": "551b035f3995277b906fa1ab0807ac37ed9ff9ae64cea48df19d1da102881cf0",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "b2196421ce1108f7de304da3266f468efc1fbf177653be487b1fb2c574fdd967",
+    "lastModified": "2026-12-21T00:06:07.000Z"
   },
   "en/advanced-mathematics/6.042J.md": {
     "hash": "dd0f1826e25a496d2e0305fb4903a535c5cc25fe9df98aa9ff2c681dee812a47",
@@ -44,16 +44,16 @@
     "lastModified": "2025-09-11T23:06:07.000Z"
   },
   "en/artificial-intelligence/CS188.md": {
-    "hash": "5ccf876b2a7e52921e015634badb9a98798974d9012773b30fc3baa1e55a6c01",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "200a1c805d7c0d3cfce85f0f42e7a30604b2e46eae83f26f109f4d6e8b33f60b",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "en/artificial-intelligence/CS50.md": {
-    "hash": "27db06e7f6abb336d1d3a9600d79ffe911955b4a4c53abf45bac3ecce410a1df",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "7998c27fee1f8a7a80453272599f95592b7a9e2fdadd7612d21ba3079e85e63d",
+    "lastModified": "2026-12-21T07:03:34.000Z"
   },
   "en/artificial-intelligence/Neural Networks：Zero to Hero.md": {
-    "hash": "d7f2cb833b6a5a54727e4dd38f697a246da16711eadc3433bee07febebf23043",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "be1d1596b8cd763951c0cbbffef606dd4c12ad739d3eedfffdb24cc12e0ba385",
+    "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "en/compilers/CS143.md": {
     "hash": "23d43d26856c40acc3f545e336706cf9c9e6a39b72520906e4c77fb165337108",
@@ -152,8 +152,8 @@
     "lastModified": "2025-09-11T23:06:07.000Z"
   },
   "en/data-science/Data100.md": {
-    "hash": "8af7641b4b35ddc3dd72d251bbebd6b1f7011e05d68c4cba026709197a9ec9f0",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "641e208e1ed18b3f09d8115e9f5b159655531c43df66bea57c4469372ad9f3bf",
+    "lastModified": "2026-12-21T01:56:11.000Z"
   },
   "en/data-structures-algorithms/6.006.md": {
     "hash": "9690e57765acc3f36e1fb50340fd3c9c6990704128798f7d596f17e99cf65dfa",
@@ -384,12 +384,12 @@
     "lastModified": "2026-12-17T11:23:07.000Z"
   },
   "en/machine-learning/CS229.md": {
-    "hash": "0de20200a15a48c7c088ed0a09cc3877f934f56433f45154e20f1a075e14c6d1",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "4a08c467b3577c02d28374fffe7b09e4bf2a45a4e2f218cd74625cacf11e1273",
+    "lastModified": "2026-12-21T01:56:14.000Z"
   },
   "en/machine-learning/ML.md": {
-    "hash": "5458fd0690bffd7d6ab435c24d31ccef23a87144b14a7f7087d1a05ac68fe5d1",
-    "lastModified": "2026-07-15T02:46:01.000Z"
+    "hash": "d9f8b2255ef32a8ade69e162e8f93497ea6f013ef0ed8ae6ce9e473c6ca99583",
+    "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "en/machine-learning-systems/AICS.md": {
     "hash": "d9be821b687f28b8286184246344177ba3555d0ede07a8a8c49c7dd86e8528dc",
@@ -592,24 +592,24 @@
     "lastModified": "2026-07-28T07:24:40.000Z"
   },
   "zh/advanced-machine-learning/CMU10-708.md": {
-    "hash": "6ec77ebc798c07f21b221c148ee31eed3d1da0e658b372aadaaa7972e35833e6",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "85d632ff8ca1cbc91bbea2cc84f02cdf0cbccf7bf4bb067adbea91137201005f",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/advanced-machine-learning/CS229M.md": {
-    "hash": "d80f2d2b197f80070b1540b67492bab526c0e706a68f2461d745bbcc93720c35",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "954ae0cb2ab6f01cc62ea44e90868df969db337ce750e763058d619523006f00",
+    "lastModified": "2026-12-21T05:49:12.000Z"
   },
   "zh/advanced-machine-learning/STA4273.md": {
-    "hash": "89d199ebb4e73c770ba62a786571e77771ee125ee2ce3d0194ec8c7d4fbd4c77",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "8f2e526504e6800f2b6d7bdccd142e09f83bd51f7b19b0bfe71e2e52be44c894",
+    "lastModified": "2026-12-21T06:32:29.000Z"
   },
   "zh/advanced-machine-learning/STAT8201.md": {
-    "hash": "04268f9b01fbee2138bcc0fcf026346b31f43beedc3fa3cde96de04d2bfdee1e",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "925f8a54d54851028aa7d87a56ec9f5ec7d3b140a0c1e0cad4a8760abf6e93c6",
+    "lastModified": "2026-12-21T05:02:48.000Z"
   },
   "zh/advanced-machine-learning/roadmap.md": {
-    "hash": "095a52eebdadd0eb1d7ef1d301f061218fd261b2976e4dcedd9f8a08f77a2036",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "f0eb76af0022b7c7589801d4698abb449544f60077a90d3da1323739cf769f05",
+    "lastModified": "2026-12-21T00:06:07.000Z"
   },
   "zh/advanced-mathematics/6.042J.md": {
     "hash": "47a47a03a0205259f27fbd7029612688adf08ec536fc1638dbd97321b405678c",
@@ -636,16 +636,16 @@
     "lastModified": "2025-09-11T17:44:04.000Z"
   },
   "zh/artificial-intelligence/CS188.md": {
-    "hash": "b433f9e2b3c8cd54a98a2ad091bacf453315fc44c4d0ca7bebebed5dad1a1a43",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "94501656817fb0c92b68717b310445f3f18d1f73ab3dc4935dfa85ec9f159c08",
+    "lastModified": "2026-12-21T04:20:58.000Z"
   },
   "zh/artificial-intelligence/CS50.md": {
-    "hash": "bcb792a946732b0d93922f449fec9ff612a6adb87c576706b197822877fc6082",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "f5daa48230b2f790326570c9a6abfba941f63779f33c32aed2c8a0093ba1e1c8",
+    "lastModified": "2026-12-21T07:03:34.000Z"
   },
   "zh/artificial-intelligence/Neural Networks：Zero to Hero.md": {
-    "hash": "bfd4b76c6e10b7f2fe5882164cd7290892a492322a2d30f5a7988a9e108a1d5a",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "1e5b3155dcda0ed99a54dda7847e741ed01816ce69c12d178b73d524182a06b4",
+    "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "zh/compilers/CS143.md": {
     "hash": "6d851591e53001fdf55a4fe96b5e8556a42d77f478ae652824a001a36155d09b",
@@ -744,8 +744,8 @@
     "lastModified": "2026-07-28T07:24:40.000Z"
   },
   "zh/data-science/Data100.md": {
-    "hash": "d6854fc82291b5f491021571c5d3dbf58cb13f4bdc5056c850d8344d33dba5d2",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "305937b78af58237ac2cc181b9bed1c41e5dd0180919d15232a13c6bc0ba20d7",
+    "lastModified": "2026-12-21T01:56:11.000Z"
   },
   "zh/data-structures-algorithms/6.006.md": {
     "hash": "cc121cc33ef45f186243f46e327d00bb4a017e363093737c77599caacaac8da8",
@@ -972,16 +972,16 @@
     "lastModified": "2026-11-19T05:59:25.000Z"
   },
   "zh/machine-learning/CS189.md": {
-    "hash": "3a984e2fa116bf02cffeedd26b51255df1a72e3d114d16afde6de867fa1f7ba5",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "adb0bcd3a558e7216191e129192b08c890703cc4a45a9de9cd2ff46e8b8d4d49",
+    "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "zh/machine-learning/CS229.md": {
-    "hash": "447d4ab29b4657594dc0173a048c79ae43ce2a77a2ab358c73d6aaf3dae2405e",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "cbc7731276b20a318c422947ad98caf5f7c0b9420e65df9e205d93e39b583a6d",
+    "lastModified": "2026-12-21T01:56:14.000Z"
   },
   "zh/machine-learning/ML.md": {
-    "hash": "3045f33e2972ef95fd7473f986f96e8fcdfef5abe49d537c27a8c7cad714736f",
-    "lastModified": "2026-07-15T02:46:01.000Z"
+    "hash": "876ff7c049c82d2e2a4c01ca4139065ad7207f97f21fd3f93ea1b4e77b4e5ec5",
+    "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "zh/machine-learning-systems/AICS.md": {
     "hash": "1245a05c281e424ec9e1d074024bd011303f140628f4bc87f0bd96abc4b178af",
