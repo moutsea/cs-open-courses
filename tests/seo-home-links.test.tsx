@@ -968,15 +968,15 @@ for (const locale of ['en', 'zh'] as const) {
     const assignment = courseSection(document, /^Problem Set 9/)
     const week = courseSection(document, /^(Week 9\b|第 9 周)/)
     const chinese = locale === 'zh'
-    assert.match(assignment.firstElementChild?.textContent ?? '', chinese
+    const finance = [...assignment.children].find(item => item.querySelector('a[href="https://cs50.harvard.edu/x/2026/psets/9/finance/"]'))?.textContent ?? ''
+    assert.match(finance, chinese
       ? /至少一项个性化功能.*修改密码.*增加.*余额.*持仓.*同等规模/
       : /at least one personal touch.*chang(e|ing).*password.*add(ing)?.*cash.*portfolio.*comparable scope/i)
-    const check = assignment.children[1]?.textContent ?? ''
-    assert.match(check, chinese ? /手动验证.*个性化功能/ : /manually.*personal touch/i)
-    assert.match(check, /check50/)
+    assert.match(finance, chinese ? /手动验证.*个性化功能/ : /manually.*personal touch/i)
+    assert.match(finance, /check50/)
     assert.match(week.children[1]?.textContent ?? '', chinese ? /Finance 个性化功能/ : /Finance personal touch/i)
     assert.match(week.lastElementChild?.textContent ?? '', chinese
-      ? /Finance.*至少一项.*手动验证.*个性化功能/
+      ? /Finance.*至少(?:有)?一项.*手动验证.*个性化功能/
       : /Finance.*at least one.*manually verified.*personal touch/i)
   })
 }
@@ -1181,5 +1181,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(pitfalls, locale === 'zh'
       ? /从共享结构移除.*退休.*仍.*保护.*没有.*保护.*回收/
       : /remove.*from the shared structure.*retire.*still (?:be )?protected.*reclaim.*only when no hazard pointer protects/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R13 CS50x separates the Birthdays and Finance checks (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] }) }))
+    const chinese = locale === 'zh'
+    const assignment = courseSection(document, /^Problem Set 9/)
+    const birthdays = [...assignment.children].find(item => item.querySelector('a[href="https://cs50.harvard.edu/x/2026/psets/9/birthdays/#testing"]'))?.textContent ?? ''
+    assert.match(birthdays, chinese ? /手动.*添加.*生日.*表格.*没有.*check50/ : /manually.*add.*birthdays.*table.*no check50/i)
+    assert.doesNotMatch(birthdays, /password|transaction|密码|交易/i)
+    const finance = [...assignment.children].find(item => item.querySelector('a[href="https://cs50.harvard.edu/x/2026/psets/9/finance/"]'))?.textContent ?? ''
+    assert.match(finance, chinese ? /密码哈希.*交易记录.*check50/ : /password hashes.*transaction history.*check50/i)
+    const week = courseSection(document, /^(Week 9\b|第 9 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+    assert.match(week.children[1]?.textContent ?? '', chinese
+      ? /Birthdays[^。]*手动.*添加.*生日.*表格/
+      : /Birthdays[^.]*manually.*add.*birthdays.*table/i)
+    assert.match(output, chinese ? /Birthdays[^。]*表格[^。]*。Finance.*哈希密码.*交易记录/ : /Birthdays[^.]*table\. Finance.*hashed passwords.*transaction history/i)
   })
 }
