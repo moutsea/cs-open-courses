@@ -885,8 +885,8 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
 
 test('network, distributed and database rewrites document verified versions, access limits and preserved facts', async () => {
   const cases: Array<[string, RegExp[], RegExp[]]> = [
-    ['computer-networks/CS144', [/Fall 2026/, /Keith Winstein/, /eight-part lab|eight checkpoints/i, /cs144\/imp/, /checkN-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/],
-      [/Fall 2026/, /Keith Winstein/, /八个 Lab/, /cs144\/imp/, /checkN-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/]],
+    ['computer-networks/CS144', [/Fall 2026/, /Keith Winstein/, /eight-part lab|eight checkpoints/i, /cs144\/imp/, /check1-startercode/, /check3-startercode/, /check5-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/],
+      [/Fall 2026/, /Keith Winstein/, /八个 Lab/, /cs144\/imp/, /check1-startercode/, /check3-startercode/, /check5-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/]],
     ['computer-networks/CS168', [/Fall 2026/, /fa26\.cs168\.io/, /su26\.cs168\.io/, /sp25\.cs168\.io/, /CS 61B/, /CS 61C/, /Traceroute/, /Distance-Vector Routing/, /Transport It Your Way/, /ns-3/, /50%/, /Gradescope/, /Summer 2026 archive/],
       [/Fall 2026/, /fa26\.cs168\.io/, /su26\.cs168\.io/, /sp25\.cs168\.io/, /CS 61B/, /CS 61C/, /Traceroute/, /距离向量路由/, /Transport It Your Way/, /ns-3/, /50%/, /Gradescope/, /Summer 2026 归档/]],
     ['computer-networks/topdown', [/9th edition/, /2025/, /8th edition/, /Wireshark/, /9\.0/, /Kurose/, /Ross/, /CS144/],
@@ -1008,6 +1008,11 @@ checkReviewedCourseSections('database-systems/15445', [
     [/<strong>检查：<\/strong> 去掉测试名前的 <code>DISABLED_<\/code> 前缀/]]
 ])
 
+checkReviewedCourseSections('computer-networks/CS144', [
+  ['Checkpoint 3', [/<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>/],
+    [/<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>/], [/tcp_echo/]]
+])
+
 for (const locale of ['en', 'zh'] as const) {
   test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
     const { course } = await loadCourse(locale, 'database-systems/15445')
@@ -1019,7 +1024,27 @@ for (const locale of ['en', 'zh'] as const) {
       : /各项目在 CMU 截止日期后向非 CMU 学习者开放 Gradescope 自动评分/)
     assert.doesNotMatch(course.content, /gradescope_sign\.py|Gradescope, Piazza, and Spring 2026 lecture recordings require CMU access|Gradescope、Piazza 与 Spring 2026 录像需要 CMU 权限/)
   })
+
+  test('second review: ' + locale + '/CS144 lists existing starter branches and test targets', async () => {
+    const { course } = await loadCourse(locale, 'computer-networks/CS144')
+    const overview = course.content.split(/^### (?:Overview|概述)$/m)[1]?.split(/^## /m)[0]
+    assert.ok(overview)
+    assert.deepEqual(overview.match(/\x60(?:main|check\d-startercode)\x60/g),
+      ['main', 'check1-startercode', 'check2-startercode', 'check3-startercode', 'check5-startercode', 'check6-startercode', 'check7-startercode'].map(name => '\x60' + name + '\x60'))
+    assert.deepEqual(overview.match(/\x60check\d\x60/g),
+      ['check0', 'check1', 'check2', 'check3', 'check5', 'check6'].map(name => '\x60' + name + '\x60'))
+    assert.match(overview, locale === 'en'
+      ? /Checkpoint 4 has no starter branch or test target[^\n]*Checkpoint 7 uses the full test suite/
+      : /Checkpoint 4 没有起始分支和测试目标[^\n]*Checkpoint 7 运行全量测试/)
+    assert.doesNotMatch(course.content, /check[04]-startercode|\x60check[47]\x60/)
+  })
 }
+
+test('second review: en/CS144 separates successive RTTs from the autocorrelation lags', async () => {
+  const { course } = await loadCourse('en', 'computer-networks/CS144')
+  assert.match(course.content, /scatter plot of RTTs for pings N and N\+1, packet-loss autocorrelation bars for ±10 lags/)
+  assert.doesNotMatch(course.content, /lag-10 scatter plot/)
+})
 
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
