@@ -205,6 +205,21 @@ Generated SEO routes and 296 course revisions
 - 整卡生产预览核对 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、78 条正文段落断言及两版 MIT 自学指南。课程页的元数据、语言互链、JSON-LD 和八周计划通过检查，`/api/docs` 返回 404。28 个课程和分类页在 375px 下无文档级横向溢出。
 - `npm run data:generate` 与构建内重建的三个派生文件字节一致。296 条课程版本记录中仅四份修订正文的哈希和提交时间变化，148 条搜索索引及目录路由无差异。对 `origin/main` 的 `b191994` 检查了共享指南、SEO 用例和派生数据的三方合并预览，未发现冲突标记。本轮保留共同基线 `f1f8cb2`。
 
+
+## 第七轮评审返工
+
+2026-12-22 核对，修前版本为 `7da3421`。三项问题均来自双语 Markdown，课程正文经 `loadCourse` 读取并由 `markdownToHTML` 渲染。同步检查同一要求在概述、周计划和练习中的表述。
+
+| 课程与提交 | 核验依据及修正 | 双语回归 |
+| --- | --- | --- |
+| CMU 15-799 · `bdc4f97` | 按 [Spring 2025 Project #1 的 Overview 与 Submission](https://15799.courses.cs.cmu.edu/spring2025/project1.html)，用 Calcite 执行优化计划，DuckDB 关闭优化器后执行改写 SQL。列明每条查询的五类文件和必交 `reflection.md`，区分 Piazza 公布的校内 Gradescope 代码和历史校外入口。校外入口当前可用性未核实。 | 修前 6 项失败，修后 6 项通过 |
+| Stanford CS144 · `d705310` | 按 [Fall 2026 Checkpoint 5 §2、§5](https://cs144.github.io/assignments/check5.pdf) 和 `check5-startercode` 的头文件，第 6 周与实验复用 `util` 中的以太网帧和 IPv4 编解码。在 `NetworkInterface` 中完成 `send_datagram`、`recv_frame`、`tick` 及 ARP 排队、请求限频和缓存过期。 | 修前 4 项失败，修后 4 项通过 |
+| USTC Top-Down · `6c45f99` | 按 [Wireshark DNS v9.0 第 1 页](https://www-net.cs.umass.edu/wireshark-labs/Wireshark_DNS_v9.pdf)，第 2 周单独抓取并标注客户端与本地解析器的问答。上游迭代查询超出本次抓包范围，从交付要求中移除。 | 修前 2 项失败，修后 2 项通过 |
+
+- 串行通过 `npm run test:seo`（439/439）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。回归验证了源文到页面的输出，未运行课程项目本身。
+- 本地生产预览复核整卡 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、两版 MIT 自学指南和 90 条正文段落断言。课程页元数据、语言互链、JSON-LD 与八周计划通过检查。`/api/docs` 返回 404。28 个课程和分类页在 375px 下无文档级横向溢出。
+- `npm run data:generate` 与构建内重新生成的三个派生文件字节一致。296 条课程版本记录中仅更新本轮六份正文对应的哈希和提交时间，148 条搜索索引与目录路由无差异。相对整卡基线 `f1f8cb2` 仍为 28 个文件。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
