@@ -267,6 +267,24 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖相对 `f1f8cb2` 的全部 41 个文件，包括 17 对课程页、3 个既有指南、派生数据和相关回归。
 
+## 第十轮评审返工与复验（2026-12-21）
+
+评审起点为 `32918cd`，原始评审基线为 `f1f8cb2`。本轮三处错误均来自双语课程 Markdown，经 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 进入详情页和静态 HTML。正文与页面渲染回归一起修正。
+
+| 提交 | 双语修正与官方依据 | 定向回归 |
+| --- | --- | --- |
+| `b1f6482` | 按 [KAIST CS220 README](https://github.com/kaist-cp/cs220/blob/main/README.md#L20-L21) 说明作业不得公开、直接克隆上游仓库、远程保存用私有仓库，并保留 Issues 讨论入口。 | 两条修前失败、修后通过 |
+| `fac0171` | 按 Stanford Spring 2021 [第 3 周](https://reberhardt.com/cs110l/spring-2021/assignments/week-3-exercises/)、[第 5 周](https://reberhardt.com/cs110l/spring-2021/assignments/week-5-exercises/)和[第 8 周](https://reberhardt.com/cs110l/spring-2021/assignments/week-8-exercises/)题面，区分公开题面和需邀请的起始代码及配套测试。对应自学第 3、4、9 周分别验收 `inspect-fds`、植物和动物的 trait 测试及 `parallel_map` 保序。 | 两条修前失败、修后通过 |
+| `efb1ded`、`b825e11` | 按 [Berkeley Fall 2026 日历](https://cs61a.org/fa26/) 区分十二周自学节奏与官方日期。核对 HW4–7 分别在 10 月 2、9、16、30 日发布，并保留 Cats、Ants 的项目节点和验收。随后将回归中的两条跨行正则调整为 ES2017 兼容写法。 | 两条修前失败、修后通过 |
+
+`f660b23` 合入主线 `b191994`，保留系统安全正文和测试。重生成后，296 条课程修订记录仅六份目标正文更新，哈希和日期均与正文及 Git 提交一致。148 条搜索记录和路由数据与合入主线后的基线逐字节一致。
+
+六条页面回归在正文修正前均因断言失败，修正后 6/6 通过。核对主机负载、可用内存和同机作业后，串行通过 `npm run data:generate`、`npm run test:seo`（472/472）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445）和 `npx --no-install tsc --noEmit`。生产构建通过后只改了两条测试断言，随后重跑 SEO、lint 和类型检查，均通过。
+
+34 个编程入门静态页通过 H1、canonical、en/zh/x-default 互链、SEO 描述和结构化数据检查，六个目标页展示修正后的说明，CS61A → CS61B 双语链接有效。14 个系统安全静态页均已生成，对应正文哈希与主线一致。`/api/en/courses` 和 `/api/zh/courses` 均返回 200，各含 17 门编程入门课程、7 门系统安全课程。MIT 6.092 的 WebPage 标题仍保留既有的编码空格，解码后与 SEO 标题一致。构建仍提示既有的 Next.js middleware 弃用警告。
+
+复审覆盖基于 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据和相关回归。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
