@@ -54,9 +54,9 @@ MIT 6.092 是 January IAP 的 Java 与软件工程入门课，由 7 讲短课、
 
 ### 作业 6：Graphics strikes back!（官方）
 
-- **步骤与产出：** 重构反弹图形程序，使 `Bouncer` 移动实现给定 `Sprite` 接口的对象，并完成项目压缩包中要求的 sprite 与 bouncer 方法。
-- **检查方法：** 运行程序，确认每个 sprite 都会移动、在四边正确反弹，并保持各自方向和大小。
-- **易错点：** `Sprite` 接口方法实现不完整、用错对象尺寸判断边界、只反转一个速度分量，以及用具体类判断破坏多态。
+- **步骤与产出：** 实现一个非矩形 `Sprite`。让 `Bouncer` 与 `StraightMover` 实现 `Mover`，并让 `DrawGraphics` 使用一个 `ArrayList<Mover>`。每种移动类型各带一个矩形和一个自定义形状。
+- **检查方法：** 运行动画，确认两个 Bouncer 碰到窗口边缘会反弹，两个 StraightMover 沿直线移出窗口。
+- **易错点：** 返回错误的图形尺寸导致边界判断不准，以及用具体类判断破坏多态。
 
 ### 作业 7：Magic squares（官方）
 
@@ -95,8 +95,8 @@ MIT 6.092 是 January IAP 的 Java 与软件工程入门课，由 7 讲短课、
 
 ### 第 6 周：设计、调试、接口与 Graphics strikes back!
 - **主题：** 接口、多态、对象设计、断言与 Eclipse 警告调试。
-- **练习：** 阅读第 6 讲，用 `Sprite` 与 `Bouncer` 重构反弹图形程序。
-- **可检查产出：** 重构后的动画可运行，每个 sprite 反弹正确且通过接口处理。
+- **练习：** 阅读第 6 讲，完成作业 6 的 `Sprite` 与 `Mover` 重构。
+- **可检查产出：** 动画用一个 `ArrayList<Mover>` 管理所有移动对象。两个 Bouncer 碰边反弹，两个 StraightMover 直行移出窗口。
 
 ### 第 7 周：继承、异常、文件输入输出与 Magic squares
 - **主题：** 继承、异常处理、文件输入输出与二维数据。

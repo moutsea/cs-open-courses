@@ -54,9 +54,9 @@ The seven assignments below are official MIT 6.092 OCW exercises. The original c
 
 ### Assignment 6: Graphics strikes back! (official)
 
-- **Steps and output:** Refactor the bouncing-box program so `Bouncer` moves objects that implement the supplied `Sprite` interface; complete the required sprite/bouncer methods in the provided project archive.
-- **Check:** Run the program and verify each sprite moves, reflects at every edge, and keeps its own direction and size.
-- **Pitfalls:** Implementing all methods of the `Sprite` interface incorrectly, using the wrong object's dimensions for edge checks, reversing only one velocity component, and breaking polymorphism by checking concrete classes.
+- **Steps and output:** Implement a non-rectangular `Sprite`. Have `Bouncer` and `StraightMover` implement `Mover`, then make `DrawGraphics` use a single `ArrayList<Mover>`. Give each mover type one rectangle and one custom shape.
+- **Check:** Run the animation and confirm the two Bouncers bounce off the window edges and the two StraightMovers move off-screen in a straight line.
+- **Pitfalls:** Returning incorrect sprite dimensions for edge checks and breaking polymorphism by checking concrete classes.
 
 ### Assignment 7: Magic squares (official)
 
@@ -95,8 +95,8 @@ The original course runs in four weeks; this seven-week plan gives one assignmen
 
 ### Week 6: Design, debugging, and interfaces with Graphics strikes back!
 - **Topic:** Interfaces, polymorphism, object design, assertions, and debugging with Eclipse warnings.
-- **Practice:** Read Lecture 6 and refactor the bouncing graphics using `Sprite` and `Bouncer`.
-- **Checkable output:** A running refactored animation where each sprite bounces correctly and is handled through the interface.
+- **Practice:** Read Lecture 6 and complete the `Sprite` and `Mover` refactoring in Assignment 6.
+- **Checkable output:** One `ArrayList<Mover>` drives the animation. The two Bouncers bounce off the edges and the two StraightMovers move off-screen.
 
 ### Week 7: Inheritance, exceptions, and file input/output with Magic squares
 - **Topic:** Inheritance, exception handling, file input/output, and two-dimensional data.

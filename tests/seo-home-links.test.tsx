@@ -566,3 +566,20 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(output, locale === 'zh' ? /继续收币.*累计有效金额至少.*50.*结束.*找零/ : /keep prompting.*at least 50.*stop.*change/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R3 MIT 6.092 Graphics checks bouncing and straight motion separately (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'java', 'MIT 6.092'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Assignment|作业) 6[:：] *Graphics strikes back!/)
+    const week = courseSection(document, /^(Week 6|第 6 周)/)
+    const [steps, check] = [...assignment.children].map(item => item.textContent ?? '')
+    assert.match(steps, locale === 'zh' ? /非矩形.*Sprite/ : /non-rectangular.*Sprite/)
+    assert.match(steps, /DrawGraphics.*ArrayList<Mover>/)
+    const motion = locale === 'zh'
+      ? /两个\s*Bouncer.*反弹.*两个\s*StraightMover.*移出窗口/
+      : /two Bouncers.*bounce.*two StraightMovers.*move off[- ]screen/i
+    assert.match(check, motion)
+    assert.match(week.lastElementChild?.textContent ?? '', motion)
+  })
+}
