@@ -507,6 +507,20 @@ test('Stanford CS230 caps each eligible late submission regardless of the late-d
   }
 })
 
+test('MIT EML official Lab 0 deadline is September 24, 2026 in both languages', async t => {
+  const coursePath = 'machine-learning-systems/EML'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const requirements = html.match(/<h2[^>]*>(?:Labs and Course Requirements|实验与课程要求)<\/h2>([\s\S]*?)(?=<h2\b)/)?.[1] ?? ''
+      const lab = requirements.match(/<li>(?:Lab 0:|实验 0：)[^<]*<\/li>/)?.[0] ?? ''
+      assert.match(lab, locale === 'zh' ? /2026 年 9 月 24 日截止/ : /due on September 24, 2026/)
+      assert.doesNotMatch(lab, /Week 2|第 2 周/)
+    })
+  }
+})
+
 test('MIT EML Week 3 quantization refers to Lab 4 in both languages', async t => {
   const coursePath = 'machine-learning-systems/EML'
   for (const locale of ['en', 'zh'] as const) {

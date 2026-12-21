@@ -27,7 +27,7 @@ The five labs are done individually and submitted on Canvas. Six late days are a
 - Lab 3: Neural architecture search.
 - Lab 4: Quantization.
 - Lab 5: LLM deployment on a laptop.
-- Lab 0: environment and course setup, released before Lab 1 and due in Week 2; the 2026 page lists Lab 0 separately from the five graded labs.
+- Lab 0: environment and course setup, released before Lab 1 and due on September 24, 2026. The 2026 page lists Lab 0 separately from the five graded labs.
 
 The course page does not print a numeric grading breakdown on the checked view; the requirements list five labs and one final project, with no exams. Lab materials use Python and PyTorch/Colab; on-device deployment in Lab 5 targets a laptop rather than a cluster.
 
