@@ -484,3 +484,29 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week.textContent ?? '', /specification\.txt/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 COS126 NBody publishes command-line arguments and final standard output (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'java', 'COS126'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Assignment:|作业：) *N-Body/)
+    const week = courseSection(document, /^(Week 4|第 4 周)/)
+    const [steps, check] = [...assignment.children].map(item => item.textContent ?? '')
+    assert.match(steps, locale === 'zh' ? /命令行参数.*T.*Δt.*标准输入/ : /command-line arguments.*T.*Δt.*standard input/)
+    assert.match(steps, locale === 'zh' ? /终态.*标准输出/ : /final state.*standard output/)
+    assert.match(check, locale === 'zh' ? /样例.*终态/ : /final state.*sample output/)
+    assert.doesNotMatch(assignment.textContent ?? '', /nbody\.txt|number of bodies and time steps|输入中的天体数与时间步数/i)
+    assert.match(week.textContent ?? '', locale === 'zh' ? /终态输出/ : /final state output/)
+  })
+
+  test('C03 COS126 GuitarHero publishes keyboard input and optional visualization (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'java', 'COS126'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Assignment:|作业：) *Guitar Hero/)
+    const [steps, check] = [...assignment.children].map(item => item.textContent ?? '')
+    assert.match(steps, locale === 'zh' ? /StdDraw.*37 个按键/ : /StdDraw.*37 keys/)
+    assert.match(steps, locale === 'zh' ? /波形.*加分项/ : /plotting.*waveform.*extra credit/i)
+    assert.match(check, locale === 'zh' ? /按键.*音高/ : /keys.*pitches/)
+    assert.doesNotMatch(assignment.textContent ?? '', /standard input|标准输入/i)
+  })
+}
