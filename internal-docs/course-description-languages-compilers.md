@@ -104,3 +104,7 @@
 
 - [北大软件分析实验手册的提交与运行接口](https://github.com/Flying2019/sa-lab-handout#提交与运行接口)要求在 `handout/` 执行 `make package`。[Makefile](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/Makefile#L10) 默认输出 `../submission.tar.gz`，[package 目标](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/Makefile#L26-L27)调用打包脚本。[Docker grader 参数](https://github.com/Flying2019/sa-lab-handout/blob/main/grader/grade_submission.py#L230-L237)将 `--submission` 作为输入，`--output` 指定报告目录。双语第 8 周先自测，再打包并验收根目录归档。
 - [CS242 Fall 2019 A5](https://stanford-cs242.github.io/f19/assignments/assign5/) 第 1 节用课程提供的浏览器测试核对 `mystery.wat`。第 2 节占作业 45%，要求把 `if`、`for` 和 `try`/`except` 的类型规则与单步求值规则写入 `assign5/written/solution.tex`。双语作业清单与第 5 周分别核验程序和书面规则，并保留第 3 节的控制流完整性分析。
+
+## 第九轮复审事实核对
+
+- [CS242 Fall 2019 A6 第 1 题](https://stanford-cs242.github.io/f19/assignments/assign6/#1-linear-type-theory-60)占全作业 60%，其中[第 1.1 节的阅读和书面作答](https://stanford-cs242.github.io/f19/assignments/assign6/#11-read-the-paper-20)占全作业 20%。双语清单分别标出两级分值，保留书面答案和 `assign6.zip` 程序提交说明。

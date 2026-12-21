@@ -881,11 +881,15 @@ for (const locale of ['en', 'zh'] as const) {
     const assignment = html.split('\n').find(line => line.startsWith('<li><strong>Linear Types')) || ''
     const week = html.match(/<h4[^>]*>(?:Week 6|第 6 周)[\s\S]*?(?=<h4)/)?.[0] || ''
     assert.match(assignment, locale === 'zh'
-      ? /Wadler.*第 1 题（占作业 20%）.*给出示例程序的类型或解释为何无法定型/
-      : /Wadler.*Problem 1 \(20% of the assignment\).*give each example program’s type or explain why it cannot be typed/)
+      ? /第 1 题（占作业 60%）[^。]*第 1\.1 节（占作业 20%）[^。]*Wadler/
+      : /Problem 1 \(60% of the assignment\)[^.]*Section 1\.1 \(20% of the assignment\)[^.]*Wadler/)
+    assert.match(assignment, locale === 'zh'
+      ? /给出示例程序的类型或解释为何无法定型/
+      : /give each example program’s type or explain why it cannot be typed/)
     assert.match(assignment, locale === 'zh'
       ? /产出：第 1 题书面答案与通过测试的两部分程序/
       : /Output is the Problem 1 write-up and both tested programs/)
+    assert.match(assignment, /<code>assign6\.zip<\/code>/)
     assert.match(week, /Wadler[\s\S]*<code>Concat<\/code>/)
     assert.match(week, locale === 'zh'
       ? /可检查产出：<\/strong> 第 1 题书面答案齐备，两组测试通过/
