@@ -34,7 +34,7 @@
 | 路径 | 主要改动 | 保留与核对要点 |
 | --- | --- | --- |
 | `programming-languages-design/CS242` | 区分 Fall 2026 现行课程与公开的 Fall 2019 归档；写明 7 次编程作业、期中/期末比例、2 天迟交政策、独立完成要求与 Canvas 录像限制；按 2019 八次作业与期末四选一拆解产出与检查点。 | 保留 H1、原元数据、TAPL 与 arXiv 论文链接、2019 归档/作业/仓库链接；确认无公开视频，未虚报录像。 |
-| `programming-languages-design/Cambridge-Semantics` | 按 2023/24 大纲重写主题（移除旧版“指称语义”误述）；区分公开讲义、幻灯片、12 讲 YouTube 录像、L1/L2 模型代码与受限的 Moodle/supervision/带锁答案；列出 8 组自拟证明与实现练习。 | 保留 H1、原始先修/语言/学时字段、TAPL/Winskel 教材与往年题链接；确认课程属 Part IB CST、12 讲、3 小时 supervisions。 |
+| `programming-languages-design/Cambridge-Semantics` | 按 2023/24 大纲重写主题（移除旧版“指称语义”误述）；区分公开讲义、幻灯片、12 讲 YouTube 录像、L1/L2 模型代码和往年试题，并标明 Moodle、supervision 与题解的权限。所有往年题题解均需 Raven 登录，带锁题解仅向教学人员开放。8 组自拟练习的第 8 周用公开讲义中的规则自检。 | 保留 H1、原始先修/语言/学时字段、TAPL/Winskel 教材与往年题链接；确认课程属 Part IB CST、12 讲、3 小时 supervisions。 |
 | `programming-languages-design/NJU-SoftwareAnalysis` | 按公开课程页重写 16 讲与 8 个 Tai-e 作业（A1–A8）；补充 Java 17/Soot 前端限制、OJ 仅教育邮箱注册与排队、教师教学包受限；给出 10 周安排与自拟扩展。 | 保留 H1、Java/60 小时等字段、课程/作业/OJ 链接；更新 B 站链接去除追踪参数；核对 A6 六种上下文选择器、A7/A8 开放度。 |
 | `programming-languages-design/PKU-SoftwareAnalysis` | 更新至 Fall 2026 公开版：16 次作业、20+40+40 评分、A1–A5/B1/B2 实验（含 JavaSMT/Z3、Docker grader、符号执行限制）与自选项目；保留到 NJU SA 的中英文内链；单列教学网/问卷/展示受限。 | 保留 H1、Java/Python/60 小时字段、2020 归档与燕云录像链接；确认无教材（`Course Textbook: None`），更新 2026 课程/讲义/作业/材料/实验仓库链接。 |
 | `compilers/CS143` | 按 2026 春季公开页面更正为 C++ 实现、4 次书面作业 + 4 次编程作业 + 选做 PA5（最多 6% 加分）；补齐 PA1–PA4 产出与判据、SPIM/运行时接口、10 周安排；移除已 404 的旧社区仓库链接并保留署名说明。 | 保留 H1、150 小时/五星等字段、课程网站、B 站第三方录像与龙书参考；保留 `Collection of Course Resources`/`资源汇总` 原锚点；同步更新 `course-guides.ts` 指南事实与版本。 |

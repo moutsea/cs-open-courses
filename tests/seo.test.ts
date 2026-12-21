@@ -616,6 +616,26 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`Cambridge past questions are public and solution notes require Raven (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/Cambridge-Semantics'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const access = locale === 'zh' ? /所有往年试题题解均需 Raven 登录/ : /All past-paper solution notes require a Raven login/
+    const selfCheck = locale === 'zh' ? /用公开讲义中的操作语义或类型规则自检/ : /check .* against the operational semantics or typing rules in the public lecture notes/i
+    assert.match(html.split('\n').find(line => line.includes('1994')) || '', access)
+    assert.match(html.split('\n').find(line => line.includes('t-SemanticsofProgrammingLanguages.html')) || '', access)
+    assert.match(html.split('\n').find(line => line.includes(locale === 'zh' ? '并发与综合' : 'Concurrency and consolidation')) || '', selfCheck)
+    assert.match(html.split('\n').find(line => line.includes(locale === 'zh' ? '交错图、可串行化论证' : 'An interleaving diagram, a serializability argument')) || '', selfCheck)
+    assert.doesNotMatch(html, /public solution notes|some solution notes|公开答案|部分答案/i)
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, `${locale}: Cambridge course guide exists`)
+    assert.match(guide.version, access)
+    assert.match(guide.pitfalls, access)
+    assert.match(guide.steps[3], selfCheck)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')

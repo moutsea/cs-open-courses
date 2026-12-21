@@ -16,7 +16,7 @@ Cambridge Semantics teaches operational semantics and type systems through proof
 
 The 2023/24 syllabus takes a structural, operational approach rather than a survey of every semantic framework. Its twelve lectures cover transition systems and structural operational semantics for a simple imperative language (2 lectures); formal type systems (2); mathematical, structural and rule-based induction leading to type safety proofs (2); functions with call-by-name and call-by-value plus recursive definitions (2); products, sums, records and references (1); record subtyping and object encoding (1); semantic equivalence and congruence (1); and shared-variable concurrency, mutex semantics and serializability (1). The public syllabus does not list denotational semantics as a lecture topic, so older descriptions that claim otherwise should not be used as a topic list.
 
-The course materials page publishes the lecture notes, all slides, twelve YouTube lecture recordings, and model implementations of L1 in OCaml, Standard ML and Java plus an L2 implementation in Standard ML. The past-paper page lists relevant questions from 1994 through 2026, with public PDFs for many questions and solutions; entries marked with a lock require supervisor or teaching-staff access. Moodle and supervision materials require Cambridge credentials. Everything else cited here was publicly reachable on 2026-12-21.
+The course materials page publishes the lecture notes, all slides, twelve YouTube lecture recordings, and model implementations of L1 in OCaml, Standard ML and Java plus an L2 implementation in Standard ML. The past-paper page lists relevant questions from 1994 through 2026, with public question PDFs. All past-paper solution notes require a Raven login. Locked notes are limited to supervisors and other teaching staff. Moodle and supervision materials require Cambridge credentials. Everything else cited here was publicly reachable on 2026-12-21.
 
 ### Prerequisites and Preparation
 
@@ -32,7 +32,7 @@ Before the first lecture, review:
 
 ### Assignments and Project Work
 
-The assessed work for Cambridge students is the written examination plus supervisions. Supervision sheets and most solution notes are not public, so self-learners need to build their own checkable exercises rather than assume a public assignment sequence exists.
+The assessed work for Cambridge students is the written examination plus supervisions. Supervision sheets and exam solution notes require Cambridge access. Self-learners can use the public materials to build their own checkable exercises.
 
 The following self-designed exercises follow the twelve lectures and the two model languages:
 
@@ -43,7 +43,7 @@ The following self-designed exercises follow the twelve lectures and the two mod
 5. **Functions and recursion (weeks 5–6):** Compare call-by-name and call-by-value on a terminating and a diverging example, then extend the operational rules with local recursive definitions. Check: the differences appear in a concrete trace.
 6. **Data and subtyping (weeks 6–7):** Add products, sums and records to the typing rules, then derive record subtyping and an object encoding. Check: the encoding preserves typing and the subtyping relation is transitive.
 7. **Semantic equivalence (week 7):** Prove several phrases equivalent in the simple imperative language, including one congruence example and one non-equivalence with a distinguishing context. Check: each equivalence is justified by the definitions, not by syntactic identity.
-8. **Concurrency and consolidation (week 8):** Model interleaving for two threads, add mutex semantics, and state the serializability property. Check: a race example has two valid interleavings; finish with two timed past-paper questions and compare against the public solution notes where available.
+8. **Concurrency and consolidation (week 8):** Model interleaving for two threads, add mutex semantics, and state the serializability property. Check: a race example has two valid interleavings; finish with two timed past-paper questions and check your derivations against the operational semantics or typing rules in the public lecture notes.
 
 A useful capstone is to extend the L1 model implementation with a small feature from the lectures, such as records or references, together with its typing rules and two soundness test cases. That produces runnable code in addition to written proofs.
 
@@ -97,14 +97,14 @@ This eight-week plan is self-designed around the 2023/24 lectures and public mat
 
 - **Topic:** Shared-variable interleaving, simple mutex semantics, serializability.
 - **Practice:** Enumerate interleavings for a two-thread counter example, add a mutex, and attempt two past-paper questions under timed conditions.
-- **Checkable output:** An interleaving diagram, a serializability argument, and timed answers compared with any public solution notes.
+- **Checkable output:** An interleaving diagram, a serializability argument, and timed answers. Check your derivations against the operational semantics or typing rules in the public lecture notes.
 
 ### Common Pitfalls
 
 - **Watching twelve lectures and assuming understanding.** The lectures are compressed; unless the rules are written out and proofs are attempted without looking at solutions, the induction never becomes mechanical.
 - **Confusing syntax with semantics.** A type judgment answers whether a program is well typed; an operational derivation answers how it steps. Proofs must keep the two relations distinct.
 - **Leaving out definitions in type safety.** Progress depends on specifying normal forms and stuck states; skipping those definitions makes the proof vacuously true or plainly wrong.
-- **Assuming supervision sheets are public.** Recent solution notes and Moodle are restricted. Use the public notes, model implementations and past questions, and label your own exercises as self-designed.
+- **Assuming supervision sheets are public.** All exam solution notes require a Raven login, and Moodle is restricted. Use the public notes, model implementations and past questions, and label your own exercises as self-designed.
 - **Treating equivalence as textual identity.** Semantic equivalence allows different phrases to behave identically in all contexts; the congruence property must be justified by the operational rules.
 - **Checking only one edition.** Check the official syllabus and assessment for the academic year you plan to follow.
 
@@ -114,6 +114,6 @@ This eight-week plan is self-designed around the 2023/24 lectures and public mat
 - Course Materials: [Lecture notes, slides, recordings and L1/L2 model implementations](https://www.cl.cam.ac.uk/teaching/2324/Semantics/materials.html)
 - Recordings: [Twelve lecture videos on YouTube](https://www.youtube.com/playlist?list=PL-2hPK7m5S3hVagseKDPxCBZEqg0PqZhs)
 - Textbooks: Pierce, B. C. (2002). *Types and Programming Languages*. MIT Press; Winskel, G. (1993). *The Formal Semantics of Programming Languages*. MIT Press
-- Assignments: [Past exam questions](https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-SemanticsofProgrammingLanguages.html); supervision sheets, some solution notes and Moodle are restricted to Cambridge staff and students
+- Assignments: [Past exam questions](https://www.cl.cam.ac.uk/teaching/exams/pastpapers/t-SemanticsofProgrammingLanguages.html). All past-paper solution notes require a Raven login. Supervision sheets and Moodle require Cambridge access.
 
 Resource check: 2026-12-21.
