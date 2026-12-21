@@ -928,17 +928,34 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
-test('PKU Compilers checks precedence and boolean conversions in Lv3 and short-circuit evaluation in Lv6', async () => {
-  const coursePath = 'compilers/PKU-Compilers'
-  const { course } = await loadCourse('en', coursePath)
-  const html = await markdownToHTML(course.content, { locale: 'en', coursePath }, { removeFirstHeading: true })
-  const lv3 = html.split('\n').find(line => line.startsWith('<li><strong>Lv3')) || ''
-  const lv6 = html.split('\n').find(line => line.startsWith('<li><strong>Lv6')) || ''
-  assert.match(lv3, /Check:.*operator precedence and boolean conversion/)
-  assert.doesNotMatch(lv3, /short-circuit/)
-  assert.match(lv6, /short-circuit conditions/)
-  assert.match(lv6, /Check:.*side-effect ordering/)
-})
+for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Compilers checks short-circuit IR in Lv6 and call side effects in Lv8 (${locale})`, async () => {
+    const coursePath = 'compilers/PKU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const levels = html.split('\n')
+    const lv3 = levels.find(line => line.startsWith('<li><strong>Lv3')) || ''
+    const lv6 = levels.find(line => line.startsWith('<li><strong>Lv6')) || ''
+    const lv8 = levels.find(line => line.startsWith('<li><strong>Lv8')) || ''
+    const week7 = html.match(/<h4[^>]*>(?:Week 7|第 7 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const week9 = html.match(/<h4[^>]*>(?:Week 9|第 9 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+
+    assert.match(lv3, locale === 'zh' ? /检查：.*运算符优先级、布尔转换/ : /Check:.*operator precedence and boolean conversion/)
+    assert.doesNotMatch(lv3, /short-circuit|短路/)
+    for (const section of [lv6, week7]) {
+      assert.match(section, /short-circuit|短路/)
+      assert.match(section, locale === 'zh'
+        ? /嵌套条件.*IR 分支.*跳过右操作数/
+        : /nested conditionals.*IR branches.*skip the right operand/)
+      assert.doesNotMatch(section, /side effect|side-effect|副作用/)
+    }
+    for (const section of [lv8, week9]) {
+      assert.match(section, locale === 'zh'
+        ? /短路时.*跳过右操作数.*函数调用.*副作用/
+        : /short-circuiting.*skips.*right-hand function call.*side effects/)
+    }
+  })
+}
 
 for (const locale of ['en', 'zh'] as const) {
   test(`PKU Compilers checks shadowing only after introducing nested blocks in Lv5 (${locale})`, async () => {

@@ -42,9 +42,9 @@ The course is one cumulative project: grow a compiler from a single `main` funct
 4. **Lv3 — Expressions:** support unary operators, arithmetic, comparisons and logical expressions. Output: IR and assembly for expression test programs. Check: the operator precedence and boolean conversion cases pass.
 5. **Lv4 — Constants and variables:** support local variables, assignments and constants. Output: stack-frame allocation and load/store instructions. Check: tests for declarations, initializers and assignments pass.
 6. **Lv5 — Blocks and scopes:** implement nested blocks and lexical scope. Output: correctly resolved variable bindings. Check: in nested blocks, inner bindings shadow outer bindings of the same name.
-7. **Lv6 — `if` statements:** translate `if`/`if-else` and short-circuit conditions. Output: basic blocks and branch instructions. Check: nested conditionals and side-effect ordering match the expected output.
+7. **Lv6 — `if` statements:** translate `if`/`if-else` and short-circuit conditions. Output: basic blocks and branch instructions. Check: nested conditionals behave as expected and the IR branches skip the right operand when the left operand determines the result.
 8. **Lv7 — `while` loops:** support loops, `break` and `continue`. Output: loop headers, exits and back edges. Check: loop-termination and nested-loop tests pass.
-9. **Lv8 — Functions and globals:** implement function definitions/calls, calling conventions, SysY library functions and global variables. Output: correct argument passing, return values and global data layout. Check: recursive and multi-argument tests pass.
+9. **Lv8 — Functions and globals:** implement function definitions/calls, calling conventions, SysY library functions and global variables. Output: correct argument passing, return values and global data layout. Check: recursive and multi-argument tests pass. Verify that short-circuiting skips a right-hand function call with side effects.
 10. **Lv9 — Arrays:** support one-dimensional arrays, multidimensional arrays and array parameters. Output: address computation and memory accesses. Check: all Lv9 functional tests pass in the Docker environment.
 11. **Lv9+ — Optional extension:** implement register allocation, optimizations, SSA form, performance testing, or compile more ambitious programs. Output: an optional pass or extension with a measured effect. Check: functional tests remain green and performance numbers are reproducible.
 
@@ -93,8 +93,8 @@ This ten-week plan follows the documentation levels. It is a self-designed sched
 #### Week 7: Lv6 — conditionals and short-circuit logic
 
 - **Topic:** `if`/`if-else`, basic-block construction and short-circuit evaluation.
-- **Practice:** Lower conditions with explicit true/false blocks and verify side-effect order.
-- **Checkable output:** Lv6 tests pass, including nested conditionals and expressions with side effects.
+- **Practice:** Lower conditions with explicit true/false blocks.
+- **Checkable output:** Lv6 tests pass, including nested conditionals. Inspect the IR branches to confirm they skip the right operand for false `&&` and true `||` left operands.
 
 #### Week 8: Lv7 — loops
 
@@ -106,7 +106,7 @@ This ten-week plan follows the documentation levels. It is a self-designed sched
 
 - **Topic:** Calling conventions, stack frame layout, recursion, SysY library calls and globals.
 - **Practice:** Implement argument passing beyond register arguments, return values and global initialization.
-- **Checkable output:** Lv8 tests pass, including recursion and calls with many arguments.
+- **Checkable output:** Lv8 tests pass, including recursion and calls with many arguments. Verify that short-circuiting skips a right-hand function call with side effects.
 
 #### Week 10: Lv9 arrays and optional Lv9+
 

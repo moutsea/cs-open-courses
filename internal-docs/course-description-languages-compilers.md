@@ -110,3 +110,7 @@
 - [CS242 Fall 2019 A6 第 1 题](https://stanford-cs242.github.io/f19/assignments/assign6/#1-linear-type-theory-60)占全作业 60%，其中[第 1.1 节的阅读和书面作答](https://stanford-cs242.github.io/f19/assignments/assign6/#11-read-the-paper-20)占全作业 20%。双语清单分别标出两级分值，保留书面答案和 `assign6.zip` 程序提交说明。
 - [南大 2024 L3 类型检查手册](http://docs.compilers.cpl.icu/2024/lab3-type/lab3-type.md)第 22 行规定合法输入在标准错误打印 `No semantic errors in the program!`。英文清单验收同时检查该提示和无误报，与第 4 周一致。
 - 北大 SysY 教程的 [Lv3.3](https://github.com/pku-minic/online-doc/blob/master/docs/lv3-expr/comp-n-logical-exprs.md)和 [Lv3.4](https://github.com/pku-minic/online-doc/blob/master/docs/lv3-expr/testing.md)覆盖比较与逻辑表达式，[Lv3 语义规范](https://github.com/pku-minic/online-doc/blob/master/docs/lv3-expr/README.md#语义规范)明确暂不要求短路求值。英文 Lv3 清单检查优先级与布尔转换，短路仍在 [Lv6.2](https://github.com/pku-minic/online-doc/blob/master/docs/lv6-if/short-circuit.md)对应的关卡验收。
+
+## 第十轮复审事实核对
+
+- 北大 SysY 教程的 [Lv6.2](https://github.com/pku-minic/online-doc/blob/master/docs/lv6-if/short-circuit.md#L43)要求实现短路求值，并说明只有包含函数调用的表达式才可能产生副作用。[Lv8.1](https://github.com/pku-minic/online-doc/blob/master/docs/lv8-func-n-global/func-def-n-call.md)引入函数调用语法。双语项目清单和第 7 周检查嵌套条件及 IR 分支能否跳过右操作数，函数调用的副作用用例放在 Lv8 和第 9 周。
