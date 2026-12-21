@@ -1428,6 +1428,56 @@ test('generative models and LLM pages document verified versions, projects, comp
   }
 })
 
+test('CMU 11-664 separates HW2 agent work, HW3 systems work, and final API deliverables', async t => {
+  const path = 'large-language-models/CMU11-664'
+  for (const [locale, sharedTasks, homeworkPackaging, hw2Label, hw3Label, finalLabel, hw2Rule, hw2Wrong, hw3Rule, hw3Wrong, finalRule] of [
+    ['en', /shares three tasks across model scales.*mathematical reasoning.*multiple-choice question answering.*open-ended generation/i,
+      /the three homework assignments are individual and submitted through Canvas as a zip containing `code\/` and `report\.pdf`/i,
+      'Homework 2', 'Homework 3', 'The final shared task', /30-point deep-research agent.*using MCP and ReAct/i,
+      /Python code execution/i, /hardware benchmark(?:ing|s).*KV-cache.*batching pseudocode.*speculative decoding.*prohibits using existing inference services/i,
+      /API-based inference service/i, /API-based inference service.*fixed latency budget.*four-to-eight-page COLM-format report.*original diagram or visualization.*poster-session participation/i],
+    ['zh', /三类任务.*数学推理.*多项选择问答.*开放式生成/,
+      /三次作业均为个人作业.*通过 Canvas 提交包含 `code\/` 与 `report\.pdf` 的压缩包/,
+      '作业 2', '作业 3', '最终共享任务', /30 分.*深度研究 Agent.*MCP.*ReAct/,
+      /Python.*代码执行/, /硬件基准.*KV cache.*批处理伪代码.*投机解码.*不得使用.*现成推理服务/,
+      /API 推理服务/, /API 推理服务.*固定延迟预算.*4–8 页.*海报/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, path)
+      const content = course.content
+      const assignmentStart = content.indexOf(locale === 'en' ? '### Assignments and Projects' : '### 作业与项目')
+      const assignmentEnd = content.indexOf(locale === 'en' ? '### Weekly Self-Study Plan' : '### 每周自学计划', assignmentStart)
+      assert.ok(assignmentStart >= 0 && assignmentEnd > assignmentStart, `${locale}: assignment section`)
+      const section = content.slice(assignmentStart, assignmentEnd)
+      const summaryStart = section.indexOf('\n\n') + 2
+      const summaryEnd = section.indexOf('\n\n', summaryStart)
+      const summary = section.slice(summaryStart, summaryEnd)
+      const homeworkEnd = section.indexOf('\n\n', summaryEnd + 2)
+      const homeworkParagraph = section.slice(summaryEnd + 2, homeworkEnd)
+      const hw2Start = homeworkParagraph.indexOf(hw2Label)
+      const hw3Start = homeworkParagraph.indexOf(hw3Label)
+      const finalStart = homeworkParagraph.indexOf(finalLabel)
+      assert.ok(hw2Start >= 0 && hw3Start > hw2Start && finalStart > hw3Start, `${locale}: ordered assignment stages`)
+      const hw2 = homeworkParagraph.slice(hw2Start, hw3Start)
+      const hw3 = homeworkParagraph.slice(hw3Start, finalStart)
+      const final = homeworkParagraph.slice(finalStart)
+
+      assert.match(summary, sharedTasks, `${locale}: shared task definition`)
+      assert.match(summary, homeworkPackaging, `${locale}: homework package`)
+      assert.match(hw2, hw2Rule, `${locale}: HW2 agent deliverable`)
+      assert.doesNotMatch(hw2, hw2Wrong, `${locale}: no Python execution substitution in HW2`)
+      assert.match(hw3, hw3Rule, `${locale}: HW3 systems deliverables`)
+      assert.doesNotMatch(hw3, hw3Wrong, `${locale}: final API is not assigned to HW3`)
+      assert.doesNotMatch(section, locale === 'en'
+        ? /build an inference server from scratch for Homework 3/i
+        : /为作业 3 从零构建推理服务器/,
+      `${locale}: final server is not stated as a HW3 deliverable`)
+      assert.match(final, finalRule, `${locale}: final API, report, and poster`)
+      assert.match(hw3, /vLLM.*SGLang/, `${locale}: retain the restriction on off-the-shelf inference servers`)
+    })
+  }
+})
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
