@@ -196,8 +196,8 @@
     "lastModified": "2026-07-28T07:24:40.000Z"
   },
   "en/deep-generative-models/CMU10423.md": {
-    "hash": "ddacfe2b449a1a9f8071aebec7a3426a5c9d0e035833165dbf5019b23351ab85",
-    "lastModified": "2026-12-21T05:51:00.000Z"
+    "hash": "fc85dea0dd4f4a123a5f142a5d003c1fbb16ce61423b7dcea5464696faf69c7c",
+    "lastModified": "2026-12-21T08:29:28.000Z"
   },
   "en/deep-generative-models/CMU15-779.md": {
     "hash": "f9085418f145c41591af3b7663fb0395428e1a970af98f1271e145f99391a966",
@@ -220,8 +220,8 @@
     "lastModified": "2026-12-21T05:54:22.000Z"
   },
   "en/deep-generative-models/large-language-models/CMU11-711.md": {
-    "hash": "cc9adcb63ca12b42620174c1396c8eaea7ba239c7bac420da1b1fd43d154cbe5",
-    "lastModified": "2026-12-21T05:10:55.000Z"
+    "hash": "b2c6e2c987f49fef53d69f4eb93194b1906f9af5145c8c453315462e3f267ad9",
+    "lastModified": "2026-12-21T08:29:27.000Z"
   },
   "en/deep-generative-models/large-language-models/CMU11-868.md": {
     "hash": "e05287da5e9537cf50773ae2dee06f60882a15cc23705a79379935690eb8abad",
@@ -244,8 +244,8 @@
     "lastModified": "2026-12-21T06:51:32.000Z"
   },
   "en/deep-generative-models/large-language-models/HuggingFace-LLM-Course.md": {
-    "hash": "49137df7e18bcbe878a6b89f4ae2ad4f4a2d45f35b0c46c673d9916581ec1845",
-    "lastModified": "2026-12-21T06:54:19.000Z"
+    "hash": "9b80aacd536da3d2757dac9d8c84f7cf52f3153b956dd0e43eac4d087e2988d4",
+    "lastModified": "2026-12-21T08:27:59.000Z"
   },
   "en/deep-generative-models/roadmap.md": {
     "hash": "e4702178a481dc1ba568b77e753c617911b0f8924cf0ecdb57613735b4d34572",
@@ -812,8 +812,8 @@
     "lastModified": "2026-12-21T05:54:22.000Z"
   },
   "zh/deep-generative-models/large-language-models/CMU11-711.md": {
-    "hash": "966d65d83ed88ef582ad681584dbef282e37624bb4914ffa977788d3c42ade62",
-    "lastModified": "2026-12-21T05:10:55.000Z"
+    "hash": "2ae8e5cdda6c56a43b17de7a278e1d75ebed9182201a70f5a0c247c8630958fc",
+    "lastModified": "2026-12-21T08:29:27.000Z"
   },
   "zh/deep-generative-models/large-language-models/CMU11-868.md": {
     "hash": "9c09321e45dbefcc927048040c8f6b308c84ffd1a984c1eb18a476b0398c2fe3",
@@ -836,8 +836,8 @@
     "lastModified": "2026-12-21T06:51:32.000Z"
   },
   "zh/deep-generative-models/large-language-models/HuggingFace-LLM-Course.md": {
-    "hash": "f1a55dffbbdf469dd2f7bc157e516175eeef136d7e25788e72b4d580a7991a99",
-    "lastModified": "2026-12-21T06:54:19.000Z"
+    "hash": "be5e99d2c940e80f5d52e9d0a7e26f0c33a88a37b95bdf369604a766357e7709",
+    "lastModified": "2026-12-21T08:27:59.000Z"
   },
   "zh/deep-generative-models/roadmap.md": {
     "hash": "2a5e9520693729f4ab7ed32a8c7a272ba08d6a998405ab7b5732269a1febcbe7",
