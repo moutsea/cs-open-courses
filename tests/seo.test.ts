@@ -293,6 +293,18 @@ test('Chinese Data 100 Project B warns against LLM use outside explicitly permit
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`Data 100 A1 separates the plot sketch from notebook submission (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-science/Data100')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const workflow = sections.find(section => /^## (?:Projects and Assignments|项目与作业)/.test(section)) ?? ''
+    const project = sections.find(section => /^### Project A1[:：]/.test(section)) ?? ''
+    assert.match(workflow, /ZIP[^\n]*Pensive[^\n]*Coding/)
+    assert.match(workflow, locale === 'zh' ? /Pensive 自动提交的书面答案 PDF/ : /Pensive also submitted the written-answer PDF/)
+    assert.match(project, /`q1bii`[^\n]*`q1cii`[^\n]*PDF[^\n]*Project A1 Plot Sketch/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`advanced machine learning roadmap points to AoS Chapter 9 for parametric inference (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-machine-learning/roadmap')
     const chapter = locale === 'zh' ? /AoS 第 (\d+) 章（Parametric Inference）/ : /AoS Chapter (\d+) \(Parametric Inference\)/

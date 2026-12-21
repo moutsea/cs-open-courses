@@ -30,12 +30,13 @@ Access notes checked on 2026-12-21: ds100.org, the Fall 2026 schedule/syllabus, 
 
 ## Projects and Assignments
 
-Fall 2026 includes three official projects developed for the course. Their public notebooks are in `DS-100/fa26-student/proj`; each is an official assignment, not a self-designed project. The general workflow for each is: read the specification and data documentation, complete the notebook cells, pass public tests locally or on DataHub, submit through Pensive before the deadline, and check the autograder output matches local results.
+Fall 2026 includes three official projects developed for the course. Their public notebooks are in `DS-100/fa26-student/proj`; each is an official assignment, not a self-designed project. Read the specification and data documentation, complete the notebook, and run the public tests locally or on DataHub. For official submission, save the notebook, run `grader.export(run_tests=True)`, and upload the ZIP to the project's Pensive Coding assignment before the deadline. Check that Pensive also submitted the written-answer PDF and that the plots rendered. Complete the separate submissions listed below.
 
 ### Project A1: Exploring Cook County Housing
 
 - **Steps and output:** Perform exploratory data analysis on the Cook County housing dataset, clean the data, construct additional features, and design a custom error metric to replace RMSE for this setting. Output: a completed notebook with tables, plots, and written answers.
 - **Check:** Run the provided public tests and verify written answers against the notebook output; check that the custom metric behaves sensibly on known predictions and that no rows or target information leak between splits.
+- **Separate submission:** Upload the hand-drawn plots for `q1bii` and `q1cii` together as a PDF to **Project A1 Plot Sketch** on Pensive.
 - **Pitfalls:** Confusing the custom metric with standard RMSE, silently dropping missing values without justification, indexing errors in Polars/pandas operations, and writing code between question and answer cells as the notebook warns.
 
 ### Project A2: Predicting Housing Prices in Cook County

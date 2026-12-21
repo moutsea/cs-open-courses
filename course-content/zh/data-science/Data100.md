@@ -30,12 +30,13 @@
 
 ## 项目与作业
 
-2026 年秋季包含三个官方项目，公开 notebook 位于 `DS-100/fa26-student/proj`。它们是课程官方作业，不是自拟练习。每个项目的通用流程是：阅读说明与数据文档，完成 notebook 单元，运行公开测试，在截止前通过 Pensive 提交，并核对自动评测输出与本地结果一致。
+2026 年秋季包含三个官方项目，公开 notebook 位于 `DS-100/fa26-student/proj`。它们是课程官方作业，不是自拟练习。先读项目说明和数据文档，完成 notebook，再在本地或 DataHub 运行公开测试。正式提交时，先保存 notebook，运行 `grader.export(run_tests=True)`，再将 ZIP 上传到 Pensive 上对应项目的 Coding 作业。检查 Pensive 自动提交的书面答案 PDF 是否完整、图表是否正常显示，并按下文各项目的要求单独提交附件。
 
 ### Project A1：Cook County 住房数据探索
 
 - **步骤与产出：** 对 Cook County 住房数据集做探索性分析，清洗数据，构造新特征，并为本问题设计替代 RMSE 的自定义误差指标。产出是包含表格、图形与文字回答的完整 notebook。
 - **检查方法：** 运行公开测试并核对文字答案与 notebook 输出；用已知预测检查自定义指标是否合理，并确认划分之间没有行或目标信息泄漏。
+- **单独提交：** 将 `q1bii` 和 `q1cii` 的手绘图合成一份 PDF，上传到 Pensive 的 **Project A1 Plot Sketch**。
 - **易错点：** 把自定义指标与标准 RMSE 混淆、无说明地删除缺失值、Polars/pandas 索引写错，以及把代码写在题目与答案单元之间导致导出失败。
 
 ### Project A2：Cook County 房价预测
