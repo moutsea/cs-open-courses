@@ -230,6 +230,27 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖完整 41 文件，包括 17 对课程页、3 个既有指南、派生数据和全部相关回归。
 
+## 第八轮评审返工与复验（2026-12-21）
+
+评审起点为 `c050900`，主线基线为 `f1f8cb2`。错误来自双语课程 Markdown，经 `loadCourse` 和 `markdownToHTML` 进入课程详情页及静态 HTML。各项在原文修正，并以双语页面渲染回归核对读者看到的作业及周计划。
+
+| 提交 | 修正与上游依据 | 定向回归 |
+| --- | --- | --- |
+| `e3d8bd2` | 按 [Harvard Response Validation](https://cs50.harvard.edu/python/psets/7/response/)，在 PS7 和第 7 周单列 `response.py`，用 `validator-collection` 或 `validators` 检查邮箱语法，禁用 `re`，核对 `Valid` 和 `Invalid`。 | 2 条由失败转为通过 |
+| `34c2341` | 按 [Harvard Just setting up my twttr](https://cs50.harvard.edu/python/psets/2/twttr/)，在 PS2 和第 2 周明确移除输入文本中的大小写元音。 | 2 条由失败转为通过 |
+| `aa7b76c` | 按 [Harvard Cookie Jar](https://cs50.harvard.edu/python/psets/8/jar/)，在 PS8 和第 8 周以 `pytest test_jar.py` 核对只读属性 `capacity`、`size` 及存取边界。 | 2 条由失败转为通过 |
+| `f1780a5` | 按 [Harvard CS50 Shirtificate](https://cs50.harvard.edu/python/psets/8/shirtificate/)，生成并打开 `shirtificate.pdf` 核对排版，标明继承 `FPDF` 可选。 | 2 条由失败转为通过 |
+| `13e0e18` | 按 [Stanford Fall 2026 归档](https://web.stanford.edu/class/archive/cs/cs106l/cs106l.1272/)，提交限选课者，第 6 周用本地 A1 自动评分验收，第 8 周核对 SFML 测试窗口及起始项目的运行结果。 | 2 条由失败转为通过 |
+| `c354dd9` | 对照 [Stanford 政策](https://web.stanford.edu/class/archive/cs/cs106l/cs106l.1272/policies/) 与归档课表，分别记录政策规定第 2 周起 14 项和课表第 2–8 周列出的 13 个活动链接。单独记录第 1 周链接，去掉计分归属推断。自学核对当周活动运行结果。 | 2 条由失败转为通过 |
+| `0796c15` | 按 [MIT OCW Fall 2022 Problem Sets](https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/problem-sets/) 的 PS2 PDF 和起始文件，第 5 周开始 Hangman，第 6 周用交互样例和 `test_ps2_student.py` 验收。列表与元组拓展标为自拟。 | 2 条由失败转为通过 |
+| `04491cb` | 按同一 OCW 发布的 PS3、PS4 PDF 和起始文件，第 7 周核对 Document Distance 的字典和辅助函数及 PS4 Part A 的递归树，第 8 周完成 PS4 Parts B 和 C。测试入口分别为 `test_ps3_student.py`、`test_ps4a_student.py` 和 `test_ps4bc_student.py`。 | 2 条由失败转为通过 |
+
+16 条定向回归在评审起点均因正文断言失败，修正后 16/16 通过。串行通过 `npm run data:generate`、`npm run test:seo`（404/404，含 C02 与历轮用例）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445）和 `npx --no-install tsc --noEmit`。回归核验本站说明，作业要求通过上游题面与起始文件核对。
+
+重生成后，296 条课程修订记录仅六份目标正文发生变化，哈希和日期均与正文及 Git 提交一致。148 条搜索记录与路由文件和评审起点逐字节一致。34 个静态课程页通过 H1、canonical、en/zh/x-default 互链、SEO 描述与结构化数据检查，六个目标页均展示修正后的说明，CS61A → CS61B 双语链接有效。MIT 6.092 的 WebPage 标题仍有已登记的百分号编码空格，解码后一致。构建仍有既存的 Next.js middleware 弃用警告。
+
+复审范围为相对 `f1f8cb2` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据及相关回归。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
