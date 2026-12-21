@@ -337,6 +337,28 @@ test('Chinese CS229M uses the multi-armed bandit term in the syllabus and Week 7
   assert.deepEqual([topic, week], ['- 多臂老虎机/在线学习（时间允许时）。', '### 第 7 周：多臂老虎机与在线学习'])
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS229M distinguishes the official coursework from self-study (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-machine-learning/CS229M')
+    const sections = course.content.split(/(?=^#{2,3} )/m)
+    const assignments = sections.find(section => /^## (?:Assignments and Practice Work|作业与练习)/.test(section)) ?? ''
+    const week = sections.find(section => /^### (?:Week 8:|第 8 周：)/.test(section)) ?? ''
+    const isZh = locale === 'zh'
+    assert.match(assignments, isZh ? /作业占总评 50%[^\n]*论文评阅或项目占 50%/ : /Homework counts for 50%[^\n]*paper review or project counts for 50%/)
+    for (const section of [assignments, week]) {
+      assert.match(section, isZh ? /两篇同主题论文[^\n]*最多 8 页/ : /two papers on the same topic[^\n]*at most 8 pages/)
+      assert.match(section, isZh ? /一篇论文[^\n]*同主题小项目[^\n]*一份 8 页报告/ : /one paper[^\n]*mini-project on the same topic[^\n]*single 8-page report/)
+    }
+    assert.match(assignments, isZh
+      ? /完成判据[^\n]*主要结果[^\n]*例子[^\n]*意义[^\n]*后续方向/
+      : /Completion check[^\n]*main results[^\n]*examples[^\n]*significance[^\n]*future work/)
+    assert.match(assignments, isZh ? /易错点[^\n]*只复述/ : /Pitfalls[^\n]*only summarizing/)
+    assert.match(assignments, isZh ? /选课学生[^\n]*Ed[^\n]*Gradescope/ : /enrolled students[^\n]*Ed[^\n]*Gradescope/)
+    assert.match(course.content, /https:\/\/docs\.google\.com\/document\/d\/1fQZOsMzsIjdFOmq34Yv2w1Feq0HkNJP3JKx7f4vQgHE\/export\?format=txt/)
+    assert.match(course.content, isZh ? /### 自拟理论项目（非官方作业）/ : /### Suggested Self-Study Theory Project \(Not an Official Assignment\)/)
+  })
+}
+
 test('Chinese Data 100 Project B warns against LLM use outside explicitly permitted sections', async () => {
   const { course } = await loadCourse('zh', 'data-science/Data100')
   const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project B：/.test(section)) ?? ''

@@ -18,7 +18,7 @@
 | `machine-learning/CS229` | 重写 | 重写 | 对齐 Summer 2026 / Spring 2026 官网信息；保留公开主讲义与 2022 春季视频；标注 Stanford 权限与作业不公开；更新双语指南 |
 | `machine-learning/ML` | 重写 | 重写 | 按 2026-12-21 的 Coursera 三门专项课程重写；保留自动更新块、H1 与站内 CS229/CS189 链接 |
 | `advanced-machine-learning/CMU10-708` | 重写 | 重写 | 依据公开 Spring 2019 站点、讲次、作业、项目与评分政策；标注 Panopto/Piazza/Gradescope 权限 |
-| `advanced-machine-learning/CS229M` | 重写 | 重写 | 依据公开 Autumn 2021–22 页面、GitHub 笔记与 YouTube；标注 Google 文档登录限制 |
+| `advanced-machine-learning/CS229M` | 重写 | 重写 | 依据公开 Autumn 2021–22 页面、教学安排、GitHub 笔记与 YouTube。注明正式作业与提交权限 |
 | `advanced-machine-learning/STA4273` | 重写 | 重写 | 依据 Winter 2021 公开日程与 12 周主题；保留官方考核比例、日期与 Quercus 限制 |
 | `advanced-machine-learning/STAT8201` | 重写 | 重写 | 原 URL 核对返回 HTTP 403，改用 Internet Archive 的 Spring 2019 快照并明确标注；补齐讨论班与项目说明 |
 | `advanced-machine-learning/roadmap` | 重写 | 重写 | 保留 Yao Fu 署名、原体裁与阅读次序；清除“我”的第一人称示例；增加核对日期与指南条目 |
@@ -39,7 +39,7 @@
 | `machine-learning/CS229` | `https://cs229.stanford.edu/`（Summer 2026，Jehangir Amjad 与 Anand Avati；Spring 2026 归档为 Tengyu Ma 与 Chris Ré）；`main_notes.pdf`（2026-08-23）；Spring 2022 YouTube 播放列表 | 公开主页、主讲义 PDF、YouTube 可访问；Ed、Canvas、Google Docs/Sheets 与当前作业仅 Stanford 成员；作业/自动评测不公开 | 事实字段将编程语言由 `None` 改为 `Python (NumPy)`，并在测试中同步说明；取消旧主观推荐语 |
 | `machine-learning/ML` | `https://www.coursera.org/specializations/machine-learning-introduction`；页面列 3 门课（33/34/28 小时）、Beginner、约 2 个月每周 10 小时 | 专项页公开；视频、实验室、测验与证书在 Coursera 账号内；付费证书可选 | 保留 2026-02-21 自动更新块与网站入口；区分三门课程与原单门课 |
 | `advanced-machine-learning/CMU10-708` | `https://sailinglab.github.io/pgm-spring-2019/` 及 lectures/homework/project/logistics 子页；YouTube 播放列表 | 公开站点、笔记、PDF、YouTube 可访问；Panopto、Piazza、Gradescope 需 CMU/选课账号 | 以公开 Spring 2019 版本为准确认课程主题、评分（无考试）与 4 项项目交付物；保留历史日期限定 |
-| `advanced-machine-learning/CS229M` | `https://web.stanford.edu/class/stats214/`（Autumn 2021–22）；GitHub `tengyuma/cs229m_notes` 与 master.pdf；Fall 2021 YouTube 播放列表 | 主页、笔记、GitHub、YouTube 公开；行政 Google Doc 可能需登录；未公开作业集与评分表 | 以公开页面主题与笔记为实体；明确理论课自拟证明/推导/阅读报告产出 |
+| `advanced-machine-learning/CS229M` | `https://web.stanford.edu/class/stats214/`（Autumn 2021–22）、[Fall 2021 教学安排](https://docs.google.com/document/d/1fQZOsMzsIjdFOmq34Yv2w1Feq0HkNJP3JKx7f4vQgHE/export?format=txt)、公开笔记与视频 | 教学安排可匿名读取，含评阅要求和评分比例。正式作业在 Ed 发布，在 Gradescope 提交，均需选课权限 | 按教学安排补齐考核说明，保留自拟理论练习 |
 | `advanced-machine-learning/STA4273` | `https://www.cs.toronto.edu/~cmaddis/courses/sta4273_w21/` 及 syllabus/presentation/proposal/project PDF | 页面、slides、reading、handout 与部分 Colab 公开；Zoom 同步课堂、录像、Quercus 仅选课学生 | 按 12 周官方主题与 25%/15%/60% 考核重写；保留 2021 年历史截止日期 |
 | `advanced-machine-learning/STAT8201` | 原站 `http://stat.columbia.edu/~cunningham/teaching/GR8201/` 核对返回 HTTP 403；使用 `https://web.archive.org/web/20250116194940/http://stat.columbia.edu/~cunningham/teaching/GR8201/`（Spring 2019，John P. Cunningham） | Wayback 快照公开；Piazza、Columbia Habanero/GitHub 项目材料需登录；原站当前状态明确标注 | 不虚构当前学期；按快照列主题、阅读与项目自由度；明确历史版本与权限 |
 | `advanced-machine-learning/roadmap` | 作者 [Yao Fu](https://franxyao.github.io/) 路线图；cs-self-learning 归属；所列 PRML/AoS/MLAPP/W&J 等书目 | 无受限入口 | 保留原体裁、作者署名与阅读次序（AoS 6 → PRML 10–11 → AoS 24 → PRML 13 → PRML 8 → CMU 10-708）；清除第一人称示例 |
@@ -52,7 +52,7 @@
 
 - **去除亲历口吻与翻译腔：** 删除 ML 页“说起吴恩达…白嫖…”“当时重装系统误删了文件，我的代码实现…”；CS229 页改为公开事实与限制说明；Roadmap 中文示例改为第三人称；CS189 中文删除“这门课我没有系统上过…”。中英文各自组织，不逐句对译，也不批量复制同一段计划。
 - **每周计划与可检查产出：** 11 门课程均包含 7–12 周计划（CS189 12 周、CS229 10 周、ML 8 周、CMU10-708 10 周、CS229M 8 周、STA4273 12 周、STAT8201 8 周、CS188 8 周、CS50 7 周、Zero to Hero 8 周、Data100 12 周），每周固定包含主题、练习和可检查产出；路线图保留原体裁，不强行套用课程周计划。
-- **项目边界：** CS188（Pac-Man 0–5）、CS50（Project 0–6）、Data100（Project A1/A2/B）、CMU10-708 与 STA4273 的官方项目均标注为官方材料并拆解步骤/阶段成果/检查/易错点；CS229、CS189、ML、CS229M、STAT8201、Zero to Hero 中无公开官方项目或官方项目受限的部分，明确标记为自拟练习/自学改编，不冒充官方作业。
+- **项目边界** CS188（Pac-Man 0–5）、CS50（Project 0–6）、Data100（Project A1/A2/B）、CMU10-708 与 STA4273 的官方项目均标注为官方材料并拆解步骤、阶段成果、完成判据和易错点。CS229M 单列官方考核的两种报告形式，自拟理论项目独立标注。CS229、CS189、ML、STAT8201 和 Zero to Hero 中无公开官方项目或官方项目受限的部分，明确标记为自拟练习或自学改编。
 - **保留与修正事实字段：** CS229 编程语言修正为 `Python (NumPy)`，先修要求补齐官方 CS106A/B、CS109/MATH151、MATH51/CS205L 口径；CS189 中文先修同步为 MATH 53/54、COMPSCI 70；Zero to Hero 时长核对为约 14.5 小时、先修改为官方 Python 与入门数学；CS50 维持无教材不可用标记；CS188 核对项目 0 可选、项目 1–5 必做；ML 事实字段改为基础编程与高中代数先修。
 - **保留署名与链接：** CS229、CS50 的 @PKUFlyingPig 链接与说明保留；Roadmap 保留 Yao Fu 主页链接；ML 保留站内 CS229、CS189 链接；所有原路径、H1、canonical 与语言互链保持不变。
 - **CS189 专项：** 英文正文与 `course-guides.ts` 中英文-only 指南未动（`git diff` 仅显示中文页变化，英文 revision hash 与 2026-12-17 日期保持原值）；中文页不含字面串 `CS189 Berkeley`，H1 仍为 `CS189: Introduction to Machine Learning`；中文摘要回退为完整 117 字首段，SEO 标题仍为 `CS189 中文课程资料：先修要求、教材与视频`，描述与 `course.summary` 相同（117 字符，以 `。` 结尾）；中文指南仍为 `undefined`，站点地图中文 lastmod 等于中文 revision 时间 `2026-12-20T22:59:06.000Z`，未被英文指南日期带动。
