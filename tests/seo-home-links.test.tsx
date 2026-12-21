@@ -917,3 +917,30 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week8.textContent ?? '', /Problem Set 4 Parts B and C|Problem Set 4 的 Part B 和 Part C/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R9 CS110L maps exercises and outputs to the Stanford handouts (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'CS110L'] }) }))
+    const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+    const chinese = locale === 'zh'
+    const assignmentBase = 'https://reberhardt.com/cs110l/spring-2021/assignments'
+    assert.match(week(1).textContent ?? '', /C\/C\+\+.*clang-tidy.*Valgrind/)
+    assert.match(week(1).lastElementChild?.textContent ?? '', chinese ? /PDF.*选课者.*Gradescope/ : /PDF.*enrolled students.*Gradescope/i)
+    assert.doesNotMatch(week(1).textContent ?? '', /Cargo|Hello World/i)
+    assert.match(week(2).textContent ?? '', /Hello World.*Shopping List.*Guess the Word/)
+    assert.match(week(2).lastElementChild?.textContent ?? '', /cargo run.*part-3-ownership\.txt/)
+    assert.match(week(7).textContent ?? '', chinese ? /Farm.*多线程/ : /Farm.*worker threads/)
+    assert.match(week(7).lastElementChild?.textContent ?? '', /cargo build && cargo test/)
+    assert.match(week(8).textContent ?? '', /test_passive_health_checks/)
+    assert.doesNotMatch(week(8).textContent ?? '', /multiprocessing|多进程/)
+    for (const n of [1, 2, 7]) {
+      assert.ok(week(n).querySelector('a[href="' + assignmentBase + '/week-' + n + '-exercises/"]'))
+    }
+    for (const n of [2, 7]) {
+      assert.match(week(n).lastElementChild?.textContent ?? '', chinese ? /选课者.*git push.*提交/ : /enrolled students submit.*git push/i)
+      assert.match(week(n).textContent ?? '', chinese
+        ? new RegExp('选课者.*cs110l/week' + n + '-(?:YOUR)?SUNETID.*邀请')
+        : new RegExp('enrolled students.*invitation.*cs110l/week' + n + '-(?:YOUR)?SUNETID', 'i'))
+    }
+  })
+}
