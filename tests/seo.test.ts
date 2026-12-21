@@ -975,6 +975,23 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers L4 covers both IR checks (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab4 = html.split('\n').find(line => line.startsWith('<li><strong>L4')) || ''
+    const week5 = html.split(/<h4[^>]*>(?:Week 5:|第 5 周：)/)[1]?.split('</ul>')[0] || ''
+    assert.match(lab4, /Part 1.*mainEntry.*ModuleID.*source_filename/)
+    assert.match(lab4, locale === 'zh'
+      ? /Part 1.*匹配样例.*第三行空行.*Part 2.*局部与全局变量.*<code>const int<\/code>.*声明.*使用.*赋值/
+      : /Part 1.*[Mm]atch the sample.*blank third line.*Part 2.*local and global variables.*<code>const int<\/code>.*declarations.*uses.*assignments/)
+    assert.match(lab4, /<code>return a \+ g_var<\/code>/)
+    assert.match(week5, locale === 'zh' ? /局部与全局变量.*常量/ : /local and global variables.*constants/)
+    assert.match(week5, locale === 'zh'
+      ? /Part 1.*格式匹配样例.*Part 2.*return a \+ g_var.*返回 3/
+      : /Part 1.*format matches the sample.*Part 2.*including 3 for the.*return a \+ g_var/)
+  })
+
   test(`NJU Compilers L8 checks one-dimensional array parameters in LLVM IR (${locale})`, async () => {
     const coursePath = 'compilers/NJU-Compilers'
     const { course } = await loadCourse(locale, coursePath)

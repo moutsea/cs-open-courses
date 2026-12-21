@@ -114,3 +114,7 @@
 ## 第十轮复审事实核对
 
 - 北大 SysY 教程的 [Lv6.2](https://github.com/pku-minic/online-doc/blob/master/docs/lv6-if/short-circuit.md#L43)要求实现短路求值，并说明只有包含函数调用的表达式才可能产生副作用。[Lv8.1](https://github.com/pku-minic/online-doc/blob/master/docs/lv8-func-n-global/func-def-n-call.md)引入函数调用语法。双语项目清单和第 7 周检查嵌套条件及 IR 分支能否跳过右操作数，函数调用的副作用用例放在 Lv8 和第 9 周。
+
+## 第十一轮复审事实核对
+
+- [南大 2024 L4 IR 手册](http://docs.compilers.cpl.icu/2024/lab4-ir/lab4-ir.md)第 148 行规定 Part 1 的输出格式，包括第三行空行和 `mainEntry`。第 150–176 行列出 Part 2 对局部与全局变量和 `const int` 的要求，并给出 `return a + g_var` 样例。双语清单和第 5 周分别验收格式和执行结果，第 6 周继续练习 L5 函数与控制流。

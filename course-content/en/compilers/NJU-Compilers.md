@@ -16,7 +16,7 @@ NJU Compilers uses ANTLR 4, Java and LLVM 13 to build a SysY-to-RISC-V compiler 
 
 The course starts with ANTLR 4 and gradually fills in the theory behind lexing, parsing, attributes and code generation. The 2024 lecture sequence covers ANTLR lexer generation, regular expressions and automata, handwritten lexers, ANTLR parsing, context-free grammars, LL(1), ANTLR's ALL(*) and precedence-climbing ideas, symbol tables, attribute grammars, LLVM IR, IR generation for expressions and control flow (including backpatching), RISC-V assembly, LR(0), SLR/LR(1)/LALR(1), instruction selection and register allocation. The theoretical reading follows the Dragon Book, with supplementary books on ANTLR 4 and compilers.
 
-Assessment in the 2024 edition divides into written homework (about ten voluntary problem sets worth 0 points), labs (60%, eight to ten experiments) and a two-hour open-book final exam (40%). The public lab index lists L0 environment setup, L1 lexer, L2 parser with error recovery, highlighting and formatting, L3 type checking, L4 LLVM IR for `main` and expressions, L5 functions and control flow, L6 RISC-V code generation with register allocation, plus optional L7 static checker and L8 arrays. Lab reports may account for part of an experiment's score; late submissions within 72 hours receive 70% credit.
+Assessment in the 2024 edition divides into written homework (about ten voluntary problem sets worth 0 points), labs (60%, eight to ten experiments) and a two-hour open-book final exam (40%). The public lab index lists L0 environment setup, L1 lexer, L2 parser with error recovery, highlighting and formatting, L3 type checking, L4 LLVM IR for `main`, expressions and variables, L5 functions and control flow, L6 RISC-V code generation with register allocation, plus optional L7 static checker and L8 arrays. Lab reports may account for part of an experiment's score; late submissions within 72 hours receive 70% credit.
 
 The lab toolkit is specific: JDK 11, ANTLR Parser Generator 4.9.1, LLVM 13.0.1 through JavaCPP 1.5.7, GNU Make, a modified RARS simulator that counts executed loads and stores, and the `oj.compilers.cpl.icu` online judge. The documented evaluation environment is Ubuntu 20.04. Slides, demo repositories, problem sets with reference answers, lab manuals and the 2024 Bilibili recordings are public. OJ accounts are issued to enrolled students, and external learners must follow the account-application instructions on the course lab page; written homework is submitted through the restricted Teaching Square platform. Discussion-platform access changes between terms, so the course site's current notice is the authoritative entry.
 
@@ -40,7 +40,7 @@ The labs build one SysY compiler in stages. Since each stage reuses the previous
 2. **L1 — Lexer:** implement a SysY lexer with ANTLR 4. Output: token lines or lexical errors on standard error, with hex/octal integers converted to decimal. Check: all token classes and error cases match the required format.
 3. **L2 — Parser and tooling:** write `SysYParser.g4` using `tokenVocab`, report all syntax errors, then implement syntax highlighting (ANSI colors and rainbow brackets) and code formatting on standard output. Check: error recovery reports every syntax error; valid programs produce the exact colored/formatted output.
 4. **L3 — Type checking:** check declarations, function signatures, scopes, arrays, expression types and return statements. Output: semantic error reports with type numbers or `No semantic errors in the program!` on standard error. Check: each error class has a test program and valid programs print `No semantic errors in the program!` on standard error without false positives.
-5. **L4 — LLVM IR for main and expressions:** add LLVM Java bindings and translate `main` and constant/arithmetic expressions to LLVM IR. Output: a `.ll` file accepted by LLVM tools. Check: compile with `clang`, run the result and compare return values.
+5. **L4 — LLVM IR for main, expressions and variables.** In Part 1, emit IR for `main` and literal arithmetic expressions. Match the sample IR format, including the blank third line and the `mainEntry` label. The values of `ModuleID` and `source_filename` may vary. In Part 2, add local and global variables and `const int` constants. Cover declarations, initialization and uses, plus assignments to variables. Run the generated `.ll` and check its return value on the official `return a + g_var` sample and on assignment cases.
 6. **L5 — Functions and control flow:** translate function definitions and calls, `if`/`if-else`, nested `while`, `break`, `continue` and short-circuit logical expressions. Output: LLVM IR. Check: run compiled programs for each construct, especially nested loops and short-circuit side effects.
 7. **L6 — RISC-V code generation and register allocation:** translate LLVM IR to RV32 assembly and implement register allocation (linear scan is suggested), then run under RARS. Output: assembly accepted by the judge and simulator. Check: functional tests pass and load/store counts stay within the judge's efficiency threshold.
 8. **L7 — Optional static checker:** extend analysis checks beyond the required type checker. Output: documented diagnostics and tests. Check: no regressions in L3–L6.
@@ -79,12 +79,12 @@ This ten-week plan follows the 2024 public lecture sequence and lab releases. It
 #### Week 5: LLVM IR fundamentals
 
 - **Topic:** LLVM modules, functions, basic blocks, SSA values and the Java LLVM API.
-- **Practice:** Configure the LLVM jars, emit IR for `main` with constant expressions, and run it with `clang`/`lli`.
-- **Checkable output:** L4 main/expression tests compile and execute with expected return values.
+- **Practice:** Configure the LLVM jars. Emit IR for `main` and literal expressions in Part 1, then add local and global variables, constants and variable assignments in Part 2.
+- **Checkable output:** The Part 1 IR format matches the sample. The Part 2 IR runs with `clang`/`lli` and produces the expected values, including 3 for the `return a + g_var` sample.
 
-#### Week 6: IR for expressions and control flow
+#### Week 6: IR for functions and control flow
 
-- **Topic:** IR generation for variables, functions, `if`, `while`, `break`/`continue` and short-circuit logic.
+- **Topic:** IR generation for functions, `if`, `while`, `break`/`continue` and short-circuit logic.
 - **Practice:** Build basic blocks and branch targets systematically; implement backpatching for nested control flow.
 - **Checkable output:** L5 programs compile and run correctly, with tests for nested loops and skipped side effects.
 
