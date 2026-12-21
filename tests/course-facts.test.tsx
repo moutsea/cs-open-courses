@@ -457,6 +457,22 @@ for (const locale of ['en', 'zh'] as const) {
       dom.window.close()
     })
 
+    await t.test('lecture slide and textbook resource links', () => {
+      const dom = new JSDOM(body)
+      const { document } = dom.window
+      const slideUrl = `${archive}/#${encodeURIComponent('教学课件')}`
+      const slides = document.querySelector(`a[href="${slideUrl}"]`)
+      assert.ok(slides?.closest('p'), 'Lecture slides should link directly to the 2023 archive section in the overview')
+      assert.match(slides.textContent || '', locale === 'zh' ? /教学课件/ : /lecture slides/i)
+      const textbook = slides.closest('p')?.querySelector('a[href="https://ustc-compiler-principles.github.io/textbook/"]')
+      assert.ok(textbook)
+      assert.match(textbook.nextSibling?.textContent || '', locale === 'zh'
+        ? /^提供教材代码、六个实验框架压缩包和编译器慕课链接。龙芯慕课课件需申请获取。/
+        : /^ links to the textbook code, six lab framework archives and a compiler construction MOOC\. Loongson MOOC slides are available on request\./)
+      assert.ok(document.querySelector('a[href="https://www.bilibili.com/video/BV1D7421N7c4"]'))
+      dom.window.close()
+    })
+
     await t.test('self-study guide and official schedule link', () => {
       const guide = renderToStaticMarkup(<CourseStudyGuide coursePath={coursePath} courses={[course]} locale={locale} />)
       const dom = new JSDOM(guide)

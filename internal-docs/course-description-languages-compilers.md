@@ -128,3 +128,8 @@
 
 - 2026-12-21 核对[李诚老师 2026 秋季课程主页](https://ustc-compiler-2026.github.io/homepage/)及 [Lab 4](https://ustc-compiler-2026.github.io/homepage/lab4/)。阶段一为支配分析与 Mem2Reg，阶段二要求在 `LoopDetection.cpp` 和 `LICM.cpp` 中完成循环检测与循环不变代码外提。2026 框架已提供 phi 指令的后端翻译。
 - 中英文正文和导读都将原实验步骤标为 [2023 归档](https://ustc-compiler-principles.github.io/2023)自学路线，保留教材实验框架下载。官网入口指向 2026 秋季班。双语回归覆盖实验阶段、归档清单、官网入口及 `Course.sameAs`。
+
+## 第十四轮复审事实核对
+
+- 2026-12-21 核对 [2023 归档的教学课件](https://ustc-compiler-principles.github.io/2023/#教学课件)与[教材资源页](https://ustc-compiler-principles.github.io/textbook/)。归档源码第 1318 行起列出逐讲课件。教材页源码第 470–487 行提供教材代码、六个实验框架与慕课入口，第 485 行说明龙芯慕课课件需申请。
+- 双语正文概览分别链接这两处，保留 B 站实验要点总览、校内录播和提交说明，以及 2026 官网和 Lab 4 两阶段说明。渲染回归核对课件直达链接、教材资源归属及龙芯课件的获取方式。
