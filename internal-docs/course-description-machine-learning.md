@@ -131,6 +131,24 @@ Generated SEO routes and 296 course revisions
 - 正文提交后运行 `npm run data:generate`，构建再生成后结果一致。296 个修订条目中只更新本轮涉及的 6 个正文条目的哈希和时间，`lastModified` 与各页最近一次正文提交匹配。148 条搜索索引和分类路由文件逐字节不变。
 - 复核原范围 24 个静态详情页的唯一 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理和站点地图 `lastmod`。在 6 个返工页面的构建 HTML 中核对本轮项目指引、指南姓名和课程术语。公开构建产物中未检出内部核验文档文件名。
 
+## 第三轮评审返工（2026-12-21）
+
+本轮从评审版本 `29895a3631cc69dea470e8d2b8fc1db49974a426` 开始，沿用 PR #11。三项问题都来自 Markdown 正文。`getCourseContent` 读取对应语言的源文件，`loadCourse` 组装详情页数据，再由 `markdownToHTML` 和 `MDXRenderer` 渲染。仅修正下列正文并补对应回归。
+
+| 条目 | 修正与核对依据 | 提交 | 修前失败 → 修后通过 |
+| --- | --- | --- | --- |
+| Data 100 A1 | 明确保存 notebook 后导出 ZIP 并提交 Pensive Coding 作业，核对自动提交的书面答案 PDF。两张手绘图 `q1bii`、`q1cii` 合成 PDF 后另交 Project A1 Plot Sketch。核对 [A1 notebook](https://github.com/DS-100/fa26-student/blob/b3cf1636a64b7a563e10f1509923cce9a27c32ab/proj/projA1/projA1.ipynb) 的对应题目和 Submission。 | `bb00084` | 2 → 2 |
+| Data 100 A2 | 将 `q5f` 生成的 CSV 另交 Project A2 Test Set Predictions。自学保留公开测试和有标签数据的交叉验证，正式测试集 RMSE 在 Pensive 查看。核对 [A2 notebook](https://github.com/DS-100/fa26-student/blob/b3cf1636a64b7a563e10f1509923cce9a27c32ab/proj/projA2/projA2.ipynb) 的 Question 5 和 Submission。 | `12f9ec7` | 2 → 2 |
+| Data 100 B 的交付物 | 项目清单与第 12 周均列出 notebook 和 `q8b` CSV，并说明 CSV 另交 Project B Test Set Predictions。区分本地交叉验证与 Pensive 的正式测试集准确率。核对 [B notebook](https://github.com/DS-100/fa26-student/blob/b3cf1636a64b7a563e10f1509923cce9a27c32ab/proj/projB/projB.ipynb) 的 Question 8 和 Submission。 | `e44a5c7` | 2 → 2 |
+| Data 100 B 的模型限制 | 双语步骤明确只允许训练逻辑回归模型。核对同一份 B notebook 的 Question 7。 | `dcd9790` | 2 → 2 |
+| CS229 第 1、6 周 | 查阅 [Stanford 主讲义](https://cs229.stanford.edu/main_notes.pdf) 2026-08-23 版第 1、8 章（纸面第 9–20、115–136 页），未找到周计划所指的题集。删除对应习题交付，保留参数容差、学习曲线、欠拟合到过拟合的曲线与证明提纲。 | `0b5c9e2` | 2 → 2 |
+| STAT8201 课程范围 | 对照 [Spring 2019 快照](https://web.archive.org/web/20250116194940/http://stat.columbia.edu/~cunningham/teaching/GR8201/) 的 Course Description 和阅读安排，重写双语首段。用 VAE、GAN、结构化隐变量与 Wasserstein GAN 阅读讨论隐变量的不确定性和对抗训练问题。保留归档来源、学期和课程形式。 | `eda04e5` | 2 → 2 |
+
+- 12 个新增回归在返工前的正文上全部失败，修正后分项通过。测试经 `loadCourse` 检查双语项目段落和周计划，也核对讨论班的归档链接。验证使用公开 notebook，未向 Pensive 提交或获取受限测试集分数。
+- 串行全量检查通过。`npm run test:seo` 214/214，`npm run test:ui` 30/30，`./node_modules/.bin/tsc --noEmit` 和 `npm run lint` 均退出 0。运行 `NEXT_TELEMETRY_DISABLED=1 npm run build` 成功生成 445/445 页，保留既有的 Next.js `middleware` 弃用提示。
+- 正文提交后运行 `npm run data:generate`。构建再次生成，结果一致。296 条修订中仅六个双语正文条目的哈希与时间更新，均与正文和提交记录匹配。148 条搜索索引与分类路由文件逐字节未变。
+- 复核原验收范围内全部 24 个详情页的构建 HTML，核对 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理及站点地图 `lastmod`。六个返工页面均渲染了更新后的指引，前两轮修正仍可见。公开产物未检出内部核验记录。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
