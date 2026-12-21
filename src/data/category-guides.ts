@@ -156,14 +156,14 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   'deep-learning': {
     zh: [
       { q: '深度学习入门学哪门课？', a: '想快速建立基础可以先学 MIT 6.S191，想边做项目边学可以选 fast.ai；已经有机器学习基础，再看 Stanford CS230 或台大李宏毅机器学习。想做视觉可以接 UMich 的 EECS 498-007。' },
-      { q: 'CS231n 需要什么基础？', a: '先修写的是机器学习基础，编程语言 Python，预计 80 小时、难度四星。作业要手写卷积与反向传播，最好先熟悉 NumPy 和 PyTorch。' },
-      { q: '强化学习课程需要什么先修？', a: 'CS285 明确要求先修 CS188 与 CS189，还需要了解马尔可夫决策过程。课程公式较多，机器学习基础不牢会很难跟上进度。' },
+      { q: 'CS231n 需要什么基础？', a: '先修要求包括熟练使用 Python，以及大学微积分、线性代数、基础概率与统计。预计 80 小时、难度四星。作业要手写卷积与反向传播，最好先熟悉 NumPy 和 PyTorch。' },
+      { q: '强化学习课程需要什么先修？', a: 'CS285 要求 CS189 或同等基础，并假定学习者熟悉强化学习、数值优化与机器学习。建议用 CS188 的资料复习马尔可夫决策过程。课程公式较多，机器学习基础不牢会很难跟上进度。' },
       { q: 'NLP 和图神经网络该学哪门？', a: '自然语言处理看 Stanford 的 CS224n，图数据看 CS224w，CS224n 要求熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助。两门课程各约 80 小时。' }
     ],
     en: [
       { q: 'Which deep learning course should I start with?', a: 'Stanford CS230 or Hung-yi Lee’s course, both about 80 hours in Python and assuming basic machine learning. For vision specifically, UMich EECS 498-007 is a solid alternative.' },
-      { q: 'What does CS231n require?', a: 'Basic machine learning and Python, with about 80 hours and a four-star rating. Assignments have you write convolutions and backpropagation by hand, so learn NumPy and PyTorch first.' },
-      { q: 'What are the prerequisites for deep reinforcement learning?', a: 'CS285 explicitly requires CS188 and CS189, plus familiarity with Markov decision processes. The lectures are formula-heavy, so weak machine learning foundations will slow you down quickly.' },
+      { q: 'What does CS231n require?', a: 'CS231n requires Python proficiency, college calculus, linear algebra, and basic probability and statistics. It takes about 80 hours and has a four-star rating. Assignments have you write convolutions and backpropagation by hand, so learn NumPy and PyTorch first.' },
+      { q: 'What are the prerequisites for deep reinforcement learning?', a: 'CS285 requires CS189 or equivalent and assumes familiarity with reinforcement learning, numerical optimization, and machine learning. CS188 material is recommended for reviewing Markov decision processes. The lectures are formula-heavy, so weak machine learning foundations will slow you down quickly.' },
       { q: 'Should I take CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. CS224n requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Both courses take about 80 hours.' }
     ]
   },
