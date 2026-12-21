@@ -165,6 +165,23 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据及全部相关回归，包含前两轮修复及合入主线时保留的 C02 测试。
 
+## 第四轮评审返工与复验（2026-12-21）
+
+本轮以评审提交 `28e8cdb` 为参照，主线 `c795bff` 已在分支历史中。Stanford 和 AUT1400 的错误来自双语 Markdown，随课程正文进入静态页。CS50x 的错误来自 `src/data/course-guides.ts` 的双语先修说明，由课程页指南组件输出。修正均落在源内容。
+
+| 提交 | 双语修正与官方依据 | 针对性回归 |
+| --- | --- | --- |
+| `0fc1f1c` | 按 Stanford CS106B 2026 秋季 Assignment 5 的三阶段和 Submit 清单，补齐 Simple Class Warmup、StringInstrument、ToneMatrix。列明 StringInstrument 和 ToneMatrix 各交 `.cpp` 与 `.h`，还须提交 `short_answer.txt`。同步第 5 周验收。 | 2 条由失败转为通过 |
+| `68072de` | 按 AP1400-2-HW3 的 README 与 `src/main.cpp`，移除额外的最值和前驱要求。把 `true` 改为 `false` 后重新编译，核对 GoogleTest 实际执行并输出 `<<<SUCCESS>>>`。 | 2 条由失败转为通过 |
+| `0064a73` | 按 AP1400-2-HW5 的 README 与 `src/unit_test.cpp`，将配料基类更正为 `Ingredient`，必做饮品为 `Cappuccino` 和 `Mocha`。 | 2 条由失败转为通过 |
+| `f87ce7d` | 按 Harvard CS50x 2026 Academic Honesty 和 Final Project，明确允许使用课程自有工具（含 CS50 Duck）。外部 AI 仅限最终项目，核心工作须自行完成，使用时须在代码注释中注明来源。 | 2 条由失败转为通过 |
+
+重生成 148 条搜索记录和 296 条正文修订记录。仅 CS106B/X 与 AUT1400 的四份双语正文修订记录更新，哈希及时间与文件内容和最新 Git 正文提交一致。搜索索引与路由数据均与评审基线逐字节一致。
+
+先核对负载、进程和可用内存，再串行运行 `npm run data:generate`、`npm run test:seo`（300/300，含全站课程正文内链和本轮八条回归）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 静态页）和 `npx --no-install tsc --noEmit`，均通过。另核对了 34 个课程静态页的 H1、canonical、en/zh/x-default 互链、SEO 描述和结构化数据、两条 CS61A → CS61B 双语内链，以及两个实际构建的 CS50x 指南。MIT 6.092 的 WebPage 标题保留此前登记的 `%20`，解码后与 SEO 标题一致。
+
+复审覆盖整张 C03 原子卡的 17 对课程页、3 个既有指南、派生数据及全部相关回归，包含历轮修复和保留的 C02 测试。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
