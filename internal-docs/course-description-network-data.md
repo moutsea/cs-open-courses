@@ -220,6 +220,19 @@ Generated SEO routes and 296 course revisions
 - 本地生产预览复核整卡 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、两版 MIT 自学指南和 90 条正文段落断言。课程页元数据、语言互链、JSON-LD 与八周计划通过检查。`/api/docs` 返回 404。28 个课程和分类页在 375px 下无文档级横向溢出。
 - `npm run data:generate` 与构建内重新生成的三个派生文件字节一致。296 条课程版本记录中仅更新本轮六份正文对应的哈希和提交时间，148 条搜索索引与目录路由无差异。相对整卡基线 `f1f8cb2` 仍为 28 个文件。
 
+## 第八轮评审返工
+
+2026-12-22 核对。PR #15 修前版本为 `f962a40`。修改限定在 Top-Down 双语第 2、3 周的练习与产出。课程页继续通过 `loadCourse` 读入 Markdown，再由 `markdownToHTML` 渲染。
+
+| 修正及提交 | 官方依据及样本复现 | 双语回归 |
+| --- | --- | --- |
+| DNS · `4afcb3e` | 按 [Wireshark DNS v9.0 第 1 页](https://www-net.cs.umass.edu/wireshark-labs/Wireshark_DNS_v9.pdf)，抓包只标注客户端与本地解析器的 DNS 问答，另附缓存未命中时的上游解析示意图。对 [9e 配套抓包压缩包](https://www-net.cs.umass.edu/wireshark-labs/wireshark-traces-9e.zip) 内六份 `dns-wireshark-trace*` 用 `tcpdump -nn -r "$trace" 'src port 53'` 核对，每份只有一个 DNS 响应源地址。 | 修前 2 项失败，修后 2 项通过 |
+| TCP · `88217c8` | 按 [Wireshark TCP v9.0 第 9 题](https://www-net.cs.umass.edu/wireshark-labs/Wireshark_TCP_v9.pdf)，保留握手、窗口更新与时间线，判断是否观察到重传并以同一方向的序号区间为依据。用 `tcpdump -nntS -r "$trace" tcp` 读取 `tcp-wireshark-trace1-1.pcapng` 和 `tcp-wireshark-trace1-2.pcapng`，分别得到 180 和 164 个 TCP 包。按承载 HTTP POST 的连接筛选客户端发出的报文，两份样本各有 107 个占用序号的段（包含 SYN 和 FIN），区间重叠均为 0。 | 修前 2 项失败，修后 2 项通过 |
+
+- 串行通过 `npm run test:seo`（443/443）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。
+- 本地生产预览复核整卡 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、两版 MIT 自学指南和 94 条正文段落断言。课程页元数据、语言互链、JSON-LD 与八周计划通过检查，`/api/docs` 返回 404。28 个课程和分类页在 375px 下无文档级横向溢出。
+- 独立运行 `npm run data:generate` 与构建内重新生成的三个派生文件字节一致。296 条课程版本记录仅更新 Top-Down 双语正文的哈希和提交时间。148 条搜索索引和目录路由无差异。整卡基线仍为 `f1f8cb2`，完整复审范围仍为 28 个文件。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
