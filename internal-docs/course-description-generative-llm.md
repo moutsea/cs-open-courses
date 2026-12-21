@@ -1,0 +1,120 @@
+# 生成模型与大语言模型课程简介重写
+
+2026-12-21 实施。Kandev 卡 `f6c0ce17-5c7b-4174-87f2-abcd94c08ce3`（C11）。登记基线及本地 `origin/main`、起点 `HEAD` 均为 `e60fed00a93adde377ed6108c0d8c77eb2db4610`。任务说明 2026-12-21 04:29 已解除对 C10「重写计算机图形学双语课程简介」的依赖，本卡按原子卡规则独立开发、验证与交付，未等待上游，也未修改其他卡片范围；单卡单 PR，目标 `main`，合并与部署由「部署与验收」处理。
+
+本次实现提交：
+
+- 正文、指南与测试：`5de4f962a42b83886d88f5ac6823d9f86a5476c0`
+- 派生数据：`9976e4c8013182a32a54b9c6ad9f20335c746cf8`
+- 测试修正：`a9f2afade53c8326877fa744da5f400c1825a174`（路线图无课程摘要时，目录断言允许 `summary` 为空）
+- 分支：`feature/f6c0ce17-5c7b-4174-8-yu1`。最终 head 见 PR 记录（本文件的结果补记提交在其后）。
+
+## 交付范围
+
+仅修改 `course-content/{en,zh}/` 下 `deep-generative-models`、`large-language-models`（递归）的 20 对页面、`src/data/course-guides.ts` 中新增的 `deep-generative-models/roadmap` 双语指南、`tests/seo.test.ts`、`src/data/generated/` 派生数据和本说明。共 40 个 Markdown 文件重写；未改其他目录课程、共享 FAQ、页面模板、解析器、标题策略、更新流程或 `course-videos.json`。
+
+| 路径 | 英文正文 | 中文正文 | 本次处理与保留要点 |
+| --- | --- | --- | --- |
+| `deep-generative-models/CMU10423` | 重写 | 重写 | 对齐 Fall 2026（mlcourse.org/10423，Aran Nayebi、Matt Gormley）：Slot A 纯人工 / Slot B AI 辅助、5 次作业与 HW623、评分构成、三人项目和 11 月 5 日提案；保留原 Spring 2026 归档链接 |
+| `deep-generative-models/CMU15-779` | 重写 | 重写 | 直接 CMU 主机超时，改用 Internet Archive 2026-10-21 快照（子页；首页重定向至 2026-09-06），核对 Fall 2025 课表、阅读论文、50% 项目与 30% 阅读作业；保留 AUTO-GENERATED 来源注释与自动更新来源行 |
+| `deep-generative-models/CS294-158` | 重写 | 重写 | 对齐 Spring 2024 归档：Pieter Abbeel 等、4 次作业、4 月 11 日期中、项目提案/里程碑/报告/视频与 60/10/30 评分；保留全部原链接并补项目页与作业仓库 |
+| `deep-generative-models/MIT6.S184` | 重写 | 重写 | 对齐 2026 版（IAP 2026，页面跳转 `/2026/`）：五讲、三个实验、arXiv:2506.02070（2026 版）、Gradescope via Canvas 权限；保留原裸网站 URL 与学时 `20` |
+| `deep-generative-models/MIT6.S978` | 重写 | 重写 | 对齐 Fall 2024 归档：Kaiming He、双周习题、研讨报告与 40% 期末项目（提案/展示/博客）；保留原链接 |
+| `deep-generative-models/large-language-models/CMU11-667` | 重写 | 重写 | 以 Fall 2025 为最近完整 11-667（2025.cmu-llms.org，Jaromir Savelka、Yubin Kim）；说明主站现展示 Spring 2026 11-766（Fernando Diaz、Daphne Ippolito）并将 11-667 列入往期；保留 100+ hours 元数据与作业 URL |
+| `deep-generative-models/large-language-models/CMU11-711` | 重写 | 重写 | 以 Fall 2025（cmu-l3.github.io/anlp-fall2025，Sean Welleck）为主，保留 Fall 2024（Graham Neubig）原网站/作业链接及 100 hours；补齐 A1 Build Your Own LLaMa、A2 系统、A3 文献综述/基线复现、A4 项目与海报；原 2024 日程/作业页为空占位已注明 |
+| `deep-generative-models/large-language-models/CMU11-868` | 重写 | 重写 | 对齐 Fall 2026（站点标注 CMU 11868，Lei Li）：7 次作业（5 必做 + 2 选做）、44% 作业/44% 项目/10% 测验/2% 参与、PSC 排队与无旁听；保留 Syllabus、Assignments（`llmsystemhomework`）与 120 hours，FAQ 以正文链接保留 |
+| `deep-generative-models/large-language-models/CS224G` | 重写 | 重写 | 对齐 Winter 2026（John Whaley、Jan Jannink）：十周、四个双周冲刺、2-5 人团队、10/45/45 评分、3 月 19 日 Demo Day、无录像；保留原三链接 |
+| `deep-generative-models/large-language-models/CS324` | 重写 | 重写 | 对齐 Winter 2021-22 归档：Percy Liang 等、20% 论文评审 + 两个 40% 项目、ANLI/GPT-3 实验、OpenWebText-WordLength 与 CodaLab；保留原站点并补项目 PDF 与基础模型报告 |
+| `deep-generative-models/large-language-models/CS336` | 重写 | 重写 | 对齐 Spring 2026：Tatsunori Hashimoto、Percy Liang、5 次作业（A1-A5）、5 单元、Gradescope 与荣誉准则、GPU 自学价格与 Modal 赞助；无公开官方期末项目已注明；保留原链接 |
+| `deep-generative-models/large-language-models/Full-Stack-Deep-Learning` | 重写 | 重写 | 核对 Spring 2023 LLM Bootcamp 与 FSDL 2022 归档、讲师团队、免费材料、无评分/无官方项目；保留原官网、Bootcamp 与材料说明 |
+| `deep-generative-models/large-language-models/HuggingFace-LLM-Course` | 重写 | 重写 | 对齐当前 LLM Course 0-12 章、免费开源、暂无证书、Colab/Hub 账号与版本固定；保留原三链接并补第 0 章配置 |
+| `deep-generative-models/roadmap` | 重写 | 重写 | 保留原体裁与两段式推荐清单及引用资料；保留原作者归属（Yinmin Zhong，cs-self-learning 提交 `2b4ba63b`）并补核对日期；保留全部原内链，新增顶级 `large-language-models` 目录 6 门课与 CMU 15-779 的内链，外部推荐补 Stanford CS236；新增 `course-guides.ts` 同名指南以提供 SEO 标题与描述 |
+| `large-language-models/Berkeley-LLM-Agents` | 重写 | 重写 | 对齐 Fall 2024（Dawn Song、Xinyun Chen、Alex Pan、Sehoon Kim）：1-4 学分制、阅读总结、文章/实验/项目替代关系、评分表、项目时间线（至 12 月 17 日）与 Edstem/Gradescope；逐字保留既有测试要求的双语核心句 |
+| `large-language-models/CMU11-664` | 重写 | 重写 | 对齐 Fall 2025（Graham Neubig、Amanda Bertsch，限 45 人）：三次作业 + 最终共享任务（COLM 4-8 页报告）、15/20/20/20/25 评分、禁止 vLLM/SGLang、三项共享任务与 3 个免费迟交日；保留原六条资源链接 |
+| `large-language-models/CMU11-777` | 重写 | 重写 | 对齐 Fall 2024（Daniel Fried、Yonatan Bisk）：70/20/10 评分、R1-R4 与展示节点、6 个团队迟交日、Canvas 视频、有限 AWS 额度与种子任务；保留原四链接 |
+| `large-language-models/ETH-LLM` | 重写 | 重写 | 对齐 Spring 2025（Ryan Cotterell、Mrinmaya Sachan、Florian Tramèr）：测度论到安全隐私、50% 期末 + 50% 三次个人作业、4 月 30 日/5 月 30 日截止、Moodle/Zoom 与课程笔记三部分；保留原四链接 |
+| `large-language-models/PKU-LLM-Alignment` | 重写 | 重写 | 对齐 2025 春季（Yaodong Yang、Yixin Zhu）：15 讲日程、HW1 30 分（BPE/GPT-2 复现/LoRA）、HW2 20/40/40（华为云 Ascend 服务器、显存与批大小提示）、HW3 NVIDIA DOCA/BlueField-3 与 26 套共享环境；保留原六链接 |
+| `large-language-models/Tsinghua-LLM-From-Scratch` | 重写 | 重写 | 对齐 Fall 2025（Kaifeng Lyu）：CUDA/Triton/注意力和 Qwen/数据闭环讲座、四次作业各 15%（Qwen3 推理、Triton、100M 预训练、0.6B 10B token + SFT）与 40% 小组项目；2026 页面仅列出 9 月 16 日导论已注明；保留原三链接 |
+
+## 逐页来源、版本与访问核对
+
+除 CMU 15-779 使用 Internet Archive 快照外，其余页面均在 2026-12-21 实际访问官方页面核对；每页正文均显示核对日期 `2026-12-21`。所有课程页的概述段均不超过 150 字符并以句末标点结束，SEO 描述不超过 158 字符且无省略号。
+
+| 路径 | 一手来源与核对版本 | 受限入口 / 算力说明 |
+| --- | --- | --- |
+| `CMU10423` | `https://www.mlcourse.org/10423`、`/syllabus`、`/schedule`、`/project`（Fall 2026；Aran Nayebi、Matt Gormley） | 站点/讲义/日程公开；Ed、PhiGrade、Zoom/Panopto、随堂测验/考试仅选课；原 `cs.cmu.edu/~mgormley/courses/10423/` 作为 Spring 2026 归档保留，本环境直连超时 |
+| `CMU15-779` | `https://web.archive.org/web/20260906020721/https://www.cs.cmu.edu/~zhihaoj2/15-779/` 与 schedule/logistics/materials 的 2026-10-21 快照（页面仍为 Fall 2025 日期，Zhihao Jia） | 幻灯片/阅读/日程公开；Piazza、Canvas、Gradescope 限选课；不提供正式旁听；PSC/集群非课程承诺 |
+| `CS294-158` | `https://sites.google.com/view/berkeley-cs294-158-sp24/home`、`/home/final-project`、`https://github.com/rll/deepul`（Spring 2024 归档，Pieter Abbeel 等） | 站点、Google Drive 幻灯片/PDF、YouTube 与作业仓库公开；EdStem、Google Doc 提案、期中与成绩限选课 |
+| `MIT6.S184` | `https://diffusion.csail.mit.edu/`（跳转 `/2026/index.html`）、2026 lecture notes、`https://github.com/eje24/iap-diffusion-labs/tree/2026`、arXiv:2506.02070（2026 版） | 主页、讲义、笔记、Lab 与 Colab 公开；Gradescope via Canvas 限 MIT 学生；IAP 2026 |
+| `MIT6.S978` | `https://mit-6s978.github.io/`、`/schedule.html`（Fall 2024，Kaiming He） | 站点、日程、阅读与幻灯片公开；Piazza/Canvas 与课堂展示限 MIT 学生；无更新公开版本 |
+| `CMU11-667` | `https://2025.cmu-llms.org/`（Fall 2025，Jaromir Savelka、Yubin Kim）及 `https://cmu-llms.org/`（Spring 2026 11-766，Fernando Diaz、Daphne Ippolito） | 站点/幻灯片/阅读/作业公开；Piazza/Canvas 限 CMU；课堂与考试线下，录像不保证 |
+| `CMU11-711` | `https://cmu-l3.github.io/anlp-fall2025/`、`/assignments/assignment1`（Fall 2025，Sean Welleck）；保留 `https://www.phontron.com/class/anlp-fall2024/` 及 assignments（Fall 2024，Graham Neubig；2024 日程/作业页为空占位） | Fall 2025 站点、幻灯片与代码公开，页面称课堂录制并发布；Canvas 测验/提交与 Piazza 需 CMU 账号；2024 Canvas 录像需 CMU 登录 |
+| `CMU11-868` | `https://llmsystem.github.io/llmsystem2026fall/`、`/docs/Syllabus`、`/docs/Logistics`、`/docs/Projects`、`/docs/FAQ`、`https://llmsystem.github.io/llmsystemhomework/`（Fall 2026，Lei Li；站点标 11868） | 幻灯片/作业仓库/项目页公开；Ed、PSC 账号、Gradescope 限选课；PSC 排队可超 24 小时；无教材，PMPP 4th 通过 CMU 图书馆登录；不提供正式旁听 |
+| `CS224G` | `https://web.stanford.edu/class/cs224g/`、`/schedule.html`、`/outcomes.html`（Winter 2026，John Whaley、Jan Jannink） | 站点、日程、项目/成果与 Demo Day 录像公开；Slack/Canvas 限选课；无录像/Zoom，出勤强制 |
+| `CS324` | `https://ai-deeplang.github.io/large-language-models/`、`projects/CS324_P1.pdf`、`P2.pdf`（Winter 2021-22 归档，Percy Liang、Tatsunori Hashimoto、Christopher Ré） | 站点与 PDF 公开；Canvas/Zoom/录像、Ed、Gradescope 限 Stanford；Project 1 有 GPT-3 token 配额，Project 2 有 CodaLab GPU 预算 |
+| `CS336` | `https://cs336.stanford.edu/`（Spring 2026，Tatsunori Hashimoto、Percy Liang） | 站点/讲义/YouTube/GitHub 公开；Gradescope、Slack、答疑限选课；无官方期末项目；GPU 自学选项与 Modal 赞助价格见页面（2026-03-28 价格） |
+| `Full-Stack-Deep-Learning` | `https://fullstackdeeplearning.com/llm-bootcamp/`（Spring 2023 两日 Bootcamp）、`https://fullstackdeeplearning.com/course/`（FSDL 2022 与往期） | 全部录像/材料免费公开；无账号、无评分/证书；无官方项目 |
+| `HuggingFace-LLM-Course` | `https://huggingface.co/learn/llm-course/en/chapter1/1`、`/chapter0/1`、`https://github.com/huggingface/course`（`_toctree.yml` 第 0-12 章） | 阅读与 Notebook 公开；Colab 需 Google 账号，Hub 推送需 Hugging Face 账号；目前无证书（页面说明筹备中） |
+| `roadmap` | `https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md`、提交 `2b4ba63b099265e21f17f5382e3d04a0afffc871`（Yinmin Zhong，2025-06-07），及本卡 19 门课程官方页 | 无受限入口；每条课程推荐链接指向本站对应指南（两处 `large-language-models` 路径分别核对） |
+| `Berkeley-LLM-Agents` | `https://rdi.berkeley.edu/llm-agents/f24`、`https://llmagents-learning.org/f24`（Fall 2024，Dawn Song、Xinyun Chen） | 站点、幻灯片、原始/剪辑视频与 MOOC 公开；CalCentral 选课、Edstem、Gradescope 与项目评分限选课 |
+| `CMU11-664` | `https://www.phontron.com/class/lminference-fall2025/`、`/course_details`、`/schedule`、`/assignments`、`https://github.com/neubig/lminference-fall2025-code`（Fall 2025，Graham Neubig、Amanda Bertsch） | 站点、日程、作业与代码公开；Canvas 提交与测验、Piazza 限 CMU 账号；限 45 人 |
+| `CMU11-777` | `https://cmu-mmml.github.io/fall2024/`、`https://github.com/cmu-mmml/11-777-template`、`https://cmu-mmml.github.io/fall2022/projects/`（Fall 2024，Daniel Fried、Yonatan Bisk） | 站点、模板与往届项目公开；Canvas 视频/讨论与 Piazza 限 CMU；每名学生有限 AWS 额度 |
+| `ETH-LLM` | `https://rycolab.io/classes/llm-s25/`、`https://arxiv.org/abs/2311.04329`、ETH 课程目录（Spring 2025，Ryan Cotterell、Mrinmaya Sachan、Florian Tramèr） | 站点、多数幻灯片、习题与三段课程笔记公开；Moodle、Zoom 密码、录像、作业提交与考试限 ETH/选课账号 |
+| `PKU-LLM-Alignment` | `https://pku-llm.ai/course/25spring/`、`/handouts_replays/`、`/homework1/`、`/homework2/`、`/homework3/`、`https://github.com/PKU-Alignment/align-anything`（2025 春季，Yaodong Yang、Yixin Zhu） | 站点、Dropbox 讲义、Vimeo 回放、作业与代码仓库公开；华为云 Ascend 服务器与 26 套 DOCA DPU 环境仅限选课；页面许可 CC BY NC ND 4.0 |
+| `Tsinghua-LLM-From-Scratch` | `https://kaifeng.ac/llms-from-scratch/2025/`、`/2026/`、`https://github.com/vfleaking/llms-from-scratch-fall-2025-assignment`（Fall 2025，Kaifeng Lyu；2026 页面仅导论行） | 站点、日程、幻灯片、作业仓库公开（Apache 2.0，注明改编自 Stanford CS336 Spring 2025）；未发现公开录像链接；作业需自备 GPU，无算力赞助说明 |
+
+## 内容与事实核对要点
+
+- **去除亲历与翻译腔：** 删除 roadmap 的「笔者博士期间/科研之余/很多课程实验未完成」及作者第一人称叙述，改为客观路线说明并保留原作者署名；全部课程页去除翻译式介绍、套话与主观推荐，中英文分别组织，不逐句对译。公开正文、摘要、SEO、目录、搜索与 API 扫描中英文第一人称、旧自述、微信号与引流均为零命中。
+- **每周计划与可检查产出：** 19 门课程均包含 6–10 周自学计划（MIT 6.S184 6 周、CS224G 10 周，其余 8 周），每周包含主题、练习与可检查产出；路线图保持推荐清单体裁，不套用周计划。
+- **项目边界与自拟练习：** CMU 10-423/623/723、CMU 15-779、CS294-158、MIT 6.S978、CMU 11-711、CMU 11-868、CS224G、CS324、Berkeley LLM Agents、CMU 11-664、CMU 11-777、PKU 的官方或历史项目均拆解步骤、检查方法、易错点与访问限制；MIT 6.S184、CS336、Full Stack Deep Learning、Hugging Face LLM Course、ETH LLM、Tsinghua 无公开官方项目或项目受限的部分明确标注自拟结课/自学改编，不冒充官方作业。
+- **两处 `large-language-models` 路径：** 嵌套目录 `deep-generative-models/large-language-models`（CS336、CS224G、Hugging Face、Full Stack、CS324、CMU 11-868、CMU 11-667、CMU 11-711）与顶级目录 `large-language-models`（Berkeley LLM Agents、CMU 11-664、CMU 11-777、ETH LLM、PKU、Tsinghua）分别核对；路线图使用 `./large-language-models/...` 与 `../large-language-models/...` 两种相对链接，`course-links.test.ts` 验证全部内链可解析。
+- **版本与访问限制：** 每页以 `Scope, Version, and Access` / `范围、版本与访问` 明确课程学期、讲师、来源、受限期权限；CMU 15-779 注明直连超时与 Wayback 快照；CMU 11-667 注明 11-667 与 11-766 的承接关系；CMU 11-711 注明 Fall 2025 与 Fall 2024 归档及空占位；CMU 11-868 注明站点编号 11868；CS294-158、MIT 6.S978、CS324、CS224G、ETH、PKU、Berkeley 均明确历史学期或当前学期；公开课程网站均保留原资源链接（CMU 10-423 仅把当前站更新为 mlcourse.org 并保留原 Spring 2026 归档三条 URL）。
+- **保留既有事实断言：** 保持 MIT 6.S184 裸 URL `https://diffusion.csail.mit.edu/` 与学时 `20`；CMU 11-667 `100+ hours`、CMU 11-711 `100 hours`、CMU 11-868 `120 hours`；CMU 11-711 的 FAQ 仍只含原网站和作业链接；CMU 11-868 的 Syllabus 仍为 `other`、作业链接仍为 `https://llmsystem.github.io/llmsystemhomework/`；Berkeley LLM Agents 的双语共享要求、1 学分文章与超过 1 学分实验+项目替代句子保持原样并通过既有渲染测试；CMU 15-779 的自动更新来源注释与来源行保留。
+- **路线图署名与指南：** `internal` 页面与 `src/data/course-guides.ts` 保留原作者 Yinmin Zhong 及 cs-self-learning 提交 `2b4ba63b`（2025-06-07）；新增 `deep-generative-models/roadmap` 指南，描述不超过 158 字符且无省略号；`related` 四门关联课程在双语目录均可解析。
+- **范围与来源登记：** 其他目录课程、R 卡（`src/lib/markdownProcessor.ts` 在中文「课程资源」后注入 `liangtangjhz` 推广）、F 卡（共享 FAQ/页脚/学习按钮中的第一人称与公共文案）不在本卡修改范围，已单列；本卡 40 个 Markdown 源文件内上述字符串均零命中。
+
+## 测试与派生数据
+
+在 `tests/seo.test.ts` 新增两项回归：
+
+- `generative models and LLM rewrites keep original titles, complete metadata, visible content and derived indexes`：对 20 路径 × 2 语言核对原 H1、2026-12-21 核对日期、完整摘要（≤150、句末标点、无省略号）、SEO 描述（≤158、句末标点、无省略号）、第一人称/旧自述/联系方式零命中、Course 与 WebPage JSON-LD 及 canonical/OG/Twitter/语言互链、FAQPage 数量、每页 6 周以上周计划与三类标签数量一致、渲染可见正文清洁、搜索索引摘要与页面一致，以及两个分类目录条目（`deep-generative-models` 14 条、`large-language-models` 6 条）。
+- `generative models and LLM pages document verified versions, projects, compute and access limits`：逐路径核对版本、讲师、作业/项目、算力与访问限制关键词，并核对路线图署名、核对日期、两处 `large-language-models` 内链与指南描述长度。
+
+既有 `tests/course-facts.test.tsx`、`tests/course-rendering.test.tsx`、`tests/course-links.test.ts` 等断言保持通过，未删除或放宽；仅测试修正 `a9f2afade53c` 允许路线图（无课程 meta 段）在目录中没有 `summary`，仍要求 `description` 存在且清洁。
+
+派生数据命令与输出（在正文提交 `5de4f962a42b` 后执行）：
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+核对结果：
+
+- `src/data/generated/catalog-routes.json` 无 diff。
+- `src/data/generated/course-search-index.json` 仅本卡 20 个路径条目变化（描述与双语摘要同步为新手写概述；路线图摘要保持空，描述为正文摘录）。
+- `src/data/generated/course-revisions.json` 中本卡 40 个文件（20 路径 × 2 语言）更新为正文提交 `5de4f962a42` 的哈希与 `2026-12-21T05:10:55.000Z`；生成脚本同时使 28 个 `essential-tools` 条目的 `lastModified` 由 `2026-12-20T21:22:40.000Z` 变为 `2026-12-21T01:13:00.000Z`（哈希未变）。原因是基线合并提交 `e60fed0` 的提交时间晚于原内容提交，`git log` 现解析到该合并提交；按「不手改生成文件、不手填日期」保留脚本确定性输出并随派生数据提交。
+- 构建时再次执行 `data:generate`，生成结果与 `9976e4c8013182a32a54b9c6ad9f20335c746cf8` 一致，构建后 `git status` 干净。
+
+## 验证结果（2026-12-21）
+
+所有检查在最后代码/派生数据提交 `a9f2afade53c` 之后串行执行；构建前负载约 3.64、可用内存约 21GiB，无并行重活或后台 AI。
+
+- `npm run test:seo`：退出码 0；`# tests 202`、`# pass 202`、`# fail 0`，`duration_ms 24031.10545`。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`。
+- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`。
+- `npx tsc --noEmit`（`node_modules/.bin/tsc --noEmit`）：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`.next/BUILD_ID` 已生成（`3sNfgtZAq1wSTDi3xwMSI`）；`.next/server/app` 生成 437 个静态 HTML 文件；构建后 `git status` 干净。
+- 静态 HTML 核对（`.next/server/app/{en,zh}/course/...html`，20 路径 × 2 语言 = 40 页，`CHECKED=40 FAILURES=0`）：每页唯一 H1 与课程标题一致；`<title>` 以 SEO 标题开头并保留站名后缀；meta description、OG/Twitter description、canonical 和 en/zh/x-default 互链与 `generateMetadata` 一致；JSON-LD `WebPage.name/description/url`、`Course.name/description/url` 一致，FAQPage 数量与页面 FAQ 一致；article 可见正文含 `2026-12-21`，中英文第一人称与旧自述零命中。
+- 本地 `next start -p 3123` 实际 HTTP 请求：40 个目标详情页、4 个分类页（`/courses/{deep-generative-models,large-language-models}` 及 `/zh/...`）与 `/api/en/courses`、`/api/zh/courses` 共 46 个请求均返回 200；课程 API 两种语言各 148 条，20 个目标路径均存在且有完整新摘要（路线图无课程摘要为空）。搜索 API 抽查 `CS336`、`生成式人工智能`、`LLM Agents`、`ETH Zurich`、`ETH`、`苏黎世`、`CMU 11-664`、`11-664`、`Tsinghua`、`清华` 均返回 200 并命中目标课程；字面查询 `ETH-LLM` 因既有分词规则返回空结果，与正文内容无关。
+- 内部文档隔离：本文仅位于仓库根 `internal-docs/`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 均未检出文件名或正文特征串，构建路由目录无 `/api/docs`（仅有 `[locale]`、`analytics`、`course-ai`、`cron`、`search`、`track`）。
+- 公开构建 HTML 残留归属：中文页仍包含基线 `src/lib/markdownProcessor.ts` 在「课程资源」后注入的 `添加微信liangtangjhz免费领取互联网大厂面试资料`（R 卡，未合入）；全站公共组件仍有 F 卡的 `My learning/我的学习`、`我们的其他产品` 等共享文案；其他目录课程与 C01–C12 其余正文尚未处理，最终合入卡再做全站复扫。本卡 40 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与课程 API 上述来源均零命中。
+
+## 回滚
+
+回滚本卡时撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目、`tests/seo.test.ts` 中两项新增回归及本文；基于回滚后的正文重新执行 `npm run data:generate`，核对 `course-revisions.json` 与 `course-search-index.json` 恢复本卡前状态，保留其他卡片与 `catalog-routes.json`。
