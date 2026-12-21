@@ -638,3 +638,16 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(steps, /\bIngredients\b|\bLatte\b/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R4 CS50x guide distinguishes course AI from external AI (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const guide = document.querySelector('section[aria-labelledby="study-guide-title"]')
+    assert.ok(guide)
+    const text = guide.textContent ?? ''
+    assert.match(text, locale === 'zh' ? /可使用 CS50 自有的 AI 工具.*Duck/ : /may use CS50’s own AI tools.*Duck/i)
+    assert.match(text, locale === 'zh' ? /外部 AI 仅可用于最终项目/ : /External AI is allowed only for the final project/i)
+    assert.match(text, locale === 'zh' ? /在代码注释中注明来源/ : /cite.*in code comments/i)
+  })
+}

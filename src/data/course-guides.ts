@@ -86,7 +86,7 @@ export const courseGuides: Record<string, CourseGuide> = {
     en: {
       title: 'Harvard CS50x: Computer Science Self-Study Guide',
       description: 'Study Harvard CS50x 2026 with a plan for C, Python, SQL, web development, ten problem sets, and the final project, plus access notes and official resources.',
-      prerequisites: 'No programming background is needed. Submit ten problem sets and a final project; an edX account is needed for feedback, and AI tools are allowed only on the final project with citation.',
+      prerequisites: 'No programming background is needed. Submit ten problem sets and a final project. An edX account is needed for feedback. You may use CS50’s own AI tools, including the CS50 Duck. External AI is allowed only for the final project, which must still be your own work. Cite any use of external AI in code comments.',
       steps: ['Work through Scratch and C with the week readings and problem sets, testing each program before moving on.', 'Move through arrays, algorithms, memory, and data structures, checking memory safety with Valgrind.', 'Port programs to Python, query SQL databases, and build web pages and Flask applications.', 'Test your final project from a clean start, upload the video, complete the form, submit the code and README with submit50, and verify the result in the gradebook by 2027-06-30.'],
       pitfalls: 'Watching a solution hides gaps. Reduce hard problems to smaller cases, use a debugger, solve problem sets independently, and follow the final-project AI citation rule.',
       version: 'Checked 2026-12-21. The 2026 site lists eleven weeks, ten problem sets, and a final project due 2027-06-30; OpenCourseWare is free, edX submission and paid certificates are separate, and the 2025 and 2024 archives remain online.'
@@ -94,7 +94,7 @@ export const courseGuides: Record<string, CourseGuide> = {
     zh: {
       title: '哈佛 CS50x 自学指南：编程入门与项目路线',
       description: '零基础学习哈佛 CS50x 2026：整理 C、Python、SQL、Web 开发、10 个 Problem Set 与最终项目的学习顺序，附访问说明和官方资源。',
-      prerequisites: '不要求编程背景。需完成 10 个 Problem Set 与最终项目；自动反馈需要 edX 账号，AI 工具只允许用于最终项目并注明。',
+      prerequisites: '不要求编程背景。需完成 10 个 Problem Set 与最终项目，自动反馈需要 edX 账号。可使用 CS50 自有的 AI 工具，包括 CS50 Duck。外部 AI 仅可用于最终项目，项目的核心工作仍须自行完成。使用外部 AI 时须在代码注释中注明来源。',
       steps: ['先完成 Scratch 与 C，配合每周阅读和 Problem Set，每个程序先测试再继续。', '依次学习数组、算法、内存与数据结构，并用 Valgrind 检查内存安全。', '把程序改写为 Python，练习 SQL 查询，再完成网页与 Flask 应用。', '从干净环境测试最终项目，上传视频并填写表单，用 submit50 提交代码和 README，再在 2027-06-30 前打开成绩簿确认结果。'],
       pitfalls: '只看答案会掩盖理解缺口。把难题拆成小例子，善用调试器，Problem Set 必须独立完成，最终项目使用 AI 时遵守注明规则。',
       version: '2026-12-21 核对：2026 页面列出 11 周、10 个 Problem Set 和截止 2027-06-30 的最终项目；OpenCourseWare 免费，edX 提交与付费证书另行区分，2025 与 2024 归档仍在线。'
