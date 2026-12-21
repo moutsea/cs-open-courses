@@ -378,6 +378,26 @@ test('CMU 10-623 and 10-723 assign 30% to all six homework assignments together'
   assert.doesNotMatch(grading, /Homework 623, worth 30%/)
 })
 
+test('CS224G separates the official recorded Demo Day pitch from the self-study demo', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'CS224G']
+  for (const [locale, checkLabel, officialPitch, liveRequirement, selfStudyOutput] of [
+    ['en', /^Check:/, /Demo Day.*each team.*five minutes.*pre-recorded demo/, /must work live/i,
+      /^Checkable output: Final demo video or live build/],
+    ['zh', /^检查方法：/, /Demo Day.*每组.*五分钟.*预录演示/, /最终演示需现场可用/,
+      /^可检查产出：.*最终演示视频或现场构建/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const items = elements(article, 'li').map(textContent)
+      const projectCheck = items.find(item => checkLabel.test(item))
+      assert.ok(projectCheck, 'the official project check is rendered')
+      assert.ok(items.some(item => selfStudyOutput.test(item)), 'self-study still accepts a video or live build')
+      assert.match(projectCheck, officialPitch)
+      assert.doesNotMatch(projectCheck, liveRequirement)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {
