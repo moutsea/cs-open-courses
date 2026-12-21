@@ -1212,6 +1212,16 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(lab, /<code>make check-lab2<\/code>/)
   })
 
+  test('MIT 6.858 Lab 3 renders a separate self-study reading report (' + locale + ')', async () => {
+    const coursePath = 'system-security/MIT6.858'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>Lab 3[：:][^<]*<\/strong>.*?<\/li>/)?.[0] || ''
+    assert.match(lab, locale === 'en' ? /Lab 3: Symbolic execution/ : /Lab 3：符号执行/)
+    assert.match(lab, locale === 'en' ? /For site practice, write a reading report/ : /本站自拟产出为一份阅读报告/)
+    assert.doesNotMatch(lab, /build the symbolic execution tool|final grading scripts|构建符号执行工具|最终评测脚本/i)
+  })
+
   test('SEED Labs includes DNS lab pages in both rendered counts (' + locale + ')', async () => {
     const coursePath = 'system-security/SEEDLabs'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

@@ -183,6 +183,11 @@ Generated SEO routes and 296 course revisions
 - 正文提交后重新生成派生数据。296 条修订中只有四篇改动正文的 SHA-256 和提交时间变化，均与正文提交一致。148 条搜索记录和目录路由逐字节一致。
 - 隔离 Git 配置后串行通过 SEO 313/313、UI 30/30、TypeScript、lint 和生产构建 445/445。生产构建仍有既有的 Next.js middleware 弃用提示。生产预渲染和本地服务均核对两门课双语资源区，并通过全部 14 个详情页、2 个分类页、2 个课程 API、14 次按语言搜索及 390px 移动布局复验。复审范围为相对 `c795bff` 的完整 19 个文件。
 
+## PR #14 第九轮 Lab 3 复核（2026-12-21）
+
+- MIT 6.858 双语页保留 Spring 2023 Lab 3 的官方主题「符号执行」和归档入口。详情页原先将工具实现与评测作为练习和完成判据。本站自学产出改为阅读报告，依据课程示例解释分支覆盖的局限及路径数量增长。官方提交仍以对应讲义为准。
+- 两项回归沿用详情页的 `loadCourse` 和 `markdownToHTML` 路径，核对英中 Lab 3 列表项的官方主题和本站产出，并确认旧实现及评测要求已移除。两项断言在 `ec0f58f` 的正文上均失败，修订后均通过。
+
 ## 回滚
 
 回滚本卡时撤销 14 个目标 Markdown、`src/data/course-guides.ts` 中 2 个同路径指南更新、`tests/seo.test.ts` 的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json`、`course-search-index.json` 与 `catalog-routes.json`，保留其他卡片结果。
