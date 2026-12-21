@@ -608,8 +608,8 @@
     "id": "computer-networks-CS144",
     "title": "CS144: Computer Network",
     "titleEn": "CS144: Computer Network",
-    "description": "# CS144: Computer Network ## 课程简介 - 所属大学：Stanford - 先修要求：一定的计算机系统基础，CS106L - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 这门课 (开源版本视频) 的主讲人之一是网络领域的巨擘 [Nick McKeown](http://yuba.stanford.edu/~nickm/index.htm...",
-    "descriptionEn": "# CS144: Computer Network ## Introduction - Offered by: Stanford - Prerequisites: Computer System Fundamentals, CS106L - Programming Language: C++ - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100 hours...",
+    "description": "# CS144: Computer Network ## 课程简介 - 所属大学：Stanford - 先修要求：一定的计算机系统基础，CS106L - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 斯坦福 CS144 用现代 C++ 从可靠字节流开始实现 TCP、网络接口与路由器，最终拼出可互通的最小互联网。 ### 概述 2026-12-21 核对。斯坦福 ...",
+    "descriptionEn": "# CS144: Computer Network ## Introduction - Offered by: Stanford - Prerequisites: Computer System Fundamentals, CS106L - Programming Language: C++ - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100 hours Stanfo...",
     "university": "Stanford",
     "path": "computer-networks/CS144",
     "programmingLanguage": "C++",
@@ -621,34 +621,34 @@
     "category": "computer-networks",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课 (开源版本视频) 的主讲人之一是网络领域的巨擘 Nick McKeown 教授。这位拥有自己创业公司的学界业界双巨佬会在他慕课每一章节的最后采访一位业界的高管或者学界的高人，非常开阔眼界。 在这门课的 Project 中，你将用 C++ 循序渐进地搭建出整个 TCP/IP 协议栈。 chec...",
-    "summaryEn": "One of the lecturers of this course is Professor Nick McKeown, a giant in the field of Networking. At the end of each chapter of MOOC, he will intervi..."
+    "summary": "斯坦福 CS144 用现代 C++ 从可靠字节流开始实现 TCP、网络接口与路由器，最终拼出可互通的最小互联网。",
+    "summaryEn": "Stanford CS144 builds a TCP/IP stack in modern C++, from a reliable byte stream through TCP and routing to an end-to-end internet."
   },
   {
     "id": "computer-networks-CS168",
     "title": "CS 168：Introduction to the Internet: Architecture and Protocols",
     "titleEn": "CS 168: Introduction to the Internet: Architecture and Protocols",
-    "description": "# CS 168：Introduction to the Internet: Architecture and Protocols ## 课程简介 * **所属大学**：UC Berkeley * **先修要求**：CS 61B；推荐 CS 61C；具备基础的 Python 编程和 Unix 系统使用经验 * **编程语言**：Python，Unix shell * **课程难度**：🌟🌟🌟 ...",
-    "descriptionEn": "# CS 168: Introduction to the Internet: Architecture and Protocols ## Course Overview * **University**: UC Berkeley * **Prerequisites**: CS 61B; CS 61C recommended; basic experience with Python pr...",
+    "description": "# CS 168：Introduction to the Internet: Architecture and Protocols ## 课程简介 * **所属大学**：UC Berkeley * **先修要求**：CS 61B 与 CS 61C；具备基础的 Python 编程和 Unix 系统使用经验 * **编程语言**：Python，Unix shell * **课程难度**：🌟🌟🌟 *...",
+    "descriptionEn": "# CS 168: Introduction to the Internet: Architecture and Protocols ## Course Overview * **University**: UC Berkeley * **Prerequisites**: CS 61B and CS 61C; basic Python and Unix experience * **Progr...",
     "university": "UC Berkeley",
     "path": "computer-networks/CS168",
     "programmingLanguage": "Python, Unix shell",
     "difficulty": "Intermediate",
     "duration": {
       "value": null,
-      "originalText": "Approximately 140 hours (14 weeks × 10 hours/week)"
+      "originalText": "Approximately 140 hours"
     },
     "category": "computer-networks",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "本课程是加州大学伯克利分校开设的“Internet 架构与协议概论”，侧重于 Internet 的设计原则与核心协议，包括分层结构、寻址机制、域内与域间路由、可靠传输、拥塞控制，以及 TCP、UDP、IP、DNS、HTTP 等核心协议，并介绍以太网、无线等网络技术。CS 168 结合理论与实践，通过...",
-    "summaryEn": "This course, offered by UC Berkeley, focuses on the design principles and core protocols of the Internet. Topics include network layering, addressing,..."
+    "summary": "伯克利 CS 168 讲解互联网体系结构与核心协议，并用三个 Python 项目实现 traceroute、距离向量路由与传输协议设计。",
+    "summaryEn": "UC Berkeley CS 168 explains how the Internet works and has students build traceroute, distance-vector routing, and a transport protocol in Python."
   },
   {
     "id": "computer-networks-topdown",
     "title": "Computer Networking: A Top-Down Approach",
     "titleEn": "Computer Networking: A Top-Down Approach",
-    "description": "# Computer Networking: A Top-Down Approach ## 课程简介 - 所属大学：马萨诸塞大学 - 先修要求：有一定的计算机系统基础 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 《自顶向下方法》是计算机网络领域的一本经典教材，两位作者 Jim Kurose 和 Keith Ross 精心制作了教材配套的课程网站，并且公开了自己录制的网课...",
+    "description": "# Computer Networking: A Top-Down Approach ## 课程简介 - 所属大学：马萨诸塞大学 - 先修要求：有一定的计算机系统基础 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 Kurose 与 Ross 的《计算机网络：自顶向下方法》配套站，提供免费网课、章节测试与 Wireshark 抓包实验。 ### 概述 2026-12-2...",
     "descriptionEn": "# Computer Networking: A Top-Down Approach ## Descriptions - Offered by: UMass - Prerequisites: basic knowledge about computer system - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 40...",
     "university": "UMass",
     "path": "computer-networks/topdown",
@@ -661,14 +661,14 @@
     "category": "computer-networks",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "《自顶向下方法》是计算机网络领域的一本经典教材，两位作者 Jim Kurose 和 Keith Ross 精心制作了教材配套的课程网站，并且公开了自己录制的网课视频，交互式的在线章节测试，以及利用 WireShark 进行抓包分析的 lab。唯一遗憾的是这门课并没有硬核的编程作业，而 Stanfor...",
-    "summaryEn": "Computer Networking: A Top-Down Approach is a classic textbook in the field of computer networking. The two authors, Jim Kurose and Keith Ross, have c..."
+    "summary": "Kurose 与 Ross 的《计算机网络：自顶向下方法》配套站，提供免费网课、章节测试与 Wireshark 抓包实验。",
+    "summaryEn": "The Kurose and Ross companion site supports Computer Networking: A Top-Down Approach with free lectures, quizzes, and Wireshark labs."
   },
   {
     "id": "computer-networks-topdown_ustc",
     "title": "USTC Computer Networking:A Top-Down Approach",
     "titleEn": "USTC Computer Networking:A Top-Down Approach",
-    "description": "# USTC Computer Networking:A Top-Down Approach ## 课程简介 - 所属大学：中国科学技术大学 - 授课教师：郑烇、杨坚 - 先修要求：操作系统（非必需） - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 这门课应该是中文互联网上比较火的计算机网络课了，教材采用神书计算机网络（自顶向下方法），授课风格更偏向实际而非纯理论（**强烈...",
+    "description": "# USTC Computer Networking:A Top-Down Approach ## 课程简介 - 所属大学：中国科学技术大学 - 授课教师：郑烇、杨坚 - 先修要求：操作系统（非必需） - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 中科大郑烇、杨坚的计算机网络课采用《自顶向下方法》第 7 版，B 站 69 讲录播与全套课件公开。 ### 概述 2026...",
     "descriptionEn": "# USTC Computer Networking:A Top-Down Approach ## Descriptions - Offered by: USTC - Instructor: Quan Zheng, Jian Yang - Prerequisites: operating system (not required) - Programming Languages: None -...",
     "university": "USTC",
     "path": "computer-networks/topdown_ustc",
@@ -681,8 +681,8 @@
     "category": "computer-networks",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课应该是中文互联网上比较火的计算机网络课了，教材采用神书计算机网络（自顶向下方法），授课风格更偏向实际而非纯理论（强烈建议先阅读教材预习再看课，否则上课时可能会有些懵圈）。 课程内容包括大部分自顶向下方法里的内容，同时涵盖考试内容，可放心观看。 课程视频是郑烇老师本人在哔哩哔哩上上传的，且从20...",
-    "summaryEn": "This course is a well-known computer networking course on the Chinese Internet, it adopts the renowned textbook: Computer Networking: A Top-Down Appro..."
+    "summary": "中科大郑烇、杨坚的计算机网络课采用《自顶向下方法》第 7 版，B 站 69 讲录播与全套课件公开。",
+    "summaryEn": "USTC's top-down networking course by Quan Zheng and Jian Yang uses the seventh edition of Kurose and Ross, with 69 recorded lectures on Bilibili."
   },
   {
     "id": "computer-systems-basics-COS217",
@@ -868,8 +868,8 @@
     "id": "database-systems-15445",
     "title": "CMU 15-445: Database Systems",
     "titleEn": "CMU 15-445: Database Systems",
-    "description": "# CMU 15-445: Database Systems ## 课程简介 - 所属大学：CMU - 先修要求：C++，数据结构与算法，CMU 15-213 (A.K.A. CS:APP，这也是 CMU 内部对每年 Enroll 同学的先修要求) - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 作为 CMU 数据库的入门课，这门课由数据库领域的大牛 Andy Pa...",
-    "descriptionEn": "# CMU 15-445: Database Systems ## Descriptions - Offered by: CMU - Prerequisites: C++, Data Structures and Algorithms - Programming Languages: C++ - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours As an i...",
+    "description": "# CMU 15-445: Database Systems ## 课程简介 - 所属大学：CMU - 先修要求：C++，数据结构与算法，CMU 15-213 (A.K.A. CS:APP，这也是 CMU 内部对每年 Enroll 同学的先修要求) - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 CMU 15-445/645 在 BusTub 中用 C++ 实现缓冲...",
+    "descriptionEn": "# CMU 15-445: Database Systems ## Descriptions - Offered by: CMU - Prerequisites: C++, Data Structures and Algorithms - Programming Languages: C++ - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours CMU 15-...",
     "university": "CMU",
     "path": "database-systems/15445",
     "programmingLanguage": "C++",
@@ -881,14 +881,14 @@
     "category": "database-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "作为 CMU 数据库的入门课，这门课由数据库领域的大牛 Andy Pavlo 讲授（“这个世界上我只在乎两件事，一是我的老婆，二就是数据库”）。 这是一门质量极高，资源极齐全的 Database 入门课，这门课的 Faculty 和背后的 CMU Database Group 将课程对应的基础设施 ...",
-    "summaryEn": "As an introductory course to databases at CMU, this course is taught by Andy Pavlo, a leading figure in the database field (quoted as saying, \"There a..."
+    "summary": "CMU 15-445/645 在 BusTub 中用 C++ 实现缓冲池、B+ 树、查询执行与 MVCC 并发控制，是数据库内核入门课。",
+    "summaryEn": "CMU 15-445/645 builds core DBMS components in C++ inside BusTub, from buffer management and B+ trees to query execution and MVCC."
   },
   {
     "id": "database-systems-15799",
     "title": "CMU 15-799: Special Topics in Database Systems",
     "titleEn": "CMU 15-799: Special Topics in Database Systems",
-    "description": "# CMU 15-799: Special Topics in Database Systems ## 课程简介 - 所属大学：CMU - 先修要求：CMU 15-445 - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：80 小时 这门课按学期讨论数据库领域的不同前沿主题。fall2013 讨论了 Streaming、Graph DB、NVM 等，spring2022 主要...",
+    "description": "# CMU 15-799: Special Topics in Database Systems ## 课程简介 - 所属大学：CMU - 先修要求：CMU 15-445 - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：80 小时 CMU 15-799 每学期更换数据库前沿专题，Spring 2022 讲自动驾驶数据库，Spring 2025 聚焦查询优化并提供公开录像。 ###...",
     "descriptionEn": "# CMU 15-799: Special Topics in Database Systems ## Course Introduction - **University**: Carnegie Mellon University (CMU) - **Prerequisites**: CMU 15-445 - **Programming Language**: C++ - **Course ...",
     "university": "Carnegie Mellon University (CMU)",
     "path": "database-systems/15799",
@@ -901,14 +901,14 @@
     "category": "database-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课按学期讨论数据库领域的不同前沿主题。fall2013 讨论了 Streaming、Graph DB、NVM 等，spring2022 主要讨论 Self-Driving DBMS，spring2025 则聚焦查询优化，并提供公开课堂录像。下方的任务介绍对应 spring2022 版本。 spr...",
-    "summaryEn": "This course explores different database research topics each semester. Fall 2013 covered Streaming, Graph DB, and NVM; Spring 2022 focused on Self-Dri..."
+    "summary": "CMU 15-799 每学期更换数据库前沿专题，Spring 2022 讲自动驾驶数据库，Spring 2025 聚焦查询优化并提供公开录像。",
+    "summaryEn": "CMU 15-799 rotates seminar topics each semester, from self-driving DBMS in Spring 2022 to query optimization in Spring 2025 with public lectures."
   },
   {
     "id": "database-systems-CS122",
     "title": "Caltech CS 122: Database System Implementation",
     "titleEn": "Caltech CS 122: Database System Implementation",
-    "description": "# Caltech CS 122: Database System Implementation ## 课程简介 - 所属大学：Caltech - 先修要求：无 - 编程语言：Java - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 加州理工的这门课，不同于没有提供 SQL 层功能的 CMU15-445 课程。CS122 课程 Lab 的侧重点在于 SQL 层的相关实现，涉及查询优化器...",
+    "description": "# Caltech CS 122: Database System Implementation ## 课程简介 - 所属大学：Caltech - 先修要求：无 - 编程语言：Java - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 加州理工 CS122 用 Java 在 NanoDB 上完成七个作业，覆盖存储层、SQL 计划与连接、代价估计、B+ 树索引和 WAL 恢复。 ### ...",
     "descriptionEn": "# Caltech CS 122: Database System Implementation ## Course Introduction - **University**: California Institute of Technology (Caltech) - **Prerequisites**: None - **Programming Language**: Java - **...",
     "university": "California Institute of Technology (Caltech)",
     "path": "database-systems/CS122",
@@ -921,15 +921,15 @@
     "category": "database-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "加州理工的这门课，不同于没有提供 SQL 层功能的 CMU15-445 课程。CS122 课程 Lab 的侧重点在于 SQL 层的相关实现，涉及查询优化器的各个模块，比如SQL的解析，Translate，如何实现 Join，统计信息以及代价估计，子查询实现，Agg，Group By 的实现等。除此之...",
-    "summaryEn": "Caltech's course, unlike CMU15-445 which does not offer SQL layer functionality, focuses on the implementation at the SQL layer in its CS122 course la..."
+    "summary": "加州理工 CS122 用 Java 在 NanoDB 上完成七个作业，覆盖存储层、SQL 计划与连接、代价估计、B+ 树索引和 WAL 恢复。",
+    "summaryEn": "Caltech CS122 builds the SQL layer of NanoDB in Java across seven assignments, covering storage, joins, costing, B+ trees, and WAL."
   },
   {
     "id": "database-systems-CS186",
     "title": "UCB CS186: Introduction to Database System",
     "titleEn": "UCB CS186: Introduction to Database System",
-    "description": "# UCB CS186: Introduction to Database System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B, CS61C - 编程语言：Java - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 如何编写 SQL 查询？SQL 命令是如何被一步步拆解、优化、转变为一个个磁盘查询指令的？如何实现高并发的数据库？如何...",
-    "descriptionEn": "# UCB CS186: Introduction to Database System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B, CS61C - Programming Languages: Java - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 hours ...",
+    "description": "# UCB CS186: Introduction to Database System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A、CS61B（建议具备 CS61C） - 编程语言：Java - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 伯克利 CS186 通过 Java 实现 RookieDB 讲授关系数据库内核：SQL、B+ 树、连接与查询优...",
+    "descriptionEn": "# UCB CS186: Introduction to Database System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B (CS61C expected) - Programming Languages: Java - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: ...",
     "university": "UC Berkeley",
     "path": "database-systems/CS186",
     "programmingLanguage": "Java",
@@ -941,15 +941,15 @@
     "category": "database-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "如何编写 SQL 查询？SQL 命令是如何被一步步拆解、优化、转变为一个个磁盘查询指令的？如何实现高并发的数据库？如何实现数据库的故障恢复？什么又是非关系型数据库？这门课会带你深入理解关系型数据库的内部细节，并在掌握理论知识之后，动手用 Java 实现一个支持 SQL 并发查询、B+ 树 Index...",
-    "summaryEn": "How to write SQL queries? How are SQL commands disassembled, optimized, and transformed into on-disk query commands step by step? How to implement a h..."
+    "summary": "伯克利 CS186 通过 Java 实现 RookieDB 讲授关系数据库内核：SQL、B+ 树、连接与查询优化、并发锁、故障恢复和 NoSQL。",
+    "summaryEn": "UC Berkeley CS186 teaches database internals by building RookieDB in Java, from SQL and B+ trees to query optimization, locking, recovery, and NoSQL."
   },
   {
     "id": "database-systems-CS346",
     "title": "Stanford CS 346: Database System Implementation",
     "titleEn": "Stanford CS 346: Database System Implementation",
-    "description": "# Stanford CS 346: Database System Implementation ## 课程简介 - 所属大学：Stanford - 先修要求：无 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 RedBase 是 cs346 的一个项目，实现了一个简易的数据库系统，项目是高度结构化的。整个项目能够被分为以下几个部分（同时也是 4 个需要完善的 ...",
-    "descriptionEn": "# Stanford CS 346: Database System Implementation ## Course Introduction - **University**: Stanford - **Prerequisites**: None - **Programming Language**: C++ - **Course Difficulty**: 🌟🌟🌟🌟🌟 - **Estim...",
+    "description": "# Stanford CS 346: Database System Implementation ## 课程简介 - **所属大学**：Stanford - **先修要求**：CS145、CS245；建议具备 C/C++ 与 Unix 经验 - **编程语言**：C++ - **课程难度**：🌟🌟🌟🌟🌟 - **预计学时**：150 小时 斯坦福 CS346 用 C++ 完成 RedBas...",
+    "descriptionEn": "# Stanford CS 346: Database System Implementation ## Course Introduction - **University**: Stanford - **Prerequisites**: CS145, CS245; C/C++ and Unix experience - **Programming Language**: C++ - **C...",
     "university": "Stanford",
     "path": "database-systems/CS346",
     "programmingLanguage": "C++",
@@ -961,8 +961,8 @@
     "category": "database-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "RedBase 是 cs346 的一个项目，实现了一个简易的数据库系统，项目是高度结构化的。整个项目能够被分为以下几个部分（同时也是 4 个需要完善的 lab）： The record management component：记录管理组件。 The index component：B+ 索引管理。...",
-    "summaryEn": "RedBase, the project for CS346, involves the implementation of a simplified database system and is highly structured. The project can be divided into ..."
+    "summary": "斯坦福 CS346 用 C++ 完成 RedBase 关系数据库：从分页文件、记录管理到 B+ 树索引、系统管理与查询语言，并实现个人扩展。",
+    "summaryEn": "Stanford CS346 builds the RedBase relational DBMS in C++ from a paged file and records through B+ tree indexing, SQL, and a personal extension."
   },
   {
     "id": "deep-generative-models-CMU10423",
@@ -2171,7 +2171,7 @@
     "id": "parallel-distributed-systems-CS149",
     "title": "CMU 15-418/Stanford CS149: Parallel Computing",
     "titleEn": "CMU 15-418/Stanford CS149: Parallel Computing",
-    "description": "# CMU 15-418/Stanford CS149: Parallel Computing ## 课程简介 - 所属大学：CMU 和 Stanford - 先修要求：计算机体系结构，熟悉 C++ - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 [Kayvon Fatahalian](http://www.cs.cmu.edu/~kayvonf) 教授此前在 C...",
+    "description": "# CMU 15-418/Stanford CS149: Parallel Computing ## 课程简介 - 所属大学：CMU 和 Stanford - 先修要求：计算机体系结构，熟悉 C++ - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福 CS149 与 CMU 15-418 讲授并行硬件与软件权衡，作业覆盖性能剖析、任务调度、CUDA、Train...",
     "descriptionEn": "# CMU 15-418/Stanford CS149: Parallel Computing ## Descriptions - Offered by: CMU and Stanford - Prerequisites: Computer Architecture, C++ - Programming Languages: C++ - Difficulty: 🌟🌟🌟🌟🌟 - Class Ho...",
     "university": "CMU and Stanford",
     "path": "parallel-distributed-systems/CS149",
@@ -2184,14 +2184,14 @@
     "category": "parallel-distributed-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Kayvon Fatahalian 教授此前在 CMU 开了 15-418 这门课，后来他成为 Stanford 的助理教授后又开了类似的课程 CS149。但总体来说，15-418 包含的课程内容更丰富，并且有课程回放，但 CS149 的编程作业更 fashion 一些。我个人是观看的 15-418...",
-    "summaryEn": "The professor Kayvon Fatahalian used to teach course 15-418 at CMU. After he became an assistant professor at Stanford, he offered a similar course, C..."
+    "summary": "斯坦福 CS149 与 CMU 15-418 讲授并行硬件与软件权衡，作业覆盖性能剖析、任务调度、CUDA、Trainium2 与 H100 内核。",
+    "summaryEn": "Stanford CS149 and CMU 15-418 teach parallel hardware and software through profiling, task scheduling, CUDA, Trainium2, and H100 kernel projects."
   },
   {
     "id": "parallel-distributed-systems-MIT6.824",
     "title": "MIT6.824: Distributed System",
     "titleEn": "MIT6.824: Distributed System",
-    "description": "# MIT6.824: Distributed System ## 课程简介 - 所属大学：MIT - 先修要求：计算机体系结构，并行编程 - 编程语言：Go - 课程难度：🌟🌟🌟🌟🌟🌟 - 预计学时：200 小时 这门课和 MIT 6.S081 一样，出品自 MIT 大名鼎鼎的 PDOS 实验室，授课老师 Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris...",
+    "description": "# MIT6.824: Distributed System ## 课程简介 - 所属大学：麻省理工学院 - 先修要求：计算机体系结构，并行编程 - 编程语言：Go - 课程难度：🌟🌟🌟🌟🌟🌟 - 预计学时：200 小时 MIT 6.5840（原 6.824）以论文研讨和五个 Go 实验讲授分布式系统：MapReduce、KV 服务、Raft、容错 KV 与分片 KV。 ### 概述 2...",
     "descriptionEn": "# MIT6.824: Distributed System ## Descriptions - Offered by: MIT - Prerequisites: Computer Architecture, Parallel Computing - Programming Languages: Go - Difficulty: 🌟🌟🌟🌟🌟🌟 - Class Hour: 200 hours ...",
     "university": "MIT",
     "path": "parallel-distributed-systems/MIT6.824",
@@ -2204,8 +2204,8 @@
     "category": "parallel-distributed-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课和 MIT 6.S081 一样，出品自 MIT 大名鼎鼎的 PDOS 实验室，授课老师 Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris 病毒就是出自他之手。 这门课每节课都会精读一篇分布式系统领域的经典论文，并由此传授分布式系统设计与实现的重要原则和关键技...",
-    "summaryEn": "This course, the same as MIT 6.S081, comes from the renowned MIT PDOS Lab. The instructor, Professor Robert Morris, was once a famous hacker who creat..."
+    "summary": "MIT 6.5840（原 6.824）以论文研讨和五个 Go 实验讲授分布式系统：MapReduce、KV 服务、Raft、容错 KV 与分片 KV。",
+    "summaryEn": "MIT 6.5840 (6.824) studies distributed systems through papers and five Go labs covering MapReduce, KV, Raft, fault-tolerant KV, and sharded KV."
   },
   {
     "id": "programming-introduction-DeCal",
