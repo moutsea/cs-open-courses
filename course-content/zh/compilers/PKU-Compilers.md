@@ -14,7 +14,7 @@
 
 **资料核对：2026-12-21。** 公开在线文档仓库最近一次更新为 2026-11-18；正文记录的课程改革完成于 2022 年春季，页面仍保留 2022 年春季的截止时间，评分规则一栏标注为待补充。因此当前公开版更适合作为自定节奏的技术教程，而不是仍在生效的学期课表。
 
-课程要求实现一个把精简版 C 语言 SysY 编译到 RISC-V 汇编的编译器。教学设计拆成“SysY 到 Koopa IR”和“Koopa IR 到 RISC-V”两段，再进一步细分为十个递进阶段。页面保留了 @PKUFlyingPig 在 cs-self-learning 中的整理署名，并注明教程与实验工具由课程助教 @MaxXing 设计；他的博客说明了改革动机：减少环境配置和长期看不到可运行产物的挫败感，用 Docker 与自动测试统一环境，同时让学习者亲手实现 AST、语义分析、IR 生成和目标代码，而不是依赖现成框架隐藏核心工作。
+课程要求实现一个把精简版 C 语言 SysY 编译到 RISC-V 汇编的编译器。教学设计拆成“SysY 到 Koopa IR”和“Koopa IR 到 RISC-V”两段，再进一步细分为十个递进阶段。页面保留了 @PKUFlyingPig 在 cs-self-learning 中的整理署名，并注明教程与实验工具由课程助教 [@MaxXing](https://github.com/MaxXSoft) 设计；他的博客说明了改革动机：减少环境配置和长期看不到可运行产物的挫败感，用 Docker 与自动测试统一环境，同时让学习者亲手实现 AST、语义分析、IR 生成和目标代码，而不是依赖现成框架隐藏核心工作。
 
 实验环境使用 Docker 镜像 `maxxing/compiler-dev`，配合 Koopa IR 运行时库与文档附带的本地测试。实现语言可选 C/C++/Rust，只要项目根目录提供 Makefile、CMakeLists.txt 或 Cargo.toml，并能按约定在指定构建目录生成名为 `compiler` 的可执行文件即可。在线评测地址为 `course.educg.net`，代码托管位于 `gitlab.eduxiji.net`，两者使用课程发放的账号；仓库必须设为私有，GitLab 只能通过 HTTPS 访问，不支持 SSH。命令行契约包含三种模式：`-koopa` 用于 SysY 到 Koopa 的功能测试，`-riscv` 用于 SysY 到 RISC-V 的功能测试，`-perf` 用于生成 RISC-V 汇编并参与性能测试。
 

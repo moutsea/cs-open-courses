@@ -1847,6 +1847,15 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Compilers links the original GitHub profile in the attribution (${locale})`, async () => {
+    const coursePath = 'compilers/PKU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const attribution = html.split('\n').find(line => line.startsWith('<p>') && line.includes('@PKUFlyingPig')) || ''
+    assert.match(attribution, /<a href="https:\/\/github\.com\/MaxXSoft"(?:\s[^>]*)?>@MaxXing<\/a>/)
+    assert.match(html, /href="https:\/\/blog\.maxxsoft\.net\/index\.php\/archives\/145\/"/)
+  })
+
   test(`PKU Compilers checks short-circuit IR in Lv6 and call side effects in Lv8 (${locale})`, async () => {
     const coursePath = 'compilers/PKU-Compilers'
     const { course } = await loadCourse(locale, coursePath)
