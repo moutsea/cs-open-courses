@@ -12,20 +12,20 @@ MIT 6.1810, formerly 6.S081, teaches operating systems through xv6 on RISC-V, wi
 
 ### Overview
 
-Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The current Fall 2026 offering (in-person lectures, midterm 2026-10-28, final 2026-12-16) lists nine labs: util, syscall, pgtbl, traps, cow, lock, net, fs, and mmap, plus 23 homeworks. The Fall 2025 archive remains online, and the Fall 2021 6.S081 archive preserves the earlier 11-lab sequence (including the thread lab) together with the 2021 xv6 book rev2 PDF and the Chinese lecture-translation resources below. Tools are RISC-V QEMU 7.2+, GDB 8.3+, RISC-V GCC/binutils, and make; Windows users are directed to WSL 2 or a Linux VM. The course site, lab handouts, xv6 source/book, and past quizzes are public, while Piazza, MIT handin, and in-person exams require MIT access.
+Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The current Fall 2026 offering (in-person lectures, midterm 2026-10-28, final 2026-12-16) lists nine labs: util, syscall, pgtbl, traps, cow, lock, net, fs, and mmap, plus 23 homeworks. The Fall 2025 archive remains online, and the Fall 2021 6.S081 archive preserves the earlier 10-lab sequence (including the thread lab) together with the 2021 xv6 book rev2 PDF and the Chinese lecture-translation resources below. Tools are RISC-V QEMU 7.2+, GDB 8.3+, RISC-V GCC/binutils, and make; Windows users are directed to WSL 2 or a Linux VM. The course site, lab handouts, xv6 source/book, and past quizzes are public, while Piazza, MIT handin, and in-person exams require MIT access.
 
 ## Study Plan
 
 ### Week 1: OS overview, C, and xv6 setup
 
 - **Topic:** System calls, processes, kernel/user separation, RISC-V calling convention, and xv6 build.
-- **Practice:** Complete the tools check, clone `mit-pdos/xv6-riscv`, boot xv6 in QEMU, and finish Lab util.
-- **Checkable output:** `make qemu` boot log and Lab util passing `make grade` with a one-page explanation of file descriptor/process flow.
+- **Practice:** Follow the [Fall 2026 util handout](https://pdos.csail.mit.edu/6.1810/2026/labs/util.html). Run `git clone git://g.csail.mit.edu/xv6-labs-2026`, `cd xv6-labs-2026`, and `git checkout util`. Boot xv6 and finish Lab util.
+- **Checkable output:** A boot log from `make qemu` and Lab util passing `make grade` in the host shell with a one-page explanation of file descriptor/process flow.
 
 ### Week 2: System calls and traps
 
 - **Topic:** Trapframes, `ecall`, kernel entry, syscall dispatch, and return to user space.
-- **Practice:** Complete Lab syscall and trace one syscall from user stub through `usys.S` into the kernel handler.
+- **Practice:** Run `git checkout syscall` and `make clean`, then complete the Fall 2026 sandbox exercises. Follow one system call from its user stub through `usys.S` into the kernel handler.
 - **Checkable output:** Lab syscall passing tests plus a trace diagram of register/trapframe handoff.
 
 ### Week 3: Page tables and address spaces
@@ -54,8 +54,8 @@ Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The 
 
 ### Week 7: Networking and device drivers
 
-- **Topic:** PCI, MMIO, virtio-net, packet receive/transmit rings, and interrupt handling.
-- **Practice:** Complete Lab net: initialize the NIC, implement `e1000_transmit` and receive, and test with `nettest`.
+- **Topic:** PCI, MMIO, DMA descriptor rings, and interrupts on the QEMU-emulated Tulip (DEC 21143) NIC.
+- **Practice:** Run `git checkout net` and `make clean`, then complete the Tulip driver and UDP receive path.
 - **Checkable output:** Lab net tests passing and a ring-buffer diagram showing producer/consumer indices.
 
 ### Week 8: File systems, mmap, and review
@@ -68,15 +68,15 @@ Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The 
 
 ### Official Fall 2026 labs
 
-Lab handouts and test frameworks are public; submission (MIT handin) and Piazza are restricted. Each lab runs with `make grade` (or the lab-specific test command); passing tests is necessary, but the written explanation of invariants and failure cases is part of the completion criteria.
+Lab handouts and test frameworks are public; submission (MIT handin) and Piazza are restricted. For each lab, check out the branch named in the handout from `xv6-labs-2026`. Run `make grade` or the lab-specific test command, then explain the invariants and failure cases.
 
-- **Lab util:** Steps: implement Unix utilities (`sleep`, `pingpong`, `primes`, `find`, `xargs`) using fork/exec/pipes. Check: all lab tests pass without zombies or descriptor leaks. Pitfalls: not closing unused pipe ends and failing to wait for children.
-- **Lab syscall:** Steps: add `trace` and `sysinfo` syscalls, update user stubs/headers, and copy data safely to user memory. Check: tests pass for valid/invalid pointers and masked syscall tracing. Pitfalls: trusting user pointers and forgetting to initialize/copy the `freemem`/`nproc` fields.
+- **Lab util:** Steps: implement `sleep`, `sixfive`, `memdump`, and `find`, including `find -exec`. Check: all lab tests pass without zombies or descriptor leaks. Pitfalls: not closing unused pipe ends and failing to wait for children.
+- **Lab syscall:** Steps: implement `interpose` for the `sandbox` program, including pathname exceptions for masked `open` and `exec` calls. Check: the sandbox tests in `make grade` pass. Pitfalls: losing the mask or allowed pathname across `fork`, or allowing a different pathname.
 - **Lab pgtbl:** Steps: inspect page tables, print page-table entries, and implement the required page-table mappings/checks. Check: lab tests pass and entries show expected permissions. Pitfalls: wrong PTE flags and forgetting the kernel's direct map.
 - **Lab traps:** Steps: inspect trapframe assembly, save/restore all required registers, and handle kernel/user traps. Check: tests pass for user/kernel trap paths and alarm handling. Pitfalls: clobbering registers across traps and returning to the wrong privilege mode.
 - **Lab cow:** Steps: add reference counts for physical pages, modify fork to share pages read-only, copy on write fault, and free correctly. Check: cow tests pass and memory does not run out. Pitfalls: double-freeing pages and mishandling write faults on pages with refcount 1.
 - **Lab lock:** Steps: profile contention, split the kernel allocator/buffer cache locks by bucket, and verify correctness. Check: lock tests pass and contention tests report improved counts/timing. Pitfalls: lock ordering deadlocks and forgetting to release a bucket lock on error paths.
-- **Lab net:** Steps: initialize PCI/virtio-net, set up transmit/receive queues, handle interrupts, and validate packets. Check: `nettest` passes and repeated runs do not drop/duplicate packets. Pitfalls: ring index wrap-around, missing memory barriers, and not notifying the device.
+- **Lab net:** Steps: initialize the Tulip NIC in `kernel/tulip.c`, implement transmit and receive with DMA descriptor rings and interrupts, and complete UDP receive. Check: run the host `nettest.py` and xv6 `nettest` as specified in the handout, then run `make grade`. Pitfalls: reusing a buffer before the NIC releases its descriptor, or mishandling ring wrap-around.
 - **Lab fs:** Steps: implement large/extent files and symbolic links in xv6's inode/block layer; handle logging and crash consistency. Check: `fs` tests pass after create/write/link/unlink scenarios. Pitfalls: block leaks, corrupted bitmap counts, and missing transaction boundaries.
 - **Lab mmap:** Steps: add VMA tracking, page-fault mapping, file-backed pages, and `munmap` cleanup. Check: mmap tests pass including protection bits and file writeback. Pitfalls: page-table/TLB cleanup, reference leaks, and incorrect offsets.
 

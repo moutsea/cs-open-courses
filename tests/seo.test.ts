@@ -657,3 +657,26 @@ test('systems rewrites document verified versions, lab environments, access limi
     }
   }
 })
+
+test('MIT xv6 study plans and guides use matching Fall 2026 lab branches', async () => {
+  const coursePath = 'operating-systems/MIT6.S081'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const weekOne = course.content.match(/^### (?:Week 1:|第 1 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    assert.match(weekOne, /git clone git:\/\/g\.csail\.mit\.edu\/xv6-labs-2026/, locale)
+    assert.match(weekOne, /git checkout util[\s\S]*make qemu[\s\S]*make grade/, locale)
+    assert.doesNotMatch(weekOne, /mit-pdos\/xv6-riscv/, locale)
+    assert.match(course.content, /Lab util[^\n]*sixfive[^\n]*memdump[^\n]*find -exec/, locale)
+    assert.match(course.content, /git checkout syscall[^\n]*sandbox/, locale)
+    assert.match(course.content, /Lab syscall[^\n]*interpose[^\n]*sandbox/, locale)
+    assert.match(course.content, /git checkout net[^\n]*Tulip/, locale)
+    assert.match(course.content, /Lab net[^\n]*kernel\/tulip\.c[^\n]*nettest/, locale)
+    assert.doesNotMatch(course.content, /\bsysinfo\b|virtio-net|e1000_transmit/, locale)
+    const archivedCount = locale === 'en' ? /10[- ]lab|10 labs/ : /10 个实验/
+    assert.match(course.content, archivedCount, locale)
+
+    const guide = courseGuides[coursePath][locale]
+    assert.match(guide.steps[0], /xv6-labs-2026[^\n]*\butil\b[^\n]*make grade/, locale)
+    assert.match(guide.version, archivedCount, locale)
+  }
+})

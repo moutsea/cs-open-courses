@@ -66,17 +66,17 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'MIT 6.S081 / 6.1810: xv6 Operating Systems Guide',
       description: 'MIT 6.1810 (formerly 6.S081) teaches xv6 on RISC-V through nine public labs, from system calls and page tables to file systems and mmap.',
       prerequisites: 'Practice C pointers, memory layout, and basic RISC-V assembly. Computer architecture knowledge helps you follow the boundary between hardware and the kernel.',
-      steps: ['Run the RISC-V QEMU/GDB toolchain check, boot xv6, and finish Lab util before moving to Lab syscall.', 'Read the matching xv6 chapter before each lab, trace the affected data structures, and run make grade locally.', 'For Fall 2026, work through pgtbl, traps, cow, lock, net, fs, and mmap; use the 2021 6.S081 archive only with its matching book.'],
+      steps: ['Check the RISC-V QEMU/GDB toolchain, clone the Fall 2026 xv6-labs-2026 repository, and boot xv6 on the util branch. Finish Lab util and run make grade.', 'Check out the branch named in each Fall 2026 handout. Read the matching xv6 chapter and run make grade locally.', 'For Fall 2026, work through pgtbl, traps, cow, lock, net, fs, and mmap; use the 2021 6.S081 archive only with its matching book.'],
       pitfalls: 'Locks, user-pointer validation, and page-table reference counts are common failure sources; keep one offering\'s labs and xv6 book together.',
-      version: 'Fall 2026 6.1810 lists nine labs and 23 homeworks; Fall 2025 and 2021 6.S081 archives remain available with their own lab lists and book editions.'
+      version: 'Fall 2026 6.1810 lists nine labs and 23 homeworks. The Fall 2021 6.S081 archive has 10 labs, including thread, and a matching xv6 book. Fall 2025 has its own archive.'
     },
     zh: {
       title: 'MIT 6.S081 / 6.1810 操作系统与 xv6 实验指南',
       description: 'MIT 6.1810（原 6.S081）用 RISC-V 版 xv6 讲授操作系统，九个公开实验覆盖系统调用、页表、锁、文件系统与 mmap。',
       prerequisites: '先熟悉 C 指针、内存布局与基础 RISC-V 汇编。具备计算机组成知识，更容易理解硬件与内核的边界。',
-      steps: ['完成 RISC-V QEMU/GDB 工具检查，启动 xv6，并在进入 Lab syscall 前完成 Lab util。', '每次实验前阅读对应 xv6 章节，画出涉及的数据结构，并在本地运行 make grade。', 'Fall 2026 依次完成 pgtbl、traps、cow、lock、net、fs、mmap；2021 的 6.S081 归档需与 2021 版教材配套。'],
+      steps: ['检查 RISC-V QEMU/GDB 工具链，克隆 Fall 2026 的 xv6-labs-2026 仓库，在 util 分支启动 xv6，完成 Lab util 后运行 make grade。', '按 Fall 2026 各实验讲义切换分支，阅读对应 xv6 章节，并在本地运行 make grade。', 'Fall 2026 依次完成 pgtbl、traps、cow、lock、net、fs、mmap；2021 的 6.S081 归档需与 2021 版教材配套。'],
       pitfalls: '锁顺序、用户指针校验与页表引用计数是常见失败点；同一份实验与 xv6 教材必须来自同一学期。',
-      version: 'Fall 2026 的 6.1810 列出 9 个实验与 23 次作业；Fall 2025 与 2021 的 6.S081 归档保留各自实验列表和教材版本。'
+      version: 'Fall 2026 的 6.1810 有 9 个实验与 23 次作业。Fall 2021 的 6.S081 归档有 10 个实验（含 thread）与配套教材。Fall 2025 另有归档。'
     }
   },
   'programming-introduction/c/CS50': {

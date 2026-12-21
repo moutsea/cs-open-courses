@@ -12,20 +12,20 @@ MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实�
 
 ### 概述
 
-2026-12-21 核对。课程自 2022 秋季起由 6.S081 改号为 6.1810。当前 Fall 2026（线下授课，期中 2026-10-28，期末 2026-12-16）列出 9 个实验：util、syscall、pgtbl、traps、cow、lock、net、fs、mmap，另有 23 次作业。Fall 2025 归档仍在线；Fall 2021 的 6.S081 归档保留较早的 11 个实验序列（含 thread 实验）、2021 版 xv6 book rev2 PDF 与下方中文视频翻译资料。工具需要 RISC-V QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils 与 make；Windows 用户按课程建议使用 WSL 2 或 Linux 虚拟机。课程站点、实验讲义、xv6 源码/教材与往年测验公开；Piazza、MIT handin 与线下考试仅限 MIT 成员。
+2026-12-21 核对。课程自 2022 秋季起由 6.S081 改号为 6.1810。当前 Fall 2026（线下授课，期中 2026-10-28，期末 2026-12-16）列出 9 个实验：util、syscall、pgtbl、traps、cow、lock、net、fs、mmap，另有 23 次作业。Fall 2025 归档仍在线；Fall 2021 的 6.S081 归档保留较早的 10 个实验（含 thread 实验）、2021 版 xv6 book rev2 PDF 与下方中文视频翻译资料。工具需要 RISC-V QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils 与 make；Windows 用户按课程建议使用 WSL 2 或 Linux 虚拟机。课程站点、实验讲义、xv6 源码/教材与往年测验公开；Piazza、MIT handin 与线下考试仅限 MIT 成员。
 
 ## 每周自学计划
 
 ### 第 1 周：操作系统概览、C 与 xv6 环境
 
 - **主题：** 系统调用、进程、内核/用户隔离、RISC-V 调用约定与 xv6 构建。
-- **练习：** 完成工具检查，克隆 `mit-pdos/xv6-riscv`，在 QEMU 启动 xv6 并完成 Lab util。
-- **可检查产出：** `make qemu` 启动日志、Lab util 通过 `make grade`，以及一页文件描述符/进程流程说明。
+- **练习：** 按 [Fall 2026 util 讲义](https://pdos.csail.mit.edu/6.1810/2026/labs/util.html) 配置工具，运行 `git clone git://g.csail.mit.edu/xv6-labs-2026`、`cd xv6-labs-2026` 和 `git checkout util`。启动 xv6 并完成 Lab util。
+- **可检查产出：** `make qemu` 启动日志、在宿主机终端用 `make grade` 验证 Lab util 通过，以及一页文件描述符/进程流程说明。
 
 ### 第 2 周：系统调用与陷入
 
 - **主题：** trapframe、`ecall`、内核入口、系统调用分发与返回用户态。
-- **练习：** 完成 Lab syscall，追踪一次系统调用从用户 stub 经 `usys.S` 到内核处理函数的路径。
+- **练习：** 运行 `git checkout syscall` 和 `make clean`，完成 Fall 2026 的 sandbox 练习。追踪一次系统调用从用户 stub 经 `usys.S` 到内核处理函数的路径。
 - **可检查产出：** Lab syscall 测试通过，以及寄存器/trapframe 交接追踪图。
 
 ### 第 3 周：页表与地址空间
@@ -54,8 +54,8 @@ MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实�
 
 ### 第 7 周：网络与设备驱动
 
-- **主题：** PCI、MMIO、virtio-net、收发环与中断处理。
-- **练习：** 完成 Lab net：初始化网卡，实现 `e1000_transmit` 与接收逻辑，并用 `nettest` 测试。
+- **主题：** QEMU 模拟的 Tulip（DEC 21143）网卡，涉及 PCI、MMIO、DMA 描述符环与中断处理。
+- **练习：** 运行 `git checkout net` 和 `make clean`，完成 Tulip 驱动及 UDP 接收路径。
 - **可检查产出：** Lab net 测试通过，以及展示生产/消费索引的环形缓冲区图。
 
 ### 第 8 周：文件系统、mmap 与复习
@@ -68,15 +68,15 @@ MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实�
 
 ### 官方 Fall 2026 实验
 
-实验讲义与测试框架公开；提交（MIT handin）与 Piazza 仅限 MIT。每个实验使用 `make grade` 或实验专用测试命令；通过测试是必要条件，但能解释不变量与失败场景才算完成。
+实验讲义与测试框架公开；提交（MIT handin）与 Piazza 仅限 MIT。在 `xv6-labs-2026` 中切换到各讲义指定的分支，运行 `make grade` 或实验专用测试，再解释不变量与失败场景。
 
-- **Lab util：** 步骤：用 fork/exec/pipe 实现 `sleep`、`pingpong`、`primes`、`find`、`xargs` 等 Unix 工具。检查：全部实验测试通过且无僵尸进程或描述符泄漏。易错点：未关闭管道端点、未等待子进程。
-- **Lab syscall：** 步骤：添加 `trace` 与 `sysinfo` 系统调用，更新用户 stub/头文件，并安全复制到用户内存。检查：有效/无效指针与掩码系统调用跟踪测试通过。易错点：信任用户指针、忘记初始化/复制 `freemem`/`nproc` 字段。
+- **Lab util：** 步骤：实现 `sleep`、`sixfive`、`memdump` 和 `find`，包括 `find -exec`。检查：通过讲义给出的测试。易错点：未关闭文件描述符、未等待子进程。
+- **Lab syscall：** 步骤：实现 `interpose` 系统调用供 `sandbox` 使用，为被掩码限制的 `open` 和 `exec` 添加路径例外。检查：通过 `make grade` 的 sandbox 测试。易错点：子进程未继承掩码或允许的路径，或误放行不同路径。
 - **Lab pgtbl：** 步骤：检查页表、打印页表项并实现要求的映射/检查。检查：实验测试通过，页表项权限符合预期。易错点：PTE 标志位错误、忘记内核直接映射。
 - **Lab traps：** 步骤：检查 trapframe 汇编，保存/恢复全部必要寄存器，处理内核/用户陷阱。检查：用户/内核陷阱路径与 alarm 测试通过。易错点：跨陷阱破坏寄存器、返回错误特权级。
 - **Lab cow：** 步骤：为物理页添加引用计数，修改 fork 只读共享，缺页时复制并正确释放。检查：cow 测试通过且不会耗尽内存。易错点：重复释放页、引用计数为 1 时写入处理错误。
 - **Lab lock：** 步骤：分析竞争，把分配器/缓冲 Cache 锁拆成分桶锁并验证正确性。检查：锁测试通过，竞争测试显示计数/耗时改善。易错点：锁顺序导致死锁、错误路径忘记释放桶锁。
-- **Lab net：** 步骤：初始化 PCI/virtio-net，建立收发队列，处理中断并校验数据包。检查：`nettest` 通过且重复运行不丢包/重复包。易错点：环索引回绕、缺少内存屏障、忘记通知设备。
+- **Lab net：** 步骤：在 `kernel/tulip.c` 初始化 Tulip 网卡，用 DMA 描述符环和中断处理收发，并实现 UDP 接收。检查：按讲义分别在宿主机运行 `nettest.py`、在 xv6 运行 `nettest`，再运行 `make grade`。易错点：网卡尚未释放描述符就复用缓冲区，或错误处理环索引回绕。
 - **Lab fs：** 步骤：在 xv6 inode/块层实现大文件/extent 与符号链接，并处理日志与崩溃一致性。检查：`fs` 测试通过，覆盖创建/写入/链接/删除场景。易错点：块泄漏、位图计数损坏、缺少事务边界。
 - **Lab mmap：** 步骤：添加 VMA 跟踪、缺页映射、文件支持页与 `munmap` 清理。检查：mmap 测试通过，覆盖保护位与文件写回。易错点：页表/TLB 未清理、引用泄漏、偏移计算错误。
 
