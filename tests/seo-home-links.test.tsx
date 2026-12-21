@@ -820,3 +820,17 @@ test('C03 R7 CS3110 Chinese page describes the third semester', async () => {
   assert.equal(body.match(/第三学期/g)?.length, 2)
   assert.doesNotMatch(body, /三年级/)
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 CS50P Response Validation uses an email validator without re (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] }) }))
+    for (const heading of [/^Problem Set 7/, /^(Week 7|第 7 周)/]) {
+      const section = courseSection(document, heading)
+      const response = [...section.children].find(item => /Response Validation/.test(item.textContent ?? '') && !!item.querySelector('code'))
+      assert.ok(response)
+      assert.deepEqual([...response.querySelectorAll('code')].map(node => node.textContent), ['response.py', 'validator-collection', 'validators', 're'])
+      assert.match(response.textContent ?? '', locale === 'zh' ? /不得使用 re/ : /Do not use re/)
+      assert.match(section.textContent ?? '', /\bValid\b.*\bInvalid\b/)
+    }
+  })
+}

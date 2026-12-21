@@ -64,8 +64,9 @@
 
 ### Problem Set 7：正则表达式（官方）
 
-- **步骤与产出：** 完成 NUMB3RS、Watch on YouTube、Working 9 to 5、Regular, um, Expressions 与 Response Validation，用正则校验格式或提取、转换文本。
-- **检查方法：** 测试合法与近似非法的字符串、锚点、捕获组和多余空白等边界，并核对输出。
+- **步骤与产出：** 用正则完成 NUMB3RS、Watch on YouTube、Working 9 to 5 与 Regular, um, Expressions。
+- **Response Validation：** 在 `response.py` 中用 `validator-collection` 或 `validators` 检查邮箱语法，不得使用 `re`。
+- **检查方法：** 测试正则匹配与近似但不匹配的输入。Response Validation 对语法正确、错误的邮箱分别输出 `Valid`、`Invalid`。
 - **易错点：** 忘记 `^` 与 `$` 锚点、量词贪婪导致错误匹配，以及未校验整个输入字符串。
 
 ### Problem Set 8：面向对象编程（官方）
@@ -121,8 +122,9 @@
 
 ### 第 7 周：正则表达式
 - **主题：** 正则语法、分组、锚点、校验与提取。
-- **练习：** 完成 Problem Set 7（NUMB3RS、Watch on YouTube、Working 9 to 5、Regular, um, Expressions、Response Validation）。
-- **可检查产出：** 接受合法字符串、拒绝近似非法字符串并通过提供测试的正则程序。
+- **练习：** 完成 Problem Set 7 中的正则练习。
+- **Response Validation：** 在 `response.py` 中用 `validator-collection` 或 `validators` 检查邮箱语法，不得使用 `re`。
+- **可检查产出：** 正则练习通过所提供的测试。Response Validation 对语法正确的邮箱输出 `Valid`，对语法错误的邮箱输出 `Invalid`。
 
 ### 第 8 周：面向对象编程
 - **主题：** 类、对象、方法、属性、继承与封装。

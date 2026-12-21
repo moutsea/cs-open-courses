@@ -64,8 +64,9 @@ The nine problem sets and final project are official CS50P assessments. Each pro
 
 ### Problem Set 7: Regular Expressions (official)
 
-- **Steps and output:** Complete NUMB3RS, Watch on YouTube, Working 9 to 5, Regular, um, Expressions, and Response Validation. Programs validate formats and extract or transform text with regular expressions.
-- **Check:** Test valid and invalid strings, anchors, capture groups, and edge cases such as extra whitespace; compare exact output.
+- **Steps and output:** Use regular expressions for NUMB3RS, Watch on YouTube, Working 9 to 5, and Regular, um, Expressions.
+- **Response Validation:** In `response.py`, check email syntax with `validator-collection` or `validators`. Do not use `re`.
+- **Check:** Test regex matches and near misses. For Response Validation, check that valid and invalid email syntax produces exactly `Valid` or `Invalid`, respectively.
 - **Pitfalls:** Forgetting `^` and `$` anchors, using greedy quantifiers unintentionally, and not validating the full input string.
 
 ### Problem Set 8: Object-Oriented Programming (official)
@@ -121,8 +122,9 @@ This ten-week plan follows the CS50P weeks 0–9. The final project is separate 
 
 ### Week 7: Regular Expressions
 - **Topic:** Regex syntax, groups, anchors, validation, and extraction.
-- **Practice:** Complete Problem Set 7 (NUMB3RS, Watch on YouTube, Working 9 to 5, Regular, um, Expressions, Response Validation).
-- **Checkable output:** Regex programs that accept valid strings, reject near-miss invalid strings, and pass the supplied tests.
+- **Practice:** Complete the regex exercises in Problem Set 7.
+- **Response Validation:** In `response.py`, check email syntax with `validator-collection` or `validators`. Do not use `re`.
+- **Checkable output:** The regex exercises pass the supplied tests. Response Validation prints `Valid` for valid email syntax and `Invalid` for invalid syntax.
 
 ### Week 8: Object-Oriented Programming
 - **Topic:** Classes, objects, methods, properties, inheritance, and encapsulation.
