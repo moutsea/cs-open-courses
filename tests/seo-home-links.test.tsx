@@ -845,3 +845,16 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 CS50P checks read-only Jar properties (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] }) }))
+    const assignment = courseSection(document, /^Problem Set 8/)
+    const week = courseSection(document, /^(Week 8|第 8 周)/)
+    for (const section of [assignment, week]) {
+      assert.match(section.textContent ?? '', locale === 'zh' ? /只读属性 capacity 和 size/ : /read-only properties capacity and size/)
+      assert.match(section.textContent ?? '', /pytest test_jar\.py/)
+      assert.doesNotMatch(section.textContent ?? '', /setter/)
+    }
+  })
+}

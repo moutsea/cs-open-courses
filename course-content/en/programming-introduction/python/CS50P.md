@@ -72,8 +72,8 @@ The nine problem sets and final project are official CS50P assessments. Each pro
 ### Problem Set 8: Object-Oriented Programming (official)
 
 - **Steps and output:** Complete Seasons of Love, Cookie Jar, and CS50 Shirtificate. Define classes with properties, methods, validation, and inheritance as specified.
-- **Check:** Instantiate each class, test invalid constructor or setter values, and verify string or image output.
-- **Pitfalls:** Using mutable default arguments, missing property setters or validation, and modifying class attributes instead of instance attributes.
+- **Check:** Run `pytest test_jar.py` to verify the read-only properties `capacity` and `size`, invalid capacity, and deposit and withdrawal limits.
+- **Pitfalls:** Using mutable default arguments, missing capacity or withdrawal checks, and modifying class attributes instead of instance attributes.
 
 ### Final Project (official)
 
@@ -129,7 +129,7 @@ This ten-week plan follows the CS50P weeks 0–9. The final project is separate 
 ### Week 8: Object-Oriented Programming
 - **Topic:** Classes, objects, methods, properties, inheritance, and encapsulation.
 - **Practice:** Complete Problem Set 8 (Seasons of Love, Cookie Jar, CS50 Shirtificate).
-- **Checkable output:** Tested classes with validated properties and correct output or image generation.
+- **Checkable output:** Run `pytest test_jar.py` to check the read-only properties `capacity` and `size` and the deposit and withdrawal limits.
 
 ### Week 9: Et Cetera
 - **Topic:** Sets, global variables, constants, type hints, `argparse`, and other Python features.
