@@ -583,3 +583,14 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week.lastElementChild?.textContent ?? '', motion)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R3 MIT 6.092 Marathon uses the 16 runners in the official data (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'java', 'MIT 6.092'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Assignment|作业) 3[:：] *Marathon/)
+    const check = assignment.children[1]?.textContent ?? ''
+    assert.match(check, locale === 'zh' ? /16 名跑者/ : /16 runners/)
+    assert.doesNotMatch(check, /17 (名跑者|runners)/)
+  })
+}

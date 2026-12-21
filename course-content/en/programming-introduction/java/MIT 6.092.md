@@ -37,7 +37,7 @@ The seven assignments below are official MIT 6.092 OCW exercises. The original c
 ### Assignment 3: Marathon (official)
 
 - **Steps and output:** Given parallel arrays of runner names and times, write a method returning the index of the fastest runner and print that runner's name and time; optionally find the second fastest without duplicating the comparison logic.
-- **Check:** Run on the supplied 17 runners, confirm the fastest time and name, and test the second-fastest method by excluding the first winner.
+- **Check:** Run on the supplied 16 runners, confirm the fastest time and name, and test the second-fastest method by excluding the first winner.
 - **Pitfalls:** Returning the minimum time instead of its index, mixing up names and times arrays, and finding the second fastest by sorting the entire array unnecessarily or reusing the winner index.
 
 ### Assignment 4: Library (official)
