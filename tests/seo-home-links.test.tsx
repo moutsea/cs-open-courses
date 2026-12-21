@@ -1023,3 +1023,38 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week(7), /Ants[\s\S]*?(?:October 23\b|10 月 23 日)/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R11 CS110L separates invited project materials from public self-checks (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'CS110L'] }) }))
+    const chinese = locale === 'zh'
+    const overview = [...document.querySelectorAll('article p')].find(node => node.textContent?.includes('restricted/solutions'))?.textContent ?? ''
+    assert.match(overview, chinese
+      ? /项目题面.*无需.*项目.*起始代码.*调试.*配套测试.*仓库邀请/
+      : /project specifications.*without a Stanford login.*project.*starter code.*debuggee.*supplied tests.*repository invitations/i)
+    for (const n of [1, 2]) {
+      const project = courseSection(document, new RegExp('^Project ' + n + '\\b'))
+      const steps = project.firstElementChild?.textContent ?? ''
+      const check = project.children[1]?.textContent ?? ''
+      assert.ok(project.querySelector('a[href="https://reberhardt.com/cs110l/spring-2021/assignments/project-' + n + '/"]'))
+      assert.match(steps, new RegExp('cs110l/proj' + n + '-YOURSUNETID'))
+      assert.match(steps, /invitation.*Milestone 0|邀请.*Milestone 0/)
+      assert.match(check, /With repository access|有仓库权限时/)
+      assert.match(check, /Without an invitation|没有邀请时/)
+      assert.match(check, n === 1
+        ? /(?:own debuggee.*backtrace.*stop location.*breakpoint|自编.*被调试程序.*回溯.*停止位置.*断点)/
+        : /(?:local HTTP backends.*passive.*active.*rate limit.*concurrent|本地 HTTP 后端.*被动.*主动.*限流.*并发)/)
+    }
+    const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+    const output = (n: number) => week(n).lastElementChild?.textContent ?? ''
+    for (const n of [5, 8]) {
+      assert.match(week(n).children[1]?.textContent ?? '', /With repository access.*Milestone 0|有仓库权限时.*Milestone 0/)
+    }
+    assert.match(output(5), /pause.*resume.*restart|暂停.*恢复.*重启/)
+    assert.match(output(6), /backtrace.*stop location|回溯.*停止位置/)
+    assert.match(output(7), /without an invitation.*own debuggee|没有邀请时.*自编.*被调试程序/i)
+    assert.match(output(8), /With repository access.*test_passive_health_checks.*Without an invitation.*local HTTP backends|有仓库权限时.*test_passive_health_checks.*没有邀请时.*本地 HTTP 后端/)
+    assert.match(output(9), /With Project 2 repository access.*active_health_checks.*Without a Project 2 invitation.*(?:rate-limit|rate limit)|有 Project 2 仓库权限时.*active_health_checks.*没有 Project 2 邀请时.*限流/)
+    assert.match(output(10), /With repository access.*full.*suite.*Without an invitation.*concurrent.*shutdown|有仓库权限时.*完整.*测试.*没有邀请时.*并发.*退出/i)
+  })
+}
