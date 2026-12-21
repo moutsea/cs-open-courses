@@ -97,3 +97,4 @@
 ## 第七轮复审事实核对
 
 - [CS242 Fall 2019 A6](https://stanford-cs242.github.io/f19/assignments/assign6/) 第 1.1 节占作业 20%，要求阅读 Wadler，解释线性类型的观点并判断示例程序能否定型。Submission 要求提交 `assign6.zip` 和第 1 题书面答案。双语作业清单与第 6 周均核验书面答案和两组程序测试。
+- [CS242 Fall 2019 A7](https://stanford-cs242.github.io/f19/assignments/assign7/) 第 3 节要求 `FileReader` 异步读文件，第 4 节要求 `UseCounter` 统计创建引用的次数，并手动启用 `tests/usecount_tests.rs` 的测试。双语作业清单与第 7 周都要求启用后运行 `cargo test`。

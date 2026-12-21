@@ -854,3 +854,25 @@ for (const locale of ['en', 'zh'] as const) {
       : /Checkable output:<\/strong> The Problem 1 write-up is complete and both test suites pass/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A7 independently verifies async reading and pointer uses (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.split('\n').find(line => line.startsWith('<li><strong>Futures')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 7|第 7 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    for (const section of [assignment, week]) {
+      assert.match(section, locale === 'zh'
+        ? /<code>FileReader<\/code>[^。]*异步读取文件/
+        : /<code>FileReader<\/code>[^.]*read files asynchronously/)
+      assert.match(section, locale === 'zh'
+        ? /<code>UseCounter<\/code>[^。]*统计[^。]*引用的次数/
+        : /<code>UseCounter<\/code>[^.]*count how many times a reference is created/)
+      assert.match(section, locale === 'zh'
+        ? /取消 <code>tests\/usecount_tests\.rs<\/code> 中的测试注释后运行 <code>cargo test<\/code>/
+        : /Uncomment the tests in <code>tests\/usecount_tests\.rs<\/code> before running <code>cargo test<\/code>/)
+    }
+    assert.doesNotMatch(week, /where time and allocations|时间与分配热点/)
+  })
+}
