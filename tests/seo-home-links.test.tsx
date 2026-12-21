@@ -594,3 +594,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(check, /17 (名跑者|runners)/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R4 Stanford Assignment 5 includes all stages and submitted files (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106B_CS106X'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^Assignment 5[:：]/)
+    const week = courseSection(document, /^(Week 5|第 5 周)/)
+    const files = ['StringInstrument.cpp', 'StringInstrument.h', 'ToneMatrix.cpp', 'ToneMatrix.h', 'short_answer.txt']
+    const parts = /Debugging Warmup[\s\S]*Simulating a String Instrument[\s\S]*Implementing the Tone Matrix/
+    assert.match(assignment.textContent ?? '', parts)
+    for (const section of [assignment, week]) {
+      const delivered = [...section.querySelectorAll('code')].map(node => node.textContent)
+      for (const file of files) assert.ok(delivered.includes(file), 'missing ' + file)
+    }
+  })
+}
