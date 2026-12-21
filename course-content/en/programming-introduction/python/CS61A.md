@@ -50,7 +50,7 @@ There is also an optional Hog Strategy Contest due October 12, 2026; it is an ex
 
 ## Weekly Self-Study Plan
 
-This twelve-week plan follows the Fall 2026 lecture topics, homework releases, and project checkpoints. Quizzes, checkoffs, and exams require enrollment; self-learners can use the public past exams, study guides, and local project tests.
+These twelve weeks form a self-study schedule. Official Fall 2026 dates from the [course calendar](https://cs61a.org/fa26/) are shown separately for releases, checkpoints, and deadlines. Quizzes, checkoffs, and exams require enrollment; self-learners can use the public past exams, study guides, and local project tests.
 
 ### Week 1: Welcome, functions, and control
 - **Topic:** Course overview, Python functions, control statements, and environment diagrams (Lectures 1–4); Lab 0 and Lab 1; Homework 1 released.
@@ -72,24 +72,24 @@ This twelve-week plan follows the Fall 2026 lecture topics, homework releases, a
 - **Practice:** Finish Homework 3 and start Cats Phase 1 typing logic.
 - **Checkable output:** Homework 3 local tests pass and the Cats Phase 1 typing tests pass locally.
 
-### Week 5: Mutation, classes, and Cats
-- **Topic:** Mutation, classes, attributes, and inheritance (Lectures 18–21); Lab 6; Homework 5; Cats complete.
-- **Practice:** Finish Cats Phases 1–4 in `cats.py`. Enrolled students submit the Cats checkpoint by September 28 and the full Cats project by October 2.
-- **Checkable output:** Cats tests and GUI checks passing, only `cats.py` modified, and Homework 5 mutation tests passing.
+### Week 5: Recursive data and Cats
+- **Topic:** Recursive data, Lab 4 on linked lists, and the Cats project. Homework 4 (Recursive Data) was released on October 2.
+- **Practice:** Finish Cats Phases 1–4 in `cats.py`. Enrolled students submit the Cats checkpoint by September 28 and the full Cats project by October 2. Start Homework 4 once it is released.
+- **Checkable output:** Cats tests and GUI checks passing, only `cats.py` modified, and Homework 4 recursive data tests passing after its release.
 
-### Week 6: Inheritance, iterators, and generators
-- **Topic:** Inheritance, iterators, generators, and object examples (Lectures 21–25); Lab 7; Homework 6; Ants released; Midterm 2 in the week of October 5.
-- **Practice:** Complete Homework 6, start Ants Phase 1, and take the computer-based Midterm 2 practice set.
-- **Checkable output:** Homework 6 class tests passing, Ants basic gameplay tests passing, and a timed Midterm 2 practice result.
+### Week 6: Mutation, classes, and Midterm 2
+- **Topic:** Mutation, classes, attributes, and inheritance (Lectures 18–21), plus Lab 5 on trees. Homework 5 (List Mutation) was released on October 9. Midterm 2 was in the week of October 5.
+- **Practice:** Complete Homework 5 after its release, take the computer-based Midterm 2 practice set, and start Ants Phase 1 after the project opens on October 12.
+- **Checkable output:** Homework 5 list mutation tests passing, Ants basic gameplay tests passing, and a timed Midterm 2 practice result.
 
-### Week 7: Efficiency and functional programming in Gleam
-- **Topic:** Efficiency, functional programming, algebraic data types, immutable data, and Gleam (Lectures 24, 27–29); Lab 8; Homework 7; Ants checkpoints and completion.
-- **Practice:** Complete Homework 7 in Gleam and finish all three Ants phases. Enrolled students submit Phase 1 by October 16, Phases 1–2 by October 21, and the complete project by October 23 on Gradescope.
-- **Checkable output:** Gleam homework tests pass, and all required Ants local tests and GUI checks pass.
+### Week 7: Classes, iterators, and Ants
+- **Topic:** Classes, iterators, generators, and efficiency (Lectures 20–24), plus Labs 6 and 7. Homework 6 (Classes) was released on October 16.
+- **Practice:** Complete Homework 6 and finish all three Ants phases. Enrolled students submit Phase 1 by October 16, Phases 1–2 by October 21, and the complete project by October 23 on Gradescope.
+- **Checkable output:** Homework 6 class tests pass, and all required Ants local tests and GUI checks pass.
 
 ### Week 8: Interpreters and web applications
-- **Topic:** Interpreters, web applications, browsers, and applications (Lectures 30–33); Lab 9; Homework 8; Animator released.
-- **Practice:** Complete Homework 8 interpreter exercises, choose Gleam or TypeScript Animator, and start Phase 1 interpreter problems.
+- **Topic:** Interpreters, web applications, browsers, and applications (Lectures 30–33); Begin with functional programming and algebraic data types (Lectures 27–29), Homework 7 (Gleam), released on October 30, and Lab 8. Then move to Lab 9, Homework 8, and Animator.
+- **Practice:** After Homework 7 local tests pass, complete Homework 8 interpreter exercises, choose Gleam or TypeScript Animator, and start Phase 1 interpreter problems.
 - **Checkable output:** Homework 8 tests passing and Animator interpreter problems 1–4 passing local tests.
 
 ### Week 9: SQL fundamentals and Animator checkpoint

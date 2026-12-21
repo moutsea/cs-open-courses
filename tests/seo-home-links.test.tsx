@@ -1009,3 +1009,17 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R10 CS61A places Homework 4–7 after their official releases (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] }) }))
+    assert.match(document.querySelector('article')?.textContent ?? '', /self-study schedule.*Official Fall 2026 dates|自学节奏.*2026 年秋季官方日期/)
+    const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)')).textContent ?? ''
+    for (const [section, assignment, day] of [[5, 4, 2], [6, 5, 9], [7, 6, 16], [8, 7, 30]]) {
+      assert.match(week(section), new RegExp('Homework ' + assignment + '.*(?:October ' + day + '\\b|10 月 ' + day + ' 日)'))
+      assert.doesNotMatch(week(section - 1), new RegExp('Homework ' + assignment + '\\b'))
+    }
+    assert.match(week(5), /Cats.*(?:October 2|10 月 2 日)/s)
+    assert.match(week(7), /Ants.*(?:October 23|10 月 23 日)/s)
+  })
+}

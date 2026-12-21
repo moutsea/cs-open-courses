@@ -50,7 +50,7 @@
 
 ## 自学周计划
 
-以下 12 周对应 2026 年秋季讲授主题、Homework 发布时间与项目节点。Quiz、checkoff 与考试需要选课；自学者可使用公开的历年试卷、复习指南和项目本地测试。
+以下 12 周是自学节奏。[课程日历](https://cs61a.org/fa26/)中的 2026 年秋季官方日期另行标明，涵盖发布、检查点和截止日期。Quiz、checkoff 与考试需要选课；自学者可使用公开的历年试卷、复习指南和项目本地测试。
 
 ### 第 1 周：欢迎、函数与控制
 - **主题：** 课程概览、Python 函数、控制语句与环境图（第 1–4 讲）；Lab 0、Lab 1；发布 Homework 1。
@@ -72,24 +72,24 @@
 - **练习：** 完成 Homework 3，开始 Cats Phase 1 打字逻辑。
 - **可检查产出：** Homework 3 本地测试通过，Cats Phase 1 打字测试在本地通过。
 
-### 第 5 周：可变状态、类与 Cats
-- **主题：** 可变状态、类、属性与继承（第 18–21 讲）；Lab 6；Homework 5；完成 Cats。
-- **练习：** 在 `cats.py` 中完成 Cats Phase 1–4。选课者在 9 月 28 日前提交 checkpoint，在 10 月 2 日前提交完整项目。
-- **可检查产出：** Cats 测试与 GUI 检查通过、只改动 `cats.py`，Homework 5 可变状态测试通过。
+### 第 5 周：递归数据与 Cats
+- **主题：** 递归数据、链表实验 Lab 4 与 Cats 项目。Homework 4（Recursive Data）于 10 月 2 日发布。
+- **练习：** 在 `cats.py` 中完成 Cats Phase 1–4。选课者在 9 月 28 日前提交 checkpoint，在 10 月 2 日前提交完整项目。Homework 4 发布后开始做。
+- **可检查产出：** Cats 测试与 GUI 检查通过、只改动 `cats.py`。Homework 4 发布后，通过递归数据题的本地测试。
 
-### 第 6 周：继承、迭代器与生成器
-- **主题：** 继承、迭代器、生成器与对象示例（第 21–25 讲）；Lab 7；Homework 6；发布 Ants；10 月 5 日当周期中 2。
-- **练习：** 完成 Homework 6，开始 Ants Phase 1，并完成机考期中 2 的练习题。
-- **可检查产出：** Homework 6 类测试通过、Ants 基础玩法测试通过，以及一次计时期中 2 练习结果。
+### 第 6 周：可变状态、类与期中 2
+- **主题：** 可变状态、类、属性与继承（第 18–21 讲），以及树结构实验 Lab 5。Homework 5（List Mutation）于 10 月 9 日发布。期中 2 在 10 月 5 日当周举行。
+- **练习：** 等 Homework 5 发布后完成作业，完成机考期中 2 的练习题，并在 10 月 12 日发布 Ants 后开始 Phase 1。
+- **可检查产出：** Homework 5 列表修改测试通过、Ants 基础玩法测试通过，以及一次计时期中 2 练习结果。
 
-### 第 7 周：效率与 Gleam 函数式编程
-- **主题：** 效率、函数式编程、代数数据类型、不可变数据与 Gleam（第 24、27–29 讲）；Lab 8；Homework 7；Ants checkpoint 与完整提交。
-- **练习：** 完成 Gleam 版 Homework 7 和 Ants 的三个阶段。选课者通过 Gradescope 于 10 月 16 日前提交 Phase 1、10 月 21 日前提交 Phase 1–2、10 月 23 日前提交完整项目。
-- **可检查产出：** Gleam 作业测试通过，Ants 必做题的本地测试与 GUI 检查通过。
+### 第 7 周：类、迭代器与 Ants
+- **主题：** 类、迭代器、生成器与效率（第 20–24 讲），以及 Lab 6 和 Lab 7。Homework 6（Classes）于 10 月 16 日发布。
+- **练习：** 完成 Homework 6 和 Ants 的三个阶段。选课者通过 Gradescope 于 10 月 16 日前提交 Phase 1、10 月 21 日前提交 Phase 1–2、10 月 23 日前提交完整项目。
+- **可检查产出：** Homework 6 的类测试通过，Ants 必做题的本地测试与 GUI 检查通过。
 
 ### 第 8 周：解释器与 Web 应用
-- **主题：** 解释器、Web 应用、浏览器与应用（第 30–33 讲）；Lab 9；Homework 8；发布 Animator。
-- **练习：** 完成 Homework 8 解释器练习，选择 Gleam 或 TypeScript 版 Animator，并开始 Phase 1 解释器题目。
+- **主题：** 解释器、Web 应用、浏览器与应用（第 30–33 讲）；先学习函数式编程和代数数据类型（第 27–29 讲），做 Homework 7（Gleam，10 月 30 日发布）与 Lab 8，再进入 Lab 9、Homework 8 与 Animator。
+- **练习：** 通过 Homework 7 本地测试后，完成 Homework 8 解释器练习，选择 Gleam 或 TypeScript 版 Animator，并开始 Phase 1 解释器题目。
 - **可检查产出：** Homework 8 测试通过，Animator 解释器 Problem 1–4 通过本地测试。
 
 ### 第 9 周：SQL 基础与 Animator Checkpoint 1
