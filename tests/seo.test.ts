@@ -2183,3 +2183,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(weekFour, /CPU (?:emulator|模拟器)/i, locale)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS110 Winter 2020 Lab 3 covers the three official problems (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'computer-systems-basics/CS110')
+    const lab = course.content.match(/^- \*\*(?:Lab 3,|实验 3（).*$/m)?.[0] ?? ''
+    const subjects = locale === 'zh'
+      ? /多进程 mergesort.*SIGSTOP.*SIGCONT.*内存映射.*进程调度/
+      : /multiprocess mergesort.*SIGSTOP.*SIGCONT.*memory mapping.*process scheduling/
+    assert.match(lab, subjects, locale)
+    const evidence = locale === 'zh'
+      ? /合并顺序.*页边界.*阻塞.*就绪/
+      : /merge order.*page boundaries.*blocked.*ready/
+    assert.match(lab, evidence, locale)
+    assert.doesNotMatch(lab, /with threads|speedup|多线程|加速比/i, locale)
+  })
+}
