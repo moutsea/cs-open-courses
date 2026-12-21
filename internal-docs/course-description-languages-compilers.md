@@ -141,3 +141,10 @@
 ## 第十六轮复审事实核对
 
 - [CS242 Fall 2019 A2 第 2.2 题](https://stanford-cs242.github.io/f19/assignments/assign2/#22-new-semantics-15)占作业 15%，要求在书面解答第 2 部分给出保持动态作用域的 `let` 操作语义。双语作业清单与第 2 周产出分别列出第 2.1 题求值证明、第 2.2 题操作语义与第 3 题类型安全分析。双语渲染回归覆盖清单和周产出。
+
+## 第十七轮复审事实核对
+
+- 2026-12-22 核对 [CS242 Fall 2019 A6 第 1.3 节](https://stanford-cs242.github.io/f19/assignments/assign6/#13-converting-to-linear-types-20)，该节占作业 20%，要求改造 `assign6/program/ocaml/src/slang.ml` 的类型检查器，每个绑定变量恰好使用一次，函数调用次数不受限制。[官方 `main.ml` 第 68–69 行](https://github.com/stanford-cs242/f19-assignments/blob/master/assign6/program/ocaml/src/main.ml#L68-L69)要求拒绝重复使用变量的 `p_overused_var` 和未使用变量的 `p_unused_var`。
+- 遗漏源于中英文 Markdown 的 A6 清单及第 6 周安排，两处现均明确类型检查器规则及两个拒绝用例。沿 `loadCourse` → `markdownToHTML` → `MDXRenderer` 核对展示链路。扩展原有 A6 双语回归，分别检查作业清单、第 6 周练习与产出。正文修改前，两种语言的四个子检查均失败，修改后 6/6 通过（含两个父用例）。
+- 本轮全量核验均退出 0，`npm run test:seo` 为 459/459（含新增的四个子检查），`npm run test:ui` 为 30/30，`npm run test:gaps` 为 124/124，`tsc --noEmit`、`npm run lint` 和 `npm run build` 通过。构建生成 445 个静态页面；双语 CS242 生产 HTML 分别核对清单、练习和产出，本卡 20 个生产课程页的正文、H1、描述与 canonical 均通过检查。
+- 用 `npm run data:generate` 重新生成 148 条搜索记录与 296 条课程修订记录。相对本轮评审 HEAD `e53b239`，仅两个 CS242 修订条目的哈希及提交时间变化，296 个正文哈希全部匹配；搜索索引与目录路由逐字节一致。构建后再生成一遍，三个派生文件均逐字节稳定。复审继续覆盖 `b191994..HEAD` 的完整 26 文件及原始 10 对课程需求。

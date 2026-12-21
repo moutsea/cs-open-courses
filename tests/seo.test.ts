@@ -1761,7 +1761,7 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
-  test(`CS242 A6 includes the Problem 1 written submission (${locale})`, async () => {
+  test(`CS242 A6 includes the Problem 1 write-up and linear type checker (${locale})`, async (t) => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
     const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
@@ -1781,6 +1781,27 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week, locale === 'zh'
       ? /可检查产出：<\/strong> 第 1 题书面答案齐备，两组测试通过/
       : /Checkable output:<\/strong> The Problem 1 write-up is complete and both test suites pass/)
+
+    const section13 = locale === 'zh' ? /第 1\.3 节[^。]*占作业 20%/ : /Section 1\.3[^.]*20% of the assignment/
+    const linearTypeChecker = locale === 'zh'
+      ? /改造 <code>assign6\/program\/ocaml\/src\/slang\.ml<\/code> 的类型检查器，要求每个绑定变量恰好使用一次，函数调用次数不受限制/
+      : /update the type checker in <code>assign6\/program\/ocaml\/src\/slang\.ml<\/code> so each bound variable is used exactly once and functions may be called any number of times/i
+    const rejectsBothCases = locale === 'zh'
+      ? /拒绝重复使用变量的 <code>p_overused_var<\/code> 和未使用变量的 <code>p_unused_var<\/code>/
+      : /reject <code>p_overused_var<\/code> for repeated use and <code>p_unused_var<\/code> for an unused binding/i
+
+    await t.test('assignment checklist', () => {
+      assert.match(assignment, section13)
+      assert.match(assignment, linearTypeChecker)
+      assert.match(assignment, rejectsBothCases)
+    })
+    await t.test('week 6 practice and output', () => {
+      const practice = week.split('\n').find(line => /<strong>(?:Practice:|练习：)<\/strong>/.test(line)) || ''
+      const output = week.split('\n').find(line => /<strong>(?:Checkable output:|可检查产出：)<\/strong>/.test(line)) || ''
+      assert.match(practice, section13)
+      assert.match(practice, linearTypeChecker)
+      assert.match(output, rejectsBothCases)
+    })
   })
 }
 
