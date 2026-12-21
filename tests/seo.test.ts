@@ -507,6 +507,19 @@ test('Stanford CS230 caps each eligible late submission regardless of the late-d
   }
 })
 
+test('MIT EML Week 3 quantization refers to Lab 4 in both languages', async t => {
+  const coursePath = 'machine-learning-systems/EML'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const week = html.match(/<h3[^>]*>(?:Week 3: Quantization|第 3 周：量化)<\/h3>([\s\S]*?)(?=<h[23]\b)/)?.[1] ?? ''
+      assert.match(week, locale === 'zh' ? /实验 4 在后续日程发布/ : /Lab 4 is released later in the schedule/)
+      assert.doesNotMatch(week, /实验 3|Lab 3/)
+    })
+  }
+})
+
 test('Stanford CS230 project proposal requires both Gradescope and Ed submissions', async t => {
   const coursePath = 'deep-learning/CS230'
   for (const locale of ['en', 'zh'] as const) {
