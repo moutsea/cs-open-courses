@@ -40,8 +40,8 @@ The course is one cumulative project: grow a compiler from a single `main` funct
 2. **Lv1 — Compile `main`:** implement lexing/parsing for the minimal `main` grammar and generate Koopa IR. Output: Koopa IR for a function returning a constant. Check: the file passes Koopa validation and the level's local tests.
 3. **Lv2 — First target code:** lower Koopa IR for the minimal `main` to RISC-V assembly. Output: RV32 assembly that returns the expected value. Check: local tests run the assembly and compare behavior.
 4. **Lv3 — Expressions:** support unary operators, arithmetic, comparisons and logical expressions. Output: IR and assembly for expression test programs. Check: all operator precedence and short-circuit/boolean cases in the level tests pass.
-5. **Lv4 — Constants and variables:** support local variables, assignments and constants. Output: stack-frame allocation and load/store instructions. Check: local variable initialization and shadowing tests pass.
-6. **Lv5 — Blocks and scopes:** implement nested blocks and lexical scope. Output: correctly resolved variable bindings. Check: tests that distinguish outer and inner bindings pass.
+5. **Lv4 — Constants and variables:** support local variables, assignments and constants. Output: stack-frame allocation and load/store instructions. Check: tests for declarations, initializers and assignments pass.
+6. **Lv5 — Blocks and scopes:** implement nested blocks and lexical scope. Output: correctly resolved variable bindings. Check: in nested blocks, inner bindings shadow outer bindings of the same name.
 7. **Lv6 — `if` statements:** translate `if`/`if-else` and short-circuit conditions. Output: basic blocks and branch instructions. Check: nested conditionals and side-effect ordering match the expected output.
 8. **Lv7 — `while` loops:** support loops, `break` and `continue`. Output: loop headers, exits and back edges. Check: loop-termination and nested-loop tests pass.
 9. **Lv8 — Functions and globals:** implement function definitions/calls, calling conventions, SysY library functions and global variables. Output: correct argument passing, return values and global data layout. Check: recursive and multi-argument tests pass.
@@ -81,13 +81,13 @@ This ten-week plan follows the documentation levels. It is a self-designed sched
 #### Week 5: Lv4 — constants and variables
 
 - **Topic:** Local variables, initializers, constants and stack frames.
-- **Practice:** Add stack allocation and load/store generation; check large offsets and shadowing.
+- **Practice:** Add stack allocation and load/store generation. Test declarations, initializers and assignments, including cases with large stack offsets.
 - **Checkable output:** Lv4 tests pass and stack frames are documented in a short note.
 
 #### Week 6: Lv5 — blocks and scopes
 
 - **Topic:** Nested blocks, lexical scope and symbol-table lookup.
-- **Practice:** Maintain a scoped symbol table and verify that inner declarations do not overwrite outer bindings.
+- **Practice:** Maintain a scoped symbol table. Verify that inner bindings shadow outer bindings of the same name and that the outer bindings are visible again after leaving the block.
 - **Checkable output:** Lv5 scope tests pass with a symbol-table trace for one nested example.
 
 #### Week 7: Lv6 — conditionals and short-circuit logic

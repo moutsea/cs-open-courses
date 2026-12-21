@@ -876,3 +876,22 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week, /where time and allocations|时间与分配热点/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Compilers checks shadowing only after introducing nested blocks in Lv5 (${locale})`, async () => {
+    const coursePath = 'compilers/PKU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lv4 = html.split('\n').find(line => line.startsWith('<li><strong>Lv4')) || ''
+    const lv5 = html.split('\n').find(line => line.startsWith('<li><strong>Lv5')) || ''
+    const week5 = html.match(/<h4[^>]*>(?:Week 5|第 5 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const week6 = html.match(/<h4[^>]*>(?:Week 6|第 6 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    for (const section of [lv4, week5]) {
+      assert.match(section, locale === 'zh' ? /声明、初始化与赋值/ : /declarations, initializers and assignments/)
+      assert.doesNotMatch(section, /shadow|遮蔽/)
+    }
+    for (const section of [lv5, week6]) {
+      assert.match(section, locale === 'zh' ? /内层同名绑定遮蔽外层绑定/ : /inner bindings shadow outer bindings of the same name/)
+    }
+  })
+}
