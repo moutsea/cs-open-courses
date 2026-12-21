@@ -151,6 +151,24 @@ test('Berkeley LLM Agents explains recording access in both languages', async t 
   }
 })
 
+test('Berkeley LLM Agents week 1 evaluates self-correction with retained initial and revised answers', async t => {
+  const path = ['large-language-models', 'Berkeley-LLM-Agents']
+  for (const [locale, practiceRule, outputRule] of [
+    ['en', /critique.*revise.*initial answer/i, /retain.*initial and revised answers.*correct.*introduced errors/i],
+    ['zh', /复查.*修订.*初答/, /保留.*初答.*修订稿.*纠正.*引入错误/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(path, locale)
+      const week1Start = content.indexOf(locale === 'en' ? '#### Week 1:' : '#### 第 1 周：')
+      const week2Start = content.indexOf(locale === 'en' ? '#### Week 2:' : '#### 第 2 周：', week1Start)
+      assert.ok(week1Start >= 0 && week2Start > week1Start, `${locale}: week 1 section`)
+      const week1 = content.slice(week1Start, week2Start)
+      assert.match(week1, practiceRule, `${locale}: asks for a review and revision of the initial answer`)
+      assert.match(week1, outputRule, `${locale}: preserves and evaluates both answer versions`)
+    })
+  }
+})
+
 test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
   const path = ['deep-generative-models', 'CMU10423']
   for (const [locale, opening, weighting, bonus, example] of [

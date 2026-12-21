@@ -39,8 +39,8 @@ This eight-week sequence follows the Fall 2024 lecture topics as a self-study pl
 #### Week 1: LLM reasoning foundations
 
 - **Topic:** Chain-of-thought prompting, self-correction limits, premise order, and reasoning benchmarks.
-- **Practice:** Compare direct answering, chain-of-thought prompting, and self-consistency on a small reasoning set.
-- **Checkable output:** Accuracy table with prompts, model settings, and examples where self-correction fails.
+- **Practice:** Ask a model to answer a small reasoning set, critique and revise each initial answer, and retain both versions. Compare the revisions with self-consistency voting.
+- **Checkable output:** Accuracy table with prompts and model settings that retains the initial and revised answers, and checks whether each revision corrected an error or introduced errors.
 
 #### Week 2: Agent history and tool-use basics
 
