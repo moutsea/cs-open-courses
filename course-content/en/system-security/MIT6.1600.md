@@ -21,8 +21,8 @@ The weekly sequence below is a self-designed study plan around the public lectur
 ### Week 1: Security principles and password authentication
 
 - **Topic:** Security goals, authentication, password storage, collision resistance, and file authentication.
-- **Practice:** Read Lectures 1-3 and the Lab 0 handout; analyze why salted, slow password hashes resist offline guessing, then complete the Lab 0 Python template and written questions.
-- **Checkable output:** Lab 0 sol.py and questions.pdf with a short explanation of the password-storage tradeoffs.
+- **Practice:** Read Lectures 1–3 and the Lab 0 handout, then review a sample password-storage configuration for salt handling, hash choice, and work factor.
+- **Checkable output:** A password-storage audit checklist documenting the expected setting, observed setting, and any remediation.
 
 ### Week 2: Hash structures and Merkle trees
 
@@ -45,14 +45,14 @@ The weekly sequence below is a self-designed study plan around the public lectur
 ### Week 5: Secure-system architecture and side channels
 
 - **Topic:** Architecting secure systems, isolation, CPU timing attacks, and performance side channels.
-- **Practice:** Read Lectures 12-15 and complete the Lab 3 performance and side-channel exercises on local machines only.
-- **Checkable output:** Lab 3 templates and a written analysis of measurement noise, assumptions, and mitigations.
+- **Practice:** Read Lectures 12–15 and the Lab 3 handout, then review constant-time library use and process isolation in a sample design.
+- **Checkable output:** A side-channel mitigation report mapping each risk to a control and recording its limitations.
 
 ### Week 6: Isolation and software trust
 
 - **Topic:** Isolation, software trust, privilege separation, and runtime defenses.
-- **Practice:** Read Lectures 16-19 and complete Lab 4 by analyzing Python and WebAssembly isolation boundaries in the local grader.
-- **Checkable output:** Lab 4 code and a comparison of Python and WebAssembly isolation guarantees.
+- **Practice:** Read Lectures 16–19 and the Lab 4 handout, then review the capabilities granted to a sample Python component and a WebAssembly module.
+- **Checkable output:** An isolation boundary checklist documenting each component’s allowed access and how to verify the restrictions.
 
 ### Week 7: Software security and fuzzing
 
@@ -72,11 +72,11 @@ The weekly sequence below is a self-designed study plan around the public lectur
 
 Six Python 3 labs are published through the public mit-pdos/6.1600-labs repository; submission and grading run on Gradescope, and Lab 0 is mandatory.
 
-- **Lab 0: Password cracking:** Steps: implement the password-storage and collision analysis in sol.py, answer questions.tex, and submit sol.py, questions.pdf, and supplementary files. Check: Gradescope autograder plus written answers. Pitfalls: autograder timeouts vary by problem, answers must not be hard-coded, and Lab 0 doubles as prerequisite self-check.
-- **Lab 1: Merkle trees:** Steps: implement the tree, run warm-up exercises, and test the three included verification scenarios. Check: attack.py and the written questions. Pitfalls: verify proof shapes and leaf ordering carefully; make check and make venv do not run natively on Windows.
-- **Lab 2: Bad randomness:** Steps: implement the ECDSA and WEP analysis templates and answer the theory problems. Check: ecdsa/sol.py, wep/attacker.py, and the Lab 2 Questions assignment. Pitfalls: state the randomness assumption clearly and reconcile code output with the theory answers.
-- **Lab 3: Performance and side channels:** Steps: complete the timing and SSH side-channel tasks in timing/attacker.py and ssh/attack.py and answer Problem 1. Check: hidden grader functions and the zero-point practice testing assignments. Pitfalls: tests are nondeterministic, so repeat runs and do not rely on a single measurement.
-- **Lab 4: Isolation:** Steps: complete the four Python isolation puzzles in attack.py and the WebAssembly exercise without modifying grader.py. Check: grader.py results and written answers. Pitfalls: modifying the grader invalidates the submission, and each puzzle tests a different isolation assumption.
+- **Lab 0: Password cracking:** Review password-storage controls described in the handout. Check: a password-storage audit checklist covering salt handling, hash choice, and work factor. Pitfall: assuming a salt eliminates the need for a suitable work factor.
+- **Lab 1: Merkle trees:** Verify inclusion proofs using a local tree. Check: valid proofs pass, and tampered leaves and invalid paths fail the malformed-proof rejection tests. Pitfall: ignoring leaf ordering when verifying a proof.
+- **Lab 2: Bad randomness:** Review the use of maintained cryptographic libraries and system randomness in a sample configuration. Check: a randomness configuration checklist documents the source of randomness and library defaults. Pitfall: leaving a deterministic test source enabled in production.
+- **Lab 3: Performance and side channels:** Review constant-time library use and process isolation for a sample service. Check: a side-channel mitigation report names the control and its scope. Pitfall: assuming a library guarantee covers all application code.
+- **Lab 4: Isolation:** Review the host capabilities granted to Python and WebAssembly components. Check: an isolation boundary checklist maps each permission to the component that needs it. Pitfall: granting filesystem or network access by default.
 - **Lab 5: Fuzzing:** Steps: use Atheris to fuzz the buggy MessagePack codec, report failing inputs, then build and test the codec. Check: starter repository tests and written answers. Pitfalls: define useful fuzz entry points and reproduce failures deterministically before patching.
 
 ### Self-designed defensive exercises

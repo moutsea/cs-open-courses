@@ -671,3 +671,24 @@ test('system-security rewrites document verified versions, access limits and pre
   assert.equal(bitcoinGuide.zh?.title, '普林斯顿 比特币与加密货币技术：教材免费')
   assert.equal(bitcoinGuide.source, 'https://www.coursera.org/learn/cryptocurrency')
 })
+
+test('MIT security guides keep the reviewed lab practice defensive', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    for (const slug of ['MIT6.1600', 'MIT6.858']) {
+      const coursePath = 'system-security/' + slug
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const label = locale + '/' + slug
+      if (slug === 'MIT6.1600') {
+        assert.doesNotMatch(html, /\b(?:sol\.py|attack(?:er)?\.py)\b/, label)
+        const checks = locale === 'zh'
+          ? [/口令存储审计清单/, /畸形证明拒绝测试/, /随机数配置检查表/, /侧信道缓解报告/, /隔离边界清单/]
+          : [/password-storage audit checklist/, /malformed-proof rejection tests/, /randomness configuration checklist/, /side-channel mitigation report/, /isolation boundary checklist/]
+        for (const check of checks) assert.match(html, check, label)
+      } else {
+        assert.doesNotMatch(html, /complete the browser-attack exercises|完成浏览器练习/, label)
+        assert.match(html, locale === 'zh' ? /同源策略与 Cookie 作用域的回归测试/ : /regression tests for same-origin policy and cookie scope/, label)
+      }
+    }
+  }
+})

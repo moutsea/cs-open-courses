@@ -564,12 +564,12 @@
     "lastModified": "2026-12-21T07:13:14.000Z"
   },
   "en/system-security/MIT6.1600.md": {
-    "hash": "6175282a34e01b6f4f1997c5a9a22eff949758acf729a4c8c140ce2ac9f26603",
-    "lastModified": "2026-12-21T07:13:14.000Z"
+    "hash": "7c725a25bfc47cf44bb76a5a0410a902c52a055adb446976cf4e069fd71d0a4f",
+    "lastModified": "2026-12-21T07:40:41.000Z"
   },
   "en/system-security/MIT6.858.md": {
-    "hash": "7a332818c57455c00e6151b1b4d810f64830f294d2383ab552b05a05e7b0a10a",
-    "lastModified": "2026-12-21T07:13:14.000Z"
+    "hash": "d582167d0e368c7e071709772f36a74ba4b83f35b25330f1a89a37a63eafa1ed",
+    "lastModified": "2026-12-21T07:40:41.000Z"
   },
   "en/system-security/SEEDLabs.md": {
     "hash": "22d9f6542c02431a2725c9dda6f152d65726d3c0d12d09ea19da0e1f0b9f6879",
@@ -1156,12 +1156,12 @@
     "lastModified": "2026-12-21T07:13:14.000Z"
   },
   "zh/system-security/MIT6.1600.md": {
-    "hash": "48e7f377e73487532a2f07fbed666d332d14504f988ec8ebd2f18f31acdfcca5",
-    "lastModified": "2026-12-21T07:13:14.000Z"
+    "hash": "f6ce57dfddfab66ce78482edc5ffb4e4f01c6df6bd846c4cbbf6a06479c5374e",
+    "lastModified": "2026-12-21T07:40:41.000Z"
   },
   "zh/system-security/MIT6.858.md": {
-    "hash": "486c193df7dfc8cfbaf519c131349490a1d347555a7776888af84ec2efd13c21",
-    "lastModified": "2026-12-21T07:13:14.000Z"
+    "hash": "78d3af38ebecea351971bb2f0f886f96c319aa6f493d42e8496541a06ecafe87",
+    "lastModified": "2026-12-21T07:40:41.000Z"
   },
   "zh/system-security/SEEDLabs.md": {
     "hash": "db7df40d914cde127f6d8af730c1288ec48b53cb941db05e5ce3993507b32979",
