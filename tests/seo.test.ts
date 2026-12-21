@@ -998,6 +998,11 @@ checkReviewedCourseSections('computer-networks/CS144', [
     [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]]
 ])
 
+checkReviewedCourseSections('computer-networks/CS168', [
+  ['Project 2', [/submit only <code>dv_router\.py<\/code> to Gradescope/i],
+    [/仅向 Gradescope 提交 <code>dv_router\.py<\/code>/]]
+])
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
