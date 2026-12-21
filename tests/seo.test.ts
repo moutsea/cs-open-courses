@@ -417,6 +417,22 @@ const deepLearningAndSystemsPaths = [
   'machine-learning-systems/EML', 'machine-learning-systems/MLC'
 ] as const
 
+test('LHY Homework 8 separates the NTU COOL quiz from self-study experiments', async t => {
+  const coursePath = 'deep-learning/LHY'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const homework = html.match(/<h3[^>]*>(?:Homework 8:|作业 8：)[^<]*<\/h3>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(homework, locale === 'zh'
+        ? /只需在 NTU COOL 完成并提交测验，含 18 道论文阅读题和 2 道编程题/
+        : /only submission is the NTU COOL quiz, which contains 18 paper-reading questions and 2 coding questions/)
+      assert.match(homework, locale === 'zh' ? /自学练习[^\n]*计算开销/ : /Self-study exercise[^\n]*compute cost/)
+      assert.doesNotMatch(homework, /提交[^。<]*预测|公开榜单|submit predictions|public leaderboard/i)
+    })
+  }
+})
+
 test('CS224w bilingual study plans put Fall 2026 Colab deadlines in their official weeks', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {
