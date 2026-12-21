@@ -1708,6 +1708,31 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A2 includes the typed extensions write-up (${locale})`, async t => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lines = html.split('\n')
+    const assignment = lines.find(line => line.startsWith('<li><strong>Lambda Theory')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 2|第 2 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const output = week.split('\n').find(line => /<strong>(?:Checkable output|可检查产出)/.test(line)) || ''
+
+    for (const [label, section] of [['assignment', assignment], ['week 2 output', output]] as const) {
+      await t.test(label, () => {
+        assert.match(section, locale === 'zh' ? /第 3 题[^。]*40%/ : /Problem 3[^.]*40%/)
+        assert.match(section, /<code>let<\/code>[^\n]*<code>rec<\/code>/)
+        assert.match(section, locale === 'zh'
+          ? /不安全[^。]*反例[^。]*说明[^。]*违反/
+          : /counterexample[^.]*unsafe[^.]*explain[^.]*violates/)
+        assert.match(section, locale === 'zh'
+          ? /证明另一套[^。]*进展性与保持性/
+          : /prove (?:both )?progress and preservation for the other/i)
+      })
+    }
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`CS242 A5 checks the browser tests and the written WASM rules (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
