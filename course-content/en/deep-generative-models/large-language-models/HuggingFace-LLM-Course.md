@@ -43,8 +43,8 @@ This eight-week plan follows the course chapters as a self-study sequence, not a
 #### Week 2: Using Transformers
 
 - **Topic:** Chapter 2 pipeline internals, models, tokenizers, padding and truncation, batching, and optimized inference.
-- **Practice:** Run a model directly with `AutoTokenizer` and `AutoModel`, batching several sequences with attention masks.
-- **Checkable output:** Script that matches pipeline predictions and handles variable-length batches correctly.
+- **Practice:** Load the same checkpoint as the Week 1 sentiment pipeline with `AutoTokenizer` and `AutoModelForSequenceClassification`. Batch the same variable-length inputs with padding and attention masks.
+- **Checkable output:** Apply `softmax` to the classifier logits across labels and use `model.config.id2label` to name the highest-scoring label. Compare the labels and scores with the pipeline on the same inputs.
 
 #### Week 3: Fine-tuning
 

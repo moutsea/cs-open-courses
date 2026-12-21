@@ -43,8 +43,8 @@ Hugging Face 免费自定进度 LLM 课程，通过 Notebook 与测验学习 Tra
 #### 第 2 周：使用 Transformers
 
 - **主题：** 第 2 章 pipeline 内部机制、模型、分词器、填充与截断、批处理及优化推理。
-- **练习：** 直接使用 `AutoTokenizer` 与 `AutoModel` 运行模型，并用注意力掩码处理多条变长输入。
-- **可检查产出：** 与 pipeline 预测一致的脚本，且能正确处理变长批次。
+- **练习：** 用 `AutoTokenizer` 和 `AutoModelForSequenceClassification` 加载与第 1 周情感分析 pipeline 相同的检查点。对同一组变长输入做填充，并用注意力掩码批量推理。
+- **可检查产出：** 对分类器的 logits 沿标签维度做 `softmax`，再用 `model.config.id2label` 查出最高分对应的标签。用同一组输入对比脚本与 pipeline 的标签和分数。
 
 #### 第 3 周：微调
 

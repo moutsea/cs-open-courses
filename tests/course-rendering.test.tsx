@@ -323,6 +323,35 @@ test('the generative models roadmap opens with course choices and preserves attr
   }
 })
 
+test('Hugging Face Week 2 reproduces the sentiment pipeline with a classifier', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'HuggingFace-LLM-Course']
+  for (const [locale, heading, checkpoint, predictions] of [
+    ['en', /^Week 2:/, /same checkpoint as the Week 1 sentiment pipeline/, /labels and scores.*pipeline/],
+    ['zh', /^第 2 周：/, /与第 1 周情感分析 pipeline 相同的检查点/, /对比.*pipeline.*标签和分数/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const body = elements(article, 'div')[0].children
+      const start = body.findIndex(node =>
+        node.type === 'element' && node.tagName === 'h4' && heading.test(textContent(node)))
+      assert.ok(start >= 0, 'Week 2 heading is present')
+      const following = body.slice(start + 1)
+      const end = following.findIndex(node => node.type === 'element' && node.tagName === 'h4')
+      assert.ok(end > 0, 'the next week bounds the Week 2 exercise')
+      const week = following.slice(0, end)
+      const code = week.flatMap(node => elements(node, 'code').map(textContent))
+      assert.ok(code.includes('AutoTokenizer'))
+      assert.ok(code.includes('AutoModelForSequenceClassification'), 'the exercise needs a classification head')
+      assert.ok(!code.includes('AutoModel'))
+      const exercise = week.map(textContent).join(' ')
+      assert.match(exercise, checkpoint)
+      assert.match(exercise, /logits.*softmax|softmax.*logits/)
+      assert.match(exercise, /id2label/)
+      assert.match(exercise, predictions)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {
