@@ -121,6 +121,24 @@ test('Berkeley LLM Agents states the shared requirements and what replaces the l
   }
 })
 
+test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
+  const path = ['deep-generative-models', 'CMU10423']
+  for (const [locale, opening, weighting, bonus, example] of [
+    ['en', /Slot B opens when Slot A is due/, /higher score from Slot A or Slot B for each problem.*sum.*90%/,
+      /Slot A total exceeds 50%.*10 percentage points/, /40% in Slot A.*full marks in Slot B.*90%/],
+    ['zh', /Slot A 截止时开放 Slot B/, /每题取 Slot A 和 Slot B 的较高分.*合计.*90%/,
+      /Slot A 总分超过 50%.*10 个百分点/, /Slot A 得 40%.*Slot B 订正至全对.*90%/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const { content } = await getCourseContent(path, locale)
+      const document = parser.parse(await markdownToHTML(content, { locale, coursePath: path.join('/') }))
+      const scoring = elements(document, 'p').map(textContent).find(paragraph => paragraph.includes('Slot B') && paragraph.includes('Slot A'))
+      assert.ok(scoring)
+      for (const rule of [opening, weighting, bonus, example]) assert.match(scoring, rule)
+    })
+  }
+})
+
 test('same-page links resolve to sanitized IDs including encoded and already-prefixed names', () => {
   for (const id of ['resources', '课程资源', 'section one', '100%', 'user-content-resources', 'location']) {
     for (const fragment of [id, encodeURIComponent(id)]) {

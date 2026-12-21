@@ -15,7 +15,7 @@
 
 | 路径 | 英文正文 | 中文正文 | 本次处理与保留要点 |
 | --- | --- | --- | --- |
-| `deep-generative-models/CMU10423` | 重写 | 重写 | 对齐 Fall 2026（mlcourse.org/10423，Aran Nayebi、Matt Gormley）：Slot A 纯人工 / Slot B AI 辅助、5 次作业与 HW623、评分构成、三人项目和 11 月 5 日提案；保留原 Spring 2026 归档链接 |
+| `deep-generative-models/CMU10423` | 重写 | 重写 | 对齐 Fall 2026（mlcourse.org/10423，Aran Nayebi、Matt Gormley）：Slot A 纯人工，截止即开放 AI 辅助的 Slot B；逐题取高后合计乘 90%，Slot A 总分超过 50% 另加 10 个百分点。保留 5 次作业与 HW623、评分构成、三人项目和 11 月 5 日提案说明，以及 Spring 2026 归档链接 |
 | `deep-generative-models/CMU15-779` | 重写 | 重写 | 直接 CMU 主机超时，改用 Internet Archive 2026-10-21 快照（子页；首页重定向至 2026-09-06），核对 Fall 2025 课表、阅读论文、50% 项目与 30% 阅读作业；保留 AUTO-GENERATED 来源注释与自动更新来源行 |
 | `deep-generative-models/CS294-158` | 重写 | 重写 | 对齐 Spring 2024 归档：Pieter Abbeel 等、4 次作业、4 月 11 日期中、项目提案/里程碑/报告/视频与 60/10/30 评分；保留全部原链接并补项目页与作业仓库 |
 | `deep-generative-models/MIT6.S184` | 重写 | 重写 | 对齐 2026 版（IAP 2026，页面跳转 `/2026/`）：五讲、三个实验、arXiv:2506.02070（2026 版）、Gradescope via Canvas 权限；保留原裸网站 URL 与学时 `20` |
