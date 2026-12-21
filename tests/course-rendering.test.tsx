@@ -249,14 +249,15 @@ test('FSDL distinguishes the 2022 cohort project from the public self-study mate
 test('PKU Homework 1 offers a choice of environment for LoRA fine-tuning', async t => {
   const path = ['large-language-models', 'PKU-LLM-Alignment']
   for (const [locale, homework, environment] of [
-    ['en', /^Homework 1 is/, /LoRA fine-tuning.*Colab, (?:on )?a local machine, or (?:on )?another compute platform.*T5 GPU is an example.*no (?:specific|particular) GPU model/i],
-    ['zh', /^作业 1 为/, /LoRA 微调.*Colab、本机或常用计算平台.*单张 T5 GPU 是可选示例.*不要求特定 GPU 型号/]
+    ['en', /^Homework 1 is/, /LoRA fine-tuning.*Colab, (?:on )?a local machine, or (?:on )?another compute platform.*no (?:specific|particular) GPU model/i],
+    ['zh', /^作业 1 为/, /LoRA 微调.*Colab、本机或常用计算平台.*不要求特定 GPU 型号/]
   ] as const) {
     await t.test(locale, async () => {
       const article = elements(await renderCoursePage(locale, path), 'article')[0]
       const assignment = elements(article, 'p').map(textContent).find(text => homework.test(text))
       assert.ok(assignment)
       assert.match(assignment, environment)
+      assert.doesNotMatch(assignment, /\bT5\b/i, 'the assignment must not direct learners to a T5 GPU')
     })
   }
 })
