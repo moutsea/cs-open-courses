@@ -536,16 +536,16 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "en/software-engineering/17803.md": {
-    "hash": "f8263991f237dd84150a85bba2c093147bfb13cd9e20e1786a496827bd90be05",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "eff9b66ce4798d8d1ac86ae2402e6a7713b099f3e146aabddfc0d26451a712bb",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/software-engineering/6031.md": {
-    "hash": "a553f675f5596135d4c2d182eec5f491bcf80854deefdaaa823b81d615ee1fd0",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "50c6d15d5be033f5bdc54d6276bf503648805fe770a0a85101ac7f27c6bdde5f",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/software-engineering/CS169.md": {
-    "hash": "587af7db677407b9f9d2644bef1976f58da92e1539090ea7ec7904f284fe1415",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "22269e6d8ec302738cf4091a831d0e1e8e76579d68e126ba750b80e57663893b",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/system-security/Bitcoin-Cryptocurrency.md": {
     "hash": "616c75ecdbb2fdddfa360e6335f772a116824ccdb649274c601a5e56daa528d4",
@@ -576,20 +576,20 @@
     "lastModified": "2026-12-21T12:03:40.000Z"
   },
   "en/web-development/CS142.md": {
-    "hash": "20469eb3dee321b376d2001a14da05e03ae8d682c7ef09e7a9a06ebe23a0a402",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "d5e47eed7450fc5685483ae381ac553bb4e296389bf82171784ba2a1524d5964",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/web-development/CS571.md": {
-    "hash": "748cec93411bf790914a030b0576a0eac4c574095531f3eb0dc834c7d75f00f5",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "0edbbe053335fefde8a1a6c40c7ea1725b4ee93a7444e75d07f884d454ff63b9",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/web-development/fullstackopen.md": {
-    "hash": "f1554b16f8f32000f741038c5eb3bc096e0e96e78ce14c39d6e46af6a75f0669",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "a428c3d5aceb75dff6ded2ee88b5d89685c97951c40a3d8ce74dcd007cc953b5",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/web-development/mitweb.md": {
-    "hash": "72e8efb448b8d62166a4c1cd568712e97c8b079ca57c787eb177e0888306ac9a",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "a07558f0857e0649e9df1646ddac2d657a7563ce151fa19ee666230686f9633d",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/advanced-machine-learning/CMU10-708.md": {
     "hash": "85d632ff8ca1cbc91bbea2cc84f02cdf0cbccf7bf4bb067adbea91137201005f",
@@ -1128,16 +1128,16 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "zh/software-engineering/17803.md": {
-    "hash": "94726c4486fa19e1eee9e3fb0c14805a5a255bb64aeef628cba51508d53d050a",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "7bc1ba16d8e04e748065afc649e3a141c3f6e2fe43f4a7519db9109590e6df3c",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/software-engineering/6031.md": {
-    "hash": "617f394d2ed4a102ecf21bb6d7238c2264b0184233fe3ddee28754fe2f8f33d0",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "aa8f683c04f356e0606a99a23784cca32a86e6636d939d0ba8a85bbfaee81d70",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/software-engineering/CS169.md": {
-    "hash": "d9e2a86a89132f83ccdd386f7600dec9eec9177ea34c53aeb6f8d97124cd3ad5",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "35e18c780ce4dd3ff5ca880ff375dad05449030a6927e03d46d0fc5034dbd39c",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/system-security/Bitcoin-Cryptocurrency.md": {
     "hash": "74214c8c5fa3abc2c1974f1b1fa35de4eea5e4981f47d7cdaaaca7fbe4219389",
@@ -1168,19 +1168,19 @@
     "lastModified": "2026-12-21T12:03:40.000Z"
   },
   "zh/web-development/CS142.md": {
-    "hash": "ec1fb7769e93ca2239b4b89feb37747c7525f8d25251e9c9806008ae5075f062",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "d51eb81abb9ed7b0fbf75244456737e96a212a5db6e38b19b36d0f33b970f621",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/web-development/CS571.md": {
-    "hash": "c5fde51bde1fbf24d4483ba3f7d9081a50a76ff9cc56bd95b45e8e5bf8517e69",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "8720daa5b1f65636b9a9b8cdbb31929365c4a1da39f268bb3c24766ab7d65995",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/web-development/fullstackopen.md": {
-    "hash": "b4d60d7213b0dd52ab203a0f855625de2ff3eb57ea69a3fdd54413ebcd41170f",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "2a8f7ffa60dfd48871d25cfa49d4634579e8a2aefdd2a2e78423d247fa048750",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/web-development/mitweb.md": {
-    "hash": "2c308768d073ffa88cebd397ac5306b5916802ddcfa139499975f8048dea94e5",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "a8d334251ae70b645be91bc1024b7493f5e8884f2cbdb2f0b4981084421cc070",
+    "lastModified": "2026-12-21T18:01:51.000Z"
   }
 }
