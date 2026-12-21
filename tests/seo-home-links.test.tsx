@@ -1070,3 +1070,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(links.some(link => /Spring 2021 (?:course archive|课程归档)/.test(link.textContent ?? '')))
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R11 CS431 Week 12 verifies all targets for the seven assignments (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs431'] }) }))
+    const week = courseSection(document, /^(Week 12\b|第 12 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+    assert.match(output, locale === 'zh' ? /7 份作业.*全部测试/ : /all tests for the seven homework assignments/i)
+    assert.match(output, /grade-hello_server\.sh[^.。]*\bcache\b.*\btcp\b.*\bthread_pool\b/)
+    assert.match(output, /grade-hash_table\.sh[^.。]*\bgrowable_array\b.*\bsplit_ordered_list\b/)
+    assert.doesNotMatch(output, /seven homework test modules|7 个作业测试模块/i)
+  })
+}
