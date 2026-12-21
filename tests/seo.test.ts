@@ -1198,3 +1198,19 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+
+for (const locale of ['en', 'zh'] as const) {
+  test('CS161 Project 2 renders the checkpoints in order (' + locale + ')', async () => {
+    const coursePath = 'system-security/CS161'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const project = html.match(/<li><strong>Project 2[：:][^<]*<\/strong>(.*?)<\/li>/)?.[1] || ''
+    assert.match(project, locale === 'en'
+      ? /spec quiz.*design document.*then implement the eight required functions in Go.*testing checkpoint/
+      : /规格测验.*设计文档.*再用 Go 实现八个函数.*测试检查点/)
+    assert.match(project, locale === 'en'
+      ? /final design document.*test coverage.*code/
+      : /最终设计文档.*测试覆盖率.*代码/)
+  })
+}
