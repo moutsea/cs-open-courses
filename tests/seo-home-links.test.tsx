@@ -991,3 +991,21 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(guidance, /[Cc]lone the upstream repository directly.*private repository|直接克隆上游仓库.*私有仓库/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R10 CS110L gives public alternatives to invite-only exercises (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'CS110L'] }) }))
+    assert.match(document.querySelector('article')?.textContent ?? '', /starter code and supplied tests require.*invitations|起始代码和配套测试.*仓库邀请/)
+    for (const [week, official, output] of [
+      [3, 3, /inspect-fds.*(?:lists open file descriptors|列出.*文件描述符)/],
+      [4, 5, /(?:test.*plant.*animal|测试.*植物.*动物)/],
+      [9, 8, /parallel_map.*(?:input order|输入顺序)/]
+    ] as const) {
+      const section = courseSection(document, new RegExp('^(Week ' + week + '\\b|第 ' + week + ' 周)'))
+      assert.ok(section.querySelector('a[href="https://reberhardt.com/cs110l/spring-2021/assignments/week-' + official + '-exercises/"]'))
+      assert.match(section.textContent ?? '', new RegExp('cs110l/week' + official + '-YOURSUNETID'))
+      assert.match(section.lastElementChild?.textContent ?? '', /(?:Without an invitation|没有邀请)/)
+      assert.match(section.lastElementChild?.textContent ?? '', output)
+    }
+  })
+}
