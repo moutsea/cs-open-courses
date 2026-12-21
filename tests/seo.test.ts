@@ -1711,6 +1711,25 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Software Analysis distinguishes local and Docker grader prerequisites (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lines = html.split('\n')
+    const local = lines.find(line => /<li><strong>(?:Java and build tools|Java 与构建)/.test(line)) || ''
+    const grader = lines.find(line => /<li><strong>Docker grader/.test(line)) || ''
+
+    assert.match(local, locale === 'zh'
+      ? /需要 JDK 17\+、Python 3\.8\+ 和 Make/
+      : /requires JDK 17\+, Python 3\.8\+, and Make/)
+    assert.match(local, locale === 'zh'
+      ? /Make 调用仓库自带的 Gradle Wrapper（<code>\.\/gradlew<\/code>）/
+      : /Make invokes the bundled Gradle Wrapper \(<code>\.\/gradlew<\/code>\)/)
+    assert.match(grader, locale === 'zh'
+      ? /仅运行 Docker grader 时，本机只需 Python 和 Docker/
+      : /Running only the Docker grader requires just Python and Docker on the host/)
+  })
+
   test(`PKU Software Analysis separates Docker self-testing and submission packaging (${locale})`, async () => {
     const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
     const { course } = await loadCourse(locale, coursePath)

@@ -154,3 +154,8 @@
 - [南大 2024 L0 手册](http://docs.compilers.cpl.icu/2024/lab0-test/l0.md)第 89–98 行要求按实验建分支并保留编译时生成的 Git 提交。第 105–118 行说明 `make submit` 打包并自动上传，也可在对应作业手动上传 `submit.zip`。第 124–145 行要求 `src/Main.java` 从命令行取文件路径，在标准输出复现 `cat` 的结果且不多加换行。双语渲染回归修前 0/2、修后 2/2。
 
 - 北大双语正文在助教署名处恢复基线 `b191994` 中的 [@MaxXing GitHub](https://github.com/MaxXSoft) 链接。渲染回归在署名段检查锚文本和目标地址，并检查课程资源中的博客入口，修前 0/2、修后 2/2。
+
+## 第十九轮复审事实核对
+
+- [北大软件分析实验手册第 49–69 行](https://github.com/Flying2019/sa-lab-handout/blob/main/README.md#L49-L69)区分本机构建所需的 JDK 17+、Python 3.8+、Make 与仅运行 Docker grader 所需的 Python、Docker。[默认构建脚本](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/run_build.sh#L5)执行 `make build`，[Makefile 第 12–30 行](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/Makefile#L12-L30)用仓库自带的 Gradle Wrapper 构建 Java 项目和检查 SMT，并用 Python 打包。
+- 错误来自双语课程 Markdown 的准备说明。两页均已更正本机依赖和 Docker grader 的宿主依赖，保留原有 Make 命令。沿 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 核对展示链路。两项新增渲染回归修前 0/2、修后 2/2，原有双语自测与打包回归同时通过。

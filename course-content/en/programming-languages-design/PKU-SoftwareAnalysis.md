@@ -29,10 +29,10 @@ The 2026 course page lists only familiarity with common mathematical notation, b
 Prepare the following:
 
 - **Mathematics:** sets, relations, partial orders, lattices, fixed points, induction and basic logic. The first homework already asks for reasoning about approximations and abstract domains.
-- **Java and build tools:** JDK 17+, Gradle or Make, and familiarity with reading a large Java codebase. The lab template uses Tai-e's parser and IR, JavaSMT, and Z3; Python 3.8+ is used by supporting scripts.
+- **Java and build tools:** A local build requires JDK 17+, Python 3.8+, and Make. Make invokes the bundled Gradle Wrapper (`./gradlew`) for the Java build. The lab template uses Tai-e's parser and IR, JavaSMT, and Z3, so be prepared to read a large Java codebase.
 - **Dataflow and pointer analysis:** definitions, uses, dominators, call graphs, allocation sites, field sensitivity and context sensitivity. The first five labs move quickly through these topics.
 - **SMT basics:** propositional and integer formulas, a solver API, and model extraction. The symbol-execution lab calls Z3 through JavaSMT and needs models converted back into concrete inputs.
-- **Docker:** build the provided image and run the local grader before submitting. Reproducing the container environment avoids differences between local and teaching-machine setups.
+- **Docker grader:** Running only the Docker grader requires just Python and Docker on the host. The grader builds and tests the project in the course container. Run it before submitting to catch differences from the teaching team's environment.
 
 ### Assignments and Project Work
 
