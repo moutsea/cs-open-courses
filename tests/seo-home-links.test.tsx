@@ -1120,3 +1120,35 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week.lastElementChild?.textContent ?? '', /bitcoin\.py.*CoinCap v3/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R12 CS50x Songs requires SQL files and the written reflection (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] }) }))
+    const assignment = courseSection(document, /^Problem Set 7/)
+    const week = courseSection(document, /^(Week 7\b|第 7 周)/)
+    for (const section of [assignment.firstElementChild, week.lastElementChild]) {
+      assert.match(section?.textContent ?? '', locale === 'zh'
+        ? /Songs[^。]*8 个 SQL 文件[^。]*反思[^。]*answers\.txt/
+        : /Songs[^.]*eight SQL files.*reflection.*answers\.txt/i)
+    }
+    assert.ok(assignment.querySelector('a[href="https://cs50.harvard.edu/x/2026/psets/7/songs/#spotify-wrapped"]'))
+    assert.match(assignment.children[1]?.textContent ?? '', locale === 'zh'
+      ? /听歌偏好.*局限.*改进/
+      : /listening habits.*limitations.*improvements/i)
+  })
+
+  test('C03 R12 CS50x Fiftyville requires a commented log and the answer template (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] }) }))
+    const assignment = courseSection(document, /^Problem Set 7/)
+    const week = courseSection(document, /^(Week 7\b|第 7 周)/)
+    for (const section of [assignment.firstElementChild, week.lastElementChild]) {
+      assert.match(section?.textContent ?? '', locale === 'zh'
+        ? /Fiftyville[^。]*log\.sql[^。]*逐条注释[^。]*模板[^。]*answers\.txt/
+        : /Fiftyville[^.]*log\.sql.*comment.*each query.*answers\.txt.*template/i)
+    }
+    assert.ok(assignment.querySelector('a[href="https://cs50.harvard.edu/x/2026/psets/7/fiftyville/#specification"]'))
+    const check = assignment.children[1]?.textContent ?? ''
+    assert.match(check, locale === 'zh' ? /小偷.*城市.*同伙/ : /thief.*city.*accomplice/i)
+    assert.match(check, locale === 'zh' ? /保留模板原文和行数/ : /preserving the template text and line count/i)
+  })
+}
