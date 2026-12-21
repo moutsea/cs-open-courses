@@ -836,6 +836,22 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Software Analysis separates Docker self-testing and submission packaging (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const week = html.match(/<h4[^>]*>(?:Week 8|第 8 周)[\s\S]*?(?=<h3)/)?.[0] || ''
+    assert.match(week, locale === 'zh'
+      ? /Docker grader 自测[\s\S]*在 <code>handout\/<\/code> 运行 <code>make package<\/code>/
+      : /Docker grader to self-test[\s\S]*run <code>make package<\/code> in <code>handout\/<\/code>/)
+    assert.match(week, locale === 'zh'
+      ? /可检查产出[^\n]*仓库根目录的 <code>submission\.tar\.gz<\/code>/
+      : /Checkable output[^\n]*<code>submission\.tar\.gz<\/code> in the repository root/)
+    assert.doesNotMatch(week, /package the assigned project with the container grader|用容器 grader 打包/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`CS242 A6 includes the Problem 1 written submission (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)

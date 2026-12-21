@@ -99,3 +99,7 @@
 - [CS242 Fall 2019 A6](https://stanford-cs242.github.io/f19/assignments/assign6/) 第 1.1 节占作业 20%，要求阅读 Wadler，解释线性类型的观点并判断示例程序能否定型。Submission 要求提交 `assign6.zip` 和第 1 题书面答案。双语作业清单与第 6 周均核验书面答案和两组程序测试。
 - [CS242 Fall 2019 A7](https://stanford-cs242.github.io/f19/assignments/assign7/) 第 3 节要求 `FileReader` 异步读文件，第 4 节要求 `UseCounter` 统计创建引用的次数，并手动启用 `tests/usecount_tests.rs` 的测试。双语作业清单与第 7 周都要求启用后运行 `cargo test`。
 - 北大 SysY 教程的 [Lv4](https://github.com/pku-minic/online-doc/blob/master/docs/lv4-const-n-var/README.md#L19-L60) 文法支持声明、初始化与赋值，同一块内禁止重名。[Lv5](https://github.com/pku-minic/online-doc/blob/master/docs/lv5-block-n-scope/README.md#L35-L63) 才允许语句是嵌套块，并规定内层同名声明的遮蔽范围。双语项目清单与第 5、6 周按该顺序验收。
+
+## 第八轮复审事实核对
+
+- [北大软件分析实验手册的提交与运行接口](https://github.com/Flying2019/sa-lab-handout#提交与运行接口)要求在 `handout/` 执行 `make package`。[Makefile](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/Makefile#L10) 默认输出 `../submission.tar.gz`，[package 目标](https://github.com/Flying2019/sa-lab-handout/blob/main/handout/Makefile#L26-L27)调用打包脚本。[Docker grader 参数](https://github.com/Flying2019/sa-lab-handout/blob/main/grader/grade_submission.py#L230-L237)将 `--submission` 作为输入，`--output` 指定报告目录。双语第 8 周先自测，再打包并验收根目录归档。

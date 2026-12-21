@@ -16,7 +16,7 @@ PKU Software Analysis covers abstract interpretation, SAT/SMT and program synthe
 
 Fall 2026 grades are divided into weekly homework (20 points), course projects (40 points, planned as 20 points for the assigned project and 20 for a self-chosen project), and a final examination (40 points, planned as half-open-book). The lecture topics extend from abstract interpretation and dataflow analysis through interprocedural analysis, pointer analysis, Datalog, SAT, SMT, symbolic execution, symbolic abstraction, relational abstract domains, program synthesis and fault localization, with guest lectures on quantitative and Bayesian program analysis.
 
-Two project tracks are documented on the public materials page. The assigned 20-point project asks for a Java program-analysis tool: Lab-1 covers symbol analysis and pointer analysis in A1–A5, and Lab-2 covers symbolic execution in B1, with optional B2 on array symbolic execution. The public handout repository provides the template, JavaSMT/Z3 setup, public test cases, a Docker-based grading script and a container-based packaging contract; submissions are graded by running build and test scripts inside a container. The second 20-point project is self-chosen: learners publish a public GitHub repository with source code and a human-readable report and submit it through the course questionnaire. The report deadline listed for 2026 is December 22 at 13:00, with an optional presentation.
+Two project tracks are documented on the public materials page. The assigned 20-point project asks for a Java program-analysis tool: Lab-1 covers symbol analysis and pointer analysis in A1–A5, and Lab-2 covers symbolic execution in B1, with optional B2 on array symbolic execution. The public handout repository provides the template, JavaSMT/Z3 setup, public test cases, a Docker grader for local self-testing and instructions for packaging the submission. Grading runs the build and test scripts inside a container. The second 20-point project is self-chosen: learners publish a public GitHub repository with source code and a human-readable report and submit it through the course questionnaire. The report deadline listed for 2026 is December 22 at 13:00, with an optional presentation.
 
 Public boundaries are explicit. Lecture slides, assignment statements and the lab handout repository are public; weekly written assignments are submitted on the PKU teaching network, and project submission questionnaires and presentation sign-ups are restricted to enrolled students. The 2026 course page does not publish lecture recordings; a 2020 lecture archive remains online, and the 2020 course page is also archived.
 
@@ -97,8 +97,8 @@ The following eight-week plan follows the Fall 2026 lecture sequence and pairs t
 #### Week 8: Program synthesis, fault localization and self-chosen project
 
 - **Topic:** Enumerative and advanced program synthesis, fault localization and repair; project reports.
-- **Practice:** Finish the remaining homework sets, package the assigned project with the container grader, and complete the self-chosen tool, report and public repository.
-- **Checkable output:** Reproducible project package, public self-chosen repository with report, and a final review sheet connecting each lab to its lecture.
+- **Practice:** Finish the remaining homework sets. Use the Docker grader to self-test the assigned project, then run `make package` in `handout/`. Complete the self-chosen tool, report and public repository.
+- **Checkable output:** `submission.tar.gz` in the repository root, the public self-chosen repository with its report, and a final review sheet connecting each lab to its lecture.
 
 ### Common Pitfalls
 
