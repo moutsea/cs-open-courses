@@ -14,7 +14,7 @@
 
 资料核对：2026-12-21。CS50P（CS50's Introduction to Programming with Python）由 David J. Malan 讲授，以 OpenCourseWare 形式发布于 https://cs50.harvard.edu/python/ 。当前页面列出编号 0–9 的 10 周内容、编号 0–8 的 9 个 Problem Set 和一个 Final Project。每周主题依次为函数与变量、条件、循环、异常、库、单元测试、文件输入输出、正则表达式、面向对象编程与杂项。课程不要求编程基础，定位为 Python 专门课程而非通用计算机科学导论，可在 CS50x 之前、期间或之后学习。最终项目截止时间为 2027-06-30。
 
-2026-12-21 核对访问条件：全部讲次、短视频、讲义与 Problem Set 说明通过 OpenCourseWare 免费公开，课程页链接官方 YouTube 播放列表。提交 Problem Set 与最终项目以获得反馈、使用成绩册需要免费的 edX 账号；cs50.dev 提供浏览器内的 CS50 Codespace。Verified Certificate 与 Professional Certificate 为另行付费选项。课程不要求教材，教务按学术诚信政策抽查提交。
+2026-12-22 核对访问条件：全部讲次、短视频、讲义与 Problem Set 说明通过 OpenCourseWare 免费公开，课程页链接官方 YouTube 播放列表。提交 Problem Set 与最终项目以获得反馈、使用成绩册需要免费的 edX 账号；cs50.dev 提供浏览器内的 CS50 Codespace。首次提交前，用 GitHub 登录，点击 **Authorize CS50**，勾选同意授课方访问你的提交，再点击 **Join course** 加入课程。Verified Certificate 与 Professional Certificate 为另行付费选项。课程不要求教材，教务按学术诚信政策抽查提交。
 
 ## 作业与最终项目
 
@@ -22,7 +22,7 @@
 
 ### Problem Set 0：函数与变量（官方）
 
-- **步骤与产出：** 完成 Indoor Voice、Playback Speed、Making Faces、Einstein 与 Tip Calculator，并提交课程表单与各程序。
+- **步骤与产出：** 完成 Indoor Voice、Playback Speed、Making Faces、Einstein 与 Tip Calculator，。按 [Problem Set 0 说明](https://cs50.harvard.edu/python/psets/0/#what-to-do)提交课程表单。用 GitHub 登录，点击 **Authorize CS50**，勾选同意授课方访问你的提交，再点击 **Join course** 加入课程，然后提交各程序。
 - **检查方法：** 用题目样例输入运行每个程序并核对精确输出；通过课程系统提交，并在有提供时于 Codespace 运行 `check50`。
 - **易错点：** 输出多出空格或标点、Tip Calculator 使用整数除法，以及漏交表单。
 

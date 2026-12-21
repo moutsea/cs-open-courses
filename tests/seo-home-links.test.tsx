@@ -1082,3 +1082,22 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(output, /seven homework test modules|7 个作业测试模块/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  for (const [course, directory, setupUrl] of [
+    ['CS50', 'c', 'https://cs50.harvard.edu/x/2026/psets/0/#preliminary-course-setup'],
+    ['CS50P', 'python', 'https://cs50.harvard.edu/python/psets/0/#what-to-do'],
+  ]) {
+    test('C03 R12 first submission setup for ' + course + ' (' + locale + ')', async () => {
+      const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', directory, course] }) }))
+      const access = [...document.querySelectorAll('article p')].find(node => /Access checked|核对访问条件/.test(node.textContent ?? ''))
+      const steps = courseSection(document, /^Problem Set 0/).firstElementChild
+      for (const section of [access, steps]) {
+        assert.match(section?.textContent ?? '', locale === 'zh'
+          ? /GitHub.*Authorize CS50.*授课方.*访问.*提交.*Join course/i
+          : /GitHub.*Authorize CS50.*grant.*staff access.*submission.*Join course/i)
+      }
+      assert.ok(steps?.querySelector('a[href="' + setupUrl + '"]'))
+    })
+  }
+}

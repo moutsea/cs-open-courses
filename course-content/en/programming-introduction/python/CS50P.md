@@ -14,7 +14,7 @@ Harvard CS50P is a ten-week Python introduction covering functions, control flow
 
 Resource check: 2026-12-21. CS50P, CS50's Introduction to Programming with Python, is taught by David J. Malan and published as OpenCourseWare at https://cs50.harvard.edu/python/. The current site lists ten weeks numbered 0–9, nine problem sets numbered 0–8, and a final project. Week topics are Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File Input/Output, Regular Expressions, Object-Oriented Programming, and Et Cetera. The course assumes no prior programming experience and describes itself as focused on Python rather than general computer science; it can be taken before, during, or after CS50x. The final project deadline is 2027-06-30.
 
-Access checked 2026-12-21: all lecture pages, shorts, notes, and problem set specifications are public and free through OpenCourseWare, and the course page links the official YouTube playlist. Submitting problem sets and the final project for feedback and using the gradebook requires a free edX account; the CS50 Codespace at cs50.dev provides the browser programming environment. Verified certificates and professional certificates are separate paid options. No textbook is required. Staff audit submissions under the academic honesty policy.
+Access checked 2026-12-22: all lecture pages, shorts, notes, and problem set specifications are public and free through OpenCourseWare, and the course page links the official YouTube playlist. Submitting problem sets and the final project for feedback and using the gradebook requires a free edX account; the CS50 Codespace at cs50.dev provides the browser programming environment. Before your first submission, sign in with GitHub, select **Authorize CS50**, grant course staff access to your submissions, and select **Join course**. Verified certificates and professional certificates are separate paid options. No textbook is required. Staff audit submissions under the academic honesty policy.
 
 ## Problem Sets and Final Project
 
@@ -22,7 +22,7 @@ The nine problem sets and final project are official CS50P assessments. Each pro
 
 ### Problem Set 0: Functions and Variables (official)
 
-- **Steps and output:** Complete Indoor Voice, Playback Speed, Making Faces, Einstein, and Tip Calculator. Submit the form and each Python program.
+- **Steps and output:** Complete Indoor Voice, Playback Speed, Making Faces, Einstein, and Tip Calculator. Follow the [Problem Set 0 instructions](https://cs50.harvard.edu/python/psets/0/#what-to-do) to submit the form. Sign in with GitHub, select **Authorize CS50**, grant course staff access to your submissions, and select **Join course** before submitting each Python program.
 - **Check:** Run each program with the sample inputs and compare exact output; submit through the course system and run `check50` in the Codespace where provided.
 - **Pitfalls:** Extra whitespace or punctuation in output, integer division in Tip Calculator, and missing the required form submission.
 
