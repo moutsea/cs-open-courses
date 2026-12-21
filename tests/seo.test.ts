@@ -1248,3 +1248,29 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week2 + week8, /Module 2 notes|module quiz notes|模块 2 讲义|模块测验笔记/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  const cases = [
+    ['CSE466', 'Week 6:', '第 6 周：'],
+    ['CSE466', 'Race fix verification', '竞态修复验证'],
+    ['CS161', 'Week 6:', '第 6 周：'],
+    ['CS161', 'Patch and test report', '补丁与回归报告'],
+    ['CSE365', 'Week 3:', '第 3 周：'],
+    ['CSE365', 'Web fix verification', 'Web 修复验证'],
+  ] as const
+
+  for (const [slug, enLabel, zhLabel] of cases) {
+    const label = locale === 'en' ? enLabel : zhLabel
+    test(`${slug} renders existing evidence for ${label} (${locale})`, async () => {
+      const coursePath = `system-security/${slug}`
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const startTag = label.endsWith(':') || label.endsWith('：') ? 'h3' : 'strong'
+      const section = html.match(new RegExp(`<${startTag}[^>]*>${label}[^<]*</${startTag}>([\\s\\S]*?)${startTag === 'h3' ? '(?=<h[23])' : '</li>'}`))?.[1] || ''
+      assert.match(section, locale === 'en' ? /published fix|documented fix|known fix/i : /已发布的修复|已记录的修复|已知修复/)
+      assert.match(section, locale === 'en' ? /existing regression results/i : /现有回归结果/)
+      assert.match(section, locale === 'en' ? /verification report/i : /验证报告/)
+      assert.doesNotMatch(section, /apply (?:a |the )?fix|add (?:new |deterministic )?regression tests|完成修复|补充回归测试|添加重复压力测试/i)
+    })
+  }
+}
