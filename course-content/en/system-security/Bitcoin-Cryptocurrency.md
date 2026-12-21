@@ -26,7 +26,7 @@ The weekly sequence below is a self-designed study plan for the public videos, t
 ### Week 2: Decentralization and consensus
 
 - **Topic:** Distributed consensus, proof of work, incentives, and trust assumptions.
-- **Practice:** Read Module 2 notes and build a table of the assumptions behind Bitcoin's consensus story.
+- **Practice:** Watch the Coursera Module 2 videos and use the textbook listed below to build a table of the assumptions behind Bitcoin's consensus model.
 - **Checkable output:** A failure-mode table stating which security property breaks when each assumption fails.
 
 ### Week 3: Mechanics of Bitcoin
@@ -63,7 +63,7 @@ The weekly sequence below is a self-designed study plan for the public videos, t
 
 - **Topic:** Proof of stake, useful-work puzzles, append-only logs, smart property, and Block Chain integration.
 - **Practice:** Complete the remaining Coursera modules and review the three programming assignments.
-- **Checkable output:** A one-page synthesis of Bitcoin's security model and a corrected set of module quiz notes.
+- **Checkable output:** A one-page synthesis of Bitcoin's security model and review notes from the three programming assignments.
 
 ## Projects and Practice
 

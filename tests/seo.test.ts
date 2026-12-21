@@ -1233,3 +1233,18 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(html, /submissions go through Gradescope|提交通过 Gradescope 进行/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('Bitcoin self-study uses videos and assignments from the course (' + locale + ')', async () => {
+    const coursePath = 'system-security/Bitcoin-Cryptocurrency'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const week2 = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[^<]*<\/h3>([\s\S]*?)(?=<h3)/)?.[1] || ''
+    const week8 = html.match(/<h3[^>]*>(?:Week 8:|第 8 周：)[^<]*<\/h3>([\s\S]*?)(?=<h2)/)?.[1] || ''
+    assert.match(week2, locale === 'en' ? /Module 2 videos.*textbook/ : /模块 2 的视频.*教材/)
+    assert.match(week8, locale === 'en'
+      ? /Checkable output:<\/strong>[^<]*review notes from the three programming assignments/
+      : /可检查产出：<\/strong>[^<]*三个编程作业的复盘笔记/)
+    assert.doesNotMatch(week2 + week8, /Module 2 notes|module quiz notes|模块 2 讲义|模块测验笔记/i)
+  })
+}
