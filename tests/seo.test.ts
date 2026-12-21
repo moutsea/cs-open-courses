@@ -1499,6 +1499,19 @@ checkReviewedCourseSections('computer-networks/CS144', [
     [/仅在通告窗口非零时才为超时重传将 RTO 翻倍/,
       /部分确认的报文段仍须整段保留/, /超时时重传最早未获完整确认的整段/, /完整确认后才移除该报文段/],
     [/must not retransmit already acknowledged bytes|不能重传已确认字节/]],
+  ['Week 6', [/reuse the starter code.*Ethernet and IPv4 parsing and serialization/],
+    [/复用起始代码.*以太网帧与 IPv4 数据报的编解码/]],
+  ['Checkpoint 5', [
+    /reuse.*<code>util\/ethernet_frame\.hh<\/code>.*<code>util\/ipv4_datagram\.hh<\/code>/,
+    /<code>send_datagram<\/code>.*queue.*five seconds/,
+    /<code>recv_frame<\/code>.*learn.*requests and replies.*queued/,
+    /<code>tick<\/code>.*30 seconds/
+  ], [
+    /复用.*<code>util\/ethernet_frame\.hh<\/code>.*<code>util\/ipv4_datagram\.hh<\/code>/,
+    /<code>send_datagram<\/code>.*排队.*5 秒/,
+    /<code>recv_frame<\/code>.*请求和应答.*学习.*排队/,
+    /<code>tick<\/code>.*30 秒/
+  ], [/implement Ethernet frame parsing\/serialization|实现以太网帧编解码/]],
   ['Week 7', [/dropping datagrams with no matching route or an expired TTL/],
     [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]],
   ['Checkpoint 6', [/drop datagrams with no matching route or an expired TTL/],
