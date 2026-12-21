@@ -29,8 +29,8 @@ The course requires basic computer systems knowledge and specifies no programmin
 ### Week 2: The application layer
 
 - **Topic:** Web and HTTP, electronic mail, DNS, peer-to-peer applications, video streaming, and content distribution networks.
-- **Practice:** Read Chapter 2, then complete the 9.0 Wireshark HTTP and DNS labs. Predict the request/response message sequence and the resolver steps before opening the capture.
-- **Checkable output:** Annotated HTTP request/response and DNS query/response traces with the status code, headers, and resolver chain labeled.
+- **Practice:** Read Chapter 2, then complete the 9.0 Wireshark HTTP and DNS labs. Predict the HTTP and DNS message exchanges before opening the captures. Separately sketch how the local DNS resolver follows referrals from the root and TLD servers to the authoritative server on a cache miss.
+- **Checkable output:** Annotate the HTTP headers and response status code. Label the DNS query and response between the client and its local resolver. Include a separate diagram of the upstream lookup steps.
 
 ### Week 3: The transport layer
 

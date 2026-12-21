@@ -1556,6 +1556,16 @@ checkReviewedCourseSections('database-systems/15445', [
       /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /逐个运行 <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> 文件/, /<code>EXPLAIN<\/code>/], [/GTest/i]]
 ])
 
+checkReviewedCourseSections('computer-networks/topdown', [
+  ['Week 2', [
+    /<strong>Practice:<\/strong>.*Separately sketch.*root.*TLD.*authoritative.*cache miss/,
+    /<strong>Checkable output:<\/strong>.*DNS.*between the client and its local resolver.*separate.*upstream/
+  ], [
+    /<strong>练习：<\/strong>.*另行推演.*缓存未命中.*根.*顶级域.*权威/,
+    /<strong>可检查产出：<\/strong>.*标注客户端与本地解析器之间的 DNS 查询和响应.*另附.*上游/
+  ], [/resolver chain labeled|标出.*逐级解析器链路/]]
+])
+
 checkReviewedCourseSections('computer-networks/topdown_ustc', [
   ['Week 2', [/<code>nslookup<\/code>.*local DNS resolver/, /client.s DNS query and the resolver.s response/, /upstream iterative queries.*outside this capture/],
     [/<code>nslookup<\/code>.*本地 DNS 解析器/, /客户端 DNS 查询及解析器的响应/, /抓包范围不包括.*上游迭代查询/],
