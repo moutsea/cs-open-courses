@@ -433,6 +433,21 @@ test('LHY Homework 8 separates the NTU COOL quiz from self-study experiments', a
   }
 })
 
+test('CMU 10-414 final project allows teams of two or three and only a solo exception', async t => {
+  const coursePath = 'machine-learning-systems/CMU10-414'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const project = html.match(/<h2[^>]*>(?:Final Project|期末项目)<\/h2>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      assert.match(project, locale === 'zh' ? /2 至 3 人小组/ : /groups of two to three students/)
+      assert.match(project, locale === 'zh' ? /4 人及以上的小组不会获批/ : /Groups of four or more will not be approved/)
+      assert.match(project, locale === 'zh' ? /提出充分理由，单人项目才有可能破例获批/ : /solo project may be approved in rare cases.*well-founded reason/)
+      assert.doesNotMatch(project, /4 人及以上小组需要特别批准|groups of four or more require special approval/i)
+    })
+  }
+})
+
 test('CS224w bilingual study plans put Fall 2026 Colab deadlines in their official weeks', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {
