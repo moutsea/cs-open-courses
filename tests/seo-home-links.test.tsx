@@ -466,3 +466,21 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match((locale === 'zh' ? course.summary : course.summaryEn) ?? '', assignmentCount)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 CS50x Week 8 publishes both Trivia question types and the Homepage checklist (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^Problem Set 8/)
+    const week = courseSection(document, /^(Week 8|第 8 周)/)
+    const [steps, check] = [...assignment.children].map(item => item.textContent ?? '')
+    assert.match(steps, locale === 'zh' ? /单选题.*自由回答题/ : /multiple-choice question.*free-response question/)
+    assert.match(steps, /Homepage.*Bootstrap.*styles\.css.*JavaScript/)
+    assert.match(check, locale === 'zh' ? /浏览器.*两种题型.*答对.*答错/ : /browser.*correct and incorrect.*both question types/)
+    assert.match(check, locale === 'zh' ? /至少 4 个.*页面.*任意.*页面/ : /at least four.*pages.*every other page.*links/)
+    assert.match(check, /specification\.txt/)
+    assert.match(check, locale === 'zh' ? /HTML 校验/ : /validate.*HTML/)
+    assert.doesNotMatch(assignment.textContent ?? '', /check50/)
+    assert.match(week.textContent ?? '', /specification\.txt/)
+  })
+}
