@@ -2098,3 +2098,13 @@ for (const locale of ['en', 'zh'] as const) {
     for (const requirement of requirements) assert.match(project, requirement)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 CS142 Project 3 checks both graded problems (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 3:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1] || ''
+    assert.match(completion, /datepicker\.html.*DatePicker.*25/)
+    assert.match(completion, /cs142-test-table\.html.*TableTemplate\.fillIn.*15/)
+  })
+}
