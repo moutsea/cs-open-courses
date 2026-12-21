@@ -448,6 +448,25 @@ test('CMU 10-414 final project allows teams of two or three and only a solo exce
   }
 })
 
+test('MIT 6.S191 separates the 2026 project proposal and presentation from self-study evaluation', async t => {
+  const coursePath = 'deep-learning/MIT6.S191'
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(course.content, { locale, coursePath })
+      const project = html.match(/<h2[^>]*>(?:Labs and Final Project|实验与期末项目)<\/h2>([\s\S]*?)(?=<h3\b)/)?.[1] ?? ''
+      const selfStudy = html.match(/<h3[^>]*>(?:Self-Study Adaptation|自学者适配)<\/h3>([\s\S]*?)(?=<h2\b)/)?.[1] ?? ''
+      const evaluation = locale === 'zh' ? /基线|留出集|算力需求|独立评测/ : /baseline|held-out|compute requirements|own evaluation/i
+      assert.doesNotMatch(project, evaluation)
+      assert.match(project, locale === 'zh' ? /2026 年[^<]*提案竞赛[^<]*项目展示/ : /2026[^<]*project proposal competition[^<]*project presentations/)
+      assert.match(html, locale === 'zh' ? /按项目提案完成情况给予 P\/D\/F/ : /graded P\/D\/F based on completing a project proposal assignment/)
+      assert.match(selfStudy, locale === 'zh'
+        ? /基线[^<]*改进[^<]*留出集[^<]*算力需求/
+        : /baseline[^<]*improvement[^<]*held-out[^<]*compute requirements/)
+    })
+  }
+})
+
 test('CS224w bilingual study plans put Fall 2026 Colab deadlines in their official weeks', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {

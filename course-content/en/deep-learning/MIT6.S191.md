@@ -26,15 +26,15 @@ In 2026, 6.S191 was offered as a 3-unit MIT course graded P/D/F based on complet
 
 ## Labs and Final Project
 
-The three official software labs are short, guided coding exercises. The final project is a proposal and presentation activity with feedback from staff and an industry panel in past editions.
+The three official software labs are short, guided coding exercises. The 2026 program concluded with a project proposal competition and project presentations, with feedback from course staff and an industry panel.
 
-- **Steps and output:** For Lab 1, build and sample a sequence model for music generation; for Lab 2, implement a facial detection pipeline; for Lab 3, fine-tune a language model using the provided notebook. For the project, define a small deep-learning task, write a proposal, implement a baseline and one improvement, and prepare a short pitch or presentation.
-- **Check:** Run each lab end to end with the GPU runtime selected, verify that all `#TODO` cells are completed, and check output shapes, loss values, and generated samples. For the project, compare the improved model with a baseline on a held-out split and record compute requirements.
-- **Pitfall:** The program moves quickly, so skipping the calculus or linear-algebra review makes backpropagation and loss derivations hard to follow. Labs assume the Colab GPU runtime and the provided package; local environments that omit the package or use CPU-only runtimes will fail or run too slowly. Do not present a lab notebook as a full research project; the project needs its own evaluation.
+- **Steps and output:** In Lab 1, build and sample a sequence model for music generation. In Lab 2, implement a facial detection pipeline. In Lab 3, fine-tune a language model using the provided notebook.
+- **Check:** Run each lab end to end with the GPU runtime selected, verify that all `#TODO` cells are completed, and check output shapes, loss values, and generated samples.
+- **Pitfall:** The program moves quickly, so skipping the calculus or linear-algebra review makes backpropagation and loss derivations hard to follow. The labs use the Colab GPU runtime and the provided package. A local environment without the package may fail, and a CPU-only runtime may be too slow.
 
 ### Self-Study Adaptation
 
-Independent learners can follow the public 2026 lectures and labs, then complete a self-designed mini-project using the lab models. Official project competitions and MIT credit are not available outside the program; the self-study project should be labelled accordingly and can use a small public dataset with a clear baseline and error analysis.
+Independent learners can follow the public 2026 lectures and labs, then complete a self-designed mini-project using the lab models. Official project competitions and MIT credit are limited to program participants. For the self-study project, use a small public dataset. Implement a baseline and one improvement, compare them on a held-out split, analyze errors, and record compute requirements.
 
 ## Weekly Self-Study Plan
 
