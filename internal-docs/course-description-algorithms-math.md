@@ -88,4 +88,25 @@
 
 ## 验证记录
 
-（待最终检查后补记真实命令输出、构建/HTTP 扫描结果与最终 head SHA。）
+验证日期 2026-12-22。基线 base：`b191994d4dc933eaf912c0849b5ca2e8432825d9`（`origin/main`，分支起点一致，无上游阻塞）。
+
+实现提交（提交信息均含卡号 `[b7fa44c1]`）：
+
+- `127ed8918ef2827f85c5c668dda509012cf426e4`：指南、测试与内部说明
+- `3567962f9db768f3745e95a78cb01a0f550b577a`：28 个双语课程正文文件
+- `8bbb25a5f36b07537872c259faff5d54af98d6ae`：`npm run data:generate` 生成的搜索索引与修订记录
+- 本验证记录补记提交在其后，最终 head 以分支/PR 记录为准。
+
+以下检查均在内容/派生数据最后修改（`8bbb25a5f36b07537872c259faff5d54af98d6ae`）后串行执行；检查前负载约 1.7–2.2，可用内存约 21 GiB，无并行重活或后台 AI。
+
+- `npm run test:seo`：退出码 0；`1..326`，`# tests 390`、`# pass 390`、`# fail 0`，`duration_ms 19896.134436`（含本卡新增两项测试及既有回归）。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 1654.63619`。
+- `npm run test:gaps`：退出码 0；`# tests 124`、`# pass 124`、`# fail 0`，`duration_ms 1455.427194`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 8.5s`；`✓ Generating static pages using 19 workers (445/445) in 26.8s`；构建后 `git status` 干净（生成步骤未产生额外派生差异）。
+- 静态 HTML 核对（`.next/server/app/{en,zh}/course/<path>.html`，14 路径 × 2 语言 = 28 页）：`STATIC_HTML_CHECKED=28 FAILURES=0`。逐页检查唯一 H1、`<title>`（含站点后缀）与 OG/Twitter 标题一致、meta description 与 OG/Twitter description 一致、JSON-LD `WebPage.description` 与 `Course.description` 等于 meta description、`FAQPage` 存在、canonical 指向对应路径、`en`/`zh`/`x-default` 互链、article 可见正文含核对日期 `2026-12-22`、正文/元数据无旧自述/第一人称/引流（人工剔除课程名罗马数字、`R.I.P` 锚点及 R 卡 `课程资源` 注入）。静态检查另发现 3 个英文页的共享 FAQ 问题模板仍含 `Where do I find ...?`（F 卡来源，非本卡正文），已在“其他卡尚未处理”登记。
+- 本地生产服务 `npx next start -p 3110` 实测：28 个目标详情页全部返回 200；6 个分类页（3 目录 × 2 语言）返回 200；`/api/en/courses` 与 `/api/zh/courses` 返回 200，14 路径 × 2 语言的课程条目均可匹配生成索引，locale 摘要与生成索引一致、无 `...`/`…`、无旧自述/第一人称/微信号；8 次搜索 API 查询（CS61B en/zh、6.006 en、CS170 zh、CS70 en、EE364A en、18.330 zh、Algorithms en）全部返回 200 并命中预期路径；`/api/docs` 与内部文档路径均返回 404。
+- 派生数据核对：`catalog-routes.json` 相对基线无 diff；`course-search-index.json` 148 条中仅本卡 14 条变化；`course-revisions.json` 296 条中仅本卡 28 条变化，`lastModified` 由正文提交 `3567962` 的 Git 时间生成（示例 `2026-12-21T21:52:23.000Z`，即本地 2026-12-22），未手填。
+- 保留性审计：`H1 changed 0`、`Existing H2/H3 missing 0`；基线 123 处 URL 出现（66 个去重）全部保留，`missing_urls 0`；新增 19 个去重 URL 均实际访问返回 200（CUvids 采集时超时，仅保留原链接）；`git diff --check b191994..HEAD` 退出码 0。
+- 内部文档隔离：`public/`、`course-content/`、`.next/server/` 与 `.next/static/` 未检出 `course-description-algorithms-math` 文件名或正文内容，构建路由无 `/api/docs`。
