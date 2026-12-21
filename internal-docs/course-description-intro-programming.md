@@ -285,6 +285,24 @@ Generated SEO routes and 296 course revisions
 
 复审覆盖基于 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据和相关回归。
 
+## 第十一轮评审返工与复验（2026-12-21）
+
+评审起点为 `86deb75`，主线基线为 `b191994`。问题来自双语课程 Markdown，经 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 进入课程详情页及静态 HTML。修正落在正文，回归检查读者看到的内容。
+
+| 提交 | 修正与官方依据 | 定向回归 |
+| --- | --- | --- |
+| `45e7f54` | [DEET](https://reberhardt.com/cs110l/spring-2021/assignments/project-1/) 和 [Balancebeam](https://reberhardt.com/cs110l/spring-2021/assignments/project-2/) 的 Getting set up 分别要求项目仓库邀请。双语项目说明与第 5–10 周区分公开题面和受邀材料。无邀请时用自编被调试程序验证进程控制、回溯和断点，用本地 HTTP 后端验证故障转移、恢复、限流与并发。 | 两条修前失败、修后通过 |
+| `57eaf38` | [Stanford Winter 2022 公开页](https://web.stanford.edu/class/cs110l/) 列出日程和两个项目。概览及课程资源将本页沿用的 Spring 2021 学习路线明确为归档。 | 两条修前失败、修后通过 |
+| `1598db7` | [KAIST CS431 测试目录](https://github.com/kaist-cp/cs431/tree/main/homework/tests) 有十个集成测试目标。第 12 周改为通过七份作业的全部测试，列出 [hello_server](https://github.com/kaist-cp/cs431/blob/main/homework/scripts/grade-hello_server.sh) 的三个目标和 [hash_table](https://github.com/kaist-cp/cs431/blob/main/homework/scripts/grade-hash_table.sh) 的两个目标。 | 两条修前失败、修后通过 |
+
+六条双语渲染回归在修正前均因正文断言失败，修正后 6/6 通过。核对主机负载、可用内存和同机作业后，串行通过 `npm run data:generate`、`npm run test:seo`（478/478）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445）和 `npx --no-install tsc --noEmit`。整卡通过 `git diff --check`。
+
+296 条课程修订记录仅更新本轮修改的四份正文，哈希和日期与正文及 Git 提交一致。148 条搜索记录和路由数据与评审起点逐字节一致。34 个编程入门静态页均通过 H1、canonical、en/zh/x-default 互链、SEO 描述和结构化数据检查，四个修改页展示修正后的说明。Chromium 通过本机生产服务器检查全部 34 页，375px 下均返回 200 且无横向溢出。初次使用 `127.0.0.1` 触发英文路由的本机重定向循环，改用 `localhost` 后通过，应用路由保持原样。
+
+双语课程 API 均返回 200，每种语言各含 17 门编程入门和 7 门系统安全课程。主线的系统安全正文及哈希保持一致，对应 14 个静态页均已生成。MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标题一致。构建仍提示既有的 Next.js middleware 弃用警告。
+
+复审覆盖相对 `b191994` 的完整 C03 差异，共 41 个文件，包括 17 对课程页、3 个既有指南、派生数据和相关回归。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
