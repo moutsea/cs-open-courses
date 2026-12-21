@@ -414,3 +414,21 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('CS50x rework final project includes form, code submission and gradebook (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^Final Project/)
+    const week = courseSection(document, /^(Week 10|第 10 周)/)
+    const text = assignment.textContent ?? ''
+    assert.match(text, /(?:video|视频).*(?:form|表单).*README\.md.*(?:video URL|视频链接).*submit50/)
+    assert.match(text, /submit50 cs50\/problems\/2026\/x\/project/)
+    assert.ok(assignment.querySelector('a[href^="https://forms.cs50.io/"]'))
+    assert.ok(assignment.querySelector('a[href="https://cs50.me/cs50x"]'))
+    for (const section of [assignment, week]) {
+      assert.match(section.textContent ?? '', /submit50/)
+      assert.match(section.textContent ?? '', locale === 'zh' ? /成绩簿[^。]*绿色/ : /gradebook.*green/is)
+    }
+  })
+}
