@@ -1167,6 +1167,22 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`MIT 6.1600 Week 2 renders a site-designed proof verification exercise (${locale})`, async () => {
+    const coursePath = 'system-security/MIT6.1600'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[^<]*<\/h3>([\s\S]*?)(?=<h[23])/i)?.[1] || ''
+    assert.match(week, locale === 'en'
+      ? /Practice:<\/strong>[^<]*site-designed exercise[^<]*verify inclusion proofs/
+      : /练习：<\/strong>[^<]*本站自拟练习[^<]*验证包含证明/)
+    assert.match(week, locale === 'en'
+      ? /Checkable output:<\/strong>[^<]*verification record[^<]*valid proofs are accepted[^<]*invalid proofs are rejected/
+      : /可检查产出：<\/strong>[^<]*验证记录[^<]*有效证明通过[^<]*无效证明被拒绝/)
+    assert.doesNotMatch(week, /complete Lab 1|Lab 1 code|passing local checks|make check|完成 Lab 1|Lab 1 代码|通过本地检查/i)
+  })
+}
+
 test('MIT 6.1600 Lab 5 states the official submissions and limits self-study to defensive review', async () => {
   const coursePath = 'system-security/MIT6.1600'
   for (const locale of ['en', 'zh'] as const) {

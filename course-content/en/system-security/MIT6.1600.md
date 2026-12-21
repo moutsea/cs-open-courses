@@ -31,8 +31,8 @@ The weekly sequence below is a self-designed study plan around the public lectur
 ### Week 2: Hash structures and Merkle trees
 
 - **Topic:** Merkle trees, proofs of inclusion, and file authentication.
-- **Practice:** Complete Lab 1 by implementing the Merkle tree and testing tamper detection and malformed-proof rejection.
-- **Checkable output:** Lab 1 code passing local checks, plus notes on key-value confusion and fake-proof cases.
+- **Practice:** For this site-designed exercise, use a local Merkle tree to verify inclusion proofs.
+- **Checkable output:** A verification record showing that valid proofs are accepted and invalid proofs are rejected, including cases with modified leaves and invalid paths.
 
 ### Week 3: MACs, signatures, and public-key infrastructure
 
