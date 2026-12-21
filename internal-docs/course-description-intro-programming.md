@@ -51,7 +51,7 @@
 | `programming-introduction/cpp/CS106L` | CS106L Fall 2026 归档 `cs106l.1272`（Preston Seay/Emily Ai，1 学分，16 讲，14 个 106l.com 活动，A1 Ispell + A2 Becoming a Librarian，无考试，12/4/2026 截止）；`cs106l/cs106l-projects` README（C++20、SFML 3） | 页面、幻灯片、政策、106l.com 浏览与项目仓库公开；记录活动需登录；Ed、Paperless、官方评分需斯坦福选课 |
 | `programming-introduction/functional/CS3110` | `https://cs3110.github.io/textbook/`（©2026，关于页/目录/习题说明）、`github.com/cs3110/textbook-solutions`、200+ YouTube 视频（2020 工具链录制）、Cornell 2025fa 公开页；2026fa 页面返回 403 | 教材、PDF、视频、解答、Binder 公开；Canvas、官方作业/项目与课程考核仅康奈尔学生；无公开官方项目 |
 | `programming-introduction/functional/Haskell-MOOC` | `https://haskell.mooc.fi/`、Part 1/Part 2 共 16 讲、评分 50%/80%/99%、`github.com/moocfi/haskell-mooc` README（Stack、GHC 9.2.8、SetXTest.hs、ghc-9.6.6 分支）、Telegram | 讲义、测验、练习仓库公开；提交与申请学分需登录；无视频、无固定课表、无独立教材 |
-| `programming-introduction/java/COS126` | `https://introcs.cs.princeton.edu/java/` Booksite（2024-09-24）、lectures、assignments 与 checklists、Coursera `cs-programming-java` 与 `cs-algorithms-theory-machines`、Princeton Fall 2026 页面 | Booksite/代码/数据/作业公开；Coursera 需账号，课程页列免费注册，证书另计；Princeton 校内材料/部分归档需 CS SSO |
+| `programming-introduction/java/COS126` | `https://introcs.cs.princeton.edu/java/` Booksite（2024-09-24）、lectures、assignments 与 checklists、Coursera `cs-programming-java` 与 `cs-algorithms-theory-machines`、Princeton Fall 2026 页面 | Booksite 与 Fall 2026 归档的作业包、试卷和答案公开。提交与成绩需选课身份，部分归档需 CS SSO。两门 Coursera 课程均不发证，CUbits 是独立的证书途径。详见第十五轮复验。 |
 | `programming-introduction/java/MIT 6.092` | OCW `6-092-introduction-to-programming-in-java-january-iap-2010` syllabus/lecture-notes/assignments 与 7 个作业 PDF；Think Java 链接 | OCW 公开、无登录；无录像；原环境 Java 6/Eclipse 过时，应使用当前 JDK；社区仓库单独列出 |
 | `programming-introduction/python/CS50P` | `https://cs50.harvard.edu/python/`、`weeks/0..9`、`psets/0..8`、`project/`；截止 2027-06-30；YouTube 2022 播放列表；B 站 2022 归档 | OpenCourseWare 免费；edX 提交/成绩册需账号；付费证书另行；无教材；学术诚信审核 |
 | `programming-introduction/python/CS61A` | `https://cs61a.org/fa26/`、syllabus、calendar、resources、projects/hog、cats、ants、animator、animator-ts、`whats-new`、Composing Programs、2019–2026 备份与 B 站录像 | 站点、项目说明、教材、历年题、视频链接公开；Gradescope、Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff、考试需选课；Askademia 外链可能需账号 |
@@ -346,6 +346,22 @@ MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标�
 串行通过 SEO 496/496、搜索 124/124、UI 30/30、TypeScript、lint 和生产构建（445/445，含派生数据生成）。仅两条 COS126 修订记录更新，搜索索引和路由数据保持一致。34 个编程入门静态页通过 SEO 检查，Chromium 在 `localhost` 上复验 34/34 页均返回 200 且在 375px 下无横向溢出。双语课程 API 均返回 200，每种语言各含 17 门编程入门和 7 门系统安全课程。直接用 `127.0.0.1` 访问英文路径仍会触发本地重定向循环，本次验证使用 `localhost` 完成，应用路由保持原样。
 
 复审范围为相对 `b191994` 的整卡差异，包括 17 对双语课程页、既有指南、派生数据和回归测试。
+
+## 第十五轮评审返工与复验（2026-12-22）
+
+评审起点为 `3d20a39`，整卡基线为 `b191994`。三项错误均出自课程 Markdown，经 `getCourseContent`、`loadCourse` 和 `markdownToHTML` 显示在详情页及静态 HTML。本轮只修正涉及的正文和派生修订记录，并检查实际渲染结果。上轮的 Booksite Percolation 接口保持原样。
+
+| 提交 | 修正与依据 | 渲染回归 |
+| --- | --- | --- |
+| `cd4b3ca` | COS126 双语概述与访问说明区分公开下载和选课后的提交、成绩权限。匿名完整下载 [Fall 2026 归档](https://www.cs.princeton.edu/courses/archive/fall26/cos126/)中的作业 ZIP、试卷 PDF 和答案 PDF 均返回 200。Coursera 的 [Programming with a Purpose](https://www.coursera.org/learn/cs-programming-java) 和 [Algorithms, Theory, and Machines](https://www.coursera.org/learn/cs-algorithms-theory-machines) 都明确不发证，[Booksite](https://introcs.cs.princeton.edu/java/home/)列出的 CUbits 是独立途径。 | 两条修前失败、修后通过 |
+| `4fbd7ec` | CS106B 双语作业 0 与第 1 周按[斯坦福题面](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1272/assignments/0-namehash/)说明独立运行 `NameHash.pro`，记录第 4 步的姓名哈希和第 5 步的调试数字。第 3 步是整理文件，选课者按涵盖第 3–5 步的 Google 表单要求提交。结对说明限定在允许结对的作业。 | 两条修前失败、修后通过 |
+| `ceffb57` | 按 [SQLite 的 SELECT 处理说明](https://sqlite.org/lang_select.html#simple_select_processing)修正 CS50x 中文 PS7。`WHERE` 在分组前筛行，`HAVING` 在分组后筛组。用 SQLite 验证正确顺序得到 `[(2, 2)]`，把 `GROUP BY` 写在 `WHERE` 前报语法错误。 | 一条修前失败、修后通过 |
+
+五条新增回归在原正文上因内容断言失败，修正后全部通过。合计七条定向用例通过，含两条既有 Percolation 回归。核对负载和可用内存后串行通过 SEO 501/501、搜索 124/124、UI 30/30、lint、生产构建 445/445 和 `tsc --noEmit`。构建重新生成的派生文件与提交一致。296 条课程修订记录中只有五个目标页发生变化，哈希和时间与源文件及 Git 记录一致。搜索索引和路由数据均与评审起点一致。
+
+全部 34 个编程入门构建页已核对 H1、canonical、语言互链、SEO 元数据和结构化数据。五个目标页展示修正后的说明，双语 Percolation 仍列 `open`、`isOpen`、`isFull`、`percolates`。Chromium 在 `localhost` 的生产预览上以 375px 访问 34 页，均返回 200 且无横向溢出。双语课程 API 均返回 200，各含 17 门编程入门和 7 门系统安全课程。14 份系统安全正文及哈希与主线一致，静态页均已生成。
+
+构建仍有既有的 Next.js middleware 弃用提示，MIT 6.092 双语 WebPage 标题仍含既有的编码空格，解码后与 SEO 标题一致。本轮未使用选课账号向 Google 表单提交作业。复审覆盖相对 `b191994` 的完整 41 文件和全部 17 对双语课程页。未新建 PR、合并或部署。
 
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
