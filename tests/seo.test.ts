@@ -1823,3 +1823,341 @@ for (const [slug, checks] of [
     for (const check of checks) assert.match(visiblePractice, check)
   })
 }
+
+const algorithmAndMathPaths = [
+  'data-structures-algorithms/6.006', 'data-structures-algorithms/6.046', 'data-structures-algorithms/Algo',
+  'data-structures-algorithms/CS170', 'data-structures-algorithms/CS61B',
+  'mathematics-basics/MITLA', 'mathematics-basics/MITmaths', 'mathematics-basics/information',
+  'advanced-mathematics/6.042J', 'advanced-mathematics/CS126', 'advanced-mathematics/CS70',
+  'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks',
+  'advanced-mathematics/convex', 'advanced-mathematics/numerical'
+] as const
+
+const algorithmAndMathTitles: Record<(typeof algorithmAndMathPaths)[number], string> = {
+  'data-structures-algorithms/6.006': 'MIT 6.006: Introduction to Algorithms',
+  'data-structures-algorithms/6.046': 'MIT 6.046: Design and Analysis of Algorithms',
+  'data-structures-algorithms/Algo': 'Coursera: Algorithms I & II',
+  'data-structures-algorithms/CS170': 'CS170: Efficient Algorithms and Intractable Problems',
+  'data-structures-algorithms/CS61B': 'CS61B: Data Structures and Algorithms',
+  'mathematics-basics/MITLA': 'MIT18.06: Linear Algebra',
+  'mathematics-basics/MITmaths': 'MIT Calculus Course',
+  'mathematics-basics/information': 'MIT6.050J: Information theory and Entropy',
+  'advanced-mathematics/6.042J': 'MIT 6.042J: Mathematics for Computer Science',
+  'advanced-mathematics/CS126': 'UCB CS126 : Probability theory',
+  'advanced-mathematics/CS70': 'UCB CS70 : discrete Math and probability theory',
+  'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks': 'The Information Theory, Pattern Recognition, and Neural Networks',
+  'advanced-mathematics/convex': 'Stanford EE364A: Convex Optimization',
+  'advanced-mathematics/numerical': 'MIT18.330 : Introduction to numerical analysis'
+}
+
+const algorithmAndMathHeadings: Record<(typeof algorithmAndMathPaths)[number], { en: string[]; zh: string[] }> = {
+  'data-structures-algorithms/6.006': { en: ['## Descriptions', '## Course Resources'], zh: ['## 课程简介', '## 课程资源'] },
+  'data-structures-algorithms/6.046': { en: ['## Descriptions', '## Course Resources'], zh: ['## 课程简介', '## 课程资源'] },
+  'data-structures-algorithms/Algo': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+  'data-structures-algorithms/CS170': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+  'data-structures-algorithms/CS61B': { en: ['## Descriptions', '## Course Resources', '## Personal resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+  'mathematics-basics/MITLA': { en: ['## Descriptions', '## Resources'], zh: ['## 课程简介', '## 课程资源'] },
+  'mathematics-basics/MITmaths': { en: ['## Descriptions', '## Course Resources', '## Latest Course Updates'], zh: ['## 课程简介', '## 课程资源', '## 最新课程动态'] },
+  'mathematics-basics/information': { en: ['## Descriptions', '## Course Resources'], zh: ['## 课程简介', '## 课程资源'] },
+  'advanced-mathematics/6.042J': { en: ['## Descriptions', '## Course Resources'], zh: ['## 课程简介', '## 课程资源'] },
+  'advanced-mathematics/CS126': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+  'advanced-mathematics/CS70': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+  'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks': {
+    en: ['## Descriptions', '## Course Resources', '## R.I.P Prof. David MacKay'],
+    zh: ['## 课程简介', '## 课程资源', '## R.I.P Prof. David MacKay']
+  },
+  'advanced-mathematics/convex': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] },
+  'advanced-mathematics/numerical': { en: ['## Descriptions', '## Course Resources', '## Personal Resources'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总'] }
+}
+
+test('algorithms and math rewrites keep metadata, weekly plans, clean wording and derived indexes', async () => {
+  const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const oldWording = /I took the version|我上的是 2018|个人感觉|我当时|数学大牛|天妒英才|保姆级|绝绝子|盗版|女神|圣经级|大牛|网红|大家|朋友们|I recommend|in my opinion|as I understand/i
+  const contactOrPromotion = /liangtangjhz|微信号|加微信|WeChat ID/i
+  const htmlParser = unified().use(rehypeParse, { fragment: true })
+  const blockTags: Record<string, true> = {
+    address: true, article: true, aside: true, blockquote: true, dd: true, div: true, dl: true, dt: true,
+    figcaption: true, figure: true, footer: true, h1: true, h2: true, h3: true, h4: true, h5: true, h6: true,
+    hr: true, li: true, main: true, nav: true, ol: true, p: true, pre: true, section: true, table: true,
+    td: true, th: true, tr: true, ul: true
+  }
+  const visibleText = (node: Root | RootContent): string => {
+    if (node.type === 'text') return node.value
+    if (node.type === 'element' && ['pre', 'code', 'script', 'style', 'template'].includes(node.tagName)) return ''
+    const text = 'children' in node ? node.children.map(visibleText).join('') : ''
+    return node.type === 'element' && blockTags[node.tagName] ? ` ${text} ` : text
+  }
+  const stripRomanNumerals = (value: string) => value
+    .replace(/Algorithms I & II|Algorithms I and II|Algorithms, Part II|Algorithms, Part I|Algorithm II\b|Algorithm I\b|Parts I and II|Part II\b|Part I\b|asymptotics I–III|渐近分析 I–III|Unit I\b|Physics I\b|物理 I|凸优化 I|R\.I\.P|Convex Optimization I\b/g, ' ')
+  const assertCleanBody = (value: string, label: string) => {
+    const scan = stripRomanNumerals(value)
+    assert.doesNotMatch(scan, englishFirstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(scan, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    assert.doesNotMatch(scan, oldWording, `${label}: old wording`)
+  }
+  const assertCleanMetadata = (value: string, label: string) => {
+    assertCleanBody(value, label)
+    assert.doesNotMatch(value, contactOrPromotion, `${label}: contact or promotion residue`)
+  }
+  const searchEntries = await buildSearchIndex()
+
+  for (const locale of ['en', 'zh'] as const) {
+    for (const path of algorithmAndMathPaths) {
+      const label = `${locale}/${path}`
+      const markdown = await readFile(`course-content/${locale}/${path}.md`, 'utf8')
+      assert.ok(markdown.includes('2026-12-22'), `${label}: visible check date`)
+      assert.doesNotMatch(markdown, contactOrPromotion, `${label}: source contact residue`)
+      assert.doesNotMatch(markdown, /I took the version|我上的是 2018 年春季学期/, `${label}: old self-narration`)
+      for (const heading of algorithmAndMathHeadings[path][locale]) assert.ok(markdown.includes(heading), `${label}: missing heading ${heading}`)
+
+      const { course, facts, faq } = await loadCourse(locale, path)
+      const expectedTitle = path === 'advanced-mathematics/CS70'
+        ? locale === 'zh' ? 'UCB CS70 : discrete Math and probability theory' : 'UCB CS70: Discrete Math and Probability Theory'
+        : algorithmAndMathTitles[path]
+      assert.equal(course.title, expectedTitle, `${label}: H1 title`)
+      const summary = locale === 'zh' ? course.summary : course.summaryEn
+      assert.ok(summary && [...summary].length <= 150, `${label}: complete description summary`)
+      assert.match(summary!, /[.!?。！？]$/, `${label}: summary punctuation`)
+      assert.doesNotMatch(summary!, /\.\.\.|…/, `${label}: truncated summary`)
+      assertCleanMetadata(summary!, `${label}: summary`)
+
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: SEO description limit`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: SEO description punctuation`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: truncated SEO description`)
+      assertCleanMetadata(seo.description, `${label}: SEO description`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${path}`)), `${label}: Course schema URL`)
+      assert.ok(schema.sameAs, `${label}: Course schema sameAs`)
+      assert.equal(faqSchema(faq, locale).mainEntity.length, faq.length, `${label}: FAQ schema count`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${path}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${path}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${path}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${path}`))
+      }, `${label}: language alternates`)
+
+      const html = await markdownToHTML(course.content, { locale, coursePath: path }, { removeFirstHeading: true })
+      assertCleanBody(visibleText(htmlParser.parse(html)), `${label}: rendered body`)
+      assert.match(html, locale === 'zh' ? /<h2>项目与练习<\/h2>/ : /<h2>Projects and Practice<\/h2>/, `${label}: project heading`)
+      const content = course.content
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周：/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      assert.ok(weeks.length >= 7, `${label}: weekly plan count`)
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      for (const marker of markers) assert.equal(content.split(marker).length - 1, weeks.length, `${label}: ${marker} count`)
+      assert.match(content, locale === 'zh' ? /\*\*(?:检查方法|检查|完成判据)：\*\*/ : /\*\*(?:Completion check|Check):\*\*/, `${label}: completion check`)
+      assert.match(content, locale === 'zh' ? /\*\*易错点：\*\*/ : /\*\*Common pitfalls:\*\*/, `${label}: course pitfalls`)
+      assert.match(content, locale === 'zh' ? /自拟/ : /self-designed/i, `${label}: self-designed label`)
+
+      const entry = searchEntries.find(item => item.path === path)
+      assert.ok(entry, `${label}: generated search entry`)
+      assert.equal(entry.summary, (await loadCourse('zh', path)).course.summary, `${label}: search Chinese summary`)
+      assert.equal(entry.summaryEn, (await loadCourse('en', path)).course.summaryEn, `${label}: search English summary`)
+      for (const value of [entry.title, entry.titleEn, entry.description, entry.descriptionEn, entry.summary || '', entry.summaryEn || '']) {
+        assertCleanMetadata(value, `${label}: search index`)
+      }
+    }
+
+    for (const [slug, count] of [['data-structures-algorithms', 5], ['mathematics-basics', 3], ['advanced-mathematics', 6]] as const) {
+      const category = buildCourseCatalog(locale).find(item => item.slug === slug)
+      assert.ok(category, `${locale}: ${slug} catalog category`)
+      assert.equal(category.courses.length, count, `${locale}: ${slug} catalog entries`)
+      for (const entry of category.courses) {
+        assert.ok((algorithmAndMathPaths as readonly string[]).includes(entry.path), `${locale}: unexpected catalog path ${entry.path}`)
+        assert.ok(entry.description && entry.summary, `${locale} ${entry.path}: catalog description and summary`)
+        assertCleanMetadata(entry.description, `${locale} ${entry.path}: catalog description`)
+        assertCleanMetadata(entry.summary!, `${locale} ${entry.path}: catalog summary`)
+      }
+    }
+  }
+
+  for (const path of [
+    'data-structures-algorithms/6.006', 'data-structures-algorithms/CS170', 'data-structures-algorithms/CS61B',
+    'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks'
+  ] as const) {
+    const guide = courseGuides[path]
+    assert.equal(guide.updatedAt, '2026-12-22', `${path}: guide check date`)
+    assert.ok(guide.related.length > 0, `${path}: guide related courses`)
+    for (const locale of ['en', 'zh'] as const) {
+      const text = guide[locale]
+      assert.ok(text, `${path}/${locale}: guide text`)
+      assert.ok([...text.description].length <= 158, `${path}/${locale}: guide description too long`)
+      assert.match(text.description, /[.!?。！？]$/, `${path}/${locale}: guide description punctuation`)
+      assert.doesNotMatch(text.description, /\.\.\.|…/, `${path}/${locale}: guide description truncated`)
+      assertCleanMetadata(text.description, `${path}/${locale}: guide description`)
+    }
+  }
+  assert.equal(courseGuides['data-structures-algorithms/CS61B'].zh!.title, 'CS61B 中文版自学指南（数据结构与 Java 项目）')
+  assert.equal(courseGuides['data-structures-algorithms/CS61B'].en.title, 'CS61B: Java, Data Structures & Self-Study Guide')
+  for (const related of ['programming-introduction/python/CS61A', 'computer-architecture/CS61C']) {
+    assert.ok(courseGuides['data-structures-algorithms/CS61B'].related.includes(related), `CS61B related ${related}`)
+  }
+})
+
+test('algorithms and math rewrites document verified versions, access limits and course facts', async () => {
+  const cases: Array<[string, RegExp[], RegExp[], RegExp[]]> = [
+    ['data-structures-algorithms/6.006',
+      [/Fall 2011/, /Erik Demaine/, /Srini Devadas/, /seven problem sets/, /two quizzes/, /CLRS/, /Python/],
+      [/Fall 2011/, /Erik Demaine/, /Srini Devadas/, /7 次习题/, /两次/, /CLRS/, /Python/],
+      [/I took the version/, /我上的是 2018/]],
+    ['data-structures-algorithms/6.046',
+      [/Spring 2015/, /ten problem sets/, /two two-hour evening quizzes/, /Nancy Lynch/, /CLRS/, /LaTeX/],
+      [/Spring 2015/, /10 次习题/, /两次各 2 小时/, /Nancy Lynch/, /CLRS/],
+      []],
+    ['data-structures-algorithms/Algo',
+      [/Algorithms, Part I/, /Algorithms, Part II/, /Coursera/, /Robert Sedgewick/, /Java/, /Each part has five programming assignments/, /Percolation/, /Kd-Trees/, /WordNet/, /Burrows–Wheeler/, /autograder/],
+      [/Algorithms, Part I/, /Algorithms, Part II/, /Coursera/, /Java/, /两部分各有 5 个编程作业/, /Percolation/, /Kd-Trees/, /WordNet/, /Burrows–Wheeler/, /自动评测/],
+      []],
+    ['data-structures-algorithms/CS170',
+      [/Fall 2026/, /Nika Haghtalab/, /John Wright/, /CS 61B and CS 70/, /DPV/, /fourteen weekly homework/, /three in-class quizzes/, /two in-person midterms/, /in-person final/, /85%/, /Gradescope/, /LaTeX/],
+      [/Fall 2026/, /Nika Haghtalab/, /John Wright/, /CS 61B 与 CS 70/, /DPV/, /14 次每周习题/, /3 次课堂测验/, /2 次线下期中/, /线下期末/, /85%/, /Gradescope/, /LaTeX/],
+      []],
+    ['data-structures-algorithms/CS61B',
+      [/Spring 2026/, /CS61BL/, /Summer 2026/, /Josh Hug/, /Kay Ousterhout/, /Peyrin Kao/, /Sherdil Niyaz/, /Gradescope/, /Beacon/, /MB7ZPY/, /MNXYKX/, /ten homeworks/, /Mini-projects 0–3/, /design projects 4 and 5/, /21 lab pages/, /300 points/],
+      [/Spring 2026/, /CS61BL/, /Summer 2026/, /Josh Hug/, /Kay Ousterhout/, /Peyrin Kao/, /Sherdil Niyaz/, /Gradescope/, /Beacon/, /MB7ZPY/, /MNXYKX/, /10 次作业/, /21 个实验页面/, /300/],
+      [/I took the version/, /我上的是 2018 年春季学期/]],
+    ['mathematics-basics/MITLA',
+      [/Gilbert Strang/, /18\.06SC/, /Fall 2011/, /150 hours/, /5th edition/, /May 15, 2023/, /3Blue1Brown/],
+      [/Gilbert Strang/, /18\.06SC/, /Fall 2011/, /150 学时/, /第 5 版/, /2023 年 5 月 15 日/, /3Blue1Brown/],
+      []],
+    ['mathematics-basics/MITmaths',
+      [/18\.01SC/, /18\.02SC/, /David Jerison/, /Denis Auroux/, /Fall 2010/, /no textbook is required/, /3Blue1Brown/],
+      [/18\.01SC/, /18\.02SC/, /David Jerison/, /Denis Auroux/, /Fall 2010/, /不要求教材/, /3Blue1Brown/],
+      []],
+    ['mathematics-basics/information',
+      [/6\.050J/, /Spring 2008/, /Paul Penfield/, /Seth Lloyd/, /13 units/, /11 problem sets/, /mid-term quiz/, /final exam/, /MATLAB/, /Physics I/],
+      [/6\.050J/, /Spring 2008/, /Paul Penfield/, /Seth Lloyd/, /13 个单元/, /11 套习题/, /期中测验/, /期末考试/, /MATLAB/, /物理 I/],
+      []],
+    ['advanced-mathematics/6.042J',
+      [/Spring 2015/, /Albert R\. Meyer/, /Adam Chlipala/, /Fall 2010/, /Tom Leighton/, /Marten van Dijk/, /18\.01/, /three 80-minute midterm/, /25%/, /textbook/],
+      [/Spring 2015/, /Albert R\. Meyer/, /Adam Chlipala/, /Fall 2010/, /Tom Leighton/, /Marten van Dijk/, /18\.01/, /三次 80 分钟期中/, /25%/, /教材/],
+      []],
+    ['advanced-mathematics/CS126',
+      [/EE 126/, /EE 64/, /EE 66/, /Fall 2020/, /14 homeworks/, /Labs 0–10/, /Lab 10 optional/, /CalNet/, /Internet Archive/, /Jean Walrand/, /open access/, /Jupyter/],
+      [/EE 126/, /EE 64/, /EE 66/, /Fall 2020/, /14 次作业/, /Lab 0–10/, /Lab 10 可选/, /CalNet/, /Internet Archive/, /Jean Walrand/, /开放获取/, /Jupyter/],
+      []],
+    ['advanced-mathematics/CS70',
+      [/Fall 2026/, /Josh Hug/, /Manuel Sabin/, /specifications grading/, /14 discrete mathematics topics and 14 probability topics/, /28 topics/, /Friday quizzes/, /14 homeworks/, /engagement points/, /midterm/, /final/, /Gradescope/, /bCourses/],
+      [/Fall 2026/, /Josh Hug/, /Manuel Sabin/, /规格化评分/, /14 个离散数学主题与 14 个概率主题/, /28 个主题/, /每周五/, /14 次作业/, /engagement points/, /期中/, /期末/, /Gradescope/, /bCourses/],
+      []],
+    ['advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks',
+      [/David J\.C\. MacKay/, /Cambridge University Press/, /2003/, /fourth printing/, /16 lectures/, /LDPC/, /Bayesian/, /free PDF/, /last modified in 2014/, /third party/, /1967–2016/],
+      [/David J\.C\. MacKay/, /Cambridge University Press/, /2003/, /第 4 次印刷/, /16 讲/, /LDPC/, /贝叶斯/, /免费 PDF/, /2014 年/, /第三方/, /1967–2016/],
+      []],
+    ['advanced-mathematics/convex',
+      [/Winter quarter 2026–2027/, /Stephen Boyd/, /Babak Ayazifar/, /2027-01-05/, /CVXPY/, /Ed/, /Gradescope/, /CGOE/, /homework 10%/i, /Midterm 1 20%/, /Midterm 2 20%/, /final 50%/, /EE263/, /2027-01-28/, /2027-02-18/, /2027-03-18/],
+      [/Winter quarter 2026–2027/, /Stephen Boyd/, /Babak Ayazifar/, /2027-01-05/, /CVXPY/, /Ed/, /Gradescope/, /CGOE/, /作业 10%/, /期中一 20%/, /期中二 20%/, /期末 50%/, /EE263/, /2027-01-28/, /2027-02-18/, /2027-03-18/],
+      []],
+    ['advanced-mathematics/numerical',
+      [/Fall 2023/, /John Urschel/, /seven problem sets/, /final project/, /Calculus II/, /18\.03/, /18\.06/, /Julia/, /Fundamentals of Numerical Computation/, /proposal/, /report/, /5–10 pages/, /70%/, /30%/],
+      [/Fall 2023/, /John Urschel/, /7 套习题/, /期末项目/, /微积分 II/, /18\.03/, /18\.06/, /Julia/, /Fundamentals of Numerical Computation/, /提案/, /报告/, /5–10 页/, /70%/, /30%/],
+      []]
+  ]
+  for (const [coursePath, enPatterns, zhPatterns, excluded] of cases) {
+    for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
+      const { course } = await loadCourse(locale, coursePath)
+      for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+      for (const pattern of excluded) assert.doesNotMatch(course.content, pattern, `${locale}/${coursePath}: excluded ${pattern}`)
+    }
+  }
+
+  const preservedUrls: Record<string, string[]> = {
+    'data-structures-algorithms/6.006': [
+      'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/',
+      'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/assignments/',
+      'https://www.bilibili.com/video/BV1b7411e7ZP'
+    ],
+    'data-structures-algorithms/6.046': [
+      'https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/',
+      'https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/pages/assignments/',
+      'https://www.bilibili.com/video/BV1A7411E737'
+    ],
+    'data-structures-algorithms/Algo': [
+      'https://www.coursera.org/learn/algorithms-part1', 'https://www.coursera.org/learn/algorithms-part2',
+      'https://algs4.cs.princeton.edu/home/', 'https://algs4.cs.princeton.edu/code/',
+      'https://github.com/PKUFlyingPig/Princeton-Algorithm'
+    ],
+    'data-structures-algorithms/CS170': [
+      'https://cs170.org/', 'https://www.youtube.com/playlist?list=PLnocShPlK-Ft-o7NInBDw18be86dNaxlT',
+      'https://www.bilibili.com/video/BV1BU4y1b7RK', 'https://github.com/PKUFlyingPig/UCB-CS170'
+    ],
+    'data-structures-algorithms/CS61B': [
+      'https://cs61bl.org/', 'https://sp26.datastructur.es/', 'https://sp24.datastructur.es/', 'https://fa23.datastructur.es/',
+      'https://sp18.datastructur.es/', 'https://sp26.datastructur.es/homeworks/', 'https://sp26.datastructur.es/projects/',
+      'https://cs61b-2.gitbook.io/cs61b-textbook-spring-2026/',
+      'https://www.youtube.com/playlist?list=PL8FaHk7qbOD44fDmItR1wrkor8XdfUXC6',
+      'https://www.gradescope.com/', 'https://github.com/InsideEmpire/CS61B-PathwayToSuccess'
+    ],
+    'mathematics-basics/MITLA': [
+      'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/', 'https://math.mit.edu/~gs/linearalgebra/',
+      'https://math.mit.edu/~gs/linearalgebra/ila5/linearalgebra5_Front.jpg',
+      'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/final-1806-lecture-2023/',
+      'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab'
+    ],
+    'mathematics-basics/MITmaths': [
+      'https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/',
+      'https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/',
+      'https://github.com/PKUFlyingPig/cs-self-learning/commit/ffc70148d38a9cd3c81a198178357868a63cf7fa'
+    ],
+    'mathematics-basics/information': [
+      'https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/',
+      'https://ocw.mit.edu/courses/6-050j-information-and-entropy-spring-2008/resources/mit6_050js08_textbook/'
+    ],
+    'advanced-mathematics/6.042J': [
+      'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/',
+      'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/',
+      'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2005/',
+      'https://www.bilibili.com/video/BV1n64y1i777/?spm_id_from=333.337.search-card.all.click&vd_source=a4d76d1247665a7e7bec15d15fd12349'
+    ],
+    'advanced-mathematics/CS126': [
+      'https://inst.eecs.berkeley.edu/~ee126/fa20/content.html',
+      'https://www2.eecs.berkeley.edu/Courses/EE126/',
+      'https://link.springer.com/book/10.1007/978-3-030-49995-2',
+      'https://link.springer.com/content/pdf/10.1007%2F978-3-030-49995-2.pdf',
+      'https://link.springer.com/download/epub/10.1007%2F978-3-030-49995-2.epub',
+      'https://jeanwalrand.github.io/PeecsJB/intro.html',
+      'https://github.com/PKUFlyingPig/EECS126'
+    ],
+    'advanced-mathematics/CS70': [
+      'http://www.eecs70.org/', 'https://github.com/PKUFlyingPig/UCB-CS70'
+    ],
+    'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks': [
+      'http://www.inference.org.uk/mackay/itila/', 'https://www.inference.org.uk/mackay/itila/book.html',
+      'https://www.youtube.com/playlist?list=PLruBu5BI5n4aFpG32iMbdWoRVAA-Vcso6',
+      'https://www.bilibili.com/video/BV1rs411T71e'
+    ],
+    'advanced-mathematics/convex': [
+      'https://web.stanford.edu/class/ee364a/index.html', 'https://stanford.edu/~boyd/cvxbook/',
+      'http://web.stanford.edu/~boyd', 'https://www.cvxpy.org/',
+      'https://www.youtube.com/watch?v=VNON98dKjno&list=PLoCMsyE1cvdXeoqd1hGaMBsCAQQ6otUtO',
+      'https://github.com/PKUFlyingPig/Standford_CVX101'
+    ],
+    'advanced-mathematics/numerical': [
+      'https://github.com/mitmath/18330', 'https://fncbook.com',
+      'https://github.com/mitmath/18330/blob/master/syllabus.pdf',
+      'https://github.com/mitmath/18330/blob/master/final.pdf',
+      'https://github.com/PKUFlyingPig/MIT18.330'
+    ]
+  }
+  for (const [coursePath, urls] of Object.entries(preservedUrls)) {
+    const en = await readFile(`course-content/en/${coursePath}.md`, 'utf8')
+    const zh = await readFile(`course-content/zh/${coursePath}.md`, 'utf8')
+    for (const url of urls) {
+      if (!en.includes(url) && !zh.includes(url)) assert.fail(`${coursePath}: missing preserved URL ${url}`)
+    }
+  }
+})

@@ -17,24 +17,24 @@ export interface CourseGuide {
 
 export const courseGuides: Record<string, CourseGuide> = {
   'data-structures-algorithms/CS61B': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-22',
     source: 'https://sp26.datastructur.es/',
     related: ['programming-introduction/python/CS61A', 'computer-architecture/CS61C'],
     en: {
       title: 'CS61B: Java, Data Structures & Self-Study Guide',
-      description: 'Study Berkeley CS61B with Java preparation, data structures, project guidance, official resources, and a suggested path from CS61A to CS61C.',
-      prerequisites: 'Be comfortable with functions, recursion, and basic programming. CS61A is a useful preparation; learn Java syntax alongside the opening exercises.',
-      steps: ['Set up Java, Git, and the course testing tools; finish the introductory exercises.', 'Implement lists, trees, and hash tables, then explain their invariants and running costs.', 'Work through the projects in your chosen semester and add tests for edge cases before moving on.'],
-      pitfalls: 'Passing a sample test is not enough. Check empty collections, resizing, aliasing, and the difference between an interface and its implementation.',
-      version: 'The linked Spring 2026 site is a fixed reference. Keep the skeleton code, project specifications, and tests from the same semester; grading access varies by offering.'
+      description: 'Plan Berkeley CS61B Spring 2026 or CS61BL Summer 2026 with Java data structures, projects, testing, and official resources.',
+      prerequisites: 'CS61A, CS88, or E7 or equivalent. The course assumes zero Java experience, but syntax moves quickly in the first weeks.',
+      steps: ['Set up Java, Git, and the course testing tools; complete the introductory exercises.', 'Implement lists, trees, hash tables, and graphs, and explain their invariants and running costs.', 'Use the Spring 2026 projects (4A–4D and 5A–5C) or the CS61BL Summer 2026 projects in order, with tests for edge cases.'],
+      pitfalls: 'Passing sample tests is not enough. Check empty structures, resizing, aliasing, and the interface-implementation distinction; keep one semester’s specs and skeleton together.',
+      version: 'Checked 2026-12-22. Spring 2026 lists 10 homeworks, mini-projects 0–3, and design projects 4–5; CS61BL Summer 2026 is an eight-week version with 21 lab pages, weekly homeworks, and four projects. Grades and submissions use Beacon and Gradescope.'
     },
     zh: {
       title: 'CS61B 中文版自学指南（数据结构与 Java 项目）',
-      description: '伯克利 CS61B 自学指南：从 Java 准备到链表、树、哈希表与课程项目，整理官方资料、先修要求和衔接 CS61A、CS61C 的学习路线。',
-      prerequisites: '建议先掌握函数、递归和基本编程，CS61A 可作为前置课程。Java 语法可以配合开课阶段的练习补齐。',
-      steps: ['配置 Java、Git 与课程测试工具，完成入门练习。', '亲手实现链表、树和哈希表，解释它们的不变量与操作复杂度。', '按所选学期推进项目，为边界条件编写测试，再进入下一阶段。'],
-      pitfalls: '不要只验证样例。重点检查空集合、扩容、引用共享，以及接口与实现的区别。',
-      version: '此处以 Spring 2026 官方站点为固定参考。项目要求、骨架代码和测试应使用同一学期；不同版本的评分服务开放范围可能不同。'
+      description: '伯克利 CS61B Spring 2026 与 CS61BL Summer 2026 自学指南：Java 数据结构、项目、测试与官方资料，衔接 CS61A、CS61C。',
+      prerequisites: '建议先掌握函数、递归和基本编程，CS61A、CS88 或 E7 可作为前置。课程假定 Java 零基础，但前几周语法进度较快。',
+      steps: ['配置 Java、Git 与课程测试工具，完成入门练习。', '亲手实现链表、树、哈希表与图，解释它们的不变量和操作复杂度。', '按所选学期推进项目：Spring 2026 的 4A–4D、5A–5C，或 CS61BL Summer 2026 的四个项目，并为边界条件编写测试。'],
+      pitfalls: '不要只验证样例。重点检查空结构、扩容、引用共享，以及接口与实现的区别；项目说明、骨架代码和测试必须来自同一学期。',
+      version: '2026-12-22 核对：Spring 2026 有 10 次作业、Mini-project 0–3 与设计项目 4–5；CS61BL Summer 2026 为 8 周版本，含 21 个实验页面、每周作业与 4 个项目。成绩与提交使用 Beacon 与 Gradescope。'
     }
   },
   'programming-introduction/python/CS61A': {
@@ -248,24 +248,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'data-structures-algorithms/CS170': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'https://cs170.org/',
     related: ['data-structures-algorithms/CS61B', 'data-structures-algorithms/6.006', 'data-structures-algorithms/6.046', 'advanced-mathematics/CS70'],
     en: {
       title: 'CS170 Study Guide: Efficient Algorithms, Notes & Homework',
-      description: 'Berkeley CS170 is the algorithm design course that replaces coding drills with proofs and complexity arguments, which is why it is rated only three stars of implementation difficulty but still demands real mathematical maturity. Roughly sixty hours covers divide and conquer, graph algorithms, shortest paths, minimum spanning trees, greedy methods, dynamic programming, union find, linear programming, network flow, NP-completeness, randomised algorithms, and hashing. There is no separate textbook in the usual sense: the course notes are the text, and they are written well enough to serve as a reference you keep returning to. Assessment is thirteen written homework sets, and LaTeX is the expected tool, so the course doubles as a gentle introduction to mathematical typesetting. Prerequisites are CS61B and CS70, since proofs and discrete probability are assumed throughout.',
-      prerequisites: 'CS61B and CS70 are the stated prerequisites: you need comfort with induction and discrete probability, plus the ability to read and write a correctness proof, not just run code.',
-      steps: ['Read the divide and conquer notes and solve the corresponding homework by hand before checking any solution sketch.', 'Work the graph chapter and its homeworks together, writing runtimes in terms of both vertices and edges every time.', 'Do the dynamic programming and greedy sets in one pass, and for each problem write down why the greedy choice is safe or why it fails.', 'Finish with NP-completeness and randomised algorithms, typesetting at least three solutions in LaTeX to build the habit.'],
-      pitfalls: 'Recognising a familiar problem pattern is not a proof; writing an answer that names dynamic programming without establishing the recurrence and the optimal substructure earns very little.',
-      version: 'Consult the current cs170.org offering for the semester-specific notes and homework set; archives differ in problem selection.'
+      description: 'Plan Berkeley CS170 Fall 2026 with divide-and-conquer, graphs, dynamic programming, NP-completeness, and written proof practice.',
+      prerequisites: 'CS61B and CS70 are the prerequisites. Comfort with induction, discrete probability, and writing rigorous correctness and complexity proofs is required.',
+      steps: ['Read the linked DPV sections before each lecture topic and write a one-page algorithm summary.', 'Attempt the optional weekly homework before reading the Monday solutions, then typeset at least three answers in LaTeX.', 'Finish with NP-completeness, randomized algorithms, and online algorithms, checking implementations against brute force on small inputs.'],
+      pitfalls: 'Recognising a familiar problem pattern is not a proof. Name the invariant or recurrence and justify the bound; Fall 2026 homework is optional and ungraded, so self-discipline matters.',
+      version: 'Checked 2026-12-22 against the Fall 2026 site. Homework is optional, with three in-class quizzes, two in-person midterms, and an in-person final; Ed, Gradescope, and recordings require enrollment.'
     },
     zh: {
       title: 'CS170 算法中文课程资料：讲义、作业与难度',
-      description: '伯克利 CS170 中文课程资料：用证明与复杂度分析讲分治、图算法、动规、网络流与 NP 完全性，三星难度约 60 小时。无教材、讲义即教材，13 次 LaTeX 书面作业，附先修与推进方式。',
-      prerequisites: '先修要求是 CS61B 与 CS70：你需要熟悉归纳法与离散概率，能读懂也写得出正确性证明，而不只是把代码跑通。',
-      steps: ['读分治讲义后先手写作业，再看任何题解。', '图论一章与作业同步推进，每次写复杂度都要同时写出点数和边数。', '把动态规划与贪心两组作业连着做，逐题写清贪心选择为什么安全、或者为什么失败。', '最后处理 NP 完全性与随机算法，至少用 LaTeX 排三份解答以形成习惯。'],
-      pitfalls: '认出熟悉的题型不等于证明：只写一句「用动态规划」却不建立递推关系与最优子结构，几乎拿不到分。',
-      version: '以 cs170.org 当前学期的讲义与作业为准；不同学期的题目选择会有差异。'
+      description: '伯克利 CS170 Fall 2026 自学指南：分治、图、动态规划、网络流与 NP 完全性，含 DPV 教材、14 次可选书面习题与证明练习路线。',
+      prerequisites: '先修要求是 CS61B 与 CS70：需要熟悉归纳法与离散概率，能独立写出正确性证明与复杂度分析。',
+      steps: ['按课程链接阅读 DPV 对应章节，先写一页问题与算法摘要。', '在查看周一公布的解答前完成每周可选习题，至少用 LaTeX 排版三份解答。', '最后处理 NP 完全性、随机算法与在线算法，并用小规模程序与暴力解核对实现。'],
+      pitfalls: '认出熟悉题型不等于证明：应写出不变量或递推式并说明复杂度；Fall 2026 习题不计分，需要自行安排进度。',
+      version: '2026-12-22 核对 Fall 2026 课程网站：每周可选书面习题、三次课堂测验、两次线下期中与一次线下期末；Ed、Gradescope 与课程录像需要选课权限。'
     }
   },
   'database-systems/CS186': {
@@ -311,24 +311,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'data-structures-algorithms/6.006': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/',
     related: ['data-structures-algorithms/CS170', 'data-structures-algorithms/6.046', 'data-structures-algorithms/CS61B', 'programming-introduction/python/CS61A'],
     en: {
       title: 'MIT 6.006 Algorithms Study Guide: CLRS & Problem Sets',
-      description: 'MIT 6.006 is the algorithms course from MIT EECS, published in full through OpenCourseWare, and it is five stars of difficulty with a hundred hours or more of expected work. The markdown is blunt about the focus: compared with a C++ data structures course such as CS106B, 6.006 spends far more time explaining the algorithms themselves, while still covering classical data structures such as AVL trees. That makes it the natural next step after you have finished an introductory programming course, and it is also famously hard, so plan for the difficulty rather than being surprised by it. The textbook is Introduction to Algorithms, the CLRS volume, Python is the implementation language, and the Fall 2011 lectures, problem sets, and solutions are all online for self-checking.',
-      prerequisites: 'The stated prerequisite is an introductory programming course such as CS50, CS61A, CS106A, or an equivalent: you need basic Python and enough comfort with proofs to follow the analysis.',
-      steps: ['Start from the Fall 2011 OpenCourseWare schedule and map each lecture to its problem set before watching anything.', 'Watch a lecture, then attempt its problem set immediately, and only compare against the published solutions afterwards.', 'When a classical structure such as an AVL tree appears, implement it in Python from scratch and check its invariants with your own tests.', 'Read the matching CLRS chapters for the proofs the lectures compress, and keep a one-page summary of the cost of each operation.'],
-      pitfalls: 'The problem sets look short but are proof-based, so memorising CLRS chapter conclusions without attempting the recurrences yourself leaves you unable to adapt an algorithm to a new constraint.',
-      version: 'The published version is the Fall 2011 offering on OpenCourseWare; newer MIT offerings exist but this is the complete public recording.'
+      description: 'Use MIT 6.006 Fall 2011 OpenCourseWare to study algorithms, AVL trees, hashing, graphs, and dynamic programming with Python problem sets.',
+      prerequisites: 'Python plus 6.01 and 6.042J or equivalent: recursion, asymptotic analysis, induction, and discrete probability are expected before the first problem set.',
+      steps: ['Start from the Fall 2011 OpenCourseWare calendar and map each lecture to its seven problem sets.', 'Attempt each problem set’s Python and theory parts before opening the published solutions or ZIP test data.', 'Implement AVL trees, hash tables, shortest paths, and dynamic programming routines, then compare outputs with brute force on small inputs.'],
+      pitfalls: 'Problem sets combine programming with proofs; memorising CLRS conclusions without attempting recurrences leaves algorithms hard to adapt, and sample-test success does not prove correctness.',
+      version: 'Checked 2026-12-22 against MIT 6.006 Fall 2011 OpenCourseWare. The archive is public; Gradetacular is unavailable, so programming answers use the published ZIP test data for self-grading.'
     },
     zh: {
       title: 'MIT 6.006 算法中文学习指南：CLRS 与习题',
-      description: 'MIT 6.006 中文学习指南：OCW 完整公开的算法课，重心在算法讲解而非 C++ 数据结构，兼收 AVL 树等经典结构，五星难度约 100 小时。教材 CLRS，语言 Python，附先修与 Fall 2011 视频、习题用法。',
-      prerequisites: '先修要求是计算机导论类课程，如 CS50、CS61A、CS106A 或同等水平：你需要会基础 Python，并能跟住课上的证明与分析。',
-      steps: ['先从 OCW Fall 2011 的课程表入手，把每一讲与对应习题集对应起来再开始看视频。', '看完一讲就立刻做该讲习题，做完再对照官方公开的解答。', '遇到 AVL 树这类经典数据结构时用 Python 从零实现，并写自测检查不变量。', '对视频里压缩掉的证明，去读 CLRS 对应章节，并为每种操作整理一页复杂度小结。'],
-      pitfalls: '习题看着短但都是证明题，只背下 CLRS 的章末结论而不自己推递推式，遇到新约束就完全无法改造算法。',
-      version: '公开版本为 OpenCourseWare 上的 Fall 2011 学期；MIT 后续学期另有开课，但这是目前最完整的公开录制。'
+      description: 'MIT 6.006 中文学习指南：Fall 2011 OCW 的算法、AVL 树、哈希、图与动态规划，含 7 套 Python 习题和 CLRS 用法。',
+      prerequisites: '先修要求是 Python、6.01 与 6.042J 或同等基础：需要会递归编程、渐近分析、归纳法与基础概率。',
+      steps: ['从 OCW Fall 2011 课程表入手，把每一讲与 7 套习题对应起来。', '每套习题先独立完成 Python 与理论部分，再打开官方解答或 ZIP 测试数据。', '用 Python 从零实现 AVL 树、哈希表、最短路与动态规划，并在小输入上与暴力解对拍。'],
+      pitfalls: '习题同时包含编程与证明：只背 CLRS 结论而不推递推式，遇到新约束就难以改造算法；样例通过也不等于正确。',
+      version: '2026-12-22 核对 MIT 6.006 Fall 2011 OpenCourseWare。归档公开；Gradetacular 不再提供，编程题使用公开 ZIP 测试数据自行评分。'
     }
   },
   'machine-learning/CS189': {
@@ -497,24 +497,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'http://www.inference.org.uk/mackay/itila/',
     related: ['machine-learning/CS229', 'deep-learning/CS224n', 'data-structures-algorithms/6.006', 'machine-learning-systems/MLC'],
     en: {
       title: 'Cambridge Information Theory & Neural Networks Study Guide',
-      description: 'This is the Cambridge information theory course taught by Sir David MacKay, and it is the rare case where the recordings, the textbook, and the exercises all come from the same author. Difficulty is three stars and the estimate is only thirty to fifty hours, which makes it one of the best value theory courses here. The prerequisites are calculus, linear algebra, and probability and statistics; any language is acceptable, with Python preferred. The textbook, Information Theory, Inference, and Learning Algorithms, is downloadable free from the course site, and every lecture ends by pointing at the exercises to attempt from it. Work through entropy and coding first, then inference and neural networks.',
+      description: 'Study David MacKay’s information theory and inference with a free textbook, 16 lectures, and exercises on coding, LDPC, and neural networks.',
       prerequisites: 'The stated prerequisites are calculus, linear algebra, and probability and statistics; any language is acceptable for the exercises, with Python preferred.',
-      steps: ['Read the chapters on entropy and source coding while watching the matching lectures, and do the textbook exercises the lecturer sets at the end of each video.', 'Work the channel capacity and coding chapters next, proving the bounds on paper before writing any code.', 'Move to the inference chapters and implement one message passing algorithm by hand on a small graph first.', 'Finish with the neural network and clustering chapters, noting which ideas later became standard deep learning practice.'],
-      pitfalls: 'The lectures are gentle but the textbook is not: watching every video without working the exercises leaves you able to recite entropy but unable to compute a channel capacity.',
-      version: 'Use the version currently published on the official inference.org.uk site; the recordings released there match that textbook.'
+      steps: ['Read the entropy and source-coding chapters while watching the matching lectures, then solve the textbook exercises at the end of each lecture.', 'Work through channel capacity and coding chapters, proving bounds on paper before writing code.', 'Implement one message-passing algorithm on a small graph, then finish with clustering and neural-network chapters.'],
+      pitfalls: 'The lectures are accessible but the textbook is demanding; watching every video without solving exercises leaves definitions memorised but channel capacity uncomputed.',
+      version: 'Checked 2026-12-22 against the official inference.org.uk book site (last modified 2014). The book is CUP 2003 with a free PDF (fourth printing, March 2005); linked YouTube/Bilibili recordings are third-party.'
     },
     zh: {
       title: '剑桥 信息论与模式识别：课程资料',
-      description: '剑桥信息论与模式识别中文资料：从熵与编码讲到聚类、神经网络与推理，三星难度 30–50 小时。经典教材在官网可免费下载，附先修与看视频做课后题的路线。',
+      description: '剑桥 David MacKay 信息论、模式识别与神经网络学习指南：免费教材 PDF、16 讲第三方录像，覆盖熵、编码、LDPC 与贝叶斯推断。',
       prerequisites: '官方先修要求是微积分、线性代数与概率统计；编程语言不限，课程建议用 Python。',
-      steps: ['看熵与信源编码部分视频时同步读对应章节，并做完每讲结尾指定的教材习题。', '接着读信道容量与编码章节，先把不等式证明写在纸上，再写代码验证。', '进入推理章节，选一个消息传递算法在小图上手工推一遍，再用代码复现。', '最后看神经网络与聚类部分，记录其中哪些想法后来成了深度学习的标准做法。'],
+      steps: ['阅读熵与信源编码章节时同步观看对应讲座，并完成每讲结尾的教材习题。', '学习信道容量与编码章节，先在纸上证明不等式，再写代码验证。', '在小图上实现一种消息传递算法，最后阅读聚类与神经网络章节并记录与现代深度学习的联系。'],
       pitfalls: '视频讲得温和但教材很难：只看视频不做课后题，最后能背出熵的定义，却算不出一个信道容量。',
-      version: '以 inference.org.uk 官方页面当前版本为准，视频与教材配套发布。'
+      version: '2026-12-22 核对 inference.org.uk 官方教材网站（最后修改 2014 年）。教材为 CUP 2003 版并提供免费 PDF（2005 年第 4 次印刷）；YouTube 与 B 站录像均为第三方搬运。'
     }
   },
   'programming-introduction/c/Duke-Coursera-Intro-C': {
