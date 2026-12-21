@@ -1115,6 +1115,20 @@ test('MIT security distinguishes official submissions from site practice outputs
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`ASU CSE365 renders the Spring 2026 answer-sharing policy (${locale})`, async () => {
+    const coursePath = 'system-security/CSE365'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const policy = html.match(/<p>[^\n]*(?:academic-integrity|学术诚信)[^\n]*<\/p>/)?.[0] || ''
+    assert.doesNotMatch(policy, /exceptions? for the first two|stricter rule|前两题例外|更严格的规定/)
+    assert.match(policy, /href="https:\/\/pwn\.college\/dojo\/cse365-s2026\/course\/syllabus"/)
+    assert.match(policy, locale === 'en'
+      ? /prohibit(?:s)? sharing answer code or posting solutions online/
+      : /禁止分享答案代码或在网上发布解答/)
+  })
+}
+
 test('MIT 6.1600 Lab 5 states the official submissions and limits self-study to defensive review', async () => {
   const coursePath = 'system-security/MIT6.1600'
   for (const locale of ['en', 'zh'] as const) {
