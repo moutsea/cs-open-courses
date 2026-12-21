@@ -17,8 +17,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '机器学习入门最容易踩的坑是先看太理论的课，然后在数学上卡住。Coursera 的 Machine Learning 是最平滑的第一门，100 小时、Python，需要一点 AI 入门和 Python 熟练度，把监督学习、评估和调参讲得足够具体；Stanford 的 CS229 是同一位讲者的研究生版本，同样 100 小时，但要求高数、概率论和较深厚的数学功底，讲的是算法背后的推导而不是调包。伯克利的 CS189 介于两者之间，但要先修 CS188 与 CS70。想先建立直觉，就按 Machine Learning、CS189、CS229 的顺序走。'
   },
   'deep-learning': {
-    en: 'Deep learning courses are chosen by the application you care about, not by which one covers the most ground. For a first pass, MIT 6.S191 is the compact foundations course, fast.ai is the most project-first route, and Stanford CS230 or Hung-yi Lee’s machine learning course gives a broader survey in Python. Then specialise: CS231n and UMich EECS 498-007 for computer vision, CS224n for natural language processing, CS224w for graph data, and CS285 for reinforcement learning. All of them assume working PyTorch skills and paper-reproduction assignments, so revise backpropagation first.',
-    zh: '深度学习课的选择取决于你想深入哪个应用方向，而不是哪门「更全」。第一遍入门可以选 MIT 6.S191 这类紧凑的基础课，或选 fast.ai 这种项目驱动路线；想系统浏览更多主题，再看 Stanford CS230 或台大李宏毅机器学习。之后按方向分流：计算机视觉看 CS231n 与 UMich 的 EECS 498-007，自然语言处理看 CS224n，图数据看 CS224w，强化学习看 CS285。这些课都假设你能写 PyTorch，作业以复现经典模型为主，提前把反向传播补一遍会轻松很多。'
+    en: 'Deep learning courses are chosen by the application you care about, not by which one covers the most ground. For a first pass, MIT 6.S191 is the compact foundations course, fast.ai is the most project-first route, and Stanford CS230 or Hung-yi Lee’s machine learning course gives a broader survey in Python. Then specialise: CS231n and UMich EECS 498-007 for computer vision, CS224n for natural language processing, CS224w for graph data, and CS285 for reinforcement learning. MIT 6.S191 requires calculus and linear algebra. Python is optional.',
+    zh: '深度学习课的选择取决于你想深入哪个应用方向，而不是哪门「更全」。第一遍入门可以选 MIT 6.S191 这类紧凑的基础课，或选 fast.ai 这种项目驱动路线；想系统浏览更多主题，再看 Stanford CS230 或台大李宏毅机器学习。之后按方向分流：计算机视觉看 CS231n 与 UMich 的 EECS 498-007，自然语言处理看 CS224n，图数据看 CS224w，强化学习看 CS285。MIT 6.S191 要求微积分和线性代数，Python 可选。'
   },
   'advanced-machine-learning': {
     en: 'This is the research-level shelf: it assumes you already know machine learning and want depth rather than coverage. CMU 10-708 builds probabilistic graphical models up to variational inference and MCMC, and connects them to neural networks and reinforcement learning; CS229M (STATS214) treats learning as a theory problem with generalisation bounds. Both expect prior coursework in machine learning, deep learning, and statistics, and the difficulty ratings start at five stars. Close your gaps in probability and convex optimisation first, then pick one thread and finish it.',
@@ -57,8 +57,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '图形学的门槛主要在数学，而不在编程。GAMES101 是国内自学图形学最常见的第一门课：线性代数加一点高数、80 小时，把光栅化、几何表示、光的传播与动画模拟四条主线一次讲完，配套作业就是自己动手写渲染器。学完再分两个方向：GAMES202 讲实时渲染与光线追踪，要求先学完 GAMES101；GAMES103 转向物理仿真，需要大学物理和 C#。想要更完整的体系可以看 CMU 15-462，它要求向量微积分和 C/C++，作业强度明显更高。'
   },
   'machine-learning-systems': {
-    en: 'Machine learning systems asks how models actually run fast on real hardware — it is a systems course, not an algorithms one. CMU 10-414 is the best starting point: about 100 hours in Python and C++, starting from automatic differentiation and ending with a miniature deep learning framework, assuming only an intro systems course such as 15-213, intro deep learning, and basic mathematics. CMU 15-442 goes down to the metal with GPU programming, distributed training, and ML compilation. MIT 6.5940 TinyML and Machine Learning Compilation focus on the edge and on compilers.',
-    zh: '机器学习系统研究的是模型怎么在真实硬件上跑得动、跑得快，属于系统课而不是算法课。CMU 10-414 是最好的起点：100 小时，用 Python 与 C++ 从自动微分开始，一路写出一个迷你深度学习框架，先修只要系统入门（如 15-213）、深度学习入门和基础数学。想再往硬件走，CMU 15-442 覆盖 GPU 编程、分布式训练与机器学习编译，难度五星。偏端侧与编译可以看 MIT 6.5940 TinyML 和 Machine Learning Compilation，30 到 50 小时就能入门。'
+    en: 'Machine learning systems asks how models actually run fast on real hardware — it is a systems course, not an algorithms one. CMU 10-414 is the best starting point: about 100 hours in Python and C++, starting from automatic differentiation and ending with a miniature deep learning framework, requiring systems programming (15-213 level), linear algebra, calculus, probability, basic proofs, and machine learning basics. CMU 15-442 goes down to the metal with GPU programming, distributed training, and ML compilation. MIT 6.5940 TinyML and Machine Learning Compilation focus on the edge and on compilers.',
+    zh: '机器学习系统研究的是模型怎么在真实硬件上跑得动、跑得快，属于系统课而不是算法课。CMU 10-414 是最好的起点：100 小时，用 Python 与 C++ 从自动微分开始，一路写出一个迷你深度学习框架，先修包括 15-213 级别的系统编程、线性代数、微积分、概率论、基础证明和机器学习基础。想再往硬件走，CMU 15-442 覆盖 GPU 编程、分布式训练与机器学习编译，难度五星。偏端侧与编译可以看 MIT 6.5940 TinyML 和 Machine Learning Compilation，30 到 50 小时就能入门。'
   },
   'parallel-distributed-systems': {
     en: 'Parallel and distributed computing are usually grouped together but are different courses. CMU 15-418 / Stanford CS149 is parallelism inside one machine — multicore, SIMD, GPUs, caches, and coherence — about 150 hours in C++, assuming computer architecture and working C++ skills. MIT 6.824 is consistency and fault tolerance across machines: you implement MapReduce, Raft, and a sharded key-value service in Go over roughly 200 hours, and it is genuinely hard. Take CS149 first for performance intuition, then move to 6.824.',
@@ -156,15 +156,15 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   'deep-learning': {
     zh: [
       { q: '深度学习入门学哪门课？', a: '想快速建立基础可以先学 MIT 6.S191，想边做项目边学可以选 fast.ai；已经有机器学习基础，再看 Stanford CS230 或台大李宏毅机器学习。想做视觉可以接 UMich 的 EECS 498-007。' },
-      { q: 'CS231n 需要什么基础？', a: '先修写的是机器学习基础，编程语言 Python，预计 80 小时、难度四星。作业要手写卷积与反向传播，最好先熟悉 NumPy 和 PyTorch。' },
-      { q: '强化学习课程需要什么先修？', a: 'CS285 明确要求先修 CS188 与 CS189，还需要了解马尔可夫决策过程。课程公式较多，机器学习基础不牢会很难跟上进度。' },
-      { q: 'NLP 和图神经网络该学哪门？', a: '自然语言处理看 Stanford 的 CS224n，图数据看 CS224w，两门都要求深度学习基础和 Python、各约 80 小时。按你手头的项目方向选一门即可。' }
+      { q: 'CS231n 需要什么基础？', a: '先修要求包括熟练使用 Python，以及大学微积分、线性代数、基础概率与统计。预计 80 小时、难度四星。作业要手写卷积与反向传播，最好先熟悉 NumPy 和 PyTorch。' },
+      { q: '强化学习课程需要什么先修？', a: 'CS285 要求 CS189 或同等基础，并假定学习者熟悉强化学习、数值优化与机器学习。建议用 CS188 的资料复习马尔可夫决策过程。课程公式较多，机器学习基础不牢会很难跟上进度。' },
+      { q: 'NLP 和图神经网络该学哪门？', a: '自然语言处理看 Stanford 的 CS224n，图数据看 CS224w，CS224n 要求熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助。两门课程各约 80 小时。' }
     ],
     en: [
       { q: 'Which deep learning course should I start with?', a: 'Stanford CS230 or Hung-yi Lee’s course, both about 80 hours in Python and assuming basic machine learning. For vision specifically, UMich EECS 498-007 is a solid alternative.' },
-      { q: 'What does CS231n require?', a: 'Basic machine learning and Python, with about 80 hours and a four-star rating. Assignments have you write convolutions and backpropagation by hand, so learn NumPy and PyTorch first.' },
-      { q: 'What are the prerequisites for deep reinforcement learning?', a: 'CS285 explicitly requires CS188 and CS189, plus familiarity with Markov decision processes. The lectures are formula-heavy, so weak machine learning foundations will slow you down quickly.' },
-      { q: 'Should I take CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. Both assume deep learning basics and Python, and both run about 80 hours — pick by your project.' }
+      { q: 'What does CS231n require?', a: 'CS231n requires Python proficiency, college calculus, linear algebra, and basic probability and statistics. It takes about 80 hours and has a four-star rating. Assignments have you write convolutions and backpropagation by hand, so learn NumPy and PyTorch first.' },
+      { q: 'What are the prerequisites for deep reinforcement learning?', a: 'CS285 requires CS189 or equivalent and assumes familiarity with reinforcement learning, numerical optimization, and machine learning. CS188 material is recommended for reviewing Markov decision processes. The lectures are formula-heavy, so weak machine learning foundations will slow you down quickly.' },
+      { q: 'Should I take CS224n or CS224w?', a: 'CS224n covers natural language processing, CS224w covers machine learning on graphs. CS224n requires Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps. Both courses take about 80 hours.' }
     ]
   },
   'operating-systems': {
@@ -297,12 +297,12 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   },
   'machine-learning-systems': {
     zh: [
-      { q: '机器学习系统课程先学哪门？', a: '先学 CMU 10-414，100 小时、Python 与 C++，从自动微分开始实现一个迷你深度学习框架；它要求系统入门、深度学习入门和基础数学。' },
+      { q: '机器学习系统课程先学哪门？', a: '先学 CMU 10-414，100 小时、Python 与 C++，从自动微分开始实现一个迷你深度学习框架；它要求系统编程、线性代数、微积分、概率论、基础证明和机器学习基础。' },
       { q: '15-442 和 10-414 有什么区别？', a: '10-414 侧重框架与自动微分，难度三星，适合先建立整体认识；15-442 覆盖 GPU 编程、分布式训练与机器学习编译，要写 CUDA，100 小时以上、难度五星。' },
       { q: '学 ML 系统需要先学体系结构吗？', a: '需要。CMU 15-442 与 15-779 都要求系统基础，内容涉及 GPU 编程、内存层次与算子优化，先修一门体系结构或 CSAPP 级别的课程会顺利很多，尤其是缓存与并发的直觉。' }
     ],
     en: [
-      { q: 'Which ML systems course should I start with?', a: 'CMU 10-414: about 100 hours in Python and C++, building a miniature deep learning framework starting from automatic differentiation. It assumes an intro systems course, intro deep learning, and basic maths.' },
+      { q: 'Which ML systems course should I start with?', a: 'CMU 10-414: about 100 hours in Python and C++, building a miniature deep learning framework starting from automatic differentiation. It assumes systems programming, linear algebra, calculus, probability, basic proofs, and machine learning basics.' },
       { q: 'CMU 15-442 or 10-414?', a: '10-414 focuses on frameworks and automatic differentiation at three stars. 15-442 adds GPU programming, distributed training, and ML compilation with CUDA, runs past 100 hours, and is five stars.' },
       { q: 'Do I need computer architecture first?', a: 'Yes for the harder ones. CMU 15-442 and 15-779 assume systems fundamentals and cover GPUs, memory hierarchies, and kernel optimisation, so an architecture or CSAPP-level course helps a lot.' }
     ]

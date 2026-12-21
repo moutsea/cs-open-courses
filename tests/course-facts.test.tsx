@@ -6,18 +6,23 @@ import { tmpdir } from 'node:os'
 import { JSDOM } from 'jsdom'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { NextIntlClientProvider } from 'next-intl'
+import { NextRequest } from 'next/server'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import { GET as getCourses } from '../src/app/api/[locale]/courses/route'
+import { GET as searchCourses } from '../src/app/api/search/route'
 import MDXRenderer from '../src/components/MDXRenderer'
 import CourseFactSheet from '../src/components/CourseFactSheet'
 import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
 import CourseStudyGuide from '../src/components/CourseStudyGuide'
-import { categoryFaqs } from '../src/data/category-guides'
+import { categoryFaqs, categoryGuides } from '../src/data/category-guides'
+import { loadCourse } from '../src/lib/coursePageData'
 import { parseMarkdownFile, type Course } from '../src/lib/courseParser'
 import { buildCourseFaq, extractCourseFacts, factSheetRows, formatStudyHours, type FactLocale } from '../src/lib/courseFacts'
 import { courseListSchema, courseSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
+import type { CourseCatalogCategory, SearchResult } from '../src/lib/searchIndex'
 
 function sampleCourse(overrides: Partial<Course> = {}): Course {
   return {
@@ -32,6 +37,165 @@ async function readCourse(locale: FactLocale, route: string): Promise<Course> {
     id: route, path: route, slug: route.split('/').pop()!
   })
 }
+
+test('CS224n and MIT 6.S191 prerequisites agree across course pages and APIs', async t => {
+  const cases = [
+    {
+      slug: 'CS224n',
+      en: 'Python proficiency, calculus, linear algebra, probability and statistics. ML experience helps',
+      zh: '熟练使用 Python，具备微积分、线性代数、概率论与统计基础。机器学习经验有帮助',
+      guide: true
+    },
+    {
+      slug: 'MIT6.S191',
+      en: 'Calculus and linear algebra (Python optional)',
+      zh: '基础微积分与线性代数，Python 经验有帮助但不作要求',
+      guide: false
+    }
+  ]
+  for (const { slug, guide, ...expected } of cases) {
+    for (const locale of ['en', 'zh'] as const) {
+      await t.test(`${locale}/${slug}`, async () => {
+        const route = `deep-learning/${slug}`
+        const { course, facts, faq } = await loadCourse(locale, route)
+        const prerequisites = expected[locale]
+        assert.equal(facts.prerequisites, prerequisites)
+        const question = faq.find(item => (locale === 'zh' ? /先修要求/ : /prerequisites/).test(item.q))
+        assert.ok(question)
+        assert.ok(question.a.includes(prerequisites))
+        assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+        assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text, question.a)
+
+        const dom = new JSDOM(renderToStaticMarkup(<>
+          <CourseFactSheet rows={factSheetRows(course, facts, locale)} resources={facts.resources} locale={locale} />
+          <CourseFaq items={faq} locale={locale} />
+          {guide && <CourseStudyGuide coursePath={route} courses={[]} locale={locale} />}
+        </>))
+        const { document } = dom.window
+        assert.ok([...document.querySelectorAll('dd')].some(row => row.textContent === prerequisites))
+        assert.ok([...document.querySelectorAll('details p')].some(answer => answer.textContent === question.a))
+        if (guide) assert.ok(document.querySelector('#study-guide-title + p')?.textContent?.includes(prerequisites))
+        dom.window.close()
+
+        const catalogResponse = await getCourses(new Request(`https://example.com/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+        assert.equal(catalogResponse.status, 200)
+        const catalog: CourseCatalogCategory[] = await catalogResponse.json()
+        const entry = catalog.find(category => category.slug === 'deep-learning')?.courses.find(item => item.path === route)
+        assert.ok(entry)
+        assert.ok(entry.description.includes(prerequisites))
+
+        const query = slug === 'MIT6.S191' ? '6.S191' : slug
+        const searchResponse = await searchCourses(new NextRequest(`https://example.com/api/search?q=${query}&locale=${locale}`))
+        assert.equal(searchResponse.status, 200)
+        const { results }: { results: SearchResult[] } = await searchResponse.json()
+        const result = results.find(item => item.course.path === route)?.course
+        assert.ok(result)
+        assert.equal(locale === 'zh' ? result.description : result.descriptionEn, entry.description)
+      })
+    }
+  }
+  await t.test('deep-learning category guide and FAQ', () => {
+    const guide = categoryGuides['deep-learning']
+    const faq = categoryFaqs['deep-learning']
+    assert.match(guide.en, /MIT 6\.S191 requires calculus and linear algebra\. Python is optional/)
+    assert.match(guide.zh, /MIT 6\.S191 要求微积分和线性代数，Python 可选/)
+    assert.ok(faq.en.some(item => item.a.includes(cases[0].en)))
+    assert.ok(faq.zh.some(item => item.a.includes(cases[0].zh)))
+  })
+})
+
+const cmu10414PrerequisitesEn = 'Systems programming (15-213), linear algebra, calculus, probability, basic proofs, Python, C++, machine learning basics'
+
+for (const [slug, cases] of [
+  ['AICS', [
+    ['en', 'Linear algebra, probability and statistics, computer organization', 'Intelligent Computing Systems'],
+    ['zh', '线性代数、概率论与数理统计、计算机组成原理', '智能计算系统']
+  ]],
+  ['CMU10-414', [
+    ['en', cmu10414PrerequisitesEn, '10-414'],
+    ['zh', '系统编程（15-213）、线性代数、微积分、概率论、基础证明、Python 和 C++、机器学习基础', '10-414']
+  ]],
+  ['CMU15-442', [
+    ['en', 'Systems programming (15-213), linear algebra, basic math, Python and C/C++, machine learning or AI', '15-442'],
+    ['zh', '系统编程（15-213）、线性代数、基础数学、Python 和 C/C++、机器学习或人工智能基础', '15-442']
+  ]]
+] as const) test(`${slug} prerequisites agree across course pages and APIs`, async t => {
+  const route = `machine-learning-systems/${slug}`
+  for (const [locale, prerequisites, query] of cases) {
+    await t.test(locale, async () => {
+      const { course, facts, faq } = await loadCourse(locale, route)
+      assert.equal(facts.prerequisites, prerequisites)
+      const question = faq.find(item => (locale === 'zh' ? /先修要求/ : /prerequisites/).test(item.q))
+      assert.ok(question)
+      assert.ok(question.a.includes(prerequisites))
+      assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+      assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text, question.a)
+
+      const dom = new JSDOM(renderToStaticMarkup(<>
+        <CourseFactSheet rows={factSheetRows(course, facts, locale)} resources={facts.resources} locale={locale} />
+        <CourseFaq items={faq} locale={locale} />
+      </>))
+      try {
+        const { document } = dom.window
+        assert.ok([...document.querySelectorAll('dd')].some(row => row.textContent === prerequisites))
+        assert.ok([...document.querySelectorAll('details p')].some(answer => answer.textContent === question.a))
+      } finally {
+        dom.window.close()
+      }
+
+      const catalogResponse = await getCourses(new Request(`https://example.com/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+      assert.equal(catalogResponse.status, 200)
+      const catalog: CourseCatalogCategory[] = await catalogResponse.json()
+      const entry = catalog.find(category => category.slug === 'machine-learning-systems')?.courses.find(item => item.path === route)
+      assert.ok(entry)
+      assert.ok(entry.description.includes(prerequisites))
+
+      const searchResponse = await searchCourses(new NextRequest(`https://example.com/api/search?q=${encodeURIComponent(query)}&locale=${locale}`))
+      assert.equal(searchResponse.status, 200)
+      const { results }: { results: SearchResult[] } = await searchResponse.json()
+      const result = results.find(item => item.course.path === route)?.course
+      assert.ok(result)
+      assert.equal(locale === 'zh' ? result.description : result.descriptionEn, entry.description)
+    })
+  }
+})
+
+test('AICS labels the archived resources by purpose and links the textbook in both FAQs', async t => {
+  const base = 'https://web.archive.org/web/'
+  const origin = 'https://novel.ict.ac.cn/aics/kcjj/'
+  const archives = [
+    ['other', `${base}20260726230940/${origin}kcjj/`, 'Related resources', '相关资源'],
+    ['other', `${base}20260726230943/${origin}kcdg/`, 'Related resources', '相关资源'],
+    ['assignment', `${base}20260726231436/${origin}kcsy/`, 'Assignments & labs', '作业与实验'],
+    ['textbook', `${base}20260726230942/${origin}kcjc/`, 'Textbook', '课程教材']
+  ] as const
+  const textbookUrl = archives[3][1]
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { facts, faq } = await loadCourse(locale, 'machine-learning-systems/AICS')
+      const dom = new JSDOM(renderToStaticMarkup(<>
+        <CourseFactSheet rows={[]} resources={facts.resources} locale={locale} />
+        <CourseFaq items={faq} locale={locale} />
+      </>))
+      const { document } = dom.window
+      for (const [kind, url, enLabel, zhLabel] of archives) {
+        assert.deepEqual(facts.resources.filter(resource => resource.url === url).map(resource => resource.kind), [kind], url)
+        const badge = document.querySelector(`ul a[href="${url}"] span`)
+        assert.equal(badge?.textContent, locale === 'zh' ? zhLabel : enLabel, url)
+      }
+      const question = faq.find(item => (locale === 'zh' ? /有教材吗/ : /Is there a textbook/).test(item.q))
+      assert.ok(question)
+      const answer = [...document.querySelectorAll('details')].find(item => item.querySelector('h3')?.textContent === question.q)
+      assert.ok(answer)
+      assert.deepEqual([...answer.querySelectorAll('a')].map(link => link.getAttribute('href')), [textbookUrl])
+      const schemaAnswer = faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text
+      assert.ok(schemaAnswer)
+      assert.ok(schemaAnswer.includes(textbookUrl))
+      assert.doesNotMatch(schemaAnswer, /Course Overview|课程简介|\/kcjj\/kcjj\//)
+      dom.window.close()
+    })
+  }
+})
 
 test('resource fragments survive extraction, fact sheet links and rendered FAQ links', async () => {
   const cases = [
@@ -326,7 +490,7 @@ test('URLs with balanced parentheses remain intact in fact sheet and FAQ anchors
 
 test('None and 无 never become programming languages or toolchain advice in real-course FAQs', async () => {
   const routes = ['advanced-mathematics/CS70', 'computer-networks/topdown', 'computer-networks/topdown_ustc',
-    'machine-learning/CS229', 'mathematics-basics/MITLA', 'mathematics-basics/MITmaths', 'mathematics-basics/information']
+    'mathematics-basics/MITLA', 'mathematics-basics/MITmaths', 'mathematics-basics/information']
   for (const locale of ['en', 'zh'] as const) {
     for (const route of routes) {
       const course = await readCourse(locale, route)
@@ -469,8 +633,9 @@ test('FAQ URL boundaries exclude quotation marks while preserving URL punctuatio
 
 test('CMU10-414 metadata continuation preserves prerequisites, later fields and the real summary', async () => {
   const course = await readCourse('en', 'machine-learning-systems/CMU10-414')
+  assert.match(course.content, /- Prerequisites: [^\n]+\n {2}Python, C\+\+, machine learning basics/)
   const facts = extractCourseFacts(course.content, 'en')
-  const prerequisites = 'Introduction to Systems (e.g., 15-213), Basics of Deep Learning, Fundamental Mathematical Knowledge'
+  const prerequisites = cmu10414PrerequisitesEn
   assert.equal(facts.prerequisites, prerequisites)
   assert.equal(course.programmingLanguage, 'Python, C++')
   assert.equal(course.difficulty, 'Intermediate')
@@ -482,6 +647,21 @@ test('CMU10-414 metadata continuation preserves prerequisites, later fields and 
   assert.equal(schema.educationalLevel, 'Intermediate')
   assert.equal(schema.timeRequired, 'PT100H')
   assert.ok(buildCourseFaq(course, facts, 'en').some(item => item.a.includes(prerequisites)))
+})
+
+test('CMU10-414 category guide and FAQ use the same prerequisite facts', () => {
+  const guide = categoryGuides['machine-learning-systems']
+  const faq = categoryFaqs['machine-learning-systems']
+  for (const text of [guide.en, faq.en[0].a]) {
+    assert.match(text, /systems programming.*linear algebra.*calculus.*probability.*(?:basic )?proofs.*machine learning basics/)
+    assert.match(text, /Python and C\+\+/)
+    assert.doesNotMatch(text, /intro deep learning/i)
+  }
+  for (const text of [guide.zh, faq.zh[0].a]) {
+    assert.match(text, /系统编程.*线性代数.*微积分.*概率论.*基础证明.*机器学习基础/)
+    assert.match(text, /Python 与 C\+\+/)
+    assert.doesNotMatch(text, /深度学习入门/)
+  }
 })
 
 test('multiline metadata respects paragraphs, section boundaries and fenced examples', async () => {
@@ -649,6 +829,25 @@ test('CS168 materials and CS230 page identify Stanford CS230, its summary and H1
   dom.window.close()
 })
 
+test('CS230 week 8 covers the Transformer module in both languages', async t => {
+  const route = 'deep-learning/CS230'
+  for (const [locale, week, topic] of [
+    ['en', /^Week 8:/, /Course 5 modules 2–4:.*Transformers/],
+    ['zh', /^第 8 周：/, /专项课程 5 模块 2–4：.*Transformer/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, route)
+      const dom = new JSDOM(await markdownToHTML(course.content, { locale, coursePath: route }, { removeFirstHeading: true }))
+      try {
+        const heading = [...dom.window.document.querySelectorAll('h3')].find(node => week.test(node.textContent ?? ''))
+        assert.match(heading?.nextElementSibling?.querySelector('li')?.textContent ?? '', topic)
+      } finally {
+        dom.window.close()
+      }
+    })
+  }
+})
+
 test('website fields in course introductions populate facts and schema for all affected courses', async () => {
   for (const locale of ['en', 'zh'] as const) {
     for (const name of ['CMU10-708', 'CS229M', 'STA4273', 'STAT8201']) {
@@ -663,6 +862,31 @@ test('website fields in course introductions populate facts and schema for all a
       dom.window.close()
     }
   }
+})
+
+test('rewritten ML and AI course facts retain language, availability and source links', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const cs229 = await readCourse(locale, 'machine-learning/CS229')
+    const cs229Facts = extractCourseFacts(cs229.content, locale)
+    assert.match(cs229Facts.language || '', /Python/)
+    assert.ok(cs229Facts.resources.some(item => item.kind === 'website' && item.url === 'https://cs229.stanford.edu/'))
+    assert.ok(!cs229Facts.resources.some(item => item.kind === 'textbook' && item.url))
+    assert.ok(!cs229Facts.resources.some(item => item.kind === 'assignment' && item.url))
+    assert.ok(buildCourseFaq(cs229, cs229Facts, locale).some(item => /CS229/.test(item.q)))
+  }
+  const cs50 = await readCourse('en', 'artificial-intelligence/CS50')
+  const cs50Facts = extractCourseFacts(cs50.content, 'en')
+  assert.equal(cs50Facts.resources.find(item => item.kind === 'textbook')?.available, false)
+  assert.ok(cs50Facts.resources.some(item => item.kind === 'website' && item.url === 'https://cs50.harvard.edu/ai/'))
+  const zero = await readCourse('en', 'artificial-intelligence/Neural Networks：Zero to Hero')
+  const zeroFacts = extractCourseFacts(zero.content, 'en')
+  assert.match(zeroFacts.prerequisites || '', /Python/)
+  assert.ok(zeroFacts.resources.some(item => item.kind === 'video' && item.url.includes('youtube.com/playlist')))
+  assert.ok(zeroFacts.resources.some(item => item.label.includes('GitHub')))
+  const data100 = await readCourse('zh', 'data-science/Data100')
+  const data100Facts = extractCourseFacts(data100.content, 'zh')
+  assert.ok(data100Facts.resources.some(item => item.kind === 'assignment' && item.url === 'https://github.com/DS-100/fa26-student'))
+  assert.ok(data100Facts.resources.some(item => item.kind === 'video' && item.url === 'https://www.youtube.com/playlist?list=PLX-t99G7fm2g'))
 })
 
 test('introduction resource extraction excludes links in prerequisite and university values', () => {
