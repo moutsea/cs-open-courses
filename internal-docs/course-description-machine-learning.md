@@ -114,6 +114,23 @@ Generated SEO routes and 296 course revisions
 - 正文提交后运行 `npm run data:generate`，构建重跑后结果一致。搜索索引仍为 148 条，修订表仍为 296 条。与首轮评审版本相比，只有上述 3 对双语页面的修订哈希与 `lastModified` 更新，日期均与最近一次正文提交一致。搜索索引和分类路由无变动。
 - 复核原卡列出的 24 个构建结果，核对唯一 H1、SEO 与社交元数据、canonical 和语言互链、Course 与 WebPage 结构化数据、FAQ 数量、核对日期和旧自述清理。另在 6 个返工页面的正文 HTML 确认可见的项目交付物、评分与 LLM 指引、路线图章号与署名。
 
+## 第二轮评审返工（2026-12-21）
+
+本轮基于评审版本 `97a054277f029114355ba82db128e4beb2a194ed`，沿用 PR #11。课程正文经 `getCourseContent` 和 `loadCourse` 读入，再由 `markdownToHTML` 和 `MDXRenderer` 渲染。CS229 指南的版本说明由 `CourseStudyGuide` 读取 `src/data/course-guides.ts`。本轮只修正这些来源的文案，保留首轮五项修复与原卡 12 对双语页验收范围。
+
+| 条目 | 修正与一手依据 | 提交 | 修前失败 → 修后通过 |
+| --- | --- | --- | --- |
+| CS188 Project 5 | 双语项目步骤和第 7 周补齐 Q2 非线性回归、Q5 卷积与数字分类 CNN、Q6 因果掩码注意力，合计 10 分。核对 [Fall 2026 Project 5](https://inst.eecs.berkeley.edu/~cs188/fa26/projects/proj5/) 及公开起始包，列出 Q1–Q6 完整本地评测、`models.py`、`train.py`、`losses.py` 与个人 Q8。准确率报告和训练曲线放入自学补充。 | `4285d25` | 2 → 2 |
+| CS50 Project 0 | 按哈佛的 [Degrees](https://cs50.harvard.edu/ai/projects/0/degrees/) 和 [Tic-Tac-Toe](https://cs50.harvard.edu/ai/projects/0/tictactoe/#understanding) 说明，Degrees 从命令行运行，Tic-Tac-Toe 补全 `tictactoe.py` 后用 `python runner.py` 启动官方提供的图形界面对弈。 | `0cd1152` | 2 → 2 |
+| Stanford 讲师姓名 | 据[讲师主页](https://ai.stanford.edu/~tengyuma/)更正为马腾宇，覆盖 CS229 中文正文与指南、CS229M 中文正文三处实际渲染结果。 | `5026719` | 3 → 3 |
+| CS229M 课程术语 | 对照 [STATS 214 / CS229M](https://web.stanford.edu/class/stats214/) 的课程主题，将中文主题列表和第 7 周标题统一为“多臂老虎机”，与当周正文一致。 | `8b44aab` | 1 → 1 |
+
+八项回归均在修前失败、修后通过。`tests/seo.test.ts` 经 `loadCourse` 核对项目段落与周计划，`tests/seo-home-links.test.tsx` 渲染详情页后核对姓名。伯克利的本地评测命令按公开起始包核对，本次执行的是本站测试。
+
+- 串行检查全部通过。`npm run test:seo` 202/202，`npm run test:ui` 30/30，`./node_modules/.bin/tsc --noEmit` 与 `npm run lint` 均退出 0。`NEXT_TELEMETRY_DISABLED=1 npm run build` 编译并生成 445/445 页。构建仍有既有的 Next.js `middleware` 弃用提示。
+- 正文提交后运行 `npm run data:generate`，构建再生成后结果一致。296 个修订条目中只更新本轮涉及的 6 个正文条目的哈希和时间，`lastModified` 与各页最近一次正文提交匹配。148 条搜索索引和分类路由文件逐字节不变。
+- 复核原范围 24 个静态详情页的唯一 H1、SEO 与社交元数据、canonical、语言互链、Course/WebPage/FAQ 结构化数据、核对日期、旧自述清理和站点地图 `lastmod`。在 6 个返工页面的构建 HTML 中核对本轮项目指引、指南姓名和课程术语。公开构建产物中未检出内部核验文档文件名。
+
 ## 回滚
 
 回滚本卡时仅撤销该 PR 中的 24 个目标 Markdown、`src/data/course-guides.ts` 中 CS229/roadmap 条目、对应测试与本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`；不改动其他卡片及 `catalog-routes.json`。
