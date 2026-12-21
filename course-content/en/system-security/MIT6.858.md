@@ -70,12 +70,12 @@ The weekly sequence below is a self-designed study plan around the public readin
 
 ### Official Spring 2023 labs
 
-The Spring 2023 archive lists five labs and no final project. Lab handouts specify deliverables and grading uses unmodified Makefile and grading scripts.
+The Spring 2023 archive lists five labs and no final project. Official submissions follow each lab handout. Grading uses the original Makefile and grading scripts. The site practice outputs below are for self-study.
 
 - **Lab 1: Buffer overflows:** Prepare a reading report on the memory-safety issue discussed in the handout and the role and limits of each mitigation. Verify which protections are enabled in a local sample build.
 - **Lab 2: Privilege separation and server-side sandboxing:** Steps: split zoobar into components with separate privileges, implement the required interfaces, and document each trust boundary. Check: parts 1-3 grading scripts. Pitfalls: an incomplete split leaves one component able to act for the whole application; test failure cases for each boundary.
 - **Lab 3: Symbolic execution:** Steps: build the symbolic execution tool on the provided skeleton, run it on the supplied Python examples, and explain the branches explored. Check: part 1 and final grading scripts. Pitfalls: path explosion and incorrect branch constraints; start with small programs and verify each discovered path.
-- **Lab 4: Browser security:** Review the lab handout and check browser defenses in a local zoobar instance. Check: regression tests for same-origin policy and cookie scope cover permitted and denied behavior. Pitfall: treating the origin and the cookie scope as the same boundary.
+- **Lab 4: Browser security:** Review the [official Lab 4 handout](https://css.csail.mit.edu/6.858/2023/labs/lab4.html). For site practice, report results from regression tests for same-origin policy and cookie scope that cover permitted and denied behavior in a local zoobar instance. Pitfall: treating the origin and the cookie scope as the same boundary.
 - **Lab 5: HTTPS and WebAuthn:** Steps: complete the ACME certificate exercise and add WebAuthn support to zoobar, then test the flow locally. Check: part 1 and final grading scripts; the lab needs extra local ports such as port 5000 for the certificate authority. Pitfalls: certificate naming and WebAuthn origin/challenge checks cause most failures; use the provided network setup and clean VM snapshots.
 
 ### Spring 2022 Lab 5: SecFS final lab

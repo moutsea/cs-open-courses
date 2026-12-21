@@ -758,3 +758,21 @@ test('MIT 6.858 links the selected Spring 2023 archive in both languages', async
   }
   assert.equal(guide.source, archive)
 })
+
+test('MIT security distinguishes official submissions from site practice outputs', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    for (const slug of ['MIT6.1600', 'MIT6.858']) {
+      const coursePath = 'system-security/' + slug
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const official = html.match(/<h3[^>]*>[^<]*(?:Official (?:Fall 2026|Spring 2023) labs|(?:Fall 2026|Spring 2023) 官方实验)<\/h3>([\s\S]*?)(?=<h3)/)?.[1] || ''
+      const label = locale + '/' + slug
+      assert.match(official, locale === 'en' ? /Official submissions follow (?:the|each) lab handout/ : /官方提交以各实验讲义为准/, label)
+      const labs = slug === 'MIT6.1600' ? [0, 1, 2, 3, 4] : [4]
+      for (const number of labs) {
+        const entry = official.match(new RegExp('<li><strong>Lab ' + number + '[：:][^<]*</strong>(.*?)</li>'))?.[1] || ''
+        assert.match(entry, locale === 'en' ? /For site practice/ : /本站自拟产出/, label + '/Lab ' + number)
+      }
+    }
+  }
+})

@@ -70,13 +70,13 @@ The weekly sequence below is a self-designed study plan around the public lectur
 
 ### Official Fall 2026 labs
 
-Six Python 3 labs are published through the public mit-pdos/6.1600-labs repository; submission and grading run on Gradescope, and Lab 0 is mandatory.
+Six Python 3 labs are published through the public mit-pdos/6.1600-labs repository; submission and grading run on Gradescope, and Lab 0 is mandatory. Official submissions follow each lab handout. The site practice outputs below are for self-study.
 
-- **Lab 0: Password cracking:** Review password-storage controls described in the handout. Check: a password-storage audit checklist covering salt handling, hash choice, and work factor. Pitfall: assuming a salt eliminates the need for a suitable work factor.
-- **Lab 1: Merkle trees:** Verify inclusion proofs using a local tree. Check: valid proofs pass, and tampered leaves and invalid paths fail the malformed-proof rejection tests. Pitfall: ignoring leaf ordering when verifying a proof.
-- **Lab 2: Bad randomness:** Review the use of maintained cryptographic libraries and system randomness in a sample configuration. Check: a randomness configuration checklist documents the source of randomness and library defaults. Pitfall: leaving a deterministic test source enabled in production.
-- **Lab 3: Performance and side channels:** Review constant-time library use and process isolation for a sample service. Check: a side-channel mitigation report names the control and its scope. Pitfall: assuming a library guarantee covers all application code.
-- **Lab 4: Isolation:** Review the host capabilities granted to Python and WebAssembly components. Check: an isolation boundary checklist maps each permission to the component that needs it. Pitfall: granting filesystem or network access by default.
+- **Lab 0: Password cracking:** Review password-storage controls described in the handout. For site practice, produce a password-storage audit checklist covering salt handling, hash choice, and work factor. Pitfall: assuming a salt eliminates the need for a suitable work factor.
+- **Lab 1: Merkle trees:** Verify inclusion proofs using a local tree. For site practice, report that valid proofs pass and that the malformed-proof rejection tests reject tampered leaves and invalid paths. Pitfall: ignoring leaf ordering when verifying a proof.
+- **Lab 2: Bad randomness:** Review the use of maintained cryptographic libraries and system randomness in a sample configuration. For site practice, produce a randomness configuration checklist documenting the source of randomness and library defaults. Pitfall: leaving a deterministic test source enabled in production.
+- **Lab 3: Performance and side channels:** Review constant-time library use and process isolation for a sample service. For site practice, write a side-channel mitigation report naming the control and its scope. Pitfall: assuming a library guarantee covers all application code.
+- **Lab 4: Isolation:** Review the host capabilities granted to Python and WebAssembly components. For site practice, produce an isolation boundary checklist mapping each permission to the component that needs it. Pitfall: granting filesystem or network access by default.
 - **Lab 5: Fuzzing:** Steps: use Atheris to fuzz the buggy MessagePack codec, report failing inputs, then build and test the codec. Check: starter repository tests and written answers. Pitfalls: define useful fuzz entry points and reproduce failures deterministically before patching.
 
 ### Self-designed defensive exercises
