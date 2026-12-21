@@ -21,6 +21,7 @@ import searchIndex from '../src/data/generated/course-search-index.json'
 import revisions from '../src/data/generated/course-revisions.json'
 import videos from '../src/data/course-videos.json'
 import { GET as search } from '../src/app/api/search/route'
+import { GET as courseCatalog } from '../src/app/api/[locale]/courses/route'
 import sitemap from '../src/app/sitemap'
 
 test('video edits update both language sitemap dates without using link verification dates', () => {
@@ -1213,4 +1214,252 @@ test('preview copies are closed off: no public workers.dev host and noindex ever
   for (const host of ['cs-courses.example.workers.dev', 'preview.cs-courses.pages.dev', 'evil.example']) {
     assert.equal(shouldNoindex(host), true, host)
   }
+})
+
+const computerGraphicsPaths = [
+  'computer-graphics/15462',
+  'computer-graphics/CS148',
+  'computer-graphics/GAMES101',
+  'computer-graphics/GAMES103',
+  'computer-graphics/GAMES202',
+  'computer-graphics/USTC ComputerGraphics'
+] as const
+
+test('computer graphics rewrites keep complete metadata, visible content and derived indexes', async () => {
+  const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const oldWording = /I took the version|I did not take|没有系统上过|重装系统|白嫖|圣经级|巨佬|网红|个人感觉|我当时|我的理解|我推荐|我选择|大家|朋友们|I recommend|I personally|I haven't taken|I have taken|very young and handsome|handsome|epidemic|Unoffical|个人觉得|国内相当有名|well-known graphics course in China|less in-depth compared to GAMES101|比起 GAMES101 浅|excellent resource for learning about physical simulation|很棒的学习资源|it's manageable|相信完成了 GAMES101 的同学都有能力|I personally feel|Mr\. Liu Ligang|看起来更加数学化|The latest public offering is Spring 2026|最新公开学期为 Spring 2026/i
+  const contactOrPromotion = /liangtangjhz|微信号|加微信|WeChat ID|公众号/i
+  const htmlParser = unified().use(rehypeParse, { fragment: true })
+  const blockTags: Record<string, true> = {
+    address: true, article: true, aside: true, blockquote: true, dd: true, div: true, dl: true, dt: true,
+    figcaption: true, figure: true, footer: true, h1: true, h2: true, h3: true, h4: true, h5: true, h6: true,
+    hr: true, li: true, main: true, nav: true, ol: true, p: true, pre: true, section: true, table: true,
+    td: true, th: true, tr: true, ul: true
+  }
+  const visibleText = (node: Root | RootContent): string => {
+    if (node.type === 'text') return node.value
+    if (node.type === 'element' && ['pre', 'code', 'script', 'style', 'template'].includes(node.tagName)) return ''
+    const text = 'children' in node ? node.children.map(visibleText).join('') : ''
+    return node.type === 'element' && blockTags[node.tagName] ? ` ${text} ` : text
+  }
+  const assertClean = (value: string, label: string) => {
+    assert.doesNotMatch(value, firstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(value, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    assert.doesNotMatch(value, oldWording, `${label}: old wording`)
+    assert.doesNotMatch(value, contactOrPromotion, `${label}: contact or promotion residue`)
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    for (const path of computerGraphicsPaths) {
+      const label = `${locale}/${path}`
+      const markdown = await readFile(`course-content/${locale}/${path}.md`, 'utf8')
+      assert.ok(markdown.includes('2026-12-21'), `${label}: visible check date`)
+      assert.doesNotMatch(markdown, contactOrPromotion, `${label}: source contact residue`)
+
+      const { course, facts, faq } = await loadCourse(locale, path)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: description limit`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: complete description`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: truncated description`)
+      assertClean(seo.description, `${label}: SEO description`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.ok(schema.sameAs, `${label}: Course schema sameAs`)
+      assert.equal(faqSchema(faq, locale).mainEntity.length, faq.length, `${label}: FAQ schema count`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+
+      const summary = locale === 'zh' ? course.summary : course.summaryEn
+      assert.ok(summary, `${label}: description summary`)
+      assert.ok([...summary!].length <= 150, `${label}: summary limit`)
+      assert.match(summary!, /[.!?。！？]$/, `${label}: complete summary`)
+      assert.doesNotMatch(summary!, /\.\.\.|…/, `${label}: truncated summary`)
+      assertClean(summary!, `${label}: summary`)
+
+      const html = await markdownToHTML(course.content, { locale, coursePath: path }, { removeFirstHeading: true })
+      const renderedBody = visibleText(htmlParser.parse(html))
+      assert.doesNotMatch(renderedBody, firstPerson, `${label}: rendered English first-person wording`)
+      assert.doesNotMatch(renderedBody, chineseFirstPerson, `${label}: rendered Chinese first-person wording`)
+      assert.doesNotMatch(renderedBody, oldWording, `${label}: rendered old wording`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${path}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${path}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${path}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${path}`))
+      }, `${label}: language alternates`)
+
+      const entry = searchIndex.find(item => item.path === path)
+      assert.ok(entry, `${label}: generated search entry`)
+      const indexSummary = locale === 'zh' ? entry.summary : entry.summaryEn
+      assert.equal(indexSummary, summary, `${label}: search summary parity`)
+      assert.doesNotMatch(indexSummary!, /\.\.\.|…/, `${label}: search summary truncated`)
+      assertClean(indexSummary!, `${label}: search summary`)
+      for (const value of [entry.title, entry.titleEn, entry.description, entry.descriptionEn, entry.summary || '', entry.summaryEn || '']) {
+        assertClean(value, `${label}: search index`)
+      }
+    }
+
+    const category = buildCourseCatalog(locale).find(item => item.slug === 'computer-graphics')
+    assert.ok(category, `${locale}: computer-graphics catalog category`)
+    assert.deepEqual(category.courses.map(item => item.path).sort(), [...computerGraphicsPaths].sort(), `${locale}: catalog paths`)
+    for (const entry of category.courses) {
+      assert.ok(entry.description && entry.summary, `${locale} ${entry.path}: catalog description and summary`)
+      assertClean(entry.description, `${locale} ${entry.path}: catalog description`)
+      assertClean(entry.summary!, `${locale} ${entry.path}: catalog summary`)
+    }
+
+    const response = await courseCatalog(new Request(`http://localhost/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+    assert.equal(response.status, 200, `${locale}: course catalog API status`)
+    const categories = await response.json() as Array<{ slug: string; courses: Array<{ path: string; description: string; summary?: string; summaryEn?: string }> }>
+    const apiCategory = categories.find(item => item.slug === 'computer-graphics')
+    assert.ok(apiCategory, `${locale}: course catalog API category`)
+    assert.deepEqual(apiCategory.courses.map(item => item.path).sort(), [...computerGraphicsPaths].sort(), `${locale}: course catalog API paths`)
+    for (const entry of apiCategory.courses) {
+      assertClean(entry.description, `${locale} ${entry.path}: API description`)
+      if (entry.summary) assertClean(entry.summary, `${locale} ${entry.path}: API summary`)
+      if (entry.summaryEn) assertClean(entry.summaryEn, `${locale} ${entry.path}: API summaryEn`)
+    }
+
+    for (const [query, expectedPath] of [
+      ['15-362', 'computer-graphics/15462'],
+      ['CS148', 'computer-graphics/CS148'],
+      ['GAMES101', 'computer-graphics/GAMES101'],
+      ['GAMES103', 'computer-graphics/GAMES103'],
+      ['GAMES202', 'computer-graphics/GAMES202'],
+      ['00106501', 'computer-graphics/USTC ComputerGraphics']
+    ] as const) {
+      const searchResponse = await search(new NextRequest(`http://localhost/api/search?q=${encodeURIComponent(query)}&locale=${locale}`))
+      assert.equal(searchResponse.status, 200, `${locale}: search API status for ${query}`)
+      const data = await searchResponse.json() as { results: Array<{ course: { path: string } }> }
+      assert.ok(data.results.some(result => result.course.path === expectedPath), `${locale}: search ${query} returns ${expectedPath}`)
+    }
+  }
+
+  const guide = courseGuides['computer-graphics/GAMES101']
+  assert.equal(guide.updatedAt, '2026-12-21')
+  for (const locale of ['en', 'zh'] as const) {
+    const text = guide[locale]!
+    assert.ok([...text.description].length <= 158, `GAMES101 guide ${locale}: description length`)
+    assert.match(text.description, /[.!?。！？]$/, `GAMES101 guide ${locale}: complete description`)
+    assert.doesNotMatch(text.description, /\.\.\.|…/, `GAMES101 guide ${locale}: truncated description`)
+    for (const value of [text.title, text.description, text.prerequisites, text.pitfalls, text.version, ...text.steps]) {
+      assertClean(value, `GAMES101 guide ${locale}`)
+    }
+  }
+})
+
+test('computer graphics pages document verified versions, projects, environments and access limits', async () => {
+  const expectedH1: Record<string, string> = {
+    'computer-graphics/15462': 'CMU 15-462 : COMPUTER GRAPHICS',
+    'computer-graphics/CS148': 'Stanford CS148',
+    'computer-graphics/GAMES101': 'GAMES101',
+    'computer-graphics/GAMES103': 'GAMES103',
+    'computer-graphics/GAMES202': 'GAMES202',
+    'computer-graphics/USTC ComputerGraphics': 'USTC Computer Graphics'
+  }
+  const required: Record<string, { en: RegExp[]; zh: RegExp[]; excluded?: RegExp[] }> = {
+    'computer-graphics/15462': {
+      en: [/Fall 2026/, /15-362\/662/, /Oscar Dadfar/, /A1.*Rasterizer/i, /A2.*MeshEdit/i, /A3.*Path Tracing/i, /A4.*Animation/i, /A5.*Sandbox/i, /Scotty3D/, /--run-tests/, /Gradescope/, /Piazza/, /YouTube/, /writeup-A1\.html/, /render\.png/, /model\.js3d/, /animation\.mp4/, /2026-12-21/],
+      zh: [/2026 年秋季/, /15-362\/662/, /Oscar Dadfar/, /A1 光栅化/, /A2 网格编辑/, /A3 路径追踪/, /A4 动画/, /A5 沙盒/, /Scotty3D/, /--run-tests/, /Gradescope/, /Piazza/, /YouTube/, /writeup-A1\.html/, /render\.png/, /model\.js3d/, /animation\.mp4/, /2026-12-21/],
+      excluded: [/The latest public offering is Spring 2026/i, /最新公开学期为 Spring 2026/]
+    },
+    'computer-graphics/CS148': {
+      en: [/Fall 2026/, /Ron Fedkiw/, /NVIDIA Auditorium/, /CS 107/, /MATH 51/, /Blender/, /Python/, /50% homework and 50% final project/, /Mastery Points/, /Zoom/, /Canvas/, /Panopto/, /project proposal is due November 9/i, /HW1 Blender Setup/, /HW8 Texturing/, /ray tracer/i, /Fundamentals of Computer Graphics/, /2026-12-21/],
+      zh: [/2026 年秋季/, /Ron Fedkiw/, /NVIDIA Auditorium/, /CS 107/, /MATH 51/, /Blender/, /Python/, /作业 50% 与期末项目 50%/, /Mastery Points/, /Zoom/, /Canvas/, /Panopto/, /11 月 9 日/, /HW1 配置 Blender/, /HW8 纹理/, /光线追踪器/, /Fundamentals of Computer Graphics/, /2026-12-21/],
+      excluded: [/less in-depth compared to GAMES101/i, /比起 GAMES101 浅/]
+    },
+    'computer-graphics/GAMES101': {
+      en: [/Spring 2020/, /Lingqi Yan/, /UCSB/, /22 lectures|22-lecture/, /SmartChair/, /Bilibili/, /OpenCV/, /Eigen/, /de Casteljau/, /Möller–Trumbore/, /BVH/, /Russian roulette/i, /Cornell box/i, /mass-spring/i, /Verlet/, /ysj1173886760/, /Final_Project\.pdf/, /2026-12-21/, /eight programming assignments|eight C\+\+ assignments|eight C\+\+ projects/i],
+      zh: [/2020 年春季/, /闫令琪/, /UCSB/, /22 讲/, /SmartChair/, /B 站/, /OpenCV/, /Eigen/, /de Casteljau/, /Möller–Trumbore/, /BVH/, /俄罗斯轮盘/, /Cornell Box/, /质点弹簧/, /Verlet/, /ysj1173886760/, /Final_Project\.pdf/, /2026-12-21/, /8 次编程作业/],
+      excluded: [/well-known graphics course in China/i, /国内相当有名/, /just as I did/i, /相信你会和我一样/]
+    },
+    'computer-graphics/GAMES103': {
+      en: [/2021/, /Huamin Wang/, /Oregon State University/, /Style3D/, /Unity/, /C#/, /Leapfrog/, /Angry Bunny/, /Cloth Simulation/, /Bouncy House/, /Pool Ripples/, /PBD/, /St\. Venant–Kirchhoff/, /Laplacian/, /conjugate-gradient/, /@indevn/, /SmartChair|CES-Alpha/, /closed/, /2026-12-21/],
+      zh: [/2021/, /王华民/, /Style3D/, /Unity/, /C#/, /Leapfrog/, /Angry Bunny/, /Cloth Simulation/, /Bouncy House/, /Pool Ripples/, /PBD/, /有限元/, /Laplacian/, /共轭梯度/, /@indevn/, /SmartChair|CES-Alpha/, /关闭/, /2026-12-21/],
+      excluded: [/excellent resource for learning about physical simulation/i, /很棒的学习资源/]
+    },
+    'computer-graphics/GAMES202': {
+      en: [/Spring 2021/, /Lingqi Yan/, /UCSB/, /15 lectures/, /WebGL/, /GLSL/, /shadow map/i, /PCF/, /PCSS/, /Precomputed Radiance Transfer/, /Screen Space Ray Tracing/, /Kulla-Conty/, /Reprojection/, /TemporalAccumulation/, /OpenEXR/, /SmartChair/, /Bilibili/, /2026-12-21/],
+      zh: [/2021 年春季/, /闫令琪/, /UCSB/, /15 讲/, /WebGL/, /GLSL/, /Shadow Map/, /PCF/, /PCSS/, /预计算辐射传输/, /屏幕空间光线追踪/, /Kulla-Conty/, /Reprojection/, /TemporalAccumulation/, /OpenEXR/, /SmartChair/, /B 站/, /2026-12-21/],
+      excluded: [/it's manageable/i, /相信完成了 GAMES101 的同学都有能力/]
+    },
+    'computer-graphics/USTC ComputerGraphics': {
+      en: [/Spring 2020/, /Liu Ligang/, /School of Mathematical Sciences/, /00106501/, /50% homework, 20% final project, and 30%/, /MiniDraw/, /Image Warping/, /Poisson Image Editing/, /ARAP/, /mass-spring/i, /Taichi/, /Shader/, /path tracing/i, /Ubpa\/USTC_CG/, /UEngine/, /GAMES102|Utopia/, /SmartChair/, /2026-12-21/],
+      zh: [/2020 年春夏学期/, /刘利刚/, /数学科学学院/, /00106501/, /平时作业 50%、期末大作业 20%、闭卷期末考试 30%/, /MiniDraw/, /图像变形/, /泊松图像编辑/, /ARAP/, /质点弹簧/, /Taichi/, /着色器/, /路径追踪/, /Ubpa\/USTC_CG/, /UEngine/, /Utopia/, /SmartChair/, /2026-12-21/],
+      excluded: [/I personally feel/i, /个人感觉/, /Mr\. Liu Ligang/i, /看起来更加数学化/]
+    }
+  }
+  const prerequisiteChecks: Record<string, { en: RegExp[]; zh: RegExp[] }> = {
+    'computer-graphics/15462': { en: [/15-213/, /C\/C\+\+/], zh: [/15-213/, /C\/C\+\+/] },
+    'computer-graphics/CS148': { en: [/CS 107/, /MATH 51/], zh: [/CS 107/, /MATH 51/] },
+    'computer-graphics/GAMES101': { en: [/algorithms and data structures/, /C\+\+/], zh: [/算法与数据结构/, /C\+\+/] },
+    'computer-graphics/GAMES103': { en: [/programming \(C\/C\+\+\/C#\/JavaScript\)/, /basic graphics knowledge/], zh: [/编程能力（C\/C\+\+\/C#\/JavaScript）/, /基础图形学知识/] },
+    'computer-graphics/GAMES202': { en: [/GAMES101/, /calculus/], zh: [/GAMES101/, /微积分/] },
+    'computer-graphics/USTC ComputerGraphics': { en: [/Data Structures/], zh: [/数据结构/] }
+  }
+
+  for (const [path, rules] of Object.entries(required)) {
+    for (const locale of ['en', 'zh'] as const) {
+      const { course, facts } = await loadCourse(locale, path)
+      assert.equal(course.title, expectedH1[path], `${locale}/${path}: H1`)
+      for (const pattern of rules[locale]) assert.match(course.content, pattern, `${locale}/${path}: ${pattern}`)
+      for (const pattern of rules.excluded || []) assert.doesNotMatch(course.content, pattern, `${locale}/${path}: excluded ${pattern}`)
+      for (const pattern of prerequisiteChecks[path][locale]) assert.match(facts.prerequisites || '', pattern, `${locale}/${path}: prerequisites ${pattern}`)
+
+      const weeks = course.content.split(/^### (?=(?:Week \d+|第 \d+ 周))/m).slice(1)
+      assert.ok(weeks.length >= 8, `${locale}/${path}: weekly plan length`)
+      for (const week of weeks) {
+        for (const marker of locale === 'zh' ? ['主题：', '练习：', '可检查产出：'] : ['Topic:', 'Practice:', 'Checkable output:']) {
+          assert.ok(week.includes(marker), `${locale}/${path}: week missing ${marker}`)
+        }
+      }
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const cmu = await loadCourse(locale, 'computer-graphics/15462')
+    const books = cmu.facts.resources.filter(resource => resource.kind === 'textbook' && resource.url)
+    assert.equal(books.length, 3, `${locale}/15462: three supplementary textbooks`)
+    assert.ok(books.every(book => book.available !== false), `${locale}/15462: textbooks available`)
+    assert.ok(cmu.facts.resources.some(resource => resource.kind === 'video' && resource.url.startsWith('https://www.youtube.com/')), `${locale}/15462: YouTube video`)
+    assert.ok(cmu.facts.resources.some(resource => resource.kind === 'website' && resource.url === 'https://15362.courses.cs.cmu.edu/fall2026/'), `${locale}/15462: Fall 2026 site`)
+    assert.equal(courseSchema(cmu.course, locale, cmu.facts).sameAs, 'https://15362.courses.cs.cmu.edu/fall2026/', `${locale}/15462: sameAs`)
+
+    const cs148 = await loadCourse(locale, 'computer-graphics/CS148')
+    assert.equal(cs148.facts.resources.some(resource => resource.kind === 'video' && resource.available !== false && resource.url), false, `${locale}/CS148: no public video`)
+    assert.ok(cs148.facts.resources.some(resource => resource.kind === 'website' && resource.url === 'https://web.stanford.edu/class/cs148/index.html'), `${locale}/CS148: website`)
+    assert.ok(cs148.facts.resources.some(resource => resource.kind === 'assignment' && resource.url === 'https://web.stanford.edu/class/cs148/assignments.html'), `${locale}/CS148: assignments`)
+
+    const games101 = await loadCourse(locale, 'computer-graphics/GAMES101')
+    assert.ok(games101.facts.resources.some(resource => resource.kind === 'video' && resource.url.startsWith('https://www.bilibili.com/video/BV1X7411F744')), `${locale}/GAMES101: Bilibili`)
+    assert.ok(games101.facts.resources.some(resource => resource.kind === 'assignment' && resource.url === 'http://games-cn.org/forums/topic/allhw/'), `${locale}/GAMES101: assignments`)
+
+    const games103 = await loadCourse(locale, 'computer-graphics/GAMES103')
+    assert.ok(games103.facts.resources.some(resource => resource.kind === 'video' && resource.url === 'https://www.bilibili.com/video/BV12Q4y1S73g'), `${locale}/GAMES103: Bilibili`)
+    assert.ok(games103.facts.resources.some(resource => resource.kind === 'assignment' && resource.url === 'https://github.com/indevn/GAMES103/tree/main/HW'), `${locale}/GAMES103: assignments`)
+
+    const games202 = await loadCourse(locale, 'computer-graphics/GAMES202')
+    assert.ok(games202.facts.resources.some(resource => resource.kind === 'video' && resource.url === 'https://www.bilibili.com/video/BV1YK4y1T7yY'), `${locale}/GAMES202: Bilibili`)
+    assert.ok(games202.facts.resources.some(resource => resource.kind === 'assignment' && resource.url === 'http://games-cn.org/forums/topic/games202zuoyehuizong/'), `${locale}/GAMES202: assignments`)
+
+    const ustc = await loadCourse(locale, 'computer-graphics/USTC ComputerGraphics')
+    const ustcWebsite = 'http://staff.ustc.edu.cn/~lgliu/Courses/ComputerGraphics_2020_spring-summer/default.htm'
+    assert.ok(ustc.facts.resources.some(resource => resource.kind === 'website' && resource.url === ustcWebsite), `${locale}/USTC: website`)
+    assert.ok(ustc.facts.resources.some(resource => resource.kind === 'video' && resource.url.startsWith('https://www.bilibili.com/video/BV1iT4y1o7oM/')), `${locale}/USTC: Bilibili`)
+    assert.ok(ustc.facts.resources.some(resource => resource.kind === 'assignment' && resource.url === ustcWebsite), `${locale}/USTC: assignment website`)
+    assert.equal(courseSchema(ustc.course, locale, ustc.facts).sameAs, ustcWebsite, `${locale}/USTC: sameAs`)
+  }
+
+  assert.equal(courseGuides['computer-graphics/GAMES101'].updatedAt, '2026-12-21')
 })
