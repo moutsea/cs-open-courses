@@ -870,3 +870,16 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 CS106L self-study checks are independent of course submissions (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106L'] }) }))
+    const overview = [...document.querySelectorAll('article p')].find(node => node.textContent?.includes('Paperless'))?.textContent ?? ''
+    assert.match(overview, locale === 'zh' ? /作业提交仅限斯坦福选课者/ : /Assignment submission is for enrolled Stanford students only/)
+    for (const n of [6, 8]) {
+      const section = courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+      assert.doesNotMatch(section.textContent ?? '', /submit|submission|Paperless|提交/i)
+      assert.match(section.lastElementChild?.textContent ?? '', n === 6 ? /local.*autograder|本地.*自动评分/ : /SFML.*(?:window|窗口).*(?:starter|起始项目)/)
+    }
+  })
+}
