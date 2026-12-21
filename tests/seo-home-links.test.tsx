@@ -393,3 +393,24 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('CS50x rework Sort identifies three compiled programs and records reasons (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'c', 'CS50'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^Problem Set 3/)
+    const week = courseSection(document, /^(Week 3|第 3 周)/)
+    const text = assignment.textContent ?? ''
+    assert.match(text, /sort1.*sort2.*sort3/)
+    assert.match(text, locale === 'zh' ? /已编译/ : /precompiled/)
+    assert.match(text, locale === 'zh' ? /选择排序、冒泡排序或归并排序/ : /selection, bubble, or merge sort/)
+    assert.match(text, locale === 'zh' ? /已排序、逆序和随机/ : /sorted, reversed, and shuffled/)
+    assert.match(text, locale === 'zh' ? /理由[^。]*answers\.txt/ : /answers\.txt[^.!?]*reason/)
+    assert.match(text, /check50 cs50\/problems\/2026\/x\/sort/)
+    for (const section of [assignment, week]) {
+      assert.match(section.textContent ?? '', /answers\.txt/)
+      assert.match(section.textContent ?? '', /Plurality.*Runoff.*Tideman/is)
+      assert.doesNotMatch(section.textContent ?? '', /pixels?|像素/i)
+    }
+  })
+}
