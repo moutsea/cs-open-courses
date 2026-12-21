@@ -68,8 +68,8 @@
     "lastModified": "2026-12-21T08:06:03.000Z"
   },
   "en/compilers/PKU-Compilers.md": {
-    "hash": "79d96d26462c8436f9a577efb101d7fc81639fe7d2c8ecc478096da8f2eecc7b",
-    "lastModified": "2026-12-21T05:18:57.000Z"
+    "hash": "1ab1f771b3868eaca8d38d855074ceacd835c90377e0ea677393ba525b205f30",
+    "lastModified": "2026-12-21T10:16:56.000Z"
   },
   "en/compilers/SJTU-Compilers.md": {
     "hash": "11c215d1bbc5d360b517fcea6464443d96516e68c8d30d4b8f38d4804f9c9a5c",
@@ -520,8 +520,8 @@
     "lastModified": "2025-09-11T23:06:07.000Z"
   },
   "en/programming-languages-design/CS242.md": {
-    "hash": "0be62b9e5c5bbedda2d5588063a707a072dc6d19bae35c0ec68dbfc85924a404",
-    "lastModified": "2026-12-21T08:46:18.000Z"
+    "hash": "88006654967565ad717c1ad49e2a151bbf0f2b947aa7afbd3eb9f2e2753562f8",
+    "lastModified": "2026-12-21T10:16:55.000Z"
   },
   "en/programming-languages-design/Cambridge-Semantics.md": {
     "hash": "a8ea3b2092e7944204080608c8330b01d917d5aaf199a930f4133cc781284d87",
@@ -660,8 +660,8 @@
     "lastModified": "2026-12-21T08:06:03.000Z"
   },
   "zh/compilers/PKU-Compilers.md": {
-    "hash": "3b192fca667ba61347276743406259bc1190c763bd0537aba2f5310442f809c7",
-    "lastModified": "2026-12-21T05:18:57.000Z"
+    "hash": "68366a6dc9ba15b9bc48edf1c16eb25874fe4e1b719630ac9ea2cfcac2615529",
+    "lastModified": "2026-12-21T10:16:56.000Z"
   },
   "zh/compilers/SJTU-Compilers.md": {
     "hash": "a2c30acb17b8316f5d4feb85a347cae49ffbecd7cf3ab258d6ebfc2b1f83da3a",
@@ -1112,8 +1112,8 @@
     "lastModified": "2025-09-11T17:44:04.000Z"
   },
   "zh/programming-languages-design/CS242.md": {
-    "hash": "27d7878246adac5d47d17dbc75ff6a481e0cc9b52599117ca2a560224f2c88a9",
-    "lastModified": "2026-12-21T08:46:18.000Z"
+    "hash": "e63623c9e0306d85eae7df5863798dd640fd4b9c9b0afbd76598d77f25b77d5a",
+    "lastModified": "2026-12-21T10:16:55.000Z"
   },
   "zh/programming-languages-design/Cambridge-Semantics.md": {
     "hash": "14498bbb1891e743223cbb5e3acfee90ca1cdaaf0f8e52c0e9d631dc025c15f4",
