@@ -812,3 +812,11 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week(10).textContent ?? '', /interface tests green|界面测试通过/)
   })
 }
+
+test('C03 R7 CS3110 Chinese page describes the third semester', async () => {
+  const locale = 'zh'
+  const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'functional', 'CS3110'] }) }))
+  const body = document.querySelector('article')?.textContent ?? ''
+  assert.equal(body.match(/第三学期/g)?.length, 2)
+  assert.doesNotMatch(body, /三年级/)
+})
