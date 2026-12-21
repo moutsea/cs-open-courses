@@ -1027,7 +1027,9 @@ checkReviewedCourseSections('database-systems/15445', [
 
 checkReviewedCourseSections('computer-networks/topdown_ustc', [
   ['(?:Self-designed packet capture exercise|自拟抓包练习)', [/label the actual link-layer header/, /SLL or SLL2 for Linux <code>any<\/code>/],
-    [/按实际的链路层头标注/, /Linux <code>any<\/code> 接口对应 SLL 或 SLL2/], [/label the Ethernet,|标注以太网、/]]
+    [/按实际的链路层头标注/, /Linux <code>any<\/code> 接口对应 SLL 或 SLL2/], [/label the Ethernet,|标注以太网、/]],
+  ['(?:Self-designed routing calculation|自拟路由计算练习)', [/Set a finite infinity metric/, /16 hops in RIP/, /mark the destination unreachable when its metric reaches that limit/],
+    [/设置有限的无穷大度量值/, /RIP 中的 16 跳/, /度量值达到上限时将目的地标为不可达/], [/exceeds infinity|超过无穷大/]]
 ])
 
 for (const locale of ['en', 'zh'] as const) {

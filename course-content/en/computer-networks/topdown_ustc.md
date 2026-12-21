@@ -79,8 +79,8 @@ The public course page and Bilibili description do not include official programm
 
 ### Self-designed routing calculation
 
-- **Steps:** Take a six-node topology from the Chapter 5 exercises, compute link-state shortest paths and distance-vector tables by hand, then simulate a link failure and repeat. Compare split horizon and poisoned reverse on a two-node loop.
-- **Check:** Dijkstra distances and the final next-hop tables must agree with the distance-vector result at convergence; the count-to-infinity trace should show the cost rising until it exceeds infinity.
+- **Steps:** Take a six-node topology from the Chapter 5 exercises, compute link-state shortest paths and distance-vector tables by hand, then simulate a link failure and repeat. Set a finite infinity metric for distance vector, such as 16 hops in RIP, and cap metrics at that limit. Compare split horizon and poisoned reverse on a two-node loop.
+- **Check:** Dijkstra distances and the final next-hop tables must agree with the converged distance-vector result for reachable destinations. In the count-to-infinity trace, mark the destination unreachable when its metric reaches that limit.
 - **Pitfalls:** Tie-breaking rules change which next hop appears in a table, so record the convention first; link-state and distance-vector tables describe different information, and mixing them produces inconsistent answers.
 
 ### Self-designed congestion-control worksheet
