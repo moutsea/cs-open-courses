@@ -1708,7 +1708,7 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
-  test(`CS242 A2 includes the typed extensions write-up (${locale})`, async t => {
+  test(`CS242 A2 includes the dynamic scoping and typed extensions write-ups (${locale})`, async t => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
     const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
@@ -1720,13 +1720,19 @@ for (const locale of ['en', 'zh'] as const) {
     for (const [label, section] of [['assignment', assignment], ['week 2 output', output]] as const) {
       await t.test(label, () => {
         assert.match(section, locale === 'zh' ? /第 3 题[^。]*40%/ : /Problem 3[^.]*40%/)
-        assert.match(section, /<code>let<\/code>[^\n]*<code>rec<\/code>/)
+        assert.match(section, /40%[^.。\n]*<code>let<\/code>[^.。\n]*<code>rec<\/code>/)
         assert.match(section, locale === 'zh'
           ? /不安全[^。]*反例[^。]*说明[^。]*违反/
           : /counterexample[^.]*unsafe[^.]*explain[^.]*violates/)
         assert.match(section, locale === 'zh'
           ? /证明另一套[^。]*进展性与保持性/
           : /prove (?:both )?progress and preservation for the other/i)
+        assert.match(section, locale === 'zh'
+          ? /第 2\.2 题[^。]*15%[^。]*书面解答第 2 部分[^。]*保持动态作用域[^。]*<code>let<\/code>[^。]*操作语义/
+          : /Problem 2\.2[^\n]*?15%[^.]*operational semantics for <code>let<\/code> that preserve dynamic scoping in Part 2 of the written solution/i)
+        assert.match(section, locale === 'zh'
+          ? /第 2\.1 题[^。]*求值证明[^。]*书面解答第 2 部分/
+          : /Problem 2\.1[^.]*evaluation proof in Part 2 of the written solution/i)
       })
     }
   })

@@ -137,3 +137,7 @@
 ## 第十五轮复审事实核对
 
 - [CS242 Fall 2019 A2 第 3 题](https://stanford-cs242.github.io/f19/assignments/assign2/#3-typed-language-extensions-40)占作业 40%。双语作业清单和第 2 周产出均要求分析给定的 `let` 和 `rec` 规则，为不安全的一套给出反例并解释所违反的性质，以及证明另一套规则满足进展性与保持性。渲染回归分别检查两处。
+
+## 第十六轮复审事实核对
+
+- [CS242 Fall 2019 A2 第 2.2 题](https://stanford-cs242.github.io/f19/assignments/assign2/#22-new-semantics-15)占作业 15%，要求在书面解答第 2 部分给出保持动态作用域的 `let` 操作语义。双语作业清单与第 2 周产出分别列出第 2.1 题求值证明、第 2.2 题操作语义与第 3 题类型安全分析。双语渲染回归覆盖清单和周产出。
