@@ -268,11 +268,11 @@
     "id": "compilers-CS143",
     "title": "Stanford CS143: Compilers",
     "titleEn": "Stanford CS143: Compilers",
-    "description": "# Stanford CS143: Compilers ## 课程简介 - 所属大学：Stanford - 先修要求：计算机体系结构 - 编程语言：Java 或 C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福的编译原理课程，设计者开发了一个 Classroom-Object-Oriented-Language，简称 COOL 语言。这门课的核心就是通过理论知识的学习，为...",
-    "descriptionEn": "# Stanford CS143: Compilers ## Descriptions - Offered by: Stanford University - Prerequisite: Computer Architecture - Programming Languages: Java or C++ - Difficulty: 🌟🌟🌟🌟🌟 - Learning Hours: 150 Th...",
+    "description": "# Stanford CS143: Compilers ## 课程简介 - 所属大学：Stanford - 先修要求：计算机体系结构 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福 CS143 用 C++ 为 COOL 语言构建从词法到 MIPS 代码生成的编译器；2026 公开讲义含 4 次书面与 4 次编程作业及选做优化，附周计划与核对日期。 ###...",
+    "descriptionEn": "# Stanford CS143: Compilers ## Descriptions - Offered by: Stanford University - Prerequisite: Computer Architecture - Programming Languages: C++ - Difficulty: 🌟🌟🌟🌟🌟 - Learning Hours: 150 Stanford C...",
     "university": "Stanford University",
     "path": "compilers/CS143",
-    "programmingLanguage": "Java or C++",
+    "programmingLanguage": "C++",
     "difficulty": "Advanced",
     "duration": {
       "value": 150,
@@ -281,15 +281,15 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "斯坦福的编译原理课程，设计者开发了一个 Classroom-Object-Oriented-Language，简称 COOL 语言。这门课的核心就是通过理论知识的学习，为 COOL 语言实现一个编译器，将 COOL 高级语言编译为 MIPS 汇编并在 Spim 这个 MIPS 模拟器上成功执行。 理...",
-    "summaryEn": "This course aims to impart the principles of compiler construction for programming languages to students. The instructors have designed a “COOL langua..."
+    "summary": "斯坦福 CS143 用 C++ 为 COOL 语言构建从词法到 MIPS 代码生成的编译器；2026 公开讲义含 4 次书面与 4 次编程作业及选做优化，附周计划与核对日期。",
+    "summaryEn": "Stanford CS143 builds a COOL compiler in C++ from lexer to MIPS code generation, with public 2026 handouts and an optional optimizer."
   },
   {
     "id": "compilers-CS420",
     "title": "CS420: Compiler Design",
     "titleEn": "CS420: Compiler Design",
-    "description": "# CS420: Compiler Design ## 课程简介 - 所属大学：KAIST - 先修要求：数据结构、计算机系统基础、Rust 编程基础 - 编程语言：Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：80小时 这门课程提供了一个 Rust 语言编写的编译器 KECC(KAIST Educational C Compiler) 框架代码，在此基础上构建编译器的一些核心部分，包括语...",
-    "descriptionEn": "# CS420: Compiler Design ## Descriptions - Offered by:·KAIST - Prerequisites: Data Structures, Basic Understanding of Computer Systems and Rust Programming - Programming Languages: Rust - Difficulty...",
+    "description": "# CS420: Compiler Design ## 课程简介 - 所属大学：KAIST - 先修要求：数据结构、计算机系统基础、Rust 编程基础 - 编程语言：Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：80 小时 KAIST CS420 用 Rust 在 KECC 框架上为真实 C 语言构建编译器，涵盖 SSA IR、CFG 化简、Mem2Reg、GVN、死代码消除与 RISC-...",
+    "descriptionEn": "# CS420: Compiler Design ## Descriptions - Offered by: KAIST - Prerequisites: Data Structures, Basic Understanding of Computer Systems and Rust Programming - Programming Languages: Rust - Difficulty...",
     "university": "KAIST",
     "path": "compilers/CS420",
     "programmingLanguage": "Rust",
@@ -301,15 +301,15 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程提供了一个 Rust 语言编写的编译器 KECC(KAIST Educational C Compiler) 框架代码，在此基础上构建编译器的一些核心部分，包括语法树打印、SSA中间代码生成、中间代码优化（包括 CFG 简化，GVN 等）以及目标代码生成。与其他编译器课程相比，本课程主要有以...",
-    "summaryEn": "This course provides a compiler framework code called KECC(KAIST Educational C Compiler) written in Rust, based on which students build some core part..."
+    "summary": "KAIST CS420 用 Rust 在 KECC 框架上为真实 C 语言构建编译器，涵盖 SSA IR、CFG 化简、Mem2Reg、GVN、死代码消除与 RISC-V 汇编生成，附周计划与限制。",
+    "summaryEn": "KAIST CS420 builds a C compiler in Rust on KECC, covering SSA IR, CFG simplification, mem2reg, GVN, dead-code elimination and RISC-V assembly."
   },
   {
     "id": "compilers-NJU-Compilers",
     "title": "NJU 编译原理",
     "titleEn": "NJU Compilers",
-    "description": "# NJU 编译原理 ## 课程简介 - 所属大学：南京大学 - 先修要求：离散数学 - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：80 小时 南京大学的编译原理课程，设计者选用了当下热门的 ANTLR （ANother Tool for Language Recognition） v4 编程语言解析生成工具辅助教学，能让使用者专心词法或者语法分析的设计，而让 ...",
-    "descriptionEn": "# NJU Compilers ## Descriptions - Offered by: Nanjing University - Prerequisite: Discrete Mathematics - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Learning Hours: 80 The compiler principles co...",
+    "description": "# NJU 编译原理 ## 课程简介 - 所属大学：南京大学 - 先修要求：离散数学、数据结构与算法、C 与 Java 编程基础 - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：80 小时 南京大学编译原理用 Java、ANTLR 4 与 LLVM 13 分 8–10 个实验实现 SysY 到 RISC-V 编译器；2024 公开文档、视频与习题可自学，附周计划与 OJ 入口说明...",
+    "descriptionEn": "# NJU Compilers ## Descriptions - Offered by: Nanjing University - Prerequisite: Discrete Mathematics, C and Java fundamentals, Data Structures and Algorithms - Programming Languages: Java - Difficu...",
     "university": "Nanjing University",
     "path": "compilers/NJU-Compilers",
     "programmingLanguage": "Java",
@@ -321,14 +321,14 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "南京大学的编译原理课程，设计者选用了当下热门的 ANTLR （ANother Tool for Language Recognition） v4 编程语言解析生成工具辅助教学，能让使用者专心词法或者语法分析的设计，而让 ANTLR 4 来生成重复的模板代码。IDE 也有其插件，装上后，可以实现即时的...",
-    "summaryEn": "The compiler principles course at Nanjing University utilizes the popular ANTLR (ANother Tool for Language Recognition) v4 programming language parsin..."
+    "summary": "南京大学编译原理用 Java、ANTLR 4 与 LLVM 13 分 8–10 个实验实现 SysY 到 RISC-V 编译器；2024 公开文档、视频与习题可自学，附周计划与 OJ 入口说明。",
+    "summaryEn": "NJU Compilers uses ANTLR 4, Java and LLVM 13 to build a SysY-to-RISC-V compiler in 8–10 labs, with public 2024 docs, videos and exercises."
   },
   {
     "id": "compilers-PKU-Compilers",
     "title": "PKU 编译原理实践",
     "titleEn": "PKU Compiler Principles Practice",
-    "description": "# PKU 编译原理实践 ## 课程简介 - 所属大学：北京大学 - 先修要求：计算机系统基础、数据结构与算法、编程基础 - 编程语言：C/C++/Rust 任选其一 - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 北京大学的编译原理实践课程旨在实现一个从精简版的 C 语言 —— SysY 编译到 RISC-V 汇编的编译器。和其他提供了框架代码的课程不同，该课程给予了你极大的自由度，测试...",
+    "description": "# PKU 编译原理实践 ## 课程简介 - 所属大学：北京大学 - 先修要求：计算机系统基础、数据结构与算法、编程基础 - 编程语言：C/C++/Rust 任选其一 - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 北大编译原理实践从零用 C/C++/Rust 构建 SysY 到 RISC-V 的编译器，按 Koopa IR 与 Lv0–Lv9+ 文档推进，附 Docker 环境、评测入口...",
     "descriptionEn": "# PKU Compiler Principles Practice ## Descriptions - Offered by: Peking University - Prerequisites: Basics of Computer Systems, Data Structures and Algorithms, Programming Fundamentals - Programming...",
     "university": "Peking University",
     "path": "compilers/PKU-Compilers",
@@ -341,18 +341,18 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "北京大学的编译原理实践课程旨在实现一个从精简版的 C 语言 —— SysY 编译到 RISC-V 汇编的编译器。和其他提供了框架代码的课程不同，该课程给予了你极大的自由度，测试程序只会对你输出的汇编代码的正确性进行测试，而不会对你编译器的具体设计甚至使用的编程语言做任何限制。你需要从一个空文件夹开始...",
-    "summaryEn": "The practice course of Compiler Principles at Peking University aims to teach student to implement a compiler that translates from a simplified versio..."
+    "summary": "北大编译原理实践从零用 C/C++/Rust 构建 SysY 到 RISC-V 的编译器，按 Koopa IR 与 Lv0–Lv9+ 文档推进，附 Docker 环境、评测入口、周计划与避坑。",
+    "summaryEn": "PKU Compiler Practice builds a SysY-to-RISC-V compiler in C/C++/Rust through Koopa IR, Docker tests and optional optimization levels."
   },
   {
     "id": "compilers-SJTU-Compilers",
     "title": "SJTU 编译原理",
     "titleEn": "SJTU Compiler Principles",
-    "description": "# SJTU 编译原理 ## 课程简介 - 所属大学：上海交通大学 - 先修要求：计算机系统基础、数据结构与算法、编程基础 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 上海交通大学的编译原理课程旨在实现一个 Tiger 语言的编译器。在这门课上你可以学习到词法分析、文法分析、语义分析、逃逸分析、活动记录（栈帧）、LLVM IR、活跃分析、寄存器分配、垃圾收集、面...",
+    "description": "# SJTU 编译原理 ## 课程简介 - 所属大学：上海交通大学 - 先修要求：计算机系统基础、数据结构与算法、编程基础 - 编程语言：C++（课程示例与教材）；2026 实验实现语言不限 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 上海交大编译原理（2026）讲授词法、类型、IR、优化与代码生成；实验改为自行设计源语言并实现编译器，附 GitLab 提交、要求与周计划。 ###...",
     "descriptionEn": "# SJTU Compiler Principles ## Course Introduction - Offered by: Shanghai Jiao Tong University - Prerequisites: Basic Computer Systems, Data Structures and Algorithms, Programming Fundamentals - Prog...",
     "university": "Shanghai Jiao Tong University",
     "path": "compilers/SJTU-Compilers",
-    "programmingLanguage": "C++",
+    "programmingLanguage": "C++ (lecture examples and textbook); lab implementation language unrestricted (2026)",
     "difficulty": "Intermediate",
     "duration": {
       "value": 150,
@@ -361,14 +361,14 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "上海交通大学的编译原理课程旨在实现一个 Tiger 语言的编译器。在这门课上你可以学习到词法分析、文法分析、语义分析、逃逸分析、活动记录（栈帧）、LLVM IR、活跃分析、寄存器分配、垃圾收集、面向对象、函数式程序等众多话题。和北大的编译原理课程相似，该课程给予了你极大的自由度，测试程序只会对你输出...",
-    "summaryEn": "The Compiler Principles course at Shanghai Jiao Tong University aims to implement a compiler for the Tiger language. In this course, you will learn ab..."
+    "summary": "上海交大编译原理（2026）讲授词法、类型、IR、优化与代码生成；实验改为自行设计源语言并实现编译器，附 GitLab 提交、要求与周计划。",
+    "summaryEn": "SJTU Compilers (2026) covers analysis and optimization and replaces the old fixed lab with a self-designed language and compiler project."
   },
   {
     "id": "compilers-USTC-Compilers",
     "title": "USTC: Principles and Techniques of Compiler",
     "titleEn": "USTC: Principles and Techniques of Compiler",
-    "description": "# USTC: Principles and Techniques of Compiler ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：数据结构、计算机系统基础、C++ 编程基础 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100小时 这门课程的理论部分内容广泛，既涵盖了传统编译原理课程的词法分析、语法分析、语法制导翻译、中间代码翻译，又覆盖了运行时管理、机...",
+    "description": "# USTC: Principles and Techniques of Compiler ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：数据结构、计算机系统基础、C++ 编程基础 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 中科大编译原理覆盖词法到优化，六个 C++ 实验用 Flex/Bison、LightIR 与龙芯后端逐步实现 Cminus...",
     "descriptionEn": "# USTC: Principles and Techniques of Compiler ## Descriptions - Offered by: University of Science and Technology of China (USTC) - Prerequisites: Data Structures, Computer Systems Fundamentals, C++ ...",
     "university": "University of Science and Technology of China (USTC)",
     "path": "compilers/USTC-Compilers",
@@ -381,8 +381,8 @@
     "category": "compilers",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程的理论部分内容广泛，既涵盖了传统编译原理课程的词法分析、语法分析、语法制导翻译、中间代码翻译，又覆盖了运行时管理、机器无关与面向机器的代码优化。实验部分则提供了 C++ 语言编写的Cminusf编译器框架代码，于6个实验中逐步构建一个具备现代完整流程的编译器。与其他编译原理课程的实验不同的是...",
-    "summaryEn": "The theoretical part of this course covers a wide range of topics, including lexical analysis, syntax analysis, syntax-directed translation, and inter..."
+    "summary": "中科大编译原理覆盖词法到优化，六个 C++ 实验用 Flex/Bison、LightIR 与龙芯后端逐步实现 Cminusf 编译器；2023 公开课件、教材与实验文档，附周计划。",
+    "summaryEn": "USTC Compiler Principles pairs theory with six C++ labs that build a Cminusf compiler using Flex/Bison, LightIR and a Loongson backend."
   },
   {
     "id": "computer-architecture-CA",
@@ -2566,7 +2566,7 @@
     "id": "programming-languages-design-CS242",
     "title": "CS242 Programming Languages",
     "titleEn": "CS242 Programming Languages",
-    "description": "# CS242 Programming Languages ## 课程简介 - 所属大学：Stanford - 先修要求：对计算机系统和编程语言理论有初步了解 - 编程语言：OCaml, Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 CS242是一门讲程序语言 (Programming Language, PL) 的课程，但不是传统意义上的纯理论导向。这门课程首先介绍了如 La...",
+    "description": "# CS242 Programming Languages ## 课程简介 - 所属大学：Stanford - 先修要求：对计算机系统和编程语言理论有初步了解 - 编程语言：OCaml, Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 斯坦福 CS242 把程序语言理论与 OCaml、Rust 实践结合；本页区分 2026 秋季现行课程与公开的 2019 秋季归档，并给出自学路线...",
     "descriptionEn": "# CS242 Programming Languages ## Descriptions - Offered by: Stanford - Prerequisites: basic knowledge about programming language theory and computer system - Programming Languages: OCaml, Rust - Dif...",
     "university": "Stanford",
     "path": "programming-languages-design/CS242",
@@ -2579,14 +2579,14 @@
     "category": "programming-languages-design",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CS242是一门讲程序语言 (Programming Language, PL) 的课程，但不是传统意义上的纯理论导向。这门课程首先介绍了如 Lambda 演算，类型系统这样的经典 PL 理论，然后借助系统编程的思想和实际的编程语言来驱动学生理解这些理论，展示了它们是如何在实际编程中帮助开发者避免各...",
-    "summaryEn": "CS242 is a course about programming languages (PL), but it is not a pure theoretical course in the traditional sense. This course first introduces cla..."
+    "summary": "斯坦福 CS242 把程序语言理论与 OCaml、Rust 实践结合；本页区分 2026 秋季现行课程与公开的 2019 秋季归档，并给出自学路线与核对日期。",
+    "summaryEn": "Stanford CS242 links programming-language theory to OCaml and Rust practice; this guide separates Fall 2026 from the public Fall 2019 archive."
   },
   {
     "id": "programming-languages-design-Cambridge-Semantics",
     "title": "Cambridge: Semantics of Programming Languages",
     "titleEn": "Cambridge: Semantics of Programming Languages",
-    "description": "# Cambridge: Semantics of Programming Languages ## 课程简介 - 所属大学：University of Cambridge - 先修要求：基础离散数学 - 编程语言：OCaml/ML - 课程难度：🌟🌟🌟 - 预计学时：20 至 30 小时 这门课程系统性地讲述了编程语言中的语义学 (Semantics)。它在定义和设计语言的背景下，为编程语...",
+    "description": "# Cambridge: Semantics of Programming Languages ## 课程简介 - 所属大学：University of Cambridge - 先修要求：基础离散数学（含逻辑与证明方法）、基础函数式编程 - 编程语言：OCaml/ML - 课程难度：🌟🌟🌟 - 预计学时：20 至 30 小时（12 小时课堂讲授） 剑桥程序语言语义学以结构归纳讲操作语义与类型...",
     "descriptionEn": "# Cambridge: Semantics of Programming Languages ## Descriptions - Offered by: University of Cambridge - Prerequisites: elementary Discrete Mathematics, including logic and proof methodology, basic f...",
     "university": "University of Cambridge",
     "path": "programming-languages-design/Cambridge-Semantics",
@@ -2599,14 +2599,14 @@
     "category": "programming-languages-design",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程系统性地讲述了编程语言中的语义学 (Semantics)。它在定义和设计语言的背景下，为编程语言的构造和规范声明提供了一个非常适合初学者，但同样严谨且形式化的介绍。这也是为数不多的提供公开视频的编程语言理论课程之一。 课程内容涵盖了从操作语义 (Operational Semantics) ...",
-    "summaryEn": "This course offers a structural, operational approach to programming language semantics. It provides a very beginner-friendly but mathematically rigor..."
+    "summary": "剑桥程序语言语义学以结构归纳讲操作语义与类型系统；本页整理 2023/24 公开讲义、12 讲录像、模型代码、先修与每周练习，并标注受限入口。",
+    "summaryEn": "Cambridge Semantics teaches operational semantics and type systems through proofs, with public 2023/24 notes, slides, 12 lectures and model code."
   },
   {
     "id": "programming-languages-design-NJU-SoftwareAnalysis",
     "title": "NJU 软件分析",
     "titleEn": "NJU Software Analysis",
-    "description": "# NJU 软件分析 ## 课程简介 - 所属大学：南京大学 - 先修要求：数据结构与算法，至少熟悉一门编程语言 - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 软件分析是由南京大学李樾老师和谭添老师共同开设的一门课程，主要介绍了程序分析，在这里特指静态分析的理论与实践。 静态分析的理念是在不运行程序的情况下，通过分析其源代码和各种表示来获得关于程序特定性质的**近似...",
+    "description": "# NJU 软件分析 ## 课程简介 - 所属大学：南京大学 - 先修要求：数据结构与算法，至少熟悉一门编程语言 - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 南京大学软件分析用 Java 与 Tai-e 框架讲数据流、指针与污点分析，配 8 个公开作业、课程视频和在线评测；本页整理先修、周计划与限制。 ### 课程概况 **资料核对：2026-12-21。**...",
     "descriptionEn": "# NJU Software Analysis ## Descriptions - Offered by: Nanjing University - Prerequisite: Data Structures and Algorithms, familiar with at least one programming language - Programming Languages: Java...",
     "university": "Nanjing University",
     "path": "programming-languages-design/NJU-SoftwareAnalysis",
@@ -2619,15 +2619,15 @@
     "category": "programming-languages-design",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "软件分析是由南京大学李樾老师和谭添老师共同开设的一门课程，主要介绍了程序分析，在这里特指静态分析的理论与实践。 静态分析的理念是在不运行程序的情况下，通过分析其源代码和各种表示来获得关于程序特定性质的近似结论。 这门课从程序的抽象语法树，控制流图和中间表示这些基础知识开始介绍，再到数据流分析和指针分...",
-    "summaryEn": "Software Analysis is a course jointly offered by Yue Li and Tian Tan of Nanjing University. It mainly introduces program analysis, which refers to the..."
+    "summary": "南京大学软件分析用 Java 与 Tai-e 框架讲数据流、指针与污点分析，配 8 个公开作业、课程视频和在线评测；本页整理先修、周计划与限制。",
+    "summaryEn": "NJU Software Analysis teaches dataflow, pointer and taint analysis in Java on Tai-e, with eight assignments and public videos plus a self-study plan."
   },
   {
     "id": "programming-languages-design-PKU-SoftwareAnalysis",
     "title": "北京大学 软件分析技术",
     "titleEn": "PKU Software Analysis",
-    "description": "# 北京大学 软件分析技术 ## 课程简介 - 所属大学：北京大学 - 先修要求：数据结构与算法，至少熟悉一门编程语言 - 编程语言：Java, Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 软件分析技术是由北京大学熊英飞老师开设的一门课程，主要介绍了以下内容： 1. 基于抽象解释的程序分析（数据流分析、过程间分析、指针分析、抽象解释等） 2. 基于约束求解的程序分析（S...",
-    "descriptionEn": "# PKU Software Analysis ## Descriptions - Offered by: Peking University - Prerequisite: Data Structures and Algorithms, familiar with at least one programming language - Programming Languages: Java,...",
+    "description": "# 北京大学 软件分析技术 ## 课程简介 - 所属大学：北京大学 - 先修要求：熟悉常见数学符号；建议具备数据结构与编程基础 - 编程语言：Java, Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 北京大学软件分析技术覆盖抽象解释、SAT/SMT、符号执行与程序合成；2026 秋季用 Tai-e 与 JavaSMT 实验并设自选项目，附周计划与限制说明。 ### 课程概...",
+    "descriptionEn": "# PKU Software Analysis ## Descriptions - Offered by: Peking University - Prerequisite: Familiarity with common mathematical notation; data structures and programming background recommended - Progra...",
     "university": "Peking University",
     "path": "programming-languages-design/PKU-SoftwareAnalysis",
     "programmingLanguage": "Java, Python",
@@ -2639,8 +2639,8 @@
     "category": "programming-languages-design",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "软件分析技术是由北京大学熊英飞老师开设的一门课程，主要介绍了以下内容： 基于抽象解释的程序分析（数据流分析、过程间分析、指针分析、抽象解释等） 基于约束求解的程序分析（SAT、SMT、符号执行等） 软件分析应用（程序合成、缺陷定位、缺陷修复等） 和南京大学的软件分析课程对比，这门课程的特点是讲了更多...",
-    "summaryEn": "Software Analysis is a course offered by Prof. Yingfei Xiong from Peking University. The course mainly covers the following topics: Program analysis b..."
+    "summary": "北京大学软件分析技术覆盖抽象解释、SAT/SMT、符号执行与程序合成；2026 秋季用 Tai-e 与 JavaSMT 实验并设自选项目，附周计划与限制说明。",
+    "summaryEn": "PKU Software Analysis covers abstract interpretation, SAT/SMT and program synthesis; 2026 labs use Tai-e and JavaSMT, with a self-chosen project."
   },
   {
     "id": "software-engineering-17803",
