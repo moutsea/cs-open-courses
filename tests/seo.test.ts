@@ -2087,3 +2087,14 @@ test('software engineering and web development rewrites document verified versio
   assert.equal(cs169En.facts.prerequisites, 'CS61B, CS61C, and CS70 or Math 113')
   assert.equal(cs169En.facts.language, 'Ruby/JavaScript')
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 Star Battle covers the iteration workload and April 28 check-in (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'software-engineering/6031')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### .*Star Battle$/m.test(section.split('\n')[0])) || ''
+    const requirements = locale === 'en'
+      ? [/iteration 0.*each member.*four/, /2026-04-28.*at least two.*remaining.*that day/, /two of the six components for iteration 1/, /both iteration 0.*committed/]
+      : [/迭代 0.*每位成员.*四项/, /2026-04-28.*至少两项.*当天.*其余/, /迭代 1.*六个组件中的两个/, /两份迭代 0.*提交/]
+    for (const requirement of requirements) assert.match(project, requirement)
+  })
+}
