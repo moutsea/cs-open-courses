@@ -221,6 +221,18 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
+  test(`CS50 Project 0 distinguishes Degrees CLI from the supplied Tic-Tac-Toe GUI (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### Project 0[:：]/.test(section)) ?? ''
+    const steps = project.match(/(?:Steps and output:|步骤与产出：)[^\n]*/)?.[0] ?? ''
+    const check = project.match(/(?:Check:|检查方法：)[^\n]*/)?.[0] ?? ''
+    assert.match(steps, /Degrees[^\n]*`python degrees\.py large`/)
+    assert.match(steps, /Tic-Tac-Toe[^\n]*`tictactoe\.py`[^\n]*(?:minimax|极小极大)/)
+    assert.match(check, /`python runner\.py`/)
+    assert.match(check, locale === 'zh' ? /自带[^\n]*图形界面[^\n]*对弈/ : /provided graphical interface[^\n]*play/)
+    assert.doesNotMatch(project, /two working programs with command-line interfaces|两个可运行的命令行程序/)
+  })
+
   test(`CS50 Traffic lists the official experiment record in the project and weekly plan (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'artificial-intelligence/CS50')
     const sections = course.content.split(/(?=^#{2,3} )/m)
