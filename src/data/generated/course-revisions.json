@@ -540,8 +540,8 @@
     "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/software-engineering/6031.md": {
-    "hash": "50c6d15d5be033f5bdc54d6276bf503648805fe770a0a85101ac7f27c6bdde5f",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "e592dc5bff4d80f030d5ca41d1333f9d60c543d252843da1553588ee9468d39d",
+    "lastModified": "2026-12-21T18:50:24.000Z"
   },
   "en/software-engineering/CS169.md": {
     "hash": "22269e6d8ec302738cf4091a831d0e1e8e76579d68e126ba750b80e57663893b",
@@ -576,16 +576,16 @@
     "lastModified": "2026-12-21T12:03:40.000Z"
   },
   "en/web-development/CS142.md": {
-    "hash": "d5e47eed7450fc5685483ae381ac553bb4e296389bf82171784ba2a1524d5964",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "ba8f94342f8b22ca25c537721b178e3e82383c066cf02c1eef7192e4e29a6065",
+    "lastModified": "2026-12-21T18:50:59.000Z"
   },
   "en/web-development/CS571.md": {
     "hash": "0edbbe053335fefde8a1a6c40c7ea1725b4ee93a7444e75d07f884d454ff63b9",
     "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "en/web-development/fullstackopen.md": {
-    "hash": "a428c3d5aceb75dff6ded2ee88b5d89685c97951c40a3d8ce74dcd007cc953b5",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "86f801ac16c8500911918f339acca9d77b37f8e4d779a8810fe4c5ef7ab2160a",
+    "lastModified": "2026-12-21T18:55:10.000Z"
   },
   "en/web-development/mitweb.md": {
     "hash": "a07558f0857e0649e9df1646ddac2d657a7563ce151fa19ee666230686f9633d",
@@ -1132,8 +1132,8 @@
     "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/software-engineering/6031.md": {
-    "hash": "aa8f683c04f356e0606a99a23784cca32a86e6636d939d0ba8a85bbfaee81d70",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "166cbd58ab9c5fb0da9ffbb5e62dcb7038162c2cdfbb9a0b354ac5a42870221c",
+    "lastModified": "2026-12-21T18:50:24.000Z"
   },
   "zh/software-engineering/CS169.md": {
     "hash": "35e18c780ce4dd3ff5ca880ff375dad05449030a6927e03d46d0fc5034dbd39c",
@@ -1168,16 +1168,16 @@
     "lastModified": "2026-12-21T12:03:40.000Z"
   },
   "zh/web-development/CS142.md": {
-    "hash": "d51eb81abb9ed7b0fbf75244456737e96a212a5db6e38b19b36d0f33b970f621",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "cff635e98e6c2025fd2b96ba8aab2c97c5f36ebe251d875b25d4ab2ea0907186",
+    "lastModified": "2026-12-21T18:50:59.000Z"
   },
   "zh/web-development/CS571.md": {
     "hash": "8720daa5b1f65636b9a9b8cdbb31929365c4a1da39f268bb3c24766ab7d65995",
     "lastModified": "2026-12-21T18:01:51.000Z"
   },
   "zh/web-development/fullstackopen.md": {
-    "hash": "2a8f7ffa60dfd48871d25cfa49d4634579e8a2aefdd2a2e78423d247fa048750",
-    "lastModified": "2026-12-21T18:01:51.000Z"
+    "hash": "e1e5ef3bae330ee93d2fb28a02dd94a137cbca5302bfb1fdd8a01700de450f5d",
+    "lastModified": "2026-12-21T18:55:10.000Z"
   },
   "zh/web-development/mitweb.md": {
     "hash": "a8d334251ae70b645be91bc1024b7493f5e8884f2cbdb2f0b4981084421cc070",

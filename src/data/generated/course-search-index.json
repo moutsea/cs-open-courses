@@ -2899,8 +2899,8 @@
     "category": "web-development",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "赫尔辛基大学 Full Stack open 免费全栈课程：14 个部分涵盖 React、Node.js、GraphQL、TypeScript、React Native、CI/CD、容器、SQL 与 Next.js。",
-    "summaryEn": "Helsinki's free Full Stack open is a 14-part course on React, Node.js, GraphQL, TypeScript, mobile, CI/CD, containers, SQL, and Next.js."
+    "summary": "赫尔辛基大学 Full Stack open 免费全栈课程：Part 0–14 涵盖 React、Node.js、GraphQL、TypeScript、React Native、CI/CD、容器、SQL 与 Next.js。",
+    "summaryEn": "Helsinki's free Full Stack open spans Part 0–14 and covers React, Node.js, GraphQL, TypeScript, mobile, CI/CD, containers, SQL, and Next.js."
   },
   {
     "id": "web-development-mitweb",
