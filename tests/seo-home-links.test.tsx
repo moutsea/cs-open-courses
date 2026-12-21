@@ -4,6 +4,9 @@ import { test } from 'node:test'
 import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { JSDOM } from 'jsdom'
+import { NextRequest } from 'next/server'
+import { GET as search } from '../src/app/api/search/route'
+import type { SearchResult } from '../src/lib/searchIndex'
 import { NextIntlClientProvider } from 'next-intl'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext, SearchParamsContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
@@ -442,5 +445,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(output, locale === 'zh' ? /原始文件与解密输出一致/ : /decrypted output matches the original file/)
     assert.match(output, locale === 'zh' ? /签名验证成功/ : /signature verifies/)
     assert.doesNotMatch(output, /ciphertext|密文/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  const assignmentCount = locale === 'zh' ? /6 个 C\+\+ 作业和 1 个 Python 3 作业/ : /six C\+\+ assignments and one Python 3 assignment/
+
+  test('Amirkabir rework metadata describes six C++ assignments and one Python 3 assignment (' + locale + ')', async () => {
+    const path = ['programming-introduction', 'cpp', 'AUT1400']
+    const { description } = await courseMetadata({ params: Promise.resolve({ locale, path }) })
+    assert.match(description ?? '', assignmentCount)
+  })
+
+  test('Amirkabir rework search returns the localized assignment count (' + locale + ')', async () => {
+    const response = await search(new NextRequest('http://localhost/api/search?q=Amirkabir&locale=' + locale))
+    assert.equal(response.status, 200)
+    const { results }: { results: SearchResult[] } = await response.json()
+    const course = results.find(result => result.course.path === 'programming-introduction/cpp/AUT1400')?.course
+    assert.ok(course, 'missing Amirkabir course in search')
+    assert.match((locale === 'zh' ? course.summary : course.summaryEn) ?? '', assignmentCount)
   })
 }
