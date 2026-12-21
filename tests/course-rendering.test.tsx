@@ -175,6 +175,31 @@ test('Berkeley LLM Agents week 1 evaluates self-correction with retained initial
   }
 })
 
+test('CS336 A3 separates the public IsoFLOPs exercise from the restricted training API', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'CS336']
+  for (const [locale, access, publicData, apiTask, retired] of [
+    ['en', /training API.*eight-digit Stanford student ID.*Stanford network/i,
+      /public.*IsoFLOPs.*isoflops_curves\.json/i, /training API.*fit a scaling law/i,
+      /initialization|weight\/activation dynamics/i],
+    ['zh', /训练 API.*斯坦福八位学号.*校网/,
+      /公开.*IsoFLOPs.*isoflops_curves\.json/, /训练 API.*拟合扩展律/,
+      /初始化|权重\/激活动态/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const paragraphs = elements(article, 'p').map(textContent)
+      const assignment = paragraphs.find(text => text.includes(locale === 'en' ? 'Assignment 3 (Scaling' : '作业 3（扩展'))
+      assert.ok(assignment, 'A3 appears in the assignment overview')
+      assert.match(assignment, publicData)
+      assert.match(assignment, apiTask)
+      assert.doesNotMatch(assignment, retired)
+      const accessParagraph = paragraphs.find(text => text.includes('Slack') && text.includes('Gradescope'))
+      assert.ok(accessParagraph, 'course access paragraph')
+      assert.match(accessParagraph, access)
+    })
+  }
+})
+
 test('FSDL and CS336 render independently organized bilingual project advice', async t => {
   for (const [path, locale, structure] of [
     ['deep-generative-models/large-language-models/Full-Stack-Deep-Learning', 'en',
