@@ -243,6 +243,21 @@ for (const locale of ['en', 'zh'] as const) {
       assert.match(paragraph, locale === 'zh' ? /CUbits 是另一条证书途径/ : /CUbits is a separate certificate option/, section)
     }
   })
+
+  test(`CS106B ${locale} renders the individual NameHash assignment and its deliverables`, async () => {
+    const coursePath = 'programming-introduction/cpp/CS106B_CS106X'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    assert.equal(contentLocale, locale)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.match(/<h3[^>]*>Assignment 0[\s\S]+?(?=<h3)/)?.[0] ?? ''
+    assert.match(assignment, locale === 'zh' ? /独立[\s\S]+?<code>NameHash\.pro<\/code>/ : /individually[\s\S]+?<code>NameHash\.pro<\/code>/)
+    assert.match(assignment, locale === 'zh' ? /第 4、5 步[^<]*数字/ : /name hash from step 4[^<]*number[^<]*step 5/)
+    assert.match(assignment, locale === 'zh' ? /选课者[^<]*表单[^<]*第 3–5 步/ : /Enrolled students[^<]*form[^<]*steps 3–5/)
+    assert.doesNotMatch(assignment, /blank project|空白工程/)
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]+?(?=<h3)/)?.[0] ?? ''
+    assert.match(week, locale === 'zh' ? /可检查产出：<\/strong>[^<]*第 4、5 步[^<]*数字/ : /Checkable output:<\/strong>[^<]*numbers[^<]*steps 4 and 5/)
+    assert.match(html, locale === 'zh' ? /允许结对的作业/ : /assignments that allow partners/)
+  })
 }
 
 test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {
