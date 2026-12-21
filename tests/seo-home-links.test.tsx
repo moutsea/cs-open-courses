@@ -375,7 +375,7 @@ test('core course pages use guide titles in metadata, WebPage data and related l
 function courseSection(document: Document, heading: RegExp): Element {
   const title = [...document.querySelectorAll('article h3')].find(node => heading.test(node.textContent ?? ''))
   const list = title?.nextElementSibling
-  assert.ok(list?.matches('ul'), 'missing course section ' + heading)
+  assert.ok(list && list.matches('ul'), 'missing course section ' + heading)
   return list
 }
 
@@ -412,7 +412,7 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(text, /check50 cs50\/problems\/2026\/x\/sort/)
     for (const section of [assignment, week]) {
       assert.match(section.textContent ?? '', /answers\.txt/)
-      assert.match(section.textContent ?? '', /Plurality.*Runoff.*Tideman/is)
+      assert.match(section.textContent ?? '', /Plurality[\s\S]*Runoff[\s\S]*Tideman/i)
       assert.doesNotMatch(section.textContent ?? '', /pixels?|像素/i)
     }
   })
@@ -431,7 +431,7 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(assignment.querySelector('a[href="https://cs50.me/cs50x"]'))
     for (const section of [assignment, week]) {
       assert.match(section.textContent ?? '', /submit50/)
-      assert.match(section.textContent ?? '', locale === 'zh' ? /成绩簿[^。]*绿色/ : /gradebook.*green/is)
+      assert.match(section.textContent ?? '', locale === 'zh' ? /成绩簿[^。]*绿色/ : /gradebook[\s\S]*green/i)
     }
   })
 }
