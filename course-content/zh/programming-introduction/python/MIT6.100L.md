@@ -66,13 +66,13 @@ MIT 6.100L 是一门全学期的 Python 计算机科学与编程入门课，以�
 
 ### 第 7 周：字典与递归
 - **主题：** 字典、递归与非数值数据的递归（第 14–16 讲）。
-- **练习：** 完成 Problem Set 3（或等价练习），涵盖字典与递归函数，并测试递归终止条件。
-- **可检查产出：** 通过测试的字典与递归程序，覆盖空输入与嵌套输入。
+- **练习：** 完成 Problem Set 3（Document Distance），练习字典和辅助函数。开始 Problem Set 4 Part A，练习递归树操作。
+- **可检查产出：** Document Distance 通过 `test_ps3_student.py`，树练习通过 `test_ps4a_student.py`。
 
 ### 第 8 周：类与继承
 - **主题：** Python 类、方法、属性与继承（第 17–19 讲）。
-- **练习：** 按课堂示例实现一个小型类层次，并完成 Problem Set 4。
-- **可检查产出：** 可运行的类层次，带继承与方法重写测试。
+- **练习：** 继续完成 Problem Set 4 的 Part B 和 Part C。另按课堂示例自拟一个小型类层次。
+- **可检查产出：** Part B 和 Part C 通过 `test_ps4bc_student.py`。在自拟练习中检查继承与方法重写。
 
 ### 第 9 周：面向对象示例、计时与 Big O
 - **主题：** 面向对象 Fitness Tracker 示例、程序计时、操作计数、Big O 与 Theta（第 20–22 讲）。

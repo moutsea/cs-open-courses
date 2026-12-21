@@ -905,3 +905,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week6.lastElementChild?.textContent ?? '', /Hangman.*test_ps2_student\.py/)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R8 MIT 6.100L assigns document distance to PS3 and recursive trees to PS4 (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'MIT6.100L'] }) }))
+    const week7 = courseSection(document, /^(Week 7|第 7 周)/)
+    const week8 = courseSection(document, /^(Week 8|第 8 周)/)
+    assert.match(week7.textContent ?? '', locale === 'zh' ? /Problem Set 3.*Document Distance.*字典.*辅助函数/ : /Problem Set 3.*Document Distance.*dictionaries.*helper functions/)
+    assert.match(week7.textContent ?? '', /Problem Set 4 Part A.*(?:recursive tree operations|递归树操作)/)
+    assert.match(week7.lastElementChild?.textContent ?? '', /test_ps3_student\.py.*test_ps4a_student\.py/)
+    assert.match(week8.textContent ?? '', /Problem Set 4 Parts B and C|Problem Set 4 的 Part B 和 Part C/)
+  })
+}

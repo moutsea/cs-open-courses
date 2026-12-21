@@ -66,13 +66,13 @@ This twelve-week plan covers the 26 lectures at roughly two or three per week an
 
 ### Week 7: Dictionaries and recursion
 - **Topic:** Dictionaries, recursion, and recursion on non-numeric data (Lectures 14–16).
-- **Practice:** Complete Problem Set 3 (or equivalent exercises) covering dictionaries and recursive functions, and test recursive base cases.
-- **Checkable output:** Dictionary and recursion programs passing tests, including empty and nested input cases.
+- **Practice:** Complete Problem Set 3 (Document Distance) using dictionaries and helper functions. Start Problem Set 4 Part A on recursive tree operations.
+- **Checkable output:** Pass `test_ps3_student.py` for Document Distance and `test_ps4a_student.py` for the tree exercises.
 
 ### Week 8: Classes and inheritance
 - **Topic:** Python classes, methods, attributes, and inheritance (Lectures 17–19).
-- **Practice:** Implement a small class hierarchy from the lecture examples and complete Problem Set 4.
-- **Checkable output:** A working class hierarchy with tests for inheritance and method overriding.
+- **Practice:** Continue with Problem Set 4 Parts B and C. For self-designed practice, implement a small class hierarchy based on the lecture examples.
+- **Checkable output:** Pass `test_ps4bc_student.py` for Parts B and C. Check inheritance and method overriding in the separate class exercise.
 
 ### Week 9: OOP example, timing, and Big O
 - **Topic:** An object-oriented fitness tracker example, timing programs, operation counting, Big O, and Theta (Lectures 20–22).
