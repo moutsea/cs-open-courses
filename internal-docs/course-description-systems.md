@@ -82,6 +82,54 @@
 
 派生数据流程：正文/指南/测试提交后执行 `npm run data:generate`，不改 `catalog-routes.json` 的预期结构，不手填日期或覆盖其他卡结果。
 
-## 验证记录
+## 验证记录（2026-12-21）
 
-待最终检查后补记真实输出、base/head SHA 与静态 HTML/API 核对结果。
+基线：`origin/main` = `e60fed00a93adde377ed6108c0d8c77eb2db4610`（分支起点与 `origin/main` 一致，无 C05 依赖阻塞）。
+
+实现提交：
+
+- 正文、指南、测试与本说明：`b62f995fe140edc8ecfb2ef5435f5172904ba29a`
+- 派生数据：`b14a3505d0085f7e9e60331abde474f3b0035da1`
+- 验证对应的代码/内容 HEAD：`b14a3505d0085f7e9e60331abde474f3b0035da1`（验证记录补记提交在此之后）
+
+所有检查在 `b14a3505d0` 之后串行执行；检查前负载约 2.2，可用内存约 20GiB，无并行重活或后台 AI。
+
+### 派生数据
+
+```text
+$ npm run data:generate
+> cs-courses@0.1.0 data:generate
+> tsx scripts/generate-course-search-index.ts && tsx scripts/generate-course-seo-data.ts
+Generated 148 course search entries
+Generated SEO routes and 296 course revisions
+```
+
+核对结果：
+
+- `src/data/generated/catalog-routes.json` 无 diff。
+- `src/data/generated/course-search-index.json` 仅 16 个本卡路径条目更新（共 106 行变化），摘要/描述同步为新正文；搜索索引中 16 个路径的 `title/titleEn/summary/summaryEn` 与页面解析结果一致。
+- `src/data/generated/course-revisions.json` 共 60 个条目变化：本卡 32 个文件哈希与 `lastModified` 更新为 `2026-12-21T05:11:49.000Z`（对应内容提交 `2026-12-21T13:11:49+08:00`）；另有 28 个 `essential-tools` 条目因 `git log` 解析到合并 squash 提交 `e60fed0` 的时间，`lastModified` 由 `2026-12-20T21:22:40.000Z` 改为 `2026-12-21T01:13:00.000Z`，其内容哈希全部保持不变（已逐条核对）。未手改生成文件或日期；构建内再次运行 `data:generate` 后 `git status` 干净。
+
+### 测试、类型、lint 与构建
+
+- `npm run test:seo`：退出码 0；`# tests 202`、`# pass 202`、`# fail 0`，`duration_ms 23480.4951`；其中本卡新增两项测试均通过（`ok 184`、`ok 185`）。
+- `npm run test:ui`：退出码 0；`# tests 30`、`# pass 30`、`# fail 0`，`duration_ms 2774.802406`。
+- `npx tsc --noEmit`：退出码 0。
+- `npm run lint`：退出码 0。
+- `NEXT_TELEMETRY_DISABLED=1 npm run build`：退出码 0；`✓ Compiled successfully in 13.4s`；`✓ Generating static pages using 19 workers (445/445) in 22.9s`；构建后 `git status` 干净。
+
+### 静态 HTML 与本地 HTTP 核对
+
+- 构建静态 HTML（`.next/server/app/{en,zh}/course/<path>.html`，16 路径 × 2 语言 = 32 页）：每页唯一 H1 与 `course.title` 一致；`<title>` 以 `getCourseSeo.title` 开头；`meta[name=description]`、`og:description`、`twitter:description` 与 `getCourseSeo.description` 一致；`og:title`/`twitter:title` 包含 SEO 标题；canonical 与 `en`/`zh`/`x-default` 语言互链一致；JSON-LD `WebPage.name/description/url/inLanguage` 与 `Course.name/description/url` 一致；全部页面可见正文含核对日期 `2026-12-21`。32 页中除下述共享注入外无旧自述或联系方式残留。
+- 中文页每页出现 1 处共享渲染器注入 `添加微信liangtangjhz免费领取互联网大厂面试资料`（来自基线 `src/lib/markdownProcessor.ts`，归属卡 R，未合入本卡）；32 个 Markdown 源文件内 `liangtangjhz`/微信号/加微信均为 0 命中。英文页无该注入。
+- 构建 HTML 中英文共享组件仍有 `My learning`（每页 1 处）与 `We Also Build Code By AI`（每页 1 处）以及共享 FAQ 问句中的 `I`（如 `Where do I find CS61C assignments and labs?`），均来自 F 卡范围；本卡 32 页正文源文件扫描无真实第一人称（人工排除 `I/O`、罗马数字 `Part I`/`Virtual machine I`/`编译器 I`、中文书名《程序员的自我修养》）。
+- 本地 `npx next start -p 3100` 实测：32 个目标详情页全部返回 200（`HTTP_PAGES checked=32 failures=0`）；8 个分类页（中英文各 4）全部 200；`/api/en/courses` 200（188805 bytes）、`/api/zh/courses` 200（218980 bytes），两种语言各 16 个本卡路径全部存在，`description`/`summary`/`summaryEn` 无空值、无截断、无旧自述/联系方式（`issues 0`）；搜索 API 抽查 `CS61C`、`CSAPP`、`6.S081`、`NJU OS`、`EE16`、`DDCA`、`Nand2Tetris`、`CS110`、`COS 217`、`COS 318`、`Bochs`、`MIT xv6` 均返回 200 并命中对应课程（`COS217` 无空格写法按既有分词规则无结果，`COS 217` 命中 `computer-systems-basics/COS217` 与 `operating-systems/COS318`）。
+- 内部文档隔离：本文件仅位于根目录 `internal-docs/`；在 `public/`、`course-content/`、`src/data/generated/`、`.next/static/`、`.next/server/` 中未检出文件名或正文特征串；构建路由表无 `/api/docs` 路由（`.next/server/app/api/` 仅有 `[locale]`、`analytics`、`course-ai`、`cron`、`search`、`track`）。
+
+### 责任边界复扫
+
+本卡 32 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与课程 API 输出：英文真实第一人称/旧自述/微信号/引流零命中，中文真实第一人称（排除书名）零命中。构建 HTML 的剩余命中仅来自其他卡共享来源：R 卡 `markdownProcessor.ts` 的微信注入（中文页），F 卡的 `My learning`/`We Also Build` 与共享 FAQ 模板第一人称；C01–C11 其他目录课程不在本卡范围，最终合入卡再做全站双语复扫。
+
+## 回滚
+
+回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
