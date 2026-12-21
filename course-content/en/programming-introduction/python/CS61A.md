@@ -25,7 +25,7 @@ The four projects below are official Fall 2026 CS61A assignments. Project work m
 ### Project 1: The Game of Hog (official)
 
 - **Steps and output:** Implement the dice-game rules in Phase 1 (Problems 0–5) and the strategy functions in Phase 2 (Problems 6–11), using control statements and higher-order functions. The checkpoint is due September 10, 2026, and the complete project is due September 17, 2026; the project is worth 25 points.
-- **Check:** Run the provided local tests after each problem, complete the checkpoint submission, pass the checkoff interview, and submit the Provenance bundle.
+- **Check:** For self-study, run the supplied local tests after each problem and confirm all required tests pass. Enrolled students submit the checkpoint and complete project, complete the checkoff interview, and submit the Provenance bundle.
 - **Pitfalls:** Misreading the Sow Sad, Boar Brawl, or other special rules, skipping the checkpoint, and sharing typed code with a partner instead of each typing out the solutions.
 
 ### Project 2: Computer Aided Typing Software (official)
@@ -57,24 +57,24 @@ This twelve-week plan follows the Fall 2026 lecture topics, homework releases, a
 - **Practice:** Install Python, run the local lab/homework tests, complete Lab 0 and Lab 1, and start the Hog rules.
 - **Checkable output:** Passing Lab 0 and Lab 1 tests and working solutions for Homework 1 functions.
 
-### Week 2: Higher-order functions and environments
-- **Topic:** Higher-order functions, environments, abstraction, and function examples (Lectures 4–7); Homework 2; Hog checkpoint.
-- **Practice:** Complete Homework 2, finish Hog Phase 1 (Problems 0–5), and submit the Hog checkpoint before September 10.
-- **Checkable output:** Homework 2 tests passing and the Hog Phase 1 checkpoint submitted with local tests green.
+### Week 2: Higher-order functions, Hog checkpoint, and exam prep
+- **Topic:** Higher-order functions, environments, abstraction, and function examples (Lectures 4–7). Homework 2 and the Hog checkpoint.
+- **Practice:** Complete Homework 2 and Hog Phase 1 (Problems 0–5). Enrolled students submit the checkpoint by September 10. Before the September 14 midterm, review Lectures 1–6 with the Midterm 1 study guide and a practice exam.
+- **Checkable output:** Homework 2 and Hog Phase 1 local tests pass, and a practice exam is completed before the midterm.
 
-### Week 3: Recursion, sequences, and Hog
-- **Topic:** Recursion, tree recursion, sequences, and containers (Lectures 9–12); Lab 3; Homework 3; Hog complete.
-- **Practice:** Finish Hog Phase 2 (Problems 6–11), submit the complete Hog project by September 17, and begin recursive list functions.
-- **Checkable output:** Hog tests passing, checkoff completed, and Homework 3 recursion problems passing local tests.
+### Week 3: Midterm 1, recursion, and Hog
+- **Topic:** Midterm 1 on September 14, followed by the first recursion lecture on September 16 and tree recursion on September 18. Homework 3 is released on September 18.
+- **Practice:** Finish Hog Phase 2 (Problems 6–11) and start Homework 3. Enrolled students submit the full Hog project by September 17 and complete the course checkoff.
+- **Checkable output:** All required Hog local tests pass. Run local tests on the Homework 3 recursion exercises as you work through them.
 
-### Week 4: Objects, linked lists, and trees
-- **Topic:** Objects, linked lists, trees, and recursive data (Lectures 13–17); Lab 4 and Lab 5; Homework 4; Cats released.
-- **Practice:** Complete Homework 4, start Cats Phase 1 typing logic, and complete the recursion study guide before Midterm 1 on September 14.
-- **Checkable output:** Homework 4 tests passing, Cats typing phases working locally, and a completed practice exam attempt.
+### Week 4: Sequences, containers, objects, and Cats
+- **Topic:** Sequences, containers, and objects (Lectures 11–13). Lab 3 on lists. Cats is released on September 21.
+- **Practice:** Finish Homework 3 and start Cats Phase 1 typing logic.
+- **Checkable output:** Homework 3 local tests pass and the Cats Phase 1 typing tests pass locally.
 
 ### Week 5: Mutation, classes, and Cats
 - **Topic:** Mutation, classes, attributes, and inheritance (Lectures 18–21); Lab 6; Homework 5; Cats complete.
-- **Practice:** Finish Cats Phases 1–4 in `cats.py`, submit the Cats checkpoint by September 28, and submit the full Cats project by October 2.
+- **Practice:** Finish Cats Phases 1–4 in `cats.py`. Enrolled students submit the Cats checkpoint by September 28 and the full Cats project by October 2.
 - **Checkable output:** Cats tests and GUI checks passing, only `cats.py` modified, and Homework 5 mutation tests passing.
 
 ### Week 6: Inheritance, iterators, and generators

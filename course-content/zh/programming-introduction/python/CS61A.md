@@ -25,7 +25,7 @@
 ### 项目 1：The Game of Hog（官方）
 
 - **步骤与产出：** 第一阶段（Problem 0–5）实现骰子游戏规则，第二阶段（Problem 6–11）用控制语句与高阶函数实现策略函数。Checkpoint 于 2026-09-10 截止，完整项目于 2026-09-17 截止，满分 25 分。
-- **检查方法：** 每完成一题运行提供的本地测试，提交 checkpoint，通过 checkoff 面试，并提交 Provenance 记录。
+- **检查方法：** 自学者每做完一题运行提供的本地测试，以所有必做用例通过为完成标准。选课者提交 checkpoint 和完整项目，完成 checkoff 面试，并提交 Provenance 记录。
 - **易错点：** 误读 Sow Sad、Boar Brawl 等特殊规则、跳过 checkpoint，以及与同伴共用一份代码而非各自输入提交。
 
 ### 项目 2：Computer Aided Typing Software（官方）
@@ -57,24 +57,24 @@
 - **练习：** 安装 Python，运行 Lab/Homework 本地测试，完成 Lab 0 与 Lab 1，并开始 Hog 规则部分。
 - **可检查产出：** Lab 0、Lab 1 测试通过，Homework 1 函数题可运行。
 
-### 第 2 周：高阶函数与环境
-- **主题：** 高阶函数、环境模型、抽象与函数示例（第 4–7 讲）；Homework 2；Hog checkpoint。
-- **练习：** 完成 Homework 2 与 Hog Phase 1（Problem 0–5），在 9 月 10 日前提交 checkpoint。
-- **可检查产出：** Homework 2 测试通过，Hog Phase 1 测试通过并完成 checkpoint 提交。
+### 第 2 周：高阶函数、Hog checkpoint 与期中复习
+- **主题：** 高阶函数、环境模型、抽象与函数示例（第 4–7 讲），以及 Homework 2 与 Hog checkpoint。
+- **练习：** 完成 Homework 2 和 Hog Phase 1（Problem 0–5）。选课者在 9 月 10 日前提交 checkpoint。在 9 月 14 日期中 1 前，用期中复习指南和练习卷复习第 1–6 讲。
+- **可检查产出：** Homework 2 与 Hog Phase 1 本地测试通过，期中前完成一份练习卷。
 
-### 第 3 周：递归、序列与 Hog
-- **主题：** 递归、树递归、序列与容器（第 9–12 讲）；Lab 3；Homework 3；完成 Hog。
-- **练习：** 完成 Hog Phase 2（Problem 6–11），9 月 17 日前提交完整项目，并开始递归列表函数。
-- **可检查产出：** Hog 测试通过、完成 checkoff，Homework 3 递归题通过本地测试。
+### 第 3 周：期中 1、递归与 Hog
+- **主题：** 9 月 14 日期中 1，9 月 16 日首次讲递归，9 月 18 日讲树递归并发布 Homework 3。
+- **练习：** 完成 Hog Phase 2（Problem 6–11）并开始 Homework 3。选课者在 9 月 17 日前提交完整 Hog 项目，并完成课程 checkoff。
+- **可检查产出：** Hog 必做题的本地测试全部通过。做 Homework 3 递归题时运行本地测试。
 
-### 第 4 周：对象、链表与树
-- **主题：** 对象、链表、树与递归数据（第 13–17 讲）；Lab 4、Lab 5；Homework 4；发布 Cats。
-- **练习：** 完成 Homework 4，开始 Cats Phase 1 打字逻辑，并在 9 月 14 日期中前完成递归复习指南。
-- **可检查产出：** Homework 4 测试通过、Cats 打字阶段本地可运行，并完成一份练习卷。
+### 第 4 周：序列、容器、对象与 Cats
+- **主题：** 序列、容器与对象（第 11–13 讲），以及列表练习 Lab 3。9 月 21 日发布 Cats。
+- **练习：** 完成 Homework 3，开始 Cats Phase 1 打字逻辑。
+- **可检查产出：** Homework 3 本地测试通过，Cats Phase 1 打字测试在本地通过。
 
 ### 第 5 周：可变状态、类与 Cats
 - **主题：** 可变状态、类、属性与继承（第 18–21 讲）；Lab 6；Homework 5；完成 Cats。
-- **练习：** 在 `cats.py` 中完成 Cats Phase 1–4，9 月 28 日前提交 checkpoint，10 月 2 日前提交完整项目。
+- **练习：** 在 `cats.py` 中完成 Cats Phase 1–4。选课者在 9 月 28 日前提交 checkpoint，在 10 月 2 日前提交完整项目。
 - **可检查产出：** Cats 测试与 GUI 检查通过、只改动 `cats.py`，Homework 5 可变状态测试通过。
 
 ### 第 6 周：继承、迭代器与生成器

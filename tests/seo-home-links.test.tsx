@@ -747,3 +747,18 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R6 CS61A puts exam prep before recursion and separates Hog submissions (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] }) }))
+    const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))
+    const hog = courseSection(document, /^(Project|项目) 1[:：]/)
+    assert.match(week(2).textContent ?? '', locale === 'zh' ? /9 月 14 日.*期中.*前.*第 1–6 讲/ : /before.*September 14.*Lectures 1–6/i)
+    assert.match(week(3).textContent ?? '', locale === 'zh' ? /9 月 16 日.*递归/ : /recursion.*September 16/i)
+    assert.match(week(3).textContent ?? '', locale === 'zh' ? /选课者.*9 月 17 日.*提交.*checkoff/ : /enrolled students.*submit.*September 17.*checkoff/i)
+    assert.match(hog.children[1]?.textContent ?? '', locale === 'zh' ? /自学.*本地测试.*选课.*提交.*checkoff/ : /self-study.*local tests.*enrolled students.*submit.*checkoff/i)
+    assert.match(week(3).lastElementChild?.textContent ?? '', locale === 'zh' ? /Hog.*本地测试.*通过/ : /Hog.*local tests.*pass/i)
+    assert.match(week(4).textContent ?? '', locale === 'zh' ? /9 月 21 日.*发布 Cats/ : /Cats.*released.*September 21/i)
+    assert.doesNotMatch(week(4).textContent ?? '', /September 14|9 月 14 日/)
+  })
+}
