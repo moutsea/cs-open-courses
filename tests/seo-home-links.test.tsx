@@ -651,3 +651,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(text, locale === 'zh' ? /在代码注释中注明来源/ : /cite.*in code comments/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R5 AUT1400 HW6 uses the four headers and runs all nine tests (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'AUT1400'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Homework|作业) 6[:：]/)
+    const week = courseSection(document, /^(Week 6|第 6 周)/)
+    const [steps, check] = [...assignment.children].map(item => item.textContent ?? '')
+    for (const n of [1, 2, 3, 4]) assert.match(steps, new RegExp('include/q' + n + '\\.h.*\\bq' + n + '\\b'))
+    assert.doesNotMatch(steps, /src\/hw6\.cpp/)
+    assert.match(check, locale === 'zh' ? /src\/unit_test\.cpp.*取消注释/ : /uncomment.*src\/unit_test\.cpp/i)
+    const nineTests = locale === 'zh' ? /9 个.*测试.*实际运行.*通过/ : /9 tests.*actually run and pass/i
+    assert.match(check, nineTests)
+    assert.match(week.lastElementChild?.textContent ?? '', nineTests)
+  })
+}
