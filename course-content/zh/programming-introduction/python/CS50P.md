@@ -97,7 +97,7 @@
 ### 第 2 周：循环
 - **主题：** `while` 与 `for` 循环、输入校验与字符串处理。
 - **练习：** 完成 Problem Set 2（camelCase、Coke Machine、twttr 用户名练习、Vanity Plates、Nutrition Facts）。
-- **可检查产出：** 遇非法输入能正确结束循环的程序，并通过提供的测试。
+- **可检查产出：** 通过提供的测试。Coke Machine 首次输入 `30` 后应仍显示 `Amount Due: 50` 并继续收币，累计有效金额至少达到 50 美分才结束并显示找零。
 
 ### 第 3 周：异常
 - **主题：** 抛出与捕获异常、`try`/`except` 与结构化错误处理。

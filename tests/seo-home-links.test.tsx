@@ -555,3 +555,14 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week.lastElementChild?.textContent ?? '', parts)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R3 CS50P Coke Machine keeps accepting coins after an invalid denomination (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 2|第 2 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+    assert.match(output, /Coke Machine.*30.*Amount Due: 50/)
+    assert.match(output, locale === 'zh' ? /继续收币.*累计有效金额至少.*50.*结束.*找零/ : /keep prompting.*at least 50.*stop.*change/i)
+  })
+}

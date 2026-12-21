@@ -97,7 +97,7 @@ This ten-week plan follows the CS50P weeks 0–9. The final project is separate 
 ### Week 2: Loops
 - **Topic:** `while` and `for` loops, input validation, and string processing.
 - **Practice:** Complete Problem Set 2 (camelCase, Coke Machine, the twttr handle exercise, Vanity Plates, Nutrition Facts).
-- **Checkable output:** Looping programs that terminate on invalid input and pass the supplied tests.
+- **Checkable output:** Pass the supplied tests. In Coke Machine, enter `30` first and verify that it still displays `Amount Due: 50`. It should keep prompting for coins until the accepted total is at least 50 cents, then stop and display the change owed.
 
 ### Week 3: Exceptions
 - **Topic:** Raising and handling exceptions, `try`/`except`, and structured error handling.
