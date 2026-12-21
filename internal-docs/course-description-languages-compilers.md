@@ -80,3 +80,4 @@
 ## 第四轮复审事实核对
 
 - CS143 的 PA1–PA4 讲义规定在 myth 的作业目录执行 `make submit`。PA5 讲义给出 `/afs/ir/class/cs143/bin/pa_submit PA5`。双语正文保留公开学习者的本地验证建议。
+- SJTU 2026 实验要求第 11、13 页及评分点中的 `parallel-deterministic-error` 与 `variant-recursive-type` 均列为不影响评分的附加项。双语正文保留其余选做要求和总评比例。

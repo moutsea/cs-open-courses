@@ -705,6 +705,21 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`SJTU compiler lab extensions do not affect grading (${locale})`, async () => {
+    const coursePath = 'compilers/SJTU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /Optional task selection|选做任务（总评/.test(line)) || ''
+    for (const addition of locale === 'zh' ? ['多个错误', '递归变体类型'] : ['multiple errors', 'recursive variant types']) {
+      assert.match(item, new RegExp(locale === 'zh'
+        ? `不影响评分的附加项包括[^。]*${addition}`
+        : `Ungraded extensions include[^.]*${addition}`))
+    }
+    assert.doesNotMatch(item, /requires[^.]*deterministic error reporting|requires[^.]*recursive variant types|要求[^；。]*多错误|要求[^；。]*和递归类型/)
+  })
+}
+
 test('preview copies are closed off: no public workers.dev host and noindex everywhere else', async () => {
   const { shouldNoindex } = await import('../src/lib/canonicalRedirect')
   const { readFile } = await import('node:fs/promises')
