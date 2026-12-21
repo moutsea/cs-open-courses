@@ -110,7 +110,7 @@ Generated SEO routes and 296 course revisions
 
 ## 回滚
 
-回滚本卡时撤销 28 个目标 Markdown、CS231/CS224n/MLC 指南、深度学习分类的先修文案、两个测试文件中的本卡断言及本说明。基于回滚后的正文重新运行 `npm run data:generate`，核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
+回滚本卡时撤销 28 个目标 Markdown、CS231/CS224n/MLC 指南、深度学习分类的先修文案、相关测试文件中的本卡断言及本说明。基于回滚后的正文重新运行 `npm run data:generate`，核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
 
 ## 初审返工记录
 
@@ -123,3 +123,15 @@ Generated SEO routes and 296 course revisions
 | CS224w 周计划截止日期错位 | 双语页面都把 Colab 3 标到了第 6 周。 | 周表对照 Fall 2026 官方课表，Colab 3 在第 7 周的 11 月 5 日截止，Colab 4 和 5 在第 10 周的 12 月 1 日和 3 日截止。同步修正相关发布与里程碑安排，提前练习标为自学目标。双语回归核对五次 Colab 的日期与所在周。 |
 
 最终串行验证通过。SEO 214/214，UI 30/30，搜索缺口 124/124，`tsc --noEmit`、lint 和生产构建均退出 0。构建生成 445 页，复核本卡 28 个静态详情页的标题、描述、canonical、双语互链、Course/WebPage/FAQPage 和可见核对日期，全部通过。与初审版本相比，返工的 8 个 Markdown 保留全部标题与外部链接，派生数据仅更新 8 条修订记录和两门先修课程的搜索条目。构建重跑生成脚本后，派生文件无差异。
+
+## 二次返工记录
+
+二次评审版本为 `d8089728f9af46738a3526a862cccfa0b3fa18e0`。初审三项修复保留，完整复审范围仍从 `e60fed00a93adde377ed6108c0d8c77eb2db4610` 到本轮最终提交，共 36 个文件、14 对双语课程。
+
+| 评审问题 | 修前失败 | 修后验证 |
+| --- | --- | --- |
+| AICS 先修字段与正文冲突 | 双语事实提取仍得到体系结构、深度学习，各失败一次。 | 按 [2026-07-26 官方大纲归档](https://web.archive.org/web/20260726230943/https://novel.ict.ac.cn/aics/kcjj/kcdg/) 更新双语事实字段为线性代数、概率论与数理统计、计算机组成原理。重建派生数据，双语速览、FAQ、Course/FAQPage、目录和搜索 API 断言全部通过。 |
+| 深度学习分类 FAQ 的 CS231n 与 CS285 先修不符 | 双语分类页渲染的四条问答均命中旧事实。 | 对照 [Stanford CS231n](https://cs231n.stanford.edu/) 与 [Berkeley CS285 大纲](https://rail.eecs.berkeley.edu/deeprlcourse/syllabus#prereqs)。CS231n 先修为 Python、大学微积分、线代、基础概率与统计。CS285 要求 CS189 或同等基础，CS188 的马尔可夫决策过程资料用于推荐复习。四条可见答案和页面 FAQPage 断言全部通过。 |
+| CS230 第 8 周模块范围遗漏 Transformer 模块 | 双语渲染均将模块范围写成 2–3，各失败一次。 | [DeepLearning.AI 的 Sequence Models](https://www.coursera.org/learn/nlp-sequence-models) 将 Transformer 列在课程 5 的第 4 模块。双语范围改为 2–4，渲染断言通过。现有标题、摘要、资源归属和指南断言继续通过。 |
+
+本轮串行验证通过。`npm run test:seo` 225/225，`npm run test:ui` 30/30，`npm run test:gaps` 124/124，`tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build` 均退出 0。生产构建生成 445 个静态页，原卡 28 个静态详情页全部复核。构建重跑生成器后，派生文件无未提交差异。本轮派生改动仅涉及 AICS 搜索条目和 AICS、CS230 的四条修订记录。
