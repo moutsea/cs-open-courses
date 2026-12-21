@@ -2129,3 +2129,39 @@ for (const [slug, checks] of [
     for (const check of checks) assert.match(visiblePractice, check)
   })
 }
+
+test('CS148 HW3-HW5 and the weekly plan match the Blender exercises in both locales', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+    const en = locale === 'en'
+    const assignment = (label: string, nextLabel: string) => course.content.split(label)[1]?.split(nextLabel)[0] || ''
+    const week = (label: string) => course.content.split(label)[1]?.split(/\n### /)[0] || ''
+
+    const hw3 = assignment(en ? '- **HW3 — Ray Tracing:**' : '- **HW3 光线追踪：**', en ? '- **HW4 —' : '- **HW4 光照')
+    assert.match(hw3, /scene\.ray_cast/)
+    assert.match(hw3, en ? /six checkpoints/i : /六个检查点/)
+    for (const effect of en ? [/shadow/i, /BRDF/i, /reflection/i, /Fresnel/i, /transmission/i] : [/阴影/, /BRDF/, /反射/, /Fresnel/, /透射/]) {
+      assert.match(hw3, effect)
+    }
+    assert.doesNotMatch(hw3, en ? /^(?:Implement camera rays|Implement a basic ray tracer)/im : /^(?:生成相机光线并实现.*求交|实现基础光线追踪器)/m)
+
+    const hw4 = assignment(en ? '- **HW4 — Lighting and Shading:**' : '- **HW4 光照与着色：**', en ? '- **HW5 —' : '- **HW5')
+    assert.match(hw4, en ? /Cycles.*materials.*lighting.*compose/i : /Cycles.*材质.*灯光.*构图/)
+    assert.doesNotMatch(hw4, en ? /implement local illumination/i : /实现局部光照/)
+
+    const hw5 = assignment(en ? '- **HW5 — Global Illumination:**' : '- **HW5 全局光照：**', en ? '- **HW6 —' : '- **HW6')
+    assert.match(hw5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
+    assert.doesNotMatch(hw5, en ? /path tracing|photon mapping/i : /路径追踪|光子映射/)
+
+    const week3 = week(en ? '### Week 3:' : '### 第 3 周：')
+    assert.match(week3, /scene\.ray_cast/)
+    assert.match(week3, en ? /six checkpoints/i : /六个检查点/)
+    assert.doesNotMatch(week3, en ? /Implement a basic ray tracer/i : /实现基础光线追踪器/)
+
+    const week4 = week(en ? '### Week 4:' : '### 第 4 周：')
+    assert.match(week4, en ? /Cycles.*materials.*lighting.*composition/i : /Cycles.*材质.*灯光.*构图/)
+
+    const week5 = week(en ? '### Week 5:' : '### 第 5 周：')
+    assert.match(week5, en ? /area lights.*low-discrepancy sampling.*indirect diffuse/i : /面光源.*低差异采样.*间接漫反射/)
+  }
+})
