@@ -40,6 +40,17 @@ function renderCourseDocument(content: string, locale = 'en'): Root {
   ))
 }
 
+async function renderCoursePage(locale: string, path: string[]): Promise<Root> {
+  const noop = () => {}
+  const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop }
+  const element = await CoursePage({ params: Promise.resolve({ locale, path }) })
+  return parser.parse(renderToStaticMarkup(
+    <AppRouterContext.Provider value={router}>
+      <NextIntlClientProvider locale={locale} messages={{}}>{element}</NextIntlClientProvider>
+    </AppRouterContext.Provider>
+  ))
+}
+
 test('final course rendering cannot turn heading attribute text into executable HTML', async () => {
   for (const locale of ['en', 'zh']) {
     for (const closingTag of ['</h1>', '&lt;/h1&gt;']) {
@@ -135,6 +146,38 @@ test('CMU 10-423 explains when Slot B opens and how homework is scored', async t
       const scoring = elements(document, 'p').map(textContent).find(paragraph => paragraph.includes('Slot B') && paragraph.includes('Slot A'))
       assert.ok(scoring)
       for (const rule of [opening, weighting, bonus, example]) assert.match(scoring, rule)
+    })
+  }
+})
+
+test('CMU 11-667 uses the Fall 2025 archive for the course page and FAQ assignment links', async t => {
+  const path = ['deep-generative-models', 'large-language-models', 'CMU11-667']
+  const website = 'https://2025.cmu-llms.org/'
+  const assignments = new URL('assignments/', website).href
+  for (const [locale, resourceSection, assignmentList] of [
+    ['en', 'Course at a glance', /#0–#4.*mini-project/],
+    ['zh', '课程速览', /#0–#4.*小型项目/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const document = await renderCoursePage(locale, path)
+      const resources = elements(document, 'section').find(node => node.properties.ariaLabel === resourceSection)
+      const faq = elements(document, 'section').find(node => elements(node, 'h2').some(heading => heading.properties.id === 'course-faq'))
+      assert.ok(resources)
+      assert.ok(faq)
+      const resourceLinks = elements(resources, 'a').map(link => link.properties.href)
+      assert.equal(resourceLinks.find(href => String(href).endsWith('/assignments/')), assignments)
+      assert.equal(resourceLinks[0], website)
+      const assignmentAnswer = elements(faq, 'details').map(item => elements(item, 'a').map(link => link.properties.href))
+        .find(links => links.some(href => String(href).endsWith('/assignments/')))
+      assert.deepEqual(assignmentAnswer, [assignments, website])
+
+      const article = elements(document, 'article')[0]
+      const assignmentEntry = elements(article, 'li').find(item => elements(item, 'a')[0]?.properties.href === assignments)
+      assert.ok(assignmentEntry)
+      assert.match(textContent(assignmentEntry), assignmentList)
+      const newerOffering = elements(article, 'li').find(item => elements(item, 'a')[0]?.properties.href === 'https://cmu-llms.org/')
+      assert.ok(newerOffering)
+      assert.match(textContent(newerOffering), /11-766/)
     })
   }
 })
@@ -375,18 +418,7 @@ test('CS189 Berkeley renders one matching heading and the full study guide plan'
   assert.match(String(metadata.title), /CS189 Berkeley/)
   assert.equal(metadata.alternates?.canonical, 'https://www.cs61bbeyond.com/course/machine-learning/CS189')
 
-  const noop = () => {}
-  const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop }
-  async function renderPage(locale: string): Promise<Root> {
-    const element = await CoursePage({ params: Promise.resolve({ locale, path: ['machine-learning', 'CS189'] }) })
-    return parser.parse(renderToStaticMarkup(
-      <AppRouterContext.Provider value={router}>
-        <NextIntlClientProvider locale={locale} messages={{}}>{element}</NextIntlClientProvider>
-      </AppRouterContext.Provider>
-    ))
-  }
-
-  const enDocument = await renderPage('en')
+  const enDocument = await renderCoursePage('en', params.path)
   assert.deepEqual(elements(enDocument, 'h1').map(textContent), ['CS189 Berkeley: Introduction to Machine Learning'])
   const enText = textContent(enDocument)
   for (const section of [
@@ -409,7 +441,7 @@ test('CS189 Berkeley renders one matching heading and the full study guide plan'
   assert.match(textbook, /when a Fall 2026 lecture page lists a textbook reading/)
   assert.match(notebooks, /the readings and code linked for that lecture when available/)
 
-  const zhDocument = await renderPage('zh')
+  const zhDocument = await renderCoursePage('zh', params.path)
   assert.deepEqual(elements(zhDocument, 'h1').map(textContent), ['CS189: Introduction to Machine Learning'])
   const zhText = textContent(zhDocument)
   assert.doesNotMatch(zhText, /Self-study plan and common pitfalls/)
