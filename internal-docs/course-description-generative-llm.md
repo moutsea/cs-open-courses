@@ -96,7 +96,7 @@ Generated 148 course search entries
 Generated SEO routes and 296 course revisions
 ```
 
-首次生成的核对结果如下。返工后的结果见下方「2026-12-22 复审返工与最终验证」。
+首次生成的核对结果如下。返工后的结果见下方两轮复审记录。
 
 - `src/data/generated/catalog-routes.json` 无 diff。
 - `src/data/generated/course-search-index.json` 仅本卡 20 个路径条目变化（描述与双语摘要同步为新手写概述；路线图摘要保持空，描述为正文摘录）。
@@ -118,7 +118,7 @@ Generated SEO routes and 296 course revisions
 - 内部文档隔离：本文仅位于仓库根 `internal-docs/`；`public/`、`course-content/`、`src/data/generated/`、`.next/server/`、`.next/static/` 均未检出文件名或正文特征串，构建路由目录无 `/api/docs`（仅有 `[locale]`、`analytics`、`course-ai`、`cron`、`search`、`track`）。
 - 公开构建 HTML 残留归属：中文页仍包含基线 `src/lib/markdownProcessor.ts` 在「课程资源」后注入的 `添加微信liangtangjhz免费领取互联网大厂面试资料`（R 卡，未合入）；全站公共组件仍有 F 卡的 `My learning/我的学习`、`我们的其他产品` 等共享文案；其他目录课程与 C01–C12 其余正文尚未处理，最终合入卡再做全站复扫。本卡 40 个 Markdown 源文件、摘要、SEO 描述、目录卡片、搜索索引与课程 API 上述来源均零命中。
 
-## 2026-12-22 复审返工与最终验证
+## 2026-12-22 上轮复审返工与验证
 
 - `94255dc` 区分 Berkeley 公开的 MOOC Coursework（Lab 1 材料与测验归档）和仅对选课学生开放的正式提交、反馈与评分。原始录像登录要求、公开剪辑录像与 MOOC 链接保持原样。双语渲染子测试在旧正文下均失败，修订后通过。
 - `b523a4d` 分别组织 FSDL 和 CS336 的双语项目步骤、检查与易错点。FSDL 英文先讲接口兼容性，中文先讲重试与失败反馈。CS336 英文先明确自拟项目的范围与荣誉准则，中文先讲算力开销与数值排错。原有课程事实和验收要求保留。四个渲染子测试在旧正文下均失败，修订后通过。完整课程渲染测试通过 85 项。
@@ -126,6 +126,16 @@ Generated SEO routes and 296 course revisions
 - Berkeley LLM Agents 与 CMU 11-664 的旧 revision 数据只有正文哈希，四个双语 sitemap 条目因此缺少 `lastModified`。先提交最终 Markdown，再运行 `npm run data:generate` 取得 Git 历史中的日期。相对同步后的 `origin/main`，本轮只更新 Berkeley、CMU 11-664、FSDL 和 CS336 各自的双语 revision，共八条。搜索索引与目录路由未因本轮正文变更产生差异。
 - 新增的 sitemap 回归在旧数据下报缺少 Berkeley 英文日期，重新生成后通过，并验证四条双语记录的日期均传入 sitemap。构建产物 `.next/server/app/sitemap.xml.body` 中也核对了四个 URL 的 `lastmod`。构建后再运行生成器，三个派生文件均保持一致。
 - 最终串行验证通过 `npm run test:seo`（442 项）、`npm run test:ui`（30 项）、`npm run test:gaps`（124 项）、`node_modules/.bin/tsc --noEmit`、`npm run lint` 与 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445 个静态页面）。
+
+## 2026-12-22 本轮复审返工与最终验证
+
+PR #13 的复审基线为 `b191994d4dc9`，输入版本为 `497c6d7ebb16`。本轮在该版本上修订三项，保留此前的课程与主分支变更。
+
+- `c6d4f01` 补全 CMU 11-664 双语 HW2 的四个计分项，保留 HW3、期末 API 和禁用现成推理服务的区分。两种语言的新断言在旧正文上都报缺少 Best-of-n/MBR，修订后通过。
+- `6bf1a6a` 在双语 CS336 分开说明公开 IsoFLOPs 数据练习和需要 Stanford 八位学号及校网的训练 API，并移除当前大纲已注释的要求。两种语言的渲染回归在旧正文上均失败，修订后通过。核对的是公开数据与官方访问说明，未使用校内账号调用训练 API。
+- `2bf6a2c` 分别编排 Hugging Face 和 CMU 11-777 的双语自拟建议，并调整本卡 10 对页面中使用重复收尾的段落。四个双语渲染子测试及英文重复收尾断言在旧正文上失败，修订后通过。
+- 正文全部提交后执行 `npm run data:generate`。相对输入版本，仅 `course-revisions.json` 中本轮更改的 22 条双语记录有差异。逐条比较了 Markdown 哈希、Git 提交日期和构建 sitemap 的 `lastmod`。搜索索引与目录路由无差异，重复生成与构建内生成均未造成额外差异。
+- 串行验证通过 776 项，包括 `test:seo` 450 项、`test:ui` 30 项、`test:gaps` 124 项、`test:analytics` 119 项和 `test:admin` 53 项。`node_modules/.bin/tsc --noEmit` 与 `npm run lint` 均通过。`NEXT_TELEMETRY_DISABLED=1 npm run build` 生成 445 个静态页面，复查 C11 全部 40 个目标 HTML 的唯一 H1 与核对日期。构建仍报告既有的 Next.js `middleware` 弃用警告。
 
 ## 回滚
 
