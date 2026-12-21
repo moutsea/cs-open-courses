@@ -610,3 +610,20 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R4 AUT1400 HW3 switches to GoogleTest and checks its output (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'AUT1400'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Homework|作业) 3[:：]/)
+    const week = courseSection(document, /^(Week 3|第 3 周)/)
+    const steps = assignment.firstElementChild?.textContent ?? ''
+    const check = assignment.children[1]?.textContent ?? ''
+    assert.match(check, /src\/main\.cpp.*\btrue\b.*\bfalse\b/)
+    assert.match(check, locale === 'zh' ? /重新编译/ : /rebuild/i)
+    assert.match(check, /RUNNING TESTS.*<<<SUCCESS>>>/)
+    assert.match(week.lastElementChild?.textContent ?? '', /<<<SUCCESS>>>/)
+    assert.match(steps, /get_root.*bfs.*length.*add_node.*find_node.*find_parrent.*find_successor.*delete_node/)
+    assert.doesNotMatch(steps, /minimum|maximum|predecessor|最小|最大|前驱/i)
+  })
+}
