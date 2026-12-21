@@ -104,12 +104,20 @@ test('CS224n and MIT 6.S191 prerequisites agree across course pages and APIs', a
   })
 })
 
-test('AICS prerequisites agree across course pages and APIs', async t => {
-  const route = 'machine-learning-systems/AICS'
-  for (const [locale, prerequisites, query] of [
+const cmu10414PrerequisitesEn = 'Systems programming (15-213), linear algebra, calculus, probability, basic proofs, Python, C++, machine learning basics'
+
+for (const [slug, cases] of [
+  ['AICS', [
     ['en', 'Linear algebra, probability and statistics, computer organization', 'Intelligent Computing Systems'],
     ['zh', '线性代数、概率论与数理统计、计算机组成原理', '智能计算系统']
-  ] as const) {
+  ]],
+  ['CMU10-414', [
+    ['en', cmu10414PrerequisitesEn, '10-414'],
+    ['zh', '系统编程（15-213）、线性代数、微积分、概率论、基础证明、Python 和 C++、机器学习基础', '10-414']
+  ]]
+] as const) test(`${slug} prerequisites agree across course pages and APIs`, async t => {
+  const route = `machine-learning-systems/${slug}`
+  for (const [locale, prerequisites, query] of cases) {
     await t.test(locale, async () => {
       const { course, facts, faq } = await loadCourse(locale, route)
       assert.equal(facts.prerequisites, prerequisites)
@@ -621,8 +629,9 @@ test('FAQ URL boundaries exclude quotation marks while preserving URL punctuatio
 
 test('CMU10-414 metadata continuation preserves prerequisites, later fields and the real summary', async () => {
   const course = await readCourse('en', 'machine-learning-systems/CMU10-414')
+  assert.match(course.content, /- Prerequisites: [^\n]+\n {2}Python, C\+\+, machine learning basics/)
   const facts = extractCourseFacts(course.content, 'en')
-  const prerequisites = 'Introduction to Systems (e.g., 15-213), Basics of Deep Learning, Fundamental Mathematical Knowledge'
+  const prerequisites = cmu10414PrerequisitesEn
   assert.equal(facts.prerequisites, prerequisites)
   assert.equal(course.programmingLanguage, 'Python, C++')
   assert.equal(course.difficulty, 'Intermediate')
@@ -634,6 +643,21 @@ test('CMU10-414 metadata continuation preserves prerequisites, later fields and 
   assert.equal(schema.educationalLevel, 'Intermediate')
   assert.equal(schema.timeRequired, 'PT100H')
   assert.ok(buildCourseFaq(course, facts, 'en').some(item => item.a.includes(prerequisites)))
+})
+
+test('CMU10-414 category guide and FAQ use the same prerequisite facts', () => {
+  const guide = categoryGuides['machine-learning-systems']
+  const faq = categoryFaqs['machine-learning-systems']
+  for (const text of [guide.en, faq.en[0].a]) {
+    assert.match(text, /systems programming.*linear algebra.*calculus.*probability.*(?:basic )?proofs.*machine learning basics/)
+    assert.match(text, /Python and C\+\+/)
+    assert.doesNotMatch(text, /intro deep learning/i)
+  }
+  for (const text of [guide.zh, faq.zh[0].a]) {
+    assert.match(text, /系统编程.*线性代数.*微积分.*概率论.*基础证明.*机器学习基础/)
+    assert.match(text, /Python 与 C\+\+/)
+    assert.doesNotMatch(text, /深度学习入门/)
+  }
 })
 
 test('multiline metadata respects paragraphs, section boundaries and fenced examples', async () => {

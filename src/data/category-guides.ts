@@ -57,8 +57,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '图形学的门槛主要在数学，而不在编程。GAMES101 是国内自学图形学最常见的第一门课：线性代数加一点高数、80 小时，把光栅化、几何表示、光的传播与动画模拟四条主线一次讲完，配套作业就是自己动手写渲染器。学完再分两个方向：GAMES202 讲实时渲染与光线追踪，要求先学完 GAMES101；GAMES103 转向物理仿真，需要大学物理和 C#。想要更完整的体系可以看 CMU 15-462，它要求向量微积分和 C/C++，作业强度明显更高。'
   },
   'machine-learning-systems': {
-    en: 'Machine learning systems asks how models actually run fast on real hardware — it is a systems course, not an algorithms one. CMU 10-414 is the best starting point: about 100 hours in Python and C++, starting from automatic differentiation and ending with a miniature deep learning framework, assuming only an intro systems course such as 15-213, intro deep learning, and basic mathematics. CMU 15-442 goes down to the metal with GPU programming, distributed training, and ML compilation. MIT 6.5940 TinyML and Machine Learning Compilation focus on the edge and on compilers.',
-    zh: '机器学习系统研究的是模型怎么在真实硬件上跑得动、跑得快，属于系统课而不是算法课。CMU 10-414 是最好的起点：100 小时，用 Python 与 C++ 从自动微分开始，一路写出一个迷你深度学习框架，先修只要系统入门（如 15-213）、深度学习入门和基础数学。想再往硬件走，CMU 15-442 覆盖 GPU 编程、分布式训练与机器学习编译，难度五星。偏端侧与编译可以看 MIT 6.5940 TinyML 和 Machine Learning Compilation，30 到 50 小时就能入门。'
+    en: 'Machine learning systems asks how models actually run fast on real hardware — it is a systems course, not an algorithms one. CMU 10-414 is the best starting point: about 100 hours in Python and C++, starting from automatic differentiation and ending with a miniature deep learning framework, requiring systems programming (15-213 level), linear algebra, calculus, probability, basic proofs, and machine learning basics. CMU 15-442 goes down to the metal with GPU programming, distributed training, and ML compilation. MIT 6.5940 TinyML and Machine Learning Compilation focus on the edge and on compilers.',
+    zh: '机器学习系统研究的是模型怎么在真实硬件上跑得动、跑得快，属于系统课而不是算法课。CMU 10-414 是最好的起点：100 小时，用 Python 与 C++ 从自动微分开始，一路写出一个迷你深度学习框架，先修包括 15-213 级别的系统编程、线性代数、微积分、概率论、基础证明和机器学习基础。想再往硬件走，CMU 15-442 覆盖 GPU 编程、分布式训练与机器学习编译，难度五星。偏端侧与编译可以看 MIT 6.5940 TinyML 和 Machine Learning Compilation，30 到 50 小时就能入门。'
   },
   'parallel-distributed-systems': {
     en: 'Parallel and distributed computing are usually grouped together but are different courses. CMU 15-418 / Stanford CS149 is parallelism inside one machine — multicore, SIMD, GPUs, caches, and coherence — about 150 hours in C++, assuming computer architecture and working C++ skills. MIT 6.824 is consistency and fault tolerance across machines: you implement MapReduce, Raft, and a sharded key-value service in Go over roughly 200 hours, and it is genuinely hard. Take CS149 first for performance intuition, then move to 6.824.',
@@ -297,12 +297,12 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   },
   'machine-learning-systems': {
     zh: [
-      { q: '机器学习系统课程先学哪门？', a: '先学 CMU 10-414，100 小时、Python 与 C++，从自动微分开始实现一个迷你深度学习框架；它要求系统入门、深度学习入门和基础数学。' },
+      { q: '机器学习系统课程先学哪门？', a: '先学 CMU 10-414，100 小时、Python 与 C++，从自动微分开始实现一个迷你深度学习框架；它要求系统编程、线性代数、微积分、概率论、基础证明和机器学习基础。' },
       { q: '15-442 和 10-414 有什么区别？', a: '10-414 侧重框架与自动微分，难度三星，适合先建立整体认识；15-442 覆盖 GPU 编程、分布式训练与机器学习编译，要写 CUDA，100 小时以上、难度五星。' },
       { q: '学 ML 系统需要先学体系结构吗？', a: '需要。CMU 15-442 与 15-779 都要求系统基础，内容涉及 GPU 编程、内存层次与算子优化，先修一门体系结构或 CSAPP 级别的课程会顺利很多，尤其是缓存与并发的直觉。' }
     ],
     en: [
-      { q: 'Which ML systems course should I start with?', a: 'CMU 10-414: about 100 hours in Python and C++, building a miniature deep learning framework starting from automatic differentiation. It assumes an intro systems course, intro deep learning, and basic maths.' },
+      { q: 'Which ML systems course should I start with?', a: 'CMU 10-414: about 100 hours in Python and C++, building a miniature deep learning framework starting from automatic differentiation. It assumes systems programming, linear algebra, calculus, probability, basic proofs, and machine learning basics.' },
       { q: 'CMU 15-442 or 10-414?', a: '10-414 focuses on frameworks and automatic differentiation at three stars. 15-442 adds GPU programming, distributed training, and ML compilation with CUDA, runs past 100 hours, and is five stars.' },
       { q: 'Do I need computer architecture first?', a: 'Yes for the harder ones. CMU 15-442 and 15-779 assume systems fundamentals and cover GPUs, memory hierarchies, and kernel optimisation, so an architecture or CSAPP-level course helps a lot.' }
     ]
