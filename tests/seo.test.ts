@@ -11,6 +11,7 @@ import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
 import { courseSchema, courseListSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
 import { loadCourse } from '../src/lib/coursePageData'
+import { getUniversityCatalog } from '../src/lib/catalog'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
 import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { absoluteUrl, localizedPath } from '../src/lib/seo'
@@ -18,6 +19,7 @@ import { buildCourseCatalog, buildSearchIndex } from '../src/lib/searchIndex'
 import { generateMetadata } from '../src/app/[locale]/course/[...path]/page'
 import { courseGuides } from '../src/data/course-guides'
 import searchIndex from '../src/data/generated/course-search-index.json'
+import catalogRoutes from '../src/data/generated/catalog-routes.json'
 import revisions from '../src/data/generated/course-revisions.json'
 import videos from '../src/data/course-videos.json'
 import { GET as search } from '../src/app/api/search/route'
@@ -1550,6 +1552,8 @@ test('GAMES202 scopes WebGL to Assignments 0-4 and describes Assignment 5 as C++
 test('GAMES103 shows Ohio State on both course pages and search API responses', async () => {
   const path = 'computer-graphics/GAMES103'
   for (const locale of ['en', 'zh'] as const) {
+    assert.equal((await getUniversityCatalog(locale)).some(university => university.slug === 'oregon-state'), false, `${locale}: obsolete Oregon State route`)
+    assert.equal(catalogRoutes[locale].universities.includes('oregon-state'), false, `${locale}: obsolete generated Oregon State route`)
     const response = await search(new NextRequest(
       'http://localhost/api/search?q=GAMES103%20Ohio&locale=' + locale
     ))
