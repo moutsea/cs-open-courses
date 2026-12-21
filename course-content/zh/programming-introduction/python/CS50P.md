@@ -77,8 +77,8 @@
 
 ### Final Project（官方）
 
-- **步骤与产出：** 在 `project.py` 中实现包含 main 函数与至少 3 个其他函数的 Python 程序，在 `test_project.py` 中用 pytest 为其中至少 3 个函数写测试，并在 `requirements.txt` 列出依赖。录制不超过 3 分钟的视频、撰写数段 README.md，在 2027-06-30 前通过课程系统提交。
-- **检查方法：** 本地 `pytest` 通过，能在干净环境按 `requirements.txt` 运行，README 说明文件与设计取舍，视频与提交项齐全。
+- **步骤与产出：** 在 `project.py` 中实现包含 main 函数与至少 3 个其他函数的程序，在 `test_project.py` 中用 pytest 为其中至少 3 个函数写测试，并在 `requirements.txt` 列出依赖。于 2027-06-30 前按[官方提交说明](https://cs50.harvard.edu/python/project/#how-to-submit)完成提交。将不超过 3 分钟的演示上传到 YouTube 或其他可访问的视频平台，可设为不公开列出，不能设为私享。填写并提交第一步中的表单。在多段 `README.md` 中写明项目名称、视频 URL 和项目说明，然后在存放 README 和代码的项目目录运行 `submit50 cs50/problems/2022/python/project`。
+- **检查方法：** 本地 `pytest` 通过，能在干净环境按 `requirements.txt` 运行，并确认 README 解释各文件及设计取舍。提交几分钟后，打开成绩册 [cs50.me/cs50p](https://cs50.me/cs50p) 触发结课检查。如果其他作业也已完成，在成绩册确认课程已完成。
 - **易错点：** 必需函数嵌套在类或函数内、测试函数命名不符合 `test_` 加函数名、缺少依赖列表、项目规模小于一个 Problem Set，以及 README 内容过短。
 
 ## 自学周计划

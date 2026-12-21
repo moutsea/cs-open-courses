@@ -1152,3 +1152,20 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(check, locale === 'zh' ? /保留模板原文和行数/ : /preserving the template text and line count/i)
   })
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R13 CS50P final project includes all three submission steps (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] }) }))
+    const project = courseSection(document, /^Final Project/)
+    const steps = project.firstElementChild?.textContent ?? ''
+    assert.match(steps, locale === 'zh'
+      ? /上传.*视频.*不公开列出.*私享.*提交.*表单.*README\.md.*视频 URL.*项目目录.*submit50/
+      : /upload.*video.*unlisted.*private.*submit the form.*README\.md.*video URL.*project directory.*submit50/i)
+    assert.ok(project.querySelector('a[href="https://cs50.harvard.edu/python/project/#how-to-submit"]'))
+    assert.ok([...project.querySelectorAll('code')].some(node => node.textContent === 'submit50 cs50/problems/2022/python/project'))
+    assert.match(project.children[1]?.textContent ?? '', locale === 'zh'
+      ? /提交几分钟后.*打开.*cs50\.me\/cs50p.*确认.*完成/
+      : /a few minutes after submitting.*open.*cs50\.me\/cs50p.*confirm.*completion/i)
+    assert.ok(project.querySelector('a[href="https://cs50.me/cs50p"]'))
+  })
+}

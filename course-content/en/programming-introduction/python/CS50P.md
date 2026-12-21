@@ -77,8 +77,8 @@ The nine problem sets and final project are official CS50P assessments. Each pro
 
 ### Final Project (official)
 
-- **Steps and output:** Design and implement a Python program with a main function and at least three additional functions in `project.py`, with at least three of those functions tested in `test_project.py` using pytest; list dependencies in `requirements.txt`. Record a video of at most three minutes, write a README.md of several paragraphs, and submit through the course system before 2027-06-30.
-- **Check:** Run `pytest` locally, verify the program from a clean environment using `requirements.txt`, confirm the README explains files and design choices, and check the video and submission requirements.
+- **Steps and output:** Design and implement a Python program with a main function and at least three additional functions in `project.py`. Test at least three of those functions in `test_project.py` using pytest and list dependencies in `requirements.txt`. Follow the [submission instructions](https://cs50.harvard.edu/python/project/#how-to-submit) before 2027-06-30. Upload a demo video of at most three minutes to YouTube or an accessible equivalent. Unlisted is fine. Private videos cannot be used. Submit the form linked in Step 1. Write a multi-paragraph `README.md` with the project title, video URL, and description. From the project directory containing the README and code, run `submit50 cs50/problems/2022/python/project`.
+- **Check:** Run `pytest` locally, verify the program from a clean environment using `requirements.txt`, and check that the README explains the files and design choices. A few minutes after submitting, open [cs50.me/cs50p](https://cs50.me/cs50p) to trigger the course completion check and confirm completion if the other assignments are complete.
 - **Pitfalls:** Nested required functions, test names that do not match `test_` plus function name, missing dependency list, a project too small relative to a problem set, and incomplete README.
 
 ## Weekly Self-Study Plan
