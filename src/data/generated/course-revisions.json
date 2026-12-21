@@ -484,8 +484,8 @@
     "lastModified": "2026-12-21T07:52:13.000Z"
   },
   "en/programming-introduction/functional/Haskell-MOOC.md": {
-    "hash": "6a12e5ad59de663becb67e51be7f00f22c54c5d2fbabd0cdf7201401fe45b5a4",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "a35dbe940f9ecf42f26f7554590e182af415f807a027d764b0168f987d3dc6d6",
+    "lastModified": "2026-12-21T11:54:30.000Z"
   },
   "en/programming-introduction/java/COS126.md": {
     "hash": "34732b4883309b384ad24da5bc7cfc8641f7e37f21e493b8b5233e5639f528a0",
@@ -500,8 +500,8 @@
     "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "en/programming-introduction/python/CS61A.md": {
-    "hash": "cc925ca3e734862c1f326155901e257ed09bc2a4202e01b8737ef9224e0ec98c",
-    "lastModified": "2026-12-21T11:29:15.000Z"
+    "hash": "fb393683eeb4867db4f5ff168237708661503890428333eaf26e05c6a29c60d1",
+    "lastModified": "2026-12-21T11:54:30.000Z"
   },
   "en/programming-introduction/python/MIT6.100L.md": {
     "hash": "c2ab21eb1254ea6d54aabf4a4e11bb0bf23f0add85687beca3fb12429cdb1406",
@@ -1072,12 +1072,12 @@
     "lastModified": "2026-12-21T11:29:15.000Z"
   },
   "zh/programming-introduction/functional/CS3110.md": {
-    "hash": "0be5414a7c5f9ab9a8cc7babfb9b721ca8aaaad181bedab3b5b51cb8ccc3ff48",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "47e0111eeeb20f94bd68e37b392360f54f53b630e9f0031603b2923a20603868",
+    "lastModified": "2026-12-21T11:54:30.000Z"
   },
   "zh/programming-introduction/functional/Haskell-MOOC.md": {
-    "hash": "feb89a6545d24bd94ccd5db7fe46dc419fab2e03c5a9bb7895fc8cbc91247775",
-    "lastModified": "2026-12-21T07:52:13.000Z"
+    "hash": "07424fa1af967689987e02cc6fc3b4bec4aa42fd742b318f628ee44133daa1da",
+    "lastModified": "2026-12-21T11:54:30.000Z"
   },
   "zh/programming-introduction/java/COS126.md": {
     "hash": "563751d00aca0a22268c9fa10496dc659fe663e577343933968163f4b3fcbba7",
@@ -1092,8 +1092,8 @@
     "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "zh/programming-introduction/python/CS61A.md": {
-    "hash": "9559b42adfb82952f037a7e5ad09b079bb5d65e768d4d4cfc2b094dbcbf135a7",
-    "lastModified": "2026-12-21T11:29:15.000Z"
+    "hash": "b698d1e2a62dde692090abb3b58a38b57d39bb16f88178daee07f45339c35d85",
+    "lastModified": "2026-12-21T11:54:30.000Z"
   },
   "zh/programming-introduction/python/MIT6.100L.md": {
     "hash": "dee81f57f31bae6715fa60c4ecd854fca7d0e66eaad072a9756607cc7f9d2401",

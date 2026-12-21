@@ -214,6 +214,22 @@ Generated SEO routes and 296 course revisions
 
 复审以 `f1f8cb2` 为主线基线，覆盖完整 C03 的 17 对课程页、3 个既有指南、派生数据与全部相关回归。
 
+## 第七轮评审返工与复验（2026-12-21）
+
+评审起点为 `228dd35`，主线基线为 `f1f8cb2`。三处错误都来自课程 Markdown，经课程加载与 Markdown 渲染进入详情页和静态 HTML。本轮在正文修正，并用页面渲染回归检查读者看到的说明。
+
+| 提交 | 修正与上游依据 | 定向回归 |
+| --- | --- | --- |
+| `12665ae` | 按 [Haskell MOOC 官方练习目录](https://github.com/moocfi/haskell-mooc/tree/master/exercises)，在双语第 1 周说明 Set 2 分为 `Set2a.hs` 和 `Set2b.hs`，分别用 `stack runhaskell Set2aTest.hs` 和 `stack runhaskell Set2bTest.hs` 验证。保留 Set 1 和 50% 练习目标。 | 2 条由失败转为通过 |
+| `7cca9b3` | 按 Berkeley Fall 2026 的 [Ants](https://cs61a.org/fa26/projects/ants/) 和 [Animator](https://cs61a.org/fa26/projects/animator/) 项目说明，Gradescope 的检查点与最终提交均限选课者。Ants 自学用本地测试和 GUI 检查。Animator Phase 1 用随附解释器测试，Phase 2 的随附检查只核对界面元素，动画、滑块和绘图保存恢复需要在浏览器逐项验证。同步第 7、9–11 周，保留原截止日期、部署和演示要求。 | 2 条由失败转为通过 |
+| `2d7766e` | 按 [Cornell 教材 Preface 的 Background](https://cs3110.github.io/textbook/chapters/preface/about.html)，中文两处改为「第三学期」。保留英文正文。 | 1 条由失败转为通过 |
+
+串行通过 `npm run data:generate`、`npm run test:seo`（388/388，含历轮回归及 C02）、`npm run test:gaps`（124/124）、`npm run test:ui`（30/30）、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 静态页）和 `npx --no-install tsc --noEmit`。五条新增回归在修改前均因正文断言失败，修改后全部通过。测试核验本站渲染与构建产物，课程作业要求通过上游说明和源文件核对。
+
+296 条修订记录中仅本轮五份正文更新，哈希和日期与源文件及其最新 Git 提交一致。148 条搜索记录及路由文件与评审起点逐字节一致。34 个课程构建页逐页通过标题、canonical、en/zh/x-default 互链、SEO 描述和结构化数据校验，也核对了五个目标页面的新说明和 CS61A → CS61B 的双语链接。MIT 6.092 的 WebPage 标题保留已登记的 `%20`，解码后与 SEO 标题一致。构建仍有既存的 Next.js middleware 弃用警告。
+
+复审覆盖完整 41 文件，包括 17 对课程页、3 个既有指南、派生数据和全部相关回归。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
