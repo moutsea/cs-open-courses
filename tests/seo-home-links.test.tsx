@@ -1101,3 +1101,22 @@ for (const locale of ['en', 'zh'] as const) {
     })
   }
 }
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C03 R12 CS50P Bitcoin requires a CoinCap v3 API key (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] }) }))
+    const access = [...document.querySelectorAll('article p')].find(node => /Access checked|核对访问条件/.test(node.textContent ?? ''))
+    const assignment = courseSection(document, /^Problem Set 4/)
+    const week = courseSection(document, /^(Week 4\b|第 4 周)/)
+    for (const section of [access, assignment.firstElementChild, week.children[1]]) {
+      assert.match(section?.textContent ?? '', locale === 'zh'
+        ? /注册 CoinCap 账号.*v3 API 密钥/
+        : /create a CoinCap account.*v3 API key/i)
+    }
+    assert.ok(assignment.querySelector('a[href="https://cs50.harvard.edu/python/psets/4/bitcoin/#before-you-begin"]'))
+    assert.match(assignment.children[1]?.textContent ?? '', locale === 'zh'
+      ? /实际.*CoinCap v3.*check50.*模拟/
+      : /live.*CoinCap v3.*check50.*mock/i)
+    assert.match(week.lastElementChild?.textContent ?? '', /bitcoin\.py.*CoinCap v3/)
+  })
+}

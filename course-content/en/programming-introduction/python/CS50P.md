@@ -14,7 +14,7 @@ Harvard CS50P is a ten-week Python introduction covering functions, control flow
 
 Resource check: 2026-12-21. CS50P, CS50's Introduction to Programming with Python, is taught by David J. Malan and published as OpenCourseWare at https://cs50.harvard.edu/python/. The current site lists ten weeks numbered 0–9, nine problem sets numbered 0–8, and a final project. Week topics are Functions and Variables, Conditionals, Loops, Exceptions, Libraries, Unit Tests, File Input/Output, Regular Expressions, Object-Oriented Programming, and Et Cetera. The course assumes no prior programming experience and describes itself as focused on Python rather than general computer science; it can be taken before, during, or after CS50x. The final project deadline is 2027-06-30.
 
-Access checked 2026-12-22: all lecture pages, shorts, notes, and problem set specifications are public and free through OpenCourseWare, and the course page links the official YouTube playlist. Submitting problem sets and the final project for feedback and using the gradebook requires a free edX account; the CS50 Codespace at cs50.dev provides the browser programming environment. Before your first submission, sign in with GitHub, select **Authorize CS50**, grant course staff access to your submissions, and select **Join course**. Verified certificates and professional certificates are separate paid options. No textbook is required. Staff audit submissions under the academic honesty policy.
+Access checked 2026-12-22: all lecture pages, shorts, notes, and problem set specifications are public and free through OpenCourseWare, and the course page links the official YouTube playlist. Submitting problem sets and the final project for feedback and using the gradebook requires a free edX account; the CS50 Codespace at cs50.dev provides the browser programming environment. Before your first submission, sign in with GitHub, select **Authorize CS50**, grant course staff access to your submissions, and select **Join course**. For Bitcoin Price Index, create a CoinCap account and get a v3 API key. Verified certificates and professional certificates are separate paid options. No textbook is required. Staff audit submissions under the academic honesty policy.
 
 ## Problem Sets and Final Project
 
@@ -46,8 +46,8 @@ The nine problem sets and final project are official CS50P assessments. Each pro
 
 ### Problem Set 4: Libraries (official)
 
-- **Steps and output:** Complete Emojize, Frank, Ian and Glen's Letters, Adieu, Adieu, Guessing Game, Little Professor, and Bitcoin Price Index.
-- **Check:** Verify third-party imports, command-line argument handling, random game behavior, and JSON/API error handling with `check50`.
+- **Steps and output:** Complete Emojize, Frank, Ian and Glen's Letters, Adieu, Adieu, Guessing Game, Little Professor, and [Bitcoin Price Index](https://cs50.harvard.edu/python/psets/4/bitcoin/#before-you-begin). For Bitcoin Price Index, create a CoinCap account, get a v3 API key from the dashboard, and use it in `bitcoin.py`.
+- **Check:** Verify third-party imports, command-line argument handling, random game behavior, and JSON/API error handling with `check50`. Run `python bitcoin.py 1` against the live CoinCap v3 API to verify that your key works. The `check50` tests use a mock API response.
 - **Pitfalls:** Hard-coding responses instead of calling the specified library, not validating `sys.argv`, and crashing on network or JSON errors.
 
 ### Problem Set 5: Unit Tests (official)
@@ -107,8 +107,8 @@ This ten-week plan follows the CS50P weeks 0–9. The final project is separate 
 
 ### Week 4: Libraries
 - **Topic:** Importing modules, third-party packages, command-line arguments, APIs, and randomness.
-- **Practice:** Complete Problem Set 4 (Emojize, Frank, Ian and Glen's Letters, Adieu, Adieu, Guessing Game, Little Professor, Bitcoin Price Index).
-- **Checkable output:** Working programs verified with sample inputs and API/error cases.
+- **Practice:** Complete Problem Set 4 (Emojize, Frank, Ian and Glen's Letters, Adieu, Adieu, Guessing Game, Little Professor, Bitcoin Price Index). For Bitcoin Price Index, create a CoinCap account and get a v3 API key.
+- **Checkable output:** Programs verified with sample inputs and error cases, including `bitcoin.py` tested against the live CoinCap v3 API.
 
 ### Week 5: Unit Tests
 - **Topic:** `pytest`, test functions, refactoring for testability, and edge-case coverage.
