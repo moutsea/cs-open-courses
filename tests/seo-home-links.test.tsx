@@ -176,7 +176,8 @@ test('rewritten machine learning, AI and data science pages expose matching meta
 })
 
 for (const { slug, resource } of [
-  { slug: 'CS229M', resource: '无指定教材' }
+  { slug: 'CS229M', resource: '无指定教材' },
+  { slug: 'STAT8201', resource: '无，归档页未列出教材' }
 ]) {
   test(`Chinese ${slug} omits unavailable textbooks from page and share titles`, async () => {
     const params = Promise.resolve({ locale: 'zh', path: ['advanced-machine-learning', slug] })
