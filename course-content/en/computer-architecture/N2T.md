@@ -32,7 +32,7 @@ Checked on 2026-12-21. The official nand2tetris.org course page lists 12 project
 
 - **Topic:** Hack machine language, A/C instructions, symbols, and two-pass assembly.
 - **Practice:** Hand-assemble short programs, then implement an assembler that translates `.asm` files into binary `.hack` files.
-- **Checkable output:** Assembler output matching every supplied `.hack` comparison file, including symbol and label cases.
+- **Checkable output:** In [Project 6](https://www.nand2tetris.org/project06), use the supplied Assembler to generate reference `.hack` files from the seven supplied `.asm` programs. Run your own assembler on the same inputs and compare each output with its reference, including programs with and without symbols.
 
 ### Week 4: Computer architecture (Project 5)
 
