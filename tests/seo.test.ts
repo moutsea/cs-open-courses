@@ -1171,4 +1171,16 @@ for (const locale of ['en', 'zh'] as const) {
       ['Spring 2025', '1328463339528913058']
     ])
   })
+
+  test('MIT 6.858 Lab 2 distinguishes the interim and final deadlines (' + locale + ')', async () => {
+    const coursePath = 'system-security/MIT6.858'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>Lab 2[：:][^<]*<\/strong>(.*?)<\/li>/)?.[1] || ''
+    assert.match(lab, locale === 'en' ? /March 10[^.]*Parts 2 and 3/ : /3 月 10 日[^。]*第 2、3 部分/)
+    assert.match(lab, locale === 'en'
+      ? /March 17[^.]*all four parts[^.]*Part 4[^.]*Exercises 10–12/
+      : /3 月 17 日[^。]*全部四部分[^。]*第 4 部分[^。]*练习 10–12/)
+    assert.match(lab, /<code>make check-lab2<\/code>/)
+  })
 }
