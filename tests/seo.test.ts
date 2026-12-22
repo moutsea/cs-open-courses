@@ -1611,6 +1611,19 @@ test('GAMES103 shows Ohio State on both course pages and search API responses', 
   }
 })
 
+test('Chinese GAMES103 credits indevn and explains how to use the resource archive', async () => {
+  const path = 'computer-graphics/GAMES103'
+  const { content, contentLocale } = await loadCourse('zh', path)
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath: path }, { removeFirstHeading: true })
+  const summary = html.split('资源汇总</h2>')[1]?.split('<h2')[0] || ''
+
+  assert.match(summary, /@indevn/)
+  assert.match(summary, /href="https:\/\/github\.com\/indevn\/GAMES103"/)
+  assert.doesNotMatch(summary, /在学习这门课中用到的所有资源和作业要求都汇总在.*GAMES103 Unoff?icial.*中。/)
+  assert.match(summary, /按讲次查阅课件和课后阅读材料/)
+  assert.match(summary, /完成实验后.*参考实现/)
+})
+
 test('GAMES101 assignments 5–7 use the archive executable name in both locales', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {
