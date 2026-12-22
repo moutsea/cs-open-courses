@@ -275,6 +275,14 @@ Generated SEO routes and 296 course revisions
 
 合并提交 `38557d2` 纳入最新 `main`（`df505b2`）。MIT 6.031 搜索缺口断言随上游合入，沿用「已有作业、缺少下载」的预期。重新生成派生数据后，只更新了该合入提交涉及的 28 份课程正文的修订时间，296 条正文哈希、148 条搜索记录和路由表保持一致。CSAPP 的 11 条资源链接与原署名保持不变。
 
+## 独立复审返工（2026-12-22）
+
+按 [Princeton COS318 Fall 2020 项目 5 讲义](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project5/p5.html) 的 Checklist、Page Allocator、Paging to/from Disk 和 Page Fault Handler 修订中英文第 6 周及项目 5。旧周计划把写时复制作为换页的可选替代，项目说明也没有要求磁盘双向换页。正文现要求按需分页，明确 `page_fault_handler`、`page_replacement_policy`、`page_swap_out` 与 `page_swap_in`，并要求调低 `PAGEABLE_PAGES`，确认发生页替换和磁盘换出，再次访问时检查缺页换入后的内容。保留非法访问检查。
+
+- 两条回归经 `loadCourse` 和 `markdownToHTML` 检查实际渲染出的第 6 周与项目 5。旧正文下 0/2 通过，双语修订后 2/2 通过。本轮未运行课程内核或 Bochs。
+- 串行全量测试 885/885 通过，TypeScript、lint 和 `git diff --check` 通过。重新生成 148 条搜索记录和 296 条版本记录，仅两条 COS318 版本记录的哈希与日期变化，搜索索引和路由表保持不变。
+- 合并提交 `9bf1db6` 纳入 `main` 的 `9c14ba6`，保留 sitemap 修订。CSAPP 第 12 链仍移除，前 11 条与署名保持原样。完整复审继续以 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6` 为基线。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

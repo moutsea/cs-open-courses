@@ -3863,6 +3863,27 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(week.includes('href="https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project3/p3.html"'), 'Week 3 handout')
   })
 
+  test(`COS318 Project 5 requires disk paging and page replacement (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 5,|项目 5（).*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 6', week], ['Project 5', project]]) {
+      const text = copy.replace(/\s+/g, ' ')
+      assert.match(text, /demand paging|按需分页/i, section)
+      assert.match(text, /page replacement|页替换/i, section)
+      assert.match(text, /swap pages out to disk and back in|将页换出到磁盘并从磁盘换回/i, section)
+      assert.match(text, /<code>PAGEABLE_PAGES<\/code>/, section)
+      assert.match(text, /memory pressure.*original contents|内存压力.*原有内容/i, section)
+      assert.match(text, /invalid access|非法访问/i, section)
+      assert.doesNotMatch(text, /copy-on-write|写时复制/i, section)
+    }
+    for (const name of ['page_fault_handler', 'page_replacement_policy', 'page_swap_in', 'page_swap_out']) {
+      assert.ok(project.includes(`<code>${name}</code>`), name)
+    }
+  })
+
   test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/COS217'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
