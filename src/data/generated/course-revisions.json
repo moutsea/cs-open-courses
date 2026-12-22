@@ -21,27 +21,27 @@
   },
   "en/advanced-mathematics/6.042J.md": {
     "hash": "0c09501d95ef4deeee2ca42c090d7da9b4bd7800dc868313ef838c7fe74ede5a",
-    "lastModified": "2026-12-22T09:04:56.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/advanced-mathematics/CS126.md": {
     "hash": "19179cc79432db3249ceba7a23c00e475de705ede9970b5c71aabbf61c3532b5",
-    "lastModified": "2026-12-22T12:22:30.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/advanced-mathematics/CS70.md": {
     "hash": "300be2163e49f0171ac8a2fe951639270996c54717d51b2f75754a54e8772916",
-    "lastModified": "2026-12-22T09:04:56.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks.md": {
     "hash": "3a788fd55ed230860e06af350de666a88f1ee9a64c38187a489ed0fb754d329b",
-    "lastModified": "2026-12-22T11:46:42.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/advanced-mathematics/convex.md": {
     "hash": "791f127f7e46720bd03fe26a9ca7a28c233cb7a4bc69ad332e2a512d464e0dc0",
-    "lastModified": "2026-12-21T21:52:23.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/advanced-mathematics/numerical.md": {
     "hash": "00e5f141dbf8bd3fd7ed01d2c2edef773ef9f69cdd7a3c56d64d150d4bb34cb7",
-    "lastModified": "2026-12-22T11:02:52.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/artificial-intelligence/CS188.md": {
     "hash": "200a1c805d7c0d3cfce85f0f42e7a30604b2e46eae83f26f109f4d6e8b33f60b",
@@ -157,23 +157,23 @@
   },
   "en/data-structures-algorithms/6.006.md": {
     "hash": "dff3b0ac106b8493f8d540f7075ab76b6de5d777e2e738e8b877b5d85344c187",
-    "lastModified": "2026-12-21T21:52:23.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/data-structures-algorithms/6.046.md": {
     "hash": "d3b315ce7aedb1a05f4ff2d81a5b71f0536a1af797097d68747c1dd5792aca51",
-    "lastModified": "2026-12-22T11:46:46.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/data-structures-algorithms/Algo.md": {
     "hash": "b09df2f238546ad3330e66260875d720f01a2e3afc64827ac4b4caa9b5f633c7",
-    "lastModified": "2026-12-22T10:06:30.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/data-structures-algorithms/CS170.md": {
     "hash": "20f94567834415caa7d67c5d4a4a6f5c1dc8654b2bb0c2cf6f013fcab4742a6d",
-    "lastModified": "2026-12-22T05:10:14.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/data-structures-algorithms/CS61B.md": {
     "hash": "6fb6e87bbe5fa2995b5a4d7d228398b807a0badd3b576e40b22b5b5848f0e130",
-    "lastModified": "2026-12-21T21:52:23.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/database-systems/15445.md": {
     "hash": "7552ddc5cf741d62cfe99d82b17f5ea7ae40f240de0664bea4baf09da274de25",
@@ -413,15 +413,15 @@
   },
   "en/mathematics-basics/MITLA.md": {
     "hash": "2136e62e58a8e5c47f76f9c87ab39420baf6237bf4fa84391d98b0d6335f3243",
-    "lastModified": "2026-12-22T09:04:56.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/mathematics-basics/MITmaths.md": {
     "hash": "3590e23086ab673e1839ce8adc856d7696997ce91a5808c82e488ffe912d298f",
-    "lastModified": "2026-12-22T07:16:29.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/mathematics-basics/information.md": {
     "hash": "27e1aacbbf6346cfee6a9b70afc8c76631f38c77471c55f13fd3e82681bd4fb5",
-    "lastModified": "2026-12-22T11:02:52.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "en/operating-systems/COS318.md": {
     "hash": "07b4cd498dfd9a42605bd0547bd00a6a212532f6b1c9aa8be0d9acfda24220c3",
@@ -613,27 +613,27 @@
   },
   "zh/advanced-mathematics/6.042J.md": {
     "hash": "5904bd6d6493f468de5c026c2936fcb812540117e9dece4d252a3d60c867cb34",
-    "lastModified": "2026-12-22T09:04:56.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/advanced-mathematics/CS126.md": {
     "hash": "d047ec855f76f8774c4b0d85821b3a61115717f447f80974e755eb73b1bb95ba",
-    "lastModified": "2026-12-22T12:22:30.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/advanced-mathematics/CS70.md": {
     "hash": "b1c3d2e2a7f52cd5b4265a776c54876c6d0f144c8f383a95c390e3f3e0ae1090",
-    "lastModified": "2026-12-22T09:04:56.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks.md": {
     "hash": "e8d88cc29805888186b08bd8d796fe187c1e0588f51c5fde21f1631ca61d74a1",
-    "lastModified": "2026-12-22T11:46:42.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/advanced-mathematics/convex.md": {
     "hash": "32b01f790db15dd4cca06589b866ec408c8981b20cb9a318f3928ec5d725e91a",
-    "lastModified": "2026-12-21T21:52:23.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/advanced-mathematics/numerical.md": {
     "hash": "6a83bb43ffc4ed5ff3bd6462bd56ca8cf545a58febc94f75ea643aaf8e700da3",
-    "lastModified": "2026-12-22T11:02:52.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/artificial-intelligence/CS188.md": {
     "hash": "94501656817fb0c92b68717b310445f3f18d1f73ab3dc4935dfa85ec9f159c08",
@@ -749,23 +749,23 @@
   },
   "zh/data-structures-algorithms/6.006.md": {
     "hash": "e426c9cbfbf9dd92d4c9681e4d3daf26ee9e2623dc5f9cc66b5a9b9e9474ec2c",
-    "lastModified": "2026-12-21T21:52:23.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/data-structures-algorithms/6.046.md": {
     "hash": "a0b4b76eaeecbd45eb572e410dc9431b5c36f24734971d4557133031d2bc7239",
-    "lastModified": "2026-12-22T11:46:46.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/data-structures-algorithms/Algo.md": {
     "hash": "05de70b945bc063e92aa3b3fa6f7cdd5a44d8bb4015db2ee7e9ec55b3c5ff52a",
-    "lastModified": "2026-12-22T10:06:30.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/data-structures-algorithms/CS170.md": {
     "hash": "476b8fb7704358a6d258da7561706ec7df3b79d487611a7c1ad39cf2e8879a9d",
-    "lastModified": "2026-12-22T05:10:14.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/data-structures-algorithms/CS61B.md": {
     "hash": "ccef4471329ef9fe84e44fbed560770492fcfbd75eea9f5e1150c12e026b1eb9",
-    "lastModified": "2026-12-21T21:52:23.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/database-systems/15445.md": {
     "hash": "76c8e9d96490e0518177c8431d75ddc8b3a73831811eed8ed1d610cde4df6e11",
@@ -1005,15 +1005,15 @@
   },
   "zh/mathematics-basics/MITLA.md": {
     "hash": "7824a940f1bd7af4107045acc91821ed75cc1657b043497a0b6b7917ddd7b927",
-    "lastModified": "2026-12-22T09:04:56.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/mathematics-basics/MITmaths.md": {
     "hash": "922aae81a7850ea56c658597e0995848f962dc566aa5f190a0184f17c8063cd7",
-    "lastModified": "2026-12-22T07:16:29.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/mathematics-basics/information.md": {
     "hash": "22a40b2f849c17bf73305e2b2aed260341648a6f9646fbd809ccdbbd057c2e3b",
-    "lastModified": "2026-12-22T11:02:52.000Z"
+    "lastModified": "2026-12-22T13:11:22.000Z"
   },
   "zh/operating-systems/COS318.md": {
     "hash": "7871b92ec139e2d6e694957e66dd8ad864c13c4a883a3de682a8ee9d49e2696f",

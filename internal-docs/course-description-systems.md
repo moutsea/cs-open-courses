@@ -271,6 +271,10 @@ Generated SEO routes and 296 course revisions
 - 串行全量测试执行 31 个文件，共 840 条，836 条通过。四条失败都来自 `tests/searchGapIndex.test.ts` 对 MIT 6.031 作业资源的旧预期。在未经 C06 修改的 `58eccfd` 上单独运行该文件，同样四条失败（59/63）。课程已有可用作业，对应查询只缺下载资源。该断言已在另一任务分支的 `b06444f` 修正，尚未进入 `main`。将该补丁应用到独立的主分支快照后，搜索索引测试 63/63 通过。本轮保留现有搜索实现和断言，复审步骤等待全量通过。
 - `npx --no-install tsc --noEmit` 与 `npm run lint` 均通过。生产构建用 4 个 worker 生成 443/443 页，保留基线的 middleware 弃用提示。构建前后三个派生文件的 SHA-256 一致。
 
+### 合入数据结构与数学基础改写
+
+合并提交 `38557d2` 纳入最新 `main`（`df505b2`）。MIT 6.031 搜索缺口断言随上游合入，沿用「已有作业、缺少下载」的预期。重新生成派生数据后，只更新了该合入提交涉及的 28 份课程正文的修订时间，296 条正文哈希、148 条搜索记录和路由表保持一致。CSAPP 的 11 条资源链接与原署名保持不变。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
