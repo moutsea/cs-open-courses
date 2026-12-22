@@ -604,6 +604,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(signing?.textContent ?? '', locale === 'zh' ? /签名.*验签/ : /sign.*verify/i)
   })
 
+  test('DeCal Lab 10 renders the EULA decision before rebuilding and the server checks (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 10|第 10 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+
+    assert.match(week.textContent ?? '', locale === 'zh'
+      ? /阅读.*EULA.*自行决定是否接受.*若接受.*services\.minecraft-server.*eula = true.*重建并重新启动.*虚拟机/
+      : /read.*EULA.*decide whether to accept.*if you accept.*services\.minecraft-server.*eula = true.*rebuild and restart the NixOS VM/i)
+    assert.match(output, locale === 'zh'
+      ? /默认游戏模式.*创造模式.*启用白名单.*至少一名玩家.*更换.*服务端版本/
+      : /default game mode.*Creative.*enable the whitelist.*at least one player.*change the server version/i)
+    assert.match(output, /sudo journalctl -u minecraft-server/)
+    assert.match(output, locale === 'zh' ? /无需购买客户端/ : /without buying the client/i)
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/10/#21-basic-minecraft-configuration"]'))
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/10/#23-extra-features"]'))
+  })
+
   test('DeCal optional Lab 11 renders the Helm and own deployment deliverables (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
     const document = renderPage(locale, await CoursePage({ params }))

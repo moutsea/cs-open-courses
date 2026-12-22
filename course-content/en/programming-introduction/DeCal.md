@@ -78,8 +78,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 10: Nix
 
 - **Topic:** Nix expression syntax, declarative configuration, NixOS options, and configuring a service.
-- **Practice:** Complete Lab 10 on the NixOS VM by writing configuration for a Minecraft server and applying it.
-- **Checkable output:** A working NixOS configuration, a service that starts after rebuilding, and a note explaining one option that changed from the default.
+- **Practice:** Follow [Lab 10 §2.1](https://decal.ocf.berkeley.edu/labs/10/#21-basic-minecraft-configuration) on the NixOS VM. Read the [Minecraft EULA](https://www.minecraft.net/en-us/eula) and decide whether to accept it. If you accept, uncomment the example `services.minecraft-server` block in `configuration.nix` and add `eula = true` inside it. Then rebuild and restart the NixOS VM using the commands in §1.2.
+- **Checkable output:** Save the NixOS configuration with all three changes from [§2.3](https://decal.ocf.berkeley.edu/labs/10/#23-extra-features): set the default game mode to Creative, enable the whitelist and add at least one player, and change the server version. Rebuild with these changes and verify the settings in the configuration and check that the service starts with `sudo journalctl -u minecraft-server`. You can do these checks without buying the client.
 
 ### Week 11: Kubernetes (optional)
 

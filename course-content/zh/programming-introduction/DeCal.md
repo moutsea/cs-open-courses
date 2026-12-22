@@ -78,8 +78,8 @@
 ### 第 10 周：Nix
 
 - **主题：** Nix 表达式语法、声明式配置、NixOS 选项与服务配置。
-- **练习：** 在 NixOS 虚拟机上完成 Lab 10，为 Minecraft 服务器编写配置并应用。
-- **可检查产出：** 可用的 NixOS 配置、重建后能启动的服务，以及说明一个改动选项的备注。
+- **练习：** 在 NixOS 虚拟机上按 [Lab 10 §2.1](https://decal.ocf.berkeley.edu/labs/10/#21-basic-minecraft-configuration) 操作。先阅读 [Minecraft EULA](https://www.minecraft.net/zh-hans/eula)，自行决定是否接受。若接受，取消 `configuration.nix` 中示例 `services.minecraft-server` 配置块的注释，在块内加入 `eula = true`，再用 §1.2 的命令重建并重新启动 NixOS 虚拟机。
+- **可检查产出：** 保存包含 [§2.3](https://decal.ocf.berkeley.edu/labs/10/#23-extra-features) 三项改动的 NixOS 配置。将默认游戏模式设为创造模式，启用白名单并加入至少一名玩家，更换 Minecraft 服务端版本。应用这些改动后重建，核对配置，并用 `sudo journalctl -u minecraft-server` 查看启动日志，确认服务正常启动。这些检查无需购买客户端。
 
 ### 第 11 周：Kubernetes（可选）
 
