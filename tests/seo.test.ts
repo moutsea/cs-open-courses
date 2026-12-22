@@ -58,9 +58,9 @@ test('C06 rechecks keep course dates, M1 first-move semantics, guide dates, and 
   assert.equal(courseGuides['operating-systems/NJUOS'].updatedAt, '2026-12-23')
   assert.equal(courseGuides['computer-architecture/DDCA'].updatedAt, '2026-12-23')
   const { course: njuosEn } = await loadCourse('en', 'operating-systems/NJUOS')
-  assert.match(njuosEn.content, /before player 0 has been placed[\s\S]*first move[\s\S]*place player 0/i)
+  assert.match(njuosEn.content, /before player 0 is placed[\s\S]*first `labyrinth -m map\.txt -p 0 --move right` call places player 0 in the first empty cell and does not move it right/i)
   const { course: njuosZh } = await loadCourse('zh', 'operating-systems/NJUOS')
-  assert.match(njuosZh.content, /尚未放置玩家[\s\S]*第一次移动时[\s\S]*放置玩家 0/)
+  assert.match(njuosZh.content, /尚未放置玩家 0[\s\S]*首次运行 `labyrinth -m map\.txt -p 0 --move right` 时，只把玩家 0 放进第一个空格，不会在这次调用中向右移动/)
 })
 
 test('production aliases redirect once and preserve encoded paths and query strings', () => {
