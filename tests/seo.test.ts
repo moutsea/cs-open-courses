@@ -1486,6 +1486,31 @@ test('CS148 distinguishes Cycles project deliverables from ray tracer exercises'
   }
 })
 
+test('CS148 HW1 separates the Stanford-only sample demo from local self-study', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+      const en = locale === 'en'
+      const access = course.content.split(en ? '## Scope, Version, and Access' : '## 课程范围、版本与访问')[1]?.split('\n## ')[0] || ''
+      const hw1 = course.content.split('\n').find(line => /^- \*\*\[?HW1\b/.test(line)) || ''
+      const selfStudy = course.content.split(en ? '### Self-Study Adaptation' : '### 自学者适配')[1]?.split('\n## ')[0] || ''
+      const week1 = course.content.split(en ? '### Week 1:' : '### 第 1 周：')[1]?.split('\n### ')[0] || ''
+
+      assert.match(access, en ? /HW1.*sample.*Stanford email/i : /HW1.*样例.*Stanford 邮箱/)
+      assert.match(hw1, en ? /Stanford email.*DemoFinished\.blend.*without lag/i : /Stanford 邮箱.*DemoFinished\.blend.*流畅/)
+      for (const text of [hw1, week1]) {
+        assert.match(text, en ? /replace.*default cube.*UV sphere/i : /(?:UV 球.*替换默认立方体|删除默认立方体.*添加 UV 球)/)
+        assert.match(text, en ? /Workbench.*render|render.*Workbench/i : /Workbench.*渲染/)
+        assert.match(text, en ? /run.*script.*Scripting/i : /Scripting.*运行.*脚本/)
+      }
+      for (const text of [selfStudy, week1]) {
+        assert.match(text, en ? /self-designed substitute.*scene/i : /自拟替代.*场景/)
+      }
+      assert.doesNotMatch(selfStudy, en ? /public.*work through the eight assignments/i : /公开.*完成八次作业/)
+    })
+  }
+})
+
 test('CS148 HW2 and week 2 describe the three Blender deliverables', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {
