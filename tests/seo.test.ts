@@ -1858,3 +1858,24 @@ for (const locale of ['en', 'zh'] as const) {
       : /本机.*runtasks.*c7g\.4xlarge.*兼容的 NVIDIA GPU.*CPU 参考/)
   })
 }
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
+  ['Week 6', [/choose between Lab 5 and the final project before starting Lab 5/i, /project proposal/i],
+    [/开始 Lab 5 前.*选择 Lab 5 或期末项目/, /项目提案/]],
+  ['Week 7', [/make shardkv.*supplied 5A–C tests/i, /5D.*own tests.*extension\.md/i],
+    [/make shardkv.*随附的 5A–C 测试/, /5D.*自编测试.*extension\.md/], [/and challenge tests|与挑战测试/i]],
+  ['Week 8', [/5A–C.*5D.*extension\.md.*project report/i],
+    [/5A–C.*5D.*extension\.md.*项目报告/]],
+  ['Lab 5', [/make shardkv.*supplied 5A–C tests/i, /5D.*own tests.*extension\.md/i],
+    [/make shardkv.*随附的 5A–C 测试/, /5D.*自编测试.*extension\.md/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test('lab acceptance: ' + locale + '/MIT6.824 guide separates supplied tests and the extension', () => {
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824'][locale]
+    assert.ok(guide)
+    assert.match(guide.steps[2], locale === 'en'
+      ? /choose.*before starting Lab 5.*make shardkv.*5A–C.*5D.*own tests.*extension\.md/i
+      : /开始 Lab 5 前.*选择.*make shardkv.*5A–C.*5D.*自编测试.*extension\.md/)
+  })
+}

@@ -53,20 +53,20 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 ### Week 6: Verification, caches, and sharding basics
 
 - **Topic:** IronFleet verification, Memcached at Facebook, AWS Lambda, Ray, and sharded key/value architecture.
-- **Practice:** Read Lectures 15–18 notes and start Lab 5 in `src/shardkv1`. In 5A, move shards between groups when the configuration changes.
-- **Checkable output:** From `src`, `make RUN="-run 5A" shardkv` passes, and a configuration-change timeline shows when each shard moves to its new group.
+- **Practice:** Read Lectures 15–18 notes and choose between Lab 5 and the final project before starting Lab 5. For Lab 5, begin in `src/shardkv1` and implement 5A to move shards between groups when the configuration changes. For the project, draft a proposal and evaluation plan.
+- **Checkable output:** On the lab track, run `make RUN="-run 5A" shardkv` from `src` and draw a configuration-change timeline for shard moves. On the project track, keep the project proposal, a testable scope, and evaluation criteria.
 
 ### Week 7: Shard migration and challenge features
 
 - **Topic:** Shard movement, deduplication, garbage collection of obsolete shards, and client behavior during reconfiguration.
-- **Practice:** In Lab 5B, recover from a controller failure. In 5C, handle concurrent controllers. In 5D, choose an extension.
-- **Checkable output:** From `src`, `make shardkv` passes the full suite, including unreliable-network and challenge tests; a table lists each shard's state transitions during migration.
+- **Practice:** On the lab track, in 5B recover from a controller failure, in 5C handle concurrent controllers, and in 5D choose an extension. On the project track, implement the system and run the first evaluation cases.
+- **Checkable output:** From `src`, run `make shardkv` for the supplied 5A–C tests, including unreliable-network cases, and document the migration state transitions. For 5D, write and run your own tests and describe the extension in `extension.md`. On the project track, record initial results and how to reproduce them.
 
 ### Week 8: Fork consistency, Byzantine faults, and final project
 
 - **Topic:** SUNDR and fork consistency, Bitcoin, Byzantine fault tolerance, and project presentations.
-- **Practice:** Read Lectures 19–21 notes, review past exams, and either complete Lab 5B–D or finish the optional final project proposal, implementation, report, and demo.
-- **Checkable output:** A timed past-exam attempt with corrected answers, and either a passing Lab 5 suite or a project report and demo artifacts.
+- **Practice:** Read Lectures 19–21 notes and review past exams. Finish the lab or project track chosen in Week 6.
+- **Checkable output:** A timed past-exam attempt with corrected answers. For the lab, keep the supplied 5A–C results, the 5D extension test results, and `extension.md`. For the project, keep the project report and demo artifacts.
 
 ## Projects and Practice
 
@@ -97,7 +97,7 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 ### Lab 5: Sharded Key/Value Service
 
 - **Steps:** Implement `src/shardkv1` in four parts. In 5A, move shards between groups. In 5B, recover from a controller failure. In 5C, handle concurrent controllers. In 5D, choose an extension. The service builds on the Lab 2 key/value server and the Lab 4 RSM/Raft implementation.
-- **Check:** From `src`, run `make RUN="-run 5A" shardkv`, then `make shardkv` for the full suite. Both use a 15-minute timeout. Use `make RUN="-run TestInitQuery5A" shardkv` to run that single test. Static tests check structure.
+- **Check:** From `src`, run `make RUN="-run 5A" shardkv`, then `make shardkv` for the supplied 5A–C tests. Both use a 15-minute timeout. Use `make RUN="-run TestInitQuery5A" shardkv` to run that single test. Static tests check structure. For 5D, write and run your own tests for the chosen extension and describe it in `extension.md`.
 - **Pitfalls:** Each shard must migrate with the correct configuration number and be acknowledged by its new owner before deletion; duplicate shards during reconfiguration must not serve inconsistent data; at-most-once semantics must survive shard handoff, and lock ordering between the shard manager and KV service must avoid deadlocks.
 
 ### Optional final project and self-designed study
