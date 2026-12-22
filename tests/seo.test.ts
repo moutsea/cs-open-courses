@@ -3836,6 +3836,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M3.md"'), 'Week 3 handout')
   })
 
+  test(`NJU OS M4 renders same-process evaluation and a cross-line check (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M4 crepl[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 3', week], ['M4 project', project]]) {
+      assert.match(copy, /load.*same process|载入同一个进程/i, section)
+      assert.match(copy, /later functions and expressions.*earlier functions|后续函数和表达式.*先前定义的函数/i, section)
+      assert.match(copy, /expression result immediately.*flush|立即输出表达式结果.*刷新/i, section)
+      assert.match(copy, /reports? an error.*without crashing|报错.*不崩溃/i, section)
+    }
+    assert.match(project, /<code>int twice\(int x\) \{ return x \* 2; \}<\/code>.*<code>twice\(21\)<\/code>/)
+    assert.match(project, /result <code>42<\/code> arrives before sending EOF|无需发送 EOF 即可看到结果 <code>42<\/code>/i)
+    assert.match(project, /<code>1 \+<\/code>.*(?:can still evaluate|仍能计算) <code>twice\(21\)<\/code>/)
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M4.md"'), 'Week 3 handout')
+  })
+
   test(`NJU OS M6 renders the model setup and parallel inference checks (${locale})`, async () => {
     const coursePath = 'operating-systems/NJUOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

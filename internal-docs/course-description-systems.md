@@ -307,6 +307,8 @@ Generated SEO routes and 296 course revisions
 
 - NJUOS M3。按 [M3 讲义](https://jyywiki.cn/OS/2026/labs/M3.md)第 2–3 节，将双语第 3 周和项目验收改为启动指定命令、按系统调用耗时占比输出前五项。每轮以 80 个 NUL 字节结束并刷新，持续有调用时每秒约 10 轮。用管道检查进程运行时的输出。双语页面渲染回归从 0/2 通过变为 2/2 通过。
 
+- NJUOS M4。按 [M4 讲义](https://jyywiki.cn/OS/2026/labs/M4.md)第 2–3 节，双语第 3 周和项目验收要求在同一进程加载函数，后续函数和表达式可跨行调用，表达式结果立即输出并刷新，非法输入报错且不中断会话。项目给出两行输入，在 EOF 前检查结果 `42`，并追加错误恢复检查。双语页面渲染回归从 0/2 通过变为 2/2 通过。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
