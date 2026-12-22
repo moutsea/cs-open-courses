@@ -199,7 +199,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
     zh: [
       { q: '计算机组成原理课程怎么入门？', a: '从 Nand2Tetris 开始最稳：没有先修要求、约 40 小时，用与非门搭出 CPU 再写编译器和简易 OS，能从门电路一路理解到程序。' },
       { q: 'CS61C 和 Nand2Tetris 有什么区别？', a: '官方建议先修 CS50 或同阶课程，最好有 C 语言基础。课程用 Verilog、MIPS 与 LC3 汇编，100 小时、三星，讲完流水线与存储层次后可以接 ETH 的 Computer Architecture。' },
-      { q: 'DDCA 需要什么基础？', a: 'ETH 无正式先修要求。上游资料建议先学 CS50 或同等课程，并具备 C 语言基础。' },
+      { q: 'DDCA 需要什么基础？', a: '不完全相同。Nand2Tetris 与 DDCA 偏数字设计与组成，CS61C 讲程序到硬件的映射并用 RISC-V 实现，Princeton 的 Computer Architecture 更偏体系结构，要求数字逻辑与汇编基础。' },
       { q: '计算机体系结构和组成原理是一回事吗？', a: '不完全相同。DDCA 与 Nand2Tetris 偏组成与数字设计，CS61C 讲程序到硬件的映射，Princeton 的 Computer Architecture 更偏体系结构，要求数字逻辑与汇编基础。' }
     ],
     en: [

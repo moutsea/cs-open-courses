@@ -12,7 +12,7 @@ ETH Zurich's DDCA course builds a MIPS processor from transistors and Verilog th
 
 ### Overview
 
-Checked on 2026-12-21. The Spring 2026 public edition (227-0003-10V) was taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and Vivado. Spring 2023 and Spring 2020 archives remain available.
+Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and Vivado. Spring 2023 and Spring 2020 archives remain available.
 
 ## Study Plan
 

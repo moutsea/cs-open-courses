@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { closeSync, openSync } from 'node:fs'
 import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -156,25 +155,14 @@ globalThis.fetch = async (url, options) => {
       await writeFile(path.join(root, 'scenario.json'), JSON.stringify({ action, patch, entryId, entryUrl: options.entryUrl ?? ENTRY_URL,
         entryTitle: options.entryTitle ?? 'Add course', responseText: options.responseText,
         entries: options.entries, commitMessage: options.commitMessage }))
-      const logPath = path.join(root, 'sync-course-feeds.log')
-      const logFd = openSync(logPath, 'w')
-      try {
-        execFileSync(process.execPath, ['--import', path.join(root, 'mock.mjs'), path.join(root, 'scripts/sync-course-feeds.mjs')], {
-          cwd: root, encoding: 'utf8', timeout: 20_000,
-          env: { ...process.env, COURSE_AI_API_KEY: 'fixture-key', COURSE_AI_BASE_URL: 'https://reviewer.example/',
-            COURSE_SYNC_MODE: options.mode ?? 'auto', COURSE_SYNC_REPLAY_LATEST: options.replay ? '1' : '0', COURSE_SYNC_MAX_PER_SOURCE: '3' },
-          stdio: ['ignore', logFd, 'pipe']
-        })
-      } catch (error) {
-        const detail = error as { status?: number; stdout?: string | Buffer; stderr?: string | Buffer }
-        throw new Error(`fixture child failed status=${detail.status ?? 'unknown'}\\nstdout=${String(detail.stdout ?? '')}\\nstderr=${String(detail.stderr ?? '')}`)
-      } finally {
-        closeSync(logFd)
-      }
-      const log = await readFile(logPath, 'utf8')
-      const state = JSON.parse(await readFile(statePath, 'utf8'))
-      const reviewRequests = JSON.parse(await readFile(path.join(root, 'review-requests.json'), 'utf8')) as FixtureReviewRequest[]
-      return { ...state, log, reviewRequests }
+      const log = execFileSync(process.execPath, ['--import', path.join(root, 'mock.mjs'), path.join(root, 'scripts/sync-course-feeds.mjs')], {
+        cwd: root, encoding: 'utf8', timeout: 20_000,
+        env: { ...process.env, COURSE_AI_API_KEY: 'fixture-key', COURSE_AI_BASE_URL: 'https://reviewer.example/',
+          COURSE_SYNC_MODE: options.mode ?? 'auto', COURSE_SYNC_REPLAY_LATEST: options.replay ? '1' : '0', COURSE_SYNC_MAX_PER_SOURCE: '3' },
+        stdio: ['ignore', 'pipe', 'pipe']
+      })
+      return { ...JSON.parse(await readFile(statePath, 'utf8')), log,
+        reviewRequests: JSON.parse(await readFile(path.join(root, 'review-requests.json'), 'utf8')) as FixtureReviewRequest[] }
     }
   }
 }
@@ -296,7 +284,7 @@ test('generated escaped metadata reaches facts, schema, FAQ and the actual searc
     assert.equal(courseSchema(course, locale, facts).timeRequired, 'PT1.5H')
     assert.ok(buildCourseFaq(course, facts, locale).some(item => item.a.includes('CS 6.001')))
   }
-  execFileSync(process.execPath, ['--import', 'tsx', path.resolve('scripts/generate-course-search-index.ts')], {
+  execFileSync(path.resolve('node_modules/.bin/tsx'), [path.resolve('scripts/generate-course-search-index.ts')], {
     cwd: files.root, encoding: 'utf8', timeout: 20_000, stdio: ['ignore', 'pipe', 'pipe']
   })
   const index = JSON.parse(await readFile(path.join(files.root, 'src/data/generated/course-search-index.json'), 'utf8')) as CourseSearchIndex[]
@@ -834,20 +822,9 @@ test('confidence boundaries preserve low-confidence ignore and enforce threshold
 test('configuration rejects a confidence threshold above one', async t => {
   const files = await fixture(t)
   await sourcePolicy(files.root, { minimumConfidence: 1.01 })
-  const stderrPath = path.join(files.root, 'sync-course-feeds-check.stderr')
-  const stderrFd = openSync(stderrPath, 'w')
-  let error: unknown
-  try {
-    execFileSync(process.execPath, [path.join(files.root, 'scripts/sync-course-feeds.mjs'), '--check'], {
-      cwd: files.root, encoding: 'utf8', stdio: ['ignore', 'ignore', stderrFd]
-    })
-  } catch (caught) {
-    error = caught
-  } finally {
-    closeSync(stderrFd)
-  }
-  assert.ok(error)
-  assert.match(await readFile(stderrPath, 'utf8'), /minimumConfidence/)
+  assert.throws(() => execFileSync(process.execPath, [path.join(files.root, 'scripts/sync-course-feeds.mjs'), '--check'], {
+    cwd: files.root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']
+  }), /minimumConfidence/)
 })
 
 test('sync deduplicates entity, link and formatted headings by the same visible title used by pages', async t => {

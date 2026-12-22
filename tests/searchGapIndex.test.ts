@@ -139,8 +139,8 @@ for (const locale of ['zh', 'en']) {
     const index = indexes.get(locale)!
     for (const [resource, key, missing] of [
       ['video-10_6031.mp4', 'software-engineering/6031', []],
-      ['lab-03_6031.pdf', 'software-engineering/6031', ['download']],
-      ['lab_03_6031.pdf', 'software-engineering/6031', ['download']],
+      ['lab-03_6031.pdf', 'software-engineering/6031', ['assignment', 'download']],
+      ['lab_03_6031.pdf', 'software-engineering/6031', ['assignment', 'download']],
       ['video-10_6.S081.mp4', 'operating-systems/MIT6.S081', []],
       ['video-10_15-445.mp4', 'database-systems/15445', []]
     ] as const) {
@@ -182,7 +182,7 @@ for (const locale of ['zh', 'en']) {
     const index = indexes.get(locale)!
     for (const [resource, key, missing] of [
       ['video-0010_6031.mp4', 'software-engineering/6031', []],
-      ['lab_0003_6031.pdf', 'software-engineering/6031', ['download']],
+      ['lab_0003_6031.pdf', 'software-engineering/6031', ['assignment', 'download']],
       ['video-0010_6.S081.mp4', 'operating-systems/MIT6.S081', []],
       ['video_0003a_15-445.mp4', 'database-systems/15445', []]
     ] as const) {

@@ -23,18 +23,13 @@ export async function generateStaticParams() {
   ))).flat()
 }
 
-const CS61B_PATH = 'data-structures-algorithms/CS61B'
-
 export async function generateMetadata({ params }: CoursePageProps): Promise<Metadata> {
   const { locale, path } = await params
-  const coursePath = path.join('/')
-  const { content, course, contentLocale, facts, availableLocales } = await loadCourse(locale, coursePath)
+  const { content, course, contentLocale, facts, availableLocales } = await loadCourse(locale, path.join('/'))
   const { title, description } = getCourseSeo(course, contentLocale, facts)
-  const pathname = `/course/${coursePath}`
+  const pathname = `/course/${path.join('/')}`
   return {
     ...collectionMetadata(contentLocale, pathname, title, description),
-    // 仅 CS61B 详情页沿用布局的站名后缀，其他课程直接用本课标题，社交标题仍为字符串。
-    title: coursePath === CS61B_PATH ? title : { absolute: title },
     alternates: pageAlternates(contentLocale, pathname, availableLocales),
     ...(content.isFallback ? { robots: { index: false, follow: true } } : {})
   }

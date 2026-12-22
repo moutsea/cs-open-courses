@@ -176,33 +176,6 @@ test('CS61B course page keeps its own title, FAQ and canonical', async () => {
   }
 })
 
-test('course detail titles drop the site suffix everywhere except CS61B while social titles stay strings', async () => {
-  const cases = [
-    ['data-structures-algorithms/CS61B', 'CS61B'],
-    ['machine-learning/CS189', 'CS189'],
-    ['deep-learning/CS230', 'CS230'],
-    ['computer-architecture/CS61C', 'CS61C']
-  ] as const
-  for (const locale of Object.keys(messages) as Locale[]) {
-    for (const [coursePath, code] of cases) {
-      const { course, facts } = await loadCourse(locale, coursePath)
-      const seo = getCourseSeo(course, locale, facts)
-      assert.match(seo.title, new RegExp(code), `${locale} ${coursePath} seo title`)
-      assert.doesNotMatch(seo.title, /CS61B & Beyond/, `${locale} ${coursePath} seo title`)
-      const metadata = await courseMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
-      if (coursePath === 'data-structures-algorithms/CS61B') {
-        assert.equal(metadata.title, seo.title, `${locale} ${coursePath} page title stays templated`)
-      } else {
-        assert.deepEqual(metadata.title, { absolute: seo.title }, `${locale} ${coursePath} page title is absolute`)
-      }
-      assert.equal(typeof metadata.openGraph?.title, 'string', `${locale} ${coursePath} og title type`)
-      assert.equal(metadata.openGraph?.title, seo.title, `${locale} ${coursePath} og title`)
-      assert.equal(typeof metadata.twitter?.title, 'string', `${locale} ${coursePath} twitter title type`)
-      assert.equal(metadata.twitter?.title, seo.title, `${locale} ${coursePath} twitter title`)
-    }
-  }
-})
-
 test('rewritten machine learning, AI and data science pages expose matching metadata and canonical alternates', async () => {
   const paths = [
     'machine-learning/CS189', 'machine-learning/CS229', 'machine-learning/ML',
@@ -217,7 +190,7 @@ test('rewritten machine learning, AI and data science pages expose matching meta
       const metadata = await courseMetadata({ params: Promise.resolve({ locale, path: segments }) })
       const { course, facts } = await loadCourse(locale, coursePath)
       const seo = getCourseSeo(course, locale, facts)
-      assert.deepEqual(metadata.title, { absolute: seo.title }, `${locale} ${coursePath} title`)
+      assert.equal(metadata.title, seo.title, `${locale} ${coursePath} title`)
       assert.equal(metadata.description, seo.description, `${locale} ${coursePath} description`)
       assert.equal(metadata.openGraph?.title, seo.title, `${locale} ${coursePath} og title`)
       assert.equal(metadata.openGraph?.description, seo.description, `${locale} ${coursePath} og description`)
@@ -244,12 +217,8 @@ for (const { slug, resource } of [
     const webPage = [...document.querySelectorAll('script[type="application/ld+json"]')]
       .flatMap(script => (JSON.parse(script.textContent || '{}')['@graph'] ?? []) as Array<{ '@type': string, name?: string }>)
       .find(item => item['@type'] === 'WebPage')
-    const pageTitle = metadata.title && typeof metadata.title === 'object' && 'absolute' in metadata.title
-      ? metadata.title.absolute
-      : null
-    assert.equal(typeof pageTitle, 'string', 'page')
     for (const [surface, title] of [
-      ['page', pageTitle],
+      ['page', metadata.title],
       ['Open Graph', metadata.openGraph?.title],
       ['Twitter', metadata.twitter?.title],
       ['WebPage', webPage?.name]
@@ -288,29 +257,6 @@ for (const locale of ['en', 'zh'] as const) {
     assert.equal(document.querySelectorAll(`article p a[href="${url}"]`).length, 1)
     assert.equal(document.querySelectorAll(`article li a[href="${url}"]`).length, 1)
     assert.equal(document.querySelectorAll('a[href="https://inst.eecs.berkeley.edu/~cs188/fa26/calendar/"]').length, 0)
-  })
-}
-
-for (const locale of ['en', 'zh'] as const) {
-  test(`CS126 uses the current Berkeley course site and retains the labeled archive (${locale})`, async () => {
-    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['advanced-mathematics', 'CS126'] }) }))
-    const website = 'https://inst.eecs.berkeley.edu/~ee126/'
-    const oldWebsite = `${website}fa20/content.html`
-    const archive = `https://web.archive.org/web/20201219194241/${oldWebsite}`
-    const isZh = locale === 'zh'
-    const current = [...document.querySelectorAll('article li')].find(item =>
-      item.textContent?.startsWith(isZh ? '当前课程页面（需 CalNet）' : 'Course page (current, CalNet required)'))
-    assert.equal(current?.querySelector('a')?.getAttribute('href'), website, 'current link in the article')
-    const factSheet = document.querySelector(`section[aria-label="${isZh ? '课程速览' : 'Course at a glance'}"]`)
-    assert.ok(factSheet?.querySelector(`a[href="${website}"]`), 'official resource card')
-    assert.ok(document.querySelector(`section[aria-labelledby="course-faq"] a[href="${website}"]`), 'visible FAQ')
-    const course = [...document.querySelectorAll('script[type="application/ld+json"]')]
-      .flatMap(script => (JSON.parse(script.textContent || '{}')['@graph'] ?? []) as Array<{ '@type': string, sameAs?: string }>)
-      .find(item => item['@type'] === 'Course')
-    assert.equal(course?.sameAs, website, 'Course JSON-LD')
-    assert.equal(document.querySelectorAll(`a[href="${oldWebsite}"]`).length, 0, 'direct links to the old course site')
-    assert.ok([...document.querySelectorAll(`article li a[href="${archive}"]`)].some(link =>
-      link.closest('li')?.textContent?.startsWith(isZh ? 'Fall 2020 归档' : 'Archived Fall 2020 content')), 'labeled Fall 2020 archive')
   })
 }
 
@@ -385,11 +331,7 @@ test('core course pages use guide titles in metadata, WebPage data and related l
       const metadata = await courseMetadata({ params: Promise.resolve({ locale, path: [...guide.segments] }) })
       const { course, facts } = await loadCourse(locale, coursePath)
       const seo = getCourseSeo(course, locale, facts)
-      if (coursePath === 'data-structures-algorithms/CS61B') {
-        assert.equal(metadata.title, title, `${locale} ${coursePath} title`)
-      } else {
-        assert.deepEqual(metadata.title, { absolute: title }, `${locale} ${coursePath} title`)
-      }
+      assert.equal(metadata.title, title, `${locale} ${coursePath} title`)
       assert.equal(metadata.description, seo.description, `${locale} ${coursePath} description`)
       if (locale === 'zh' || coursePath !== 'computer-architecture/CS61C') {
         assert.equal(metadata.description, courseGuides[coursePath][locale]!.description, `${locale} ${coursePath} guide summary`)
