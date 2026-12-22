@@ -1466,6 +1466,25 @@ test('computer graphics pages document verified versions, projects, environments
   assert.equal(courseGuides['computer-graphics/GAMES101'].updatedAt, '2026-12-21')
 })
 
+test('CMU MeshEdit checks required and selected A2 operations in both locales', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/15462')
+      const en = locale === 'en'
+      const assignment = course.content.split('\n').find(line => line.startsWith('- **A2 ')) || ''
+      const selfStudy = course.content.split(en ? '### Self-Study Adaptation' : '### 自学者适配')[1]?.split('\n## ')[0] || ''
+      const week5 = course.content.split(en ? '### Week 5:' : '### 第 5 周：')[1]?.split('\n### ')[0] || ''
+
+      for (const text of [assignment, selfStudy, week5]) {
+        assert.match(text, en ? /required[^.!?\n]*selected/i : /必做[^。\n]*实际选做/)
+      }
+      assert.match(assignment, en ? /--run-tests a2\.[^!\n]*includes unselected options/i : /--run-tests a2\.[^。\n]*包含未选项/)
+      assert.doesNotMatch(selfStudy, /every available .*suite passes|所有可用的 .*全部通过/)
+      assert.doesNotMatch(week5, /Passing `a2\.` tests|`a2\.` 测试通过/)
+    })
+  }
+})
+
 test('CS148 distinguishes Cycles project deliverables from ray tracer exercises', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-graphics/CS148')
