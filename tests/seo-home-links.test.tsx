@@ -539,6 +539,21 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/3/#exercise-1-compiling-and-packaging"]'))
   })
 
+  test('DeCal Lab 4 requires verified automatic recovery in both sections (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 4|第 4 周)/)
+    const lab = courseSection(document, /^Lab 4\b/)
+
+    for (const section of [week, lab]) {
+      const content = section.textContent ?? ''
+      assert.match(content, /toy\.service.*\[Service\].*Restart=always.*RestartSec=10.*systemctl daemon-reload/)
+      assert.match(content, locale === 'zh' ? /记录.*崩溃.*命令/ : /record.*command.*crash/i)
+      assert.match(content, locale === 'zh' ? /再次触发.*约 10 秒.*自动恢复.*保留.*toy\.service/ : /crash it again.*automatically.*about 10 seconds.*save.*toy\.service/i)
+    }
+    assert.ok(lab.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/4/#crash-the-service"]'))
+  })
+
   test('DeCal Weeks 5 and 6 render the official networking and web server deliverables (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
     const document = renderPage(locale, await CoursePage({ params }))

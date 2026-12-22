@@ -41,8 +41,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 4: Processes and services
 
 - **Topic:** Process hierarchy, orphan processes, `systemd` units, service control, and debugging a failing service.
-- **Practice:** Complete Lab 4 by creating a `systemd` service, checking its status, crashing it deliberately, and diagnosing the failure from logs.
-- **Checkable output:** A working unit file, `systemctl status` output showing the service active, and a log excerpt that explains the deliberate crash.
+- **Practice:** Complete Lab 4 on the VM. Create and start `toy.service`, check its status, deliberately crash it, and inspect the logs. For [questions 4–5](https://decal.ocf.berkeley.edu/labs/4/#crash-the-service), edit the `[Service]` section to add `Restart=always` and `RestartSec=10`, then run `sudo systemctl daemon-reload`.
+- **Checkable output:** Record the command used to crash the service. Start it and crash it again after the reload. Use timestamps in `journalctl` and `systemctl status toy.service` to verify that the service becomes active automatically after about 10 seconds. Save the final `toy.service` and the verification output.
 
 ### Week 5: Introduction to networking
 
@@ -99,8 +99,8 @@ Labs 0–11 are official DeCal materials; the course requires 10 completed labs,
 
 ### Lab 4: Processes and services (official)
 
-- **Steps and output:** Write a `systemd` unit, control it with `systemctl`, inspect the process tree with `htop` or `ps`, and debug a deliberately failing service.
-- **Check:** The service starts and stops cleanly, survives a fresh boot or restart test, and `journalctl` explains the injected failure.
+- **Steps and output:** Write `toy.service`, control it with `systemctl`, and inspect the process tree with `htop` or `ps`. For [questions 4–5](https://decal.ocf.berkeley.edu/labs/4/#crash-the-service), record the command used to crash the service, then edit the `[Service]` section to add `Restart=always` and `RestartSec=10` and run `sudo systemctl daemon-reload`.
+- **Check:** Start the service and crash it again. Use `journalctl` timestamps and `systemctl status toy.service` to verify that it becomes active automatically after about 10 seconds. Save the final `toy.service` and the verification output. Enrolled students upload the unit file to Gradescope.
 - **Pitfalls:** Wrong `ExecStart` path, missing `[Install]` section, editing a unit without `systemctl daemon-reload`, and overlooking IPv6 or VPN connectivity requirements on the supplied VM.
 
 ### Lab 9: Containers with Docker (official)

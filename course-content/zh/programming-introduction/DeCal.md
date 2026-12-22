@@ -41,8 +41,8 @@
 ### 第 4 周：进程与服务
 
 - **主题：** 进程层级、孤儿进程、`systemd` 单元、服务控制与故障排查。
-- **练习：** 完成 Lab 4：创建 `systemd` 服务，查看状态，故意让服务崩溃，并从日志定位原因。
-- **可检查产出：** 可用的单元文件、显示服务 active 的 `systemctl status` 输出，以及解释故意崩溃原因的日志片段。
+- **练习：** 在虚拟机上完成 Lab 4。创建并启动 `toy.service`，查看状态，故意让服务崩溃并检查日志。按[第 4–5 题](https://decal.ocf.berkeley.edu/labs/4/#crash-the-service)在 `[Service]` 段加入 `Restart=always` 和 `RestartSec=10`，随后执行 `sudo systemctl daemon-reload`。
+- **可检查产出：** 记录使服务崩溃的命令。重载后启动服务，再次触发崩溃，用 `journalctl` 的时间戳和 `systemctl status toy.service` 验证服务约 10 秒后自动恢复为 active。保留最终的 `toy.service` 和验证输出。
 
 ### 第 5 周：网络基础
 
@@ -99,8 +99,8 @@ Lab 0–11 均为 DeCal 官方材料；课程要求完成 10 个实验，Lab 11 
 
 ### Lab 4：进程与服务（官方）
 
-- **步骤与产出：** 编写 `systemd` 单元，用 `systemctl` 控制服务，用 `htop` 或 `ps` 查看进程树，并排查故意写入的故障。
-- **检查方法：** 服务能正常启停，重启或重新加载后保持预期状态，`journalctl` 能解释注入的失败。
+- **步骤与产出：** 编写 `toy.service`，用 `systemctl` 控制服务，用 `htop` 或 `ps` 查看进程树。按[第 4–5 题](https://decal.ocf.berkeley.edu/labs/4/#crash-the-service)记录使服务崩溃的命令，在 `[Service]` 段加入 `Restart=always` 和 `RestartSec=10`，执行 `sudo systemctl daemon-reload`。
+- **检查方法：** 启动服务，再次触发崩溃。用 `journalctl` 的时间戳和 `systemctl status toy.service` 验证服务约 10 秒后自动恢复为 active。保留最终的 `toy.service` 和验证输出。选课者将单元文件上传至 Gradescope。
 - **易错点：** `ExecStart` 路径错误、缺少 `[Install]`、修改单元后忘记 `systemctl daemon-reload`，以及忽略虚拟机只支持 IPv6 或需要 VPN 的条件。
 
 ### Lab 9：Docker 容器（官方）
