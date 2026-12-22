@@ -913,6 +913,24 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('CS61A Week 1 exposes public materials and explains enrollment requirements (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const access = [...document.querySelectorAll('article p')].find(paragraph =>
+      (locale === 'zh' ? /核对访问条件/ : /^Access checked/).test(paragraph.textContent ?? ''))
+    assert.ok(access)
+    assert.match(access.textContent ?? '', locale === 'zh' ? /Lab 0.*Lab 1.*起始包.*Discussion 0.*公开/ : /Lab 0.*Lab 1.*starter ZIPs.*Discussion 0.*public/)
+    assert.match(access.textContent ?? '', locale === 'zh' ? /选课学生.*Gradescope.*计分.*考勤/ : /Enrolled students.*Gradescope.*credit.*attendance/)
+    assert.ok(access.querySelector('a[href="https://cs61a.org/fa26/discussions/disc00/"]'))
+
+    const week = courseSection(document, /^(Week 1:|第 1 周：)/)
+    for (const lab of ['lab00', 'lab01']) {
+      assert.ok(week.querySelector('a[href="https://cs61a.org/fa26/labs/' + lab + '/"]'))
+      assert.ok(week.querySelector('a[href="https://cs61a.org/fa26/labs/' + lab + '/' + lab + '.zip"]'))
+    }
+    assert.match(week.children[1]?.textContent ?? '', locale === 'zh' ? /本地测试/ : /local.*tests/)
+  })
+
   test('C03 R6 CS61A puts exam prep before recursion and separates Hog submissions (' + locale + ')', async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] }) }))
     const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))

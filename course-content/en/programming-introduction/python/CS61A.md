@@ -16,7 +16,7 @@ Resource check: 2026-12-21. This page follows the Fall 2026 offering of CS 61A a
 
 The CS61 series starts with CS61A and continues with [CS61B](../../data-structures-algorithms/CS61B.md) on data structures and algorithms and CS61C on computer architecture. Math 1A is a corequisite and may be taken concurrently; there is no formal programming prerequisite, but the syllabus states that learners without prior programming experience typically need more time and recommends [CS10](https://cs10.org/sp22/) or AP Computer Science A preparation. Learners seeking a gentler introduction can compare Berkeley CS10 or Harvard [CS50](https://csdiy.wiki/编程入门/C/CS50/), and can return to CS61A later.
 
-Access checked 2026-12-21: the Fall 2026 course site, syllabus, calendar, resources, project specifications, past exams and study guides, lecture video links, and the online textbook *Composing Programs* are public. Backups for Spring 2026, Fall 2024, Spring 2022, and Fall 2020 are also linked below, along with Spring 2024 and Fall 2022 Bilibili recordings. Enrolled students upload project checkpoints and final submissions to Gradescope. Access to Ed, PrairieLearn/PrairieTest, Preceptor and Provenance, checkoff interviews, labs, discussions, quizzes, and exams require Berkeley enrollment or course platform access. Askademia links from the lecture calendar are external and may require an account.
+Access checked 2026-12-21: the Fall 2026 course site, syllabus, calendar, resources, project specifications, past exams and study guides, lecture video links, and the online textbook *Composing Programs* are public. The Lab 0 and Lab 1 handouts and starter ZIPs, along with the [Discussion 0 handout](https://cs61a.org/fa26/discussions/disc00/), are public. Enrolled students submit lab assignments on Gradescope for course credit and meet the attendance or participation requirements for their section format. Backups for Spring 2026, Fall 2024, Spring 2022, and Fall 2020 are also linked below, along with Spring 2024 and Fall 2022 Bilibili recordings. Enrolled students upload project checkpoints and final submissions to Gradescope. Ed, PrairieLearn/PrairieTest, Preceptor and Provenance, checkoff interviews, quizzes, and exams require Berkeley enrollment or course platform access. Askademia links from the lecture calendar are external and may require an account.
 
 ## Projects and Assessments
 
@@ -55,7 +55,7 @@ These twelve weeks form a self-study schedule. Official Fall 2026 dates from the
 
 ### Week 1: Welcome, functions, and control
 - **Topic:** Course overview, Python functions, control statements, and environment diagrams (Lectures 1–4); Lab 0 and Lab 1; Homework 1 released.
-- **Practice:** Install Python, run the local lab/homework tests, complete Lab 0 and Lab 1, and start the Hog rules.
+- **Practice:** Install Python and use the public [Lab 0 handout](https://cs61a.org/fa26/labs/lab00/) ([starter ZIP](https://cs61a.org/fa26/labs/lab00/lab00.zip)) and [Lab 1 handout](https://cs61a.org/fa26/labs/lab01/) ([starter ZIP](https://cs61a.org/fa26/labs/lab01/lab01.zip)). Run the local lab and Homework 1 tests, then start the Hog rules.
 - **Checkable output:** Passing Lab 0 and Lab 1 tests and working solutions for Homework 1 functions.
 
 ### Week 2: Higher-order functions, Hog checkpoint, and exam prep

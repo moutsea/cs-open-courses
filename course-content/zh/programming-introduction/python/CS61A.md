@@ -16,7 +16,7 @@
 
 伯克利 CS61 系列以 CS61A 为起点，后续是讲数据结构与算法的 [CS61B](../../data-structures-algorithms/CS61B.md) 和讲计算机体系结构的 CS61C。Math 1A 是核心先修/同期课程，可以同时修读；课程没有正式编程先修，但大纲指出没有编程经验的学生通常需要更多时间，并建议有 [CS10](https://cs10.org/sp22/) 或 AP Computer Science A 基础。想先适应入门节奏的学习者也可对比伯克利 CS10 或哈佛 [CS50](https://csdiy.wiki/编程入门/C/CS50/)。
 
-2026-12-21 核对访问条件：2026 年秋季课程网站、大纲、日历、资源页、项目说明、历年考试与复习指南、讲座视频链接和在线教材 *Composing Programs* 均公开。下方还保留 Spring 2026、Fall 2024、Spring 2022 与 Fall 2020 备份，以及 Spring 2024、Fall 2022 的 B 站录像。选课者通过 Gradescope 提交项目 checkpoint 和完整项目。Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff 面试、Lab、Discussion、Quiz 与考试需要伯克利选课或课程平台权限；课程日历中的 Askademia 链接属于外部站点，可能需要账号。
+2026-12-21 核对访问条件：2026 年秋季课程网站、大纲、日历、资源页、项目说明、历年考试与复习指南、讲座视频链接和在线教材 *Composing Programs* 均公开。Lab 0 和 Lab 1 的题面和起始包，以及 [Discussion 0 题面](https://cs61a.org/fa26/discussions/disc00/)均公开。选课学生通过 Gradescope 提交 Lab 作业以获得课程计分，并按所选班型满足考勤或参与要求。下方还保留 Spring 2026、Fall 2024、Spring 2022 与 Fall 2020 备份，以及 Spring 2024、Fall 2022 的 B 站录像。选课者通过 Gradescope 提交项目 checkpoint 和完整项目。Ed、PrairieLearn/PrairieTest、Preceptor/Provenance、checkoff 面试、Quiz 与考试需要伯克利选课或课程平台权限；课程日历中的 Askademia 链接属于外部站点，可能需要账号。
 
 ## 项目与考核
 
@@ -55,7 +55,7 @@
 
 ### 第 1 周：欢迎、函数与控制
 - **主题：** 课程概览、Python 函数、控制语句与环境图（第 1–4 讲）；Lab 0、Lab 1；发布 Homework 1。
-- **练习：** 安装 Python，运行 Lab/Homework 本地测试，完成 Lab 0 与 Lab 1，并开始 Hog 规则部分。
+- **练习：** 安装 Python，使用公开的 [Lab 0 题面](https://cs61a.org/fa26/labs/lab00/)（[起始包](https://cs61a.org/fa26/labs/lab00/lab00.zip)）和 [Lab 1 题面](https://cs61a.org/fa26/labs/lab01/)（[起始包](https://cs61a.org/fa26/labs/lab01/lab01.zip)）。运行 Lab 和 Homework 1 的本地测试，再开始 Hog 规则部分。
 - **可检查产出：** Lab 0、Lab 1 测试通过，Homework 1 函数题可运行。
 
 ### 第 2 周：高阶函数、Hog checkpoint 与期中复习
