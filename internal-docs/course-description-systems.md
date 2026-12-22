@@ -299,6 +299,12 @@ Generated SEO routes and 296 course revisions
 - 用 Node 的 `tsx` loader 重新运行数据生成脚本。296 条版本记录中仅双语 COS318 的正文哈希和日期更新，148 条搜索记录及路由表保持原样。核对序列化后的 434 个 sitemap URL，确认双语 COS318 日期与正文修订一致，6.042J 的双语日期仍为 `2026-12-22T09:04:56.000Z`。相对 `main` 的 `9c14ba6`，264 条正文哈希相同的记录保持一致。
 - 保留 COS318 项目 5、CSAPP 前 11 条链接及署名，CSAPP 第 12 条链接继续移除。完整复审基线为 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。
 
+## 独立复审第四次返工（2026-12-23）
+
+评审版本为 `cd83fedef6bdccdb54a7abd2ce5b1395203ab33d`，完整 C06 复审基线仍为 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。
+
+- CS110 作业 2。复核 [Winter 2020 公开讲义](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/assign2/)的 Getting started 与 Building, running, testing。双语概述、首周和项目说明区分公开讲义与 Myth 个人 starter 仓库、v6 测试镜像及 `.gold` 输出。校外练习用自制 v6 小镜像和手写预期，通过 `diff`、`cmp` 及路径缺失检查验证目录查找和文件读取。双语页面渲染回归从 0/2 通过变为 2/2 通过。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

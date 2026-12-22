@@ -3980,6 +3980,27 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(project, /new team of three.*without your previous partner|重新组成三人组.*不得包含原搭档/)
   })
 
+  test(`CS110 Winter 2020 Assignment 2 distinguishes Myth files from a local check (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>[\s\S]*?(?=<h2)/)?.[0] ?? ''
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const access = html.match(/<p>[^\n]*href="https:\/\/web\.stanford\.edu\/class\/archive\/cs\/cs110\/cs110\.1204\/assign2\/"[^\n]*<\/p>/)?.[0] ?? ''
+    const exercise = html.match(/<p>(?:For off-campus practice|校外自拟练习).*?<\/p>/)?.[0] ?? ''
+    assert.doesNotMatch(overview, /fully accessible|完整可访问/i)
+    assert.match(overview, /assignment handouts.*public|作业讲义公开/i)
+    for (const [section, copy] of [['Week 1', week], ['Assignment 2', exercise]]) {
+      assert.match(copy, /(?:off-campus.*synthetic|校外.*自拟)/i, section)
+      assert.match(copy, /<code>\/demo\/note<\/code>.*hello/, section)
+      assert.match(copy, /<code>diff<\/code>.*<code>cmp<\/code>.*(?:missing path|不存在的路径)/, section)
+    }
+    assert.match(access, /is public.*requires access to Stanford's Myth cluster|公开.*需要访问斯坦福的 Myth 集群/)
+    for (const resource of ['/usr/class/cs110/repos/assign2/$USER', '/usr/class/cs110/samples/assign2/testdisks', '.gold']) {
+      assert.ok(access.includes(`<code>${resource}</code>`), resource)
+    }
+  })
+
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
