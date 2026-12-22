@@ -354,7 +354,8 @@ test('invalid path segments cannot resolve files outside the requested course di
 test('CS189 Berkeley renders one matching heading and the full study guide plan', async () => {
   const params = { locale: 'en', path: ['machine-learning', 'CS189'] }
   const metadata = await generateMetadata({ params: Promise.resolve(params) })
-  assert.match(String(metadata.title), /CS189 Berkeley/)
+  assert.ok(metadata.title && typeof metadata.title === 'object' && 'absolute' in metadata.title)
+  assert.match(metadata.title.absolute, /CS189 Berkeley/)
   assert.equal(metadata.alternates?.canonical, 'https://www.cs61bbeyond.com/course/machine-learning/CS189')
 
   const noop = () => {}
