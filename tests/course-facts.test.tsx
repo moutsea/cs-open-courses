@@ -247,12 +247,12 @@ test('CS571 weekly workload is preserved as text and omitted from total-duration
   for (const locale of ['zh', 'en'] as const) {
     const course = await readCourse(locale, 'web-development/CS571')
     const facts = extractCourseFacts(course.content, locale)
-    assert.match(facts.hours || '', locale === 'zh' ? /每周.*12 周/ : /hrs\/week.*12 weeks/)
+    assert.match(facts.hours || '', locale === 'zh' ? /3 学分.*75 分钟.*6 小时/ : /3 credits.*75-minute.*hrs\/week/)
     assert.equal('timeRequired' in courseSchema(course, locale, facts), false)
     const collection = courseListSchema([course], locale, 'Courses', new Map([[course.path, facts]]))
     assert.equal('timeRequired' in collection.itemListElement[0].item, false)
     const withoutSummary = { ...course, summary: '', summaryEn: '' }
-    assert.doesNotMatch(getCourseSeo(withoutSummary, locale, facts).description, /~2 hours|约 2 学时/)
+    assert.doesNotMatch(getCourseSeo(withoutSummary, locale, facts).description, /~3 hours|约 3 学时/)
   }
 })
 
