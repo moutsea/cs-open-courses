@@ -967,3 +967,36 @@ test('bilingual course pages present version, access, and project advice around 
     })
   }
 })
+
+test('Chinese course pages reorganize project advice around different reader questions', async t => {
+  const cases = [
+    [['deep-generative-models', 'CMU10423'], [/三人组队后，先把真实生成建模问题/, /最终报告保留数据、评估流程与可复现代码/]],
+    [['deep-generative-models', 'CMU15-779'], [/先用一页提案把与机器学习或大语言模型执行相关的系统问题说清/]],
+    [['deep-generative-models', 'CS294-158'], [/先在一页提案里写清目标/]],
+    [['deep-generative-models', 'MIT6.S184'], [/实验 1 练 ODE 与 SDE/]],
+    [['deep-generative-models', 'MIT6.S978'], [/先读近期生成模型论文，把题目收窄/, /研讨课展示要在限定时间内交代问题、方法和结果.*博客则面向一般技术读者/]],
+    [['deep-generative-models', 'large-language-models', 'CMU11-711'], [/最终项目按新颖性、技术深度、证据和分析评分/, /复现阶段的指标要追平或超过引用论文/]],
+    [['deep-generative-models', 'large-language-models', 'CMU11-868'], [/先凑齐 2–3 人小组.*9 月 30 日前的提案/]],
+    [['deep-generative-models', 'large-language-models', 'CS224G'], [/先组队并定下一个聚焦的 LLM 应用/]],
+    [['deep-generative-models', 'large-language-models', 'CS324'], [/以 1–2 人小组完成：先在 ANLI 上设计提示评测 GPT-3/, /随结果一并记下/]],
+    [['deep-generative-models', 'large-language-models', 'HuggingFace-LLM-Course'], [/用 Trainer 或 SFTTrainer 试 LoRA/]],
+    [['large-language-models', 'Berkeley-LLM-Agents'], [/2 学分项目只需书面综述或分析/]],
+    [['large-language-models', 'CMU11-664'], [/作业部分先从解码与元解码实现做起/]],
+    [['large-language-models', 'CMU11-777'], [/种子方向包括视觉问答与校准.*也可自选题目/]],
+    [['large-language-models', 'ETH-LLM'], [/三次作业分别交付：理论作业要有完整推导和排版证明/]],
+    [['large-language-models', 'PKU-LLM-Alignment'], [/作业 1 的产出包括 BPE 实现与测试/]],
+    [['large-language-models', 'Tsinghua-LLM-From-Scratch'], [/期末项目用基线和对照实验界定结论.*作业检查按交付物看/]],
+  ] as const
+  for (const [path, checks] of cases) {
+    await t.test(path.join('/'), async () => {
+      const article = elements(await renderCoursePage('zh', [...path]), 'article')[0]
+      const body = elements(article, 'div')[0]
+      const start = body.children.findIndex(node => node.type === 'element' && node.tagName === 'h3' && textContent(node) === '作业与项目')
+      assert.ok(start >= 0, 'expected the assignments and projects heading')
+      const end = body.children.findIndex((node, index) => index > start && node.type === 'element' && /^h[23]$/.test(node.tagName))
+      assert.ok(end > start)
+      const visible = body.children.slice(start + 1, end).map(textContent).join(' ').replace(/\s+/g, ' ').trim()
+      for (const check of checks) assert.match(visible, check)
+    })
+  }
+})
