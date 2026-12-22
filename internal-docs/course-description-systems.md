@@ -208,6 +208,21 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务复验完整 C06。32 个双语详情页与 8 个分类页返回 200。核对详情页唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD，以及本轮六个 HTTP 响应的 `article`。课程 API 核对 32 条双语记录，以各语言课程名搜索共命中 32/32。首次抽查脚本仍用早期版本比对 HITOS 的实验数量，改用包含此前修正的 `99b7ba3` 重新核对后通过。 `/api/docs` 返回 404，公开目录和构建输出未出现本说明文件名。
 - 本轮核验覆盖公开讲义、站点回归和本地生产输出。未执行课程实验或判题器。
 
+## 第六轮返工（2026-12-22）
+
+本轮从评审版本 `909d0cc3b7edc54ebddadccac220358fb075b93c` 开始，完整 C06 复审基线为 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。三项问题均源于课程 Markdown 的练习说明。详情页通过 `loadCourse` 读取正文，经 `markdownToHTML` 渲染进 `article`。
+
+| 评审项与提交 | 双语修正与证据 |
+| --- | --- |
+| Berkeley CS162 Project 3（`4760844`） | 按[可扩展文件讲义](https://cs162.org/static/proj/proj-filesys/docs/tasks/extensible-files/)修正第 7 周练习。原连续区间相邻的块被占用时，磁盘别处的空闲块无法用于增长。新说明要求消除外部碎片并支持跨不连续块增长，允许索引分配及其他满足要求的方案。 |
+| Stanford CS110 Lab 2（`43a9e7e`） | 按 [Winter 2020 讲义](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/lab2/)说明白板实现 `exargs`、重定向分析和简答题。子命令正常退出且状态为 `0` 时返回 `0`，其余返回 `1`。本地输入 `item` 给 GNU `xargs false`，复现返回 `123`。 |
+| Berkeley EE120 第 2 周（`7f085fd`） | 用单位冲激输出核对解析冲激响应。其他输入对照手算或同模式的 `scipy.signal.convolve`。独立复算全卷积，输入 `[1]` 与 `[0.5, 0.5]` 得 `[0.5, 0.5]`，输入 `[1, 1, 1, 1]` 与同一滤波器得 `[0.5, 1, 1, 1, 0.5]`。 |
+
+- 三项各新增两条渲染回归，覆盖中文和英文。旧正文下六条均失败，修正后六条均通过。串行验证通过 `npm run test:seo`（448/448）、`npm run test:ui`（32/32）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。生产构建生成 445/445 个静态页面，仍有基线的 Next.js middleware 弃用提示。
+- `npm run data:generate` 生成 148 条搜索记录和 296 条课程版本记录。相对评审版本，仅六份修订正文的 SHA-256 和提交日期更新，逐条核对一致。搜索索引与路由表逐字节不变，构建重新生成后，三个派生文件的校验值均未变化。
+- 本地生产服务复验完整 C06。32 个双语详情页和 8 个分类页均返回 200。详情页核对唯一 H1、SEO 元数据、canonical、语言互链和 JSON-LD，实际 HTTP 正文覆盖本轮六处双语修订和第五轮已修内容。目录 API 核对 32 条双语记录，搜索命中 32/32。`/api/docs` 返回 404，公开目录及构建产物未出现本核验文件。
+- 本轮核验覆盖讲义、渲染和站点输出。未执行课程实验或判题器。基线渲染器的微信提示仍归 R 卡。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
