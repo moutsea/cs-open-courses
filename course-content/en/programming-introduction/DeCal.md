@@ -29,8 +29,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 2: Core shell and shell scripting
 
 - **Topic:** Bash scripting, pipelines, redirection, text processing, Vim basics, and tmux.
-- **Practice:** Complete Lab 2, including the Vim and tmux sections and the scripting assignment from the provided skeleton.
-- **Checkable output:** A runnable shell script that reads its inputs, produces the expected output, and handles an error case; a short note explaining the Vim modes and one tmux workflow.
+- **Practice:** Complete the Vim questions and use the provided skeleton for the [Lab 2 phonebook assignment](https://decal.ocf.berkeley.edu/labs/2/#scripting-lab-assignment). The introduction to tmux is optional.
+- **Checkable output:** Save a runnable `phonebook` script and your answers on Vim modes. Use `new` to add two numbers under the same name and an entry under a different name. Check that `list` shows all entries, `lookup` returns both numbers for the first name, and `remove` deletes all entries for that name while leaving the other entry. Run `clear` followed by `list` and verify that it prints `phonebook is empty`.
 
 ### Week 3: Packages and packaging
 

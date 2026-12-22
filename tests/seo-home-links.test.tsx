@@ -526,6 +526,21 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('DeCal Lab 2 renders the phonebook acceptance checks (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 2|第 2 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+
+    for (const command of ['new', 'list', 'lookup', 'remove', 'clear']) {
+      assert.match(output, new RegExp(`\\b${command}\\b`))
+    }
+    assert.match(output, locale === 'zh' ? /同一姓名.*两个号码.*lookup.*两个号码/ : /two numbers.*same name.*lookup.*both numbers/)
+    assert.match(output, /clear.*list.*phonebook is empty/)
+    assert.match(week.textContent ?? '', locale === 'zh' ? /tmux 为选做/ : /tmux is optional/)
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/2/#scripting-lab-assignment"]'))
+  })
+
   test('DeCal Week 3 renders the packaging, troubleshooting, and inspection deliverables (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
     const document = renderPage(locale, await CoursePage({ params }))

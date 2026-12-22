@@ -29,8 +29,8 @@
 ### 第 2 周：核心 Shell 与脚本
 
 - **主题：** Bash 脚本、管道、重定向、文本处理，以及 Vim 与 tmux 基础。
-- **练习：** 完成 Lab 2，包括 Vim、tmux 部分及使用给定骨架完成脚本作业。
-- **可检查产出：** 一个可运行的 Shell 脚本，能读取输入、产生预期输出并处理一个错误情形；附一页 Vim 模式与一种 tmux 工作流说明。
+- **练习：** 完成 Vim 问题，并使用给定骨架完成 [Lab 2 电话簿作业](https://decal.ocf.berkeley.edu/labs/2/#scripting-lab-assignment)。tmux 为选做。
+- **可检查产出：** 保存可运行的 `phonebook` 脚本和 Vim 模式问答。用 `new` 为同一姓名添加两个号码，再添加一条不同姓名的记录。检查 `list` 显示全部记录，`lookup` 能查到第一个姓名的两个号码，`remove` 能删除该姓名的全部记录并保留另一条记录。运行 `clear` 后再执行 `list`，确认输出 `phonebook is empty`。
 
 ### 第 3 周：软件包与打包
 
