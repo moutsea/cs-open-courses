@@ -148,6 +148,18 @@ PR #13 的复审基线为 `b191994d4dc9`，输入版本为 `497c6d7ebb16`。本�
 - 正文提交后执行 `npm run data:generate`，生成 148 条搜索条目与 296 条修订记录。相对返工输入，只有 21 条修订记录发生变化，逐条对应 21 个改过的 Markdown 文件。已比对各条正文 SHA-256、Git 提交时间与构建版站点地图的 `lastmod`。搜索索引与目录路由无差异，构建内再次生成的三个文件均与构建前一致。
 - 串行验证通过 835 项，含 `test:seo` 509 项、`test:ui` 30 项、`test:gaps` 124 项、`test:analytics` 119 项、`test:admin` 53 项。类型检查、lint、生产构建与 `git diff --check` 通过。40 个目标静态页面逐页核对唯一 H1、核对日期、canonical、双语链接及描述。构建仍有既有的 Next.js `middleware` 弃用警告。
 
+## 2026-12-22 自学周计划与回滚复审返工
+
+返工输入为 `74e13270f067e7ef8eca499cf08c267a0ae2fe51`。完整复审范围仍从 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 起算，覆盖 46 个文件与 20 对双语页。
+
+- `56ca42d` 通查包含自拟周计划的 19 对课程页，重写 132 周的中文练习和交付说明，保留英文、课程事实、周目标及检查要求。FSDL 第 2 周从统一一批测试切入，第 3 周先建立应用基线。CS336 先讲小批次正确性检查和 PyTorch 对照。CMU 11-667 从语料查重和 LoRA 任务适配切入。已独立编排的结课周保留原样。路线图没有周计划。
+- 课程页从 Markdown 读取周计划，再由 Markdown 转换与渲染组件展示。FSDL、CS336、CMU 11-667 第 2、3 周的新增渲染回归在旧正文上有 6 个中文子测试失败，6 个英文子测试通过。修订后 12 个子测试及其父测试全部通过。生产 HTML 中复核了这 12 个双语周段落的练习与产出。
+- 逐页核对 40 个目标静态页面的唯一 H1、核对日期、canonical、双语备用链接和描述。19 条变更的修订记录与 Markdown 的 SHA-256、Git 提交日期及站点地图的 `lastmod` 一致。构建重新生成数据后无额外差异，搜索索引与目录路由在本轮保持原样。
+- 串行验证通过 848 项，包括 `test:seo` 522 项、`test:ui` 30 项、`test:gaps` 124 项、`test:analytics` 119 项和 `test:admin` 53 项。类型检查、lint、`git diff --check` 与生产构建均通过，生成 445 个静态页面。构建仍报告既有的 Next.js `middleware` 弃用警告。
+- 在隔离副本恢复基线正文和指南，保留原测试差异时，Berkeley MOOC 的中英文子测试均报访问段落缺少 MOOC 链接。反向应用本卡在两份测试文件中的完整差异后，两处模拟的独立改动均保留。重新生成的数据恢复了 40 条正文哈希，保留非目标修订记录，搜索索引和目录路由与基线一致。回滚后的 SEO 测试 388 项全部通过。
+
 ## 回滚
 
-回滚本卡时撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目、`tests/seo.test.ts` 中两项新增回归及本文；基于回滚后的正文重新执行 `npm run data:generate`，核对 `course-revisions.json` 与 `course-search-index.json` 恢复本卡前状态，保留其他卡片与 `catalog-routes.json`。
+1. 从复审基线 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 到本卡合入版本提取 C11 的差异。撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目和本文。保留其他卡片及后续独立修改。
+2. 撤销本卡在 `tests/seo.test.ts` 和 `tests/course-rendering.test.tsx` 的**完整差异**，包括新增测试、辅助函数以及对既有断言和调用处的调整。在当前分支反向应用本卡的差异，遇到冲突按改动归属逐段处理。保留两份测试文件中其他卡片的改动。
+3. 提交回滚后的正文，执行 `npm run data:generate`。核对 `course-revisions.json` 的正文哈希与恢复后的 Markdown 一致，修订时间以 Git 历史为准。核对 `course-search-index.json` 的目标条目恢复原内容，确认 `catalog-routes.json` 和其他卡片的数据仍正确。执行 `npm run test:seo`，确认恢复的正文与保留的回归断言一致。
