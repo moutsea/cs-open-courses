@@ -545,18 +545,18 @@ export const courseGuides: Record<string, CourseGuide> = {
     en: {
       title: 'ETH Digital Design & Computer Architecture Guide',
       description: 'ETH Zurich\'s DDCA builds a MIPS processor through nine Spring 2026 Basys 3 and Vivado labs, covering Verilog, assembly, and the memory hierarchy.',
-      prerequisites: 'CS50 or an equivalent course, ideally with basic C, is the stated preparation; the labs also assume you are willing to learn Verilog from scratch.',
+      prerequisites: 'ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course and basic C.',
       steps: ['Complete the circuit/FPGA and Verilog labs in order, keeping simulation and Basys 3 synthesis in the loop from the first circuit.', 'Build the ALU and its tests, then write MIPS assembly and verify register/memory traces.', 'Integrate the full CPU in Labs 8.1-8.2 and measure MIPS performance in Lab 9; use one semester\'s manuals and reports.'],
       pitfalls: 'Skipping Verilog/timing basics to reach the CPU faster backfires; hardware failures are usually timing, reset, or constraint problems rather than decode logic.',
-      version: 'Spring 2026 is current with nine labs (Lab 8 in two sessions) using Basys 3 and Vivado; Spring 2023 and Spring 2020 archives remain online.'
+      version: 'The Spring 2026 public edition has nine labs (Lab 8 in two sessions) using Basys 3 and Vivado; Spring 2023 and Spring 2020 archives remain online.'
     },
     zh: {
       title: 'ETH 数字设计与体系结构：DDCA 教材与实验',
       description: 'ETH 苏黎世联邦理工 DDCA 用九个 Spring 2026 的 Basys 3 与 Vivado 实验搭出 MIPS 处理器，覆盖 Verilog、汇编与存储层次。',
-      prerequisites: '先修要求是 CS50 或同阶课程，最好有 C 语言基础；实验还需要你愿意从零学 Verilog。',
+      prerequisites: 'ETH 无正式先修要求。上游资料建议先学 CS50 或同等课程，并具备 C 语言基础。',
       steps: ['按顺序完成电路/FPGA 与 Verilog 实验，从第一个电路起就用仿真和 Basys 3 综合验证。', '实现 ALU 及其测试，再编写 MIPS 汇编并核对寄存器/内存轨迹。', '在 Lab 8.1–8.2 集成完整 CPU，并在 Lab 9 测量 MIPS 性能；手册与报告模板需来自同一学期。'],
       pitfalls: '跳过 Verilog/时序基础直奔 CPU 会适得其反；硬件跑不通往往是时序、复位或约束问题，而非译码逻辑。',
-      version: 'Spring 2026 为当前版本，九个实验（Lab 8 分两次）使用 Basys 3 与 Vivado；Spring 2023 与 Spring 2020 归档仍在线。'
+      version: 'Spring 2026 公开版本的九个实验（Lab 8 分两次）使用 Basys 3 与 Vivado；Spring 2023 与 Spring 2020 归档仍在线。'
     }
   },
   'computer-networks/topdown': {

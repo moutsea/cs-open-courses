@@ -3,7 +3,7 @@
 ## Descriptions
 
 - Offered by: ETH Zurich
-- Prerequisites: CS50 or same level course; Better have a basic knowledge of C
+- Prerequisites: ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course and basic C.
 - Programming Languages: C, Verilog, MIPS, LC3
 - Difficulty: 🌟🌟🌟
 - Class Hour: 100 hours
@@ -12,7 +12,7 @@ ETH Zurich's DDCA course builds a MIPS processor from transistors and Verilog th
 
 ### Overview
 
-Checked on 2026-12-21. The Spring 2026 offering (227-0003-10V) is taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and Vivado. Spring 2023 and Spring 2020 archives remain available.
+Checked on 2026-12-21. The Spring 2026 public edition (227-0003-10V) was taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and Vivado. Spring 2023 and Spring 2020 archives remain available.
 
 ## Study Plan
 
@@ -82,7 +82,7 @@ The nine labs (Lab 8 spans two sessions) are completed in pairs, require an in-p
 
 ## Course Resources
 
-- Course Website: [Spring 2026 current offering](https://safari.ethz.ch/digitaltechnik/spring2026/), [Spring 2023 archive](https://safari.ethz.ch/digitaltechnik/spring2023/), [Spring 2020 archive](https://safari.ethz.ch/digitaltechnik/spring2020/)
+- Course Website: [Spring 2026 public edition](https://safari.ethz.ch/digitaltechnik/spring2026/), [Spring 2023 archive](https://safari.ethz.ch/digitaltechnik/spring2023/), [Spring 2020 archive](https://safari.ethz.ch/digitaltechnik/spring2020/)
 - Recordings: <https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2>
 - Textbook1: Patt and Patel, Introduction to Computing Systems
 - Textbook2: Harris and Harris, Digital Design and Computer Architecture (MIPS Edition)

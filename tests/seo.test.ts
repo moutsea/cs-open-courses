@@ -18,6 +18,7 @@ import { absoluteUrl, localizedPath } from '../src/lib/seo'
 import { buildCourseCatalog, buildSearchIndex } from '../src/lib/searchIndex'
 import { generateMetadata } from '../src/app/[locale]/course/[...path]/page'
 import { courseGuides } from '../src/data/course-guides'
+import { categoryFaqs } from '../src/data/category-guides'
 import searchIndex from '../src/data/generated/course-search-index.json'
 import catalogRoutes from '../src/data/generated/catalog-routes.json'
 import revisions from '../src/data/generated/course-revisions.json'
@@ -3829,6 +3830,27 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(overview, locale === 'en' ? /The latest publicly available edition is Spring 2026/ : /最新公开版本为 2026 年春季/)
     assert.match(overview, /2026-07-02.*2026-07-31/)
     assert.match(courseLink, locale === 'en' ? />Spring 2026 \(latest public edition\)<\/a>/ : />2026 年春季（最新公开版本）<\/a>/)
+  })
+
+  test(`DDCA distinguishes public edition and recommended preparation (${locale})`, async () => {
+    const coursePath = 'computer-architecture/DDCA'
+    const { content, contentLocale, facts } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<p>[^\n]*227-0003-10V[^\n]*<\/p>/)?.[0] ?? ''
+    const link = html.match(/<a href="https:\/\/safari\.ethz\.ch\/digitaltechnik\/spring2026\/"[^>]*>[^<]*<\/a>/)?.[0] ?? ''
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, 'DDCA must have a guide for this locale')
+    const preparation = locale === 'en' ? /no formal prerequisites.*recommend.*CS50.*basic C/i : /无正式先修要求.*建议.*CS50.*C 语言基础/
+    const edition = locale === 'en' ? /Spring 2026 public edition/i : /Spring 2026 公开版本/
+    assert.match(facts.prerequisites ?? '', preparation)
+    assert.match(overview, preparation)
+    for (const copy of [overview, link, guide.version]) {
+      assert.match(copy, edition)
+      assert.doesNotMatch(copy, /current (?:offering|edition|version)|当前学期|当前版本/i)
+    }
+    assert.match(guide.prerequisites, preparation)
+    const faq = categoryFaqs['computer-architecture'][locale].find(({ q }) => q.includes('DDCA'))
+    assert.match(faq?.a ?? '', preparation)
   })
 
   test(`NJU OS M1 renders local CLI persistence and error checks (${locale})`, async () => {

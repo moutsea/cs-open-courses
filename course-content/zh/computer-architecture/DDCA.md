@@ -3,7 +3,7 @@
 ## 课程简介
 
 - 所属大学：ETH Zurich
-- 先修要求：CS50 或同阶课程，最好有 C 语言基础。
+- 先修要求：ETH 无正式先修要求。上游资料建议先学 CS50 或同等课程，并具备 C 语言基础。
 - 编程语言：C，Verilog，MIPS 汇编，LC3 汇编
 - 课程难度：🌟🌟🌟
 - 预计学时：100 小时
@@ -12,7 +12,7 @@
 
 ### 概述
 
-2026-12-21 核对。当前公开版本为 Spring 2026（227-0003-10V），由 Onur Mutlu 与 Mohammad Sadrosadati 讲授；讲义、阅读材料、可选作业、九个实验、额外作业、考试与技术文档都在课程 wiki 公开，实验提交与论坛位于 Moodle。官方首页未列正式先修要求，上游资料建议具备 CS50 级别基础与 C 语言基础。九个实验两人一组在线下完成，覆盖基础电路、Verilog、有限状态机、ALU 设计与测试、汇编、完整系统集成和 MIPS 性能；硬件使用 Basys 3 FPGA 开发板与 Vivado。Spring 2023 与 Spring 2020 归档仍可访问。
+2026-12-21 核对。此处采用 Spring 2026 公开版本（227-0003-10V），由 Onur Mutlu 与 Mohammad Sadrosadati 讲授；讲义、阅读材料、可选作业、九个实验、额外作业、考试与技术文档都在课程 wiki 公开，实验提交与论坛位于 Moodle。官方首页注明无正式先修要求，上游资料建议具备 CS50 级别基础与 C 语言基础。九个实验两人一组在线下完成，覆盖基础电路、Verilog、有限状态机、ALU 设计与测试、汇编、完整系统集成和 MIPS 性能；硬件使用 Basys 3 FPGA 开发板与 Vivado。Spring 2023 与 Spring 2020 归档仍可访问。
 
 ## 每周自学计划
 
@@ -82,7 +82,7 @@
 
 ## 课程资源
 
-- 课程网站：[Spring 2026 当前学期](https://safari.ethz.ch/digitaltechnik/spring2026/)、[Spring 2023 归档](https://safari.ethz.ch/digitaltechnik/spring2023/)、[Spring 2020 归档](https://safari.ethz.ch/digitaltechnik/spring2020/)
+- 课程网站：[Spring 2026 公开版本](https://safari.ethz.ch/digitaltechnik/spring2026/)、[Spring 2023 归档](https://safari.ethz.ch/digitaltechnik/spring2023/)、[Spring 2020 归档](https://safari.ethz.ch/digitaltechnik/spring2020/)
 - 课程视频：[youtube](https://www.youtube.com/playlist?list=PL5Q2soXY2Zi_FRrloMa2fUYWPGiZUBQo2), [B站2020年版本搬运](https://www.bilibili.com/video/BV1MA411s7qq/?vd_source=77d47fcb2bac41ab4ad02f265b3273cf)
 - 课程教材1：Patt and Patel, Introduction to Computing Systems
 - 课程教材2：Harris and Harris, Digital Design and Computer Architecture (MIPS Edition)，中文译本为《数字设计和计算机体系结构(原书第2版)》
