@@ -1680,6 +1680,18 @@ test('GAMES103 Lab 4 scales virtual pressure and applies its discrete Laplacian 
   }
 })
 
+test('GAMES103 Lab 1 recommends temporary state and consistent quaternion integration in both locales', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/GAMES103')
+      const lab = course.content.split('\n').find(line => line.startsWith('- **Lab 1')) || ''
+      assert.match(lab, locale === 'en'
+        ? /Avoid frequent direct writes to `transform`[.] Use temporary state variables and keep quaternion integration consistent/
+        : /避免直接频繁改写 `transform` 而使用临时状态；四元数积分需保持一致/)
+    })
+  }
+})
+
 test('GAMES101 assignments 5–7 use the archive executable name in both locales', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {
