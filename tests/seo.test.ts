@@ -49,6 +49,17 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(practice, /two-state Poisson process|两状态泊松过程/)
   })
 
+  test(`Princeton WordNet uses two multi-source searches per query (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-structures-algorithms/Algo')
+    const outline = course.content.split('\n').find(line => line.startsWith(locale === 'en'
+      ? '- **WordNet (Part II).**' : '- **WordNet（Part II）。**')) ?? ''
+    assert.match(outline, locale === 'en'
+      ? /index each noun to all its synset IDs.*For each query, run one multi-source BFS from each noun's set of synset vertices.*smallest sum of distances/
+      : /索引每个名词的全部同义词集 ID.*查询时从两个名词的词义顶点集合各做一次多源 BFS.*距离和最小/)
+    assert.match(outline, locale === 'en' ? /a noun in multiple synsets/ : /属于多个同义词集的名词/)
+    assert.doesNotMatch(outline, /from each synset|从每个同义词集做 BFS/)
+  })
+
   test(`CS 70 gives the correct polynomial degree for each practice exercise (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/CS70')
     const exercise = course.content.split('\n').find(line => line.includes('2-of-3 Shamir')) ?? ''
