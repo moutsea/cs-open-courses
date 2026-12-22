@@ -25,8 +25,8 @@ Checked on 2026-12-21. The latest publicly available edition is Spring 2026 at j
 ### Week 2: Processes, address spaces, and early MiniLabs
 
 - **Topic:** Processes, fork/exec, virtual address space, and process inspection.
-- **Practice:** Complete M1 labyrinth and M2 pstree, testing locally on the 2026 framework.
-- **Checkable output:** Passing M1/M2 local tests and a process-tree snapshot compared with `pstree` output.
+- **Practice:** In M1 labyrinth, load and validate a map, display the player position, and save successful moves to the map file. Complete M2 pstree and test both locally on the 2026 framework.
+- **Checkable output:** For M1, rerun the display command to see the new position after a successful move and verify that moving into a wall returns status `1`. For M2, compare a process-tree snapshot with `pstree` output.
 
 ### Week 3: C libraries, linking, and loading
 
@@ -70,7 +70,7 @@ Checked on 2026-12-21. The latest publicly available edition is Spring 2026 at j
 
 All nine labs use the same Git workbench; `make` records work in `.shadow` and the course requires preserving Git/shadow history for grading. Self-learners cannot submit to the NJU Online Judge, but local test kits are available. Follow the course AIGC policy: AI may help with non-OS parts, while system-call interfaces and debugging observations must be done and understood independently.
 
-- **M1 labyrinth:** Steps: navigate the supplied program/state environment and implement the required path/search operations. Check: local tests pass on provided maps and edge cases. Pitfalls: not treating the program as a state machine and ignoring input-buffer limits.
+- **M1 labyrinth:** Load and validate the rectangular map, including its size and whether all walkable cells are connected. Use `labyrinth -m map.txt -p 0` to print the map with player 0 marked in it. When the cell to the right is free, run `labyrinth -m map.txt -p 0 --move right`, expect status `0`, and save the updated map to the map file. Rerun the display command to check the new position. Moving into a wall or another player must return status `1` and leave the map unchanged. Check disconnected maps as well. Pitfalls: accepting oversized maps or keeping player positions only in memory between invocations.
 - **M2 pstree:** Steps: inspect process information, build the process tree, and print it in the required format. Check: output matches the reference tree for test processes. Pitfalls: pid/ppid races, zombie handling, and formatting differences.
 - **M3 sperf:** Implement `sperf COMMAND [ARG]...`. Resolve the command through `PATH` unless it is an absolute path, pass the supplied arguments, and profile the launched program's system calls. Each report lists the top five system calls by share of syscall time, with each lowercase name listed once as `name (XX%)`. End each report with 80 NUL bytes and flush stdout. Pipe stdout to a local checker and verify that reports arrive while the target runs, at about 10 reports per second during continuous system calls. Exit when the target exits.
 - **M4 crepl:** Read one line at a time from stdin. Compile each function definition with GCC and load it into the same process. Keep definitions available so later functions and expressions can call earlier functions. Evaluate integer expressions in the REPL process, print each expression result immediately, and flush stdout. For a two-line check, enter `int twice(int x) { return x * 2; }` on the first line and `twice(21)` on the second. With stdout piped, check that the result `42` arrives before sending EOF. Then enter `1 +` and check that crepl reports an error without crashing and can still evaluate `twice(21)`.

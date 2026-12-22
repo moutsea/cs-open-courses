@@ -3831,6 +3831,23 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(courseLink, locale === 'en' ? />Spring 2026 \(latest public edition\)<\/a>/ : />2026 年春季（最新公开版本）<\/a>/)
   })
 
+  test(`NJU OS M1 renders local CLI persistence and error checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M1 labyrinth[：:].*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, project]) {
+      assert.match(section, /load and validate.*map|加载并校验(?:矩形)?地图/i)
+      assert.match(section, /(?:rerun|fresh invocation).*new position|重新运行.*新位置/i)
+      assert.match(section, /(?:wall.*(?:status|return) |撞墙.*返回 )<code>1<\/code>/i)
+    }
+    assert.match(project, /connected|连通/)
+    assert.match(project, /<code>labyrinth -m map\.txt -p 0<\/code>/)
+    assert.match(project, /<code>labyrinth -m map\.txt -p 0 --move right<\/code>/)
+    assert.match(project, /save.*to the map file|保存到地图文件/)
+  })
+
   test(`NJU OS M3 renders the judge's syscall timing output requirements (${locale})`, async () => {
     const coursePath = 'operating-systems/NJUOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
