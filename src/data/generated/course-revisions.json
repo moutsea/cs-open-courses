@@ -136,8 +136,8 @@
     "lastModified": "2026-12-21T19:20:24.000Z"
   },
   "en/computer-networks/topdown_ustc.md": {
-    "hash": "37183a109f627017935fbdfbe8db8cc586b4e229a67e8aac78dad953fd8d0b32",
-    "lastModified": "2026-12-21T18:47:54.000Z"
+    "hash": "f744aff6b8e2b3daa4f6a07a80d78fbe90d79cbcdb76db511619310d6377edae",
+    "lastModified": "2026-12-22T16:06:24.000Z"
   },
   "en/computer-systems-basics/COS217.md": {
     "hash": "0dbe622e81a4e815309e6c70dee9eb0f59e3801a8ee094a497666984b9bfca88",
@@ -176,24 +176,24 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "en/database-systems/15445.md": {
-    "hash": "23938ec4bcc860808c9632b7593f2ffa4c8f0a9bd49020bc05562f410b9bcc12",
-    "lastModified": "2026-12-22T12:00:50.000Z"
+    "hash": "37be1e30221703c3e35666e4ec1373a9fe72f5118bd2b21ab31473426118ab72",
+    "lastModified": "2026-12-22T15:02:06.000Z"
   },
   "en/database-systems/15799.md": {
-    "hash": "279701fef80ddff3448bcc447ef912379bfa53cc11737b55e13e5c98dd97b95d",
-    "lastModified": "2026-12-21T18:46:12.000Z"
+    "hash": "78301781b3842bfc5e2f6e639534b4849e94ad9d66947a0c73ba2e4be622b6a1",
+    "lastModified": "2026-12-22T16:05:59.000Z"
   },
   "en/database-systems/CS122.md": {
     "hash": "9cbacbc003a13950f1c40f06ce43e718502cc46568d5987f8861ec90d2c77746",
     "lastModified": "2026-12-21T12:41:55.000Z"
   },
   "en/database-systems/CS186.md": {
-    "hash": "8dfb7d0a684ba10a772b42c2431c9855ee4c49c6ca43c7e6d01fac5eaaf3745d",
-    "lastModified": "2026-12-21T12:08:39.000Z"
+    "hash": "9035c9b478590ba9b95022b6eac25111a58bd1419d64e362c67ca5b6bbbd7c95",
+    "lastModified": "2026-12-22T16:05:59.000Z"
   },
   "en/database-systems/CS346.md": {
-    "hash": "3444dd19626c1881f3fe6a18773bd6102b17a464def476fa73fa42a0c6e4bbac",
-    "lastModified": "2026-12-21T14:11:33.000Z"
+    "hash": "675ec5cb5894fe8bc7d4a4ed70821711e0ac1e4adc8ba74b37e8e9eea47ee1a9",
+    "lastModified": "2026-12-22T16:05:59.000Z"
   },
   "en/deep-generative-models/CMU10423.md": {
     "hash": "ed0c3ee670ee7777a4a58bd765ad7dfcef35e39452eb5f6cd7d0aaa9a5282567",
@@ -728,8 +728,8 @@
     "lastModified": "2026-12-21T19:20:24.000Z"
   },
   "zh/computer-networks/topdown_ustc.md": {
-    "hash": "8cf767407bc7c7b0ca0990256d9e15589999e678f926c977d9b3b0d7da134945",
-    "lastModified": "2026-12-21T18:47:54.000Z"
+    "hash": "7d378c2e47f703f6011cc5bffbede0d50e8000605ea5b6e4573e148ae85aad8c",
+    "lastModified": "2026-12-22T16:06:24.000Z"
   },
   "zh/computer-systems-basics/COS217.md": {
     "hash": "b3d1e8cc6f45a7c0537a4ff081a703fc563c136ecaac3879cd11f098cb115995",
@@ -768,24 +768,24 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "zh/database-systems/15445.md": {
-    "hash": "e3097218386da5851e7281c8bb97537496dbbcd32cca3fc013f745653189b422",
-    "lastModified": "2026-12-22T12:00:50.000Z"
+    "hash": "63bd6b3b000c9ac3f201e29ef80454c7dc3f1d6cadb14eeae0f1087e6463ad93",
+    "lastModified": "2026-12-22T15:02:06.000Z"
   },
   "zh/database-systems/15799.md": {
-    "hash": "b5f39abf4db7481d260de90c14557de28a68207f86bb7173f8ef19e0b5fce6bd",
-    "lastModified": "2026-12-21T18:46:12.000Z"
+    "hash": "0a6eeb734af21edb04c9512a9806d991d4a3e575cee9bbe38af95219062b5e8c",
+    "lastModified": "2026-12-22T16:05:59.000Z"
   },
   "zh/database-systems/CS122.md": {
     "hash": "c332a2540addda5c6b960b4bdb1d7241c8353594e14b300768553f987410f604",
     "lastModified": "2026-12-21T12:41:55.000Z"
   },
   "zh/database-systems/CS186.md": {
-    "hash": "45753742d5a4df1e7231e85f6adcfea67b2e15fbf7e61d38fdcc33ceb02bb484",
-    "lastModified": "2026-12-21T12:08:39.000Z"
+    "hash": "12cffb43dd710d8fff13c57232d6187dd1fa2ffd5f1f3f14ab964e249d06240a",
+    "lastModified": "2026-12-22T16:05:59.000Z"
   },
   "zh/database-systems/CS346.md": {
-    "hash": "9c112872e68b43e0cc11ef2497ab4a28ecada7715ed83a3d3e146947dff57604",
-    "lastModified": "2026-12-21T14:11:33.000Z"
+    "hash": "6d9b82ccb66d4c88161ed85387e64ec59f4c8d52778add02ad0a2e9f7fe12daf",
+    "lastModified": "2026-12-22T16:05:59.000Z"
   },
   "zh/deep-generative-models/CMU10423.md": {
     "hash": "553e0283e0b1c6bb0deff796a2320966d5059032310180f66009cc61e689d177",
