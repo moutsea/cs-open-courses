@@ -1275,7 +1275,7 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
       }, `${label}: language alternates`)
 
       const content = course.content
-      assert.ok(content.includes(coursePath === 'database-systems/15445' ? '2026-12-22' : '2026-12-21'), `${label}: visible check date`)
+      assert.ok(content.includes(['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'), `${label}: visible check date`)
       assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID|公众号/i, `${label}: contact or promotion residue`)
       assertClean(content, `${label}: body`)
       assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
@@ -1323,7 +1323,7 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
 
   for (const coursePath of networkGuidePaths) {
     const guide = courseGuides[coursePath]
-    assert.equal(guide.updatedAt, coursePath === 'database-systems/15445' ? '2026-12-22' : '2026-12-21', `${coursePath}: guide check date`)
+    assert.equal(guide.updatedAt, ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21', `${coursePath}: guide check date`)
     for (const locale of ['en', 'zh'] as const) {
       const text = guide[locale]
       assert.ok(text, `${coursePath}/${locale}: guide text`)
@@ -1450,7 +1450,7 @@ test('CS186 guide separates local self-study checks from the ended Fall 2026 sch
   for (const locale of ['en', 'zh'] as const) {
     const guide = courseGuides['database-systems/CS186'][locale]
     assert.ok(guide, `${locale} guide exists`)
-    assert.match(guide.steps[0], locale === 'en' ? /run Project 0 setup checks locally/ : /本地通过 Project 0 环境检查/)
+    assert.match(guide.steps[0], locale === 'en' ? /run Project 0 setup checks locally/i : /本地通过 Project 0 环境检查/)
     assert.match(guide.steps[0], locale === 'en' ? /local test report/ : /本地测试记录/)
     assert.match(guide.steps[0], locale === 'en' ? /enrolled-student Gradescope activity/ : /在校生的 Gradescope 课程活动/)
     assert.match(guide.version, locale === 'en' ? /Fall 2026, which has ended/ : /已结束的 Fall 2026/)
@@ -1593,13 +1593,13 @@ checkReviewedCourseSections('computer-networks/CS144', [
 ])
 
 checkReviewedCourseSections('database-systems/CS186', [
-  ['Week 1', [/compare.*queries.*SQLite/i, /local.*test report/i], [/SQL 查询.*SQLite/, /本地.*测试记录/], [/submit.*Vitamin|Vitamin.*submitted/i]],
+  ['Week 1', [/SQL queries.*compare their results with SQLite/i, /local.*test report/i], [/SQL 查询.*SQLite/, /本地.*测试记录/], [/submit.*Vitamin|Vitamin.*submitted/i]],
   ['Week 2', [/Project 2.*public tests/i, /query.*comparison.*report/i], [/Project 2.*公开测试/, /查询.*对比.*记录/], [/Project 1.*2026-09-10.*submit|Project 1.*2026-09-10.*提交/]],
-  ['Project 1: SQL', [/local.*query.*comparison/i, /test report/i], [/本地.*查询.*对比/, /测试记录/], [/submit to Gradescope by 2026-09-10|2026-09-10 前提交到 Gradescope/]],
+  ['Project 1', [/public tests locally.*compare query results/i], [/本地运行公开测试.*查询结果与预期输出对比/], [/submit to Gradescope by 2026-09-10|2026-09-10 前提交到 Gradescope/]],
   ['Project 2', [/split nodes on insertion/i, /remove only the key and its record ID/i, /without rebalancing/i, /Empty leaves may remain/],
     [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]],
   ['(?:Overview|概述)', [/Fall 2026 enrolled-student project schedule.*2026-09-10.*These dates have passed/i, /independent learners/i],
-    [/Fall 2026.*校内选课学生.*2026-09-10.*这些日期都已过去/, /自学者/]]
+    [/Fall 2026.*在校生.*2026-09-10.*这些日期都已过去/, /自学者/]]
 ])
 
 checkReviewedCourseSections('database-systems/15799', [
