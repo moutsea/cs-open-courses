@@ -1835,14 +1835,15 @@ test('preview copies are closed off: no public workers.dev host and noindex ever
 checkReviewedCourseSections('parallel-distributed-systems/CS149', [
   ['Week 1', [/compatible local.*ISPC/i, /CPU model.*correctness.*scalar.*SIMD.*threaded/i],
     [/兼容本机.*ISPC/, /CPU 型号.*正确性.*标量.*SIMD.*多线程/]],
-  ['Week 2', [/local Assignment 1 report/i, /bulk-launch.*runtasks/i],
-    [/Assignment 1 本地报告/, /批量启动.*runtasks/], [/report submitted|提交 Assignment 1 报告/]],
+  ['Week 2', [/Program 5.*SAXPY.*Program 6.*K-Means.*authorized access.*data\.dat/i, /without the dataset.*report.*Programs 1–5.*Program 6.*skipped/i, /bulk-launch.*runtasks/i],
+    [/Program 5.*SAXPY.*data\.dat.*Program 6.*K-Means/, /无数据.*Program 1–5.*报告.*Program 6.*跳过/, /批量启动.*runtasks/],
+    [/report submitted|提交 Assignment 1 报告|Finish Assignment 1|完成 Assignment 1 并/i]],
   ['Week 3', [/course grading.*c7g\.4xlarge/i, /locally.*run_test_harness\.py/i],
     [/校内评分.*c7g\.4xlarge/, /本机.*run_test_harness\.py/]],
   ['Week 4', [/compatible NVIDIA GPU.*CUDA/i, /Without a compatible GPU.*CPU.*expected/i],
     [/兼容的 NVIDIA GPU.*CUDA/, /没有兼容 GPU.*CPU.*预期/]],
-  ['Assignment 1', [/official grading.*myth/i, /self-study.*CPU model.*correctness/i],
-    [/校内评分.*myth/, /自学.*CPU 型号.*正确性/]],
+  ['Assignment 1', [/Program 5.*SAXPY.*with and without.*tasks/i, /Program 6.*does not include.*data\.dat.*AFS.*myth.*SUNet ID/i, /\.\/data\.dat.*make.*\.\/kmeans/i, /converges.*compare.*clustering.*plot\.py.*starter.*before\/after/i, /official grading.*myth/i, /self-study.*CPU model.*correctness/i, /without.*dataset.*Programs 1–5.*Program 6.*skipped/i],
+    [/Program 5.*SAXPY.*有无.*任务/, /Program 6.*未附.*data\.dat.*AFS.*SUNet ID.*myth/, /\.\/data\.dat.*make.*\.\/kmeans/, /对照.*起始代码.*聚类.*优化前后/, /校内评分.*myth/, /自学.*CPU 型号.*正确性/, /无数据.*Program 1–5.*Program 6.*跳过/]],
   ['Assignment 2', [/course grading.*c7g\.4xlarge/i, /local.*simple_test_sync/i],
     [/校内评分.*c7g\.4xlarge/, /本机.*simple_test_sync/]],
   ['Assignment 3', [/course benchmark.*T4/i, /compatible NVIDIA GPU.*CUDA/i, /CPU reference/i],
@@ -1856,6 +1857,9 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(guide.steps[0], locale === 'en'
       ? /compatible local.*correctness.*scalar.*SIMD.*threaded.*local report.*myth/i
       : /兼容本机.*正确性.*标量.*SIMD.*多线程.*本地报告.*myth/)
+    assert.match(guide.steps[0], locale === 'en'
+      ? /Programs 1–4.*Program 5.*SAXPY.*Program 6.*K-Means.*data\.dat.*AFS.*SUNet ID.*without.*data.*Programs 1–5.*Program 6.*skipped/i
+      : /Program 1–4.*Program 5.*SAXPY.*AFS.*data\.dat.*SUNet ID.*Program 6.*K-Means.*无数据.*Program 1–5.*Program 6.*跳过/)
     assert.match(guide.steps[1], locale === 'en'
       ? /local.*runtasks.*c7g\.4xlarge.*compatible NVIDIA GPU.*CPU reference/i
       : /本机.*runtasks.*c7g\.4xlarge.*兼容的 NVIDIA GPU.*CPU 参考/)
