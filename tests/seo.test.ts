@@ -24,6 +24,15 @@ import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS 70 gives the correct polynomial degree for each practice exercise (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/CS70')
+    const exercise = course.content.split('\n').find(line => line.includes('2-of-3 Shamir')) ?? ''
+    assert.match(exercise, locale === 'en' ? /polynomial of degree at most one/ : /次数至多为 1 的多项式/)
+    assert.match(exercise, locale === 'en' ? /every pair of shares reconstructs the same constant term/ : /任意两份份额恢复出的常数项相同/)
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 3:' : '第 3 周：')) ?? ''
+    assert.match(week, locale === 'en' ? /degree-2 polynomial from three points/ : /用三个点插值二次多项式/)
+  })
+
   test(`MIT calculus Taylor exercise can meet its stated accuracy (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'mathematics-basics/MITmaths')
     const exercise = course.content.match(locale === 'en' ? /^- \*\*Step 3: Series and convergence.*$/m : /^- \*\*步骤三：级数与收敛.*$/m)?.[0] ?? ''
