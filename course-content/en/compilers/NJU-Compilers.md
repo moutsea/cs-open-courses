@@ -45,7 +45,7 @@ The labs build one SysY compiler in stages. Since each stage reuses the previous
 5. **L4 — LLVM IR for main, expressions and variables.** In Part 1, emit IR for `main` and literal arithmetic expressions. Match the sample IR format, including the blank third line and the `mainEntry` label. The values of `ModuleID` and `source_filename` may vary. In Part 2, add local and global variables and `const int` constants. Cover declarations, initialization and uses, plus assignments to variables. Run the generated `.ll` and check its return value on the official `return a + g_var` sample and on assignment cases.
 6. **L5 — Functions and control flow:** translate function definitions and calls, `if`/`if-else`, nested `while`, `break`, `continue` and short-circuit logical expressions. Output: LLVM IR. Check: run compiled programs for each construct, especially nested loops and short-circuit side effects.
 7. **L6 — RISC-V code generation and register allocation.** SysY inputs are limited to the L4 subset. Translate the generated LLVM IR to RV32 assembly. Part 1 covers `main` and expressions. Part 2 adds local and global variables and can use memory before register allocation. Part 3 requires linear scan register allocation. Run the assembly in the modified RARS and check functional results and executed load/store counts against the OJ limits.
-8. **L7 — Optional static checker:** extend analysis checks beyond the required type checker. Output: documented diagnostics and tests. Check: no regressions in L3–L6.
+8. **L7 — Optional static checker:** extend analysis checks beyond the required type checker. Verify that input without semantic errors produces no output. For the manual’s faulty sample, check standard error (`stderr`) for one `Error type 12 at Line 20` and three `Error type 16 at Line 43` diagnostics.
 9. **L8 — Optional arrays:** allow one-dimensional arrays as function parameters. Output: LLVM IR. Check the function call and indexed array access against the official `combine` sample that merges two sorted arrays.
 
 The written problem sets in the public repository can be used for exam preparation; answers are marked as reference material and may contain errors. For self-study, label any extra compiler feature or test suite as self-designed; do not assume it matches the official OJ scoring.
@@ -105,8 +105,8 @@ This ten-week plan follows the 2024 public lecture sequence and lab releases. It
 #### Week 9: LR parsing and instruction selection topics
 
 - **Topic:** LR(0), SLR, LR(1), LALR(1), instruction selection and register allocation theory.
-- **Practice:** Work through the LR and code-generation problem sets; optionally implement L7's static checker.
-- **Checkable output:** Written solutions to the problem sets and, if attempted, L7 tests passing.
+- **Practice:** Work through the LR and code-generation problem sets. If you attempt L7, run the checker on a clean program and the manual’s faulty sample.
+- **Checkable output:** Written solutions to the problem sets. If you attempt L7, record both results. Input without semantic errors produces no output. The manual’s faulty sample produces one `Error type 12 at Line 20` and three `Error type 16 at Line 43` diagnostics on `stderr`.
 
 #### Week 10: Review, optional arrays and submission
 

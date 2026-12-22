@@ -182,3 +182,8 @@
 ## 第二十三轮复审事实核对
 
 - 留存的南大 [2024 实验总览](http://docs.compilers.cpl.icu/2024/lab-all/lab-all.md)第 27、31 行说明报告要求以单项手册为准，评分比例仅适用于含报告的实验。[L0 手册](http://docs.compilers.cpl.icu/2024/lab0-test/l0.md)第 84、140–141 行说明选做提交时需替换 PDF 报告，该实验不计入总分。L1–L8 的手册均写明无需报告。双语概况据此说明提交要求，并从 Git 与 Makefile 误区中移除报告扣分提示。经 `loadCourse` 和 `markdownToHTML` 检查两处渲染内容，双语回归修前 0/2、修后 2/2。
+
+- 留存的南大 [2024 L7 静态检查器手册](http://docs.compilers.cpl.icu/2024/lab7-static-checker/checker.md)第 23–31 行规定无语义错误时静默，诊断使用标准错误。第 266–272 行给出缺陷样例的输出，第 20 行 type 12 一次，第 43 行 type 16 三次。双语实验步骤和第 9 周产出分别写明两类输入的可检查结果。沿课程详情页的 Markdown 渲染链路核对，新增双语用例修前 0/2、修后 2/2。
+
+- 串行验证通过：`npm run test:seo` 735/735、`npm run test:ui` 32/32、`npm run test:gaps` 124/124、`tsc --noEmit`、`npm run lint`、`npm run build` 443/443。逐页核对本卡 20 个生产课程页的 H1、描述、canonical 与周计划，另在南大双语生产页面核对报告要求、L7 步骤与第 9 周产出。
+- `npm run data:generate` 生成 148 条搜索记录与 296 条课程修订记录。296 个正文哈希均匹配，相对评审提交 `8cf225cb` 只有南大双语修订记录变化，搜索索引与目录路由逐字节一致。复审覆盖 `387bd573..HEAD` 的完整 26 个文件与原始 10 对课程需求。

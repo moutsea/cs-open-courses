@@ -1523,6 +1523,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week8, /RARS.*load\/store|load\/store.*RARS/)
   })
 
+  test(`NJU Compilers specifies L7 checker output in the lab and Week 9 (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const lab7 = html.split('\n').find(line => line.startsWith('<li><strong>L7')) || ''
+    const week9 = html.split(/<h4[^>]*>(?:Week 9:|第 9 周：)/)[1]?.split('</ul>')[0] || ''
+    const output = week9.split('\n').find(line => /<strong>(?:Checkable output|可检查产出)/.test(line)) || ''
+
+    for (const section of [lab7, output]) {
+      assert.match(section, locale === 'zh' ? /无语义错误的.*无任何输出/ : /inputs? without semantic errors.*no output/i)
+      assert.match(section, /<code>stderr<\/code>/)
+      assert.match(section, locale === 'zh'
+        ? /<code>Error type 12 at Line 20<\/code> 一次.*<code>Error type 16 at Line 43<\/code> 三次/
+        : /one <code>Error type 12 at Line 20<\/code>.*three <code>Error type 16 at Line 43<\/code>/)
+      assert.doesNotMatch(section, /No semantic errors in the program!/)
+    }
+  })
+
   test(`NJU Compilers L8 checks one-dimensional array parameters in LLVM IR (${locale})`, async () => {
     const coursePath = 'compilers/NJU-Compilers'
     const { course } = await loadCourse(locale, coursePath)
