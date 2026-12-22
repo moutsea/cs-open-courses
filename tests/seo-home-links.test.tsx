@@ -641,7 +641,7 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
-test('Missing Semester overview links to the Chinese guide for subtitle resources', async () => {
+test('Missing Semester overview distinguishes translation and subtitle sources and preserves the resource links', async () => {
   const path = ['programming-introduction', 'MIT-Missing-Semester']
   const english = renderPage('en', await CoursePage({ params: Promise.resolve({ locale: 'en', path }) }))
   const overview = [...english.querySelectorAll('article p')].find(p => p.textContent?.includes('Bilibili subtitle collections'))
@@ -649,8 +649,13 @@ test('Missing Semester overview links to the Chinese guide for subtitle resource
   assert.ok(link, 'missing link from the English overview to the Chinese guide')
   assert.match(link.textContent ?? '', /Chinese version/i)
   assert.match(overview?.textContent ?? '', /Course Resources/)
+  assert.match(overview?.textContent ?? '', /official site.*lists.*community Chinese translation.*not vetted by MIT/i)
+  assert.match(overview?.textContent ?? '', /Bilibili subtitle collections are community resources collected by this site/i)
 
   const chinese = renderPage('zh', await CoursePage({ params: Promise.resolve({ locale: 'zh', path }) }))
+  const chineseOverview = [...chinese.querySelectorAll('article p')].find(p => p.textContent?.includes('B 站字幕合集'))
+  assert.match(chineseOverview?.textContent ?? '', /官网.*列出.*社区中文译站.*未经 MIT 审核/)
+  assert.match(chineseOverview?.textContent ?? '', /B 站字幕合集由本站另行整理/)
   for (const href of [
     'https://missing-semester-cn.github.io/',
     'https://space.bilibili.com/1010983811?spm_id_from=333.337.search-card.all.click',
