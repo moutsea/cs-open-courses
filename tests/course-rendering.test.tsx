@@ -85,22 +85,40 @@ test('title-only courses do not restore the duplicate heading and ordinary Markd
   assert.equal(textContent(elements(renderCourseDocument(bodyOnly), 'article')[0]).trim(), 'Body only')
 })
 
-test('Chinese course resources include the interview-materials promotion immediately after the heading', async () => {
+test('course resource headings use the shared renderer without promotion injection', async t => {
   const markdown = '# Title\n\n## 课程资源\n\n- 课程网站：[Course](https://example.org)'
-  for (const locale of ['zh', 'en']) {
-    const document = parser.parse(await markdownToHTML(markdown, { locale, coursePath: 'essential-tools/Scoop' }, { removeFirstHeading: true }))
-    const children = document.children.filter((node): node is Element => node.type === 'element')
-    const promotions = elements(document, 'strong').filter(element => textContent(element) === 'liangtangjhz')
-
-    if (locale === 'zh') {
-      assert.deepEqual(children.map(element => element.tagName), ['h2', 'div', 'ul'])
-      assert.equal(promotions.length, 1)
-      assert.match(textContent(children[1]), /添加微信liangtangjhz免费领取互联网大厂面试资料/)
-    } else {
+  for (const locale of ['zh', 'en'] as const) {
+    await t.test(`same input ${locale}`, async () => {
+      const html = await markdownToHTML(markdown, { locale, coursePath: 'essential-tools/Scoop' }, { removeFirstHeading: true })
+      assert.doesNotMatch(html, /liangtangjhz|添加微信|加微信|微信号|免费领取|互联网大厂面试资料/i)
+      const document = parser.parse(html)
+      const children = document.children.filter((node): node is Element => node.type === 'element')
       assert.deepEqual(children.map(element => element.tagName), ['h2', 'ul'])
-      assert.equal(promotions.length, 0)
-    }
+      assert.equal(textContent(children[0]), '课程资源')
+      assert.equal(elements(document, 'strong').length, 0)
+      assert.deepEqual(elements(document, 'a').map(link => link.properties.href), ['https://example.org'])
+      assert.match(textContent(children[1]), /课程网站：Course/)
+    })
   }
+
+  await t.test('real Chinese course page', async () => {
+    const noop = () => {}
+    const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop }
+    const element = await CoursePage({ params: Promise.resolve({ locale: 'zh', path: ['system-security', 'CS161'] }) })
+    const html = renderToStaticMarkup(
+      <AppRouterContext.Provider value={router}>
+        <NextIntlClientProvider locale="zh" messages={{}}>{element}</NextIntlClientProvider>
+      </AppRouterContext.Provider>
+    )
+    assert.doesNotMatch(html, /liangtangjhz|添加微信|加微信|微信号|免费领取|互联网大厂面试资料/i)
+    const article = elements(parser.parse(html), 'article')[0]
+    assert.ok(elements(article, 'h2').some(heading => textContent(heading) === '课程资源'), 'resource heading')
+    const links = elements(article, 'a').map(link => link.properties.href)
+    for (const href of ['https://fa26.cs161.org/', 'https://www.youtube.com/playlist?list=PLJTQO2r98KU8', 'https://textbook.cs161.org/']) {
+      assert.ok(links.includes(href), `missing resource link ${href}`)
+    }
+    assert.equal(elements(article, 'strong').filter(node => textContent(node) === 'liangtangjhz').length, 0)
+  })
 })
 
 test('Berkeley LLM Agents states the shared requirements and what replaces the lecture article', async t => {
