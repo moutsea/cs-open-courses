@@ -137,6 +137,18 @@
 
 `npm run test:gaps` 为 120/124，仍仅第 11、13、39、41 项失败。上轮在纯 `main`（`ef99e27`）已复现相同结果。两种 MIT 6.031 文件名查询的四项过时断言由 PR #20 修复，按已确认的豁免提交整卡复审，本卡未重复修改。
 
+### 2026-12-22 CMU A2 与 Stanford CS148 复审返工
+
+- **CMU A2 测试范围**（`e687c70`）。核对 [Scotty3D `7a3dda4` 的 A2 规格](https://github.com/CMU-Graphics/Scotty3D/blob/7a3dda4/assignments/A2.md)、`src/test.cpp`、`src/geometry/halfedge-global.cpp` 和 `tests/a2/test.a2.go3.cpp`。A2 至少完成一项可选全局操作。测试运行器按名称查找匹配项，`--run-tests a2.` 也会运行未选项。仅做 Loop 时，简化桩返回 `false`，其测试报 `Simplification rejected!`。双语作业说明、自学完成条件与第 5 周均核对必做和实际选做项。
+- **CS148 期末几何要求**（`3fb0f83`）。按 Stanford Fall 2026 [FinalProject.pdf](https://web.stanford.edu/class/cs148/materials/FinalProject.pdf) 第 3 节，双语项目说明与第 10 周都明确主体和至少一半的全场景几何须从零制作。
+- **CS148 HW8 日期**（`d68dc74`）。[Fall 2026 作业表](https://web.stanford.edu/class/cs148/assignments.html) 列出 HW8 于 2026 年 11 月 17 日发布、11 月 30 日截止。[HW8 讲义](https://web.stanford.edu/class/cs148/hws/hw8/cs148-hw8.pdf) 首页也确认 11 月 30 日评分。双语说明将下周一截止写为通常安排，并单列 HW8 日期。
+
+三组定向回归在 `305ab38` 的双语正文上均失败，修后六个语言子测试全部通过。串行验证通过 SEO 456/456、UI 32/32、`tsc --noEmit`、lint 和生产构建 443/443。`test:gaps` 为 120/124，仍仅第 11、13、39、41 项失败，与纯 `main`（`ef99e27`）一致，沿用 PR #20 的四项授权例外。
+
+正文提交后运行 `npm run data:generate`，生成 148 条搜索记录及 296 条修订记录。仅 CMU 15-462 和 CS148 的四条双语修订更新，`lastmod` 均为 `2026-12-22T10:53:08.000Z`。构建再次生成后无额外差异。
+
+本地生产服务通过 12 个详情页、2 个分类页、2 个目录 API、12 次搜索和 12 条站点地图更新时间核对。12 页在 375px 视口无横向溢出，四页可见正文通过本轮三项检查。CMU A1/A4 模板与素材路径、GAMES202 HW2 流程与交付物继续通过。两个旧院校路由及两个内部文档入口均返回 404。未运行 Scotty3D、Blender 或 Unity 作业。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **F 卡 / 共享文案：** `src/data/category-guides.ts` 中 computer-graphics 分类指南与 FAQ 仍保留旧的 GAMES101/GAMES103 先修口径（如 GAMES103 写“需要大学物理、C#”），共享 FAQ 模板中的第一人称问句与其他目录课程文案亦未在本卡范围内处理，归 F 与对应课程卡。
