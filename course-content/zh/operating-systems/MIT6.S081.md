@@ -12,7 +12,7 @@ MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实�
 
 ### 概述
 
-2026-12-21 核对。课程自 2022 秋季起由 6.S081 改号为 6.1810。当前 Fall 2026（线下授课，期中 2026-10-28，期末 2026-12-16）列出 9 个实验：util、syscall、pgtbl、traps、cow、lock、net、fs、mmap，另有 23 次作业。Fall 2025 归档仍在线；Fall 2021 的 6.S081 归档保留较早的 10 个实验（含 thread 实验）、2021 版 xv6 book rev2 PDF 与下方中文视频翻译资料。工具需要 RISC-V QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils 与 make；Windows 用户按课程建议使用 WSL 2 或 Linux 虚拟机。课程站点、实验讲义、xv6 源码/教材与往年测验公开；Piazza、MIT handin 与线下考试仅限 MIT 成员。
+2026-12-21 核对。课程自 2022 秋季起由 6.S081 改号为 6.1810。当前 Fall 2026（线下授课，期中 2026-10-28，期末 2026-12-16）列出 9 个实验：util、syscall、pgtbl、traps、cow、lock、net、fs、mmap，另有 23 次作业。Fall 2025 归档仍在线；Fall 2021 的 6.S081 归档保留较早的 10 个实验（含 thread 实验）、2021 版 xv6 book rev2 PDF 与下方中文视频翻译资料。工具需要 RISC-V QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils 与 make；Windows 用户按课程建议使用 WSL 2 或 Linux 虚拟机。课程站点、实验讲义、xv6 源码/教材与往年测验公开；Piazza、Gradescope 提交与线下考试仅限 MIT 成员。
 
 ## 每周自学计划
 
@@ -49,8 +49,8 @@ MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实�
 ### 第 6 周：锁与多处理器扩展性
 
 - **主题：** 自旋锁、sleep/wakeup、丢失唤醒、per-CPU 数据与锁竞争。
-- **练习：** 完成 Lab lock：用分桶锁替代粗粒度锁，测试正确性与竞争表现。
-- **可检查产出：** Lab lock 测试通过，以及 `kalloctest`/`bcachetest` 的计时证据说明行为正确且竞争改善。
+- **练习：** 完成 Lab lock：为内存分配器维护每 CPU 空闲链表，并在内核实现写者优先的读写自旋锁。
+- **可检查产出：** 通过 `kalloctest`、`rwlktest` 和 `usertests -q`，并对比修改前后 `kalloctest` 报告的分配器锁竞争计数。
 
 ### 第 7 周：网络与设备驱动
 
@@ -68,14 +68,14 @@ MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实�
 
 ### 官方 Fall 2026 实验
 
-实验讲义与测试框架公开；提交（MIT handin）与 Piazza 仅限 MIT。在 `xv6-labs-2026` 中切换到各讲义指定的分支，运行 `make grade` 或实验专用测试，再解释不变量与失败场景。
+实验讲义与测试框架公开。提交时运行 `make zipball`，用 MIT 账号将 `lab.zip` 上传到 Gradescope 的对应作业。Piazza 仅限 MIT 成员。在 `xv6-labs-2026` 中切换到各讲义指定的分支，运行 `make grade` 或实验专用测试，再解释不变量与失败场景。
 
 - **Lab util：** 步骤：实现 `sleep`、`sixfive`、`memdump` 和 `find`，包括 `find -exec`。检查：通过讲义给出的测试。易错点：未关闭文件描述符、未等待子进程。
 - **Lab syscall：** 步骤：实现 `interpose` 系统调用供 `sandbox` 使用，为被掩码限制的 `open` 和 `exec` 添加路径例外。检查：通过 `make grade` 的 sandbox 测试。易错点：子进程未继承掩码或允许的路径，或误放行不同路径。
 - **Lab pgtbl：** 步骤：检查页表、打印页表项并实现要求的映射/检查。检查：实验测试通过，页表项权限符合预期。易错点：PTE 标志位错误、忘记内核直接映射。
 - **Lab traps：** 步骤：检查 trapframe 汇编，保存/恢复全部必要寄存器，处理内核/用户陷阱。检查：用户/内核陷阱路径与 alarm 测试通过。易错点：跨陷阱破坏寄存器、返回错误特权级。
 - **Lab cow：** 步骤：为物理页添加引用计数，修改 fork 只读共享，缺页时复制并正确释放。检查：cow 测试通过且不会耗尽内存。易错点：重复释放页、引用计数为 1 时写入处理错误。
-- **Lab lock：** 步骤：分析竞争，把分配器/缓冲 Cache 锁拆成分桶锁并验证正确性。检查：锁测试通过，竞争测试显示计数/耗时改善。易错点：锁顺序导致死锁、错误路径忘记释放桶锁。
+- **Lab lock：** 为分配器维护每 CPU 空闲链表，本地链表为空时从其他 CPU 借用空闲页。实现写者优先的读写自旋锁，有写者等待时阻止新读者获取锁。用 `kalloctest` 核对锁竞争是否下降，用 `rwlktest` 验证读写锁，并通过 `usertests -q`。
 - **Lab net：** 步骤：在 `kernel/tulip.c` 初始化 Tulip 网卡，用 DMA 描述符环和中断处理收发，并实现 UDP 接收。检查：按讲义分别在宿主机运行 `nettest.py`、在 xv6 运行 `nettest`，再运行 `make grade`。易错点：网卡尚未释放描述符就复用缓冲区，或错误处理环索引回绕。
 - **Lab fs：** 用二级间接块支持大文件，并实现符号链接。检查 `bigfile` 能写入 65803 个块，再运行 `symlinktest` 和 `usertests -q`。注意截断文件时要释放两级间接块，打开链接时要检测循环。
 - **Lab mmap：** 步骤：添加 VMA 跟踪、缺页映射、文件支持页与 `munmap` 清理。检查：mmap 测试通过，覆盖保护位与文件写回。易错点：页表/TLB 未清理、引用泄漏、偏移计算错误。

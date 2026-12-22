@@ -12,7 +12,7 @@ MIT 6.1810, formerly 6.S081, teaches operating systems through xv6 on RISC-V, wi
 
 ### Overview
 
-Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The current Fall 2026 offering (in-person lectures, midterm 2026-10-28, final 2026-12-16) lists nine labs: util, syscall, pgtbl, traps, cow, lock, net, fs, and mmap, plus 23 homeworks. The Fall 2025 archive remains online, and the Fall 2021 6.S081 archive preserves the earlier 10-lab sequence (including the thread lab) together with the 2021 xv6 book rev2 PDF and the Chinese lecture-translation resources below. Tools are RISC-V QEMU 7.2+, GDB 8.3+, RISC-V GCC/binutils, and make; Windows users are directed to WSL 2 or a Linux VM. The course site, lab handouts, xv6 source/book, and past quizzes are public, while Piazza, MIT handin, and in-person exams require MIT access.
+Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The current Fall 2026 offering (in-person lectures, midterm 2026-10-28, final 2026-12-16) lists nine labs: util, syscall, pgtbl, traps, cow, lock, net, fs, and mmap, plus 23 homeworks. The Fall 2025 archive remains online, and the Fall 2021 6.S081 archive preserves the earlier 10-lab sequence (including the thread lab) together with the 2021 xv6 book rev2 PDF and the Chinese lecture-translation resources below. Tools are RISC-V QEMU 7.2+, GDB 8.3+, RISC-V GCC/binutils, and make; Windows users are directed to WSL 2 or a Linux VM. The course site, lab handouts, xv6 source/book, and past quizzes are public, while Piazza, Gradescope submissions, and in-person exams require MIT access.
 
 ## Study Plan
 
@@ -49,8 +49,8 @@ Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The 
 ### Week 6: Locking and multiprocessor scalability
 
 - **Topic:** Spinlocks, sleep/wakeup, lost wakeups, per-CPU data, and contention.
-- **Practice:** Complete Lab lock: replace coarse locking with per-bucket locks and test correctness plus contention.
-- **Checkable output:** Lab lock tests passing and timing evidence for `kalloctest`/`bcachetest` showing correct/improved behavior.
+- **Practice:** Complete Lab lock: give the allocator per-CPU free lists and implement a writer-priority read-write spinlock in the kernel.
+- **Checkable output:** Pass `kalloctest`, `rwlktest`, and `usertests -q`. Compare the allocator lock contention counts from `kalloctest` before and after the change.
 
 ### Week 7: Networking and device drivers
 
@@ -68,14 +68,14 @@ Checked on 2026-12-21. The course has been numbered 6.1810 since Fall 2022. The 
 
 ### Official Fall 2026 labs
 
-Lab handouts and test frameworks are public; submission (MIT handin) and Piazza are restricted. For each lab, check out the branch named in the handout from `xv6-labs-2026`. Run `make grade` or the lab-specific test command, then explain the invariants and failure cases.
+Lab handouts and test frameworks are public. To submit, run `make zipball` and upload `lab.zip` to the matching Gradescope assignment with an MIT account. Piazza is restricted to MIT. For each lab, check out the branch named in the handout from `xv6-labs-2026`. Run `make grade` or the lab-specific test command, then explain the invariants and failure cases.
 
 - **Lab util:** Steps: implement `sleep`, `sixfive`, `memdump`, and `find`, including `find -exec`. Check: all lab tests pass without zombies or descriptor leaks. Pitfalls: not closing unused pipe ends and failing to wait for children.
 - **Lab syscall:** Steps: implement `interpose` for the `sandbox` program, including pathname exceptions for masked `open` and `exec` calls. Check: the sandbox tests in `make grade` pass. Pitfalls: losing the mask or allowed pathname across `fork`, or allowing a different pathname.
 - **Lab pgtbl:** Steps: inspect page tables, print page-table entries, and implement the required page-table mappings/checks. Check: lab tests pass and entries show expected permissions. Pitfalls: wrong PTE flags and forgetting the kernel's direct map.
 - **Lab traps:** Steps: inspect trapframe assembly, save/restore all required registers, and handle kernel/user traps. Check: tests pass for user/kernel trap paths and alarm handling. Pitfalls: clobbering registers across traps and returning to the wrong privilege mode.
 - **Lab cow:** Steps: add reference counts for physical pages, modify fork to share pages read-only, copy on write fault, and free correctly. Check: cow tests pass and memory does not run out. Pitfalls: double-freeing pages and mishandling write faults on pages with refcount 1.
-- **Lab lock:** Steps: profile contention, split the kernel allocator/buffer cache locks by bucket, and verify correctness. Check: lock tests pass and contention tests report improved counts/timing. Pitfalls: lock ordering deadlocks and forgetting to release a bucket lock on error paths.
+- **Lab lock:** Give the allocator per-CPU free lists and borrow pages from another CPU when the local list is empty. Implement a writer-priority read-write spinlock that blocks new readers while a writer is waiting. Check for lower contention with `kalloctest`, test the spinlock with `rwlktest`, and pass `usertests -q`.
 - **Lab net:** Steps: initialize the Tulip NIC in `kernel/tulip.c`, implement transmit and receive with DMA descriptor rings and interrupts, and complete UDP receive. Check: run the host `nettest.py` and xv6 `nettest` as specified in the handout, then run `make grade`. Pitfalls: reusing a buffer before the NIC releases its descriptor, or mishandling ring wrap-around.
 - **Lab fs:** Add doubly-indirect block addressing for large files and implement symbolic links. Check that `bigfile` writes 65803 blocks, then run `symlinktest` and `usertests -q`. Check that truncation frees both levels of indirect blocks and that opening a link detects cycles.
 - **Lab mmap:** Steps: add VMA tracking, page-fault mapping, file-backed pages, and `munmap` cleanup. Check: mmap tests pass including protection bits and file writeback. Pitfalls: page-table/TLB cleanup, reference leaks, and incorrect offsets.

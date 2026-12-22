@@ -2235,6 +2235,25 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`MIT xv6 Fall 2026 lock uses per-CPU free lists and a writer-priority lock (${locale})`, async () => {
+    const coursePath = 'operating-systems/MIT6.S081'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekSix = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const lab = html.match(/<li><strong>Lab lock\b.*?<\/li>/)?.[0] ?? ''
+    for (const section of [weekSix, lab]) {
+      assert.match(section, /per-CPU free lists|每 CPU 空闲链表/)
+      assert.match(section, /writer-priority read-write spinlock|写者优先的读写自旋锁/)
+      for (const command of ['kalloctest', 'rwlktest', 'usertests -q']) {
+        assert.ok(section.includes(`<code>${command}</code>`), command)
+      }
+    }
+    assert.match(html, /<p>[^<]*(?:Lab handouts|实验讲义).*?<code>make zipball<\/code>.*?Gradescope.*?<\/p>/)
+    assert.doesNotMatch(html, /MIT handin|bcachetest|per-bucket|分桶锁/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
     const coursePath = 'electronics-basics/EE16'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
