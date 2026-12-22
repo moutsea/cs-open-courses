@@ -251,6 +251,44 @@ test('Hugging Face and CMU 11-777 render project advice organized separately by 
   }
 })
 
+test('MIT 6.S978 and CS224G render distinct bilingual advice while retaining the exercises and deliverables', async t => {
+  for (const [path, locale, weekTitle, advice, practice, output] of [
+    ['deep-generative-models/MIT6.S978', 'en', 'Week 8:',
+      /derive.*experimental setup.*bi-weekly.*late.*self-study.*experiment.*blog/i,
+      /20-minute.*paper.*ablation.*blog/i,
+      /public-facing blog draft.*reproduc.*slides.*Q&A/i],
+    ['deep-generative-models/MIT6.S978', 'zh', '第 8 周：',
+      /自学博客.*复现.*MIT.*双周.*迟交.*阅读.*推导.*实验设置/,
+      /消融.*博客.*20 分钟.*论文报告/,
+      /问答笔记.*幻灯片.*公开博客草稿.*复现/],
+    ['deep-generative-models/large-language-models/CS224G', 'en', 'Week 6:',
+      /retrieval.*context.*tool calls.*evaluation.*deployment.*observability.*two to five.*attendance.*recorded lectures.*four sprints.*public demo.*self-study/i,
+      /tests.*small feature.*failed.*diff/i,
+      /reviewed diff.*test results.*repository instructions.*guardrails/i],
+    ['deep-generative-models/large-language-models/CS224G', 'zh', '第 6 周：',
+      /四轮冲刺.*公开演示.*自学.*评测.*观测.*部署.*检索.*上下文.*工具调用.*2 至 5 人.*出勤.*录播/,
+      /diff.*失败.*测试.*小功能/,
+      /仓库说明.*防护.*diff.*测试结果/]
+  ] as const) {
+    await t.test(`${locale}/${path}`, async courseTest => {
+      const article = elements(await renderCoursePage(locale, path.split('/')), 'article')[0]
+      const pitfall = elements(article, 'li').map(textContent)
+        .find(line => line.startsWith(locale === 'en' ? 'Pitfall:' : '易错点：'))
+      assert.ok(pitfall)
+      const body = elements(article, 'div')[0]
+      const heading = body.children.findIndex(node =>
+        node.type === 'element' && node.tagName === 'h4' && textContent(node).startsWith(weekTitle))
+      assert.ok(heading >= 0, weekTitle)
+      const weekList = body.children.slice(heading + 1).find(node => node.type === 'element')
+      assert.ok(weekList?.type === 'element' && weekList.tagName === 'ul')
+      const [, practiceItem, outputItem] = elements(weekList, 'li').map(textContent)
+      await courseTest.test('advice', () => assert.match(pitfall, advice))
+      await courseTest.test('practice', () => assert.match(practiceItem, practice))
+      await courseTest.test('deliverables', () => assert.match(outputItem, output))
+    })
+  }
+})
+
 test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
   const path = ['deep-generative-models', 'CMU10423']
   for (const [locale, opening, weighting, bonus, example] of [

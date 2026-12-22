@@ -30,7 +30,7 @@ The final project is completed by one or two students and consists of a proposal
 
 - **Steps and output:** Form a one- or two-person team, read recent generative-modelling papers, propose a focused research question or reproduction-plus-extension, present the final results, and write a blog post aimed at a general technical audience.
 - **Check:** The blog should be introductory and educational, place the method in context, explain what worked and what failed, and include figures or experiments that support the claims. Seminar presentations must clarify the problem, method, and results within the assigned slot and reserve time for discussion.
-- **Pitfall:** The course is reading- and research-heavy; treating papers as summaries rather than understanding the derivations and experimental setup leads to weak presentations. Problem sets are bi-weekly and late submissions are not accepted, so plan the reading load early. Self-learners can reproduce one small experiment and publish a self-study blog, clearly labelled as independent work rather than an MIT submission.
+- **Pitfall:** Before you present, derive a key result yourself and reconstruct the experimental setup well enough to explain what the comparison measures. Schedule that work around the bi-weekly problem sets and their late-work policy. For self-study, pick one experiment you can reproduce and explain it in an independent blog post.
 
 ### Weekly Self-Study Plan
 
@@ -81,8 +81,8 @@ This eight-week plan follows the Fall 2024 topic order as self-study, not the of
 #### Week 8: Seminar presentation and final project
 
 - **Topic:** Research presentation, critical discussion, and final-project synthesis.
-- **Practice:** Present a paper in 20 minutes, draft a short blog post, and run one ablation for the self-study project.
-- **Checkable output:** Slide deck, written Q&A notes, and a public-facing blog draft with reproducible experiment details.
+- **Practice:** Use the 20-minute paper presentation to explain a result and take questions. For the self-study project, run one ablation and use its results in a short blog draft.
+- **Checkable output:** A public-facing blog draft with enough detail to reproduce the experiment, plus the presentation slides and written Q&A notes.
 
 ## Course Resources
 
