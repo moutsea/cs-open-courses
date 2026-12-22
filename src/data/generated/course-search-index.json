@@ -2646,31 +2646,31 @@
     "id": "software-engineering-17803",
     "title": "CMU 17-803: Empirical Methods",
     "titleEn": "CMU 17-803: Empirical Methods",
-    "description": "# CMU 17-803: Empirical Methods ## 课程简介 - 所属大学：CMU - 先修要求：面向从事软件工程实证研究的博士生开设，虽然没有硬性先修要求但最好有一定的计算机基础 - 编程语言：不限 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 这门课专注于一个相对“陌生”的领域——包括但不限于软件工程领域的实证研究，由 [Bogdan Vasilescu](http...",
-    "descriptionEn": "# CMU 17-803: Empirical Methods ## Descriptions - Offered by: CMU - Prerequisites: solid foundations of computer science - Programming Languages: Any - Difficulty: 🌟🌟🌟 - Class Hour: 100 hours This ...",
+    "description": "# CMU 17-803: Empirical Methods ## 课程简介 - 所属大学：CMU - 先修要求：基础统计与编程经验（能编写数据提取脚本、了解假设检验） - 编程语言：不限 - 课程难度：🌟🌟🌟 - 预计学时：约 12 小时/周（3 小时课堂 + 9 小时阅读与作业） CMU 17-803 实证研究方法在 2026 年春季面向研究生系统讲授软件工程定性、定量研究方法，从访谈...",
+    "descriptionEn": "# CMU 17-803: Empirical Methods ## Descriptions - Offered by: CMU - Prerequisites: Basic statistics and programming experience (data-extraction scripts, hypothesis testing) - Programming Languages: ...",
     "university": "CMU",
     "path": "software-engineering/17803",
     "programmingLanguage": "Any",
     "difficulty": "Intermediate",
     "duration": {
-      "value": 100,
-      "originalText": "100 hours"
+      "value": null,
+      "originalText": "~12 hrs/week over the semester (3 in class + 9 readings and homework)"
     },
     "category": "software-engineering",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课专注于一个相对“陌生”的领域——包括但不限于软件工程领域的实证研究，由 Bogdan Vasilescu 讲授，他在实证研究和开源软件研究方面非常深入。 这门课是 CMU 为从事该方向研究的博士生开设的，涵盖一系列定性与定量研究方法，如访谈、定性编码、调查设计以及多种数据统计分析方法，帮助学生...",
-    "summaryEn": "This course focuses on a relatively \"unfamiliar\" area — empirical research in software engineering. It is taught by Bogdan Vasilescu, who has extensiv..."
+    "summary": "CMU 17-803 实证研究方法在 2026 年春季面向研究生系统讲授软件工程定性、定量研究方法，从访谈、调查设计到回归与时间序列分析。",
+    "summaryEn": "CMU 17-803 Empirical Methods is a Spring 2026 graduate course on qualitative and quantitative software engineering research methods."
   },
   {
     "id": "software-engineering-6031",
     "title": "MIT 6.031 / 6.1020: Software Construction",
     "titleEn": "MIT 6.031 / 6.1020: Software Construction",
-    "description": "# MIT 6.031 / 6.1020: Software Construction ## 课程简介 - 所属大学：MIT - 先修要求：掌握至少一门编程语言 - 编程语言：Java - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 这门课的目标就是让学生学会如何写出高质量的代码，所谓高质量，则是满足下面三个目标（课程设计者原话复制，以防自己翻译曲解本意）： > Safe from b...",
-    "descriptionEn": "# MIT 6.031 / 6.1020: Software Construction ## Descriptions - Offered by: MIT - Prerequisites: better if you are already proficient in a programming language - Programming Languages: Java - Difficul...",
+    "description": "# MIT 6.031 / 6.1020: Software Construction ## 课程简介 - 所属大学：MIT - 先修要求：6.101（原 6.009），并具备 6.100（原 6.0001）的编程基础 - 编程语言：TypeScript - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 MIT 6.1020 软件构造（原 6.031）在 2026 年春季用 TypeScr...",
+    "descriptionEn": "# MIT 6.031 / 6.1020: Software Construction ## Descriptions - Offered by: MIT - Prerequisites: 6.101 (formerly 6.009), with basic programming fluency from 6.100 (formerly 6.0001) - Programming Langu...",
     "university": "MIT",
     "path": "software-engineering/6031",
-    "programmingLanguage": "Java",
+    "programmingLanguage": "TypeScript",
     "difficulty": "Intermediate",
     "duration": {
       "value": 100,
@@ -2679,15 +2679,15 @@
     "category": "software-engineering",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课的目标就是让学生学会如何写出高质量的代码，所谓高质量，则是满足下面三个目标（课程设计者原话复制，以防自己翻译曲解本意）： Safe from bugs. Correctness (correct behavior right now) and defensiveness (correct be...",
-    "summaryEn": "The goal of this course is for you to learn how to write high quality code, and what is meant by high quality is to meet the following three targets: ..."
+    "summary": "MIT 6.1020 软件构造（原 6.031）在 2026 年春季用 TypeScript 讲授规格、抽象数据类型、测试、解析、并发与团队项目。",
+    "summaryEn": "MIT 6.1020 Software Construction (formerly 6.031) teaches TypeScript program design, testing, concurrency, and a team project in Spring 2026."
   },
   {
     "id": "software-engineering-CS169",
     "title": "UCB CS169: software engineering",
     "titleEn": "UCB CS169: software engineering",
-    "description": "# UCB CS169: software engineering ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Ruby/JavaScript - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利的软件工程课程，不同于很多传统的软件工程课强调各种类图、文档设计 (plan and document 模式)，这门课专注于最近逐渐流行起来的敏捷开发...",
-    "descriptionEn": "# UCB CS169: software engineering ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: Ruby/JavaScript - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours This is Berkele...",
+    "description": "# UCB CS169: software engineering ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61B、CS61C，以及 CS70 或 Math 113 - 编程语言：Ruby/JavaScript - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 CS169 软件工程以 Ruby on Rails 与敏捷开发为主线，结合 ESaaS 教...",
+    "descriptionEn": "# UCB CS169: software engineering ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61B, CS61C, and CS70 or Math 113 - Programming Languages: Ruby/JavaScript - Difficulty: 🌟🌟🌟🌟 - Class Ho...",
     "university": "UC Berkeley",
     "path": "software-engineering/CS169",
     "programmingLanguage": "Ruby/JavaScript",
@@ -2699,8 +2699,8 @@
     "category": "software-engineering",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的软件工程课程，不同于很多传统的软件工程课强调各种类图、文档设计 (plan and document 模式)，这门课专注于最近逐渐流行起来的敏捷开发 (Agile Development)模式，利用云平台提供软件即服务 (software as a service)。为此，课程设计者编写了 ...",
-    "summaryEn": "This is Berkeley's software engineering course. Unlike many traditional software engineering courses that emphasize UML diagrams, plans, and documents..."
+    "summary": "伯克利 CS169 软件工程以 Ruby on Rails 与敏捷开发为主线，结合 ESaaS 教材、测试驱动开发和云端部署，讲解可维护软件系统的构建与交付。",
+    "summaryEn": "UC Berkeley CS169 teaches agile software engineering with Ruby on Rails, test-driven development, cloud delivery, and the ESaaS textbook."
   },
   {
     "id": "system-security-Bitcoin-Cryptocurrency",
@@ -2846,8 +2846,8 @@
     "id": "web-development-CS142",
     "title": "Stanford CS142: Web Applications",
     "titleEn": "Stanford CS142: Web Applications",
-    "description": "# Stanford CS142: Web Applications ## 课程简介 - 所属大学：Stanford - 先修要求：有一定的编程经验 - 编程语言：JavaScript/HTML/CSS - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 斯坦福的 Web 应用开发课程，内容覆盖了 HTML, CSS, JavaScript, ReactJs, NodeJS, Express...",
-    "descriptionEn": "# Stanford CS142: Web Applications ## Descriptions - Offered by: Stanford - Prerequisites: CS107 and CS108 - Programming Languages: JavaScript/HTML/CSS - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours Th...",
+    "description": "# Stanford CS142: Web Applications ## 课程简介 - 所属大学：Stanford - 先修要求：CS107 与 CS108 - 编程语言：JavaScript/HTML/CSS - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 斯坦福 CS142 Web 应用开发通过八个递进项目讲授 HTML、CSS、JavaScript、React、Node.js、E...",
+    "descriptionEn": "# Stanford CS142: Web Applications ## Descriptions - Offered by: Stanford - Prerequisites: CS107 and CS108 - Programming Languages: JavaScript/HTML/CSS - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours St...",
     "university": "Stanford",
     "path": "web-development/CS142",
     "programmingLanguage": "JavaScript/HTML/CSS",
@@ -2859,35 +2859,35 @@
     "category": "web-development",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "斯坦福的 Web 应用开发课程，内容覆盖了 HTML, CSS, JavaScript, ReactJs, NodeJS, ExpressJS, Web安全等等。8 个 Project 会让你在实战中锻炼自己的 Web 开发技巧。",
-    "summaryEn": "This is Stanford's Web Application course covers HTML, CSS, JavaScript, ReactJs, NodeJS, ExpressJS, Web Security, and more. Eight projects will enhanc..."
+    "summary": "斯坦福 CS142 Web 应用开发通过八个递进项目讲授 HTML、CSS、JavaScript、React、Node.js、Express、MongoDB 与 Web 安全。",
+    "summaryEn": "Stanford CS142 Web Applications teaches HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, and web security through eight projects."
   },
   {
     "id": "web-development-CS571",
     "title": "CS571 Building UI (React & React Native)",
     "titleEn": "CS571 Building UI (React & React Native)",
-    "description": "# CS571 Building UI (React & React Native) ## 课程简介 - 所属大学：威斯康星大学麦迪逊分校（University of Wisconsin, Madison） - 先修要求：CS400（高级 Java，但个人觉得先修不必要，掌握至少一门编程语言即可） - 编程语言：JavaScript/HTML/CSS - 课程难度：🌟🌟🌟 - 预计学时：每周 ...",
-    "descriptionEn": "# CS571 Building UI (React & React Native) ## Course Overview - University: University of Wisconsin, Madison - Prerequisites: CS400 (Advanced Java. But in my opinion you only need to master one prog...",
+    "description": "# CS571 Building UI (React & React Native) ## 课程简介 - 所属大学：威斯康星大学麦迪逊分校（University of Wisconsin, Madison） - 先修要求：CS400（或同等课程）及中级以上编程能力；了解 HTML/CSS/JS 更佳 - 编程语言：JavaScript/HTML/CSS - 课程难度：🌟🌟🌟 - 预计学时：3 ...",
+    "descriptionEn": "# CS571 Building UI (React & React Native) ## Course Overview - University: University of Wisconsin, Madison - Prerequisites: CS400 (or equivalent) and intermediate+ programming knowledge; HTML/CSS/...",
     "university": "University of Wisconsin, Madison",
     "path": "web-development/CS571",
     "programmingLanguage": "JavaScript/HTML/CSS",
     "difficulty": "Intermediate",
     "duration": {
       "value": null,
-      "originalText": "2 hrs/week (lecture) + 4–10 hrs/week (HW), 12 weeks"
+      "originalText": "3 credits; two 75-minute classes/week + ~6 hrs/week outside class"
     },
     "category": "web-development",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该课程提供了 React 前端开发和 React Native 移动端开发的最佳实践介绍，完整的同时又提纲挈领。采用 React 和 React Native 的最新版本，课程网站每学期都会更新。对于各门工具迭出的前端开发难能可贵。 同时，该课程也提供了很好的训练机会。在整个学期中，需要为较大作业量...",
-    "summaryEn": "This course provides a comprehensive but concise introduction to the best practices of React front-end development and React Native mobile development..."
+    "summary": "威斯康星大学麦迪逊分校 CS571 用户界面构建：通过每周编程作业、课堂设计活动与 Web 项目学习 React、React Native 与智能体界面。",
+    "summaryEn": "UW-Madison CS571 Building UI teaches React, React Native, and agent-based interfaces through weekly homework, design activities, and a project."
   },
   {
     "id": "web-development-fullstackopen",
     "title": "University of Helsinki: Full Stack open",
     "titleEn": "University of Helsinki: Full Stack open",
-    "description": "# University of Helsinki: Full Stack open ## 课程简介 - 所属大学：University of Helsinki - 先修要求：具备良好的编程技能、基本的网络编程和数据库知识，并且了解使用 Git 这个版本控制系统的基础知识。 - 编程语言：JavaScript/HTML/CSS/NoSQL/SQL - 课程难度：🌟🌟 - 预计学时：因人而异 本...",
-    "descriptionEn": "# University of Helsinki: Full Stack open ## Descriptions - Offered by: University of Helsinki - Prerequisites: Good programming skills, basic knowledge of web programming and databases, and have ma...",
+    "description": "# University of Helsinki: Full Stack open ## 课程简介 - 所属大学：University of Helsinki - 先修要求：具备良好的编程技能、基本的网络编程与数据库知识，并掌握 Git 版本控制基础 - 编程语言：JavaScript/HTML/CSS/NoSQL/SQL - 课程难度：🌟🌟 - 预计学时：因人而异 赫尔辛基大学 Full ...",
+    "descriptionEn": "# University of Helsinki: Full Stack open ## Descriptions - Offered by: University of Helsinki - Prerequisites: Good programming skills, basic knowledge of web programming and databases, and Git bas...",
     "university": "University of Helsinki",
     "path": "web-development/fullstackopen",
     "programmingLanguage": "JavaScript/HTML/CSS/NoSQL/SQL",
@@ -2899,18 +2899,18 @@
     "category": "web-development",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "本课程是介绍如何使用 JavaScript 开发现代Web应用程序。 课程的重点是使用 ReactJS 构建单页面应用程序（SPA），并使用由 Node.js 构建 REST API。该课程还包含介绍 GraphQL 的部分，这是 REST API 的现代替代方案。 课程还包括测试、配置和环境管理，...",
-    "summaryEn": "This course serves as an introduction to modern web application development with JavaScript. The main focus is on building single page applications wi..."
+    "summary": "赫尔辛基大学 Full Stack open 免费全栈课程：Part 0–14 涵盖 React、Node.js、GraphQL、TypeScript、React Native、CI/CD、容器、SQL 与 Next.js。",
+    "summaryEn": "Helsinki's free Full Stack open spans Part 0–14 and covers React, Node.js, GraphQL, TypeScript, mobile, CI/CD, containers, SQL, and Next.js."
   },
   {
     "id": "web-development-mitweb",
     "title": "MIT Web Development Crash Course",
     "titleEn": "MIT Web Development Crash Course",
-    "description": "# MIT Web Development Crash Course ## 课程简介 - 所属大学：MIT - 先修要求：掌握至少一门编程语言 - 编程语言：JavaScript/HTML/CSS/NoSQL - 课程难度：🌟🌟🌟 - 预计学时：因人而异 MIT 在每年 1 月份会有一个为期 4 周的 [Independent Activities Period](https://elo.m...",
-    "descriptionEn": "# MIT Web Development Crash Course ## Descriptions - Offered by: MIT - Prerequisites: better if you are already proficient in a programming language - Programming Languages: JavaScript/HTML/CSS/NoSQ...",
+    "description": "# MIT Web Development Crash Course ## 课程简介 - 所属大学：MIT - 先修要求：无硬性要求，面向零 Web 开发经验的学生 - 编程语言：JavaScript/TypeScript、HTML/CSS、Node.js、MongoDB、SQL - 课程难度：🌟🌟🌟 - 预计学时：因人而异 MIT web.lab（6.9620，原 6.148）是 1 月 ...",
+    "descriptionEn": "# MIT Web Development Crash Course ## Descriptions - Offered by: MIT - Prerequisites: None required; designed for students with little or no web development experience - Programming Languages: JavaS...",
     "university": "MIT",
     "path": "web-development/mitweb",
-    "programmingLanguage": "JavaScript/HTML/CSS/NoSQL",
+    "programmingLanguage": "JavaScript/TypeScript, HTML/CSS, Node.js, MongoDB, SQL",
     "difficulty": "Intermediate",
     "duration": {
       "value": null,
@@ -2919,7 +2919,7 @@
     "category": "web-development",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 在每年 1 月份会有一个为期 4 周的 Independent Activities Period (IAP)，在这个月里，MIT 的学生和老师可以自由地开设很多有趣的课程，而这门网站开发课程就是其中之一。 在一个月的时间里，你会从零开始掌握一个网站的设计、搭建、美化、交互等等核心内容，基本...",
-    "summaryEn": "Independent Activities Period (IAP) is a four-week period in January during which faculty and students are freed from the rigors of regularly schedule..."
+    "summary": "MIT web.lab（6.9620，原 6.148）是 1 月 IAP 的 Web 开发课程与竞赛：前两周讲课，后两周完成团队项目并参加评审。",
+    "summaryEn": "MIT web.lab (6.9620, formerly 6.148) is a January IAP web class and competition: two weeks of lectures, then a team project judged for prizes."
   }
 ]

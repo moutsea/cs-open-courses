@@ -25,7 +25,7 @@ export default function CourseLearningActions({ course }: CourseLearningActionsP
     <div className="flex flex-col gap-3 rounded-3xl border border-white/10 bg-white/5 p-4 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">
-          {isChinese ? '我的学习' : 'My learning'}
+          {isChinese ? '学习记录' : 'Study progress'}
         </p>
         <p className="mt-1 text-sm text-white/70">
           {isChinese ? '收藏课程并记录当前学习进度' : 'Save this course and track your progress'}
