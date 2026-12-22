@@ -164,24 +164,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'database-systems/15445': {
-    updatedAt: '2026-12-21',
-    source: 'https://15445.courses.cs.cmu.edu/',
+    updatedAt: '2026-12-22',
+    source: 'https://15445.courses.cs.cmu.edu/fall2026/',
     related: ['database-systems/CS186', 'computer-systems-basics/CSAPP', 'database-systems/15799', 'operating-systems/CS162'],
     en: {
       title: 'CMU 15-445 Database Systems Study Guide & Bustub Labs',
       description: 'CMU 15-445/645 builds BusTub in C++, covering buffer pool management, B+ trees, query execution, and optimistic MVCC concurrency control.',
       prerequisites: 'C++, data structures and algorithms, and systems background equivalent to CMU 15-213 are expected; BusTub projects are cumulative and do not teach C++.',
-      steps: ['Set up a private BusTub mirror and pass Project 0 (count-min sketch) with format and clang-tidy checks before the deadline.', 'Implement Project 1 ARC replacer, disk scheduler, and buffer pool manager, then Project 2 B+ tree pages, operations, iterator, and concurrency.', 'Implement Project 3 query executors, optimizer rules, external merge sort, limit, and window functions; inspect plans with bustub-shell.', 'Finish Project 4 optimistic MVCC, watermark, primary key index, and serializable isolation, then review homeworks and recovery lectures.'],
-      pitfalls: 'Projects are cumulative and change each semester; hidden tests go beyond the public suite, solutions must stay private for the Gradescope autograder, and a single global latch fails Project 0 speedup.',
-      version: 'Spring 2026 is current with five projects; the official site timed out on 2026-12-21 and details were checked from a 2026-12-01 archive snapshot.'
+      steps: ['Set up a private BusTub mirror and complete the Fall 2026 C++ primer in Project 0, earning the required perfect score by 2026-09-06.', 'Implement Project 1 ARC replacer, disk scheduler, and buffer pool manager, then Project 2 B+ tree pages, operations, iterator, and concurrency.', 'Implement Project 3 query executors, optimizer rules, external merge sort, limit, and window functions; inspect plans with bustub-shell.', 'Finish Project 4 optimistic MVCC, watermark, primary-key index maintenance, and SERIALIZABLE isolation, then review homeworks and concurrency lectures.'],
+      pitfalls: 'Projects are cumulative and change each semester; use the Fall 2026 assignment page for the current specifications and dates, keep project code private, and prepare for the two required DRC checks worth 10% of the grade.',
+      version: 'Fall 2026 is the latest published offering. Projects are 40% of the grade, including 30% for project submissions and 10% for two Debugging & Reasoning Checks; homework is 15%, the midterm 20%, and the final 25%. Official Fall 2026 pages were checked on 2026-12-22; direct site access timed out from this network.'
     },
     zh: {
       title: 'CMU 15-445 数据库中文课程资料：Bustub 实验',
       description: 'CMU 15-445/645 在 BusTub 中用 C++ 实现缓冲池、B+ 树、查询执行与乐观 MVCC 并发控制，附实验顺序与先修要求。',
       prerequisites: '需要 C++、数据结构与算法，以及相当于 CMU 15-213 的系统基础；BusTub 项目前后依赖，课程不会从头教 C++。',
-      steps: ['建立私有 BusTub 镜像，在截止前通过 Project 0（count-min sketch）及 format、clang-tidy 检查。', '实现 Project 1 的 ARC 替换策略、磁盘调度器与缓冲池管理器，再完成 Project 2 的 B+ 树页面、操作、迭代器与并发控制。', '实现 Project 3 的查询执行器、优化器规则、外部归并排序、Limit 与窗口函数，并用 bustub-shell 查看计划。', '完成 Project 4 的乐观 MVCC、watermark、主键索引与可串行化隔离，再复习作业与恢复讲义。'],
-      pitfalls: '项目前后依赖且每学期调整；隐藏测试超出公开套件，解答必须保持私有以免影响 Gradescope 自动评测，Project 0 使用全局锁会不达加速要求。',
-      version: '当前为 Spring 2026，共五个 Project；2026-12-21 直接访问官网超时，内容依据 2026-12-01 的归档快照核对。'
+      steps: ['建立私有 BusTub 镜像，按 Fall 2026 Project 0 的 C++ 入门说明完成评估，并在 2026-09-06 前取得满分。', '实现 Project 1 的 ARC 替换策略、磁盘调度器与缓冲池管理器，再完成 Project 2 的 B+ 树页面、操作、迭代器与并发控制。', '实现 Project 3 的查询执行器、优化器规则、外部归并排序、Limit 与窗口函数，并用 bustub-shell 查看计划。', '完成 Project 4 的乐观 MVCC、watermark、主键索引维护与可串行化隔离，再复习作业与并发控制讲义。'],
+      pitfalls: '项目前后依赖且每学期调整；按 Fall 2026 作业页核对当前规格和日期，项目代码应保持私有；两次必做的 Debugging & Reasoning Check 合计占总评 10%。',
+      version: 'Fall 2026 是最新发布的课程版本。Project 占总评 40%，其中提交占 30%、两次 Debugging & Reasoning Check 合计占 10%；作业占 15%、期中占 20%、期末占 25%。2026-12-22 核对官方 Fall 2026 页面时，本网络直连官网超时。'
     }
   },
   'computer-systems-basics/CSAPP': {

@@ -1275,7 +1275,7 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
       }, `${label}: language alternates`)
 
       const content = course.content
-      assert.ok(content.includes('2026-12-21'), `${label}: visible check date`)
+      assert.ok(content.includes(coursePath === 'database-systems/15445' ? '2026-12-22' : '2026-12-21'), `${label}: visible check date`)
       assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID|公众号/i, `${label}: contact or promotion residue`)
       assertClean(content, `${label}: body`)
       assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
@@ -1323,7 +1323,7 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
 
   for (const coursePath of networkGuidePaths) {
     const guide = courseGuides[coursePath]
-    assert.equal(guide.updatedAt, '2026-12-21', `${coursePath}: guide check date`)
+    assert.equal(guide.updatedAt, coursePath === 'database-systems/15445' ? '2026-12-22' : '2026-12-21', `${coursePath}: guide check date`)
     for (const locale of ['en', 'zh'] as const) {
       const text = guide[locale]
       assert.ok(text, `${coursePath}/${locale}: guide text`)
@@ -1349,8 +1349,8 @@ test('network, distributed and database rewrites document verified versions, acc
       [/Fall 2025/, /Kayvon Fatahalian/, /Kunle Olukotun/, /CS111/, /asst1/, /asst4-trainium2/, /asst5-kernels/, /Trainium2/, /H100/, /myth/, /Fall 2021 归档/, /Spring 2018 归档/, /56%/]],
     ['parallel-distributed-systems/MIT6.824', [/6\.5840/, /Spring 2026/, /6\.5840-golabs-2026/, /MapReduce/, /Raft/, /Sharded Key\/Value/, /Go/, /Gradescope/, /raft1/, /shardkv1/, /72 late hours/],
       [/6\.5840/, /Spring 2026/, /6\.5840-golabs-2026/, /MapReduce/, /Raft/, /分片 Key\/Value/, /Go/, /Gradescope/, /raft1/, /shardkv1/, /72 小时/]],
-    ['database-systems/15445', [/Spring 2026/, /Andy Pavlo/, /Jignesh Patel/, /Database System Concepts/, /count-min sketch/, /ARC/, /Buffer Pool Manager/, /B\+ Tree/, /Query Execution/, /Concurrency Control/, /Optimistic MVCC/, /Internet Archive/, /BusTub/],
-      [/Spring 2026/, /Andy Pavlo/, /Jignesh Patel/, /Database System Concepts/, /count-min sketch/, /ARC/, /缓冲池管理器/, /B\+ 树/, /查询执行/, /并发控制/, /乐观 MVCC/, /Internet Archive/, /BusTub/]],
+    ['database-systems/15445', [/Fall 2026/, /40% projects \(30% project submissions and 10%[^\n]*Debugging & Reasoning Checks/i, /15%[^\n]*homework/i, /20%[^\n]*midterm/i, /25%[^\n]*final/i, /C\+\+ Primer/, /2026-09-06/, /ARC/, /B\+ Tree/, /Query Execution/, /Optimistic MVCC/, /primary-key index/, /SERIALIZABLE/, /fall2026\/assignments\.html/, /BusTub/],
+      [/Fall 2026/, /Project 占 40%[^\n]*提交占 30%[^\n]*Debugging & Reasoning Check[^\n]*合计占 10%/, /作业占 15%/, /期中占 20%/, /期末占 25%/, /C\+\+ Primer/, /2026-09-06/, /ARC/, /B\+ 树/, /查询执行/, /乐观 MVCC/, /主键索引维护/, /可串行化隔离/, /fall2026\/assignments\.html/, /BusTub/]],
     ['database-systems/15799', [/Spring 2025/, /Query Optimization/, /Spring 2022/, /Self-Driving/, /PostgreSQL Auto Tuner/, /NoisePage Pilot/, /Fall 2013/, /YouTube/],
       [/Spring 2025/, /Query Optimization/, /Spring 2022/, /Self-Driving/, /PostgreSQL Auto Tuner/, /NoisePage Pilot/, /Fall 2013/, /YouTube/]],
     ['database-systems/CS122', [/Winter 2018-2019/, /NanoDB/, /Java 11/, /Maven 3\.6\.0/, /TestNG/, /7 Assignments \+ 2 Challenges/, /Write-Ahead Logging/, /B\+ tree/i, /TPC-H/],
@@ -1364,6 +1364,14 @@ test('network, distributed and database rewrites document verified versions, acc
     for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
       const { course } = await loadCourse(locale, coursePath)
       for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+      if (coursePath === 'database-systems/15445') {
+        assert.doesNotMatch(course.content, /Spring 2026|spring2026|count-min sketch|count_min_sketch|2026-01-25|2026-02-15|2026-03-15|2026-04-05|2026-04-26/)
+        const guide = courseGuides[coursePath]?.[locale]
+        assert.ok(guide, `${locale}/${coursePath}: study guide`)
+        assert.match(guide.version, /Fall 2026/)
+        assert.doesNotMatch(`${guide.steps.join('\n')}\n${guide.pitfalls}\n${guide.version}`, /Spring 2026|spring2026|count-min sketch|count_min_sketch/)
+        assert.match(`${guide.steps.join('\n')}\n${guide.pitfalls}\n${guide.version}`, locale === 'en' ? /serializable/i : /可串行化/)
+      }
     }
   }
 
@@ -1535,8 +1543,10 @@ checkReviewedCourseSections('database-systems/CS122', [
 ])
 
 checkReviewedCourseSections('database-systems/15445', [
-  ['Project 0', [/<strong>Check:<\/strong> Remove the <code>DISABLED_<\/code> prefix from the test names/],
-    [/<strong>检查：<\/strong> 去掉测试名前的 <code>DISABLED_<\/code> 前缀/]]
+  ['Project 0', [/perfect score/, /2026-09-06/],
+    [/取得满分/, /2026-09-06/], [/DISABLED_/]],
+  ['Project 4', [/primary-key index maintenance/i, /SERIALIZABLE/],
+    [/主键索引维护/, /可串行化隔离/]]
 ])
 
 checkReviewedCourseSections('computer-networks/CS144', [
@@ -1609,12 +1619,12 @@ for (const locale of ['en', 'zh'] as const) {
   test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
     const { course } = await loadCourse(locale, 'database-systems/15445')
     assert.match(course.content, locale === 'en'
-      ? /Course Gradescope submissions, Piazza, and Spring 2026 lecture recordings require CMU access/
-      : /校内 Gradescope 提交入口、Piazza 与 Spring 2026 录像仅限 CMU/)
+      ? /Fall 2026 lecture recordings are available only to CMU students/
+      : /Fall 2026 课程录像仅限 CMU 学生/)
     assert.match(course.content, locale === 'en'
-      ? /opens each project's Gradescope autograder to non-CMU learners after its CMU deadline/
-      : /各项目在 CMU 截止日期后向非 CMU 学习者开放 Gradescope 自动评分/)
-    assert.doesNotMatch(course.content, /gradescope_sign\.py|Gradescope, Piazza, and Spring 2026 lecture recordings require CMU access|Gradescope、Piazza 与 Spring 2026 录像需要 CMU 权限/)
+      ? /opens to non-CMU learners after the CMU deadline/
+      : /自动评分会在 CMU 截止日期后向非 CMU 学习者开放/)
+    assert.doesNotMatch(course.content, /gradescope_sign\.py|Spring 2026 lecture recordings require CMU access|Spring 2026 录像仅限 CMU/)
   })
 
   test('second review: ' + locale + '/CS144 lists existing starter branches and test targets', async () => {
