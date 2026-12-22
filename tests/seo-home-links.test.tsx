@@ -731,6 +731,33 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('DeCal Lab 9 renders the official Docker tasks and their checks (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const lab = courseSection(document, /^Lab 9[:：]/)
+    const chinese = locale === 'zh'
+    const steps = [...lab.children].map(item => item.textContent ?? '')
+
+    assert.match(steps[0], /docker run hello-world.*Hello from Docker!/)
+    assert.match(steps[1], /docker run -it ubuntu:latest/)
+    assert.match(steps[1], chinese ? /容器 ID/ : /container IDs/)
+    assert.match(steps[2], /missile\.py.*docker build -t missile:latest \..*docker run missile:latest/)
+    assert.match(steps[2], chinese ? /开场动画/ : /opening animation/)
+    assert.match(steps[3], /ubuntu:bionic.*\bfortune\b.*fortunes-min.*\/usr\/games\/fortune.*docker images/)
+    assert.match(steps[3], chinese ? /打印一条短语/ : /prints a saying/)
+    assert.match(steps[4], /httpd/)
+    for (const port of [4000, 4001, 4002]) {
+      assert.ok(steps[4].includes(`${port}:80`), `missing Apache port mapping ${port}:80`)
+      assert.ok(steps[4].includes(`curl localhost:${port}`), `missing curl check for port ${port}`)
+    }
+    assert.match(steps[4], /docker ps.*docker stop.*docker ps/)
+    assert.match(steps[4], chinese ? /三个.*Apache.*默认页/ : /three.*Apache.*default page/i)
+    assert.match(steps[5], /HOST_PORT:CONTAINER_PORT/)
+    assert.ok(lab.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/9/"]'))
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('C03 R6 AUT1400 requires every official HW1–5 test to run (' + locale + ')', async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'AUT1400'] }) }))
     for (const [index, count] of [24, 15, 31, 21, 12].entries()) {

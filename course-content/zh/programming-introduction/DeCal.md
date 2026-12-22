@@ -71,8 +71,8 @@
 ### 第 9 周：Docker 容器
 
 - **主题：** 镜像、容器、交互式容器、Dockerfile 与容器化 Web 服务。
-- **练习：** 完成 Lab 9：运行交互式容器，编写 Dockerfile，构建镜像并在容器中提供网页。
-- **可检查产出：** 构建出的镜像、在配置端口上可访问的运行中容器，以及能重建相同结果的 Dockerfile。
+- **练习：** 用 `hello-world` 验证 Docker，尝试 Ubuntu 交互式容器，构建 Missile 和 fortune 镜像，并运行三个 Apache 容器。
+- **可检查产出：** fortune 的 Dockerfile、列出两个自建镜像的 `docker images` 输出、4000–4002 端口的 HTTP 检查结果、列出三个服务的 `docker ps` 输出，以及停止其中一个容器的命令。
 
 ### 第 10 周：Nix
 
@@ -104,9 +104,12 @@ Lab 0–11 均为 DeCal 官方材料；课程要求完成 10 个实验，Lab 11 
 
 ### Lab 9：Docker 容器（官方）
 
-- **步骤与产出：** 安装 Docker，运行交互式容器，编写 Dockerfile 构建镜像，并在容器内提供网页。
-- **检查方法：** `docker ps` 显示容器运行，宿主机可打开页面，用 Dockerfile 重建能得到相同镜像。
-- **易错点：** 忘记把用户加入 `docker` 组、映射端口错误、构建上下文包含不必要文件，以及误以为删除容器后文件系统改动仍保留。
+- **验证安装。** 在实验虚拟机上安装 Docker，执行 `docker run hello-world`，看到 `Hello from Docker!` 后再构建镜像。按 [Lab 9 官方题面](https://decal.ocf.berkeley.edu/labs/9/) 完成实验。选课学生需记录问答与输出，供 Gradescope 提交。
+- **体验交互式容器。** 运行 `docker run -it ubuntu:latest`，用 `whoami` 查看默认用户，按 Ctrl+D 退出后再次执行同一条运行命令。用 `docker ps -a` 对比两次的容器 ID，确认每次运行都会创建新容器。
+- **构建 Missile 镜像。** 将提供的 `b10/missile.py` 和题面给出的 Fedora `Dockerfile` 放进同一个构建目录。Dockerfile 安装 Python 3、`pyfiglet` 和 `termcolor`。在该目录执行 `docker build -t missile:latest .`，然后不加选项执行 `docker run missile:latest`，记录开场动画运行时看到的结果。
+- **构建 fortune 镜像。** 另写一份基于 `ubuntu:bionic` 的 `Dockerfile`。先更新 APT 软件包索引，再安装 `fortune`（Bionic 中由 `fortune-mod` 提供）和 `fortunes-min`。将 `/usr/games/fortune` 设为默认命令，并用单独的标签构建。运行时不加 `-it`，确认容器打印一条短语后退出。保存 Dockerfile，并记录 `docker images` 输出，检查两个自建镜像均已列出。
+- **运行并停止三个 Apache 容器。** 拉取 `httpd` 镜像，使用 `-d` 在后台启动三个容器，分别用 `-p` 设置 `4000:80`、`4001:80` 和 `4002:80`。在 Docker 宿主机执行 `curl localhost:4000`、`curl localhost:4001` 和 `curl localhost:4002`，确认三个端口都返回 Apache 默认页。三个容器同时运行时记录 `docker ps` 输出，并解释为什么同一镜像的容器有各自的 ID 或名称。按 ID 或名称逐个执行 `docker stop`，记录其中一条停止命令，再执行 `docker ps` 确认三个容器均已停止。
+- **易错点。** 如选择加入 `docker` 组，需重新登录再检查权限。两份 Dockerfile 分开放，确保 Missile 构建上下文包含 `missile.py`。端口按 `HOST_PORT:CONTAINER_PORT` 顺序填写，并确认三个宿主机端口均未被占用。在停止前先保存运行列表。
 
 ### 自拟练习项目（非官方）
 

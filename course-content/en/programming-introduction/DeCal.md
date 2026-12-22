@@ -71,8 +71,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 9: Containers with Docker
 
 - **Topic:** Images, containers, interactive containers, Dockerfiles, and containerizing a web server.
-- **Practice:** Complete Lab 9: run an interactive container, write a Dockerfile, build an image, and serve a page from the container.
-- **Checkable output:** A built image, a running container reachable on the configured port, and a Dockerfile that rebuilds the same result.
+- **Practice:** Verify Docker with `hello-world`, explore an interactive Ubuntu container, build the Missile and fortune images, and run three Apache containers.
+- **Checkable output:** The fortune Dockerfile, a `docker images` listing with both builds, successful HTTP checks on ports 4000–4002, a `docker ps` listing of all three servers, and the command used to stop one.
 
 ### Week 10: Nix
 
@@ -104,9 +104,12 @@ Labs 0–11 are official DeCal materials; the course requires 10 completed labs,
 
 ### Lab 9: Containers with Docker (official)
 
-- **Steps and output:** Install Docker, run an interactive container, write a Dockerfile, build an image, and serve a web page from the container.
-- **Check:** `docker ps` shows the container running, the page loads from the host, and rebuilding from the Dockerfile reproduces the image.
-- **Pitfalls:** Forgetting to add the user to the `docker` group, publishing the wrong port, copying build files that break the build context, and assuming container filesystem changes persist after removal.
+- **Verify the installation.** Install Docker on the lab VM and run `docker run hello-world`. Check for `Hello from Docker!` before building any images. Follow the [official Lab 9 instructions](https://decal.ocf.berkeley.edu/labs/9/) and record the answers and outputs for Gradescope if you are enrolled.
+- **Explore an interactive container.** Run `docker run -it ubuntu:latest`, check the default user with `whoami`, then exit with Ctrl+D and run the same command again. Compare the container IDs using `docker ps -a` to confirm that each run creates a new container.
+- **Build the Missile image.** Put the provided `b10/missile.py` and the lab’s Fedora-based `Dockerfile` in the same build directory. The Dockerfile installs Python 3, `pyfiglet`, and `termcolor`. Run `docker build -t missile:latest .` there, then run `docker run missile:latest` without flags and record what happens when the opening animation runs.
+- **Build the fortune image.** Write a separate `Dockerfile` based on `ubuntu:bionic`. Refresh the APT index and install `fortune` (provided by `fortune-mod` on Bionic) and `fortunes-min`. Set `/usr/games/fortune` as the default command and give the build its own tag. Check that the container prints a saying and exits when run without `-it`. Save the Dockerfile and capture `docker images` showing both your Missile and fortune images.
+- **Run and stop three Apache containers.** Pull the `httpd` image and start three detached containers with `-d` and distinct `-p` mappings: `4000:80`, `4001:80`, and `4002:80`. On the Docker host, run `curl localhost:4000`, `curl localhost:4001`, and `curl localhost:4002`. All three must return the Apache default page. Capture `docker ps` while all three are running, and explain why instances of the same image have distinct IDs or names. Stop each one with `docker stop` using its ID or name. Record one stop command and run `docker ps` again to check that all three have stopped.
+- **Pitfalls.** If you join the optional `docker` group, log out and back in before testing permissions. Keep the two Dockerfiles in separate build directories and include `missile.py` in the Missile build context. Use `HOST_PORT:CONTAINER_PORT` and check that all three host ports are free. Capture the running containers before stopping them.
 
 ### Suggested Self-Study Project (Not Official)
 
