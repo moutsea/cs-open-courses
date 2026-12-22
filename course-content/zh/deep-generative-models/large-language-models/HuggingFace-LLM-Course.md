@@ -43,7 +43,12 @@
 #### 第 2 周：使用 Transformers
 
 - **主题：** 第 2 章 pipeline 内部机制、模型、分词器、填充与截断、批处理及优化推理。
-- **练习：** 拿几条长短不同的情感文本组成一批，用填充和注意力掩码跑分类。用 `AutoTokenizer` 和 `AutoModelForSequenceClassification` 载入与第 1 周情感分析 pipeline 相同的检查点，确保比较用的是同一组输入。
+- **练习：** 拿几条长短不同的情感文本组成一批，用填充和注意力掩码跑分类。用 `AutoTokenizer` 和下方的分类模型载入与第 1 周情感分析 pipeline 相同的检查点，确保比较用的是同一组输入。
+
+  ```
+  AutoModelForSequenceClassification
+  ```
+
 - **可检查产出：** 对照表用来对比脚本和 pipeline 的标签和分数。脚本侧对 logits 沿标签维度做 `softmax`，最高分通过 `model.config.id2label` 对应到标签。
 
 #### 第 3 周：微调

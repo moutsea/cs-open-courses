@@ -628,9 +628,13 @@ test('Hugging Face Week 2 reproduces the sentiment pipeline with a classifier', 
       const end = following.findIndex(node => node.type === 'element' && node.tagName === 'h4')
       assert.ok(end > 0, 'the next week bounds the Week 2 exercise')
       const week = following.slice(0, end)
-      const code = week.flatMap(node => elements(node, 'code').map(textContent))
+      const code = week.flatMap(node => elements(node, 'code').map(block => textContent(block).trim()))
       assert.ok(code.includes('AutoTokenizer'))
       assert.ok(code.includes('AutoModelForSequenceClassification'), 'the exercise needs a classification head')
+      const fencedCode = week.flatMap(node => elements(node, 'pre').flatMap(pre =>
+        pre.children.filter(child => child.type === 'element' && child.tagName === 'code')))
+      assert.ok(fencedCode.some(block => textContent(block).trim() === 'AutoModelForSequenceClassification'),
+        'the full classifier name belongs in a scrollable code block')
       assert.ok(!code.includes('AutoModel'))
       const exercise = week.map(textContent).join(' ')
       assert.match(exercise, checkpoint)
