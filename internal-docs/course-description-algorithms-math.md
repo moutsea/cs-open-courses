@@ -35,7 +35,7 @@
 | `6.006` | OCW Fall 2011 课程页、Syllabus、Calendar、Assignments、Exams（均 200）：Demaine/Devadas；7 套习题（编程 Python + 理论）；两次 quiz + final；30%/20%/20%/30%；CLRS 第 3 版；Gradetacular 不在 OCW 提供；Bilibili 链接 200 | OCW 公开无登录；Bilibili 第三方 | 删除“MIT-EECS 瑰宝/算法奇才/个人感觉/大家”等；保留与 CS106B/X 的中文内链；补 7 周习题与 8 周计划 |
 | `6.046` | OCW Spring 2015 课程页、Syllabus、Calendar、Assignments、Exams（均 200）：Demaine/Devadas/Lynch；明确“Ten problem sets”；两次 2 小时晚间 quiz + final；30/20/20/30；CLRS 第 3 版；Bilibili 链接 200 | OCW 公开无登录；Bilibili 第三方 | 纠正“主要是 Python 编程/6.854 第三部”式介绍；改成证明导向；补试卷页链接 |
 | `Algo` | Coursera Part I / Part II（200）：Part I 5 周@10h、Part II 6 周@10h；两页均说明所有课程功能免费且无结课证书；Part I 每周练习/编程作业/面试题/final，Part II 每周编程作业/面试题；各 5 个编程作业（Part I: Percolation, Deques and Randomized Queues, Collinear Points, 8 Puzzle, Kd-Trees；Part II: WordNet, Seam Carving, Baseball Elimination, Boggle, Burrows–Wheeler）；algs4 课本/代码页 200；CUvids 为第三方 | 使用 Coursera 账号免费选课后可看视频并使用自动评测；CUvids 第三方（本环境连接超时，保留原链接） | 删除“最高评分/魔法/困扰我多年/光说不练”等；不再声称“生产级/工业级”；核对 10 个作业名称与自动评测说明；新增 10 周计划 |
-| `CS170` | Fall 2026 主页、Policies、Resources（均 200）：Haghtalab/Wright；TueTh 9:30–10:59；先修 CS61B+CS70；DPV 教材；14 次可选不计分作业（周日出、周六 22:00+119 分钟宽限、Gradescope、周一 22:00 解答）；3 次课堂 quiz、2 次线下期中、线下 final；quiz 10%/参与 5%/考试 85%（25/25/35）；日期 2026-10-01、11-05、12-15；资源页列 Spring 2020、Fall 2020、Fall 2022 录像 | 课程页公开；Ed/Gradescope/线下考试与录音需选课；YouTube Fall 2022、B 站为往期第三方 | 纠正旧“13 次书面作业/只有书面作业”与指南中“无教材”说法；改为 DPV；补 policies/resources；保留原 CS170 YouTube/B 站链接并标为往期 |
+| `CS170` | Fall 2026 主页、Policies、Resources（均 200）：Haghtalab/Wright；TueTh 9:30–10:59；先修 CS61B+CS70；DPV 教材；14 次可选不计分作业（周日出、周六 22:00+119 分钟宽限、Gradescope、周一 22:00 解答）；3 次课堂 quiz、2 次线下期中、线下 final；quiz 10%/参与 5%/考试 85%（25/25/35）；日期 2026-10-01、11-05、12-15；资源页列 Spring 2020、Fall 2020、Fall 2022 录像 | 课程页公开；候补学生可访问全部课程资料并通过 Gradescope 交作业；测验在课堂上举行，考试须到场，课程未计划安排补测、补考或远程参加方式；YouTube Fall 2022、B 站为往期第三方 | 纠正旧“13 次书面作业/只有书面作业”与指南中“无教材”说法；改为 DPV；补 policies/resources；保留原 CS170 YouTube/B 站链接并标为往期 |
 | `CS61B` | 详见下节专项复核 | 详见下节 | 详见下节 |
 | `MITLA` | OCW 18.06SC Fall 2011 课程页、Syllabus（200）：Strang；三单元；problem sets/3 次 unit exam/final 均含解答；估计约 150 小时；教材 4th ed (2009)/5th ed (2016)；2023-05-15 最后一课页 200；封面图 `linearalgebra5_Front.jpg` 200；3Blue1Brown 播放列表 200 | OCW 公开；3Blue1Brown 第三方 YouTube | 删除“数学大牛/年逾古稀/盗版 PDF/含泪购买/清华官方教材/向老先生致敬”等无来源或亲历表述；改为三项计算/证明核对与 8 周计划 |
 | `MITmaths` | OCW 18.01SC Fall 2010（Jerison，5 单元）与 18.02SC Fall 2010（Auroux，4 单元，先修 18.01）课程页/Syllabus（200）；自包含、不要求教材；每部分习题+单元考试及解答、final；3Blue1Brown 播放列表 200；自动更新块保留 | OCW 公开；3Blue1Brown 第三方 YouTube | 删除“油管数学网红/食用更佳/对自己数学基础自信的同学”等；保留全部原链接与自动更新块；数值核对与 8 周计划 |
@@ -110,3 +110,9 @@
 - 派生数据核对：`catalog-routes.json` 相对基线无 diff；`course-search-index.json` 148 条中仅本卡 14 条变化；`course-revisions.json` 296 条中仅本卡 28 条变化，`lastModified` 由正文提交 `3567962` 的 Git 时间生成（示例 `2026-12-21T21:52:23.000Z`，即本地 2026-12-22），未手填。
 - 保留性审计：`H1 changed 0`、`Existing H2/H3 missing 0`；基线 123 处 URL 出现（66 个去重）全部保留，`missing_urls 0`；新增 19 个去重 URL 均实际访问返回 200（CUvids 采集时超时，仅保留原链接）；`git diff --check b191994..HEAD` 退出码 0。
 - 内部文档隔离：`public/`、`course-content/`、`.next/server/` 与 `.next/static/` 未检出 `course-description-algorithms-math` 文件名或正文内容，构建路由无 `/api/docs`。
+
+## 独立评审问题修复验证
+
+- 以评审版本 `ec9d6df` 的课程正文和指南运行 4 项新增回归测试，4 项均因内容断言失败。修复后，同一组测试全部通过，覆盖两门 Coursera 课程的证书及访问说明、Fall 2026 CS 170 候补学生提交作业的权限，以及课堂测验和线下考试要求。
+- `npm run test:seo` 通过 394 项测试，`npm run lint` 通过，生产构建生成了全部 445 个页面。
+- 构建只更新了 4 份双语课程正文对应的修订记录，搜索索引和路由索引没有变化。

@@ -2019,6 +2019,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(section, locale === 'en' ? /Access notes:.*Enroll.*free access to videos and autograder submissions/i : /访问限制：.*免费选课后.*观看视频.*提交作业接受自动评测/)
     assert.doesNotMatch(section, locale === 'en' ? /certificates? (?:depend on|follow)/i : /证书(?:受|取决于)/)
   })
+
+  test(`Fall 2026 CS 170 lets waitlisted students submit homework on Gradescope (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-structures-algorithms/CS170')
+    const section = course.content.split('\n## ').find(section => section.startsWith(`${accessHeading}\n`))
+    assert.ok(section, 'Missing course access section')
+    assert.match(section, locale === 'en' ? /waitlisted students have access to all course materials and are expected to.*submit assignments/i : /候补学生可以访问全部课程资料.*应.*提交作业/)
+    assert.match(section, locale === 'en' ? /Access notes:.*waitlisted students can submit homework through Gradescope/i : /访问限制：.*候补学生可通过 Gradescope 提交作业/)
+    assert.match(section, locale === 'en' ? /quizzes take place in class and exams are in person/i : /测验在课堂上举行，考试须到场/)
+    assert.match(section, locale === 'en' ? /no plans for alternate or remote quizzes or exams/i : /未计划为测验或考试安排补测、补考或远程参加方式/)
+    const guide = courseGuides['data-structures-algorithms/CS170']
+    const version = locale === 'en' ? guide.en.version : guide.zh!.version
+    assert.match(version, locale === 'en' ? /waitlisted students can submit homework through Gradescope/i : /候补学生可通过 Gradescope 提交作业/)
+  })
 }
 
 test('algorithms and math rewrites document verified versions, access limits and course facts', async () => {

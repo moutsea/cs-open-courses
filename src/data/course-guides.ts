@@ -257,7 +257,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: 'CS61B and CS70 are the prerequisites. Comfort with induction, discrete probability, and writing rigorous correctness and complexity proofs is required.',
       steps: ['Read the linked DPV sections before each lecture topic and write a one-page algorithm summary.', 'Attempt the optional weekly homework before reading the Monday solutions, then typeset at least three answers in LaTeX.', 'Finish with NP-completeness, randomized algorithms, and online algorithms, checking implementations against brute force on small inputs.'],
       pitfalls: 'Recognising a familiar problem pattern is not a proof. Name the invariant or recurrence and justify the bound; Fall 2026 homework is optional and ungraded, so self-discipline matters.',
-      version: 'Checked 2026-12-22 against the Fall 2026 site. Homework is optional, with three in-class quizzes, two in-person midterms, and an in-person final; Ed, Gradescope, and recordings require enrollment.'
+      version: 'Checked 2026-12-22 against the Fall 2026 site. Homework is optional, and waitlisted students can submit homework through Gradescope. The course has three in-class quizzes, two in-person midterms, and an in-person final.'
     },
     zh: {
       title: 'CS170 算法中文课程资料：讲义、作业与难度',
@@ -265,7 +265,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: '先修要求是 CS61B 与 CS70：需要熟悉归纳法与离散概率，能独立写出正确性证明与复杂度分析。',
       steps: ['按课程链接阅读 DPV 对应章节，先写一页问题与算法摘要。', '在查看周一公布的解答前完成每周可选习题，至少用 LaTeX 排版三份解答。', '最后处理 NP 完全性、随机算法与在线算法，并用小规模程序与暴力解核对实现。'],
       pitfalls: '认出熟悉题型不等于证明：应写出不变量或递推式并说明复杂度；Fall 2026 习题不计分，需要自行安排进度。',
-      version: '2026-12-22 核对 Fall 2026 课程网站：每周可选书面习题、三次课堂测验、两次线下期中与一次线下期末；Ed、Gradescope 与课程录像需要选课权限。'
+      version: '2026-12-22 核对 Fall 2026 课程网站。每周书面习题为可选练习，候补学生可通过 Gradescope 提交作业。课程安排三次课堂测验、两次线下期中考试和一次线下期末考试。'
     }
   },
   'database-systems/CS186': {
