@@ -1611,6 +1611,20 @@ test('GAMES103 shows Ohio State on both course pages and search API responses', 
   }
 })
 
+test('GAMES101 assignments 5–7 use the archive executable name in both locales', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/GAMES101')
+      for (const number of [5, 6, 7]) {
+        const label = locale === 'en' ? `Assignment ${number}` : `作业 ${number}`
+        const assignment = course.content.split('\n').find(line => line.startsWith(`- **${label} `)) || ''
+        assert.match(assignment, /`\.\/RayTracing`/, label)
+        assert.doesNotMatch(assignment, /`\.\/Raytracing`/, label)
+      }
+    })
+  }
+})
+
 test('GAMES101 explains the unavailable Assignment 3 starter in both locales', async () => {
   const path = 'computer-graphics/GAMES101'
   const archive = 'http://games-cn.org/forums/topic/allhw/'
