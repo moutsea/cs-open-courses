@@ -1485,6 +1485,22 @@ test('CMU MeshEdit checks required and selected A2 operations in both locales', 
   }
 })
 
+test('CS148 requires original focal geometry and at least half the overall geometry from scratch', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+      const en = locale === 'en'
+      const project = course.content.split('\n').find(line => line.startsWith(en ? '- **Final Project:' : '- **期末项目：')) || ''
+      const finalWeek = course.content.split(en ? '### Week 10:' : '### 第 10 周：')[1]?.split('\n## ')[0] || ''
+      for (const text of [project, finalWeek]) {
+        assert.match(text, en
+          ? /main geometry[^.]*from scratch[^.]*at least half[^.]*scene geometry/i
+          : /从零制作主体几何[^。]*至少一半[^。]*场景几何/)
+      }
+    })
+  }
+})
+
 test('CS148 distinguishes Cycles project deliverables from ray tracer exercises', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-graphics/CS148')
