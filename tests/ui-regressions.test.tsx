@@ -34,7 +34,7 @@ async function setup(t: TestContext, mobile = false) {
     })
   }
   const globals = {
-    window, self: window, document: window.document, navigator: window.navigator,
+    window, self: window, document: window.document, navigator: window.navigator, Event: window.Event,
     Node: window.Node, Element: window.Element, HTMLElement: window.HTMLElement,
     HTMLInputElement: window.HTMLInputElement, HTMLButtonElement: window.HTMLButtonElement,
     HTMLAnchorElement: window.HTMLAnchorElement, HTMLFieldSetElement: window.HTMLFieldSetElement,
@@ -496,5 +496,48 @@ test('escape in the mobile category picker returns focus to its trigger', async 
   await act(async () => ui.document.dispatchEvent(new ui.window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
   assert.equal(trigger.getAttribute('aria-expanded'), 'false')
   assert.equal(ui.document.activeElement, trigger)
+  assert.deepEqual(ui.errors, [])
+})
+
+test('empty search results keep first-person-free copy in both locales and link to courses', async t => {
+  const ui = await setup(t)
+  const api = mockSearch(t)
+  for (const locale of ['en', 'zh'] as const) {
+    await ui.render(<ui.SearchResults query="zzz" locale={locale} page={1} />)
+    await act(async () => api.requests.at(-1)!.resolve(new Response(JSON.stringify({
+      results: [], total: 0, page: 1, totalPages: 0
+    }))))
+    const text = ui.document.body.textContent ?? ''
+    const isZh = locale === 'zh'
+    assert.doesNotMatch(text, isZh ? /我|咱|笔者|本人|亲测/ : /\b(?:I|me|my|mine|we|us|our|ours)\b/i)
+    assert.match(text, isZh ? /没有找到与 “zzz” 匹配的课程/ : /No results found for “zzz”/)
+    const link = [...ui.document.querySelectorAll('a[href]')]
+      .find(anchor => anchor.getAttribute('href') === (isZh ? '/zh/courses' : '/courses'))
+    assert.ok(link, 'courses link preserved')
+  }
+  assert.deepEqual(ui.errors, [])
+})
+
+test('course learning actions keep saving favorites and progress with first-person-free labels', async t => {
+  const ui = await setup(t)
+  const { default: CourseLearningActions } = await import('../src/components/CourseLearningActions')
+  const course = { path: 'data-structures-algorithms/CS61B', title: 'CS61B', locale: 'en' }
+  await ui.render(<CourseLearningActions course={course} />)
+  const text = ui.document.body.textContent ?? ''
+  assert.match(text, /Study progress/)
+  assert.doesNotMatch(text, /\b(?:I|me|my|mine|we|us|our|ours)\b/i)
+  const favorite = ui.document.querySelector('button')!
+  await ui.click(favorite)
+  assert.match(favorite.textContent ?? '', /Saved/)
+  const stored = JSON.parse(ui.window.localStorage.getItem('cs-courses-learning-library-v1') ?? '[]')
+  assert.equal(stored[0]?.path, course.path)
+  assert.equal(stored[0]?.favorite, true)
+  const select = ui.document.querySelector('select')!
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(ui.window.HTMLSelectElement.prototype, 'value')!.set!.call(select, 'in-progress')
+    select.dispatchEvent(new ui.window.Event('change', { bubbles: true }))
+  })
+  const updated = JSON.parse(ui.window.localStorage.getItem('cs-courses-learning-library-v1') ?? '[]')
+  assert.equal(updated[0]?.status, 'in-progress')
   assert.deepEqual(ui.errors, [])
 })

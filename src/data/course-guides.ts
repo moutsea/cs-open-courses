@@ -38,45 +38,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'data-structures-algorithms/CS61B': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-22',
     source: 'https://sp26.datastructur.es/',
     related: ['programming-introduction/python/CS61A', 'computer-architecture/CS61C'],
     en: {
       title: 'CS61B: Java, Data Structures & Self-Study Guide',
-      description: 'Study Berkeley CS61B with Java preparation, data structures, project guidance, official resources, and a suggested path from CS61A to CS61C.',
-      prerequisites: 'Be comfortable with functions, recursion, and basic programming. CS61A is a useful preparation; learn Java syntax alongside the opening exercises.',
-      steps: ['Set up Java, Git, and the course testing tools; finish the introductory exercises.', 'Implement lists, trees, and hash tables, then explain their invariants and running costs.', 'Work through the projects in your chosen semester and add tests for edge cases before moving on.'],
-      pitfalls: 'Passing a sample test is not enough. Check empty collections, resizing, aliasing, and the difference between an interface and its implementation.',
-      version: 'The linked Spring 2026 site is a fixed reference. Keep the skeleton code, project specifications, and tests from the same semester; grading access varies by offering.'
+      description: 'Plan Berkeley CS61B Spring 2026 or CS61BL Summer 2026 with Java data structures, projects, testing, and official resources.',
+      prerequisites: 'CS61A, CS88, or E7 or equivalent. The course assumes zero Java experience, but syntax moves quickly in the first weeks.',
+      steps: ['Set up Java, Git, and the course testing tools; complete the introductory exercises.', 'Implement lists, trees, hash tables, and graphs, and explain their invariants and running costs.', 'Use the Spring 2026 projects (4A–4D and 5A–5C) or the CS61BL Summer 2026 projects in order, with tests for edge cases.'],
+      pitfalls: 'Passing sample tests is not enough. Check empty structures, resizing, aliasing, and the interface-implementation distinction; keep one semester’s specs and skeleton together.',
+      version: 'Checked 2026-12-22. Spring 2026 lists 10 homeworks, mini-projects 0–3, and design projects 4–5; CS61BL Summer 2026 is an eight-week version with 21 lab pages, weekly homeworks, and four projects. Grades and submissions use Beacon and Gradescope.'
     },
     zh: {
       title: 'CS61B 中文版自学指南（数据结构与 Java 项目）',
-      description: '伯克利 CS61B 自学指南：从 Java 准备到链表、树、哈希表与课程项目，整理官方资料、先修要求和衔接 CS61A、CS61C 的学习路线。',
-      prerequisites: '建议先掌握函数、递归和基本编程，CS61A 可作为前置课程。Java 语法可以配合开课阶段的练习补齐。',
-      steps: ['配置 Java、Git 与课程测试工具，完成入门练习。', '亲手实现链表、树和哈希表，解释它们的不变量与操作复杂度。', '按所选学期推进项目，为边界条件编写测试，再进入下一阶段。'],
-      pitfalls: '不要只验证样例。重点检查空集合、扩容、引用共享，以及接口与实现的区别。',
-      version: '此处以 Spring 2026 官方站点为固定参考。项目要求、骨架代码和测试应使用同一学期；不同版本的评分服务开放范围可能不同。'
+      description: '伯克利 CS61B Spring 2026 与 CS61BL Summer 2026 自学指南：Java 数据结构、项目、测试与官方资料，衔接 CS61A、CS61C。',
+      prerequisites: '建议先掌握函数、递归和基本编程，CS61A、CS88 或 E7 可作为前置。课程假定 Java 零基础，但前几周语法进度较快。',
+      steps: ['配置 Java、Git 与课程测试工具，完成入门练习。', '亲手实现链表、树、哈希表与图，解释它们的不变量和操作复杂度。', '按所选学期推进项目：Spring 2026 的 4A–4D、5A–5C，或 CS61BL Summer 2026 的四个项目，并为边界条件编写测试。'],
+      pitfalls: '不要只验证样例。重点检查空结构、扩容、引用共享，以及接口与实现的区别；项目说明、骨架代码和测试必须来自同一学期。',
+      version: '2026-12-22 核对：Spring 2026 有 10 次作业、Mini-project 0–3 与设计项目 4–5；CS61BL Summer 2026 为 8 周版本，含 21 个实验页面、每周作业与 4 个项目。成绩与提交使用 Beacon 与 Gradescope。'
     }
   },
   'programming-introduction/python/CS61A': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-21',
     source: 'https://cs61a.org/',
     related: ['programming-introduction/c/CS50', 'data-structures-algorithms/CS61B'],
     en: {
-      title: 'CS61A: Python, Scheme & Programming Abstractions',
-      description: 'Learn Berkeley CS61A with a self-study plan for Python, recursion, data abstraction, Scheme, and SQL, plus official exercises and follow-on courses.',
-      prerequisites: 'No prior course is required, but steady practice matters. If programming and debugging are both new, start with CS50 or a short Python introduction.',
-      steps: ['Practice Python expressions, functions, and environment diagrams.', 'Use small examples to understand recursion, higher-order functions, and data abstraction.', 'Complete the chosen offering’s projects and connect the ideas across Python, Scheme, and SQL.'],
-      pitfalls: 'Trace evaluation by hand before running code. Keep the return value of a function separate from what it prints, and identify the base case in recursive programs.',
-      version: 'The official homepage follows the current offering. Choose one semester and keep its homework, projects, and supporting materials together.'
+      title: 'CS61A: Python, Recursion & Program Abstractions',
+      description: 'Study Berkeley CS61A with Python, recursion, data abstraction, Gleam, SQL, and the Fall 2026 projects, plus official resources and CS50/CS61B links.',
+      prerequisites: 'Math 1A is a corequisite and may be taken concurrently; there is no formal programming prerequisite, though prior experience such as CS10 or AP Computer Science A is recommended.',
+      steps: ['Practice Python expressions, functions, environment diagrams, and recursion before moving to larger projects.', 'Build Hog, Cats, and Ants in order, using the checkpoints and local tests to verify each phase.', 'Study Gleam algebraic data types and interpreters, then complete either version of the Animator application project.', 'Connect the course to CS50 or CS10 for extra preparation and to CS61B for data structures and algorithms.'],
+      pitfalls: 'Trace evaluation by hand, separate return values from printed output, define recursive base cases, and follow the project collaboration, checkoff, Provenance, and AI-use rules.',
+      version: 'Checked 2026-12-21 against the Fall 2026 offering. Scheme is no longer taught; Gleam is used for functional programming and interpreters, and the final project uses AI-assisted application development. The public site and Composing Programs are open; Gradescope, Ed, PrairieLearn, Preceptor, and checkoffs require enrollment.'
     },
     zh: {
       title: 'CS61A 中文自学指南（Python、递归与程序抽象）',
-      description: '伯克利 CS61A 学习路线：Python、递归、数据抽象、Scheme 与 SQL，附官方练习入口、常见难点及 CS50、CS61B 衔接建议。',
-      prerequisites: '课程不要求前置课程，但需要持续练习。若编程和调试都完全陌生，可以先学习 CS50 或基础 Python。',
-      steps: ['练习 Python 表达式、函数和环境图。', '用小例子理解递归、高阶函数与数据抽象。', '完成所选学期的项目，比较 Python、Scheme 与 SQL 表达问题的方式。'],
-      pitfalls: '运行代码前先手动推演。分清返回值与打印结果，为递归写出明确的终止条件。',
-      version: '官方首页随学期更新。建议选定一个学期，使用配套的作业、项目和教材章节，避免混用要求。'
+      description: '伯克利 CS61A 中文自学指南：覆盖 Python、递归、数据抽象、Gleam、SQL 与 2026 秋季四个项目，附官方资源及 CS50、CS61B 衔接。',
+      prerequisites: 'Math 1A 可同期修读；没有正式编程先修要求，但建议具备 CS10 或 AP Computer Science A 等编程基础。',
+      steps: ['先练习 Python 表达式、函数、环境图与递归，再进入较大的项目。', '按顺序完成 Hog、Cats 与 Ants，用 checkpoint 和本地测试验证每个阶段。', '学习 Gleam 代数数据类型与解释器，再完成 Animator 两个语言版本中的一个。', '需要更多准备时可先看 CS50 或 CS10，后续用 CS61B 衔接数据结构与算法。'],
+      pitfalls: '养成手写推演习惯，区分返回值与打印输出，为递归写出终止条件，并遵守项目合作、checkoff、Provenance 与 AI 使用规则。',
+      version: '2026-12-21 核对：2026 秋季不再教授 Scheme，函数式编程与解释器改用 Gleam，最终项目加入 AI 辅助应用开发。公开站点与 Composing Programs 可访问；Gradescope、Ed、PrairieLearn、Preceptor 与 checkoff 面试需要选课权限。'
     }
   },
   'operating-systems/MIT6.S081': {
@@ -101,24 +101,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'programming-introduction/c/CS50': {
-    updatedAt: '2026-10-14',
+    updatedAt: '2026-12-21',
     source: 'https://cs50.harvard.edu/x/',
     related: ['programming-introduction/python/CS61A', 'data-structures-algorithms/CS61B'],
     en: {
       title: 'Harvard CS50x: Computer Science Self-Study Guide',
-      description: 'Start Harvard CS50x with a practical plan for C, algorithms, Python, SQL, and the final project, including preparation advice and official resources.',
-      prerequisites: 'No programming background is needed. Allow time for problem sets as well as lectures, and practice reading compiler errors from the beginning.',
-      steps: ['Follow the introductory programming material and solve small problems independently.', 'Work through C, memory, and algorithms before moving to Python and SQL.', 'Use the final project to combine what you learned; write down the problem, scope, and tests before building.'],
-      pitfalls: 'Watching a solution can hide gaps in understanding. Reduce difficult problem sets to smaller cases and use a debugger to explain each step.',
-      version: 'Use the year shown on the official CS50x site for problem-set instructions and submission policies. Archived years may use different assignments.'
+      description: 'Study Harvard CS50x 2026 with a plan for C, Python, SQL, web development, ten problem sets, and the final project, plus access notes and official resources.',
+      prerequisites: 'No programming background is needed. Submit ten problem sets and a final project. An edX account is needed for feedback. You may use CS50’s own AI tools, including the CS50 Duck. External AI is allowed only for the final project, which must still be your own work. Cite any use of external AI in code comments.',
+      steps: ['Work through Scratch and C with the week readings and problem sets, testing each program before moving on.', 'Move through arrays, algorithms, memory, and data structures, checking memory safety with Valgrind.', 'Port programs to Python, query SQL databases, and build web pages and Flask applications.', 'Test your final project from a clean start, upload the video, complete the form, submit the code and README with submit50, and verify the result in the gradebook by 2027-06-30.'],
+      pitfalls: 'Watching a solution hides gaps. Reduce hard problems to smaller cases, use a debugger, solve problem sets independently, and follow the final-project AI citation rule.',
+      version: 'Checked 2026-12-21. The 2026 site lists eleven weeks, ten problem sets, and a final project due 2027-06-30; OpenCourseWare is free, edX submission and paid certificates are separate, and the 2025 and 2024 archives remain online.'
     },
     zh: {
       title: '哈佛 CS50x 自学指南：编程入门与项目路线',
-      description: '零基础学习哈佛 CS50x：整理 C、算法、Python、SQL 与最终项目的学习顺序，提供官方资源、作业练习建议和后续课程路线。',
-      prerequisites: '不要求编程背景。除了观看讲座，也要为习题留出时间，从一开始就练习阅读编译器报错。',
-      steps: ['跟随入门内容学习编程，并独立完成小问题。', '先练习 C、内存与算法，再推进 Python 和 SQL。', '通过最终项目串联所学，动手前写清问题、范围和验证方法。'],
-      pitfalls: '看懂答案不代表能够独立解决问题。把困难习题拆成小案例，用调试器解释程序的每一步。',
-      version: '以 CS50x 官方网站标明的年份为准，使用对应的习题要求与提交说明；归档年份的作业可能不同。'
+      description: '零基础学习哈佛 CS50x 2026：整理 C、Python、SQL、Web 开发、10 个 Problem Set 与最终项目的学习顺序，附访问说明和官方资源。',
+      prerequisites: '不要求编程背景。需完成 10 个 Problem Set 与最终项目，自动反馈需要 edX 账号。可使用 CS50 自有的 AI 工具，包括 CS50 Duck。外部 AI 仅可用于最终项目，项目的核心工作仍须自行完成。使用外部 AI 时须在代码注释中注明来源。',
+      steps: ['先完成 Scratch 与 C，配合每周阅读和 Problem Set，每个程序先测试再继续。', '依次学习数组、算法、内存与数据结构，并用 Valgrind 检查内存安全。', '把程序改写为 Python，练习 SQL 查询，再完成网页与 Flask 应用。', '从干净环境测试最终项目，上传视频并填写表单，用 submit50 提交代码和 README，再在 2027-06-30 前打开成绩簿确认结果。'],
+      pitfalls: '只看答案会掩盖理解缺口。把难题拆成小例子，善用调试器，Problem Set 必须独立完成，最终项目使用 AI 时遵守注明规则。',
+      version: '2026-12-21 核对：2026 页面列出 11 周、10 个 Problem Set 和截止 2027-06-30 的最终项目；OpenCourseWare 免费，edX 提交与付费证书另行区分，2025 与 2024 归档仍在线。'
     }
   },
   'computer-architecture/CS61C': {
@@ -269,24 +269,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'data-structures-algorithms/CS170': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'https://cs170.org/',
     related: ['data-structures-algorithms/CS61B', 'data-structures-algorithms/6.006', 'data-structures-algorithms/6.046', 'advanced-mathematics/CS70'],
     en: {
       title: 'CS170 Study Guide: Efficient Algorithms, Notes & Homework',
-      description: 'Berkeley CS170 is the algorithm design course that replaces coding drills with proofs and complexity arguments, which is why it is rated only three stars of implementation difficulty but still demands real mathematical maturity. Roughly sixty hours covers divide and conquer, graph algorithms, shortest paths, minimum spanning trees, greedy methods, dynamic programming, union find, linear programming, network flow, NP-completeness, randomised algorithms, and hashing. There is no separate textbook in the usual sense: the course notes are the text, and they are written well enough to serve as a reference you keep returning to. Assessment is thirteen written homework sets, and LaTeX is the expected tool, so the course doubles as a gentle introduction to mathematical typesetting. Prerequisites are CS61B and CS70, since proofs and discrete probability are assumed throughout.',
-      prerequisites: 'CS61B and CS70 are the stated prerequisites: you need comfort with induction and discrete probability, plus the ability to read and write a correctness proof, not just run code.',
-      steps: ['Read the divide and conquer notes and solve the corresponding homework by hand before checking any solution sketch.', 'Work the graph chapter and its homeworks together, writing runtimes in terms of both vertices and edges every time.', 'Do the dynamic programming and greedy sets in one pass, and for each problem write down why the greedy choice is safe or why it fails.', 'Finish with NP-completeness and randomised algorithms, typesetting at least three solutions in LaTeX to build the habit.'],
-      pitfalls: 'Recognising a familiar problem pattern is not a proof; writing an answer that names dynamic programming without establishing the recurrence and the optimal substructure earns very little.',
-      version: 'Consult the current cs170.org offering for the semester-specific notes and homework set; archives differ in problem selection.'
+      description: 'Plan Berkeley CS170 Fall 2026 with divide-and-conquer, graphs, dynamic programming, NP-completeness, and written proof practice.',
+      prerequisites: 'CS61B and CS70 are the prerequisites. Comfort with induction, discrete probability, and writing rigorous correctness and complexity proofs is required.',
+      steps: ['Read the linked DPV sections before each lecture topic and write a one-page algorithm summary.', 'Attempt the optional weekly homework before reading the Monday solutions, then typeset at least three answers in LaTeX.', 'Finish with NP-completeness, randomized algorithms, and online algorithms, checking implementations against brute force on small inputs.'],
+      pitfalls: 'Recognising a familiar problem pattern is not a proof. Name the invariant or recurrence and justify the bound; Fall 2026 homework is optional and ungraded, so self-discipline matters.',
+      version: 'Checked 2026-12-22 against the Fall 2026 site. Homework is optional, and waitlisted students can submit homework through Gradescope. The course has three in-class quizzes, two in-person midterms, and an in-person final.'
     },
     zh: {
       title: 'CS170 算法中文课程资料：讲义、作业与难度',
-      description: '伯克利 CS170 中文课程资料：用证明与复杂度分析讲分治、图算法、动规、网络流与 NP 完全性，三星难度约 60 小时。无教材、讲义即教材，13 次 LaTeX 书面作业，附先修与推进方式。',
-      prerequisites: '先修要求是 CS61B 与 CS70：你需要熟悉归纳法与离散概率，能读懂也写得出正确性证明，而不只是把代码跑通。',
-      steps: ['读分治讲义后先手写作业，再看任何题解。', '图论一章与作业同步推进，每次写复杂度都要同时写出点数和边数。', '把动态规划与贪心两组作业连着做，逐题写清贪心选择为什么安全、或者为什么失败。', '最后处理 NP 完全性与随机算法，至少用 LaTeX 排三份解答以形成习惯。'],
-      pitfalls: '认出熟悉的题型不等于证明：只写一句「用动态规划」却不建立递推关系与最优子结构，几乎拿不到分。',
-      version: '以 cs170.org 当前学期的讲义与作业为准；不同学期的题目选择会有差异。'
+      description: '伯克利 CS170 Fall 2026 自学指南：分治、图、动态规划、网络流与 NP 完全性，含 DPV 教材、14 次可选书面习题与证明练习路线。',
+      prerequisites: '先修要求是 CS61B 与 CS70：需要熟悉归纳法与离散概率，能独立写出正确性证明与复杂度分析。',
+      steps: ['按课程链接阅读 DPV 对应章节，先写一页问题与算法摘要。', '在查看周一公布的解答前完成每周可选习题，至少用 LaTeX 排版三份解答。', '最后处理 NP 完全性、随机算法与在线算法，并用小规模程序与暴力解核对实现。'],
+      pitfalls: '认出熟悉题型不等于证明：应写出不变量或递推式并说明复杂度；Fall 2026 习题不计分，需要自行安排进度。',
+      version: '2026-12-22 核对 Fall 2026 课程网站。每周书面习题为可选练习，候补学生可通过 Gradescope 提交作业。课程安排三次课堂测验、两次线下期中考试和一次线下期末考试。'
     }
   },
   'database-systems/CS186': {
@@ -311,45 +311,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-graphics/GAMES101': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'http://games-cn.org/intro-graphics/',
     related: ['computer-graphics/GAMES202', 'computer-graphics/GAMES103', 'computer-graphics/15462', 'computer-graphics/CS148'],
     en: {
       title: 'GAMES101 Study Guide: Modern Graphics, 8 Projects & Book',
-      description: 'GAMES101 is the Chinese graphics course that most learners in the country start with, taught at UCSB and organised around the four pillars of modern computer graphics: rasterisation, geometric representation, light transport, and animation and simulation. Difficulty is three stars and the estimate is eighty hours, which makes it far gentler than its reputation suggests, provided you arrive with linear algebra, calculus, and C++. Each of the eight projects adds a small but complete piece of a renderer: you implement rasterisation and shading of a simple model, then ray tracing for better quality, with optional extensions that trade speed for fidelity. The textbook is Fundamentals of Computer Graphics, used as a reference rather than read cover to cover. The course exists to make clear that graphics is not OpenGL and not ray tracing, but a method for generating a whole virtual world.',
-      prerequisites: 'Linear algebra, advanced mathematics, and C++ are the stated prerequisites: you need matrix and vector manipulation plus enough calculus to read the rendering equation, and C++ to finish the projects.',
-      steps: ['Watch the transformation and rasterisation lectures, then complete the first two projects until a model renders correctly with correct depth.', 'Study shading and textures, and finish the shading project by comparing the output of each model you implement.', 'Move to geometry and light transport, implementing ray tracing and checking noise and convergence behaviour quantitatively.', 'Attempt the optional extensions on at least two projects, measuring render time against image quality.'],
-      pitfalls: 'The project skeletons invite you to fill in formulas without understanding the matrices, so keep a written derivation of each transform, otherwise ray tracing later feels like adjusting random parameters.',
-      version: 'Use the official games-cn course page and the UCSB course page for the current project set; the Bilibili recordings match the original release.'
+      description: "GAMES101 is UCSB's 22-lecture graphics course: rasterization, geometry, ray tracing and animation, with eight C++ projects and a final project.",
+      prerequisites: 'Linear algebra, calculus, algorithms and data structures, plus C++ for the assignments; the rasterizer projects also use CMake, Eigen, and OpenCV.',
+      steps: ['Set up a C++/CMake toolchain with Eigen and OpenCV, then finish Assignment 0 or verify the rasterizer builds locally.', 'Complete Assignments 1–2 and check the transformed wireframe and z-buffered triangles. For Assignment 3, practise shading, texture, bump, and displacement mapping in your own rasterizer.', 'Move through Bézier curves and ray tracing (Assignments 4–7), comparing images against references and measuring BVH or path-tracing runtime.', 'Finish the mass-spring rope (Assignment 8) and a self-designed renderer extension; keep README files and result images for each deliverable.'],
+      pitfalls: 'Matrix sign conventions and reversed depth cause flipped images in the early rasterizer; ray tracing later fails silently on BVH edge cases or missing sampling weights. Keep build folders out of archives and label any self-study extension.',
+      version: 'Checked 2026-12-21. Spring 2020 recordings, slides, and BBS posts are public. The Assignment 3 starter was unavailable when checked. Its correction notice remains in the BBS archive. SmartChair submission and grading are closed. The original Ubuntu 18.04 VM is optional legacy tooling.'
     },
     zh: {
       title: 'GAMES101 图形学中文资料：8 个 Project 与教材',
-      description: 'GAMES101 中文课程资料：按光栅化、几何、光传播、动画四大板块讲现代图形学，三星难度约 80 小时。八个 Project 从光栅化做到光线追踪，教材 Fundamentals of Computer Graphics，附先修与顺序。',
-      prerequisites: '先修要求是线性代数、高等数学与 C++：需要熟练做矩阵与向量运算，能读懂渲染方程里的积分，并用 C++ 完成作业。',
-      steps: ['看完变换与光栅化两讲，完成前两个 Project，直到模型能正确渲染且深度关系正确。', '学习着色与纹理后完成着色 Project，逐个对比自己实现的每种模型输出。', '进入几何与光传播部分，实现光线追踪并定量观察噪声与收敛情况。', '至少在两个 Project 上尝试可选拓展，把渲染耗时与画面质量一起记录下来。'],
-      pitfalls: '骨架代码很容易让人直接抄公式而不理解矩阵，务必把每个变换的推导写下来，否则后面做光线追踪就像在盲调参数。',
-      version: '以 games-cn 官方页面与 UCSB 课程页面的当前 Project 集合为准；B 站视频对应最初发布版本。'
+      description: 'GAMES101 中文学习指南：22 讲覆盖光栅化、几何、光线追踪与动画，含 8 个 C++ 作业、教材与先修要求。',
+      prerequisites: '先修要求是线性代数、微积分、算法与数据结构及 C++；光栅化作业还需 CMake、Eigen 与 OpenCV。',
+      steps: ['准备 C++/CMake、Eigen 与 OpenCV 环境，完成作业 0 或确认光栅化框架能在本机编译运行。', '完成作业 1–2，检查变换后的线框与带深度缓冲的实体三角形。作业 3 可自行在光栅化器中练习着色、纹理、凹凸与位移渲染。', '推进 Bézier 曲线与光线追踪作业 4–7，对照参考图验证结果，并记录 BVH 或路径追踪的耗时。', '完成质点弹簧绳子作业 8 和自拟渲染扩展；每份交付保留 README 与结果图片。'],
+      pitfalls: '早期光栅化作业常因矩阵符号和深度取反导致画面翻转；后期光线追踪则容易在 BVH 边界情况或采样权重上出错。提交包不要残留构建目录，自拟扩展需明确标注。',
+      version: '2026-12-21 核对。2020 年春季录像、课件与 BBS 归档仍公开。作业 3 更正帖可查阅，核对时作业 3 起始包不可下载。SmartChair 提交与批改已关闭，原始 Ubuntu 18.04 虚拟机为可选的旧环境。'
     }
   },
   'data-structures-algorithms/6.006': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/',
     related: ['data-structures-algorithms/CS170', 'data-structures-algorithms/6.046', 'data-structures-algorithms/CS61B', 'programming-introduction/python/CS61A'],
     en: {
       title: 'MIT 6.006 Algorithms Study Guide: CLRS & Problem Sets',
-      description: 'MIT 6.006 is the algorithms course from MIT EECS, published in full through OpenCourseWare, and it is five stars of difficulty with a hundred hours or more of expected work. The markdown is blunt about the focus: compared with a C++ data structures course such as CS106B, 6.006 spends far more time explaining the algorithms themselves, while still covering classical data structures such as AVL trees. That makes it the natural next step after you have finished an introductory programming course, and it is also famously hard, so plan for the difficulty rather than being surprised by it. The textbook is Introduction to Algorithms, the CLRS volume, Python is the implementation language, and the Fall 2011 lectures, problem sets, and solutions are all online for self-checking.',
-      prerequisites: 'The stated prerequisite is an introductory programming course such as CS50, CS61A, CS106A, or an equivalent: you need basic Python and enough comfort with proofs to follow the analysis.',
-      steps: ['Start from the Fall 2011 OpenCourseWare schedule and map each lecture to its problem set before watching anything.', 'Watch a lecture, then attempt its problem set immediately, and only compare against the published solutions afterwards.', 'When a classical structure such as an AVL tree appears, implement it in Python from scratch and check its invariants with your own tests.', 'Read the matching CLRS chapters for the proofs the lectures compress, and keep a one-page summary of the cost of each operation.'],
-      pitfalls: 'The problem sets look short but are proof-based, so memorising CLRS chapter conclusions without attempting the recurrences yourself leaves you unable to adapt an algorithm to a new constraint.',
-      version: 'The published version is the Fall 2011 offering on OpenCourseWare; newer MIT offerings exist but this is the complete public recording.'
+      description: 'Use MIT 6.006 Fall 2011 OpenCourseWare to study algorithms, AVL trees, hashing, graphs, and dynamic programming with Python problem sets.',
+      prerequisites: 'Python plus 6.01 and 6.042J or equivalent: recursion, asymptotic analysis, induction, and discrete probability are expected before the first problem set.',
+      steps: ['Start from the Fall 2011 OpenCourseWare calendar and map each lecture to its seven problem sets.', 'Attempt each problem set’s Python and theory parts before opening the published solutions or ZIP test data.', 'Implement AVL trees, hash tables, shortest paths, and dynamic programming routines, then compare outputs with brute force on small inputs.'],
+      pitfalls: 'Problem sets combine programming with proofs; memorising CLRS conclusions without attempting recurrences leaves algorithms hard to adapt, and sample-test success does not prove correctness.',
+      version: 'Checked 2026-12-22 against MIT 6.006 Fall 2011 OpenCourseWare. The archive is public; Gradetacular is unavailable, so programming answers use the published ZIP test data for self-grading.'
     },
     zh: {
       title: 'MIT 6.006 算法中文学习指南：CLRS 与习题',
-      description: 'MIT 6.006 中文学习指南：OCW 完整公开的算法课，重心在算法讲解而非 C++ 数据结构，兼收 AVL 树等经典结构，五星难度约 100 小时。教材 CLRS，语言 Python，附先修与 Fall 2011 视频、习题用法。',
-      prerequisites: '先修要求是计算机导论类课程，如 CS50、CS61A、CS106A 或同等水平：你需要会基础 Python，并能跟住课上的证明与分析。',
-      steps: ['先从 OCW Fall 2011 的课程表入手，把每一讲与对应习题集对应起来再开始看视频。', '看完一讲就立刻做该讲习题，做完再对照官方公开的解答。', '遇到 AVL 树这类经典数据结构时用 Python 从零实现，并写自测检查不变量。', '对视频里压缩掉的证明，去读 CLRS 对应章节，并为每种操作整理一页复杂度小结。'],
-      pitfalls: '习题看着短但都是证明题，只背下 CLRS 的章末结论而不自己推递推式，遇到新约束就完全无法改造算法。',
-      version: '公开版本为 OpenCourseWare 上的 Fall 2011 学期；MIT 后续学期另有开课，但这是目前最完整的公开录制。'
+      description: 'MIT 6.006 中文学习指南：Fall 2011 OCW 的算法、AVL 树、哈希、图与动态规划，含 7 套 Python 习题和 CLRS 用法。',
+      prerequisites: '先修要求是 Python、6.01 与 6.042J 或同等基础：需要会递归编程、渐近分析、归纳法与基础概率。',
+      steps: ['从 OCW Fall 2011 课程表入手，把每一讲与 7 套习题对应起来。', '每套习题先独立完成 Python 与理论部分，再打开官方解答或 ZIP 测试数据。', '用 Python 从零实现 AVL 树、哈希表、最短路与动态规划，并在小输入上与暴力解对拍。'],
+      pitfalls: '习题同时包含编程与证明：只背 CLRS 结论而不推递推式，遇到新约束就难以改造算法；样例通过也不等于正确。',
+      version: '2026-12-22 核对 MIT 6.006 Fall 2011 OpenCourseWare。归档公开；Gradetacular 不再提供，编程题使用公开 ZIP 测试数据自行评分。'
     }
   },
   'machine-learning/CS189': {
@@ -518,45 +518,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'http://www.inference.org.uk/mackay/itila/',
     related: ['machine-learning/CS229', 'deep-learning/CS224n', 'data-structures-algorithms/6.006', 'machine-learning-systems/MLC'],
     en: {
       title: 'Cambridge Information Theory & Neural Networks Study Guide',
-      description: 'This is the Cambridge information theory course taught by Sir David MacKay, and it is the rare case where the recordings, the textbook, and the exercises all come from the same author. Difficulty is three stars and the estimate is only thirty to fifty hours, which makes it one of the best value theory courses here. The prerequisites are calculus, linear algebra, and probability and statistics; any language is acceptable, with Python preferred. The textbook, Information Theory, Inference, and Learning Algorithms, is downloadable free from the course site, and every lecture ends by pointing at the exercises to attempt from it. Work through entropy and coding first, then inference and neural networks.',
+      description: 'Study David MacKay’s information theory and inference with a free textbook, 16 lectures, and exercises on coding, LDPC, and neural networks.',
       prerequisites: 'The stated prerequisites are calculus, linear algebra, and probability and statistics; any language is acceptable for the exercises, with Python preferred.',
-      steps: ['Read the chapters on entropy and source coding while watching the matching lectures, and do the textbook exercises the lecturer sets at the end of each video.', 'Work the channel capacity and coding chapters next, proving the bounds on paper before writing any code.', 'Move to the inference chapters and implement one message passing algorithm by hand on a small graph first.', 'Finish with the neural network and clustering chapters, noting which ideas later became standard deep learning practice.'],
-      pitfalls: 'The lectures are gentle but the textbook is not: watching every video without working the exercises leaves you able to recite entropy but unable to compute a channel capacity.',
-      version: 'Use the version currently published on the official inference.org.uk site; the recordings released there match that textbook.'
+      steps: ['Read the entropy and source-coding chapters while watching the matching lectures, then solve the textbook exercises at the end of each lecture.', 'Work through channel capacity and coding chapters, proving bounds on paper before writing code.', 'Implement one message-passing algorithm on a small graph, then finish with clustering and neural-network chapters.'],
+      pitfalls: 'The lectures are accessible but the textbook is demanding; watching every video without solving exercises leaves definitions memorised but channel capacity uncomputed.',
+      version: 'Checked 2026-12-22 against the official inference.org.uk book site (last modified 2014). The book is CUP 2003 with a free PDF (fourth printing, March 2005); linked YouTube/Bilibili recordings are third-party.'
     },
     zh: {
       title: '剑桥 信息论与模式识别：课程资料',
-      description: '剑桥信息论与模式识别中文资料：从熵与编码讲到聚类、神经网络与推理，三星难度 30–50 小时。经典教材在官网可免费下载，附先修与看视频做课后题的路线。',
+      description: '剑桥 David MacKay 信息论、模式识别与神经网络学习指南：免费教材 PDF、16 讲第三方录像，覆盖熵、编码、LDPC 与贝叶斯推断。',
       prerequisites: '官方先修要求是微积分、线性代数与概率统计；编程语言不限，课程建议用 Python。',
-      steps: ['看熵与信源编码部分视频时同步读对应章节，并做完每讲结尾指定的教材习题。', '接着读信道容量与编码章节，先把不等式证明写在纸上，再写代码验证。', '进入推理章节，选一个消息传递算法在小图上手工推一遍，再用代码复现。', '最后看神经网络与聚类部分，记录其中哪些想法后来成了深度学习的标准做法。'],
+      steps: ['阅读熵与信源编码章节时同步观看对应讲座，并完成每讲结尾的教材习题。', '学习信道容量与编码章节，先在纸上证明不等式，再写代码验证。', '在小图上实现一种消息传递算法，最后阅读聚类与神经网络章节并记录与现代深度学习的联系。'],
       pitfalls: '视频讲得温和但教材很难：只看视频不做课后题，最后能背出熵的定义，却算不出一个信道容量。',
-      version: '以 inference.org.uk 官方页面当前版本为准，视频与教材配套发布。'
+      version: '2026-12-22 核对 inference.org.uk 官方教材网站（最后修改 2014 年）。教材为 CUP 2003 版并提供免费 PDF（2005 年第 4 次印刷）；YouTube 与 B 站录像均为第三方搬运。'
     }
   },
   'programming-introduction/c/Duke-Coursera-Intro-C': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://www.coursera.org/specializations/c-programming',
     related: ['programming-introduction/c/CS50', 'data-structures-algorithms/CS61B', 'computer-systems-basics/CSAPP', 'operating-systems/MIT6.S081'],
     en: {
       title: 'Duke C Programming Specialization Study Guide',
-      description: 'The Duke C specialisation is the course to take when you can write C but do not really understand what the machine does with your variables. It is rated four stars and estimated at about one hundred ten hours, with no formal prerequisites, and it spends real time on frames, stack memory, and heap memory before attacking pointers, the part most beginners never properly learn. The debugging training is the other reason to take it: you work hands on with GDB and Valgrind instead of being told to add print statements, and the assignments include basic Git practice. The instructor suggests Emacs for the homework, so it doubles as an editor introduction.',
-      prerequisites: 'The stated prerequisite is none, so this is a genuine entry point, though you will move faster if you have written code in some language before.',
-      steps: ['Work the memory model material first: draw the frame, stack, and heap layout for every example until you can do it without looking.', 'Do the pointer and string assignments before any linked structure work, and run every program under Valgrind to read the errors it reports.', 'Learn the debugger properly with the GDB exercises: set breakpoints, inspect frames, and step through a program you did not write.', 'Use Emacs for at least one full assignment as the instructor suggests, and commit the work to Git as the course asks.'],
-      pitfalls: 'The course is labelled introductory, so it is tempting to skim the memory chapters, which are precisely the material that later makes pointers and heap bugs legible.',
-      version: 'Use the current version of the Coursera specialisation; the course may require payment according to the course page.'
+      description: 'Study Duke\'s four-course C specialization: algorithms, compilation, GDB and Valgrind, pointers, dynamic memory, files, and a Monte Carlo poker project.',
+      prerequisites: 'No prior programming experience is required; the four-course series starts with programming fundamentals and builds toward pointers, recursion, and dynamic memory.',
+      steps: ['Start with the Seven Steps process and C fundamentals, writing small tested programs.', 'Use GDB and Valgrind on planned programs to diagnose memory errors and leaks.', 'Practice pointers, arrays, strings, recursion, dynamic allocation, and file input/output under Valgrind.', 'Assemble the sorting component and Monte Carlo poker simulation, checking small cases against exact probabilities.'],
+      pitfalls: 'Skipping memory-model practice makes pointer and heap bugs opaque; validate inputs before computing, check boundary cases, and run Valgrind after every allocation change.',
+      version: 'Checked 2026-12-21. Coursera lists four courses totaling 84 course hours and estimates five months at 10 hours per week; free enrollment is listed, while verified certificates and Coursera Plus are paid and audit access can vary.'
     },
     zh: {
       title: '杜克 C 程序设计专项：指针与 GDB 训练',
-      description: '杜克 C 程序设计专项中文资料：把 frame、栈与堆内存、指针讲透，配 GDB 与 Valgrind 调试训练和少量 Git 练习，四星难度约 110 小时。课程在 Coursera、可能收费，作业建议用 Emacs，附先修与推进建议。',
-      prerequisites: '官方写的是无先修要求，因此可以作为 C 语言起点；但若写过任何语言，推进会明显更快。',
-      steps: ['先啃内存模型部分，为每个例子画出 frame、栈与堆的布局，直到不看笔记也能画对。', '指针与字符串作业放在链表类作业之前做，每个程序都用 Valgrind 跑一遍，看清它报什么错。', '用 GDB 练习把调试器学会：打断点、看栈帧、单步执行一段不是你写的代码。', '至少有一个完整作业按老师建议用 Emacs 完成，并按课程要求用 Git 提交。'],
-      pitfalls: '课名带「入门」容易让人略过内存那几章，而后面读不懂指针和堆错误，缺的正是这部分。',
-      version: '以 Coursera 专项课程当前版本为准；课程可能需要付费，具体以平台页面为准。'
+      description: '杜克大学 C 程序设计专项中文指南：四门 Coursera 课程覆盖算法、编译、GDB 与 Valgrind 调试、指针、动态内存、文件与蒙特卡洛扑克项目。',
+      prerequisites: '官方无先修要求；四门课从编程基础开始，逐步进入指针、递归与动态内存。',
+      steps: ['先从 Seven Steps 与 C 基础开始，编写并测试小程序。', '用 GDB 与 Valgrind 调试有规划的程序，定位内存错误与泄漏。', '在 Valgrind 监控下练习指针、数组、字符串、递归、动态分配与文件输入输出。', '整合排序模块与蒙特卡洛扑克模拟，用小规模精确概率核对结果。'],
+      pitfalls: '跳过内存模型会让指针和堆错误难以理解；计算前先校验输入，覆盖边界条件，每次改动分配逻辑后运行 Valgrind。',
+      version: '2026-12-21 核对：Coursera 列出四门课共 84 学时，预计每周 10 小时约 5 个月完成；页面显示可免费注册，付费证书与 Coursera Plus 另行收费，免费旁听范围可能因课程而异。'
     }
   },
   'computer-architecture/DDCA': {
@@ -707,24 +707,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'web-development/mitweb': {
-    updatedAt: '2026-10-23',
-    source: 'https://weblab.is/',
+    updatedAt: '2026-12-22',
+    source: 'https://site.weblab.is/',
     related: ['programming-introduction/c/CS50', 'database-systems/CS186', 'computer-networks/CS144', 'programming-introduction/python/CS61A'],
     en: {
       title: 'MIT Web Development Crash Course: IAP Guide',
-      description: 'MIT runs a four week Independent Activities Period every January, and this web development crash course is one of the things that comes out of it: a month in which you design, build, style, and wire up a website from nothing. Difficulty is three stars and the time commitment genuinely varies by learner, since the course is built for people who want a working full stack toolkit rather than a systematic theory of the web. The stack is JavaScript with HTML and CSS plus a NoSQL database, so the prerequisite is simply fluency in at least one programming language. Everything lives on the course site, including the schedule that maps assignments to weeks.',
-      prerequisites: 'Fluency in at least one programming language is the stated prerequisite; there is no web experience requirement because the course starts from an empty page.',
-      steps: ['Pick a small site idea in week one and build it as you go, instead of waiting until all the lectures are finished.', 'Get HTML and CSS working first with static pages, then add JavaScript behaviour once the layout survives a resize.', 'Add the NoSQL database layer in the later weeks and wire it to a form so the site actually stores something.', 'Deploy what you built and keep the schedule page open, since assignments are listed there rather than in a separate syllabus.'],
-      pitfalls: 'Tutorial hell is the real risk: following along without rebuilding the site from an empty folder means you finish with a working demo that you cannot reproduce.',
-      version: 'Taught during the four week January IAP period; use the current material on the course site.'
+      description: 'MIT web.lab (6.9620) is an IAP web class and competition: two weeks of HTML, CSS, JavaScript, React, Node.js, and MongoDB lectures, then a team project.',
+      prerequisites: 'No web development experience is required; the class is designed for beginners, though basic programming comfort and Git or terminal setup help.',
+      steps: ['Set up Git, Node.js, VS Code, and a repository; follow the HTML/CSS, JavaScript, and React workshops with the public Catbook materials.', 'Form a team of up to three, submit ten theme ideas, and pitch one idea with two design mockups.', 'Build an MVP with login, dynamic content, a working database, and a core feature; deploy and test it in Chrome or Firefox.', 'Submit before the final deadline, cite every third-party asset in the README, and prepare a live demo.'],
+      pitfalls: 'All four milestones are required for credit; the Milestone 1 pitch is in person; a broken link, login, or crash during judging removes a team from semifinals; competition development cannot start before the announced IAP kickoff.',
+      version: 'Checked 2026-12-22 against the 2026 IAP edition (January 5–30, 2026; 6.9620, formerly 6.148) on site.weblab.is. The legacy weblab.mit.edu domain and weblab.is root currently redirect to an unrelated link-shortcut app.'
     },
     zh: {
       title: 'MIT Web 开发速成课：全栈建站四周',
-      description: 'MIT Web 开发速成课中文资料：在 1 月 IAP 的四周里从零做完一个网站的设计、搭建、美化与交互，覆盖 JavaScript、HTML/CSS 与 NoSQL，三星难度、学时因人而异。官网提供资料与 Schedule，附推进路线。',
-      prerequisites: '先修要求是掌握至少一门编程语言；不要求 Web 经验，课程从空白页面开始。',
-      steps: ['第一周就定一个很小的站点想法，边学边写，不要等所有课看完再动手。', '先把 HTML/CSS 静态页面做到缩放不塌，再加 JavaScript 交互。', '后几周接上 NoSQL 数据库，并把它接到表单上，让站点真的能存数据。', '把做出来的站点部署上线，并始终对照课程 Schedule，作业是按周列在那里的。'],
-      pitfalls: '最大的坑是跟着视频抄：不从空文件夹自己重做一遍，最后只会得到一个自己复现不出来的 demo。',
-      version: '课程在每年 1 月的四周 IAP 期间开设，以官网当前资料为准。'
+      description: 'MIT web.lab（6.9620）是 1 月 IAP 的 Web 开发课程与竞赛：前两周讲授 HTML、CSS、JavaScript、React、Node.js 与 MongoDB，后两周完成团队项目。',
+      prerequisites: '不要求 Web 开发经验，课程面向零基础学习者；具备基础编程能力并会配置 Git、终端与 VS Code 更便于跟上进度。',
+      steps: ['配置 Git、Node.js、VS Code 与仓库，用公开 Catbook 材料完成 HTML/CSS、JavaScript 与 React 工作坊。', '组建不超过三人的团队，提交十个年度主题想法，并用两份设计稿完成项目宣讲。', '做出包含登录、动态内容、真实数据库与核心功能的 MVP，部署后在 Chrome 或 Firefox 中测试。', '在最终截止前提交，在 README 标注全部第三方素材来源，并准备现场演示。'],
+      pitfalls: '四个里程碑都影响学分；Milestone 1 宣讲必须线下参加；评审时链接、登录或页面崩溃会失去半决赛资格；竞赛项目不得在公布的 IAP 开始时间前动工。',
+      version: '2026-12-22 对照 site.weblab.is 的 2026 年 IAP 版本（2026-01-05 至 01-30，6.9620，原 6.148）。旧域名 weblab.mit.edu 与 weblab.is 根页面目前指向无关的短链接应用。'
     }
   }
 }
