@@ -317,6 +317,21 @@ Generated SEO routes and 296 course revisions
 - 重新生成派生数据，296 条正文修订记录中只更新 NJUOS 双语两条。检查 434 个 URL 的 sitemap XML，两个 NJUOS 页面的 `lastmod` 均为 `2026-12-22T19:58:21.000Z`，两个 6.042J 页面的 `lastmod` 仍为 `2026-12-22T09:04:56.000Z`。搜索索引和路由表无变化。
 - 串行验证通过 SEO 测试 569/569、全量测试 897/897、TypeScript、lint 和 `git diff --check`。
 
+## COS318、NJUOS M1 和 DDCA 复审返工（2026-12-23）
+
+评审版本为 `fc825f464c38773d66807308d0a011af7469c907`。完整 C06 复审仍以 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6` 为基线。
+
+| 提交 | 双语修订与依据 |
+| --- | --- |
+| `e590280` | 按 [Princeton COS318 Fall 2020 项目 1](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project1/p1.html) 的 Setup 与 Building，概述、首周及项目说明区分公开讲义和 CourseLab SSH 权限。仅能取得 `/u/318/code/project1/` 文件的读者使用给定内核验证两种镜像工具。校外读者可用自拟启动扇区在 Bochs 检查 `0x7C00` 的控制权转移和屏幕标记。项目总览的 Tools Guide 返回 404，项目 1 的 Bochs quickstart 可访问。 |
+| `e8430f3` | 按 [NJUOS M1 第 2–3 节](https://jyywiki.cn/OS/2026/labs/M1.md)，第 2 周和项目说明覆盖地图加载、校验、显示、移动和写回。用新进程确认成功移动持久化，撞墙返回 `1` 且地图保持原样。 |
+| `a7b652e` | 按 [ETH Spring 2026 首页](https://safari.ethz.ch/ddca/spring2026/)和 [Labs 页](https://safari.ethz.ch/ddca/spring2026/doku.php?id=labs)，末次实验为 2026-05-29，末次报告截止 2026-06-12。统一页面和指南的公开版本标注。课程事实、指南与分类问答都区分 ETH 无正式先修要求和上游对 CS50 同等课程及 C 基础的建议。 |
+
+- 三组回归经 `loadCourse` 和 `markdownToHTML` 验证双语页面，DDCA 同时检查课程事实、指南及分类问答。旧正文下 0/6 通过，修订后 6/6 通过。本轮验证站点内容和渲染，未运行课程实验、判题器或 Bochs。
+- 顺序重跑搜索与 SEO 数据生成。296 条修订记录中仅 COS318、NJUOS、DDCA 的双语正文哈希及日期变化，148 条搜索记录中仅 DDCA 的双语摘要变化，目录路由表保持原样。序列化 sitemap XML 后核对了六个更新页面的日期，双语 6.042J 均仍为 `2026-12-22T09:04:56.000Z`。CSAPP 的前 11 条链接及署名保持原样，第 12 条继续移除。
+
+- 最终串行验证通过 SEO 测试 573/573、全量测试 901/901、TypeScript、lint 和 `git diff --check`。默认沙箱限制了测试启动器的本地 IPC，最终在获准的本地执行环境完成检查。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
