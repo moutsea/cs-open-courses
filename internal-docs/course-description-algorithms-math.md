@@ -21,7 +21,7 @@
 | `advanced-mathematics/CS70` | 重写 | 重写 | Fall 2026：Hug/Sabin；规格化评分 14 离散+14 概率共 28 主题；周五测验、14 次作业、engagement points、期中 2026-10-15、期末 2026-12-18；bCourses 录像受限 |
 | `advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks` | 重写 | 重写 | David MacKay 官方教材网站：CUP 2003、免费 PDF（2005 年第 4 次印刷）、EPUB、16 讲第三方播放列表；保留 `R.I.P Prof. David MacKay` 锚点并改为客观纪念说明 |
 | `advanced-mathematics/convex` | 重写 | 重写 | Stanford EE364A Winter 2026–2027：Boyd/Ayazifar；2027-01-05 开课；成绩作业 10%、期中 20%+20%、期末 50%；Ed/Gradescope/CGOE 受限；CVXPY 与公开教材 |
-| `advanced-mathematics/numerical` | 重写 | 重写 | MIT 18.330 Fall 2023 GitHub 归档：Urschel；7 套习题（每套 6 题选 4）占 70%、期末项目 30%（提案 5%、报告 25%、5–10 页）；先修微积分 II 与 18.03；FNC 在线教材 |
+| `advanced-mathematics/numerical` | 重写 | 重写 | MIT 18.330 Fall 2023 GitHub 归档：Urschel；7 套习题（大纲预告每套 6 题。实发 p1–p4 每套 8 题、p5–p7 每套 7 题，均任选 4 题）占 70%、期末项目 30%（提案 5%、报告 25%、5–10 页）；先修微积分 II 与 18.03；FNC 在线教材 |
 
 未改其他目录课程、通用 FAQ、页面模板、解析器、标题策略、更新流程、`catalog-routes.json` 或 `category-guides.ts`。
 

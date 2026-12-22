@@ -35,7 +35,7 @@ The syllabus states that there is no official textbook and lists four online boo
 
 ## Assignments and Assessment
 
-The Fall 2023 syllabus assigns seven problem sets, each covering one major topic with six problems, two of which require coding; students submit any four problems per set. Problem sets account for 70% of the grade (10% each). A final project accounts for 30%: 5% for an on-time one-page proposal and 25% for the final technical report. The proposal is due 2023-11-30 and the report 2023-12-11 in the archived calendar, though self-study learners should treat those dates as the historical schedule. Late assignments were not accepted. The project report is judged on overall structure (5 points), mathematical clarity (5), mathematical correctness (8), technical writing (5), and citing sources (2), for a total matching the 25-point report weight.
+The Fall 2023 syllabus announced seven problem sets, one per major topic, with six problems per set. The issued sets p1.pdf through p4.pdf have eight problems each, and p5.pdf through p7.pdf have seven each. Each includes two coding problems. Students submit any four problems per set. Problem sets account for 70% of the grade (10% each). A final project accounts for 30%: 5% for an on-time one-page proposal and 25% for the final technical report. The proposal is due 2023-11-30 and the report 2023-12-11 in the archived calendar, though self-study learners should treat those dates as the historical schedule. Late assignments were not accepted. The project report is judged on overall structure (5 points), mathematical clarity (5), mathematical correctness (8), technical writing (5), and citing sources (2), for a total matching the 25-point report weight.
 
 ## Projects and Practice
 

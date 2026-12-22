@@ -34,6 +34,15 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(proposal, /at least three references|至少三篇/)
   })
 
+  test('MIT 18.330 distinguishes the syllabus from the issued problem sets (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
+    const assignments = course.content.split('\n## ').find(section => section.startsWith(locale === 'en'
+      ? 'Assignments and Assessment\n' : '作业、考试与评分\n')) ?? ''
+    assert.match(assignments, locale === 'en'
+      ? /syllabus announced.*six problems per set.*issued.*p1\.pdf.*p4\.pdf.*eight problems each.*p5\.pdf.*p7\.pdf.*seven each.*any four problems per set/
+      : /大纲预告.*每套 6 题.*实发.*p1\.pdf.*p4\.pdf.*每套 8 题.*p5\.pdf.*p7\.pdf.*每套 7 题.*每套中任选 4 题/)
+  })
+
   test(`MIT 18.330 checks induced matrix norms with Julia opnorm (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
     const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 1:' : '第 1 周：')) ?? ''
