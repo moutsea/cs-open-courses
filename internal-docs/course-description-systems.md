@@ -25,7 +25,7 @@
 | `computer-systems-basics/COS217` | 重写 | 重写 | 对齐 Fall 2026 公开页 7 个作业（0–6）、armlab/gcc217/ARMv8 工具链与两本教材；保留 Fall 2023 归档链接，标注 Canvas/Ed/armlab 权限 |
 | `computer-systems-basics/CS110` | 重写 | 重写 | 核对 Winter 2022 页面与 Winter 2020 完整归档（7 个带解答 Lab、8 个 Assignment、校方教材 Saltzer & Kaashoek），区分作业 8 不计分背景；保留 @xuzheng465 署名与 CSAPP 补充资料链接 |
 | `computer-systems-basics/CSAPP` | 重写 | 重写 | CMU 站点直连超时，按 Internet Archive 快照（2026-12-21 获取）与检索页核对 Fall 2026 讲师、Spring 2026 L0–L8/50% 实验权重及 Autolab 限制；保留 Panopto、CS:APP 3e 11 Lab 链接并区分公开骨架与受限实验 |
-| `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、六个双人项目、设计评审与 README 判据；保留中文测试要求的 Fall 2020 projects 链接 |
+| `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、Fall 2020 项目 1–3 为双人组、项目 4–6 重新组成三人组，含设计评审与 README 判据；保留中文测试要求的 Fall 2020 projects 链接 |
 | `operating-systems/CS162` | 重写 | 重写 | 对齐 Fall 2026：Project 0 Pregame–Project 3 File Systems、Homework 0–6、Anderson & Dahlin 第 2 版；保留 Pintos 文档、论文、Quora 链接引用与北大实验记录，标注 bCourses/Autograder 限制 |
 | `operating-systems/HITOS` | 重写 | 重写 | 依据 icourse163 公开数据（41 讲、12 配套实验、3–5 学时/周、2020 归档学期）与蓝桥课程 115 的九个 Linux 0.11 实验单元；核对 Bochs/Ubuntu 替代环境与 as86/Bochs 易错点；保留 `100 hours+` 事实、@TonyWriting 署名 |
 | `operating-systems/MIT6.S081` | 重写 | 重写 | 区分 6.1810 Fall 2026（9 个 Lab、23 次作业）、Fall 2025 归档与 6.S081 Fall 2021 归档（10 个 Lab 含 thread、2021 版 xv6 book）；核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链、WSL2 与 MIT handin 限制；保留全部 xv6 资源、博客与署名引用 |

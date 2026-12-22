@@ -2371,8 +2371,8 @@ test('systems rewrites document verified versions, lab environments, access limi
       [/Winter 2020/, /7 个实验/, /8 个作业/, /Saltzer/, /ThreadPool/, /代理/, /MapReduce/]],
     ['computer-systems-basics/CSAPP', [/L0-L8/, /Autolab/, /timed out/, /50%/, /11 .*skeleton|11 open lab/i],
       [/L0[-–]L8/, /Autolab/, /超时/, /50%/, /11 个/]],
-    ['operating-systems/COS318', [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /six paired projects/i],
-      [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /六个双人项目/]],
+    ['operating-systems/COS318', [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /pairs for Projects 1–3.*teams of three for Projects 4–6/i],
+      [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /项目 1–3 由双人组完成.*重新组成三人组完成项目 4–6/]],
     ['operating-systems/CS162', [/Fall 2026/, /Project 0 Pregame/, /Project 1 User Programs/, /Project 2 Threads/, /Project 3 File Systems/, /Homework 0-6/],
       [/Fall 2026/, /Project 0 Pregame/, /Project 1 User Programs/, /Project 2 Threads/, /Project 3 File Systems/, /Homework 0–6/]],
     ['operating-systems/HITOS', [/41 lessons/, /12 accompanying experiments/, /Linux 0\.11/, /Bochs/, /nine browser-based Linux 0\.11 lab units/],
@@ -2626,6 +2626,18 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(project, /\bIDT\b/)
     const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
     assert.match(week, /Start from the supplied bootblock|从给定的 bootblock 开始/)
+  })
+
+  test(`COS318 renders separate Fall 2020 team sizes for Projects 1–3 and 4–6 (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const phases = /(?:pairs for Projects 1–3|Projects 1–3 in pairs).*new teams of three.*Projects 4–6|项目 1–3.*双人组.*重新组成三人组.*项目 4–6/i
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    const practice = html.match(/<h3[^>]*>(?:Official Fall 2020\/2021 projects|官方 Fall 2020\/2021 项目)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    for (const paragraph of [overview, practice]) assert.match(paragraph, phases)
+    const project = html.match(/<li><strong>(?:Project 4,|项目 4（).*?<\/li>/)?.[0] ?? ''
+    assert.match(project, /new team of three.*without your previous partner|重新组成三人组.*不得包含原搭档/)
   })
 
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
