@@ -1288,7 +1288,7 @@ test('computer graphics rewrites keep complete metadata, visible content and der
       assert.doesNotMatch(renderedBody, oldWording, `${label}: rendered old wording`)
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
