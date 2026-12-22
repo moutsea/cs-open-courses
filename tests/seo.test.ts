@@ -1446,6 +1446,18 @@ test('CMU 15-445 guide gives self-learners a local Project 0 check without the e
   }
 })
 
+test('CS186 guide separates local self-study checks from the ended Fall 2026 schedule', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['database-systems/CS186'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[0], locale === 'en' ? /run Project 0 setup checks locally/ : /本地通过 Project 0 环境检查/)
+    assert.match(guide.steps[0], locale === 'en' ? /local test report/ : /本地测试记录/)
+    assert.match(guide.steps[0], locale === 'en' ? /enrolled-student Gradescope activity/ : /在校生的 Gradescope 课程活动/)
+    assert.match(guide.version, locale === 'en' ? /Fall 2026, which has ended/ : /已结束的 Fall 2026/)
+    assert.doesNotMatch(guide.steps[1], /part deadlines|分阶段截止日期/)
+  }
+})
+
 checkReviewedCourseSections('database-systems/15799', [
   ['Spring 2025 Project #1', [
     /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
@@ -1504,7 +1516,11 @@ checkReviewedCourseSections('database-systems/CS346', [
   ['Week 3', [/insertion with split/, /lazy deletion/, /retaining underfull nodes and removing empty leaves/],
     [/带分裂的插入/, /惰性删除/, /保留欠满节点并移除空叶/], [/split\/merge|分裂\/合并/]],
   ['Part 2', [/insert with node splits/, /underfull nodes may remain/, /remove empty leaves/i, /full rebalancing is extra credit/i],
-    [/带节点分裂的插入/, /欠满节点可以保留/, /移除空叶/, /完整再平衡是加分项/], [/delete with merge\/redistribution|带合并\/重分配的删除/]]
+    [/带节点分裂的插入/, /欠满节点可以保留/, /移除空叶/, /完整再平衡是加分项/], [/delete with merge\/redistribution|带合并\/重分配的删除/]],
+  ['Week 6', [/For self-study.*local proposal/i, /Spring 2015 enrolled-student submission deadline was 2015-05-17/],
+    [/自学时.*本地提案/, /Spring 2015 在校生提交截止日期为 2015-05-17/], [/submitted by 2015-05-17|2015-05-17 前提交/]],
+  ['Week 8', [/For self-study.*local demonstration/i, /recorded or live demonstration/, /Spring 2015 enrolled-student final demo date was 2015-06-05/],
+    [/自学时.*本地演示/, /录制或现场演示/, /Spring 2015 在校生最终展示日期为 2015-06-05/], [/final demo on 2015-06-05|2015-06-05 最终展示/]]
 ])
 
 checkReviewedCourseSections('computer-networks/CS144', [
@@ -1577,9 +1593,22 @@ checkReviewedCourseSections('computer-networks/CS144', [
 ])
 
 checkReviewedCourseSections('database-systems/CS186', [
+  ['Week 1', [/compare.*queries.*SQLite/i, /local.*test report/i], [/SQL 查询.*SQLite/, /本地.*测试记录/], [/submit.*Vitamin|Vitamin.*submitted/i]],
+  ['Week 2', [/Project 2.*public tests/i, /query.*comparison.*report/i], [/Project 2.*公开测试/, /查询.*对比.*记录/], [/Project 1.*2026-09-10.*submit|Project 1.*2026-09-10.*提交/]],
+  ['Project 1: SQL', [/local.*query.*comparison/i, /test report/i], [/本地.*查询.*对比/, /测试记录/], [/submit to Gradescope by 2026-09-10|2026-09-10 前提交到 Gradescope/]],
   ['Project 2', [/split nodes on insertion/i, /remove only the key and its record ID/i, /without rebalancing/i, /Empty leaves may remain/],
-    [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]]
+    [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]],
+  ['(?:Overview|概述)', [/Fall 2026 enrolled-student project schedule.*2026-09-10.*These dates have passed/i, /independent learners/i],
+    [/Fall 2026.*校内选课学生.*2026-09-10.*这些日期都已过去/, /自学者/]]
 ])
+
+checkReviewedCourseSections('database-systems/15799', [
+  ['Week 8', [/For self-study.*local or recorded demonstration/i, /final project report.*runnable code.*evaluation results/i,
+    /Spring 2025 enrolled-student submission deadline was 2025-05-01/],
+    [/自学时.*本地或录制的演示/, /期末项目报告.*可运行代码.*评测结果/, /Spring 2025 在校生提交截止日期为 2025-05-01/],
+    [/submitted by 2025-05-01|2025-05-01.*提交/]]
+])
+
 
 checkReviewedCourseSections('database-systems/15445', [
   ['Project 3', [/From the build directory/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,

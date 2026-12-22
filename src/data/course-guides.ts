@@ -269,24 +269,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'database-systems/CS186': {
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-22',
     source: 'https://cs186berkeley.net/',
     related: ['database-systems/15445', 'database-systems/CS346', 'computer-architecture/CS61C', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'UCB CS186 Database Study Guide: Java Projects & SQL',
       description: 'Berkeley CS186 builds RookieDB in Java across six projects, from SQL and B+ trees to query optimization, locking, recovery, and NoSQL.',
       prerequisites: 'CS61A and CS61B are enforced and CS61C content is expected; working Java at CS61B level is required for the Java projects, with no required textbook.',
-      steps: ['Complete Project 0 setup, then Project 1 SQL and Project 2 B+ trees, writing tests for edge cases the public suite omits.', 'Implement Project 3 join algorithms and query optimization, following the debugging guide and part deadlines.', 'Build Project 4 lock manager queuing and multigranularity locking, then Project 5 ARIES-style recovery.', 'Finish Project 6 NoSQL and prepare to explain submitted code during the random code walkthroughs.'],
-      pitfalls: 'Public tests are not comprehensive and hidden tests count; walkthrough scores can cap project grades, slip minutes expire, and Fall 2026 weights and deadlines must be checked on the current site.',
-      version: 'Fall 2026 is current with six graded projects plus Project 0; current lectures are on bCourses, while the public recordings are older offerings.'
+      steps: ['Use the public Fall 2026 skeleton as a reference and keep your working copy private. Run Project 0 setup checks locally, then compare Project 1 SQL results with the expected output and SQLite in a local test report; the Fall 2026 Vitamin was an enrolled-student Gradescope activity.', 'Implement Project 3 join algorithms and query optimization, following the debugging guide and recording local test results. Fall 2026 project deadlines are historical.', 'Build Project 4 lock manager queuing and multigranularity locking, then Project 5 ARIES-style recovery.', 'Finish Project 6 NoSQL and write an implementation note that explains your own code.'],
+      pitfalls: 'Public tests are not comprehensive and hidden tests counted in Fall 2026; walkthrough scores could cap project grades and slip minutes applied to enrolled students. The Fall 2026 weights and deadlines are historical.',
+      version: 'The latest reviewed offering is Fall 2026, which has ended. It had six graded projects plus Project 0; current lectures were on bCourses, while public recordings are from older offerings.'
     },
     zh: {
       title: 'UCB CS186 数据库中文资料：Java 项目与 SQL',
       description: '伯克利 CS186 用 Java 在 RookieDB 上完成六个项目，覆盖 SQL、B+ 树、查询优化、并发锁、恢复与 NoSQL。',
       prerequisites: 'CS61A 与 CS61B 强制执行，并预期具备 CS61C 内容；Java 项目要求 CS61B 水平的 Java 能力，课程没有必修教材。',
-      steps: ['完成 Project 0 环境配置，再做 Project 1 SQL 与 Project 2 B+ 树，并为公开测试遗漏的边界补充测试。', '按调试指南与分阶段截止日期完成 Project 3 的连接算法与查询优化。', '实现 Project 4 的锁管理器排队与多粒度锁，再完成 Project 5 的 ARIES 风格恢复。', '完成 Project 6 NoSQL，并准备在随机代码问答中解释自己提交的实现。'],
-      pitfalls: '公开测试并不全面且隐藏测试计分；代码问答会限制项目等级，顺延分钟会过期，Fall 2026 的权重与截止日期须以当前站点为准。',
-      version: '当前为 Fall 2026，共六个计分项目加 Project 0；当前课堂录像在 bCourses，公开录像为往期课程。'
+      steps: ['以公开的 Fall 2026 骨架为参考，在自己的私有工作副本中学习。先在本地通过 Project 0 环境检查，再把 Project 1 SQL 结果与预期输出和 SQLite 对照，保存本地测试记录；Fall 2026 的 Vitamin 是在校生的 Gradescope 课程活动。', '按调试指南实现 Project 3 连接算法与查询优化，并记录本地测试结果。Fall 2026 项目截止日期已是历史安排。', '实现 Project 4 的锁管理器排队与多粒度锁，再完成 Project 5 的 ARIES 风格恢复。', '完成 Project 6 NoSQL，并写一份说明来讲解自己实现的代码。'],
+      pitfalls: '公开测试并不全面，Fall 2026 的隐藏测试也计分；代码问答会限制在校生项目等级，顺延分钟用于当期提交。Fall 2026 的权重与截止日期都是历史安排。',
+      version: '最近核对的版本是已结束的 Fall 2026，共六个计分项目加 Project 0；当期课堂录像在 bCourses，公开录像为往期课程。'
     }
   },
   'computer-graphics/GAMES101': {
