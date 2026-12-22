@@ -285,7 +285,7 @@ test('Hugging Face and CMU 11-777 render project advice organized separately by 
       /publishing.*license.*data card.*credit.*pin.*training loss/i
     ]],
     ['deep-generative-models/large-language-models/HuggingFace-LLM-Course', 'zh', [
-      /模型卡片.*超参数.*留出集.*小型开源模型.*公开数据集.*Trainer 或 SFTTrainer.*LoRA.*Gradio/,
+      /小型开源模型.*公开数据集.*Trainer 或 SFTTrainer.*LoRA.*超参数.*留出集.*模型卡片.*Gradio/,
       /版本.*分词.*标签.*评测集.*基线.*空输入/,
       /训练损失.*固定.*许可.*数据卡片.*署名.*自学.*证书/
     ]],
@@ -546,8 +546,8 @@ test('CMU 11-868 treats both project report lengths as examples', async t => {
   for (const [locale, steps, dates, reportLengths] of [
     ['en', /^Steps and output:/, /midterm report.*November 4.*final report.*December 6/,
       /Neither report has a page limit.*6 pages for the midterm and 8 for the final as examples/i],
-    ['zh', /^步骤与产出：/, /11 月 4 日前提交中期报告.*12 月 6 日前提交最终报告/,
-      /两份报告均无页数上限.*行文简洁.*中期 6 页、最终 8 页是篇幅示例/]
+    ['zh', /^步骤与产出：/, /11 月 4 日中期报告.*12 月 6 日最终报告/,
+      /两份报告都没有页数上限.*6 页中期、8 页最终只是简洁写法示例/]
   ] as const) {
     await t.test(locale, async () => {
       const article = elements(await renderCoursePage(locale, path), 'article')[0]
@@ -978,7 +978,7 @@ test('Chinese course pages reorganize project advice around different reader que
     [['deep-generative-models', 'large-language-models', 'CMU11-711'], [/最终项目按新颖性、技术深度、证据和分析评分/, /复现阶段的指标要追平或超过引用论文/]],
     [['deep-generative-models', 'large-language-models', 'CMU11-868'], [/先凑齐 2–3 人小组.*9 月 30 日前的提案/]],
     [['deep-generative-models', 'large-language-models', 'CS224G'], [/先组队并定下一个聚焦的 LLM 应用/]],
-    [['deep-generative-models', 'large-language-models', 'CS324'], [/以 1–2 人小组完成：先在 ANLI 上设计提示评测 GPT-3/, /随结果一并记下/]],
+    [['deep-generative-models', 'large-language-models', 'CS324'], [/以 1–2 人小组完成：先在 ANLI 上设计提示评测 GPT-3/, /随结果记下/]],
     [['deep-generative-models', 'large-language-models', 'HuggingFace-LLM-Course'], [/用 Trainer 或 SFTTrainer 试 LoRA/]],
     [['large-language-models', 'Berkeley-LLM-Agents'], [/2 学分项目只需书面综述或分析/]],
     [['large-language-models', 'CMU11-664'], [/作业部分先从解码与元解码实现做起/]],
