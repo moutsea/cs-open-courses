@@ -289,6 +289,51 @@ test('MIT 6.S978 and CS224G render distinct bilingual advice while retaining the
   }
 })
 
+test('reviewed Chinese capstones and project tips organize instructions for their readers', async t => {
+  for (const [path, week, practice, output, advice] of [
+    ['deep-generative-models/CMU10423', 8, /对照.*自拟项目报告.*多模态或 Agent.*失效/, /可复现.*海报草稿.*安全审查记录/],
+    ['deep-generative-models/CMU15-779', 8, /评测指标.*批处理.*KV cache 分页/, /一页.*延迟.*吞吐/, /报告.*展示.*宽限日.*7 个.*3 天.*单次基准测试.*公开论文.*复现.*外部代码/],
+    ['deep-generative-models/CS294-158', 8, /五分钟视频.*六页.*报告/, /复现检查表.*数据.*随机种子.*超参数.*报告.*视频/],
+    ['deep-generative-models/MIT6.S184', 6, /可选.*训练.*潜空间扩散模型.*CTMC.*实现.*转移率/, /实验日志.*自学.*简短报告.*实验 3 输出/],
+    ['deep-generative-models/large-language-models/CMU11-667', 8, /报告.*局限.*调用工具的 Agent.*轨迹/, /评测表.*简明项目报告.*复现步骤.*日志/],
+    ['deep-generative-models/large-language-models/CMU11-711', 8, /海报.*方法.*局限.*公开任务.*论文基线.*错误/, /海报草稿.*错误样例.*报告.*指标.*偏差/, /作业 1.*来源.*自学.*基线.*原创扩展.*海报.*组内共享.*作业 2.*获准/],
+    ['deep-generative-models/large-language-models/CMU11-868', 8, /提案.*服务模拟.*KV cache 复用.*批处理吞吐/, /算力估算.*评测计划.*吞吐.*延迟曲线/, /PSC.*30%.*负载.*算力估算.*显存.*公开作业.*GPU.*自学.*独立.*外部材料.*AI Agent/],
+    ['deep-generative-models/large-language-models/CS224G', 10, /干净环境.*完整评测.*文档.*五分钟.*排练/, /最终演示视频或现场构建.*评测总结.*反思报告.*海报.*展示.*仓库/],
+    ['deep-generative-models/large-language-models/CS324', 8, /属性.*数据集.*基座模型.*对照结果.*完成报告/, /样例.*指标.*数据集统计.*局限.*作者贡献声明/, /CodaLab.*小型开源模型.*本地算力.*自学.*checkpoint.*worksheet.*评测脚本.*token 预算.*verbalizer.*迟交/],
+    ['deep-generative-models/large-language-models/CS336', 8, /自拟.*数据准备.*评测.*小型训练.*DPO.*偏好优化/, /报告.*自学.*模型卡片.*复现.*日志/],
+    ['deep-generative-models/large-language-models/Full-Stack-Deep-Learning', 8, /评测.*报告.*简短.*模型卡片.*失效.*自拟.*演示/, /演示说明.*自学.*可复现.*仓库.*模型卡片.*评测总结/],
+    ['deep-generative-models/large-language-models/HuggingFace-LLM-Course', 8, /自学项目.*卡片.*DeepSeek R1.*GRPO.*算力.*运行或模拟/, /模型卡片.*自学.*评测总结.*复跑.*结课仓库/],
+    ['large-language-models/Berkeley-LLM-Agents', 8, /自学项目展示.*前几周.*跑一轮红队测试.*最终评测报告/, /项目展示.*可复现评测集.*严重程度.*安全报告/],
+    ['large-language-models/CMU11-664', 8, /缓存和批处理.*HTTP 推理服务.*打包.*延迟上限.*四页报告/, /自学示意图.*技术报告.*可运行.*延迟预算评测表/],
+    ['large-language-models/CMU11-777', 8, /报告.*偏见或不确定性.*多模态模型.*最终稿/, /个人贡献.*评测局限.*复现/],
+    ['large-language-models/ETH-LLM', 8, /笔记.*复习提纲.*小型模型管线.*提示注入.*泄漏/, /限时模拟考试.*解答.*缓解措施.*威胁模型/],
+    ['large-language-models/PKU-LLM-Alignment', 8, /项目.*设计说明.*DOCA.*主机.*DPU.*流程/, /两页设计报告.*架构图.*自学.*未实际运行验证/, /作业 1.*作业 2.*GPU 或 CPU.*规模.*作业 3.*BlueField-3.*Ascend.*26 套.*自拟.*CC BY NC ND.*BPE.*超参数/],
+    ['large-language-models/Tsinghua-LLM-From-Scratch', 8, /提示.*基座模型.*SFT.*评测局限.*项目报告/, /项目报告.*自学.*SFT 损失曲线.*固定提示.*对照表/]
+  ] as const) {
+    await t.test(path, async courseTest => {
+      const article = elements(await renderCoursePage('zh', path.split('/')), 'article')[0]
+      const body = elements(article, 'div')[0]
+      const heading = body.children.findIndex(node =>
+        node.type === 'element' && node.tagName === 'h4' && textContent(node).startsWith(`第 ${week} 周：`))
+      assert.ok(heading >= 0, `Week ${week}`)
+      const weekList = body.children.slice(heading + 1).find(node => node.type === 'element')
+      assert.ok(weekList?.type === 'element' && weekList.tagName === 'ul')
+      const [, practiceItem, outputItem] = elements(weekList, 'li').map(textContent)
+      await courseTest.test('practice and deliverables', () => {
+        assert.match(practiceItem, practice)
+        assert.match(outputItem, output)
+      })
+      if (advice) {
+        await courseTest.test('advice', () => {
+          const pitfall = elements(article, 'li').map(textContent).find(line => line.startsWith('易错点：'))
+          assert.ok(pitfall)
+          assert.match(pitfall, advice)
+        })
+      }
+    })
+  }
+})
+
 test('CMU 10-423 explains when Slot B opens and how homework is scored', async t => {
   const path = ['deep-generative-models', 'CMU10423']
   for (const [locale, opening, weighting, bonus, example] of [
