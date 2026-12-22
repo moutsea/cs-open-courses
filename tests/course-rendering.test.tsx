@@ -150,6 +150,30 @@ test('Berkeley LLM Agents states the shared requirements and what replaces the l
   }
 })
 
+test('Berkeley LLM Agents renders the project deliverables by unit count', async t => {
+  const path = ['large-language-models', 'Berkeley-LLM-Agents']
+  for (const [locale, label, shared, survey, implementation] of [
+    ['en', 'Steps and output:',
+      /For a two-unit project, submit a proposal, complete both milestones, give a final presentation, and submit a written report/i,
+      /The report may be a survey of an LLM-related topic/i,
+      /Three- and four-unit projects also require working code that interacts with LLMs/i],
+    ['zh', '步骤与产出：',
+      /2 学分项目也要提交提案、完成两次里程碑、做最终展示并提交报告/,
+      /报告可以是 LLM 相关方向的调研综述/,
+      /3–4 学分项目还要提交与 LLM 交互的可运行代码/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, path), 'article')[0]
+      const steps = elements(article, 'li').find(item => elements(item, 'strong').some(node => textContent(node) === label))
+      assert.ok(steps, 'project steps appear in the rendered article')
+      const visible = textContent(steps)
+      assert.match(visible, shared, 'two-unit students submit a proposal, complete both milestones, present, and report')
+      assert.match(visible, survey, 'the written report may be a survey')
+      assert.match(visible, implementation, 'three- and four-unit students also implement the project')
+    })
+  }
+})
+
 test('Berkeley LLM Agents separates public MOOC coursework from enrolled-course grading', async t => {
   const path = ['large-language-models', 'Berkeley-LLM-Agents']
   const scheduleUrl = 'https://rdi.berkeley.edu/llm-agents/f24'
@@ -980,7 +1004,6 @@ test('Chinese course pages reorganize project advice around different reader que
     [['deep-generative-models', 'large-language-models', 'CS224G'], [/先组队并定下一个聚焦的 LLM 应用/]],
     [['deep-generative-models', 'large-language-models', 'CS324'], [/以 1–2 人小组完成：先在 ANLI 上设计提示评测 GPT-3/, /随结果记下/]],
     [['deep-generative-models', 'large-language-models', 'HuggingFace-LLM-Course'], [/用 Trainer 或 SFTTrainer 试 LoRA/]],
-    [['large-language-models', 'Berkeley-LLM-Agents'], [/2 学分项目只需书面综述或分析/]],
     [['large-language-models', 'CMU11-664'], [/作业部分先从解码与元解码实现做起/]],
     [['large-language-models', 'CMU11-777'], [/种子方向包括视觉问答与校准.*也可自选题目/]],
     [['large-language-models', 'ETH-LLM'], [/三次作业分别交付：理论作业要有完整推导和排版证明/]],
