@@ -83,6 +83,19 @@
 | GAMES103 | `14:36:44Z` |
 | GAMES202 | `17:07:33Z` |
 
+### 2026-12-22 复审返工与验证
+
+| 评审项 | 修订提交 | 来源与复核 |
+| --- | --- | --- |
+| CS148 HW2 交付物 | `6fbf1ca` | 核对 Stanford Fall 2026 [HW2 讲义](https://web.stanford.edu/class/cs148/hws/hw2/cs148-hw2.pdf) 第 2–4 页。双语作业段和第 2 周均列出单位立方体 OBJ 与导入演示、脚本和 Blender GUI 各完成四组圆锥变换并比对、参考图与自建模型。移除了误列的三角形渲染和相机投影检查。 |
+| CS148 HW1 样例访问和演示 | `5e226fa` | 核对 Stanford Fall 2026 [HW1 讲义](https://web.stanford.edu/class/cs148/hws/cs148-hw1.pdf) 第 9–10 页。匿名访问讲义所链的 Google Drive 样例文件夹返回 302，跳转到 Google 登录。双语作业段和第 1 周补齐 UV 球、Workbench 渲染、Scripting 脚本和场景操作流畅度检查。正式演示需要通过 Stanford 邮箱获取 `DemoFinished.blend`，自制场景仅用于自学替代练习。未登录下载受限样例或代跑 Blender 作业。 |
+
+`tests/seo.test.ts` 的两条新增回归分别在修复前的双语正文上失败。HW2 缺少立方体 OBJ 与导入说明，HW1 缺少样例的 Stanford 邮箱访问说明。修复后两条测试及四个语言子测试全部通过（6/6）。
+
+串行全量验证通过。`npm run test:seo` 为 401/401，`npm run test:gaps` 为 124/124，`npm run test:ui` 为 30/30。`tsc --noEmit`、`npm run lint` 和生产构建均通过，生成静态页面 443/443。构建保留既有的 Next.js `middleware` 弃用提示。
+
+`npm run data:generate` 生成 148 条搜索记录和 296 条修订记录。本轮仅两条 CS148 正文修订记录有变化，构建时再次生成无新增差异。绑定 `localhost` 的 `next start` 核对通过，覆盖 12 个详情页、2 个目录页、2 个目录 API、12 次搜索和 12 条站点地图更新时间。两种语言的 CS148 页面均显示修订后的作业说明和周计划，`lastmod` 均为 `2026-12-22T07:34:11.000Z`。旧 GAMES103 院校路径和内部文档公开路径继续返回 404，公开构建产物未发现本记录。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡：** `src/lib/markdownProcessor.ts` 仍在中文页面 `## 课程资源` 标题后注入 `liangtangjhz` 推广；本卡 12 个 Markdown 源文件与派生摘要均零命中，但中文构建页仍会出现该共享注入，归 R 处理。
