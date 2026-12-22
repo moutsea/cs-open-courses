@@ -49,7 +49,7 @@
 ### 第 6 周：Cache 与存储层次
 
 - **主题：** 局部性、Cache 组织、缺失分类、AMAT 以及虚拟内存/TLB。
-- **练习：** 完成 Lab 6–7 风格 Cache 与虚存练习；手工模拟一段小型访存轨迹。
+- **练习：** 完成 [Discussion 10（Cache）](https://cs61c.org/fa26/discussions/disc10/) 和 [Discussion 13（虚拟内存）](https://cs61c.org/fa26/discussions/disc13/) 的练习，再手工模拟一段简短的访存轨迹。
 - **可检查产出：** 包含命中/缺失计数、AMAT 计算与地址转换过程的报告。
 
 ### 第 7 周：并行与数据级加速

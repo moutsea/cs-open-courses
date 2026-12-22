@@ -49,7 +49,7 @@ Checked on 2026-12-21. <https://cs61c.org/> now serves the Fall 2026 offering (D
 ### Week 6: Caches and the memory hierarchy
 
 - **Topic:** Locality, cache organization, miss classification, AMAT, and virtual memory/TLB.
-- **Practice:** Complete Lab 6-7 style cache and virtual-memory exercises; hand-simulate a small cache trace.
+- **Practice:** Work through [Discussion 10 (Caches)](https://cs61c.org/fa26/discussions/disc10/) and [Discussion 13 (Virtual Memory)](https://cs61c.org/fa26/discussions/disc13/). Hand-simulate a short memory-access trace.
 - **Checkable output:** Cache simulation table with hit/miss counts, AMAT calculation, and address-translation walkthrough.
 
 ### Week 7: Parallelism and data-level speedup

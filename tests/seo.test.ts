@@ -2272,6 +2272,17 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(html, /<p>[^<]*(?:Lab handouts|实验讲义).*?<code>make zipball<\/code>.*?Gradescope.*?<\/p>/)
     assert.doesNotMatch(html, /MIT handin|bcachetest|per-bucket|分桶锁/i)
   })
+
+  test(`CS61C Fall 2026 uses discussion worksheets for caches and virtual memory (${locale})`, async () => {
+    const coursePath = 'computer-architecture/CS61C'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekSix = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    assert.match(weekSix, /href="https:\/\/cs61c\.org\/fa26\/discussions\/disc10\/"[^>]*>Discussion 10[^<]*(?:Caches|Cache)/)
+    assert.match(weekSix, /href="https:\/\/cs61c\.org\/fa26\/discussions\/disc13\/"[^>]*>Discussion 13[^<]*(?:Virtual Memory|虚拟内存)/)
+    assert.doesNotMatch(weekSix, /\bLab [67]\b/)
+    assert.match(html, /Lab 6 (?:CPU\/pipelining|CPU\/流水线).*Lab 7 (?:parallelism|并行)/)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
