@@ -238,6 +238,21 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务用 `localhost` 复验完整 C06。32 个双语详情页和 8 个分类页均返回 200。核对详情页唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD 和本轮双语修订的实际 HTTP 正文。目录 API 核对 32 条双语记录，搜索命中 32/32。`/api/docs` 返回 404，公开目录和构建产物均无内部核验记录。首次用 `127.0.0.1` 请求详情页收到 307，复验沿用上轮的 `localhost`，站点代码未改动。
 - 核验覆盖课程讲义、站点渲染和本地生产输出。未执行课程实验或判题器。基线渲染器的微信提示仍归 R 卡。
 
+## 第八轮返工（2026-12-22）
+
+本轮对应第八轮评审，原始基线为 `b18e82e7c34ceb42a449040b748b704dd4c46f30`，完整 C06 复审基线为 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。只修评审点名的 NJUOS M6、M7 和 COS318 项目 3 双语周计划及验收标准。三项正文与回归分别提交。
+
+| 评审项与提交 | 来源与修正 |
+| --- | --- |
+| NJUOS M6（`13c6f90`） | 按 [M6 讲义第 2.3 与第 3 节](https://jyywiki.cn/OS/2026/labs/M6.md) 写明手动下载 `gpt2_124M.bin`，并行化给定的串行 GPT-2 推理。对相同输入逐个比对输出 token，排除模型加载时间后测量多轮推理，并检查近线性加速。 |
+| NJUOS M7（`99c9c9c`） | 按 [M7 讲义第 2.2 与第 3 节](https://jyywiki.cn/OS/2026/labs/M7.md) 补充 CGI 实际执行和响应状态码、最多同时执行 4 个请求，以及慢请求先到时日志仍按到达顺序逐条刷新。 |
+| Princeton COS318 项目 3（`974d611`） | 按 [Fall 2020 项目 3 的 Testing、Hints 和 Checklist](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project3/p3.html) 修正抢占测试对象，说明内核线程 `nested_count` 为 1，用两个不会主动让出的用户进程测抢占。补上阻塞睡眠、条件变量、信号量和屏障，并按 `test_preempt`、`test_blocksleep`、`test_barrier` 和 `test_all` 验收。 |
+
+- 正文修订前，六条双语针对性断言全部失败（0/6）。修订后 M6、M7 和 COS318 各自的中英文回归均通过（6/6）。完整相关 SEO 测试套件通过，8 个测试文件全部通过；UI 回归文件通过。TypeScript 检查和 lint 均通过。
+- 受限环境中的 `tsx` CLI 因创建 `/tmp/tsx-1001/20.pipe` 收到 `EPERM`，所以数据生成和测试使用相同 `tsx` loader 由 Node 直接执行。Next.js 默认构建也受沙箱本地 worker 通信限制。获准进行本地构建后，生产模式以 4 个 worker 生成全部 445/445 页，调试 prerender 也通过。构建日志保留既有 middleware 命名约定弃用提示。
+- 用 Node 的 `tsx` loader 顺序运行搜索索引与 SEO 数据生成脚本，生成 148 条搜索记录和 296 条课程版本记录。相对第七轮 head，只有本轮四份双语正文的 SHA-256 与修改时间更新。搜索索引和路由表未变化。生产构建后再次生成，三个派生文件的 SHA-256 均保持不变。
+- 三项每一项都是独立的原子提交，均包含针对性回归。课程实验、判题器和模拟器没有在本轮实际运行。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
