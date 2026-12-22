@@ -2972,7 +2972,8 @@ test('algorithms and math rewrites document verified versions, access limits and
       'https://www.bilibili.com/video/BV1n64y1i777/?spm_id_from=333.337.search-card.all.click&vd_source=a4d76d1247665a7e7bec15d15fd12349'
     ],
     'advanced-mathematics/CS126': [
-      'https://inst.eecs.berkeley.edu/~ee126/fa20/content.html',
+      'https://inst.eecs.berkeley.edu/~ee126/',
+      'https://web.archive.org/web/20201219194241/https://inst.eecs.berkeley.edu/~ee126/fa20/content.html',
       'https://www2.eecs.berkeley.edu/Courses/EE126/',
       'https://link.springer.com/book/10.1007/978-3-030-49995-2',
       'https://link.springer.com/content/pdf/10.1007%2F978-3-030-49995-2.pdf',
