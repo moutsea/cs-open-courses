@@ -36,6 +36,27 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week, /exact summation|精确求和/)
   })
 
+  test('MIT 6.046 uses separate checks for exact algorithms and vertex cover approximation (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'data-structures-algorithms/6.046')
+    const completion = course.content.split('\n').find(line => line.startsWith(locale === 'en'
+      ? '- **Completion check:**' : '- **检查方法：**')) ?? ''
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 7:' : '第 7 周：')) ?? ''
+    assert.match(completion, locale === 'en' ? /exact algorithms agree with brute force/ : /精确算法的结果与暴力解一致/)
+    assert.doesNotMatch(completion, /all randomized implementation checks match brute force|所有随机对照测试与暴力解一致/)
+    for (const check of [completion, week]) {
+      assert.match(check, locale === 'en' ? /covers every edge.*at most 2 × OPT/ : /覆盖每条边.*不超过 2 × OPT/)
+    }
+
+    const edges = Array.from({ length: 12 }, (_, i) => [i, (i + 1) % 12])
+    const matching = edges.filter((_, i) => i % 2 === 0)
+    const cover = new Set(matching.flat())
+    const optimalCover = new Set(matching.map(([first]) => first))
+    assert.ok(edges.every(edge => edge.some(vertex => cover.has(vertex))))
+    assert.ok(edges.every(edge => edge.some(vertex => optimalCover.has(vertex))))
+    assert.equal(optimalCover.size, matching.length) // Disjoint matching edges give a lower bound on OPT.
+    assert.equal(cover.size, 2 * optimalCover.size)
+  })
+
   test('MIT 18.330 proposal checklist matches the archive (' + locale + ')', async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
     const proposal = course.content.split('\n').find(line => line.startsWith(locale === 'en'
