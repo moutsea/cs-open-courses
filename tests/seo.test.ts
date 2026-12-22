@@ -737,6 +737,18 @@ test('English-only guide dates do not bump the Chinese sitemap entry', async () 
   assert.ok(Date.parse(String(enEntry?.lastModified)) >= Date.parse('2026-12-17'))
 })
 
+for (const [locale, hash] of [
+  ['en', '0c09501d95ef4deeee2ca42c090d7da9b4bd7800dc868313ef838c7fe74ede5a'],
+  ['zh', '5904bd6d6493f468de5c026c2936fcb812540117e9dece4d252a3d60c867cb34']
+] as const) {
+  test(`the sitemap manifest retains the 6.042J body revision date after merging (${locale})`, () => {
+    const revision = revisions[`${locale}/advanced-mathematics/6.042J.md`]
+    if (revision.hash !== hash) return // A new body revision can have a new date.
+
+    assert.equal(revision.lastModified, '2026-12-22T09:04:56.000Z')
+  })
+}
+
 test('sitemap includes every course and topic with reciprocal language alternates and no epoch dates', async () => {
   const entries = sitemap()
   const urls = new Set(entries.map(entry => entry.url))

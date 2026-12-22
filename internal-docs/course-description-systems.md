@@ -283,6 +283,14 @@ Generated SEO routes and 296 course revisions
 - 串行全量测试 885/885 通过，TypeScript、lint 和 `git diff --check` 通过。重新生成 148 条搜索记录和 296 条版本记录，仅两条 COS318 版本记录的哈希与日期变化，搜索索引和路由表保持不变。
 - 合并提交 `9bf1db6` 纳入 `main` 的 `9c14ba6`，保留 sitemap 修订。CSAPP 第 12 链仍移除，前 11 条与署名保持原样。完整复审继续以 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6` 为基线。
 
+## 独立复审第二次返工（2026-12-23）
+
+评审版本为 `32f544f680a6b3456bf45122d804cfa178e2a88e`。合入数据结构与数学基础改写后，28 条正文未变的记录采用了压缩合并时间 `2026-12-22T13:11:22.000Z`。现行 SEO 生成器会保留哈希匹配的清单日期，因此从 `main` 的 `9c14ba62076988b732dddacc7d8db26c92139f8f` 恢复清单源数据。生成后，264 条正文哈希匹配的记录均与基线一致，另外 32 条记录保持原样。搜索索引和目录路由表也保持原样。
+
+- 6.042J 中英文各加一条以正文哈希为条件的日期回归，恢复前 0/2 通过，重新生成后 2/2 通过。用 sitemap 路由和 Next.js 的 XML 序列化器生成 434 个 URL，逐条核对 28 个受影响 URL 的日期。两种语言的 6.042J 均输出 `2026-12-22T09:04:56.000Z`。
+- 串行运行全部测试，887/887 通过。TypeScript 检查、lint 和 `git diff --check` 通过。
+- 已通过复核的 COS318 项目 5 与 CSAPP 前 11 条链接及署名保持原样。完整复审基线继续使用 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
