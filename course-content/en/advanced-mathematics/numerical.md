@@ -86,8 +86,8 @@ This eight-week sequence follows the seven topics in the Fall 2023 syllabus plus
 ### Week 6: Numerical differentiation and integration
 
 - **Topic:** Finite differences, extrapolation, Newton–Cotes, and Gaussian quadrature (syllabus Topic 6; problem set 6).
-- **Practice:** Compute a derivative with decreasing step sizes; integrate a smooth function with trapezoid, Simpson, and Gauss–Legendre rules.
-- **Checkable output:** Observed convergence orders from error tables (expected 2 for central differences and Simpson, higher for Gauss quadrature) and analytic-reference comparisons.
+- **Practice:** Compute a derivative with decreasing step sizes; compare the composite trapezoid and Simpson rules on the integral of x⁴ over [0, 1] with 8, 16, and 32 equal subintervals. Compare Gauss–Legendre approximations with the exact integral.
+- **Checkable output:** Compare the quadrature results with 1/5. Expect order 2 for central differences and the composite trapezoid rule, and order 4 for composite Simpson (the error falls by a factor of about 16 when the step size is halved). Record the Gauss–Legendre error separately.
 
 ### Week 7: Initial-value and boundary-value problems
 

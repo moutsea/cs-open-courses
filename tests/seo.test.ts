@@ -45,6 +45,28 @@ for (const locale of ['en', 'zh'] as const) {
     const remainderBound = Math.abs(term) / (nextPower * (nextPower - 1))
     assert.ok(remainderBound < Number(tolerance[1]))
   })
+
+  test(`MIT numerical analysis gives the observed composite Simpson order (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 6:' : '第 6 周：')) ?? ''
+    const claimedOrder = week.match(locale === 'en'
+      ? /expected (\d+) for central differences and Simpson|(\d+) for composite Simpson/
+      : /中心差分与 Simpson 约为 (\d+)|复合 Simpson 约为 (\d+)/)
+    assert.ok(claimedOrder, week)
+
+    const errors = [8, 16, 32].map(intervals => {
+      let sum = 1
+      for (let i = 1; i < intervals; i++) {
+        sum += (i % 2 === 0 ? 2 : 4) * (i / intervals) ** 4
+      }
+      return Math.abs(sum / (3 * intervals) - 1 / 5)
+    })
+    for (let i = 1; i < errors.length; i++) {
+      const observedOrder = Math.log2(errors[i - 1] / errors[i])
+      assert.ok(Math.abs(observedOrder - Number(claimedOrder[1] ?? claimedOrder[2])) < 1e-6,
+        `Composite Simpson order from ${8 * 2 ** (i - 1)} to ${8 * 2 ** i} intervals: ${observedOrder}`)
+    }
+  })
 }
 
 test('video edits update both language sitemap dates without using link verification dates', () => {
