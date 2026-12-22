@@ -185,6 +185,17 @@ PR #13 的复审基线为 `b191994d4dc9`，输入版本为 `497c6d7ebb16`。本�
 | Tsinghua IIIS LLM from Scratch | 先从公开仓库估算 GPU 时间，再说明为何跟随完整秋季课表。保留 Qwen3、Triton、预训练与 SFT 的检查要求。 |
 | 生成模型路线图 | 开篇和原作者署名保留。推荐短介按读者选课目的重新组织，保留原分组、链接与顺序。 |
 
+补充（2026-12-23 完成与验证）：
+
+- `83a2ad7` 重写 20 对页面中的中文概述、访问说明与项目建议，并更新相关渲染回归。
+- `253b1c1` 合并最新 `origin/main`（`387bd57`），无冲突；保留后续卡片的课程、指南与主站标题结构变更。
+- `e319586` 继续重组其余 16 个中文课程页的“步骤与产出”和“检查方法”条目，避免项目建议继续逐句对应英文；`3bdb43f` 同步既有渲染断言。
+- `580daa2` 在 Hugging Face 中文访问说明保留“目前没有官方证书，认证项目仍在筹备中”事实，并将新增 SEO 断言改为匹配主站 `{ absolute: seo.title }` 标题结构；`11c9786` 刷新对应修订哈希。
+- `ec26e41`/`11c9786` 由 `npm run data:generate` 生成派生数据；构建后 `git status --short` 为空。
+- `tests/course-rendering.test.tsx` 新增 `Chinese course pages reorganize project advice around different reader questions`（16 个子测试）核对重组后的中文项目建议；整个渲染测试文件 192 项通过。
+- 最终串行验证：`npm run test:seo` 805 项、`npm run test:ui` 32 项、`npm run test:gaps` 124 项、`npm run test:analytics` 119 项、`npm run test:admin` 53 项全部通过（共 1133 项）；`node_modules/.bin/tsc --noEmit` 与 `npm run lint` 退出码 0；`NEXT_TELEMETRY_DISABLED=1 npm run build` 退出码 0。
+- 生产构建 `.next/server/app/zh/course/deep-generative-models/large-language-models/{Full-Stack-Deep-Learning,CS324,CMU11-667,HuggingFace-LLM-Course}.html` 中已核对重组后的中文访问说明、项目建议与证书表述。
+
 ## 回滚
 
 1. 从复审基线 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 到本卡合入版本提取 C11 的差异。撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目和本文。保留其他卡片及后续独立修改。
