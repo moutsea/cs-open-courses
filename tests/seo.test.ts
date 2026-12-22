@@ -3248,6 +3248,18 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(assignment, /failing to free replaced values|替换后未释放旧值/)
   })
 
+  test(`COS318 Project 1 builds with the student image tool (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 1,|项目 1（).*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, project]) {
+      assert.match(section, /(?:implement|实现|补全) <code>createimage\.c<\/code>/i)
+    }
+    assert.match(project, /<code>createimage\.given<\/code>.*(?:your own|自编).*Bochs/)
+  })
+
   test(`COS318 Project 2 renders the Fall 2020 starter code, tasks and checks (${locale})`, async () => {
     const coursePath = 'operating-systems/COS318'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
