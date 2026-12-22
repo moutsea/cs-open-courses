@@ -20,13 +20,14 @@
 
 ## 项目与考核
 
-下列 4 个项目为 2026 年秋季 CS61A 官方作业。项目可两人合作，但每位学生必须理解并提交自己的实现；课程使用 Provenance 记录过程，并通过 Preceptor 或助教进行简短 checkoff 面试确认理解。
+下列 4 个项目为 2026 年秋季 CS61A 官方作业。允许结对的项目中，每位学生都要理解解答，并按各项目的要求提交。课程使用 Provenance 记录过程，并通过 Preceptor 或助教进行简短 checkoff 面试确认理解。
 
 ### 项目 1：The Game of Hog（官方）
 
 - **步骤与产出：** 第一阶段（Problem 0–5）实现骰子游戏规则，第二阶段（Problem 6–11）用控制语句与高阶函数实现策略函数。Checkpoint 于 2026-09-10 截止，完整项目于 2026-09-17 截止，满分 25 分。
 - **检查方法：** 自学者每做完一题运行提供的本地测试，以所有必做用例通过为完成标准。选课者提交 checkpoint 和完整项目，完成 checkoff 面试，并提交 Provenance 记录。
-- **易错点：** 误读 Sow Sad、Boar Brawl 等特殊规则、跳过 checkpoint，以及与同伴共用一份代码而非各自输入提交。
+- **结对合作：** 使用不同电脑时，两人须各自输入所有解答，并提交自己输入的完整项目。两人也可以在同一台电脑上轮流输入，共同完成项目，再各自从该电脑提交同一个 Provenance ZIP。详见 [Hog 官方提交说明](https://cs61a.org/fa26/projects/hog/)。
+- **易错点：** 误读 Sow Sad、Boar Brawl 等特殊规则，或跳过 checkpoint。
 
 ### 项目 2：Computer Aided Typing Software（官方）
 

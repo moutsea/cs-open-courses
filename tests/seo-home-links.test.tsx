@@ -791,6 +791,29 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('CS61A Hog shows both permitted partner submission methods (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const hog = courseSection(document, /^(Project|项目) 1[:：]/)
+    const chinese = locale === 'zh'
+    const text = hog.textContent ?? ''
+
+    assert.match(text, chinese
+      ? /同一台电脑.*轮流输入.*共同完成.*各自从该电脑提交同一个 Provenance ZIP/
+      : /complete the project together.*same computer.*taking turns typing.*both.*submit the same Provenance ZIP from that computer/i)
+    assert.match(text, chinese
+      ? /不同电脑.*各自输入所有解答.*提交自己输入的完整项目/
+      : /separate computers.*each type out every solution.*submit the complete project they typed/i)
+    const overview = hog.previousElementSibling?.previousElementSibling?.textContent ?? ''
+    assert.match(overview, chinese
+      ? /每位学生.*理解.*按各项目.*提交/
+      : /each student.*understand.*follow.*submission rules/i)
+    assert.doesNotMatch(hog.lastElementChild?.textContent ?? '', chinese ? /共用一份代码/ : /sharing typed code/i)
+    assert.ok(hog.querySelector('a[href="https://cs61a.org/fa26/projects/hog/"]'))
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('C03 R6 CS106L distinguishes the activity policy and follows the weekly links (' + locale + ')', async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106L'] }) }))
     const week = (n: number) => courseSection(document, new RegExp('^(Week ' + n + '\\b|第 ' + n + ' 周)'))

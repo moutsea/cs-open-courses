@@ -20,13 +20,14 @@ Access checked 2026-12-21: the Fall 2026 course site, syllabus, calendar, resour
 
 ## Projects and Assessments
 
-The four projects below are official Fall 2026 CS61A assignments. Project work may be done with a partner, but each student must understand and submit their own work; the course uses Provenance logs and short checkoff interviews with Preceptor or staff to verify understanding.
+The four projects below are official Fall 2026 CS61A assignments. When a project allows partners, each student must understand the solutions and follow that project's submission rules. The course uses Provenance logs and short checkoff interviews with Preceptor or staff to verify understanding.
 
 ### Project 1: The Game of Hog (official)
 
 - **Steps and output:** Implement the dice-game rules in Phase 1 (Problems 0–5) and the strategy functions in Phase 2 (Problems 6–11), using control statements and higher-order functions. The checkpoint is due September 10, 2026, and the complete project is due September 17, 2026; the project is worth 25 points.
 - **Check:** For self-study, run the supplied local tests after each problem and confirm all required tests pass. Enrolled students submit the checkpoint and complete project, complete the checkoff interview, and submit the Provenance bundle.
-- **Pitfalls:** Misreading the Sow Sad, Boar Brawl, or other special rules, skipping the checkpoint, and sharing typed code with a partner instead of each typing out the solutions.
+- **Working with a partner:** On separate computers, partners each type out every solution and submit the complete project they typed. Partners can also complete the project together on the same computer by taking turns typing. In that case, both may submit the same Provenance ZIP from that computer. See the [official Hog submission instructions](https://cs61a.org/fa26/projects/hog/).
+- **Pitfalls:** Misreading the Sow Sad, Boar Brawl, or other special rules and skipping the checkpoint.
 
 ### Project 2: Computer Aided Typing Software (official)
 
