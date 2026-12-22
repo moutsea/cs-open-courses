@@ -1666,6 +1666,20 @@ test('Chinese GAMES103 credits indevn and explains how to use the resource archi
   assert.match(summary, /完成实验后.*参考实现/)
 })
 
+test('GAMES103 Lab 4 scales virtual pressure and applies its discrete Laplacian in both locales', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/GAMES103')
+      const lab = course.content.split('\n').find(line => line.startsWith('- **Lab 4')) || ''
+      assert.match(lab, locale === 'en'
+        ? /scale the (?:resulting )?virtual pressure .*use its discrete Laplacian to correct (?:the )?water surface heights/
+        : /缩放.*虚拟压力.*用其离散拉普拉斯修正水面高度/)
+      assert.match(lab, /`Av = b`/)
+      assert.doesNotMatch(lab, /scale the resulting velocities|缩放得到的速度/)
+    })
+  }
+})
+
 test('GAMES101 assignments 5–7 use the archive executable name in both locales', async t => {
   for (const locale of ['en', 'zh'] as const) {
     await t.test(locale, async () => {
