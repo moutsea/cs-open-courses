@@ -190,6 +190,24 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务复验完整 C06。32 个双语详情页与 8 个分类页均返回 200。详情页核对唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD，并从实际 HTTP 响应的 `article` 核对本轮修订。课程 API 核对 32 条双语目录记录，搜索命中 32/32。`/api/docs` 返回 404，公开文件和构建产物未发现内部核验记录。
 - 核验覆盖讲义、站点渲染和生产输出。未实际运行课程实验、判题器或模拟器。
 
+## 第五轮返工（2026-12-22）
+
+从评审版本 `cad0cdea1f023aca2aa9e5d51503b68cbc75e989` 开始。三项偏差都源于双语 Markdown 的实验或练习说明。详情页经 `loadCourse` 读取正文，由 `markdownToHTML` 渲染进 `article`。修正集中在六份正文和八条对应渲染回归。
+
+| 评审项与提交 | 来源与修正 |
+| --- | --- |
+| MIT 6.1810 lock（`9c683cc`） | 按 [Fall 2026 lock 讲义](https://pdos.csail.mit.edu/6.1810/2026/labs/lock.html)，自学计划与实验说明均写明每 CPU 空闲链表和内核写者优先读写自旋锁。实验说明补充了本地链表为空时借用其他 CPU 空闲页的步骤。核对 `kalloctest`、`rwlktest`、`usertests -q`，提交时运行 `make zipball` 并上传 `lab.zip` 到 Gradescope。 |
+| Stanford CS110 Lab 5（`169c920`） | 按 [Winter 2020 Lab 5](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/lab5/)，分析给定的 `rwlock`，唯一编码任务是补全 `EventBarrier`，用 `ebtest` 检查。 |
+| Stanford CS110 Lab 6（`a8f62e8`） | 按 [Winter 2020 Lab 6](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/lab6/)，恢复 `hello-server` 简答题、网络问答和给定 `file-server` 的代码分析，删除额外的 socket 编程要求。 |
+| Berkeley CS61C（`2d23061`） | 按 [Fall 2026 课程日程](https://cs61c.org/fa26/)，第 6 周缓存和虚存练习分别引用 Discussion 10 和 13。保留 Lab 6 的 CPU 流水线与 Lab 7 的并行主题。 |
+
+- 四项各有两条渲染回归，覆盖英语和中文。八条在评审版本的旧正文上全部失败，修正后全部通过。
+- 合并提交 `99b7ba3` 合入 `origin/main` 的 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。核对 `tests/seo.test.ts` 共有前缀为 1825 行，逐字保留主分支追加的 380 行和本卡追加的 489 行。
+- `npm run data:generate` 生成 148 条搜索记录和 296 条版本记录。相对合并提交仅六份修订正文的版本记录更新，逐条复算 SHA-256 并核对提交日期。搜索索引和路由表逐字节不变，构建内再次生成后，三个派生文件的校验值均未变化。
+- 串行验证通过 `npm run test:seo`（442/442）、`npm run test:ui`（32/32）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。构建生成 445/445 个静态页面。Next.js 仍提示现有 middleware 文件约定已弃用。
+- 本地生产服务复验完整 C06。32 个双语详情页与 8 个分类页返回 200。核对详情页唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD，以及本轮六个 HTTP 响应的 `article`。课程 API 核对 32 条双语记录，以各语言课程名搜索共命中 32/32。首次抽查脚本仍用早期版本比对 HITOS 的实验数量，改用包含此前修正的 `99b7ba3` 重新核对后通过。 `/api/docs` 返回 404，公开目录和构建输出未出现本说明文件名。
+- 本轮核验覆盖公开讲义、站点回归和本地生产输出。未执行课程实验或判题器。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
