@@ -74,7 +74,7 @@ The public course page and Bilibili description do not include official programm
 ### Self-designed packet capture exercise
 
 - **Steps:** Use `tcpdump -i any -w capture.pcap` or Wireshark to capture a DNS lookup followed by an HTTP request. Open the capture and label the actual link-layer header (SLL or SLL2 for Linux `any`), then label the IP, UDP/TCP, and application fields. Compare the observed TCP handshake and teardown with Chapter 3.
-- **Check:** Every labeled field should match the packet bytes in the capture, and the TCP flags and sequence numbers should correspond to the textbook state machine. A written explanation of one retransmission or duplicate ACK is the deliverable.
+- **Check:** Every labeled field should match the packet bytes in the capture, and the TCP flags and sequence numbers should correspond to the textbook state machine. State whether retransmissions or duplicate ACKs appear. If one appears, cite its packet number and sequence/ACK values; if neither appears, report that neither was observed. In the textbook's `http-wireshark-trace4-1.pcapng`, the HTTP 200 flow on port 55027 has 10 packets, no overlapping sequence ranges, and no repeated pure ACKs.
 - **Pitfalls:** HTTPS traffic is encrypted, so choose an HTTP endpoint or use the textbook's protocol structure for TLS; VPNs and proxies replace the visible endpoints; filters must be applied before capture when the link is busy.
 
 ### Self-designed routing calculation

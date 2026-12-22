@@ -1609,6 +1609,13 @@ checkReviewedCourseSections('database-systems/15799', [
     [/submitted by 2025-05-01|2025-05-01.*提交/]]
 ])
 
+checkReviewedCourseSections('computer-networks/topdown_ustc', [
+  ['(?:Self-designed packet capture exercise|自拟抓包练习)', [/state whether.*retransmissions or duplicate ACKs appear/i,
+    /If neither appears.*none was observed/i, /packet number.*sequence\/ACK values/i, /http-wireshark-trace4-1\.pcapng.*port 55027.*10 packets.*no overlapping sequence ranges.*no repeated pure ACKs/i],
+    [/说明.*是否出现重传或重复 ACK/, /没有出现时.*未观察到/, /包号.*序号与 ACK 值/,
+      /http-wireshark-trace4-1\.pcapng.*端口 55027.*10 个包.*没有重叠.*没有重复的纯 ACK/],
+    [/A written explanation of one retransmission or duplicate ACK|对一次重传或重复 ACK 的书面解释/]]
+])
 
 checkReviewedCourseSections('database-systems/15445', [
   ['Project 3', [/From the build directory/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
