@@ -30,11 +30,15 @@
 
 2026-12-22 实际访问课程 Markdown 当前指向的 Spring 2026 官方资料：
 
-- `https://sp26.datastructur.es/homeworks/` 列出 7 个作业页：HW01、HW02、HW03、HW04、HW06、HW08、HW09。
-- `https://sp26.datastructur.es/policies/` 说明作业每次 20 分、最高 140 分（对应 7 次作业），并写明 3 个编程 mini-project 与 2 个大型设计与编程项目。
+- `https://sp26.datastructur.es/homeworks/` 的目录列出 7 个作业页（HW01、HW02、HW03、HW04、HW06、HW08、HW09）。`https://sp26.datastructur.es/` 的课表还列出三份理论作业 HW5、HW7、HW10。
+- `https://sp26.datastructur.es/policies/` 明确本学期至少有 10 次必做作业。每次作业 20 分，140 分是作业计分上限。
 - `https://sp26.datastructur.es/projects/` 与站点导航列出 Project 0–5；旧 `14 labs / 10 homework / 3 projects` 是早期课次口径。
 
-因此分类指南和 FAQ 改为「Spring 2026 版公开 7 次作业与项目（含 2 个大型项目），具体安排每学期会调整」及对应英文，不再把旧课次数量当作所有学期的固定值。CS61B 课程 Markdown 本身属于 C01 卡范围，本卡未改。
+中英文分类指南和首条 FAQ 均按课程政策写明 Spring 2026 学期至少有 10 次必做作业，并保留项目说明和每学期安排会调整的提示。分类页从同一条 FAQ 数据生成可见答案与 `FAQPage`。CS61B 课程 Markdown 归 C01 卡范围。
+
+双语回归渲染数据结构与算法分类页，检查指南和首条 FAQ 的学期与作业数，并逐字比对可见答案和页面 `FAQPage`。旧文案上两个用例均因作业数断言失败，修正后两个用例均通过。
+
+返工后复跑完整 SEO 与 UI 测试，分别通过 393 项和 32 项。类型检查、lint 与生产构建均退出 0。两种语言的静态 HTML 均通过作业数和 canonical 检查，52 个分类页的 182 条可见 FAQ 与 `FAQPage` 逐条一致。构建后没有生成文件差异。
 
 ## 自动与人工检查
 

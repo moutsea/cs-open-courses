@@ -16,6 +16,7 @@ import MDXRenderer from '../src/components/MDXRenderer'
 import CourseLearningActions from '../src/components/CourseLearningActions'
 import HomeLearningPanel from '../src/components/HomeLearningPanel'
 import AboutPage, { generateMetadata as aboutMetadata } from '../src/app/[locale]/about/page'
+import CategoryPage from '../src/app/[locale]/courses/[...category]/page'
 import CourseFactSheet from '../src/components/CourseFactSheet'
 import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
@@ -1513,17 +1514,39 @@ test('category guides and FAQs avoid first-person wording and keep visible FAQPa
       }
     }
   }
-
-  const guide = categoryGuides['data-structures-algorithms']
-  const faq = categoryFaqs['data-structures-algorithms']
-  assert.match(guide.en, /Spring 2026 offering lists seven homeworks/i)
-  assert.match(guide.zh, /Spring 2026 版公开了 7 次作业/)
-  assert.match(faq.en[0].a, /Spring 2026 offering lists seven homeworks/i)
-  assert.match(faq.zh[0].a, /Spring 2026 版公开 7 次作业/)
-  for (const text of [guide.en, guide.zh, faq.en[0].a, faq.zh[0].a]) {
-    assert.doesNotMatch(text, /fourteen labs|14 个 lab/i)
-  }
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS61B category guide and FAQ show the Spring 2026 homework requirement (${locale})`, async () => {
+    const params = Promise.resolve({ locale, category: ['data-structures-algorithms'] })
+    const dom = renderPublicPage(locale, await CategoryPage({ params }))
+    try {
+      const { document } = dom.window
+      const guideTitle = locale === 'zh' ? '如何安排学习' : 'Plan your studies'
+      const guide = [...document.querySelectorAll('h2')].find(heading => heading.textContent === guideTitle)
+      const firstFaq = document.querySelector('section[aria-labelledby="category-faq"] details')
+      const answer = firstFaq?.querySelector('p')?.textContent ?? ''
+      const requirement = locale === 'zh'
+        ? /Spring 2026 学期至少有 10 次必做作业/
+        : /Spring 2026 offering requires at least ten homework assignments/
+      const semesterNote = locale === 'zh' ? /每学期.*调整/ : /assignment schedules vary by semester/i
+      for (const copy of [guide?.nextElementSibling?.textContent ?? '', answer]) {
+        assert.match(copy, requirement)
+        assert.match(copy, semesterNote)
+        assert.doesNotMatch(copy, /fourteen labs|14 个 lab|seven homeworks|7 次作业/i)
+      }
+
+      const faq = [...document.querySelectorAll('script[type="application/ld+json"]')]
+        .map(script => JSON.parse(script.textContent ?? ''))
+        .find(schema => schema['@type'] === 'FAQPage')
+      assert.ok(faq)
+      assert.equal(faq.mainEntity[0].name, firstFaq?.querySelector('summary h3')?.textContent)
+      assert.equal(faq.mainEntity[0].acceptedAnswer.text, answer)
+    } finally {
+      dom.window.close()
+    }
+  })
+}
 
 test('course FAQ asks where assignments are without first-person wording and preserves links and schema', () => {
   const course = sampleCourse({ id: 'CS61B', slug: 'CS61B', title: 'CS61B', path: 'data-structures-algorithms/CS61B' })

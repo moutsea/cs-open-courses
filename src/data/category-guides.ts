@@ -9,8 +9,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '第一门编程课的目标是能独立写出几百行程序，而不是把语法表背完。完全零基础建议从 Python 入手：CS50P 约 30 到 40 小时，CS61A 约 50 小时，后者会顺带讲清抽象与解释器，也是 CS61B 的正式先修。想打牢 C 与内存的基础，Harvard 的 CS50x 只要 20 小时但节奏很快，之后可以接 Duke 的 C 程序设计专项。偏好 Java 可以看 Princeton COS126，它明确不要求编程基础。语言只是载体，选定一门后至少完成一个完整项目再考虑换。'
   },
   'data-structures-algorithms': {
-    en: 'Data structures and algorithms underpin everything that follows, and the main variable in choosing is how comfortable you already are with a language. CS61B is the balanced entry at about 60 hours in Java: the Spring 2026 offering lists seven homeworks plus projects, including two larger design and programming projects, and assignment schedules vary by semester. MIT 6.006 is the more theoretical route, 100 hours plus in Python, followed by 6.046 for design and analysis. For interview preparation, Princeton’s Algorithms I & II condenses the core into roughly 60 hours of Java.',
-    zh: '数据结构与算法是后续所有课程的地基，选课时真正的变量是「你现在的语言熟练度」。CS61B 是最平衡的入口：约 60 小时、Java，从配置 IDEA 讲起；Spring 2026 版公开了 7 次作业与多个项目（含 2 个大型项目），具体作业安排每学期会调整，先修只有 CS61A。想更偏理论可以走 MIT 6.006，100 小时以上、Python，课堂讲解比同类课更细，之后接 6.046 学算法设计与分析。如果目标是面试与刷题，Princeton 的 Algorithms I & II 把核心内容压进 60 小时的 Java 实现里，密度更友好。'
+    en: 'Data structures and algorithms underpin everything that follows, and the main variable in choosing is how comfortable you already are with a language. CS61B is the balanced entry at about 60 hours in Java. The Spring 2026 offering requires at least ten homework assignments and includes two larger design and programming projects. Assignment schedules vary by semester. MIT 6.006 is the more theoretical route, 100 hours plus in Python, followed by 6.046 for design and analysis. For interview preparation, Princeton’s Algorithms I & II condenses the core into roughly 60 hours of Java.',
+    zh: '数据结构与算法是后续所有课程的地基，选课时真正的变量是「你现在的语言熟练度」。CS61B 是最平衡的入口：约 60 小时、Java，从配置 IDEA 讲起，先修只有 CS61A。Spring 2026 学期至少有 10 次必做作业，另有多个项目（含 2 个大型项目），具体作业安排每学期会调整。想更偏理论可以走 MIT 6.006，100 小时以上、Python，课堂讲解比同类课更细，之后接 6.046 学算法设计与分析。如果目标是面试与刷题，Princeton 的 Algorithms I & II 把核心内容压进 60 小时的 Java 实现里，密度更友好。'
   },
   'machine-learning': {
     en: 'The commonest mistake in learning machine learning is starting with a course that is too theoretical and stalling on the mathematics. Coursera’s Machine Learning is the smoothest first step at about 100 hours in Python, assuming a little AI background, and it makes supervised learning, evaluation, and tuning concrete. Stanford CS229 is the graduate version from the same instructor: also 100 hours, but requiring calculus, probability, and real mathematical maturity, teaching derivations rather than library calls. Berkeley CS189 sits in between and expects CS188 and CS70 first.',
@@ -127,13 +127,13 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   },
   'data-structures-algorithms': {
     zh: [
-      { q: '数据结构与算法先学哪门？', a: '有 CS61A 基础就直接学 CS61B，60 小时、Java，Spring 2026 版公开 7 次作业与多个项目（每学期安排会调整）；想更偏理论可以选 MIT 6.006，但它要求先修计算机导论，且公认较难。' },
+      { q: '数据结构与算法先学哪门？', a: '有 CS61A 基础就直接学 CS61B，60 小时、Java。Spring 2026 学期至少有 10 次必做作业，另有多个项目（每学期安排会调整）。想更偏理论可以选 MIT 6.006，但它要求先修计算机导论，且公认较难。' },
       { q: '算法课程需要什么数学基础？', a: '6.006 与 6.046 需要一定的离散数学和概率直觉，CS170 明确要求先修 CS61B 与 CS70。如果没学过证明，建议先补离散数学再开始。' },
       { q: '零基础能直接学 CS61B 吗？', a: '需要先修 CS61A。CS61B 会从 IDEA 配置和 Java 语法讲起，但没有编程基础仍会吃力，建议先完成 CS61A 或 CS50 再开始，否则后期的 Project 会卡住。' },
       { q: '只想刷题面试该选哪门？', a: 'Princeton 的 Algorithms I & II 只需 CS61A、约 60 小时、Java 实现，内容密度对刷题最友好；CS61B 的工程训练更完整但投入更大，两者可以搭配：先用 CS61B 打底，再用 Algo 强化。' }
     ],
     en: [
-      { q: 'Which data structures course comes first?', a: 'With CS61A behind you, take CS61B: about 60 hours in Java, and the Spring 2026 offering lists seven homeworks plus mini-projects and two larger projects; assignment schedules vary by semester. MIT 6.006 is the more theoretical option but expects an intro CS course.' },
+      { q: 'Which data structures course comes first?', a: 'With CS61A behind you, take CS61B for about 60 hours of study in Java. The Spring 2026 offering requires at least ten homework assignments and includes mini-projects and two larger projects. Assignment schedules vary by semester. MIT 6.006 is the more theoretical option but expects an intro CS course.' },
       { q: 'How much mathematics do algorithms courses need?', a: 'MIT 6.006 and 6.046 assume some discrete mathematics and probability intuition; CS170 explicitly requires CS61B and CS70. If you have never written proofs, revise discrete mathematics first.' },
       { q: 'Can CS61B be started from zero?', a: 'CS61B requires CS61A. It does walk through IDE setup and Java syntax, but without prior programming practice the projects are steep. Finish CS61A or CS50 first.' },
       { q: 'Which course is best for interview preparation?', a: 'Princeton’s Algorithms I & II needs only CS61A and takes about 60 hours of Java, which is the friendliest density for interview practice. CS61B trains engineering habits more thoroughly but costs more time.' }
