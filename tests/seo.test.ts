@@ -1828,3 +1828,33 @@ test('preview copies are closed off: no public workers.dev host and noindex ever
     assert.equal(shouldNoindex(host), true, host)
   }
 })
+
+checkReviewedCourseSections('parallel-distributed-systems/CS149', [
+  ['Week 1', [/compatible local.*ISPC/i, /CPU model.*correctness.*scalar.*SIMD.*threaded/i],
+    [/兼容本机.*ISPC/, /CPU 型号.*正确性.*标量.*SIMD.*多线程/]],
+  ['Week 2', [/local Assignment 1 report/i, /bulk-launch.*runtasks/i],
+    [/Assignment 1 本地报告/, /批量启动.*runtasks/], [/report submitted|提交 Assignment 1 报告/]],
+  ['Week 3', [/course grading.*c7g\.4xlarge/i, /locally.*run_test_harness\.py/i],
+    [/校内评分.*c7g\.4xlarge/, /本机.*run_test_harness\.py/]],
+  ['Week 4', [/compatible NVIDIA GPU.*CUDA/i, /Without a compatible GPU.*CPU.*expected/i],
+    [/兼容的 NVIDIA GPU.*CUDA/, /没有兼容 GPU.*CPU.*预期/]],
+  ['Assignment 1', [/official grading.*myth/i, /self-study.*CPU model.*correctness/i],
+    [/校内评分.*myth/, /自学.*CPU 型号.*正确性/]],
+  ['Assignment 2', [/course grading.*c7g\.4xlarge/i, /local.*simple_test_sync/i],
+    [/校内评分.*c7g\.4xlarge/, /本机.*simple_test_sync/]],
+  ['Assignment 3', [/course benchmark.*T4/i, /compatible NVIDIA GPU.*CUDA/i, /CPU reference/i],
+    [/课程基准.*T4/, /兼容的 NVIDIA GPU.*CUDA/, /CPU 参考/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test('course access: ' + locale + '/CS149 guide describes independent work for Assignments 1–3', () => {
+    const guide = courseGuides['parallel-distributed-systems/CS149'][locale]
+    assert.ok(guide)
+    assert.match(guide.steps[0], locale === 'en'
+      ? /compatible local.*correctness.*scalar.*SIMD.*threaded.*local report.*myth/i
+      : /兼容本机.*正确性.*标量.*SIMD.*多线程.*本地报告.*myth/)
+    assert.match(guide.steps[1], locale === 'en'
+      ? /local.*runtasks.*c7g\.4xlarge.*compatible NVIDIA GPU.*CPU reference/i
+      : /本机.*runtasks.*c7g\.4xlarge.*兼容的 NVIDIA GPU.*CPU 参考/)
+  })
+}
