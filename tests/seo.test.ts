@@ -1433,6 +1433,21 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers explains which labs require reports (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const assessment = html.split('\n').find(line => /^(?:<p>2024 评分构成|<p>Assessment in the 2024 edition)/.test(line)) || ''
+    const git = html.split('\n').find(line => /<strong>(?:Skipping Git and Makefile|忽略 Git 与 Makefile)/.test(line)) || ''
+
+    assert.doesNotMatch(assessment, /部分实验包含实验报告分数|Lab reports may account for part of an experiment's score/)
+    assert.match(assessment, locale === 'zh'
+      ? /L0 不计入总分，选做时按手册提交 PDF 实验报告。L1–L8 均无需提交实验报告/
+      : /L0 does not count toward the overall grade\. If you attempt it, submit the PDF report specified in the manual\. L1–L8 require no lab reports/)
+    assert.match(git, /Makefile/)
+    assert.doesNotMatch(git, /报告|reports?/i)
+  })
+
   test(`NJU Compilers documents archive submission and the L0 stdout check (${locale})`, async () => {
     const coursePath = 'compilers/NJU-Compilers'
     const { course } = await loadCourse(locale, coursePath)
