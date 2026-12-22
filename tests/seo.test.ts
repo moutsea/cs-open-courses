@@ -2599,6 +2599,17 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/COS217'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const assignment = html.match(/<li><strong>(?:Assignment 3,|作业 3（).*?<\/li>/)?.[0] ?? ''
+    assert.match(assignment, /linked list and (?:a )?hash table|链表和哈希表/)
+    assert.match(assignment, /owns and frees its key copies|持有并释放键的副本/)
+    assert.match(assignment, /<code>SymTable_replace<\/code> returns the old value.*caller manages.*value|<code>SymTable_replace<\/code> 返回旧值.*调用者管理.*值/)
+    assert.doesNotMatch(assignment, /failing to free replaced values|替换后未释放旧值/)
+  })
+
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
