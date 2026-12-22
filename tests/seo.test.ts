@@ -33,6 +33,14 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week, locale === 'en' ? /degree-2 polynomial from three points/ : /用三个点插值二次多项式/)
   })
 
+  test(`MIT 6.042J explains when the union bound applies (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/6.042J')
+    const pitfalls = course.content.split('\n').find(line => line.startsWith(locale === 'en' ? '- **Common pitfalls:**' : '- **易错点：**')) ?? ''
+    assert.match(pitfalls, locale === 'en'
+      ? /treating the union bound as an equality.*applies to arbitrary events/
+      : /把联合界当成等式.*适用于任意事件/)
+  })
+
   test(`MIT calculus Taylor exercise can meet its stated accuracy (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'mathematics-basics/MITmaths')
     const exercise = course.content.match(locale === 'en' ? /^- \*\*Step 3: Series and convergence.*$/m : /^- \*\*步骤三：级数与收敛.*$/m)?.[0] ?? ''
