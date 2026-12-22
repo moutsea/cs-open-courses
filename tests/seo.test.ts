@@ -23,6 +23,30 @@ import videos from '../src/data/course-videos.json'
 import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`MIT calculus Taylor exercise can meet its stated accuracy (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'mathematics-basics/MITmaths')
+    const exercise = course.content.match(locale === 'en' ? /^- \*\*Step 3: Series and convergence.*$/m : /^- \*\*步骤三：级数与收敛.*$/m)?.[0] ?? ''
+    const assignedDegree = exercise.match(locale === 'en' ? /to degree (\d+)/ : /至 (\d+) 次/)
+    const checkedDegree = exercise.match(locale === 'en' ? /degree-(\d+) polynomial/ : /(\d+) 次多项式/)
+    const tolerance = exercise.match(/(?:below |小于 )(1e-\d+)/)
+    assert.ok(assignedDegree && checkedDegree && tolerance, exercise)
+    assert.equal(assignedDegree[1], checkedDegree[1])
+
+    const degree = Number(assignedDegree[1])
+    let term = 1
+    let approximation = term
+    for (let power = 3; power <= degree; power += 2) {
+      term /= -power * (power - 1)
+      approximation += term
+    }
+    assert.ok(Math.abs(approximation - Math.sin(1)) < Number(tolerance[1]))
+    const nextPower = (degree % 2 === 0 ? degree - 1 : degree) + 2
+    const remainderBound = Math.abs(term) / (nextPower * (nextPower - 1))
+    assert.ok(remainderBound < Number(tolerance[1]))
+  })
+}
+
 test('video edits update both language sitemap dates without using link verification dates', () => {
   const entries = new Map(sitemap().map(entry => [entry.url, entry]))
   const dates: Record<string, string> = videos.courseUpdatedAt
