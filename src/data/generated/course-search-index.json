@@ -88,11 +88,11 @@
     "id": "advanced-mathematics-6.042J",
     "title": "MIT 6.042J: Mathematics for Computer Science",
     "titleEn": "MIT 6.042J: Mathematics for Computer Science",
-    "description": "# MIT 6.042J: Mathematics for Computer Science ## 课程简介 - 所属大学：MIT - 先修要求：Calculus, Linear Algebra - 编程语言：Python preferred - 课程难度：🌟🌟🌟 - 预计学时：50-70 小时 MIT 的离散数学以及概率综合课程，导师是大名鼎鼎的 **Tom Leighton** ( Ak...",
-    "descriptionEn": "# MIT 6.042J: Mathematics for Computer Science ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra - Programming Languages: Python preferred - Difficulty: 🌟🌟🌟 - Class Hour: 5...",
+    "description": "# MIT 6.042J: Mathematics for Computer Science ## 课程简介 - 所属大学：MIT - 先修要求：18.01 单变量微积分或同等基础 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：50-70 小时 ### 概述 MIT 6.042J 用证明、模运算、图、计数与离散概率构建计算机科学所需的离散数学基础，教材公开可读。 ## 先修要求与...",
+    "descriptionEn": "# MIT 6.042J: Mathematics for Computer Science ## Descriptions - Offered by: MIT - Prerequisites: 18.01 Single Variable Calculus or equivalent - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class...",
     "university": "MIT",
     "path": "advanced-mathematics/6.042J",
-    "programmingLanguage": "Python preferred",
+    "programmingLanguage": "None",
     "difficulty": "Intermediate",
     "duration": {
       "value": null,
@@ -101,15 +101,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的离散数学以及概率综合课程，导师是大名鼎鼎的 Tom Leighton ( Akamai 的联合创始人之一)。学完之后对于后续的算法学习大有裨益。",
-    "summaryEn": "This is MIT‘s discrete mathematics and probability course taught by the notable Tom Leighton (co-founder of Akamai). It is very useful for learning al..."
+    "summary": "MIT 6.042J 用证明、模运算、图、计数与离散概率构建计算机科学所需的离散数学基础，教材公开可读。",
+    "summaryEn": "MIT 6.042J teaches discrete math and probability for computer science through proofs, modular arithmetic, graphs, counting, and a free textbook."
   },
   {
     "id": "advanced-mathematics-CS126",
     "title": "UCB CS126 : Probability theory",
     "titleEn": "UCB CS126 : Probability theory",
-    "description": "# UCB CS126 : Probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS70、微积分、线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 伯克利的概率论进阶课程，涉及到统计学、随机过程等理论相对深入的内容，需要相当的数学基础，我在上这门课的时候也感到有些吃力，不过坚持下来一定会让你对概率...",
-    "descriptionEn": "# UCB CS126 : Probability theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS70, Calculus, Linear Algebra - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100 hours...",
+    "description": "# UCB CS126 : Probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：EE 64 与 EE 66（或同等基础） - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 ### 概述 伯克利 EECS 126 讲授概率、随机过程、收敛、马尔可夫链与估计；当前课程页面需要 CalNet 登录。 ## 先...",
+    "descriptionEn": "# UCB CS126 : Probability theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: EE 64 and EE 66 (or equivalent) - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100 hour...",
     "university": "UC Berkeley",
     "path": "advanced-mathematics/CS126",
     "programmingLanguage": "Python",
@@ -121,15 +121,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的概率论进阶课程，涉及到统计学、随机过程等理论相对深入的内容，需要相当的数学基础，我在上这门课的时候也感到有些吃力，不过坚持下来一定会让你对概率论的掌握达到一个新的高度。 同时这门课非常强调理论与实践的结合，课程设计者 Jean Walrand 教授专门写了一本配套的教材Probability...",
-    "summaryEn": "This is Berkeley's advanced probability course, which involves relatively advanced theoretical content such as statistics and stochastic processes, so..."
+    "summary": "伯克利 EECS 126 讲授概率、随机过程、收敛、马尔可夫链与估计；当前课程页面需要 CalNet 登录。",
+    "summaryEn": "Berkeley EECS 126 covers probability, random processes, convergence, Markov chains, and estimation; current course pages require CalNet login."
   },
   {
     "id": "advanced-mathematics-CS70",
     "title": "UCB CS70 : discrete Math and probability theory",
     "titleEn": "UCB CS70: Discrete Math and Probability Theory",
-    "description": "# UCB CS70 : discrete Math and probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：60 小时 伯克利的离散数学入门课程，个人觉得这门课最大的亮点在于并不是单纯的理论知识的讲授，而是在每个模块都会介绍理论知识在实际算法中的运用，让计算机系的学生在夯实理...",
-    "descriptionEn": "# UCB CS70: Discrete Math and Probability Theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours This is Berke...",
+    "description": "# UCB CS70 : discrete Math and probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 伯克利 CS70 Fall 2026 以 28 个离散数学与概率主题、每周作业、周五测验和期中期末考查证明与计算。 ## 先修要求与准备 ...",
+    "descriptionEn": "# UCB CS70: Discrete Math and Probability Theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours ### Overview ...",
     "university": "UC Berkeley",
     "path": "advanced-mathematics/CS70",
     "programmingLanguage": "None",
@@ -141,8 +141,8 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的离散数学入门课程，个人觉得这门课最大的亮点在于并不是单纯的理论知识的讲授，而是在每个模块都会介绍理论知识在实际算法中的运用，让计算机系的学生在夯实理论基础的同时，跳脱出冰冷形式化的数学符号，在实际应用中感受和体会理论的本质。 具体的理论与算法的对应关系列举如下： 逻辑证明：稳定匹配算法 图论...",
-    "summaryEn": "This is Berkeley's introductory discrete mathematics course. The biggest highlight of this course is that it not only teaches you theoretical knowledg..."
+    "summary": "伯克利 CS70 Fall 2026 以 28 个离散数学与概率主题、每周作业、周五测验和期中期末考查证明与计算。",
+    "summaryEn": "Berkeley CS70 Fall 2026 teaches discrete mathematics and probability through 28 mastery topics, weekly homework, Friday quizzes, and exams."
   },
   {
     "id": "advanced-mathematics-The_Information_Theory_Pattern_Recognition_and_Neural_Networks",
@@ -161,15 +161,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "剑桥大学 Sir David MacKay 教授的信息论课程。教授是一位十分精通信息论与神经网络的学者，课程对应教材也是信息论领域的一部经典著作。可惜天妒英才...",
-    "summaryEn": "This is a course on information theory taught by Sir David MacKay at the University of Cambridge. The professor is a very famous scholar in informatio..."
+    "summary": "剑桥 David MacKay 的信息论、模式识别与神经网络课程以免费教材、16 讲视频和贝叶斯推断练习为主线。",
+    "summaryEn": "David MacKay's Cambridge course on information theory, inference, and neural networks is a free textbook with 16 lectures and Bayesian exercises."
   },
   {
     "id": "advanced-mathematics-convex",
     "title": "Stanford EE364A: Convex Optimization",
     "titleEn": "Stanford EE364A: Convex Optimization",
-    "description": "# Stanford EE364A: Convex Optimization ## 课程简介 - 所属大学：Stanford - 先修要求：Python，微积分，线性代数，概率论，数值分析 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 [Stephen Boyd](http://web.stanford.edu/~boyd) 教授是凸优化领域的大牛，其编写...",
-    "descriptionEn": "# Stanford EE364A: Convex Optimization ## Descriptions - Offered by: Stanford - Prerequisites: Python, Calculus, Linear Algebra, Probability Theory, Numerical Analysis - Programming Languages: Pytho...",
+    "description": "# Stanford EE364A: Convex Optimization ## 课程简介 - 所属大学：Stanford - 先修要求：线性代数（EE263）与概率论；需基础 Python 使用 CVXPY - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 ### 概述 斯坦福 EE364A 凸优化 I 用 Boyd 免费教材与 CVXPY 讲授凸集、对...",
+    "descriptionEn": "# Stanford EE364A: Convex Optimization ## Descriptions - Offered by: Stanford - Prerequisites: Linear algebra (EE263) and probability; basic Python for CVXPY - Programming Languages: Python - Diffic...",
     "university": "Stanford",
     "path": "advanced-mathematics/convex",
     "programmingLanguage": "Python",
@@ -181,15 +181,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stephen Boyd 教授是凸优化领域的大牛，其编写的 Convex Optimization 这本教材被众多名校采用。另外其研究团队还专门开发了一个用于求解常见凸优化问题的编程框架，支持 Python, Julia 等主流编程语言，其课程作业也是采用这个编程框架去解决实际生活当中的凸优化问题。...",
-    "summaryEn": "Professor Stephen Boyd is a great expert in the field of convex optimization and his textbook Convex Optimization has been adopted by many prestigious..."
+    "summary": "斯坦福 EE364A 凸优化 I 用 Boyd 免费教材与 CVXPY 讲授凸集、对偶、最优性条件及应用，每周有作业。",
+    "summaryEn": "Stanford EE364A Convex Optimization I teaches convex sets, duality, and applications with Boyd's free textbook, CVXPY, and weekly homework."
   },
   {
     "id": "advanced-mathematics-numerical",
     "title": "MIT18.330 : Introduction to numerical analysis",
     "titleEn": "MIT18.330 : Introduction to numerical analysis",
-    "description": "# MIT18.330 : Introduction to numerical analysis ## 课程简介 - 所属大学：MIT - 先修要求：微积分，线性代数，概率论 - 编程语言：Julia - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 计算机强大的计算能力帮助人们在科学领域不断突破边界，不过计算机的离散本质和这个连续的世界有着天然鸿沟，而如何用离散的表示去估计和逼近那些数...",
-    "descriptionEn": "# MIT18.330 : Introduction to numerical analysis ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra, Probability theory - Programming Languages: Julia - Difficulty: 🌟🌟🌟🌟🌟 - ...",
+    "description": "# MIT18.330 : Introduction to numerical analysis ## 课程简介 - 所属大学：MIT - 先修要求：微积分 II 与 18.03（18.06 有帮助但非必需） - 编程语言：Julia - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 ### 概述 MIT 18.330 数值分析（Fall 2023 归档）以 7 套 Julia 习题和...",
+    "descriptionEn": "# MIT18.330 : Introduction to numerical analysis ## Descriptions - Offered by: MIT - Prerequisites: Calculus II and 18.03 (18.06 useful, not required) - Programming Languages: Julia - Difficulty: 🌟🌟...",
     "university": "MIT",
     "path": "advanced-mathematics/numerical",
     "programmingLanguage": "Julia",
@@ -201,8 +201,8 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "计算机强大的计算能力帮助人们在科学领域不断突破边界，不过计算机的离散本质和这个连续的世界有着天然鸿沟，而如何用离散的表示去估计和逼近那些数学上连续的概念，则是数值分析的重要主题。 这门课会在浮点表示、方程求解、线性代数、微积分、微分方程等领域探讨各类数值分析方法，让你在 Julia 的编程实践中反复...",
-    "summaryEn": "While the computational power of computers has been helping people to push boundaries of science, there is a natural barrier between the discrete natu..."
+    "summary": "MIT 18.330 数值分析（Fall 2023 归档）以 7 套 Julia 习题和一个期末项目覆盖浮点、线性方程组、求根、特征值与微分方程。",
+    "summaryEn": "MIT 18.330 (Fall 2023) uses seven Julia problem sets and a final project on floating point, linear systems, roots, eigenvalues, and ODEs."
   },
   {
     "id": "artificial-intelligence-CS188",
@@ -768,8 +768,8 @@
     "id": "data-structures-algorithms-6.006",
     "title": "MIT 6.006: Introduction to Algorithms",
     "titleEn": "MIT 6.006: Introduction to Algorithms",
-    "description": "# MIT 6.006: Introduction to Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：计算机导论(CS50/CS61A or equivalent) - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ MIT-EECS 系的瑰宝。授课老师之一是算法届的奇才 Erik Demaine. 相比较于斯坦福的 [CS106B/...",
-    "descriptionEn": "# MIT 6.006: Introduction to Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Introductory level courses of programming (CS50/CS61A/CS106A or equivalent) - Programming Languages: Python...",
+    "description": "# MIT 6.006: Introduction to Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：Python、6.01 与 6.042J 或同等基础 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ ### 概述 MIT 6.006 以 7 次 Python 编程与理论习题、两次测验和期末考试讲解算法设计与分析，公开版本为 ...",
+    "descriptionEn": "# MIT 6.006: Introduction to Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Python, 6.01, and 6.042J or equivalent - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 10...",
     "university": "MIT",
     "path": "data-structures-algorithms/6.006",
     "programmingLanguage": "Python",
@@ -781,15 +781,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT-EECS 系的瑰宝。授课老师之一是算法届的奇才 Erik Demaine. 相比较于斯坦福的 CS106B/X（基于 C++ 的数据结构与算法课程），该课程更侧重于算法方面的详细讲解。课程也覆盖了一些经典的数据结构，如 AVL 树等。个人感觉在讲解方面比 CS106B 更加详细，也弥补了 C...",
-    "summaryEn": "Probably the most precious course from the EECS department of MIT. Taught by Erik Demaine, one of the geniuses in Algorithms. Compared with CS106B/X (..."
+    "summary": "MIT 6.006 以 7 次 Python 编程与理论习题、两次测验和期末考试讲解算法设计与分析，公开版本为 Fall 2011 OCW。",
+    "summaryEn": "MIT 6.006 teaches algorithm design and analysis with seven Python problem sets, two quizzes, and a final exam in the Fall 2011 OCW archive."
   },
   {
     "id": "data-structures-algorithms-6.046",
     "title": "MIT 6.046: Design and Analysis of Algorithms",
     "titleEn": "MIT 6.046: Design and Analysis of Algorithms",
-    "description": "# MIT 6.046: Design and Analysis of Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：算法入门(6.006/CS61B/CS106B/CS106X or equivalent) - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ 6.006的后续课程。授课老师依旧是 Erik Demaine 和 Srin...",
-    "descriptionEn": "# MIT 6.046: Design and Analysis of Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Introductory level courses of Algorithms (6.006/CS61B/CS106B/CS106X or equivalent) - Programming Lan...",
+    "description": "# MIT 6.046: Design and Analysis of Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：强烈建议具备 6.006 与 6.042J/18.062J 的知识，或具备同等基础 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ ### 概述 MIT 6.046J 以 10 次证明型习题、两次晚间测验和期末考试...",
+    "descriptionEn": "# MIT 6.046: Design and Analysis of Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Strongly recommended background in 6.006 and 6.042J/18.062J, or equivalent preparation - Programming...",
     "university": "MIT",
     "path": "data-structures-algorithms/6.046",
     "programmingLanguage": "Python",
@@ -801,15 +801,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "6.006的后续课程。授课老师依旧是 Erik Demaine 和 Srini Devadas，此外还有一位新老师 Nancy Lynch. 相比较于“现学现用”的6.006，6.046更加侧重于如何运用课上所学到的内容举一反三，设计出一套完备的算法并能够证明该算法能解决相应的问题。虽然该课程在板书...",
-    "summaryEn": "Part 2 of the MIT Algorithms Trilogy. Taught by Erik Demaine, Srini Devadas, and Nancy Lynch. Compared with 6.006 where you just learn and use the alg..."
+    "summary": "MIT 6.046J 以 10 次证明型习题、两次晚间测验和期末考试讲授算法设计与复杂度分析，公开版本为 Spring 2015 OCW。",
+    "summaryEn": "MIT 6.046J covers algorithm design, proofs, and complexity via ten problem sets, two evening quizzes, and a final exam from Spring 2015 OCW."
   },
   {
     "id": "data-structures-algorithms-Algo",
     "title": "Coursera: Algorithms I & II",
     "titleEn": "Coursera: Algorithms I & II",
-    "description": "# Coursera: Algorithms I & II ## 课程简介 - 所属大学：Princeton - 先修要求：CS61A - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 这是 [Coursera](https://www.coursera.org) 上评分最高的算法课程。Robert Sedgewick 教授有一种魔力，可以将无论多么复杂的算法讲得极为生...",
-    "descriptionEn": "# Coursera: Algorithms I & II ## Descriptions - Offered by: Princeton - Prerequisites: CS61A - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours This is the highest rated algorit...",
+    "description": "# Coursera: Algorithms I & II ## 课程简介 - 所属大学：Princeton - 先修要求：CS61A 或同等编程基础 - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 普林斯顿 Algorithms I & II 在 Coursera 分两部分讲授 Java 算法与数据结构，含 10 个编程作业和免费教材网站。 ## ...",
+    "descriptionEn": "# Coursera: Algorithms I & II ## Descriptions - Offered by: Princeton - Prerequisites: CS61A or equivalent programming background - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Class Hour: 60 hou...",
     "university": "Princeton",
     "path": "data-structures-algorithms/Algo",
     "programmingLanguage": "Java",
@@ -821,15 +821,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这是 Coursera 上评分最高的算法课程。Robert Sedgewick 教授有一种魔力，可以将无论多么复杂的算法讲得极为生动浅显。实不相瞒，困扰我多年的 KMP 以及网络流算法都是在这门课上让我茅塞顿开的，时隔两年我甚至还能写出这两个算法的推导与证明。 你是否觉得算法学了就忘呢？我觉得让你完...",
-    "summaryEn": "This is the highest rated algorithms course on Coursera, and Robert Sedgewick has the magic to make even the most complex algorithms incredibly easy t..."
+    "summary": "普林斯顿 Algorithms I & II 在 Coursera 分两部分讲授 Java 算法与数据结构，含 10 个编程作业和免费教材网站。",
+    "summaryEn": "Princeton's Algorithms I and II on Coursera cover Java algorithms and data structures with ten programming assignments and a free booksite."
   },
   {
     "id": "data-structures-algorithms-CS170",
     "title": "CS170: Efficient Algorithms and Intractable Problems",
     "titleEn": "CS170: Efficient Algorithms and Intractable Problems",
-    "description": "# CS170: Efficient Algorithms and Intractable Problems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61B, CS70 - 编程语言：LaTeX - 课程难度：🌟🌟🌟 - 预计学时：60 小时 伯克利的算法设计课，更注重算法的理论基础与复杂度分析。课程内容涵盖了分治、图算法、最短路、生成树、贪心、动规、并查集、...",
-    "descriptionEn": "# CS170: Efficient Algorithms and Intractable Problems ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61B, CS70 - Programming Languages: LaTeX - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours...",
+    "description": "# CS170: Efficient Algorithms and Intractable Problems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61B, CS70 - 编程语言：LaTeX - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 伯克利 CS170 Fall 2026 以每周书面习题、三次课堂测验、两次期中与期末考试讲授算法设计与...",
+    "descriptionEn": "# CS170: Efficient Algorithms and Intractable Problems ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61B, CS70 - Programming Languages: LaTeX - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours ...",
     "university": "UC Berkeley",
     "path": "data-structures-algorithms/CS170",
     "programmingLanguage": "LaTeX",
@@ -841,15 +841,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的算法设计课，更注重算法的理论基础与复杂度分析。课程内容涵盖了分治、图算法、最短路、生成树、贪心、动规、并查集、线性规划、网络流、NP 问题、随机算法、哈希算法等等。 这门课的教材写的很好，证明浅显易懂，非常适合作为工具书查阅。另外，这门课只有书面作业，并且推荐用 LaTeX 编写，大家可以借...",
-    "summaryEn": "This is Berkeley's algorithm design and analysis course. It focuses on the theoretical foundations and complexity analysis of algorithms, covering Div..."
+    "summary": "伯克利 CS170 Fall 2026 以每周书面习题、三次课堂测验、两次期中与期末考试讲授算法设计与证明分析。",
+    "summaryEn": "Berkeley CS170 Fall 2026 teaches algorithm design and proof-based analysis through weekly homework, three quizzes, two midterms, and a final exam."
   },
   {
     "id": "data-structures-algorithms-CS61B",
     "title": "CS61B: Data Structures and Algorithms",
     "titleEn": "CS61B: Data Structures and Algorithms",
-    "description": "# CS61B: Data Structures and Algorithms ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 伯克利 CS61 系列的第二门课程，注重数据结构与算法的设计，同时让学生有机会接触上千行的工程代码，通过 Java 初步领会软件工程的思想。 我上的是 2018...",
-    "descriptionEn": "# CS61B: Data Structures and Algorithms ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours It is the second cour...",
+    "description": "# CS61B: Data Structures and Algorithms ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A、CS88 或 E7（或同等基础） - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 伯克利 CS61B Spring 2026 用 Java 讲授数据结构、测试与软件设计；CS61BL Summe...",
+    "descriptionEn": "# CS61B: Data Structures and Algorithms ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS88, or E7 (or equivalent background) - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Cla...",
     "university": "UC Berkeley",
     "path": "data-structures-algorithms/CS61B",
     "programmingLanguage": "Java",
@@ -861,8 +861,8 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61 系列的第二门课程，注重数据结构与算法的设计，同时让学生有机会接触上千行的工程代码，通过 Java 初步领会软件工程的思想。 我上的是 2018 年春季学期的版本，该课的开课老师 Josh Hug 教授慷慨地将 autograder 开源了，大家可以通过网站公开的邀请码在 grade...",
-    "summaryEn": "It is the second course of UC Berkeley's CS61 series. It mainly focuses on the design of data structures and algorithms as well as giving students the..."
+    "summary": "伯克利 CS61B Spring 2026 用 Java 讲授数据结构、测试与软件设计；CS61BL Summer 2026 是加倍进度的实验强化版本。",
+    "summaryEn": "Berkeley CS61B Spring 2026 teaches Java data structures, testing, and software design; CS61BL Summer 2026 is the accelerated lab-based version."
   },
   {
     "id": "database-systems-15445",
@@ -2011,8 +2011,8 @@
     "id": "mathematics-basics-MITLA",
     "title": "MIT18.06: Linear Algebra",
     "titleEn": "MIT18.06: Linear Algebra",
-    "description": "# MIT18.06: Linear Algebra ## 课程简介 - 所属大学：MIT - 先修要求：英文 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：因人而异 数学大牛 Gilbert Strang 老先生年逾古稀仍坚持授课，其经典教材 [Introduction to Linear Algebra](https://math.mit.edu/~gs/linearalgebr...",
-    "descriptionEn": "# MIT18.06: Linear Algebra ## Descriptions - Offered by: MIT - Prerequisites: English - Programming languages: None - Difficulty: 🌟🌟🌟 - Class Hour: Varying from person to person Gilbert Strang, a g...",
+    "description": "# MIT18.06: Linear Algebra ## 课程简介 - 所属大学：MIT - 先修要求：英文；向量与矩阵基础 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：因人而异 ### 概述 MIT 18.06SC 线性代数由 Gilbert Strang 讲授，公开课程覆盖矩阵、四个子空间、最小二乘、特征值与 SVD。 ## 先修要求与准备 18.06SC 为独立学习设...",
+    "descriptionEn": "# MIT18.06: Linear Algebra ## Descriptions - Offered by: MIT - Prerequisites: English; basic vectors and matrices - Programming languages: None - Difficulty: 🌟🌟🌟 - Class Hour: Varying from person to...",
     "university": "MIT",
     "path": "mathematics-basics/MITLA",
     "programmingLanguage": "None",
@@ -2024,15 +2024,15 @@
     "category": "mathematics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "数学大牛 Gilbert Strang 老先生年逾古稀仍坚持授课，其经典教材 Introduction to Linear Algebra 已被清华采用为官方教材。我当时看完盗版 PDF 之后深感愧疚，含泪花了两百多买了一本英文正版收藏。下面附上此书封面，如果你能完全理解封面图的数学含义，那你对线性...",
-    "summaryEn": "Gilbert Strang, a great mathematician at MIT, still insists on teaching in his eighties. His classic text book Introduction to Linear Algebra has been..."
+    "summary": "MIT 18.06SC 线性代数由 Gilbert Strang 讲授，公开课程覆盖矩阵、四个子空间、最小二乘、特征值与 SVD。",
+    "summaryEn": "MIT 18.06SC Linear Algebra is Gilbert Strang's OpenCourseWare course on matrix theory, subspaces, least squares, eigenvalues, and SVD."
   },
   {
     "id": "mathematics-basics-MITmaths",
     "title": "MIT Calculus Course",
     "titleEn": "MIT Calculus Course",
-    "description": "# MIT Calculus Course ## 课程简介 - 所属大学：MIT - 先修要求：英语 - 编程语言：无 - 课程难度：🌟🌟 - 预计学时：因人而异 MIT 的微积分课由 MIT18.01: Single Variable Calculus 和 MIT18.02: Multivariable Calculus 两门课组成。对自己数学基础比较自信的同学可以只看课程 notes，写...",
-    "descriptionEn": "# MIT Calculus Course ## Descriptions - Offered by: MIT - Prerequisites: English - Programming Languages: None - Difficulty: 🌟🌟 - Class Hour: Varying from person to person The calculus course at MI...",
+    "description": "# MIT Calculus Course ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟 - 预计学时：因人而异 ### 概述 MIT 18.01SC 单变量微积分与 18.02SC 多变量微积分是两门自包含的 OCW 自学课程，提供视频、例题与考试。 ## 先修要求与准备 18.01SC 是面向自学的单变量微积分入门课程，不设先修计算要...",
+    "descriptionEn": "# MIT Calculus Course ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟 - Class Hour: Varying from person to person ### Overview MIT 18.01SC Si...",
     "university": "MIT",
     "path": "mathematics-basics/MITmaths",
     "programmingLanguage": "None",
@@ -2044,15 +2044,15 @@
     "category": "mathematics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的微积分课由 MIT18.01: Single Variable Calculus 和 MIT18.02: Multivariable Calculus 两门课组成。对自己数学基础比较自信的同学可以只看课程 notes，写得非常浅显生动并且抓住本质，让你不再疲于做题而是能够真正窥见微积分的本...",
-    "summaryEn": "The calculus course at MIT consists of MIT18.01: Single Variable Calculus and MIT18.02: Multivariable Calculus. If you are confident in your math, you..."
+    "summary": "MIT 18.01SC 单变量微积分与 18.02SC 多变量微积分是两门自包含的 OCW 自学课程，提供视频、例题与考试。",
+    "summaryEn": "MIT 18.01SC Single Variable Calculus and 18.02SC Multivariable Calculus are self-contained OCW courses with videos, worked examples, and exams."
   },
   {
     "id": "mathematics-basics-information",
     "title": "MIT6.050J: Information theory and Entropy",
     "titleEn": "MIT6.050J: Information theory and Entropy",
-    "description": "# MIT6.050J: Information theory and Entropy ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 MIT 面向大一新生的信息论入门课程，Penfield 教授专门为这门课写了一本[教材][textbook]作为课程 notes，内容深入浅出，生动有趣。 [textbook]: ...",
-    "descriptionEn": "# MIT6.050J: Information theory and Entropy ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 100 hours This is MIT's introductor...",
+    "description": "# MIT6.050J: Information theory and Entropy ## 课程简介 - 所属大学：MIT - 先修要求：物理 I：经典力学（8.01 或同等基础） - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 ### 概述 MIT 6.050J 是面向大一新生的信息与熵入门课，Penfield 与 Seth Lloyd 合授，配有[课程教材][te...",
+    "descriptionEn": "# MIT6.050J: Information theory and Entropy ## Descriptions - Offered by: MIT - Prerequisites: Physics I: Classical Mechanics (8.01 or equivalent) - Programming Languages: None - Difficulty: 🌟🌟🌟 - C...",
     "university": "MIT",
     "path": "mathematics-basics/information",
     "programmingLanguage": "None",
@@ -2064,8 +2064,8 @@
     "category": "mathematics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 面向大一新生的信息论入门课程，Penfield 教授专门为这门课写了一本教材作为课程 notes，内容深入浅出，生动有趣。",
-    "summaryEn": "This is MIT's introductory information theory course for freshmen, Professor Penfield has written a special textbook for this course as course notes, ..."
+    "summary": "MIT 6.050J 是面向大一新生的信息与熵入门课，Penfield 与 Seth Lloyd 合授，配有课程教材和 13 个单元，内容从编码、压缩延伸到量子信息。",
+    "summaryEn": "MIT 6.050J is a freshman course by Paul Penfield and Seth Lloyd linking codes, noise, probability, inference, thermodynamics, and quantum information."
   },
   {
     "id": "operating-systems-COS318",

@@ -291,6 +291,29 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS126 uses the current Berkeley course site and retains the labeled archive (${locale})`, async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['advanced-mathematics', 'CS126'] }) }))
+    const website = 'https://inst.eecs.berkeley.edu/~ee126/'
+    const oldWebsite = `${website}fa20/content.html`
+    const archive = `https://web.archive.org/web/20201219194241/${oldWebsite}`
+    const isZh = locale === 'zh'
+    const current = [...document.querySelectorAll('article li')].find(item =>
+      item.textContent?.startsWith(isZh ? '当前课程页面（需 CalNet）' : 'Course page (current, CalNet required)'))
+    assert.equal(current?.querySelector('a')?.getAttribute('href'), website, 'current link in the article')
+    const factSheet = document.querySelector(`section[aria-label="${isZh ? '课程速览' : 'Course at a glance'}"]`)
+    assert.ok(factSheet?.querySelector(`a[href="${website}"]`), 'official resource card')
+    assert.ok(document.querySelector(`section[aria-labelledby="course-faq"] a[href="${website}"]`), 'visible FAQ')
+    const course = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .flatMap(script => (JSON.parse(script.textContent || '{}')['@graph'] ?? []) as Array<{ '@type': string, sameAs?: string }>)
+      .find(item => item['@type'] === 'Course')
+    assert.equal(course?.sameAs, website, 'Course JSON-LD')
+    assert.equal(document.querySelectorAll(`a[href="${oldWebsite}"]`).length, 0, 'direct links to the old course site')
+    assert.ok([...document.querySelectorAll(`article li a[href="${archive}"]`)].some(link =>
+      link.closest('li')?.textContent?.startsWith(isZh ? 'Fall 2020 归档' : 'Archived Fall 2020 content')), 'labeled Fall 2020 archive')
+  })
+}
+
 for (const { slug, expected } of [
   {
     slug: 'CS229M',
