@@ -3260,6 +3260,20 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(project, /<code>createimage\.given<\/code>.*(?:your own|自编).*Bochs/)
   })
 
+  test(`COS318 Project 6 replaces the design review with a PDF and requires student tests (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    const practice = html.match(/<h3[^>]*>(?:Official Fall 2020\/2021 projects|官方 Fall 2020\/2021 项目)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    for (const paragraph of [overview, practice]) {
+      assert.match(paragraph, /Projects 1–5.*design review.*Project 6.*PDF|项目 1–5.*设计评审.*项目 6.*PDF/)
+    }
+    const project = html.match(/<li><strong>(?:Project 6,|项目 6（).*?<\/li>/)?.[0] ?? ''
+    assert.match(project, /PDF design document of at most five pages.*in place of the design review|五页以内的 PDF 设计文档.*替代设计评审/)
+    assert.match(project, /(?:separate Python.*purpose|单独的 Python.*用途)/)
+  })
+
   test(`COS318 Project 2 renders the Fall 2020 starter code, tasks and checks (${locale})`, async () => {
     const coursePath = 'operating-systems/COS318'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
