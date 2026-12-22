@@ -1208,6 +1208,18 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('CS431 distinguishes official teaching and exam weeks from the self-study plan (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs431'] }) }))
+    const plan = [...document.querySelectorAll('article h2')].find(node => /^(Weekly Self-Study Plan|自学周计划)$/.test(node.textContent ?? ''))
+    const introduction = plan?.nextElementSibling?.textContent ?? ''
+    assert.match(introduction, locale === 'en' ? /14 teaching weeks and 2 exam weeks/ : /14 个教学周和 2 个考试周/)
+    const weeks = [...document.querySelectorAll('article h3')].flatMap(node => {
+      const week = /^(?:Week |第 )(\d+)(?::| 周：)/.exec(node.textContent ?? '')
+      return week ? [Number(week[1])] : []
+    })
+    assert.deepEqual(weeks, Array.from({ length: 12 }, (_, index) => index + 1))
+  })
+
   test('C03 R11 CS431 Week 12 verifies all targets for the seven assignments (' + locale + ')', async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs431'] }) }))
     const week = courseSection(document, /^(Week 12\b|第 12 周)/)
