@@ -84,8 +84,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 11: Kubernetes (optional)
 
 - **Topic:** Pods, services, ingresses, `kind`, deployments, and Helm.
-- **Practice:** Complete Lab 11 if time allows: create a `kind` cluster, deploy a container, and extend a Helm deployment.
-- **Checkable output:** `kubectl` output showing the deployment and service, plus answers to the conceptual comparison between Kubernetes and Docker.
+- **Practice:** Complete Lab 11 if time allows. Create a `kind` cluster and deploy a container. For [question 4](https://decal.ocf.berkeley.edu/labs/11/#extending-helm-deployments), configure the Helm deployment as `ocf-mocktail` in the `mocktail-space` namespace with at least three replicas. For [question 5](https://decal.ocf.berkeley.edu/labs/11/#choose-your-own-adventure), deploy a service of your choice and expose it so you can access it from outside the cluster on your computer.
+- **Checkable output:** Keep the original Service output and answers comparing Kubernetes and Docker. For question 4, save your `values.yaml` if used and the Helm deployment commands. Capture `kubectl get deployments -A` showing `mocktail-space` and `kubectl get pods -A` showing 3 running `ocf-mocktail` Pods in that namespace. For question 5, record what you chose, the steps and commands used to install and expose it, and a screenshot of it working or an explanation of where and why you got stuck. Note one thing you learned.
 
 ## Labs and Practice Projects
 

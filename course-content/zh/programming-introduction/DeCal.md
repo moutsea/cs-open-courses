@@ -84,8 +84,8 @@
 ### 第 11 周：Kubernetes（可选）
 
 - **主题：** Pod、Service、Ingress、`kind`、Deployment 与 Helm。
-- **练习：** 有余力时完成 Lab 11：创建 `kind` 集群，部署容器并扩展一个 Helm Deployment。
-- **可检查产出：** 显示 Deployment 与 Service 的 `kubectl` 输出，以及 Kubernetes 与 Docker 差异的书面回答。
+- **练习：** 有余力时完成 Lab 11。创建 `kind` 集群并部署容器。按[第 4 题](https://decal.ocf.berkeley.edu/labs/11/#extending-helm-deployments)修改 Helm 部署，在 `mocktail-space` 命名空间中部署 `ocf-mocktail`，至少配置三个副本。按[第 5 题](https://decal.ocf.berkeley.edu/labs/11/#choose-your-own-adventure)自选一个服务并部署、暴露，使其能从本机的集群外访问。
+- **可检查产出：** 保留 Service 输出及比较 Kubernetes 与 Docker 的书面回答。第 4 题保存用到的 `values.yaml`（如有）和 Helm 部署命令，用 `kubectl get deployments -A` 确认 `mocktail-space`，用 `kubectl get pods -A` 确认该命名空间有 3 个 `ocf-mocktail` Pod 正在运行。第 5 题记录所选服务、安装和暴露的步骤与命令，附成功截图或说明受阻位置和原因，再写下一项学到的内容。
 
 ## 实验与练习项目
 

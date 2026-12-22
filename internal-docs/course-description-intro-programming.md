@@ -369,6 +369,20 @@ MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标�
 
 [`tests/seo-home-links.test.tsx`](../tests/seo-home-links.test.tsx#L734) 的两条渲染用例在修前均因缺少 `hello-world` 验证失败，在 `4a7224a` 上均通过。该提交的 SEO 503/503、搜索 124/124、UI 30/30、lint、`tsc --noEmit` 和整卡 `git diff --check` 均通过。该提交此前的生产构建生成 445/445 个页面，已核对两份 DeCal 静态 HTML 的命令、端口、H1 和 canonical。人工复核覆盖题面、双语说明及渲染产物，未实际运行 Docker 实验或提交 Gradescope。
 
+## PR #23 再复审返工与复验（2026-12-23）
+
+评审起点为 `81a644c`，整卡基线为 `9c14ba6`。三处缺漏均来自中英文 DeCal 正文，经 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 显示在课程页。本轮修订仅涉及这三项验收及相应测试和派生记录。
+
+| 范围 | 对照题面完成的修订 | 双语回归 |
+| --- | --- | --- |
+| Lab 4（`979f55d`） | 对照[第 4–5 题](https://decal.ocf.berkeley.edu/labs/4/#crash-the-service)，在第 4 周和独立实验段落补上记录崩溃命令、在 `[Service]` 中设置 `Restart=always` 与 `RestartSec=10`、重载后再次触发、根据日志时间戳和服务状态确认约 10 秒后自动恢复，并保存最终 `toy.service` 与验证输出。 | 修前 0/2，修后 2/2 |
+| Lab 2（`b945302`） | 对照[电话簿题面](https://decal.ocf.berkeley.edu/labs/2/#scripting-lab-assignment)，补齐 `new/list/lookup/remove/clear`，核对同名多号码、按姓名删除及清空后输出 `phonebook is empty`。标明 tmux 选做，移除额外的错误处理要求。 | 修前 0/2，修后 2/2 |
+| Lab 11（本记录所在提交） | 保留实验选做属性。按[第 4 题](https://decal.ocf.berkeley.edu/labs/11/#extending-helm-deployments)保存 Helm 配置与命令，核对 `mocktail-space` 中运行的 3 个 `ocf-mocktail` Pod。按[第 5 题](https://decal.ocf.berkeley.edu/labs/11/#choose-your-own-adventure)记录自选服务的安装和暴露步骤、命令、成功截图或受阻原因，以及一项学习心得。 | 修前 0/2，修后 2/2 |
+
+串行通过 SEO 639/639、UI 32/32、gaps 124/124、analytics 119/119、admin 53/53、lint、生产构建 443/443、`tsc --noEmit` 和相对整卡基线的 `git diff --check`。构建重新生成 148 条搜索记录和 296 条课程修订记录。只有两条 DeCal 修订记录有变化，内容哈希、日期分别与 Markdown 和 Git 历史吻合，搜索索引和路由数据保持一致。
+
+核对了 34/34 个编程入门静态页的 H1、canonical、语言互链、SEO 描述和结构化数据，并在两份 DeCal 静态 HTML 中确认三项验收内容。构建仍提示既有的 Next.js middleware 弃用。验证覆盖题面与页面产物，未在课程虚拟机执行实验或提交 Gradescope。本次复审范围仍为整卡的 17 对双语课程页、指南、派生数据和测试。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。

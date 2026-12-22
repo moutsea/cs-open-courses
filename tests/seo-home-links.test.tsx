@@ -603,6 +603,18 @@ for (const locale of ['en', 'zh'] as const) {
     const signing = week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/7/#signatures"]')?.closest('li')
     assert.match(signing?.textContent ?? '', locale === 'zh' ? /签名.*验签/ : /sign.*verify/i)
   })
+
+  test('DeCal optional Lab 11 renders the Helm and own deployment deliverables (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 11.*optional|第 11 周.*可选)/)
+    const output = week.lastElementChild?.textContent ?? ''
+
+    assert.match(output, /values\.yaml.*kubectl get deployments -A.*mocktail-space.*kubectl get pods -A.*3.*ocf-mocktail.*Pod/)
+    assert.match(output, locale === 'zh' ? /安装和暴露.*步骤.*命令.*截图.*受阻.*学到/ : /steps and commands.*install and expose.*screenshot.*got stuck.*learned/i)
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/11/#extending-helm-deployments"]'))
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/11/#choose-your-own-adventure"]'))
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
