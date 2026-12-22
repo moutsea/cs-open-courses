@@ -1458,6 +1458,16 @@ test('CS186 guide separates local self-study checks from the ended Fall 2026 sch
   }
 })
 
+test('CS144 guide lets self-learners measure authorized endpoints and verify a local topology', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['computer-networks/CS144'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[2], locale === 'en' ? /endpoints you own or are authorized to probe/i : /自有或获准探测的端点/)
+    assert.match(guide.steps[3], locale === 'en' ? /local two-host topology.*routing table/i : /本地双主机拓扑.*路由表/)
+    assert.doesNotMatch(guide.steps[2] + guide.steps[3], /private-network peer|私网同学/)
+  }
+})
+
 checkReviewedCourseSections('database-systems/15799', [
   ['Spring 2025 Project #1', [
     /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
@@ -1551,17 +1561,36 @@ checkReviewedCourseSections('computer-networks/CS144', [
   ], [/implement Ethernet frame parsing\/serialization|实现以太网帧编解码/]],
   ['Week 7', [/dropping datagrams with no matching route or an expired TTL/],
     [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]],
+  ['Week 5', [/two endpoints.*own or are authorized to probe/i, /local measurement report/i],
+    [/两个.*自有或获准探测的端点/, /本地测量报告/], [/CS144 private-network peer|submitted through Gradescope/i, /CS144 私网同学|提交到 Gradescope/]],
+  ['Week 8', [/built-in two-host topology locally/i, /local route tests.*address blocks.*routing tables/i],
+    [/内置双主机拓扑.*本地/, /本地路由测试.*地址块.*路由表/], [/three-person internet|class internet|Gradescope/i, /三人互联网|班级互联网|Gradescope/]],
   ['Checkpoint 6', [/drop datagrams with no matching route or an expired TTL/],
-    [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]]
+    [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]],
+  ['Checkpoint 4', [/endpoints.*own or are authorized to probe/i, /local PDF report/i],
+    [/自有或获准探测的端点/, /本地 PDF 报告/], [/private-network student|Gradescope/i, /私网同学|Gradescope/]],
+  ['Checkpoint 7', [/built-in two-host topology locally/i, /local route tests.*traffic report/i],
+    [/内置双主机拓扑.*本地/, /本地路由测试.*流量报告/], [/three-person internet|class internet|Gradescope/i, /三人互联网|班级互联网|Gradescope/]]
 ])
 
 checkReviewedCourseSections('computer-networks/CS168', [
-  ['Project 2', [/submit only <code>dv_router\.py<\/code> to Gradescope/i],
-    [/仅向 Gradescope 提交 <code>dv_router\.py<\/code>/]],
+  ['Project 2', [/Run <code>python3 dv_unit_tests\.py &#x3C;stage><\/code> for each stage.*Fall 2026 grade depended only on these supplied unit tests/i],
+    [/逐阶段运行 <code>python3 dv_unit_tests\.py &#x3C;stage><\/code>.*Fall 2026 的成绩仅依据这些公开单元测试/]],
   ['Week 1', [/<code>sendsock\.sendto<\/code>.*<code>recvsock\.recv_select<\/code>/,
     /Implement probes with increasing TTLs.*then run <code>sudo python3 traceroute\.py cmu\.edu<\/code> to check the replies/],
     [/<code>sendsock\.sendto<\/code>.*<code>recvsock\.recv_select<\/code>/,
-      /先实现 TTL 递增的探测逻辑，再运行 <code>sudo python3 traceroute\.py cmu\.edu<\/code> 验证回包/], [/send_packet/]]
+      /先实现 TTL 递增的探测逻辑，再运行 <code>sudo python3 traceroute\.py cmu\.edu<\/code> 验证回包/], [/send_packet/]],
+  ['Week 2', [/For self-study, record reachable traceroute replies and timeouts locally/i,
+    /Project 2 Stages 1–2.*local unit tests/i],
+    [/自学时.*本地记录可达 traceroute 回包与超时/, /Project 2 第 1–2 阶段.*本地单元测试/],
+    [/Project 1B submitted to Gradescope|submit Project 1B to Gradescope/i, /Project 1B.*提交到 Gradescope|向 Gradescope 提交 Project 1B/]],
+  ['Week 6', [/For self-study, write an independent design note/i, /self-review.*state machine or timing diagram/i],
+    [/自学时.*独立设计说明/, /复核时.*状态机或时序图/],
+    [/form the Project 3 team|five-minute design review|Stage 0 submitted/i,
+      /组建 Project 3 团队|五分钟设计答辩|Stage 0 提交/]],
+  ['Week 8', [/local runs.*several seeds and harsher workloads/i, /local report.*throughput.*wire overhead.*latency/i],
+    [/本地运行.*多个随机种子.*更苛刻的负载/, /本地报告.*吞吐.*线缆开销.*延迟/],
+    [/submissions on Gradescope|submit.*Gradescope/i, /在 Gradescope 提交|提交.*Gradescope/]]
 ])
 
 checkReviewedCourseSections('database-systems/CS122', [

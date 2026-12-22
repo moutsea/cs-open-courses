@@ -150,7 +150,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'Stanford CS144 Study Guide: Build a TCP/IP Stack in C++',
       description: 'Stanford CS144 builds a TCP/IP stack in modern C++, with eight checkpoints from a byte stream and TCP to a router and capstone internet.',
       prerequisites: 'Computer systems fundamentals and CS106L-level C++ are expected: smart pointers, move semantics, and buffer handling should be familiar before starting the labs.',
-      steps: ['Finish Checkpoint 0: telnet/netcat, webget, and the in-memory ByteStream, passing check0 and its speed benchmark.', 'Merge check1 to check3 starter branches and implement the reassembler, TCPReceiver, and TCPSender, verifying each with cmake --build build --target checkN.', 'Complete Checkpoint 4 with a one-hour ping study and graphs, then implement NetworkInterface and Router for checkpoints 5 and 6.', 'Finish Checkpoint 7: build a mini-internet with fun_router and tcp_eth_udp, add a creative program, and submit the report.'],
+      steps: ['Finish Checkpoint 0: telnet/netcat, webget, and the in-memory ByteStream, passing check0 and its speed benchmark.', 'Merge check1 to check3 starter branches and implement the reassembler, TCPReceiver, and TCPSender, verifying each with cmake --build build --target checkN.', 'Measure endpoints you own or are authorized to probe for Checkpoint 4 and save a local report. Then implement NetworkInterface and Router for Checkpoints 5 and 6.', 'For Checkpoint 7, run the local two-host topology with fun_router and tcp_eth_udp. Save the routing table, test results, and a demonstration of a small networking program.'],
       pitfalls: 'Checkpoints build on one another, starters change each term, and code style is graded; read the framework code and run format/tidy instead of treating Checkpoints 5–7 as glue.',
       version: 'Fall 2026 is current with the cs144/imp starter and Ubuntu 26.04/g++ 15.2.0; the Winter 2024 site is archived on the Wayback Machine.'
     },
@@ -158,7 +158,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: '斯坦福 CS144 中文课程资料：C++ 手写 TCP/IP',
       description: '斯坦福 CS144 用现代 C++ 分八个 Checkpoint 实现可靠字节流、TCP、网络接口、路由器与端到端互联网。',
       prerequisites: '需要计算机系统基础与 CS106L 水平的 C++：开始实验前应熟悉智能指针、移动语义与缓冲区处理。',
-      steps: ['完成 Checkpoint 0：telnet/netcat、webget 与内存版 ByteStream，通过 check0 与速度基准。', '依次合并 check1 至 check3 起始分支，实现重组器、TCPReceiver 与 TCPSender，并用 cmake --build build --target checkN 验证。', '用一小时 ping 测量与图表完成 Checkpoint 4，再实现 NetworkInterface 与 Router（Checkpoint 5、6）。', '完成 Checkpoint 7：用 fun_router 与 tcp_eth_udp 搭建小型互联网，加入创意程序并提交报告。'],
+      steps: ['完成 Checkpoint 0：telnet/netcat、webget 与内存版 ByteStream，通过 check0 与速度基准。', '依次合并 check1 至 check3 起始分支，实现重组器、TCPReceiver 与 TCPSender，并用 cmake --build build --target checkN 验证。', '为 Checkpoint 4 测量自有或获准探测的端点并保存本地报告，再实现 NetworkInterface 与 Router（Checkpoint 5、6）。', '用 fun_router 与 tcp_eth_udp 跑通 Checkpoint 7 的本地双主机拓扑，保存路由表、测试结果及小型网络程序的演示。'],
       pitfalls: '各 Checkpoint 前后依赖，起始代码每学期变化且代码风格计分；应研读框架代码并运行 format/tidy，不要把 Checkpoint 5–7 当成抄胶水。',
       version: '当前为 Fall 2026，起始仓库 cs144/imp，环境为 Ubuntu 26.04 与 g++ 15.2.0；Winter 2024 站点已存档于 Wayback Machine。'
     }
