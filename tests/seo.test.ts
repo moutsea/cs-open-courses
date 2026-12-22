@@ -1275,7 +1275,10 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
       }, `${label}: language alternates`)
 
       const content = course.content
-      assert.ok(content.includes(['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'), `${label}: visible check date`)
+      const checkDate = ['computer-networks/CS168', 'parallel-distributed-systems/MIT6.824'].includes(coursePath)
+        ? '2026-12-23'
+        : ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'
+      assert.ok(content.includes(checkDate), `${label}: visible check date`)
       assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID|公众号/i, `${label}: contact or promotion residue`)
       assertClean(content, `${label}: body`)
       assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
