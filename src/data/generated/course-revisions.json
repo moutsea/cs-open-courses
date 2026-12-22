@@ -124,12 +124,12 @@
     "lastModified": "2025-09-11T23:06:07.000Z"
   },
   "en/computer-networks/CS144.md": {
-    "hash": "424358cf7a93f56491d07680819e655bc27ba57e16154ac6108eee2284c4c83a",
-    "lastModified": "2026-12-21T18:47:28.000Z"
+    "hash": "96eaa4c75e8aeaa818784852671e9b2be83f0f91b7a6421bd04579a58b493c70",
+    "lastModified": "2026-12-22T19:25:04.000Z"
   },
   "en/computer-networks/CS168.md": {
-    "hash": "fe9cac8ec0c4544a7ffc275381d7cc71adcad9ae3e76370fc5547de0f102eae0",
-    "lastModified": "2026-12-21T12:41:55.000Z"
+    "hash": "43ceb2503f8fb0fbbaf6d0e421a5a287b80327b56235023342db08e73048f22d",
+    "lastModified": "2026-12-22T19:25:04.000Z"
   },
   "en/computer-networks/topdown.md": {
     "hash": "a758b61a883acb1c7404b5f1cb11ac282a012020c7f8d458f2683472c7687948",
@@ -188,8 +188,8 @@
     "lastModified": "2026-12-21T12:41:55.000Z"
   },
   "en/database-systems/CS186.md": {
-    "hash": "9035c9b478590ba9b95022b6eac25111a58bd1419d64e362c67ca5b6bbbd7c95",
-    "lastModified": "2026-12-22T16:05:59.000Z"
+    "hash": "44f143a116f0587369a2b85fceda90f8da15d3c89f3988afc21389a6afd30446",
+    "lastModified": "2026-12-22T19:29:08.000Z"
   },
   "en/database-systems/CS346.md": {
     "hash": "675ec5cb5894fe8bc7d4a4ed70821711e0ac1e4adc8ba74b37e8e9eea47ee1a9",
@@ -444,8 +444,8 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "en/parallel-distributed-systems/CS149.md": {
-    "hash": "aa226bdc72746b415abf9b335751cce296699e2587a27fb55a347f822d73ae12",
-    "lastModified": "2026-12-21T10:09:50.000Z"
+    "hash": "6b284814e7402838fd170ca538bb71e9fc6ef09b85de9eb42aff216aeba927aa",
+    "lastModified": "2026-12-22T19:29:08.000Z"
   },
   "en/parallel-distributed-systems/MIT6.824.md": {
     "hash": "465e6edac940a699832a0b7241581bc3c2976030284e1ef76e4435dbec3150f2",
@@ -716,12 +716,12 @@
     "lastModified": "2025-09-11T17:44:04.000Z"
   },
   "zh/computer-networks/CS144.md": {
-    "hash": "f11087f170d88a807e3dc3340e40d2c2e369f7237e4db14f596442c40086a00f",
-    "lastModified": "2026-12-21T18:47:28.000Z"
+    "hash": "102eba44201a6af57662f0a297cdba7cd18727eb749e683a9dc7fc2b5a448723",
+    "lastModified": "2026-12-22T19:25:04.000Z"
   },
   "zh/computer-networks/CS168.md": {
-    "hash": "4817c921e9c2e0bdb7ea354a2c3a3e3f06fe919fd2a4332e67dde23dd99d7319",
-    "lastModified": "2026-12-21T12:41:55.000Z"
+    "hash": "4df3534d6eea562ba5105c3719b5e4bcb14c84f407b5506ab8a39f83cd60650c",
+    "lastModified": "2026-12-22T19:25:04.000Z"
   },
   "zh/computer-networks/topdown.md": {
     "hash": "49c8f246aa622f27f11223229743cd321c8d5dd70aed75df0571147eac9a5f7b",
@@ -780,8 +780,8 @@
     "lastModified": "2026-12-21T12:41:55.000Z"
   },
   "zh/database-systems/CS186.md": {
-    "hash": "12cffb43dd710d8fff13c57232d6187dd1fa2ffd5f1f3f14ab964e249d06240a",
-    "lastModified": "2026-12-22T16:05:59.000Z"
+    "hash": "8be44ba85f0c1a3a110e9db97614d4896b49cf52fcc7e9df6eb4625333ec2033",
+    "lastModified": "2026-12-22T19:29:08.000Z"
   },
   "zh/database-systems/CS346.md": {
     "hash": "6d9b82ccb66d4c88161ed85387e64ec59f4c8d52778add02ad0a2e9f7fe12daf",
@@ -1036,8 +1036,8 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "zh/parallel-distributed-systems/CS149.md": {
-    "hash": "7640681ebb390604905d41d9581e52ec7c82f60017d5ba6c2db6180855395a8b",
-    "lastModified": "2026-12-21T10:09:50.000Z"
+    "hash": "1975f1ec98fcd41bf22c192d5222954456116cdc45c58e90fd00bca8dd3e0c54",
+    "lastModified": "2026-12-22T19:29:08.000Z"
   },
   "zh/parallel-distributed-systems/MIT6.824.md": {
     "hash": "930dde27c0ca3dd92c512ff4b68f2e5d80a32a0fd2411358ed29d08a407a0cea",
