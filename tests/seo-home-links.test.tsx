@@ -526,6 +526,19 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('DeCal Week 3 renders the packaging, troubleshooting, and inspection deliverables (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const week = courseSection(document, /^(Week 3|第 3 周)/)
+    const output = week.lastElementChild?.textContent ?? ''
+
+    assert.match(output, locale === 'zh' ? /编译.*hellopenguin.*打包.*安装.*\.deb/ : /compiling.*hellopenguin.*building and installing.*\.deb/)
+    assert.match(output, /Hello Penguin!/)
+    assert.match(output, locale === 'zh' ? /ocfspy.*缺失.*依赖.*修复.*输出的口令/ : /missing dependency.*ocfspy.*password.*prints after the fix/)
+    assert.match(output, locale === 'zh' ? /解包.*Debian 软件包.*依赖.*声明位置.*目录/ : /extracted.*dependencies.*declared.*directory/)
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/3/#exercise-1-compiling-and-packaging"]'))
+  })
+
   test('DeCal Weeks 5 and 6 render the official networking and web server deliverables (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
     const document = renderPage(locale, await CoursePage({ params }))

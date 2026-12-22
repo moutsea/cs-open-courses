@@ -35,8 +35,8 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 3: Packages and packaging
 
 - **Topic:** Package repositories, installing and querying packages, building or packaging software, and dependency basics.
-- **Practice:** Work through Lab 3 on the VM, install a package, inspect its files and dependencies, and record the commands used.
-- **Checkable output:** A transcript showing package installation and inspection, plus a short explanation of how the package manager resolves dependencies.
+- **Practice:** Complete Exercises 1–3 of [Lab 3](https://decal.ocf.berkeley.edu/labs/3/#exercise-1-compiling-and-packaging) on the VM.
+- **Checkable output:** Record the commands for compiling `hellopenguin` and building and installing its `.deb`. Verify that the installed program prints `Hello Penguin!` and explain how its installation directory affects running it by name. Identify the missing dependency reported when installing `ocfspy` and record the password the program prints after the fix. Name the Debian package you downloaded and extracted, list its dependencies and where they are declared, and explain the purpose of an additional directory or why none is needed. Note one other finding from the inspection.
 
 ### Week 4: Processes and services
 
