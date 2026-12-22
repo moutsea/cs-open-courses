@@ -57,6 +57,26 @@ for (const locale of ['en', 'zh'] as const) {
     assert.equal(cover.size, 2 * optimalCover.size)
   })
 
+  test('MIT 6.046 includes both prerequisites in the FAQ, schema and search index (' + locale + ')', async () => {
+    const path = 'data-structures-algorithms/6.046'
+    const { course, facts, faq } = await loadCourse(locale, path)
+    const prerequisites = facts.prerequisites ?? ''
+    const subjects = /6\.006.*6\.042J\/18\.062J/
+    assert.match(prerequisites, subjects)
+    assert.match(prerequisites, locale === 'en' ? /Strongly recommended.*equivalent preparation/ : /强烈建议.*同等基础/)
+    const preparation = course.content.split('\n## ').find(section => section.startsWith(locale === 'en'
+      ? 'Prerequisites and Preparation\n' : '先修要求与准备\n')) ?? ''
+    assert.match(preparation.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'), locale === 'en' ? /syllabus strongly recommends.*6\.006.*6\.042J\/18\.062J.*request a waiver/ : /大纲强烈建议.*6\.006.*6\.042J\/18\.062J.*申请豁免/)
+    assert.ok(faq.some(item => item.a.includes(prerequisites)))
+    assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+    const entry = (await buildSearchIndex()).find(item => item.path === path)
+    const generated = searchIndex.find(item => item.path === path)
+    assert.ok(entry && generated)
+    const description = locale === 'en' ? 'descriptionEn' : 'description'
+    assert.match(entry[description], subjects)
+    assert.equal(generated[description], entry[description])
+  })
+
   test('MIT 18.330 proposal checklist matches the archive (' + locale + ')', async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
     const proposal = course.content.split('\n').find(line => line.startsWith(locale === 'en'
