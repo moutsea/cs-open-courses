@@ -1571,6 +1571,22 @@ test('CS148 HW3-HW5 and the weekly plan match the Blender exercises in both loca
   }
 })
 
+test('CMU 15-462 keeps A1 and A4 writeups beside their asset directories', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/15462')
+      for (const [assignment, assets] of [['A1', ['render.png', 'render.js3d']], ['A4', ['animation.js3d', 'animation.mp4']]] as const) {
+        const row = course.content.split('\n').find(line => line.startsWith(`- **${assignment} `)) || ''
+        assert.ok(row.includes(`\`assignments/writeup-${assignment}.html\``), `${assignment} template must stay in assignments/`)
+        const assetText = row.split(`\`assignments/${assignment}-writeup/\``)[1]?.split(locale === 'en' ? 'Pitfall:' : '易错点：')[0] || ''
+        for (const asset of assets) assert.ok(assetText.includes(`\`${asset}\``), `${assignment} asset directory must contain ${asset}`)
+        assert.doesNotMatch(assetText, /writeup-A[14]\.html/)
+        assert.match(row, locale === 'en' ? /relative path/i : /相对路径/)
+      }
+    })
+  }
+})
+
 test('GAMES202 scopes WebGL to Assignments 0-4 and describes Assignment 5 as C++/CMake', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-graphics/GAMES202')
