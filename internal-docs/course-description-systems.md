@@ -309,6 +309,14 @@ Generated SEO routes and 296 course revisions
 
 - NJUOS M4。按 [M4 讲义](https://jyywiki.cn/OS/2026/labs/M4.md)第 2–3 节，双语第 3 周和项目验收要求在同一进程加载函数，后续函数和表达式可跨行调用，表达式结果立即输出并刷新，非法输入报错且不中断会话。项目给出两行输入，在 EOF 前检查结果 `42`，并追加错误恢复检查。双语页面渲染回归从 0/2 通过变为 2/2 通过。
 
+## NJUOS 公开版本标注（2026-12-23）
+
+- 双语概述和课程资源链接统一标注 2026 年春季为最新公开版本。保留该学期的期末考试日期 `2026-07-02`、实验截止日期 `2026-07-31` 和原链接。
+- 双语回归通过 `loadCourse` 和 `markdownToHTML` 核对读者看到的概述、两项日期以及原课程链接的标签。旧正文 0/2 通过，修订后 2/2 通过。
+- [Spring 2026 官方课程页](https://jyywiki.cn/OS/2026/)可访问，列出 7 月 2 日考试和 7 月 31 日实验截止。课程总入口返回 500，2027 归档地址返回 404，未发现更新的公开版本。
+- 重新生成派生数据，296 条正文修订记录中只更新 NJUOS 双语两条。检查 434 个 URL 的 sitemap XML，两个 NJUOS 页面的 `lastmod` 均为 `2026-12-22T19:58:21.000Z`，两个 6.042J 页面的 `lastmod` 仍为 `2026-12-22T09:04:56.000Z`。搜索索引和路由表无变化。
+- 串行验证通过 SEO 测试 569/569、全量测试 897/897、TypeScript、lint 和 `git diff --check`。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

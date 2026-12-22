@@ -12,7 +12,7 @@ Yanyan Jiang's Nanjing University operating systems course uses nine 2026 MiniLa
 
 ### Overview
 
-Checked on 2026-12-21. The current offering is Spring 2026 at jyywiki.cn/OS/2026/ (Yanyan Jiang; Tuesday/Thursday lectures; final exam 50%, midterm 10%, labs 40%; final exam 2026-07-02; lab hard deadline 2026-07-31). The 2026 lab list is M1 labyrinth, M2 pstree, M3 sperf, M4 crepl, M5 mymalloc, M6 gpt.c, M7 httpd, M8 fsrecov, and M9 libkvdb; the companion framework repository is `https://git.nju.edu.cn/jyy/os2026.git`. The Online Judge and submission tokens are limited to enrolled Nanjing University students, though the framework and tests can be run locally. The 2022 archive lists M1-M5 and L0-L4 (including pstree, libco, sperf, crepl, frecov, amgame, pmm, kmt, uproc, and vfs). The 2026 lab guide specifies an Ubuntu 22.04 x86-64 container with GCC 11.4.0, binutils 2.38, GNU Make 4.3, 4 GB memory, and `SYS_PTRACE`; the course also states an AIGC policy for lab work. Course pages, video archives, references, and OSTEP links are public.
+Checked on 2026-12-21. The latest publicly available edition is Spring 2026 at jyywiki.cn/OS/2026/ (Yanyan Jiang; Tuesday/Thursday lectures; final exam 50%, midterm 10%, labs 40%; final exam 2026-07-02; lab hard deadline 2026-07-31). The 2026 lab list is M1 labyrinth, M2 pstree, M3 sperf, M4 crepl, M5 mymalloc, M6 gpt.c, M7 httpd, M8 fsrecov, and M9 libkvdb; the companion framework repository is `https://git.nju.edu.cn/jyy/os2026.git`. The Online Judge and submission tokens are limited to enrolled Nanjing University students, though the framework and tests can be run locally. The 2022 archive lists M1-M5 and L0-L4 (including pstree, libco, sperf, crepl, frecov, amgame, pmm, kmt, uproc, and vfs). The 2026 lab guide specifies an Ubuntu 22.04 x86-64 container with GCC 11.4.0, binutils 2.38, GNU Make 4.3, 4 GB memory, and `SYS_PTRACE`; the course also states an AIGC policy for lab work. Course pages, video archives, references, and OSTEP links are public.
 
 ## Study Plan
 
@@ -82,7 +82,7 @@ All nine labs use the same Git workbench; `make` records work in `.shadow` and t
 
 ## Course Resources
 
-- Course Website: [Spring 2026 current offering](https://jyywiki.cn/OS/2026/), [2022 archive](https://jyywiki.cn/OS/2022/index.html)
+- Course Website: [Spring 2026 (latest public edition)](https://jyywiki.cn/OS/2026/), [2022 archive](https://jyywiki.cn/OS/2022/index.html)
 - Course Videos: [2026 recordings](https://space.bilibili.com/202224425/lists/7587348), [2022 playlist](https://space.bilibili.com/202224425/channel/collectiondetail?sid=192498)
 - Course Textbook: [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)
 - Course Assignments: [2026 lab guide and assignment list](https://jyywiki.cn/OS/2026/labs/Labs.md)

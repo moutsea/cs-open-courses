@@ -3820,6 +3820,17 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`NJU OS renders Spring 2026 as the latest public edition (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<p>[^\n]*2026-07-02[^\n]*<\/p>/)?.[0] ?? ''
+    const courseLink = html.match(/<a href="https:\/\/jyywiki\.cn\/OS\/2026\/"[^>]*>[^<]*<\/a>/)?.[0] ?? ''
+    assert.match(overview, locale === 'en' ? /The latest publicly available edition is Spring 2026/ : /最新公开版本为 2026 年春季/)
+    assert.match(overview, /2026-07-02.*2026-07-31/)
+    assert.match(courseLink, locale === 'en' ? />Spring 2026 \(latest public edition\)<\/a>/ : />2026 年春季（最新公开版本）<\/a>/)
+  })
+
   test(`NJU OS M3 renders the judge's syscall timing output requirements (${locale})`, async () => {
     const coursePath = 'operating-systems/NJUOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

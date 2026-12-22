@@ -12,7 +12,7 @@
 
 ### 概述
 
-2026-12-21 核对。当前学期为 2026 春季（jyywiki.cn/OS/2026/，蒋炎岩；周二/周四上课；期末 50%、期中 10%、实验 40%；期末考试 2026-07-02；实验硬截止 2026-07-31）。2026 年实验列表为 M1 labyrinth、M2 pstree、M3 sperf、M4 crepl、M5 mymalloc、M6 gpt.c、M7 httpd、M8 fsrecov、M9 libkvdb；配套框架仓库为 `https://git.nju.edu.cn/jyy/os2026.git`。Online Judge 与提交秘钥仅对南京大学选课学生开放，但框架与测试可在本地运行。2022 归档列出 M1–M5 与 L0–L4（包含 pstree、libco、sperf、crepl、frecov、amgame、pmm、kmt、uproc 与 vfs）。2026 实验须知规定评测环境为 Ubuntu 22.04 x86-64 容器，GCC 11.4.0、binutils 2.38、GNU Make 4.3、内存上限 4GB 并开放 `SYS_PTRACE`；课程还公布了实验的 AIGC 政策。课程页面、视频归档、参考资料与 OSTEP 链接公开。
+2026-12-21 核对。最新公开版本为 2026 年春季（jyywiki.cn/OS/2026/，蒋炎岩；周二/周四上课；期末 50%、期中 10%、实验 40%；期末考试 2026-07-02；实验硬截止 2026-07-31）。2026 年实验列表为 M1 labyrinth、M2 pstree、M3 sperf、M4 crepl、M5 mymalloc、M6 gpt.c、M7 httpd、M8 fsrecov、M9 libkvdb；配套框架仓库为 `https://git.nju.edu.cn/jyy/os2026.git`。Online Judge 与提交秘钥仅对南京大学选课学生开放，但框架与测试可在本地运行。2022 归档列出 M1–M5 与 L0–L4（包含 pstree、libco、sperf、crepl、frecov、amgame、pmm、kmt、uproc 与 vfs）。2026 实验须知规定评测环境为 Ubuntu 22.04 x86-64 容器，GCC 11.4.0、binutils 2.38、GNU Make 4.3、内存上限 4GB 并开放 `SYS_PTRACE`；课程还公布了实验的 AIGC 政策。课程页面、视频归档、参考资料与 OSTEP 链接公开。
 
 ## 每周自学计划
 
@@ -82,7 +82,7 @@
 
 ## 课程资源
 
-- 课程网站：[2026 春季当前版本](https://jyywiki.cn/OS/2026/)、[2022 归档](https://jyywiki.cn/OS/2022/index.html)
+- 课程网站：[2026 年春季（最新公开版本）](https://jyywiki.cn/OS/2026/)、[2022 归档](https://jyywiki.cn/OS/2022/index.html)
 - 课程视频：[2026 视频回看](https://space.bilibili.com/202224425/lists/7587348)、[2022 视频合集](https://space.bilibili.com/202224425/channel/collectiondetail?sid=192498)
 - 课程教材：[Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)
 - 课程作业：[2026 实验须知与实验列表](https://jyywiki.cn/OS/2026/labs/Labs.md)
