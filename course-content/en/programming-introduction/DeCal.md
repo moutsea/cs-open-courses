@@ -47,14 +47,14 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 5: Introduction to networking
 
 - **Topic:** IP addressing, DNS, ports, common network tools, and connectivity troubleshooting on Linux.
-- **Practice:** Complete Lab 5, including connectivity checks from the VM and inspection of listening ports and name resolution.
-- **Checkable output:** A short diagnostic report listing interface addresses, a DNS lookup, a reachable TCP port, and the commands used.
+- **Practice:** Complete the short-answer questions and the [Lab 5 Programming Exercise](https://decal.ocf.berkeley.edu/labs/5/#programming-exercise) on the VM.
+- **Checkable output:** Short-answer responses and two shell scripts. Verify that `is_on.sh` pings its host argument once and prints only `OK` or `Host is not reachable`. Check that `mac.sh` extracts the `ens3` MAC address from `ip` output.
 
 ### Week 6: Web servers
 
 - **Topic:** HTTP basics, static and dynamic web servers, configuration files, and log inspection.
-- **Practice:** Complete Lab 6 by configuring a web server on the VM and requesting a page from a browser or `curl`.
-- **Checkable output:** A served page reachable over HTTP, the server configuration file used, and an access-log line for the request.
+- **Practice:** Follow [Lab 6](https://decal.ocf.berkeley.edu/labs/6/) on the VM. Inspect the Apache setup, configure a local DNS zone in BIND9, then proxy the lab workers through HAProxy and enable per-backend health checks.
+- **Checkable output:** For 2a–2d, record the BIND9 service status command, explain why a lookup without `@localhost` can work when the local service is down, and save the records added to `db.example.com` with their `dig @localhost` queries and results. For 3a–3f, save the HAProxy frontend and backend additions, identify the balancing algorithm from repeated requests, and record the stats page colors after enabling health checks. Record how the stats and response pattern change when one backend stops, then capture the HTTP status or error when all backends stop.
 
 ### Week 7: Security fundamentals
 

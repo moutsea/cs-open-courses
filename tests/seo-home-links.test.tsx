@@ -526,6 +526,23 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('DeCal Weeks 5 and 6 render the official networking and web server deliverables (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const networking = courseSection(document, /^(Week 5|第 5 周)/)
+    const webServers = courseSection(document, /^(Week 6|第 6 周)/)
+    const networkingOutput = networking.lastElementChild?.textContent ?? ''
+    const webServerOutput = webServers.lastElementChild?.textContent ?? ''
+
+    assert.match(networkingOutput, /is_on\.sh.*OK.*Host is not reachable/)
+    assert.match(networkingOutput, /mac\.sh.*ens3.*MAC/)
+    assert.match(webServerOutput, /2a–2d.*BIND9.*db\.example\.com.*dig @localhost/)
+    assert.match(webServerOutput, /3a–3f.*HAProxy.*(?:health checks|健康检查)/)
+    assert.match(webServerOutput, locale === 'zh' ? /一台后端.*全部后端.*HTTP 状态码/ : /one backend.*HTTP status.*all backends/)
+    assert.ok(networking.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/5/#programming-exercise"]'))
+    assert.ok(webServers.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/6/"]'))
+  })
+
   test('DeCal rework Lab 7 compares original and decrypted files and verifies the signature (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
     const document = renderPage(locale, await CoursePage({ params }))
