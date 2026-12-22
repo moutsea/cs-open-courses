@@ -41,6 +41,25 @@ for (const locale of ['en', 'zh'] as const) {
       : /把联合界当成等式.*适用于任意事件/)
   })
 
+  test(`MIT 6.042J weekly readings match the Spring 2015 textbook (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/6.042J')
+    const references = locale === 'en'
+      ? ['chapters 1–3 and sections 5.1–5.3', 'chapter 4 and section 14.8', 'chapter 8',
+        'section 5.4 and chapters 9 and 11', 'chapters 13–14 and section 15.1', 'chapters 16–18',
+        'chapters 18–19', 'sections 13.7 and 19.4 and chapter 21']
+      : ['第 1–3 章与第 5.1–5.3 节', '第 4 章与第 14.8 节', '第 8 章',
+        '第 5.4 节与第 9、11 章', '第 13–14 章与第 15.1 节', '第 16–18 章',
+        '第 18–19 章', '第 13.7、19.4 节与第 21 章']
+    for (const number of [6, 7, 1, 2, 3, 4, 5, 8]) {
+      const reference = references[number - 1]
+      const heading = locale === 'en' ? `Week ${number}:` : `第 ${number} 周：`
+      const week = course.content.split('\n### ').find(section => section.startsWith(heading)) ?? ''
+      const topic = week.split('\n').find(line => line.startsWith(locale === 'en' ? '- **Topic:**' : '- **主题：**')) ?? ''
+      const suffix = locale === 'en' ? `(${reference}).` : `（${reference}）。`
+      assert.ok(topic.endsWith(suffix), `${heading} expected ${suffix}, got ${topic}`)
+    }
+  })
+
   test(`MIT calculus Taylor exercise can meet its stated accuracy (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'mathematics-basics/MITmaths')
     const exercise = course.content.match(locale === 'en' ? /^- \*\*Step 3: Series and convergence.*$/m : /^- \*\*步骤三：级数与收敛.*$/m)?.[0] ?? ''
