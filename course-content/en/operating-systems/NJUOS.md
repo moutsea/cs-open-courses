@@ -43,8 +43,8 @@ Checked on 2026-12-21. The current offering is Spring 2026 at jyywiki.cn/OS/2026
 ### Week 5: Synchronization
 
 - **Topic:** Condition variables, semaphores, locks, and blocked-wakeup reasoning.
-- **Practice:** Complete M6 gpt.c and reproduce synchronization exercises from lectures 15-16.
-- **Checkable output:** Passing M6 tests and a short proof sketch of the synchronization invariant.
+- **Practice:** Follow the [M6 gpt.c handout](https://jyywiki.cn/OS/2026/labs/M6.md). Manually download `gpt2_124M.bin` into the lab directory and parallelize the supplied serial GPT-2 inference code. Reproduce the synchronization exercises from lectures 15–16.
+- **Checkable output:** For the same inputs, compare the serial and parallel output tokens one by one. Exclude model loading from timing and measure multiple inference rounds at different processor counts to verify near-linear speedup over the serial version. Include a short proof sketch of the synchronization invariant.
 
 ### Week 6: Concurrency bugs, parallelism, and async I/O
 
@@ -75,7 +75,7 @@ All nine labs use the same Git workbench; `make` records work in `.shadow` and t
 - **M3 sperf:** Steps: implement the specified profiler/performance observation exercise. Check: measured counts/timings agree with the test harness. Pitfalls: sampling overhead distorting results and misreading symbol/section data.
 - **M4 crepl:** Steps: implement the C read-eval-print loop/compile-run behavior required by the lab. Check: all input programs compile/run with correct statuses and outputs. Pitfalls: shell quoting, timeout/child cleanup, and compiler error handling.
 - **M5 mymalloc:** Steps: implement a thread-safe allocator with alignment, reuse, and safe metadata. Check: correctness/stress tests pass and memory is not corrupted. Pitfalls: free-list races, alignment errors, and coalescing bugs.
-- **M6 gpt.c:** Steps: build the required synchronization/concurrency program using the provided framework. Check: local tests pass under repeated runs. Pitfalls: lock ordering, lost wakeups, and assuming scheduling order.
+- **M6 gpt.c:** Manually download `gpt2_124M.bin` into the lab directory and parallelize the supplied serial GPT-2 inference code. For identical inputs, compare the output tokens from both versions one by one. The sequences must match exactly and contain 10 tokens including the input. Exclude model loading and time the same workload over multiple inference rounds. Verify near-linear speedup over the serial version, approaching k-fold on k processors.
 - **M7 httpd:** Steps: implement an HTTP server with concurrent request handling and robust parsing. Check: test client receives correct responses under concurrency. Pitfalls: partial reads, blocking writes, malformed request handling, and fd leaks.
 - **M8 fsrecov:** Recover complete BMP files from a quick-formatted FAT32 disk image. Compute each recovered file’s SHA-1 with `sha1sum` and write to standard output one line per file, with the checksum first and the filename second. Verify that both the SHA-1 and filename match the reference output. Check file boundaries and filenames when a line differs.
 - **M9 libkvdb:** Steps: implement the key-value persistence layer required by the lab, handling records and recovery. Check: supplied read/write/recovery tests pass. Pitfalls: torn writes, stale indexes, and resource leaks.

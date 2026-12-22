@@ -2599,6 +2599,23 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`NJU OS M6 renders the model setup and parallel inference checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 5:|第 5 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M6 gpt\.c[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 5', week], ['M6 project', project]]) {
+      for (const fact of [
+        /manually download <code>gpt2_124M\.bin<\/code> into the lab directory|手动下载 <code>gpt2_124M\.bin<\/code> 到实验目录/i,
+        /parallelize the supplied serial GPT-2 inference|将给定的串行 GPT-2 推理并行化/i,
+        /compare .*output tokens? .*one by one|逐个比对.*输出 token/i,
+        /exclude model loading.*multiple inference rounds.*near-linear speedup|排除模型加载耗时.*多轮推理.*近线性加速/i,
+      ]) assert.match(copy, fact, section)
+    }
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M6.md"'), 'Week 5 handout')
+  })
+
   test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/COS217'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
