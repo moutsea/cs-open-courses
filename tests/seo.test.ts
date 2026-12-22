@@ -2636,6 +2636,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M7.md"'), 'Week 6 handout')
   })
 
+  test(`COS318 Project 3 renders Fall 2020 preemption and synchronization checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 3,|项目 3（).*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 3', week], ['Project 3', project]]) {
+      assert.match(copy, /kernel threads.*<code>nested_count = 1<\/code>|内核线程.*<code>nested_count = 1<\/code>/i, section)
+      assert.match(copy, /<code>test_preempt<\/code>.*two user processes.*never yield|<code>test_preempt<\/code>.*两个不主动让出的用户进程/i, section)
+      assert.doesNotMatch(copy, /CPU-bound threads|CPU 密集型线程/i, section)
+      for (const fact of [
+        /blocking sleep|阻塞睡眠/i, /condition variables|条件变量/i, /semaphores|信号量/i, /barriers|屏障/i,
+        /<code>test_blocksleep<\/code>/, /<code>test_barrier<\/code>/, /<code>test_all<\/code>/,
+      ]) assert.match(copy, fact, section)
+    }
+    assert.ok(week.includes('href="https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project3/p3.html"'), 'Week 3 handout')
+  })
+
   test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/COS217'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
