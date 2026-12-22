@@ -1105,6 +1105,30 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('CS220 renders the official Why3 assignment and its separate verification path (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs220'] }) }))
+    const assignment = courseSection(document, /^(Assignment 5:|作业 5：)/)
+    const week = courseSection(document, /^(Week 4:|第 4 周：)/)
+    const resourcesHeading = [...document.querySelectorAll('article h2')].find(node => /^(Course Resources|课程资源)$/.test(node.textContent ?? ''))
+    const afterResourcesHeading = resourcesHeading?.nextElementSibling
+    const resources = afterResourcesHeading?.matches('ul') ? afterResourcesHeading : afterResourcesHeading?.nextElementSibling
+    assert.ok(resources && resources.matches('ul'))
+    assert.ok(resources.querySelector('a[href="https://github.com/kaist-cp/cs220/blob/0e95aa028d43b597a42d9648c8d52b35e87f8ec0/assets/why3/assignment05/README.md"]'))
+    assert.ok(resources.querySelector('a[href="https://github.com/kaist-cp/cs220/tree/main/src/assignments"]'))
+    assert.ok(assignment.querySelector('a[href="https://www.why3.org/try/"]'))
+    assert.match(assignment.firstElementChild?.textContent ?? '', /max\.mlw.*binary_search\.mlw.*pascal\.mlw/)
+    assert.match(assignment.textContent ?? '', /(?:all verification goals in all three files|三个文件的所有验证目标)/)
+    assert.match(assignment.firstElementChild?.textContent ?? '', /\.\/scripts\/submit\.sh.*target\/assignment05\.zip/)
+    assert.match(week.firstElementChild?.textContent ?? '', /Why3.*(?:Assignment 5|作业 5)/)
+    assert.match(week.lastElementChild?.textContent ?? '', /(?:all verification goals in all three Why3 files|三个 Why3 文件的全部验证目标)/)
+    const overviewHeading = [...document.querySelectorAll('article h3')].find(node => /^(Overview|概述)$/.test(node.textContent ?? ''))
+    assert.match(overviewHeading?.nextElementSibling?.textContent ?? '', /(?:13 official assignments|13 份官方作业)/)
+    assert.match(overviewHeading?.nextElementSibling?.nextElementSibling?.textContent ?? '', /(?:only for the Rust assignments|仅适用于 Rust 作业)/)
+    assert.doesNotMatch(document.querySelector('article')?.textContent ?? '', /grade\.sh\s+0?5\b/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('C03 R10 CS110L gives public alternatives to invite-only exercises (' + locale + ')', async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'CS110L'] }) }))
     assert.match(document.querySelector('article')?.textContent ?? '', /starter code and supplied tests require.*invitations|起始代码和配套测试.*仓库邀请/)
