@@ -627,6 +627,16 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('CS106B resources label the Stanford redirect as the Autumn 2026 archive (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106B_CS106X'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const link = document.querySelector('article li a[href="https://cs106b.stanford.edu/"]')
+    assert.ok(link, 'missing Stanford redirect in course resources')
+    assert.match(link.textContent ?? '', locale === 'zh' ? /2026 秋季归档/ : /Autumn 2026 archive/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('C03 R4 Stanford Assignment 5 includes all stages and submitted files (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106B_CS106X'] })
     const document = renderPage(locale, await CoursePage({ params }))
