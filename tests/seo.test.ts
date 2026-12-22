@@ -2610,6 +2610,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(assignment, /failing to free replaced values|替换后未释放旧值/)
   })
 
+  test(`COS318 Project 2 renders the Fall 2020 starter code, tasks and checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const project = html.match(/<li><strong>(?:Project 2,|项目 2（).*?<\/li>/)?.[0] ?? ''
+    for (const fact of [
+      /supplied <code>bootblock\.S<\/code>.*protected mode.*GDT and segment registers|给定的 <code>bootblock\.S<\/code>.*保护模式.*GDT 和段寄存器/,
+      /non-preemptive round-robin scheduling|非抢占式轮转调度/,
+      /x86 context switching for threads and processes|用 x86 汇编实现线程和进程的上下文切换/,
+      /mutual exclusion.*FIFO|互斥.*FIFO/,
+      /<code>do_yield<\/code> and <code>yield<\/code>.*<code>th3\.c<\/code>.*<code>process3\.c<\/code>|<code>th3\.c<\/code>.*<code>process3\.c<\/code>.*<code>do_yield<\/code>.*<code>yield<\/code>/,
+      /a single task.*all supplied tasks.*save and restore|单个任务.*全部给定任务.*保存和恢复/,
+    ]) assert.match(project, fact)
+    assert.doesNotMatch(project, /\bIDT\b/)
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    assert.match(week, /Start from the supplied bootblock|从给定的 bootblock 开始/)
+  })
+
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
