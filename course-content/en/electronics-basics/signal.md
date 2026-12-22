@@ -25,8 +25,8 @@ Checked on 2026-12-21. The current EE120 site redirects to a CalNet-authenticate
 ### Week 2: Convolution and LTI filtering
 
 - **Topic:** Convolution, impulse/frequency response, moving-average and edge-detector filters.
-- **Practice:** Implement moving-average and difference filters from scratch and compare with `scipy.signal`; inspect step and frequency responses.
-- **Checkable output:** Filter comparison plots and a script verifying numerical convolution equals the analytical impulse response on test signals.
+- **Practice:** Implement moving-average and difference filters from scratch. Apply a unit impulse and inspect the step and frequency responses separately.
+- **Checkable output:** Filter comparison plots and a test script that checks the unit impulse output against the analytical impulse response. For other inputs, compare the numerical convolution with hand calculations or `scipy.signal.convolve` in the same convolution mode.
 
 ### Week 3: Fourier series and transforms
 
