@@ -66,7 +66,7 @@ export default function Footer({ locale }: { locale: string }) {
         description: 'Discover free computer science courses from top universities and follow clear paths from foundations to advanced topics.',
         quickLinks: 'Quick Links',
         popularCourses: 'Popular Courses',
-        otherProjects: 'We Also Build',
+        otherProjects: 'Other Projects',
         company: 'Company',
         rights: 'All rights reserved.'
       }
@@ -74,7 +74,7 @@ export default function Footer({ locale }: { locale: string }) {
         description: '探索来自顶尖大学的免费计算机科学课程，沿着清晰路线从基础持续学习到进阶领域。',
         quickLinks: '快速导航',
         popularCourses: '热门课程',
-        otherProjects: '我们的其他产品',
+        otherProjects: '其他项目',
         company: '公司',
         rights: '保留所有权利。'
       }

@@ -7,9 +7,9 @@ import { absoluteUrl, INDEXABLE_ROBOTS, localizedPath, pageAlternates, SITE_NAME
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const { locale } = await params;
   const isZh = locale === 'zh';
-  const title = isZh ? '关于我们' : 'About';
+  const title = isZh ? '关于本站' : 'About';
   const description = isZh
-    ? '了解 CS61B & Beyond：我们整理伯克利 CS61B、MIT、斯坦福等开放课程，帮助学习者免费学习数据结构、系统与人工智能。'
+    ? '了解 CS61B & Beyond：本站整理伯克利 CS61B、MIT、斯坦福等开放课程，帮助学习者免费学习数据结构、系统与人工智能。'
     : 'Meet CS61B & Beyond, the team curating Berkeley CS61B, MIT, Stanford open CS courses so anyone can learn data structures, systems, and AI for free.';
 
   return {
@@ -48,7 +48,7 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
             {/* Hero Section */}
             <div className="mx-auto max-w-3xl space-y-4 text-center">
               <h1 className="text-4xl sm:text-5xl font-bold leading-tight">
-                {isZh ? '关于我们' : 'About Us'}
+                {isZh ? '关于本站' : 'About'}
               </h1>
               <p className="text-lg text-white/70">
                 {isZh
@@ -62,12 +62,12 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8 backdrop-blur-xl">
               <div className="mx-auto max-w-3xl text-center">
                 <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                  {isZh ? '我们的使命' : 'Our Mission'}
+                  {isZh ? '本站使命' : 'Mission'}
                 </h2>
                 <p className="mt-4 text-lg text-white/70 leading-relaxed">
                   {isZh
-                    ? '我们相信教育应该是公平和可及的。通过汇集世界顶尖大学的计算机科学课程，我们为全球学习者提供了一个免费、高质量的学习平台。无论你身在何处，无论你的背景如何，你都应该有机会获得最好的教育资源。'
-                    : 'We believe that education should be fair and accessible. By curating computer science courses from top universities worldwide, we provide a free, high-quality learning platform for global learners. No matter where you are or what your background is, you should have access to the best educational resources.'
+                    ? '本站相信教育应该是公平和可及的。通过汇集世界顶尖大学的计算机科学课程，本站为全球学习者提供免费、高质量的学习平台。无论身在何处、背景如何，每个人都应当有机会获得最好的教育资源。'
+                    : 'Education should be fair and accessible. By curating computer science courses from top universities worldwide, CS61B & Beyond provides a free, high-quality learning platform for global learners. Everyone should have access to the best educational resources, regardless of location or background.'
                   }
                 </p>
               </div>
@@ -130,12 +130,12 @@ export default async function AboutPage({params}: {params: Promise<{locale: stri
             {/* Contact Section */}
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl sm:p-8">
               <h2 className="text-2xl sm:text-3xl font-semibold text-white">
-                {isZh ? '联系我们' : 'Contact Us'}
+                {isZh ? '联系方式' : 'Contact'}
               </h2>
               <p className="mt-4 text-lg text-white/70">
                 {isZh
-                  ? '有问题或建议？我们很乐意听到您的声音！'
-                  : 'Have questions or suggestions? We\'d love to hear from you!'
+                  ? '有问题或建议？欢迎通过邮件联系。'
+                  : 'Questions or suggestions? Contact by email.'
                 }
               </p>
               <div className="mt-8 space-y-4">
