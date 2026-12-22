@@ -776,7 +776,7 @@ test('essential-tools articles keep original H1, third-person content, clean met
       assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
       assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
@@ -1189,7 +1189,7 @@ test('deep learning and machine learning systems rewrites keep complete metadata
       assert.doesNotMatch(renderedBody, oldWording, `${label}: rendered old wording`)
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
       assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
@@ -1405,7 +1405,7 @@ test('system-security rewrites keep metadata, weekly plans, clean wording and de
       assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
@@ -2387,7 +2387,7 @@ test('software engineering and web development rewrites keep metadata, weekly pl
       assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
