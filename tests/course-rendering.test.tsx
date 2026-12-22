@@ -992,6 +992,19 @@ test('bilingual course pages present version, access, and project advice around 
   }
 })
 
+test('CMU11-711 renders the official A4 submission after the poster session', async t => {
+  for (const [locale, label, submission] of [
+    ['en', 'Steps and output:', /poster.*December 2 or 4, 2025.*After the poster session.*A4.*ZIP.*code.*report\.pdf.*github\.txt.*repository.*teaching assistants.*Canvas.*December 9/],
+    ['zh', '步骤与产出：', /2025 年 12 月 2 日或 4 日.*海报.*展示之后.*12 月 9 日.*作业 4.*ZIP.*Canvas.*代码.*report\.pdf.*助教.*GitHub 仓库.*github\.txt/],
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, ['deep-generative-models', 'large-language-models', 'CMU11-711']), 'article')[0]
+      const steps = elements(article, 'li').map(textContent).find(item => item.startsWith(label)) ?? ''
+      assert.match(steps, submission)
+    })
+  }
+})
+
 test('Chinese course pages reorganize project advice around different reader questions', async t => {
   const cases = [
     [['deep-generative-models', 'CMU10423'], [/三人组队后，先把真实生成建模问题/, /最终报告保留数据、评估流程与可复现代码/]],
