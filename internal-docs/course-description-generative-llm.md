@@ -137,6 +137,17 @@ PR #13 的复审基线为 `b191994d4dc9`，输入版本为 `497c6d7ebb16`。本�
 - 正文全部提交后执行 `npm run data:generate`。相对输入版本，仅 `course-revisions.json` 中本轮更改的 22 条双语记录有差异。逐条比较了 Markdown 哈希、Git 提交日期和构建 sitemap 的 `lastmod`。搜索索引与目录路由无差异，重复生成与构建内生成均未造成额外差异。
 - 串行验证通过 776 项，包括 `test:seo` 450 项、`test:ui` 30 项、`test:gaps` 124 项、`test:analytics` 119 项和 `test:admin` 53 项。`node_modules/.bin/tsc --noEmit` 与 `npm run lint` 均通过。`NEXT_TELEMETRY_DISABLED=1 npm run build` 生成 445 个静态页面，复查 C11 全部 40 个目标 HTML 的唯一 H1 与核对日期。构建仍报告既有的 Next.js `middleware` 弃用警告。
 
+## 2026-12-22 双语自学段落复审返工
+
+本轮输入为 `7d8f123673e3`。完整复审基线为 `b191994d4dc933eaf912c0849b5ca2e8432825d9`，覆盖 46 个文件与 20 对双语页。
+
+- `1534be4` 从 Markdown 源文修复 MIT 6.S978 与 CS224G 的自拟建议和周练习。MIT 英文由论文报告切入，中文先做消融并整理自学博客。第 8 周保留 20 分钟论文报告、一次消融、幻灯片、问答笔记和带复现细节的公开博客草稿。CS224G 英文从测试约束切入，中文从审查 diff 切入。第 6 周保留小功能、失败记录、diff 审查、测试结果、仓库说明和 Agent 防护。课程事实与周主题保持原样。
+- `d38cb73` 复查同类段落，重新组织 18 处中文结课练习和 5 处中文项目易错点，保留对应英文与要求。核对 MIT 6.S184 的 CTMC 转移率实现、Berkeley 的红队测试执行，以及 CS224G 第 10 周可选演示视频或现场构建。
+- 课程页经 `CoursePage → loadCourse → markdownToHTML → MDXRenderer` 展示原段落。新增渲染回归覆盖建议、练习及交付要求，放回返工输入执行时，35 个直接断言子测试均失败。修订后两个测试组共 59 项通过，计入父测试与课程分组。
+- 首次全量 SEO 检查发现 Hugging Face 中文第 8 周改写后漏写「GRPO 练习」的明确表述。`bad456d` 在源文恢复该表述，保留项目卡片优先的组织方式。既有中文渲染断言修前失败，修后随全量 SEO 检查通过。
+- 正文提交后执行 `npm run data:generate`，生成 148 条搜索条目与 296 条修订记录。相对返工输入，只有 21 条修订记录发生变化，逐条对应 21 个改过的 Markdown 文件。已比对各条正文 SHA-256、Git 提交时间与构建版站点地图的 `lastmod`。搜索索引与目录路由无差异，构建内再次生成的三个文件均与构建前一致。
+- 串行验证通过 835 项，含 `test:seo` 509 项、`test:ui` 30 项、`test:gaps` 124 项、`test:analytics` 119 项、`test:admin` 53 项。类型检查、lint、生产构建与 `git diff --check` 通过。40 个目标静态页面逐页核对唯一 H1、核对日期、canonical、双语链接及描述。构建仍有既有的 Next.js `middleware` 弃用警告。
+
 ## 回滚
 
 回滚本卡时撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目、`tests/seo.test.ts` 中两项新增回归及本文；基于回滚后的正文重新执行 `npm run data:generate`，核对 `course-revisions.json` 与 `course-search-index.json` 恢复本卡前状态，保留其他卡片与 `catalog-routes.json`。
