@@ -462,16 +462,16 @@ export const courseGuides: Record<string, CourseGuide> = {
       title: 'CS149 / 15-418 Parallel Computing Study Guide & Assignments',
       description: 'Stanford CS149 and CMU 15-418 teach parallel hardware and software through profiling, task scheduling, CUDA, Trainium2, and H100 kernel projects.',
       prerequisites: 'CS111 is strongly recommended; expect C/C++ debugging, caches, and threads before starting, while CUDA and ISPC are introduced during the course.',
-      steps: ['Profile SIMD and threaded programs on the myth machines in Assignment 1 and explain the scaling limits.', 'Build a thread-pool task execution library with bulk launch and task graphs in Assignment 2, testing with the performance harness.', 'Implement CUDA scan and the circle renderer on a T4 VM, then fused conv+maxpool kernels on Trainium2.', 'Finish the open-ended H100 kernel Assignment 5 with profiler evidence and a detailed work log.'],
-      pitfalls: 'Course hardware and AWS credits are restricted, grading uses specific machines, and race-free correctness comes before speedup; Assignment 5 is graded from the work log and rejects late days.',
+      steps: ['Profile SIMD and threaded programs on the myth machines in Assignment 1 and explain the scaling limits.', 'Build a thread-pool task execution library with bulk launch and task graphs in Assignment 2, testing with the performance harness. For Assignment 3, implement CUDA scan and the circle renderer on a T4 VM.', 'Run Assignment 4 tests only with course-authorized Trainium2 access; otherwise compare a small tiled calculation with a CPU reference and record timings.', 'Assignment 5 requires H100 queue access and an eligible SUNet ID, except for teams approved to use Trainium2 with leftover Assignment 4 credits. Without either access route, finish a clearly labeled local kernel exercise with reference results and a performance record.'],
+      pitfalls: 'Assignments 4 and 5 require course-restricted hardware. Check race-free correctness before measuring speedup. Local CPU or GPU measurements are independent practice. The Fall 2025 Assignment 5 grade used the work log and allowed no late days.',
       version: 'Fall 2025 is the latest published offering with five assignments; Fall 2021 and CMU 15-418 Spring 2018 archives remain available for recordings and earlier assignments.'
     },
     zh: {
       title: 'CS149 / 15-418 并行计算中文资料与作业路线',
       description: '斯坦福 CS149 与 CMU 15-418 讲授并行硬件与软件权衡，作业覆盖性能剖析、任务调度、CUDA、Trainium2 与 H100 内核。',
       prerequisites: '强烈建议先修 CS111；开始前应熟悉 C/C++ 调试、缓存与线程，CUDA 与 ISPC 会在课程中介绍。',
-      steps: ['在 myth 机器上完成 Assignment 1 的 SIMD 与多线程性能剖析，并解释扩展性限制。', '在 Assignment 2 中用线程池实现批量任务启动与任务图库，并用性能测试脚本验证。', '在 T4 虚拟机上实现 CUDA scan 与圆形渲染器，再在 Trainium2 上实现融合 conv+maxpool 内核。', '通过 profiler 证据与详细工作日志完成开放式的 H100 内核作业 Assignment 5。'],
-      pitfalls: '课程硬件与 AWS 额度有权限限制，评分在特定机型上运行；必须先保证无竞态的正确性再追求加速，Assignment 5 按工作日志评分且不接受迟交。',
+      steps: ['在 myth 机器上完成 Assignment 1 的 SIMD 与多线程性能剖析，并解释扩展性限制。', '在 Assignment 2 中用线程池实现批量任务启动与任务图，并用性能测试脚本验证。Assignment 3 在 T4 虚拟机上实现 CUDA scan 与圆形渲染器。', '只有获得课程授权的 Trainium2 权限才能运行 Assignment 4 测试；没有权限时可用 CPU 参考结果核对小张量分块计算并记录耗时。', 'Assignment 5 需要符合条件的 SUNet ID 和 H100 队列权限；获准且有 Assignment 4 剩余额度的团队可以使用 Trainium2。两种访问途径都不具备时，完成明确标为自拟的本地内核练习并保存参考结果与性能记录。'],
+      pitfalls: 'Assignment 4 与 Assignment 5 需要课程限制的硬件。先验证无竞态的正确性，再测量加速效果。本地 CPU 或 GPU 测量属于独立练习。Fall 2025 的 Assignment 5 按工作日志评分且不接受迟交。',
       version: '最新公开学期为 Fall 2025，共五次作业；Fall 2021 与 CMU 15-418 Spring 2018 归档保留讲座与较早的作业。'
     }
   },

@@ -1593,6 +1593,27 @@ checkReviewedCourseSections('computer-networks/CS168', [
     [/submissions on Gradescope|submit.*Gradescope/i, /在 Gradescope 提交|提交.*Gradescope/]]
 ])
 
+checkReviewedCourseSections('parallel-distributed-systems/CS149', [
+  ['Week 5', [/Assignment 4.*official tests require.*course-authorized.*Trainium2/i,
+    /CPU reference.*small tensor/i, /tiled calculations/i],
+    [/Assignment 4.*需要.*Trainium2/, /CPU 参考.*小张量/, /分块/],
+    [/scaled inputs.*run Assignment 4|缩小输入.*运行 Assignment 4/i]],
+  ['Week 6', [/Assignment 5.*H100 queue.*SUNet ID/i, /local device.*reference comparison/i],
+    [/Assignment 5.*H100 队列.*SUNet ID/, /实际使用的设备.*参考结果对比/],
+    [/small inputs.*access.*queue|小输入.*访问.*队列/i]],
+  ['Week 7', [/eligible H100 queue account or course-approved Trainium2 access for a team with leftover Assignment 4 credits/i,
+    /correctness.*basic workload.*profiler evidence/i],
+    [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2/, /基础负载正确性.*profiler 证据/]],
+  ['Week 8', [/eligible H100 queue account or course-approved Trainium2 access.*Otherwise, finish the independent kernel exercise/i,
+    /CPU-reference comparison.*local measurements/i],
+    [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2.*没有这些权限时完成自拟内核练习/, /CPU 参考对比.*本地测量/]],
+  ['Assignment 4', [/cloud_readme.*start a course-authorized AWS Trainium2 instance/i,
+    /Local machines without Trainium cannot execute this assignment/i],
+    [/cloud_readme.*启动课程授权的 AWS Trainium2 实例/, /本地机器无法执行该作业/]],
+  ['Assignment 5', [/H100 queue.*eligible SUNet ID/i, /Local runs do not replace these checks/i],
+    [/H100 队列.*符合条件的 SUNet ID/, /本地运行不能替代这些检查/]],
+])
+
 checkReviewedCourseSections('database-systems/CS122', [
   ['Week 7', [/<strong>Checkable output:<\/strong>.*the corresponding WAL record is durable before the dirty page is written back/],
     [/<strong>可检查产出：<\/strong>.*脏页在其日志记录强制落盘之前不会被换出/]],
@@ -1630,6 +1651,25 @@ checkReviewedCourseSections('database-systems/CS186', [
   ['(?:Overview|概述)', [/Fall 2026 enrolled-student project schedule.*2026-09-10.*These dates have passed/i, /independent learners/i],
     [/Fall 2026.*在校生.*2026-09-10.*这些日期都已过去/, /自学者/]]
 ])
+
+test('CS149 guide separates course hardware access from the independent CPU exercise', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['parallel-distributed-systems/CS149'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[2], locale === 'en' ? /course-authorized Trainium2.*small tiled calculation with a CPU reference/i : /Trainium2.*Assignment 4.*CPU 参考.*小张量分块计算/)
+    assert.match(guide.steps[3], locale === 'en'
+      ? /H100 queue access and an eligible SUNet ID.*approved to use Trainium2 with leftover Assignment 4 credits.*local kernel exercise/i
+      : /SUNet ID 和 H100 队列权限.*获准且有 Assignment 4 剩余额度.*Trainium2.*本地内核练习/)
+
+    const { course } = await loadCourse(locale, 'parallel-distributed-systems/CS149')
+    assert.match(course.content, locale === 'en'
+      ? /Independent CPU kernel exercise[\s\S]*untiled CPU reference and a tiled implementation[\s\S]*Compare outputs[\s\S]*record tile sizes, the device, timings, and a short performance analysis/
+      : /CPU 内核自拟练习[\s\S]*未分块 CPU 参考实现和分块版本[\s\S]*小张量对比输出[\s\S]*记录分块尺寸、设备、耗时和简短性能分析/)
+    assert.doesNotMatch(course.content, locale === 'en'
+      ? /scaled-down inputs.*run Assignment 4/i
+      : /缩小输入.*运行 Assignment 4/i)
+  }
+})
 
 checkReviewedCourseSections('database-systems/15799', [
   ['Week 8', [/For self-study.*local or recorded demonstration/i, /final project report.*runnable code.*evaluation results/i,
