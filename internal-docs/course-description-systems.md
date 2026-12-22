@@ -223,6 +223,21 @@ Generated SEO routes and 296 course revisions
 - 本地生产服务复验完整 C06。32 个双语详情页和 8 个分类页均返回 200。详情页核对唯一 H1、SEO 元数据、canonical、语言互链和 JSON-LD，实际 HTTP 正文覆盖本轮六处双语修订和第五轮已修内容。目录 API 核对 32 条双语记录，搜索命中 32/32。`/api/docs` 返回 404，公开目录及构建产物未出现本核验文件。
 - 本轮核验覆盖讲义、渲染和站点输出。未执行课程实验或判题器。基线渲染器的微信提示仍归 R 卡。
 
+## 第七轮返工（2026-12-22）
+
+本轮从评审版本 `35b2ba114030213b39e419759fb78db1a8a1bbac` 开始。三项偏差均源于双语 Markdown。详情页通过 `loadCourse` 读取正文，经 `markdownToHTML` 渲染进 `article`。完整 C06 复审基线仍为 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。
+
+| 评审项与提交 | 双语修正与依据 |
+| --- | --- |
+| Princeton COS217 作业 3（`ddeb74d`） | 按 [Fall 2026 作业 3](https://www.cs.princeton.edu/courses/archive/fall26/cos217/assignment3.php) 写明链表和哈希表两种实现。表负责复制和释放键，`SymTable_replace` 返回旧值，调用者管理值的生命周期。 |
+| Princeton COS318 项目 2（`8a008da`） | 按 [Fall 2020 项目 2 讲义与检查清单](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project2/p2.html) 区分给定的 `bootblock.S` 和学生实现。写明非抢占式轮转、线程和进程切换、FIFO 互斥、切换计时，以及先跑单任务再运行全部给定任务的验证流程。第 2 周练习同步从给定的引导代码开始。 |
+| Princeton COS318 分组（`edc3a2c`） | 按 [Fall 2020 项目总览](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects.html)，项目 1–3 双人完成，项目 4–6 重新组成三人组，新组不得包含原搭档。同步更新概述、项目段和本说明的核验表。 |
+
+- 每项各两条双语渲染回归，六条在修订前均因旧正文失败，修订后全部通过。串行验证通过 `npm run test:seo`（454/454）、`npm run test:ui`（32/32）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`。构建生成 445/445 个静态页面，保留基线的 Next.js middleware 弃用提示。
+- `npm run data:generate` 生成 148 条搜索记录和 296 条课程版本记录。相对本轮评审版本，四份修订正文的 SHA-256 和 Git 提交时间逐条复算一致。搜索索引与路由表逐字节不变，生产构建重新生成后，三个派生文件的校验值均未变化。
+- 本地生产服务用 `localhost` 复验完整 C06。32 个双语详情页和 8 个分类页均返回 200。核对详情页唯一 H1、SEO 元数据、canonical、语言互链、JSON-LD 和本轮双语修订的实际 HTTP 正文。目录 API 核对 32 条双语记录，搜索命中 32/32。`/api/docs` 返回 404，公开目录和构建产物均无内部核验记录。首次用 `127.0.0.1` 请求详情页收到 307，复验沿用上轮的 `localhost`，站点代码未改动。
+- 核验覆盖课程讲义、站点渲染和本地生产输出。未执行课程实验或判题器。基线渲染器的微信提示仍归 R 卡。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
