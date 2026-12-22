@@ -36,6 +36,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(week, /`LinearAlgebra\.norm/)
   })
 
+  test(`Berkeley CS 126 simulates a fully specified two-state continuous-time chain (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/CS126')
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 6:' : '第 6 周：')) ?? ''
+    const practice = week.split('\n').find(line => line.startsWith(locale === 'en' ? '- **Practice:**' : '- **练习：**')) ?? ''
+    assert.match(practice, locale === 'en'
+      ? /two-state continuous-time Markov chain starting in state 0.*exponential holding times/
+      : /从状态 0 出发的两状态连续时间马尔可夫链.*指数分布.*停留时间/)
+    assert.match(practice, /`q01 = 1`.*`q10 = 2`/)
+    assert.match(week, /`exp\(tQ\)`/)
+    assert.match(week, /`t = 0\.5, 1, 2`/)
+    assert.doesNotMatch(practice, /two-state Poisson process|两状态泊松过程/)
+  })
+
   test(`CS 70 gives the correct polynomial degree for each practice exercise (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/CS70')
     const exercise = course.content.split('\n').find(line => line.includes('2-of-3 Shamir')) ?? ''
