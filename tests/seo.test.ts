@@ -2059,7 +2059,8 @@ test('algorithms and math rewrites keep metadata, weekly plans, clean wording an
       assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, path === 'data-structures-algorithms/CS61B' ? seo.title : { absolute: seo.title },
+        `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
