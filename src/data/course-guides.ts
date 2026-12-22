@@ -686,24 +686,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'web-development/mitweb': {
-    updatedAt: '2026-10-23',
-    source: 'https://weblab.is/',
+    updatedAt: '2026-12-22',
+    source: 'https://site.weblab.is/',
     related: ['programming-introduction/c/CS50', 'database-systems/CS186', 'computer-networks/CS144', 'programming-introduction/python/CS61A'],
     en: {
       title: 'MIT Web Development Crash Course: IAP Guide',
-      description: 'MIT runs a four week Independent Activities Period every January, and this web development crash course is one of the things that comes out of it: a month in which you design, build, style, and wire up a website from nothing. Difficulty is three stars and the time commitment genuinely varies by learner, since the course is built for people who want a working full stack toolkit rather than a systematic theory of the web. The stack is JavaScript with HTML and CSS plus a NoSQL database, so the prerequisite is simply fluency in at least one programming language. Everything lives on the course site, including the schedule that maps assignments to weeks.',
-      prerequisites: 'Fluency in at least one programming language is the stated prerequisite; there is no web experience requirement because the course starts from an empty page.',
-      steps: ['Pick a small site idea in week one and build it as you go, instead of waiting until all the lectures are finished.', 'Get HTML and CSS working first with static pages, then add JavaScript behaviour once the layout survives a resize.', 'Add the NoSQL database layer in the later weeks and wire it to a form so the site actually stores something.', 'Deploy what you built and keep the schedule page open, since assignments are listed there rather than in a separate syllabus.'],
-      pitfalls: 'Tutorial hell is the real risk: following along without rebuilding the site from an empty folder means you finish with a working demo that you cannot reproduce.',
-      version: 'Taught during the four week January IAP period; use the current material on the course site.'
+      description: 'MIT web.lab (6.9620) is an IAP web class and competition: two weeks of HTML, CSS, JavaScript, React, Node.js, and MongoDB lectures, then a team project.',
+      prerequisites: 'No web development experience is required; the class is designed for beginners, though basic programming comfort and Git or terminal setup help.',
+      steps: ['Set up Git, Node.js, VS Code, and a repository; follow the HTML/CSS, JavaScript, and React workshops with the public Catbook materials.', 'Form a team of up to three, submit ten theme ideas, and pitch one idea with two design mockups.', 'Build an MVP with login, dynamic content, a working database, and a core feature; deploy and test it in Chrome or Firefox.', 'Submit before the final deadline, cite every third-party asset in the README, and prepare a live demo.'],
+      pitfalls: 'All four milestones are required for credit; the Milestone 1 pitch is in person; a broken link, login, or crash during judging removes a team from semifinals; competition development cannot start before the announced IAP kickoff.',
+      version: 'Checked 2026-12-22 against the 2026 IAP edition (January 5–30, 2026; 6.9620, formerly 6.148) on site.weblab.is. The legacy weblab.mit.edu domain and weblab.is root currently redirect to an unrelated link-shortcut app.'
     },
     zh: {
       title: 'MIT Web 开发速成课：全栈建站四周',
-      description: 'MIT Web 开发速成课中文资料：在 1 月 IAP 的四周里从零做完一个网站的设计、搭建、美化与交互，覆盖 JavaScript、HTML/CSS 与 NoSQL，三星难度、学时因人而异。官网提供资料与 Schedule，附推进路线。',
-      prerequisites: '先修要求是掌握至少一门编程语言；不要求 Web 经验，课程从空白页面开始。',
-      steps: ['第一周就定一个很小的站点想法，边学边写，不要等所有课看完再动手。', '先把 HTML/CSS 静态页面做到缩放不塌，再加 JavaScript 交互。', '后几周接上 NoSQL 数据库，并把它接到表单上，让站点真的能存数据。', '把做出来的站点部署上线，并始终对照课程 Schedule，作业是按周列在那里的。'],
-      pitfalls: '最大的坑是跟着视频抄：不从空文件夹自己重做一遍，最后只会得到一个自己复现不出来的 demo。',
-      version: '课程在每年 1 月的四周 IAP 期间开设，以官网当前资料为准。'
+      description: 'MIT web.lab（6.9620）是 1 月 IAP 的 Web 开发课程与竞赛：前两周讲授 HTML、CSS、JavaScript、React、Node.js 与 MongoDB，后两周完成团队项目。',
+      prerequisites: '不要求 Web 开发经验，课程面向零基础学习者；具备基础编程能力并会配置 Git、终端与 VS Code 更便于跟上进度。',
+      steps: ['配置 Git、Node.js、VS Code 与仓库，用公开 Catbook 材料完成 HTML/CSS、JavaScript 与 React 工作坊。', '组建不超过三人的团队，提交十个年度主题想法，并用两份设计稿完成项目宣讲。', '做出包含登录、动态内容、真实数据库与核心功能的 MVP，部署后在 Chrome 或 Firefox 中测试。', '在最终截止前提交，在 README 标注全部第三方素材来源，并准备现场演示。'],
+      pitfalls: '四个里程碑都影响学分；Milestone 1 宣讲必须线下参加；评审时链接、登录或页面崩溃会失去半决赛资格；竞赛项目不得在公布的 IAP 开始时间前动工。',
+      version: '2026-12-22 对照 site.weblab.is 的 2026 年 IAP 版本（2026-01-05 至 01-30，6.9620，原 6.148）。旧域名 weblab.mit.edu 与 weblab.is 根页面目前指向无关的短链接应用。'
     }
   }
 }

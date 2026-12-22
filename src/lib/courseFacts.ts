@@ -472,7 +472,7 @@ export function buildCourseFaq(course: Course, facts: CourseFacts, locale: FactL
 
   if (assignment && website) {
     items.push({
-      q: isZh ? `${label} 的作业和实验怎么找？` : `Where do I find ${label} assignments and labs?`,
+      q: isZh ? `${label} 的作业和实验怎么找？` : `Where are ${label} assignments and labs?`,
       ...(isZh
         ? linkedAnswer`作业入口见「${faqResourceLabel(assignment.label)}」：${{ url: assignment.url }}；课程主页是 ${{ url: website.url }}。建议先跑通一个 lab 再往下看视频，这门课的作业是理解内容的主要途径。`
         : linkedAnswer`Assignments: "${faqResourceLabel(assignment.label)}" — ${{ url: assignment.url }}; course home: ${{ url: website.url }}. Get one lab working before moving on; the assignments are how the material actually lands.`)

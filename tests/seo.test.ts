@@ -2263,3 +2263,383 @@ test('algorithms and math rewrites document verified versions, access limits and
     }
   }
 })
+
+const softwareWebCoursePaths = [
+  'software-engineering/17803', 'software-engineering/6031', 'software-engineering/CS169',
+  'web-development/CS142', 'web-development/CS571', 'web-development/fullstackopen', 'web-development/mitweb'
+] as const
+
+const softwareWebTitles = {
+  'software-engineering/17803': 'CMU 17-803: Empirical Methods',
+  'software-engineering/6031': 'MIT 6.031 / 6.1020: Software Construction',
+  'software-engineering/CS169': 'UCB CS169: software engineering',
+  'web-development/CS142': 'Stanford CS142: Web Applications',
+  'web-development/CS571': 'CS571 Building UI (React & React Native)',
+  'web-development/fullstackopen': 'University of Helsinki: Full Stack open',
+  'web-development/mitweb': 'MIT Web Development Crash Course'
+} as const
+
+function scanSoftwareWebText(markdown: string): { body: string; oldNarration: RegExp[] } {
+  const oldNarration = [
+    /I took the version/i, /I did not take/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i,
+    /I graduated/i, /my college/i, /my laptop/i, /why I wrote/i, /nothing to do with me/i, /I mainly did/i,
+    /I personally/i, /coping with Node/i, /hand-holding/i, /Udemy/i, /保姆级/, /亲历/,
+    /我的理解/, /我推荐/, /我选择/, /我的笔记本/, /我的学院/, /我当时/, /本人不承担/, /与本人毫无关系/,
+    /公众号/, /加微信/, /微信号/, /WeChat ID/i, /liangtangjhz/i
+  ]
+  const body = markdown
+    .replace(/^# .*$/m, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]*`/g, '')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/I\/O/g, '')
+  return { body, oldNarration }
+}
+
+test('software engineering and web development rewrites keep metadata, weekly plans, clean wording and derived indexes', async () => {
+  const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const contactOrPromotion = /liangtangjhz|微信号|加微信|WeChat ID/i
+  const assertClean = (value: string, label: string) => {
+    const { body, oldNarration } = scanSoftwareWebText(value)
+    assert.doesNotMatch(body, englishFirstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(body, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldNarration) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+    assert.doesNotMatch(value, contactOrPromotion, `${label}: contact or promotion residue`)
+  }
+  const searchIndex = await buildSearchIndex()
+  const noTextbookPaths: Record<string, true> = {
+    'software-engineering/17803': true, 'software-engineering/6031': true, 'web-development/CS142': true,
+    'web-development/CS571': true, 'web-development/fullstackopen': true, 'web-development/mitweb': true
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    for (const coursePath of softwareWebCoursePaths) {
+      const label = `${locale}/${coursePath}`
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      assert.ok(markdown.includes('2026-12-22'), `${label}: visible check date`)
+      assert.doesNotMatch(markdown, contactOrPromotion, `${label}: source contact residue`)
+
+      const { course, facts } = await loadCourse(locale, coursePath)
+      assert.equal(course.title, softwareWebTitles[coursePath], `${label}: H1 title`)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: SEO description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: SEO description punctuation`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: SEO description truncated`)
+      assertClean(seo.description, `${label}: SEO description`)
+      if (noTextbookPaths[coursePath]) assert.doesNotMatch(seo.title, /Textbook|教材/, `${label}: negative textbook label in title`)
+
+      const summary = (locale === 'zh' ? course.summary : course.summaryEn) || ''
+      assert.ok(summary && [...summary].length <= 150, `${label}: complete summary`)
+      assert.match(summary, /[.!?。！？]$/, `${label}: summary punctuation`)
+      assert.doesNotMatch(summary, /\.\.\.|…/, `${label}: summary truncated`)
+      assertClean(summary, `${label}: summary`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const content = course.content
+      assert.match(content, /^### (?:Overview|概述)$/m, `${label}: overview heading`)
+      assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID/i, `${label}: content contact residue`)
+      assertClean(content, `${label}: body`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+      if (noTextbookPaths[coursePath]) {
+        assert.equal(facts.resources.find(resource => resource.kind === 'textbook')?.available, false, `${label}: textbook marked unavailable`)
+      }
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周[：:]/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      assert.ok(weeks.length >= 8, `${label}: weekly plan count`)
+      for (const marker of markers) {
+        assert.equal(content.split(marker).length - 1, weeks.length, `${label}: ${marker} count`)
+      }
+      assert.match(content, locale === 'zh' ? /^## 项目与练习$/m : /^## Projects and Practice$/m, `${label}: project guidance`)
+      assert.match(content, locale === 'zh' ? /自拟/ : /self-designed/i, `${label}: self-designed practice label`)
+      assert.match(content, locale === 'zh' ? /易错点/ : /Pitfall/i, `${label}: course-specific pitfalls`)
+
+      const html = await markdownToHTML(content, { locale, coursePath }, { removeFirstHeading: true })
+      assert.match(html, locale === 'zh' ? /<h2>项目与练习<\/h2>/ : /<h2>Projects and Practice<\/h2>/, `${label}: rendered project section`)
+      assert.ok(html.includes('2026-12-22'), `${label}: rendered check date`)
+
+      const entry = searchIndex.find(item => item.path === coursePath)
+      assert.ok(entry, `${label}: generated search entry`)
+      const indexSummary = locale === 'zh' ? entry.summary : entry.summaryEn
+      assert.equal(indexSummary, summary, `${label}: search summary parity`)
+      assert.ok(indexSummary && [...indexSummary].length <= 150, `${label}: search summary length`)
+      assert.match(indexSummary, /[.!?。！？]$/, `${label}: search summary complete`)
+      for (const value of [entry.title, entry.titleEn, entry.description, entry.descriptionEn, entry.summary || '', entry.summaryEn || '']) {
+        assertClean(value, `${label}: search index`)
+      }
+    }
+
+    for (const [slug, count] of [['software-engineering', 3], ['web-development', 4]] as const) {
+      const category = buildCourseCatalog(locale).find(item => item.slug === slug)
+      assert.ok(category, `${locale}: ${slug} catalog category`)
+      assert.equal(category.courses.length, count, `${locale}: ${slug} catalog entries`)
+      for (const entry of category.courses) {
+        assert.ok((softwareWebCoursePaths as readonly string[]).includes(entry.path), `${locale}: unexpected catalog path ${entry.path}`)
+        assert.ok(entry.description && entry.summary && entry.summaryEn, `${locale} ${entry.path}: catalog description and summary`)
+        assertClean(entry.description, `${locale} ${entry.path}: catalog description`)
+        assertClean(entry.summary!, `${locale} ${entry.path}: catalog summary`)
+      }
+    }
+  }
+
+  const guide = courseGuides['web-development/mitweb']
+  assert.equal(guide.updatedAt, '2026-12-22', 'mitweb guide check date')
+  assert.equal(guide.source, 'https://site.weblab.is/', 'mitweb guide source')
+  assert.ok(guide.related.length > 0, 'mitweb guide related courses')
+  assert.equal(guide.en.title, 'MIT Web Development Crash Course: IAP Guide')
+  assert.equal(guide.zh?.title, 'MIT Web 开发速成课：全栈建站四周')
+  for (const locale of ['en', 'zh'] as const) {
+    const text = guide[locale]
+    assert.ok(text, `mitweb/${locale}: guide text`)
+    assert.ok([...text.description].length <= 158, `mitweb/${locale}: guide description too long`)
+    assert.match(text.description, /[.!?。！？]$/, `mitweb/${locale}: guide description punctuation`)
+    assert.doesNotMatch(text.description, /\.\.\.|…|weblab\.is\/$/, `mitweb/${locale}: guide description stale`)
+    assertClean(text.description, `mitweb/${locale}: guide description`)
+  }
+})
+
+test('software engineering and web development rewrites document verified versions, access limits and preserved facts', async () => {
+  const cases: Array<[string, RegExp[], RegExp[]]> = [
+    ['software-engineering/17803',
+      [/Spring 2026/, /Bogdan Vasilescu/, /Claudia Mamede/, /12 hours per week/, /40%/, /50%/, /Google Drive.*CMU login/, /Canvas/],
+      [/2026 年春季/, /Bogdan Vasilescu/, /Claudia Mamede/, /约 12 小时/, /40%/, /50%/, /CMU 登录/, /Canvas/]],
+    ['software-engineering/6031',
+      [/Spring 2026/, /6\.1020/, /6\.101/, /TypeScript/, /PS0/, /PS4/, /Star Battle/, /34%/, /50%/, /2026-04-23/, /2026-05-08/, /300 words/, /Didit/, /Caesar/, /Piazza/],
+      [/2026 年春季/, /6\.102/, /6\.101/, /TypeScript/, /PS0/, /PS4/, /Star Battle/, /34%/, /50%/, /2026-04-23/, /2026-05-08/, /300 词/, /Didit/, /Caesar/, /Piazza/]],
+    ['software-engineering/CS169',
+      [/four-unit/, /CS61B/, /CS61C/, /CS70/, /Ruby on Rails/, /saasbook\/courseware/, /CalNet/, /404/, /teach\.saasbook\.info/],
+      [/4 学分/, /CS61B/, /CS61C/, /CS70/, /Ruby on Rails/, /saasbook\/courseware/, /CalNet/, /404/, /teach\.saasbook\.info/]],
+    ['web-development/CS142',
+      [/Spring 2023/, /Mendel Rosenblum/, /CS107 and CS108/, /eight/, /55%/, /15%/, /30%/, /three late days/, /Chrome/, /Panopto/],
+      [/2023 年春季/, /Mendel Rosenblum/, /CS107 与 CS108/, /八个/, /55%/, /15%/, /30%/, /3 个迟交日/, /Chrome/, /Panopto/]],
+    ['web-development/CS571',
+      [/Summer 2026/, /2027/, /Cole Nelson/, /React Native/, /OpenAI/, /CS400/, /3 credits/, /75-minute/, /Fall 2025/, /CS571-S26/, /BadgerAuth/],
+      [/2026 年暑期/, /2027/, /Cole Nelson/, /React Native/, /OpenAI/, /CS400/, /3 学分/, /75 分钟/, /2025 年秋季/, /CS571-S26/, /BadgerAuth/]],
+    ['web-development/fullstackopen',
+      [/Part 0–14/, /2026-04-25/, /5–14 credits/, /Open University/, /120-minute/, /certificate/, /BY-NC-SA 3\.0/, /Matti Luukkainen/],
+      [/Part 0–14/, /4 月 25 日/, /5–14 学分/, /开放大学/, /120 分钟/, /证书/, /BY-NC-SA 3\.0/, /Matti Luukkainen/]],
+    ['web-development/mitweb',
+      [/6\.9620/, /site\.weblab\.is/, /January 5/, /January 30/, /Milestone 0/, /Milestone 3/, /\$4,000/, /six-unit/, /40 or more hours/, /GitHub/],
+      [/6\.9620/, /site\.weblab\.is/, /1 月 5 日/, /1 月 30 日/, /Milestone 0/, /Milestone 3/, /4000/, /6 单元/, /40 小时/, /GitHub/]]
+  ]
+  for (const [coursePath, enPatterns, zhPatterns] of cases) {
+    for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
+      const { course } = await loadCourse(locale, coursePath)
+      for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+    }
+  }
+
+  const preservedUrls: Record<string, string[]> = {
+    'software-engineering/17803': [
+      'https://bvasiles.github.io/empirical-methods/', 'https://bvasiles.github.io/empirical-methods/spring-2024/',
+      'https://bvasiles.github.io/empirical-methods/fall-2022/', 'https://bvasiles.github.io/empirical-methods/spring-2021/',
+      'https://bvasiles.github.io/empirical-methods/fall-2018/',
+      'https://www.youtube.com/playlist?list=PLuPUOEODcOmsiOxD7LK5EcQcj34Y9NwYg',
+      'https://www.youtube.com/watch?v=IDtePCle3Qc', 'https://github.com/bvasiles/empirical-methods'
+    ],
+    'software-engineering/6031': [
+      'https://catalog.mit.edu/search/?search=6.1020', 'https://web.mit.edu/6.102/www/sp26/',
+      'https://web.mit.edu/6.031/www/sp22/', 'https://web.mit.edu/6.031/www/sp21/',
+      'https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/',
+      'https://www.bilibili.com/video/BV1nuht6fEv5/', 'https://github.com/PKUFlyingPig/MIT6.031-software-construction',
+      'https://github.com/pengzhangzhi/self-taught-CS/tree/main/Software%20Construction'
+    ],
+    'software-engineering/CS169': [
+      'https://saasbook.info/', 'https://github.com/PKUFlyingPig/CS169-Software-Engineering/blob/master/saasbook.pdf',
+      'https://github.com/saasbook/courseware', 'https://github.com/PKUFlyingPig/CS169-Software-Engineering',
+      'https://www.edx.org/'
+    ],
+    'web-development/CS142': [
+      'https://web.stanford.edu/class/cs142/index.html', 'https://web.stanford.edu/class/cs142/lectures.html',
+      'https://web.stanford.edu/class/cs142/projects.html'
+    ],
+    'web-development/CS571': [
+      'https://cs571.org/', 'https://cs571api.cs.wisc.edu/ui/auth', 'https://react.dev/reference/react',
+      'https://github.com/CS571-S25/lectures', 'https://github.com/CS571-F25/lectures'
+    ],
+    'web-development/fullstackopen': [
+      'https://fullstackopen.com/en/', 'https://fullstackopen.com/zh/',
+      'https://study.cs.helsinki.fi/discord/join/fullstack/', 'https://t.me/fullstackcourse/'
+    ],
+    'web-development/mitweb': [
+      'https://site.weblab.is/', 'https://site.weblab.is/schedule', 'https://site.weblab.is/info',
+      'https://site.weblab.is/competition_info_2026.pdf', 'https://elo.mit.edu/iap/',
+      'https://www.youtube.com/@mitweblab', 'https://github.com/weblab-class'
+    ]
+  }
+  for (const [coursePath, urls] of Object.entries(preservedUrls)) {
+    for (const locale of ['en', 'zh'] as const) {
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      for (const url of urls) assert.ok(markdown.includes(url), `${locale}/${coursePath}: missing ${url}`)
+    }
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    const mitweb = await readFile(`course-content/${locale}/web-development/mitweb.md`, 'utf8')
+    assert.doesNotMatch(mitweb, /\]\(https:\/\/weblab\.is\/\)/, `${locale}/mitweb: stale course homepage link`)
+    const cs571 = await readFile(`course-content/${locale}/web-development/CS571.md`, 'utf8')
+    assert.ok(!cs571.includes('https://cs571.org/auth'), `${locale}/CS571: broken deep link`)
+  }
+
+  const requiredHeadings: Record<string, { en: string[]; zh: string[] }> = {
+    'software-engineering/17803': { en: ['## Descriptions', '## Course Resources', '## Personal Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总', '## 开放情况'] },
+    'software-engineering/6031': { en: ['## Descriptions', '## Course Resources', '## Personal Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总', '## 开放情况'] },
+    'software-engineering/CS169': { en: ['## Descriptions', '## Course Resources', '## Personal Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 资源汇总', '## 开放情况'] },
+    'web-development/CS142': { en: ['## Descriptions', '## Course Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 开放情况'] },
+    'web-development/CS571': { en: ['## Course Overview', '## Course Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 开放情况'] },
+    'web-development/fullstackopen': { en: ['## Descriptions', '## Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 开放情况'] },
+    'web-development/mitweb': { en: ['## Descriptions', '## Resources', '## Access'], zh: ['## 课程简介', '## 课程资源', '## 开放情况'] }
+  }
+  for (const [coursePath, headings] of Object.entries(requiredHeadings)) {
+    for (const locale of ['en', 'zh'] as const) {
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      for (const heading of headings[locale]) assert.ok(markdown.split('\n').includes(heading), `${locale}/${coursePath}: missing heading ${heading}`)
+    }
+  }
+
+  const mitwebGuide = courseGuides['web-development/mitweb']
+  assert.equal(mitwebGuide.en.title, 'MIT Web Development Crash Course: IAP Guide')
+  assert.equal(mitwebGuide.source, 'https://site.weblab.is/')
+  assert.equal(mitwebGuide.updatedAt, '2026-12-22')
+  const cs142En = await loadCourse('en', 'web-development/CS142')
+  assert.ok(cs142En.facts.resources.some(resource => resource.kind === 'website' && resource.url === 'https://web.stanford.edu/class/cs142/index.html'))
+  assert.equal(cs142En.facts.resources.find(resource => resource.kind === 'textbook')?.available, false)
+  const cs169En = await loadCourse('en', 'software-engineering/CS169')
+  assert.ok(cs169En.facts.resources.some(resource => resource.kind === 'textbook' && resource.url.includes('saasbook.pdf')))
+  assert.equal(cs169En.facts.prerequisites, 'CS61B, CS61C, and CS70 or Math 113')
+  assert.equal(cs169En.facts.language, 'Ruby/JavaScript')
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 Star Battle covers the iteration workload and April 28 check-in (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'software-engineering/6031')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### .*Star Battle$/m.test(section.split('\n')[0])) || ''
+    const requirements = locale === 'en'
+      ? [/iteration 0.*each member.*four/, /2026-04-28.*at least two.*remaining.*that day/, /two of the six components for iteration 1/, /both iteration 0.*committed/]
+      : [/迭代 0.*每位成员.*四项/, /2026-04-28.*至少两项.*当天.*其余/, /迭代 1.*六个组件中的两个/, /两份迭代 0.*提交/]
+    for (const requirement of requirements) assert.match(project, requirement)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 CS142 Project 3 checks both graded problems (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 3:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1] || ''
+    assert.match(completion, /datepicker\.html.*DatePicker.*25/)
+    assert.match(completion, /cs142-test-table\.html.*TableTemplate\.fillIn.*15/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 CS142 Project 8 checks the sprint submission and demo (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 8:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1] || ''
+    const requirements = locale === 'en'
+      ? [/at least 12 story points/, /submission\.txt.*selected stories.*each.*total.*video.*link/]
+      : [/至少 12 故事点/, /submission\.txt.*选做.*各项.*总故事点.*演示视频链接/]
+    for (const requirement of requirements) assert.match(completion, requirement)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 Full Stack open distinguishes course parts, credit ranges and module enrollment (' + locale + ')', async () => {
+    const path = 'web-development/fullstackopen'
+    const { course } = await loadCourse(locale, path)
+    const entry = (await buildSearchIndex()).find(item => item.path === path)
+    assert.ok(entry)
+    const summary = locale === 'en' ? course.summaryEn : course.summary
+    assert.match(summary || '', /Part 0–14/)
+    assert.equal(locale === 'en' ? entry.summaryEn : entry.summary, summary)
+    assert.doesNotMatch(course.content, /14[- ]parts?\b|14 个部分/)
+    assert.match(course.content, locale === 'en' ? /About.*5–14 credits/ : /About.*5–14 学分/)
+    assert.match(course.content, locale === 'en' ? /Part 0.*same exam.*5–15 credits/ : /Part 0.*5–15 学分.*同一场.*考试/)
+    const exercises = course.content.split(/(?=^#{2,3} )/m).find(section => /^### (?:Official course exercises|官方课程练习)\n/.test(section)) || ''
+    assert.match(exercises, locale === 'en' ? /Parts 6–14.*separate course.*exercises, submissions, and credit/ : /Part 6–14.*独立课程.*练习、提交与学分/)
+    const modules = [
+      'state-management', 'extension', 'graphql', 'typescript', 'react-native',
+      'continuous-integration', 'containers', 'relational-databases', 'nextjs'
+    ]
+    for (const [index, module] of modules.entries()) {
+      assert.ok(exercises.split('\n').some(line => line.includes(`[Part ${index + 6} `) &&
+        line.includes(`(https://courses.mooc.fi/org/uh-cs/courses/full-stack-open-${module})`)),
+      `Part ${index + 6} must link to its course`)
+    }
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review CS142 Project 6 checks both graded problems (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 6:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1]?.split('**')[0] || ''
+    const requirements = locale === 'en'
+      ? [/40 points.*GET.*\/user\/list.*\/user\/:id.*\/photosOfUser\/:id.*MongoDB/, /10 points.*axios\.get.*fetchModel.*Chrome/, /`test` directory.*npm test/]
+      : [/40 分.*GET.*\/user\/list.*\/user\/:id.*\/photosOfUser\/:id.*MongoDB/, /10 分.*axios\.get.*fetchModel.*Chrome/, /`test` 目录.*npm test/]
+    for (const requirement of requirements) assert.match(completion, requirement)
+    assert.doesNotMatch(completion, /fetches and updates|读取和更新/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review CS142 Project 7 checks registration and password login (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS142')
+    const project = course.content.split('\n').find(line => line.startsWith('- **Project 7:')) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1]?.split('**')[0] || ''
+    const requirements = locale === 'en'
+      ? [/Problem 4.*15 points.*register.*log in with the correct password/, /reject.*duplicate login names.*empty required fields.*mismatched password confirmation.*incorrect passwords/, /test\/sessionInputApiTest\.js/]
+      : [/第 4 题.*15 分.*注册.*正确密码登录/, /拒绝.*重复登录名.*必填项为空.*两次密码不一致.*错误密码/, /test\/sessionInputApiTest\.js/]
+    for (const requirement of requirements) assert.match(completion, requirement)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review CS571 checks the Fall 2025 web project deliverables (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/CS571')
+    const project = course.content.split(/(?=^#{2,3} )/m).find(section => /^### (?:Official web project|官方 Web 项目)/.test(section)) || ''
+    const completion = project.split(locale === 'en' ? '**Completion check:**' : '**完成判据：**')[1]?.split('\n')[0] || ''
+    const milestones = locale === 'en'
+      ? [/individually or in a team of up to three/, /200–300-word proposal.*initial.*GitHub Pages/, /check-in.*review another/]
+      : [/个人.*最多 3 人/, /200–300 词.*提案.*首次.*GitHub Pages/, /进度检查.*互评/]
+    const deliverables = locale === 'en'
+      ? [/final website.*4–7-minute.*recording/, /three.*pages.*12.*components.*interactive.*accessib/, /peer review.*after submission/]
+      : [/最终网站.*4–7 分钟.*演示录屏/, /3 个.*页面.*12 个.*组件.*交互.*无障碍/, /提交后.*互评/]
+    for (const requirement of milestones) assert.match(project, requirement)
+    for (const requirement of deliverables) assert.match(completion, requirement)
+    assert.doesNotMatch(project, /implement front end and backend|完成前后端实现/)
+    assert.doesNotMatch(completion, /Canvas/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('C05 re-review web.lab pairs 2026 events with their dates (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'web-development/mitweb')
+    const schedule = course.content.split('\n\n').find(paragraph => paragraph.includes('Milestone 0') && paragraph.includes('Milestone 3')) || ''
+    const events = locale === 'en'
+      ? [/semifinalists are announced by 20:00 on January 28/i, /judging on January 29/, /awards ceremony.*18:00–20:30 on January 29/, /semifinalist luncheon.*January 30/]
+      : [/1 月 28 日.*20:00 前公布.*半决赛/, /1 月 29 日.*现场演示评审/, /1 月 29 日[^。]*18:00–20:30.*颁奖/, /1 月 30 日.*半决赛队伍午餐会/]
+    for (const event of events) assert.match(schedule, event)
+    assert.doesNotMatch(schedule, locale === 'en'
+      ? /ceremony[^.]*January 30/
+      : /1 月 30 日[^。]*颁奖|1 月 29 日[^。]*公布[^。]*半决赛/)
+  })
+}
