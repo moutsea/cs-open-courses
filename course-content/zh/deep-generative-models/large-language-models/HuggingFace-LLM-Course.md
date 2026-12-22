@@ -16,7 +16,7 @@
 
 只读讲义或打开 Notebook 可以从 <https://huggingface.co/learn/llm-course/en/chapter1/1> 直接开始。课程免费开源，源码在 <https://github.com/huggingface/course>，社区提供简体中文等译本。部分章节同时给 PyTorch 和 TensorFlow 版本。复跑旧 Notebook 时先固定依赖，减少库更新带来的差异。
 
-要在 Colab 执行代码，先登录 Google。参加[第 1 章考试](https://huggingface.co/learn/llm-course/en/chapter1/11)与[第 11 章考试](https://huggingface.co/learn/llm-course/en/chapter11/7)均需登录 Hugging Face 账号。用同一个免费账号也可把模型、数据集或演示推到 Hub。2026-12-21 核对时，目录部分测验虽带认证标记，主页说明官方证书仍在筹备中。
+要在 Colab 执行代码，先登录 Google。参加[第 1 章考试](https://huggingface.co/learn/llm-course/en/chapter1/11)与[第 11 章考试](https://huggingface.co/learn/llm-course/en/chapter11/7)均需登录 Hugging Face 账号。用同一个免费账号也可把模型、数据集或演示推到 Hub。2026-12-21 核对时，主页说明目前没有官方证书，认证项目仍在筹备中；目录中部分测验虽带认证标记。
 
 ### 课程内容
 

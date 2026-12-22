@@ -1702,7 +1702,7 @@ test('generative models and LLM rewrites keep original titles, complete metadata
       }
 
       const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
-      assert.equal(metadata.title, seo.title, `${label}: page title`)
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
       assert.equal(metadata.description, seo.description, `${label}: page description`)
       assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
       assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
