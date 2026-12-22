@@ -14,7 +14,7 @@
 | `computer-networks/topdown_ustc` | 重写 | 重写 | 对齐郑烇、杨坚中科大课程：第 7 版（2016）、B 站 69 讲 2020 年秋季录制、课件压缩包与 2020/2025 课件说明、评论区仅答原理问题；明确无官方作业，给出自拟练习；更新同路径指南 |
 | `parallel-distributed-systems/CS149` | 重写 | 重写 | 对齐最新公开 Fall 2025 页面：Kayvon Fatahalian 与 Kunle Olukotun、五次编程作业（myth/ISPC、任务图、CUDA T4、Trainium2、H100 队列）、CS111 建议先修、56/12/4/12/16 评分、八天迟交规则与硬件权限；保留 Fall 2021、CMU 15-418 Spring 2018 归档与录像；修正旧“同一授课人”表述；更新同路径指南 |
 | `parallel-distributed-systems/MIT6.824` | 重写 | 重写 | 对齐 Spring 2026 6.5840：22 讲、5 个 Go Lab 及分阶段截止日期、`6.5840-golabs-2026`、40/20/20/15/5 评分、72 小时迟交限制与口头检查、无教材以论文为主；区分 2021 归档 Lab 结构；保留中文视频翻译、@PKUFlyingPig 与 @OneSizeFitsQuorum 署名；更新同路径指南 |
-| `database-systems/15445` | 重写 | 重写 | 对齐 Spring 2026（直连超时，按 2026-12-01 Wayback 快照与 BusTub 仓库核对）：Andy Pavlo 与 Jignesh Patel、六次作业、P0 count-min sketch 至 P4 乐观 MVCC、15/45/20/20 评分与迟交政策、Fall 2025 YouTube 替代观看；保留历史项目变化、社区资源、论文笔记与 15-721 链接；更新同路径指南 |
+| `database-systems/15445` | 重写 | 重写 | 对齐 Fall 2026（2026-12-22 核对官方 syllabus、FAQ、schedule、assignments 与 Project 0–4 页面）：P0 C++ Primer 至 P4 乐观 MVCC、作业 15%、Project 40%（提交 30%、两次 DRC 10%）、期中 20%、期末 25%；区分校内 P0 截止日期与校外学习者的本地验收及截止后 Gradescope 评分；保留历史项目变化、社区资源、论文笔记与 15-721 链接；更新同路径指南 |
 | `database-systems/15799` | 重写 | 重写 | 对齐轮换专题：Spring 2025 Query Optimization（2 个项目与期末笔试）、Spring 2022 Self-Driving DBMS（PostgreSQL Auto Tuner、NoisePage Pilot、Group Project）、Fall 2013 Big Data 研讨；三个归档主页顺序与 `sameAs` 保持不变 |
 | `database-systems/CS122` | 重写 | 重写 | 对齐 Winter 2018-2019 归档：7 个 Assignment + 2 个 TPC-H Challenge、NanoDB、Java 11/Maven 3.6.0/TestNG/IDEA/Python、GitLab 群组与 `nanodb-base`；保留原 `### Assignment 1/2/3` 锚点；记录设计文档与耗时报告要求 |
 | `database-systems/CS186` | 重写 | 重写 | 对齐 Fall 2026：Alvin Cheung、CS61A/B 强制与 CS61C 预期、P0–P6 与截止日期、5/40/55 评分、10080 分钟顺延、代码问答上限、公开只读 `fa26-rookiedb` 与 Classroom 50 私有仓库；更新同路径指南 |
@@ -24,7 +24,7 @@
 
 ## 逐页来源、版本、核对日与受限入口
 
-除特别注明外，核对日期均为 2026-12-21。每页在元数据后以完整首段作为摘要（≤150 字符，无省略号），在 `### Overview`/`### 概述` 记录来源、版本、核对日与访问限制，并含 8 周计划（每周主题、练习、可检查产出）与项目/自拟练习步骤、检查与易错点。
+除特别注明外，核对日期均为 2026-12-21。15-445 双语页与指南于 2026-12-22 按 Fall 2026 官方资料复核。每页在元数据后以完整首段作为摘要（≤150 字符，无省略号），在 `### Overview`/`### 概述` 记录来源、版本、核对日与访问限制，并含 8 周计划（每周主题、练习、可检查产出）与项目/自拟练习步骤、检查与易错点。
 
 | 路径 | 一手来源与核对版本 | 受限入口 / 环境 | 改写或保留理由 |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@
 | `computer-networks/topdown_ustc` | `staff.ustc.edu.cn/~qzheng/teaching.html`、B 站 API/页面 `BV1JV411t7ow`、`cn.zip` 链接（均 200） | 公开网页、B 站视频与课件压缩包；视频简介中的夸克网盘为第三方可能需要账号；无官方作业/答案，评论区仅一般原理问题 | 旧文以宣传口吻描述“神书”“火的课”且未给录制年份与版本；改为客观说明 1996 年起课程、2020 年秋季录制 69 讲、2021-01-07 发布、第 7 版 2016 与无官方作业；给出自拟抓包/路由/拥塞控制练习 |
 | `parallel-distributed-systems/CS149` | `gfxcourses.stanford.edu/cs149/fall25` 与 `courseinfo`、`fall21`；`github.com/stanford-cs149/{asst1,asst2,asst3,asst4-trainium2,asst5-kernels}` README；CMU 15-418 Spring 2018 首页与 schedule（Wayback 2025-11-27 快照） | Ed/Canvas 与正式提交限斯坦福；PA1 用 myth 机器，PA2 AWS c7g.4xlarge，PA3 AWS T4 GPU，PA4 AWS Trainium2 `Trn2.3xlarge`，PA5 H100 队列需 SUNet 注册与 `popcorn-cli` | 旧文称 15-418 与 CS149 同一教师、作业含 OpenMP/Spark；实际最新公开页为 Fall 2025，五个作业为 myth 剖析、任务图、CUDA 圆形渲染、Trainium2 融合卷积、H100 内核，OpenMP/Big Graph 属 Fall 2021 归档；CMU 15-418 Spring 2018 为 Bryant/Kesden，含公开录像；据此重写并标注硬件限制 |
 | `parallel-distributed-systems/MIT6.824` | `pdos.csail.mit.edu/6.824/{,general,schedule,labs/lab-mr,labs/lab-kvsrv1,labs/lab-raft1,labs/lab-kvraft1,labs/lab-shard1}.html`（均 200） | Gradescope 提交、Piazza、口头检查、考试与答疑限 MIT/选课学生；课程公开站点、论文、往年试题与 2021 等归档公开；Go 1.x、`go test -v -race`；评分运行不带 `-race` | 旧文项目名笼统且无 2026 分阶段截止/评分/72 小时规则/检查机制；按 Spring 2026 6.5840 重写并区分 2021 归档与 OneSizeFitsQuorum 笔记；保留中文翻译与两项社区署名 |
-| `database-systems/15445` | `15445.courses.cs.cmu.edu` 直连 2026-12-21 超时；Spring 2026 首页/FAQ/syllabus/assignments/schedule/project0..4 按 Wayback 2026-12-01 至 2026-12-06 快照；`github.com/cmu-db/bustub` README 与 `CMakeLists.txt`（200） | 校内 Gradescope 提交、Piazza 与 Spring 2026 录像限 CMU，项目截止后向非 CMU 学习者开放 Gradescope 自动评分，非 CMU 可看 Fall 2025 YouTube；P0 必须满分且无迟交，四个自然日项目延期，作业不接受迟交；禁止公开解答 | 旧文项目仍以 Spring 2023 为主且历史段冗长；Spring 2026 为 P0 count-min sketch（非 COW Trie）、P1 ARC+磁盘调度器+缓冲池、P2 B+ 树、P3 查询执行、P4 乐观 MVCC，另列六次作业与最新评分/迟到政策；保留历史项目变化、Discord/xzhseh/ysj1173886760/论文笔记与 15-721 |
+| `database-systems/15445` | 官方 [Fall 2026 syllabus](https://15445.courses.cs.cmu.edu/fall2026/syllabus.html)、[FAQ](https://15445.courses.cs.cmu.edu/fall2026/faq.html)、[schedule](https://15445.courses.cs.cmu.edu/fall2026/schedule.html)、[assignments](https://15445.courses.cs.cmu.edu/fall2026/assignments.html)、Project 0–4 页面，以及 [`cmu-db/bustub`](https://github.com/cmu-db/bustub) README 与 `CMakeLists.txt`；2026-12-22 核对 | 校内提交、Piazza 与 Fall 2026 录像限 CMU；FAQ 说明各项目截止后向非 CMU 学习者开放 Gradescope；P0 的 2026-09-06 满分期限只属于当期校内选课要求，现已过去；自学者用 Debug 构建及 `build/` 下 `make check-tests` 验收，再使用已开放的 Gradescope；课程禁止公开项目解答 | Fall 2026 的 P0 是 C++ Primer，随后 P1 ARC/磁盘调度器/缓冲池、P2 B+ 树、P3 查询执行、P4 乐观 MVCC；评分为作业 15%、Project 40%（项目提交 30%、两次 DRC 10%）、期中 20%、期末 25%；不再以 Spring 2026 的 P0、截止政策或评分代表当前版本，旧项目变化仍按历史记录保留 |
 | `database-systems/15799` | `15799.courses.cs.cmu.edu` 直连超时；Spring 2025 首页/schedule/syllabus/project1/project2（Wayback 2026-07-18 等）、Spring 2022 首页/syllabus/projects/project1/project2（Wayback 2026-12-10 等）、Fall 2013 首页（Wayback 2025-12-07） | Piazza、Student Center、课程平台与选课资源受限；公开归档页面与 Spring 2025 YouTube 播放列表；各组项目在 NoisePage/PostgreSQL 与 Calcite 等本地环境实现 | 旧文称 Spring 2022 为“2 Projects + 1 Group Project”，实际为 3 个项目（P1 个人 20%、P2 三人组 25%、P3 15%）；补充 Spring 2025 两项目（个人 20%、三人组 40%）与 15% 期末笔试、评分/展示节点，以及 Fall 2013 内容；保持三个主页顺序与嵌套结构以免破坏资源角色断言 |
 | `database-systems/CS122` | `courses.cms.caltech.edu/cs122/` 直连超时；主页（Wayback 2026-01-16）、assignments 索引/各 lab 页与 testing/intro/lectures（Wayback 2025-03-20）、`gitlab.caltech.edu/cs122-19wi` 与 `nanodb-base`（200） | GitLab 团队仓库需 Caltech IMSS 账号；`nanodb-base` 与 `cs122-19wi` 公开；旧课程站点与录像通过 Wayback 访问；Java 11、Maven 3.6.0、TestNG、IntelliJ IDEA、Python | 旧文只列前 3 个 Assignment 概要与粗略描述；补齐 A1–A7（存储层、SQL 翻译与连接、统计与代价、连接优化、高级子查询、B+ 树、WAL 恢复）与 TPC-H 两挑战、工具链、设计文档/耗时要求与 2019 归档说明；保留原 `### Assignment 1/2/3` 锚点 |
 | `database-systems/CS186` | `cs186berkeley.net/{,syllabus,projects,projects/0..6}`（均 200）、YouTube 播放列表、B 站 `BV13a411c7Qo` 元数据、GitHub `berkeley-cs186/fa26-rookiedb`（200） | Gradescope、Ed、bCourses、Zoom、Classroom 50 私有仓库限伯克利；公开只读骨架与课程网站/项目页；当前 Fall 2026 录像在 bCourses，公开 YouTube/B 站为往期课程 | 旧文项目顺序模糊且无 Fall 2026 要求；补充 CS61A/B 强制与 CS61C 预期、P0–P6 截止日期、评分构成、10080 分钟顺延、代码问答上限、公开骨架/私有仓库区别与六项目表述；更新指南 |
@@ -43,11 +43,11 @@
 ## 内容与事实核对要点
 
 - **去除亲历口吻、翻译腔与宣传语：** 删除“a giant in the field”“一位拥有自己创业公司的学界业界双巨佬”“神书”“火的课”“个人建议”“我个人是观看的”等表达；全部改为围绕课程、版本、实验、检查点与访问权限的第三人称客观说明。中英文按各自语言组织，不逐句互译，未跨课套用模板。
-- **摘要与元数据：** 22 个首段摘要均 ≤150 字符、完整句并带句末标点，无 `...`/`…`；7 个既有指南（`CS144`、`MIT6.824`、`15445`、`CS186`、`CS149`、`topdown`、`topdown_ustc`）`updatedAt` 统一为 `2026-12-21`，描述 ≤158 字符、完整句，标题与 `related` 保持不变。目录、搜索索引与课程 API 摘要由同一首段生成。
+- **摘要与元数据：** 22 个首段摘要均 ≤150 字符、完整句并带句末标点，无 `...`/`…`；六个既有指南 `updatedAt` 为 `2026-12-21`，15-445 双语指南 `updatedAt` 为 `2026-12-22`，描述 ≤158 字符、完整句，标题与 `related` 保持不变。目录、搜索索引与课程 API 摘要由同一首段生成。
 - **CS168 现有资源断言：** 核对时 `cs168.io` 重定向到 Fall 2026 站点 `fa26.cs168.io`，`su26.cs168.io` 页面顶部明确提示为 past semester；原测试把 `sameAs` 与 FAQ 主页固定在 `su26.cs168.io`，属于已过时的学期断言。已把 `tests/course-facts.test.tsx` 的当前主页断言更新为 `fa26.cs168.io`，并额外验证 `fa26`、`su26`、`sp25` 三个网站资源与 `textbook.cs168.io` 教材资源仍在；FAQ 因新增教材与视频条目的 5 条上限会挤掉第 6 条，因此视频链接只放在 Overview 正文与课程日历说明中，确保 FAQ 仍包含当前主页 URL。属于事实更新，不是放宽或掩盖回退。
-- **版本与学期区分：** CS168 明确 Fall 2026 的 P1 Traceroute、P2 距离向量路由（10 个 Stage、本地测试）与 P3 Transport It Your Way（4 个 Stage、ns-3、Teams 2–3、隐藏负载），并单列 Summer 2026 归档的旧 TCP 子集 P3，避免混用；MIT 6.824 区分 Spring 2026 6.5840 与 2021 归档的四实验结构；15-445 区分 Spring 2026 的 P0 count-min sketch 与 Spring 2023 的 COW Trie 历史；CS149 区分 Fall 2025 五作业与 Fall 2021 四作业、CMU 15-418 Spring 2018 归档。
-- **材料归属与检查点：** CS144 核对 实际的起始分支和 CMake 测试目标，以及 Checkpoint 4 一小时 ping 测量要求；CS168 核对 P1A/1B 通过 Gradescope 评测而 P2 本地单元测试、P3 `make setup`/`make doctor`/`make run SCENARIO=...`；MIT 6.824 核对 `6.5840-golabs-2026`、各 Lab 测试目录与 `go test -v -race`；15-445 核对 BusTub 私有镜像、P0 GTest/format/clang-tidy 命令、Gradescope 协议；CS186 核对 `fa26-rookiedb` 骨架与 Gradescope/Classroom 50；CS122 核对 `mvn test`、TestNG 与 IDEA 断点配置注意；CS346 核对 PF 提供与 RM/IX/SM/QL/EX 结构及 2015 截止日期。
-- **访问限制：** 15445、15799、CS122、CS346 与 CMU 15-418 页面在 2026-12-21 直连超时或返回 404，均以 Internet Archive 快照核对并在正文写明；CS149 的 myth/AWS/H100、CS144 的私有仓库/Gradescope、CS186 的 Classroom 50/bCourses、CS168 的 Ed/Gradescope、MIT 6.824 的 Gradescope/Piazza/check-off、15-445 的 Spring 2026 录像、CS122 的团队仓库与 CS346 的 Student Center 等限制逐页写明。
+- **版本与学期区分：** CS168 明确 Fall 2026 的 P1 Traceroute、P2 距离向量路由（10 个 Stage、本地测试）与 P3 Transport It Your Way（4 个 Stage、ns-3、Teams 2–3、隐藏负载），并单列 Summer 2026 归档的旧 TCP 子集 P3，避免混用；MIT 6.824 区分 Spring 2026 6.5840 与 2021 归档的四实验结构；15-445 当前版本为 Fall 2026，P0 是 C++ Primer，评分为 15/40/20/25，Spring 2023 COW Trie 保留为历史项目记录；CS149 区分 Fall 2025 五作业与 Fall 2021 四作业、CMU 15-418 Spring 2018 归档。
+- **材料归属与检查点：** CS144 核对 实际的起始分支和 CMake 测试目标，以及 Checkpoint 4 一小时 ping 测量要求；CS168 核对 P1A/1B 通过 Gradescope 评测而 P2 本地单元测试、P3 `make setup`/`make doctor`/`make run SCENARIO=...`；MIT 6.824 核对 `6.5840-golabs-2026`、各 Lab 测试目录与 `go test -v -race`；15-445 按 Fall 2026 Project 0–4 页面核对自学者可执行的 Debug 构建与公开测试检查，以及截止后 Gradescope 评分入口；CS186 核对 `fa26-rookiedb` 骨架与 Gradescope/Classroom 50；CS122 核对 `mvn test`、TestNG 与 IDEA 断点配置注意；CS346 核对 PF 提供与 RM/IX/SM/QL/EX 结构及 2015 截止日期。
+- **访问限制：** 15445、15799、CS122、CS346 与 CMU 15-418 页面在各自核对日直连超时或返回 404，均以已注明日期的 Internet Archive 快照核对并在正文写明；CS149 的 myth/AWS/H100、CS144 的私有仓库/Gradescope、CS186 的 Classroom 50/bCourses、CS168 的 Ed/Gradescope、MIT 6.824 的 Gradescope/Piazza/check-off、15-445 Fall 2026 录像仅 CMU 可访问且 Gradescope 在校内截止后开放给非 CMU 学习者、CS122 的团队仓库与 CS346 的 Student Center 等限制逐页写明。
 - **H1/锚点/链接/署名：** 22 个文件的全部既有 H1–H3 标题均保留（脚本比对 0 缺失），包括 CS122 的 `### Assignment 1/2/3` 与中文 `### Assignment1/2/3`；原有 URL 全部保留（脚本比对 0 缺失），并补充 CS144 的 `cs144/imp`、CS168 的 `fa26.cs168.io` 与各 Lab 页面、MIT 6.824 各 Lab 页面、15-445 Fall 2025 播放列表与项目页等可核对链接。topdown 指向 CS144 的内链 `./CS144.en.md` / `./CS144.md` 保留并由测试验证渲染路径；CS168/CS122/CS346 的 @PKUFlyingPig、MIT 6.824 的 @OneSizeFitsQuorum 与中文视频翻译、15-445 的 @xzhseh/@ysj1173886760/Discord、CS144 的 @xzhseh/Nick McKeown/蒋炎岩等署名全部保留。
 - **第一人称与引流扫描：** 对 22 个 Markdown 源文件、摘要、SEO 描述、目录条目与搜索索引扫描英文 `I/me/my/mine/we/us/our` 完整词、中文 `我/咱/笔者/本人/亲测`、`I took the version`、`微信号`、`加微信`、`WeChat ID`、`公众号`、`liangtangjhz` 等；本卡输出零命中（CS346 原文中的 `file I/O` 已改写为 `file input/output`/`文件输入/输出` 以避免把标准缩写算作人工例外）。公开正文未出现微信或引流。构建后的中文页仍出现 R 卡的共享注入，英文页与中文页的公共 UI/FAQ 仍出现 F 卡文案及代码参数 `ping -i`、Next.js RSC 负载 `I[` 等渲染/脚本误报，均为其他共享来源或非可见正文，见下节与验证记录。
 
@@ -232,6 +232,17 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（443/443）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。
 - 本地生产预览复核整卡 22 个双语课程页、6 个分类页、2 个课程 API、22 个搜索结果、两版 MIT 自学指南和 94 条正文段落断言。课程页元数据、语言互链、JSON-LD 与八周计划通过检查，`/api/docs` 返回 404。28 个课程和分类页在 375px 下无文档级横向溢出。
 - 独立运行 `npm run data:generate` 与构建内重新生成的三个派生文件字节一致。296 条课程版本记录仅更新 Top-Down 双语正文的哈希和提交时间。148 条搜索索引和目录路由无差异。整卡基线仍为 `f1f8cb2`，完整复审范围仍为 28 个文件。
+
+## 第九轮评审返工
+
+2026-12-22 核对。PR #15 在本地分支已包含 `92c542a`、`e1af279` 和 `988425c`，本轮仍只处理 CMU 15-445 的 Fall 2026 课程事实、指南、自学回归和派生修订元数据。
+
+| 修正及提交 | 官方依据及链路 | 回归与验证 |
+| --- | --- | --- |
+| CMU 15-445 双语正文、指南与 SEO 断言 · `e1af279` | 依据 Fall 2026 官方 [syllabus](https://15445.courses.cs.cmu.edu/fall2026/syllabus.html)、[FAQ](https://15445.courses.cs.cmu.edu/fall2026/faq.html)、[schedule](https://15445.courses.cs.cmu.edu/fall2026/schedule.html)、[assignments](https://15445.courses.cs.cmu.edu/fall2026/assignments.html) 与 Project 0–4 页面，于 2026-12-22 核对。正文和指南把 `2026-09-06` 限定为 Fall 2026 在校选课学生的历史 Project 0 截止日期，改用本地 Debug 构建、`build/` 下 `make check-tests` 和校内截止后开放的 Gradescope 作为自学者第一周与 Project 0 验收。 | 修前对应断言失败，修后双语正文、指南和 `tests/seo.test.ts` 通过；`npm run test:seo` 448/448。 |
+| 15-445 修订元数据 · `988425c` | 在正文提交后运行 `npm run data:generate`，由生成器从 Git 历史写入中英文 15-445 的 `lastModified`。未手填时间，`course-revisions.json` 仅更新这两条为 `2026-12-22T12:00:50.000Z`。 | 生成结果仅包含这两条 15-445 差异，搜索索引与目录路由保持不变。 |
+
+本轮没有修改页面模板、解析器或其他课程。重新走完了正文 → `loadCourse` → Markdown 渲染 → SEO 回归和指南输出链路，确认校内历史规则、自学本地验收与校外官方评分入口分别落在正确的消费位置。
 
 ## 回滚
 
