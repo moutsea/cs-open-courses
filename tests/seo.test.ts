@@ -350,10 +350,10 @@ test('every curated guide and related course resolves in both languages', async 
   }
 })
 
-test('Chinese guide titles carry CS61B and CS61A self-study wording while CS61C and English titles stay unchanged', async () => {
+test('Chinese guide titles carry CS61B and CS61A self-study wording while CS61C stays unchanged', async () => {
   const expected = [
     ['data-structures-algorithms/CS61B', 'CS61B 中文版自学指南（数据结构与 Java 项目）', 'CS61B: Java, Data Structures & Self-Study Guide'],
-    ['programming-introduction/python/CS61A', 'CS61A 中文自学指南（Python、递归与程序抽象）', 'CS61A: Python, Scheme & Programming Abstractions'],
+    ['programming-introduction/python/CS61A', 'CS61A 中文自学指南（Python、递归与程序抽象）', 'CS61A: Python, Recursion & Program Abstractions'],
     ['computer-architecture/CS61C', 'CS61C 计算机组成中文资料：先修、难度与教材', 'CS61C Study Guide: Prerequisites, Projects & Textbook']
   ] as const
   for (const [path, zhTitle, enTitle] of expected) {
@@ -363,7 +363,152 @@ test('Chinese guide titles carry CS61B and CS61A self-study wording while CS61C 
     assert.equal(getCourseSeo(en.course, 'en', en.facts).title, enTitle, path)
   }
   assert.match(courseGuides['data-structures-algorithms/CS61B'].zh!.title, /CS61B 中文版/)
-  assert.match(courseGuides['programming-introduction/python/CS61A'].zh!.title, /CS61A 中文自学指南/)
+  assert.equal(courseGuides['programming-introduction/python/CS61A'].zh!.title, 'CS61A 中文自学指南（Python、递归与程序抽象）')
+})
+
+test('programming-introduction rewrites keep complete metadata, weekly plans and official project boundaries', async () => {
+  const paths = [
+    'programming-introduction/DeCal',
+    'programming-introduction/MIT-Missing-Semester',
+    'programming-introduction/c/CS50',
+    'programming-introduction/c/Duke-Coursera-Intro-C',
+    'programming-introduction/cpp/AUT1400',
+    'programming-introduction/cpp/CS106B_CS106X',
+    'programming-introduction/cpp/CS106L',
+    'programming-introduction/functional/CS3110',
+    'programming-introduction/functional/Haskell-MOOC',
+    'programming-introduction/java/COS126',
+    'programming-introduction/java/MIT 6.092',
+    'programming-introduction/python/CS50P',
+    'programming-introduction/python/CS61A',
+    'programming-introduction/python/MIT6.100L',
+    'programming-introduction/rust/CS110L',
+    'programming-introduction/rust/cs220',
+    'programming-introduction/rust/cs431'
+  ] as const
+  const expectedTokens: Record<string, string[]> = {
+    'programming-introduction/DeCal': ['Nix', 'Kubernetes', 'systemd'],
+    'programming-introduction/MIT-Missing-Semester': ['Agentic Coding', '2026'],
+    'programming-introduction/c/CS50': ['Fiftyville', 'Finance', '2027-06-30'],
+    'programming-introduction/c/Duke-Coursera-Intro-C': ['Valgrind', 'Coursera'],
+    'programming-introduction/cpp/AUT1400': ['AP1400-2-HW7', 'GoogleTest'],
+    'programming-introduction/cpp/CS106B_CS106X': ['Huffman', '2026', '2019'],
+    'programming-introduction/cpp/CS106L': ['Ispell', 'Becoming a Librarian', 'SFML 3'],
+    'programming-introduction/functional/CS3110': ['QCheck', 'textbook-solutions'],
+    'programming-introduction/functional/Haskell-MOOC': ['QuickCheck', 'Stack'],
+    'programming-introduction/java/COS126': ['Percolation', 'N-Body'],
+    'programming-introduction/java/MIT 6.092': ['GravityCalculator', 'Magic squares'],
+    'programming-introduction/python/CS50P': ['project.py', 'test_project.py', '2027-06-30'],
+    'programming-introduction/python/CS61A': ['Gleam', 'Animator', 'Hog'],
+    'programming-introduction/python/MIT6.100L': ['Python', 'Big O'],
+    'programming-introduction/rust/CS110L': ['DEET', 'Balancebeam'],
+    'programming-introduction/rust/cs220': ['pest', 'assignment'],
+    'programming-introduction/rust/cs431': ['hazard_pointer', 'boc']
+  }
+  const oldSelfNarration = /I took|I recommend|I still remember|I benefited|accidentally discovered|I've been writing|I found|I suggest|my Python|my introductory|我推荐|我当时|我建议|无意中|我发现|我感觉|我觉得|我的|笔者|本人|亲测|微信号|加微信|公众号|liangtangjhz/i
+  const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/
+  const zhFirstPerson = /我|咱|笔者|本人|亲测/
+  const searchIndex = await buildSearchIndex()
+  for (const locale of ['en', 'zh'] as const) {
+    for (const path of paths) {
+      const { course, facts, faq } = await loadCourse(locale, path)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${locale}/${path} title`)
+      assert.ok([...seo.description].length <= 158, `${locale}/${path} description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${locale}/${path} incomplete description`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${locale}/${path} truncated description`)
+      assert.doesNotMatch(seo.description, locale === 'zh' ? zhFirstPerson : firstPerson, `${locale}/${path} first person in description`)
+      assert.doesNotMatch(seo.description, oldSelfNarration, `${locale}/${path} old self-narration in description`)
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${locale}/${path} schema name`)
+      assert.equal(schema.description, seo.description, `${locale}/${path} schema description`)
+      assert.equal(faqSchema(faq, locale).mainEntity.length, faq.length, `${locale}/${path} FAQ schema`)
+      assert.ok(faq.length > 0, `${locale}/${path} FAQ`)
+      if (path === 'programming-introduction/cpp/AUT1400') {
+        assert.ok(facts.resources.some(resource => resource.kind === 'assignment' && resource.url), `${locale}/${path} assignment source`)
+      } else {
+        assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${locale}/${path} website`)
+      }
+      const content = course.content
+      assert.doesNotMatch(content, oldSelfNarration, `${locale}/${path} old self-narration in body`)
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周：/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      assert.ok(weeks.length >= 7, `${locale}/${path} weekly plan count`)
+      for (const marker of locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']) {
+        assert.equal(content.split(marker).length - 1, weeks.length, `${locale}/${path} ${marker}`)
+      }
+      assert.ok(content.includes('2026-12-21'), `${locale}/${path} check date`)
+      for (const token of expectedTokens[path]) assert.ok(content.includes(token), `${locale}/${path} missing ${token}`)
+      const entry = searchIndex.find(item => item.path === path)
+      assert.ok(entry, `${locale}/${path} generated search entry`)
+      const summary = locale === 'zh' ? entry.summary : entry.summaryEn
+      assert.ok(summary, `${locale}/${path} generated summary`)
+      assert.doesNotMatch(summary!, /\.\.\.|…/, `${locale}/${path} generated summary truncated`)
+      assert.doesNotMatch(summary!, locale === 'zh' ? zhFirstPerson : firstPerson, `${locale}/${path} generated summary first person`)
+      assert.doesNotMatch(summary!, oldSelfNarration, `${locale}/${path} generated summary old wording`)
+      assert.equal(summary, locale === 'zh' ? course.summary : course.summaryEn, `${locale}/${path} generated summary parity`)
+      if (path === 'programming-introduction/python/CS61A') {
+        assert.match(content, /Gleam/, `${locale}/${path} current language`)
+        assert.match(content, /Animator/, `${locale}/${path} current final project`)
+        assert.ok(content.includes('[CS61B](../../data-structures-algorithms/CS61B.md)'), `${locale}/${path} CS61B link`)
+        assert.doesNotMatch(content, /interpret an interpreter|实现一个 Scheme 的解释器|Scheme in Python/i, `${locale}/${path} outdated Scheme project`)
+      }
+    }
+  }
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`COS126 ${locale} renders the Booksite Percolation API`, async () => {
+    const coursePath = 'programming-introduction/java/COS126'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    assert.equal(contentLocale, locale)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    for (const method of ['open', 'isOpen', 'isFull', 'percolates']) {
+      assert.ok(html.includes(`<code>${method}</code>`), `Missing Booksite method ${method}`)
+    }
+    assert.ok(!html.includes('numberOfOpenSites'), 'Booksite does not expose numberOfOpenSites')
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`COS126 ${locale} renders public downloads and enrollment boundaries`, async () => {
+    const coursePath = 'programming-introduction/java/COS126'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    assert.equal(contentLocale, locale)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const overview = html.match(/<p>(?:Access checked|2026-12-21 核对访问条件)[^<]*(?:<a [^>]+>[^<]+<\/a>[^<]*)*<\/p>/)?.[0] ?? ''
+    const access = html.match(/<h2[^>]*>(?:Access|开放情况)<\/h2>\s*(<p>[^\n]+<\/p>)/)?.[1] ?? ''
+    for (const [section, paragraph] of [['overview', overview], ['access', access]]) {
+      assert.match(paragraph, locale === 'zh' ? /作业包、试卷和答案可公开下载/ : /assignment packages, exams, and solutions are publicly downloadable/, section)
+      assert.match(paragraph, locale === 'zh' ? /提交作业与查看成绩需要选课身份/ : /submission and grade access require enrollment/, section)
+      assert.match(paragraph, locale === 'zh' ? /两门 Coursera 课程均不发放证书/ : /Neither Coursera course offers a certificate/, section)
+      assert.match(paragraph, locale === 'zh' ? /CUbits 是另一条证书途径/ : /CUbits is a separate certificate option/, section)
+    }
+  })
+
+  test(`CS106B ${locale} renders the individual NameHash assignment and its deliverables`, async () => {
+    const coursePath = 'programming-introduction/cpp/CS106B_CS106X'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    assert.equal(contentLocale, locale)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.match(/<h3[^>]*>Assignment 0[\s\S]+?(?=<h3)/)?.[0] ?? ''
+    assert.match(assignment, locale === 'zh' ? /独立[\s\S]+?<code>NameHash\.pro<\/code>/ : /individually[\s\S]+?<code>NameHash\.pro<\/code>/)
+    assert.match(assignment, locale === 'zh' ? /第 4、5 步[^<]*数字/ : /name hash from step 4[^<]*number[^<]*step 5/)
+    assert.match(assignment, locale === 'zh' ? /选课者[^<]*表单[^<]*第 3–5 步/ : /Enrolled students[^<]*form[^<]*steps 3–5/)
+    assert.doesNotMatch(assignment, /blank project|空白工程/)
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]+?(?=<h3)/)?.[0] ?? ''
+    assert.match(week, locale === 'zh' ? /可检查产出：<\/strong>[^<]*第 4、5 步[^<]*数字/ : /Checkable output:<\/strong>[^<]*numbers[^<]*steps 4 and 5/)
+    assert.match(html, locale === 'zh' ? /允许结对的作业/ : /assignments that allow partners/)
+  })
+}
+
+test('CS50x Chinese PS7 renders WHERE row filtering before grouping and HAVING group filtering after', async () => {
+  const coursePath = 'programming-introduction/c/CS50'
+  const { content, contentLocale } = await loadCourse('zh', coursePath)
+  assert.equal(contentLocale, 'zh')
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+  const sql = html.match(/<h3[^>]*>Problem Set 7[\s\S]+?(?=<h3)/)?.[0] ?? ''
+  assert.match(sql, /<code>WHERE<\/code> 在 <code>GROUP BY<\/code> 前筛选行，<code>HAVING<\/code> 在分组后筛选组/)
+  assert.doesNotMatch(sql, /先过滤后分组顺序错误/)
 })
 
 test('CS189 Berkeley English metadata improves the target page without changing the Chinese page', async () => {

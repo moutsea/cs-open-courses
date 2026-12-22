@@ -2211,8 +2211,8 @@
     "id": "programming-introduction-DeCal",
     "title": "UCB: Sysadmin DeCal",
     "titleEn": "UCB: Sysadmin DeCal",
-    "description": "# UCB: Sysadmin DeCal ## 课程简介 - 所属大学：UCB - 先修要求：无 - 编程语言：shell - 课程难度：🌟🌟🌟 - 预计学时：20小时 来自 UCB 的一门讲解 Linux 的入门课程，比起定位相同的 MIT 的公开课 Missing Semester，Decal 讲解得更加系统、也更加清晰，这也是我推荐它的主要原因。比起 Missing Semester...",
-    "descriptionEn": "# UCB: Sysadmin DeCal ## Course Introduction - Offered by: UCB - Prerequisites: None - Programming Language: Shell - Difficulty: 🌟🌟🌟 - Class Hour: 20 hours This is an introductory course on Linux f...",
+    "description": "# UCB: Sysadmin DeCal ## 课程简介 - 所属大学：UCB - 先修要求：无（需要对 Linux 系统有兴趣，具备基础计算机背景更易跟上） - 编程语言：Shell - 课程难度：🌟🌟🌟 - 预计学时：20 小时 伯克利 OCF Sysadmin DeCal 是一门 12 周、2 学分的 Linux 系统管理课程，以每周动手实验为核心。 ### 概述 资料核对：20...",
+    "descriptionEn": "# UCB: Sysadmin DeCal ## Course Introduction - Offered by: UCB - Prerequisites: None (interest in Linux systems; some CS background helpful) - Programming Language: Shell - Difficulty: 🌟🌟🌟 - Class H...",
     "university": "UCB",
     "path": "programming-introduction/DeCal",
     "programmingLanguage": "Shell",
@@ -2224,15 +2224,15 @@
     "category": "programming-introduction",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "来自 UCB 的一门讲解 Linux 的入门课程，比起定位相同的 MIT 的公开课 Missing Semester，Decal 讲解得更加系统、也更加清晰，这也是我推荐它的主要原因。比起 Missing Semester 更像是给已经开始编程但没有系统使用过这些工具的学生的查缺补漏，DeCal 更...",
-    "summaryEn": "This is an introductory course on Linux from UCB, which I find more systematic and clearer than MIT's similarly aimed open course, Missing Semester. T..."
+    "summary": "伯克利 OCF Sysadmin DeCal 是一门 12 周、2 学分的 Linux 系统管理课程，以每周动手实验为核心。",
+    "summaryEn": "UC Berkeley's OCF Sysadmin DeCal is a 12-week, 2-unit Linux systems administration course built around weekly hands-on labs."
   },
   {
     "id": "programming-introduction-MIT-Missing-Semester",
     "title": "MIT-Missing-Semester",
     "titleEn": "MIT: The Missing Semester of Your CS Education",
-    "description": "# MIT-Missing-Semester ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：shell - 课程难度：🌟🌟 - 预计学时：10 小时 正如课程名字所言：“计算机教学中消失的一个学期”，这门课将会教会你许多大学的课堂上不会涉及但却对每个 CSer 无比重要的工具或者知识点。例如 Shell 编程、命令行配置、Git、Vim、`tmux`、`ssh` 等等...",
-    "descriptionEn": "# MIT: The Missing Semester of Your CS Education ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Shell - Difficulty: 🌟🌟 - Class Hour: 10 hours Just as the course na...",
+    "description": "# MIT-Missing-Semester ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Shell - 课程难度：🌟🌟 - 预计学时：10 小时 MIT Missing Semester 讲授命令行、编辑器、Git、调试与代码发布等计算机课程常略过的实用工具技能。 ### 概述 资料核对：2026-12-21。当前版本为 2026 年课程，在 MIT 独立活动...",
+    "descriptionEn": "# MIT: The Missing Semester of Your CS Education ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Shell - Difficulty: 🌟🌟 - Class Hour: 10 hours MIT's Missing Semeste...",
     "university": "MIT",
     "path": "programming-introduction/MIT-Missing-Semester",
     "programmingLanguage": "Shell",
@@ -2244,15 +2244,15 @@
     "category": "programming-introduction",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "正如课程名字所言：“计算机教学中消失的一个学期”，这门课将会教会你许多大学的课堂上不会涉及但却对每个 CSer 无比重要的工具或者知识点。例如 Shell 编程、命令行配置、Git、Vim、tmux、ssh 等等。如果你是一个计算机小白，那么我非常建议你学习一下这门课，因为它基本涉及了本书必学工具中...",
-    "summaryEn": "Just as the course name indicated, this course will teach the missing things in the university courses. It will cover shell programming, git, vim edit..."
+    "summary": "MIT Missing Semester 讲授命令行、编辑器、Git、调试与代码发布等计算机课程常略过的实用工具技能。",
+    "summaryEn": "MIT's Missing Semester teaches the command-line, editor, Git, debugging, and shipping skills that computer science classes often leave out."
   },
   {
     "id": "programming-introduction-c-CS50",
     "title": "CS50: This is CS50x",
     "titleEn": "CS50: This is CS50x",
-    "description": "# CS50: This is CS50x ## 课程简介 - 所属大学：Harvard - 先修要求：无 - 编程语言：C, Python, SQL, HTML, CSS, JavaScript - 课程难度：🌟🌟 - 预计学时：20 小时 连续多年被哈佛大学学生评为最受欢迎的公选课程。Malan 教授上课非常有激情，撕黄页讲二分法的场面让人记忆犹新（笑）。但因为它的入门以及全校公选的属性...",
-    "descriptionEn": "# CS50: This is CS50x ## Descriptions - Offered by: Harvard - Prerequisites: None - Programming Languages: C, Python, SQL, HTML, CSS, JavaScript - Difficulty: 🌟🌟 - Class Hour: 20 hours This course ...",
+    "description": "# CS50: This is CS50x ## 课程简介 - 所属大学：Harvard - 先修要求：无 - 编程语言：C, Python, SQL, HTML, CSS, JavaScript - 课程难度：🌟🌟 - 预计学时：20 小时 哈佛 CS50x 是一门 11 周的计算机科学导论课，从 Scratch 与 C 出发，经 Python、SQL 和 Web 开发走到最终项目。 #...",
+    "descriptionEn": "# CS50: This is CS50x ## Descriptions - Offered by: Harvard - Prerequisites: None - Programming Languages: C, Python, SQL, HTML, CSS, JavaScript - Difficulty: 🌟🌟 - Class Hour: 20 hours Harvard CS50...",
     "university": "Harvard",
     "path": "programming-introduction/c/CS50",
     "programmingLanguage": "C, Python, SQL, HTML, CSS, JavaScript",
@@ -2265,15 +2265,15 @@
     "subcategory": "c",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "连续多年被哈佛大学学生评为最受欢迎的公选课程。Malan 教授上课非常有激情，撕黄页讲二分法的场面让人记忆犹新（笑）。但因为它的入门以及全校公选的属性，课程内容难度比较温和，但是课程作业质量非常高而且全部免费开源，非常适合小白入门，或者大佬休闲。",
-    "summaryEn": "This course has been voted the most popular public course by Harvard students for many years. Professor Malan is very passionate in class. I still rem..."
+    "summary": "哈佛 CS50x 是一门 11 周的计算机科学导论课，从 Scratch 与 C 出发，经 Python、SQL 和 Web 开发走到最终项目。",
+    "summaryEn": "Harvard CS50x is an eleven-week introduction to computer science that moves from Scratch and C to Python, SQL, web development, and a final project."
   },
   {
     "id": "programming-introduction-c-Duke-Coursera-Intro-C",
     "title": "Introductory C Programming Specialization",
     "titleEn": "Introductory C Programming Specialization",
-    "description": "# Introductory C Programming Specialization ## 课程简介 - 所属大学：Duke - 先修要求：无 - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 非常好的课程，自我感觉收益非常大： - 侧重基础和基本概念：如 frame、stack memory、heap memory 等讲得很透。 - 针对C最难掌握的指针，有好的练习...",
-    "descriptionEn": "# Introductory C Programming Specialization ## Descriptions - Offered by: Duke - Prerequisites: None - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 110 hours This is an excellent cours...",
+    "description": "# Introductory C Programming Specialization ## 课程简介 - 所属大学：Duke - 先修要求：无 - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 杜克大学 Introductory C Programming 专项由四门课组成，覆盖 C 基础、编译调试、指针、动态内存与文件读写。 ### 概述 资料核对：2026-12...",
+    "descriptionEn": "# Introductory C Programming Specialization ## Descriptions - Offered by: Duke - Prerequisites: None - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 110 hours Duke's Introductory C Prog...",
     "university": "Duke",
     "path": "programming-introduction/c/Duke-Coursera-Intro-C",
     "programmingLanguage": "C",
@@ -2286,15 +2286,15 @@
     "subcategory": "c",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "非常好的课程，自我感觉收益非常大： 侧重基础和基本概念：如 frame、stack memory、heap memory 等讲得很透。 针对C最难掌握的指针，有好的练习和编程来加深和强化理解。 非常好的 GDB，Valgrind 上手训练，作业也会涉及一些基本的 Git 练习。 老师建议作业用 Em...",
-    "summaryEn": "This is an excellent course which I benefited a lot from. The course teaches fundamental concepts such as frame, stack memory, heap memory, etc. There..."
+    "summary": "杜克大学 Introductory C Programming 专项由四门课组成，覆盖 C 基础、编译调试、指针、动态内存与文件读写。",
+    "summaryEn": "Duke's Introductory C Programming Specialization is a four-course sequence on C fundamentals, compilation, debugging, pointers, memory, and files."
   },
   {
     "id": "programming-introduction-cpp-AUT1400",
     "title": "Amirkabir University of Technology 1400-2: Advanced Programming Course",
     "titleEn": "Amirkabir University of Technology 1400-2: Advanced Programming Course",
-    "description": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## 课程简介 - 所属大学：Amirkabir University of Technology - 先修要求：无 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：50 小时 无意中发现的一个 C++ 课程。课程的 homework...",
-    "descriptionEn": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## Course Introduction - Offered by: Amirkabir University of Technology - Prerequisites: None - Programming Language: C++ - C...",
+    "description": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## 课程简介 - 所属大学：Amirkabir University of Technology - 先修要求：未注明（作业默认具备 C++ 基础） - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：50 小时 阿米尔卡比尔理工大学的...",
+    "descriptionEn": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## Course Introduction - Offered by: Amirkabir University of Technology - Prerequisites: None stated (assignments assume C++ ...",
     "university": "Amirkabir University of Technology",
     "path": "programming-introduction/cpp/AUT1400",
     "programmingLanguage": "C++",
@@ -2307,15 +2307,15 @@
     "subcategory": "cpp",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "无意中发现的一个 C++ 课程。课程的 homework 质量很高，每个 homework 相互独立结构简单，且有完善的单元测试，非常适合用来学习 C++ 的编程。本课程共 7 个 homework，如下所示： 实现一个 Matrix 类以及相关函数。 实现一个模拟加密货币客户端/服务端执行过程的程...",
-    "summaryEn": "This is an accidentally discovered C++ course. The quality of the homework assignments is outstanding, with each being independently structured and si..."
+    "summary": "阿米尔卡比尔理工大学的 AP1400-2 课程公开了 6 个 C++ 作业和 1 个 Python 3 作业。C++ 作业配套 CMake、GoogleTest 与 Docker。",
+    "summaryEn": "Amirkabir University's AP1400-2 publishes six C++ assignments and one Python 3 assignment. The C++ work uses CMake, GoogleTest, and Docker."
   },
   {
     "id": "programming-introduction-cpp-CS106B_CS106X",
     "title": "Stanford CS106B/X: Programming Abstractions in C++",
     "titleEn": "Stanford CS106B/X: Programming Abstractions in C++",
-    "description": "# Stanford CS106B/X: Programming Abstractions in C++ ## 课程简介 - 所属大学：Stanford - 先修要求：计算机基础 (CS50/CS106A/CS61A or equivalent) - 编程语言：C++ - 课程难度：🌟🌟 - 预计学时：50-70 小时 Stanford 的进阶编程课，CS106X 在难度和深度上会比 CS1...",
-    "descriptionEn": "# Stanford CS106B/X: Programming Abstractions in C++ ## Descriptions - Offered by: Stanford - Prerequisites: CS50/CS106A/CS61A or equivalent - Programming Languages: C++ - Difficulty: 🌟🌟 - Class Hou...",
+    "description": "# Stanford CS106B/X: Programming Abstractions in C++ ## 课程简介 - 所属大学：Stanford - 先修要求：计算机基础（CS106A 或同等编程基础；CS50、CS61A 可作替代） - 编程语言：C++ - 课程难度：🌟🌟 - 预计学时：50-70 小时 斯坦福 CS106B/X 以 C++ 编程作业为主线，讲授递归、数据抽象、指...",
+    "descriptionEn": "# Stanford CS106B/X: Programming Abstractions in C++ ## Descriptions - Offered by: Stanford - Prerequisites: CS106A or equivalent programming experience (CS50/CS61A acceptable) - Programming Languag...",
     "university": "Stanford",
     "path": "programming-introduction/cpp/CS106B_CS106X",
     "programmingLanguage": "C++",
@@ -2328,15 +2328,15 @@
     "subcategory": "cpp",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford 的进阶编程课，CS106X 在难度和深度上会比 CS106B 有所提高，但主体内容类似。主要通过 C++ 语言让学生在实际的编程作业里培养通过编程抽象解决实际问题的能力，同时也会涉及一些简单的数据结构和算法的知识，但总体来说没有一门专门的数据结构课那么系统。 课程内容包括很多基础但...",
-    "summaryEn": "CS106B/X are advanced programming courses at Stanford. CS106X is more difficult and in-depth than CS106B, but the main content is similar. Based on pr..."
+    "summary": "斯坦福 CS106B/X 以 C++ 编程作业为主线，讲授递归、数据抽象、指针、链表结构、树、哈希与算法分析。",
+    "summaryEn": "Stanford CS106B/X teaches C++, recursion, data abstraction, pointers, linked structures, and algorithm analysis through assignment-driven programming."
   },
   {
     "id": "programming-introduction-cpp-CS106L",
     "title": "CS106L: Standard C++ Programming",
     "titleEn": "CS106L: Stanford C++ Programming",
-    "description": "# CS106L: Standard C++ Programming ## 课程简介 - 所属大学：Stanford - 先修要求：最好掌握至少一门编程语言 - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：20 小时 我从大一开始一直都是写的 C++ 代码，直到学完这门课我才意识到，我写的 C++ 代码大概只是 C 语言 + `cin`/`cout` 而已。 这门课会深入到很多标...",
-    "descriptionEn": "# CS106L: Stanford C++ Programming ## Descriptions - Offered by: Stanford - Prerequisites: better if you are already proficient in a programming language - Programming Languages: C++ - Difficulty: 🌟...",
+    "description": "# CS106L: Standard C++ Programming ## 课程简介 - 所属大学：Stanford - 先修要求：CS106B/X 或同等编程基础（函数、类） - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：20 小时 斯坦福 CS106L 是一门 1 学分的现代 C++ 课程，覆盖类型、模板、容器、迭代器、lambda、移动语义与 RAII。 ### 概述 ...",
+    "descriptionEn": "# CS106L: Stanford C++ Programming ## Descriptions - Offered by: Stanford - Prerequisites: CS106B/X or equivalent programming fundamentals (functions, classes) - Programming Languages: C++ - Difficu...",
     "university": "Stanford",
     "path": "programming-introduction/cpp/CS106L",
     "programmingLanguage": "C++",
@@ -2349,15 +2349,15 @@
     "subcategory": "cpp",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "我从大一开始一直都是写的 C++ 代码，直到学完这门课我才意识到，我写的 C++ 代码大概只是 C 语言 + cin/cout 而已。 这门课会深入到很多标准 C++ 的特性和语法，让你编写出高质量的 C++ 代码。例如 auto binding, uniform initialization, l...",
-    "summaryEn": "I've been writing C++ code since freshman year, and it wasn't until I finished this class that I realized the C++ code I was writing was probably just..."
+    "summary": "斯坦福 CS106L 是一门 1 学分的现代 C++ 课程，覆盖类型、模板、容器、迭代器、lambda、移动语义与 RAII。",
+    "summaryEn": "Stanford CS106L is a one-unit modern C++ course covering types, templates, containers, iterators, lambdas, move semantics, and RAII."
   },
   {
     "id": "programming-introduction-functional-CS3110",
     "title": "CS3110：OCaml Programming Correct + Efficient + Beautiful",
     "titleEn": "CS3110：OCaml Programming Correct + Efficient + Beautiful",
-    "description": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## 课程简介 - 所属大学：Cornell - 先修要求：了解一门命令式编程语言，类C语言 - 编程语言：OCaml - 课程难度：🌟🌟🌟 - 预计学时：40 小时 ### 课程评价： modern SICP 如果说编程入门的最好的课程是 SICP。在其之后，就是 CS3...",
-    "descriptionEn": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## Descriptions - Offered by: Cornell University - Prerequisites: basic knowledge about imperative programming，such as C, Python, Java - Pr...",
+    "description": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## 课程简介 - 所属大学：Cornell - 先修要求：具备一门主流命令式语言（如 C、Python、Java）的编程基础，了解基础离散数学更佳 - 编程语言：OCaml - 课程难度：🌟🌟🌟 - 预计学时：40 小时 康奈尔 CS3110 以 OCaml 讲授函数式编程...",
+    "descriptionEn": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## Descriptions - Offered by: Cornell University - Prerequisites: Prior experience in a mainstream imperative language (e.g., C, Python, Ja...",
     "university": "Cornell University",
     "path": "programming-introduction/functional/CS3110",
     "programmingLanguage": "OCaml",
@@ -2370,15 +2370,15 @@
     "subcategory": "functional",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "如果说编程入门的最好的课程是 SICP。在其之后，就是 CS3110。 如果你不知道什么叫函数式编程语言，或者只是听过这个名词，那么这门课程，正如它的名字，会让你体会到什么叫正确，高效和美。 CS3110 不仅局限于函数式编程，更是将理论和实用充分结合。课程内容更进一步，涵盖了 OCaml 语言基础...",
-    "summaryEn": "If the best course for getting started with programming is SICP, then following it is CS3110. If you are unfamiliar with what a functional programming..."
+    "summary": "康奈尔 CS3110 以 OCaml 讲授函数式编程、数据抽象、正确性证明、数据结构与解释器实现。",
+    "summaryEn": "Cornell CS3110 teaches OCaml, functional programming, data abstraction, correctness proofs, data structures, and interpreters."
   },
   {
     "id": "programming-introduction-functional-Haskell-MOOC",
     "title": "Haskell MOOC",
     "titleEn": "Haskell MOOC",
-    "description": "# Haskell MOOC ## 课程简介 - 所属大学：University of Helsinki - 先修要求：无 - 编程语言：Haskell - 课程难度：🌟🌟 - 预计学时：因人而异 函数式编程正在越来越多的融合入现代编程语言。Java 的 Streams，JavaScript 的 Promises，以及在 ECMAScript 草案阶段的 Record & Tuple。在学习...",
-    "descriptionEn": "# Haskell MOOC ## Descriptions - Offered by: University of Helsinki - Prerequisites: None - Programming Languages: Haskell - Difficulty: 🌟🌟 - Class Hour: Varying according to the learner Functional...",
+    "description": "# Haskell MOOC ## 课程简介 - 所属大学：University of Helsinki - 先修要求：无（掌握一门编程语言更易上手；完成练习需要命令行与基础 Git） - 编程语言：Haskell - 课程难度：🌟🌟 - 预计学时：因人而异 赫尔辛基大学的 Haskell MOOC 是一门自定进度的两段式函数式编程与 Haskell 课程，共 16 讲并公开全部练习。 #...",
+    "descriptionEn": "# Haskell MOOC ## Descriptions - Offered by: University of Helsinki - Prerequisites: None (knowing one programming language helps; command line and basic Git are needed for exercises) - Programming ...",
     "university": "University of Helsinki",
     "path": "programming-introduction/functional/Haskell-MOOC",
     "programmingLanguage": "Haskell",
@@ -2391,14 +2391,14 @@
     "subcategory": "functional",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "函数式编程正在越来越多的融合入现代编程语言。Java 的 Streams，JavaScript 的 Promises，以及在 ECMAScript 草案阶段的 Record & Tuple。在学习这些内容时，我总是感觉我在死记它们这些 api 的行为，虽然能够使用它们写出一些程序，但总感觉不到掌握了...",
-    "summaryEn": "Functional programming is increasingly being integrated into modern programming languages. Streams in Java, Promises in JavaScript, and Record & Tuple..."
+    "summary": "赫尔辛基大学的 Haskell MOOC 是一门自定进度的两段式函数式编程与 Haskell 课程，共 16 讲并公开全部练习。",
+    "summaryEn": "Helsinki's Haskell MOOC is a self-paced, two-part course on functional programming and Haskell, with 16 lectures and open exercises."
   },
   {
     "id": "programming-introduction-java-COS126",
     "title": "Princeton COS 126: Computer Science — An Interdisciplinary Approach",
     "titleEn": "Princeton COS 126: Computer Science — An Interdisciplinary Approach",
-    "description": "# Princeton COS 126: Computer Science — An Interdisciplinary Approach ## 课程简介 - 所属大学：Princeton - 先修要求：无需编程基础，高中数学即可 - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：80 小时 COS 126 是普林斯顿大学的计算机科学入门课，强调用编程解决科学、工程和日常问题。课程从...",
+    "description": "# Princeton COS 126: Computer Science — An Interdisciplinary Approach ## 课程简介 - 所属大学：Princeton - 先修要求：无需编程基础，高中数学即可 - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：80 小时 普林斯顿 COS 126 以 Java 与科学、工程和日常应用为线索，介绍计算机科学入门、数...",
     "descriptionEn": "# Princeton COS 126: Computer Science — An Interdisciplinary Approach ## Descriptions - Offered by: Princeton - Prerequisites: No prior programming experience; high-school mathematics is sufficient ...",
     "university": "Princeton",
     "path": "programming-introduction/java/COS126",
@@ -2412,15 +2412,15 @@
     "subcategory": "java",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "COS 126 是普林斯顿大学的计算机科学入门课，强调用编程解决科学、工程和日常问题。课程从 Java 基础开始，逐步覆盖函数与模块、面向对象编程、基础数据结构、算法分析以及计算理论，适合第一次系统学习编程的同学。 课程的优势是配套资源完整：官方 Booksite 提供讲义、代码、练习和编程作业，C...",
-    "summaryEn": "COS 126 is Princeton University's introductory computer science course. It teaches programming as a practical tool for solving problems in science, en..."
+    "summary": "普林斯顿 COS 126 以 Java 与科学、工程和日常应用为线索，介绍计算机科学入门、数据结构与算法分析。",
+    "summaryEn": "Princeton COS 126 introduces computer science through Java and applied problems in science, engineering, and everyday life."
   },
   {
     "id": "programming-introduction-java-MIT 6.092",
     "title": "MIT 6.092: Introduction To Programming In Java",
     "titleEn": "MIT 6.092: Introduction To Programming In Java",
-    "description": "# MIT 6.092: Introduction To Programming In Java ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：少于 15 小时 MIT 的 Java 入门课程，不需要有任何编程基础也可以开始学习。一节课是一小时 Lec （知识点讲解）+一小时 Lab （代码训练），整个课程是七节课。虽说是十...",
-    "descriptionEn": "# MIT 6.092: Introduction To Programming In Java ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Java - Difficulty: 🌟🌟 - Class Hour: less than 15 hours MIT's Java i...",
+    "description": "# MIT 6.092: Introduction To Programming In Java ## 课程简介 - 所属大学：MIT - 先修要求：无硬性要求（具备一定编程经验更易上手） - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：少于 15 小时 MIT 6.092 是 January IAP 的 Java 与软件工程入门课，由 7 讲短课、实验和 7 个小型编程作业组成。...",
+    "descriptionEn": "# MIT 6.092: Introduction To Programming In Java ## Descriptions - Offered by: MIT - Prerequisites: None required; some prior programming experience helpful - Programming Languages: Java - Difficult...",
     "university": "MIT",
     "path": "programming-introduction/java/MIT 6.092",
     "programmingLanguage": "Java",
@@ -2433,14 +2433,14 @@
     "subcategory": "java",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的 Java 入门课程，不需要有任何编程基础也可以开始学习。一节课是一小时 Lec （知识点讲解）+一小时 Lab （代码训练），整个课程是七节课。虽说是十四个小时的课时，真正学起来却很快，一天其实差不多就能结束。感觉是比较适合新手上手的强度。 课程内容包括了： 快速入门 Java 所需的基...",
-    "summaryEn": "MIT's Java introductory course is suitable for beginners with no programming background. Each session consists of one hour of lecture (knowledge expla..."
+    "summary": "MIT 6.092 是 January IAP 的 Java 与软件工程入门课，由 7 讲短课、实验和 7 个小型编程作业组成。",
+    "summaryEn": "MIT 6.092 is a January IAP introduction to Java, pairing seven short lectures and labs with seven small programming assignments."
   },
   {
     "id": "programming-introduction-python-CS50P",
     "title": "CS50P Introduction to Programming with Python",
     "titleEn": "CS50P Introduction to Programming with Python",
-    "description": "# CS50P Introduction to Programming with Python ## 课程简介 - 所属大学：Harvard University - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：30-40 hours CS50的番外篇，依旧由 David J. Malan 授课。在该课程中你将学会 Python 的基础与进阶语法，以及各种 “...",
+    "description": "# CS50P Introduction to Programming with Python ## 课程简介 - 所属大学：Harvard University - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：30-40 小时 哈佛 CS50P 是一门 10 周的 Python 入门课，覆盖函数、控制流、异常、库、测试、文件、正则表达式与面向对象编程。 #...",
     "descriptionEn": "# CS50P Introduction to Programming with Python ## Descriptions - Offered by: Harvard University - Prerequisites: No prerequisites - Programming Languages: Python - Difficulty: 🌟🌟 - Class Hour: 30-4...",
     "university": "Harvard University",
     "path": "programming-introduction/python/CS50P",
@@ -2454,19 +2454,19 @@
     "subcategory": "python",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CS50的番外篇，依旧由 David J. Malan 授课。在该课程中你将学会 Python 的基础与进阶语法，以及各种 “Pythonic” 的编程方法。此外对于 Python 特色的代码库、代码测试以及错误处理，该课程也会较为深入地探究。 该课程无需任何编程基础，且相对平易近人。适合所有想要快...",
-    "summaryEn": "One of the CS50 families, taught by David J. Malan. You'll learn how to program in Python and \"Pythonic\" ways to deal with everything. The course also..."
+    "summary": "哈佛 CS50P 是一门 10 周的 Python 入门课，覆盖函数、控制流、异常、库、测试、文件、正则表达式与面向对象编程。",
+    "summaryEn": "Harvard CS50P is a ten-week Python introduction covering functions, control flow, exceptions, libraries, tests, files, regex, and classes."
   },
   {
     "id": "programming-introduction-python-CS61A",
     "title": "CS61A: Structure and Interpretation of Computer Programs",
     "titleEn": "CS61A: Structure and Interpretation of Computer Programs",
-    "description": "# CS61A: Structure and Interpretation of Computer Programs ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Python, Scheme, SQL - 课程难度：🌟🌟🌟 - 预计学时：50 小时 伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。 CS61 系列是伯克利 CS ...",
-    "descriptionEn": "# CS61A: Structure and Interpretation of Computer Programs ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: Python, Scheme, SQL - Difficulty: 🌟🌟 - Class Hour:...",
+    "description": "# CS61A: Structure and Interpretation of Computer Programs ## 课程简介 - 所属大学：UC Berkeley - 先修要求：Math 1A 可同时修读；无正式编程先修要求 - 编程语言：Python, Gleam, SQL, JavaScript（TypeScript 可选） - 课程难度：🌟🌟🌟 - 预计学时：50 小时 伯克利...",
+    "descriptionEn": "# CS61A: Structure and Interpretation of Computer Programs ## Descriptions - Offered by: UC Berkeley - Prerequisites: Math 1A corequisite (may be taken concurrently); no formal programming prerequis...",
     "university": "UC Berkeley",
     "path": "programming-introduction/python/CS61A",
-    "programmingLanguage": "Python, Scheme, SQL",
-    "difficulty": "Beginner",
+    "programmingLanguage": "Python, Gleam, SQL, JavaScript (TypeScript optional)",
+    "difficulty": "Intermediate",
     "duration": {
       "value": 50,
       "originalText": "50 hours"
@@ -2475,15 +2475,15 @@
     "subcategory": "python",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。 CS61 系列是伯克利 CS 专业的入门课，其中： CS61A: 强调抽象，让学生掌握用程序来解决实际问题，而不关注底层的硬件细节。 CS61B: 注重算法与数据结构以及大规模程序的构建，学生会用 Java 语言结合算法与数据结构...",
-    "summaryEn": "This is the first course in the Berkeley CS61 series, and my introductory course to Python. The CS61 series is composed of introductory courses to the..."
+    "summary": "伯克利 CS61A 以抽象、递归、数据结构、对象、Gleam 解释器与 SQL 为主线，是编程入门系列的核心课程。",
+    "summaryEn": "UC Berkeley CS61A is a first programming course built around abstraction, recursion, data structures, objects, interpreters in Gleam, and SQL."
   },
   {
     "id": "programming-introduction-python-MIT6.100L",
     "title": "MIT6.100L: Introduction to CS and Programming using Python",
     "titleEn": "MIT6.100L: Introduction to CS and Programming using Python",
-    "description": "# MIT6.100L: Introduction to CS and Programming using Python ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：50h+ 这门课程是自2022年 MIT 课程改革以来，电气工程与计算机科学系的[计算机科学与工程](https://www.eecs.mit.edu/a...",
-    "descriptionEn": "# MIT6.100L: Introduction to CS and Programming using Python ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Python - Difficulty: 🌟🌟 - Class Hour: 50 hours+ This co...",
+    "description": "# MIT6.100L: Introduction to CS and Programming using Python ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：50h+ MIT 6.100L 是一门全学期的 Python 计算机科学与编程入门课，以较慢节奏覆盖 6.100A 的内容，面向几乎没有编程经验的学习者。...",
+    "descriptionEn": "# MIT6.100L: Introduction to CS and Programming using Python ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Python - Difficulty: 🌟🌟 - Class Hour: 50 hours+ MIT 6.1...",
     "university": "MIT",
     "path": "programming-introduction/python/MIT6.100L",
     "programmingLanguage": "Python",
@@ -2496,15 +2496,15 @@
     "subcategory": "python",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程是自2022年 MIT 课程改革以来，电气工程与计算机科学系的计算机科学与工程、人工智能与决策和电气工程与计算专业的入门必修编程课(与 6.100A 二选一)。课程涵盖了 6.100A 的全部内容，课程主题包括计算的基本概念、Python 编程语言、简单的算法和数据结构、测试与调试以及算法复...",
-    "summaryEn": "This course, introduced as part of MIT's 2022 curriculum reform, is a required introductory programming course offered by the Department of Electrical..."
+    "summary": "MIT 6.100L 是一门全学期的 Python 计算机科学与编程入门课，以较慢节奏覆盖 6.100A 的内容，面向几乎没有编程经验的学习者。",
+    "summaryEn": "MIT 6.100L is a full-semester Python introduction to computer science that slows the pace of 6.100A for learners with little experience."
   },
   {
     "id": "programming-introduction-rust-CS110L",
     "title": "CS110L: Safety in Systems Programming",
     "titleEn": "CS110L: Safety in Systems Programming",
-    "description": "# CS110L: Safety in Systems Programming ## 课程简介 - 所属大学：Stanford - 先修要求：最好有一定的编程背景并对计算机系统有初步的认识。 - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：30 小时 在这门课中你将会学习 Rust 这门神奇的语言。 如果你学过 C 并接触过一些系统编程的话，应该对 C 的内存泄漏以及指针的危险...",
-    "descriptionEn": "# CS110L: Safety in Systems Programming ## Descriptions - Offered by: Stanford - Prerequisites: basic knowledge about programming and computer system - Programming Languages: Rust - Difficulty: 🌟🌟🌟 ...",
+    "description": "# CS110L: Safety in Systems Programming ## 课程简介 - 所属大学：Stanford - 先修要求：具备编程与计算机系统基础知识（有 CS107/CS110 背景更佳）；不要求 Rust 基础 - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：30 小时 斯坦福 CS110L 用 Rust 讲授内存安全、所有权、错误处理、并发与系统编程，配...",
+    "descriptionEn": "# CS110L: Safety in Systems Programming ## Descriptions - Offered by: Stanford - Prerequisites: Basic programming and computer systems knowledge (CS107/CS110 background helpful); no prior Rust requi...",
     "university": "Stanford",
     "path": "programming-introduction/rust/CS110L",
     "programmingLanguage": "Rust",
@@ -2517,15 +2517,15 @@
     "subcategory": "rust",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "在这门课中你将会学习 Rust 这门神奇的语言。 如果你学过 C 并接触过一些系统编程的话，应该对 C 的内存泄漏以及指针的危险有所耳闻，但 C 的底层特性以及高效仍然让它在系统级编程中无法被例如 Java 等自带垃圾收集机制的高级语言所替代。而 Rust 的目标则是希望在 C 的高效基础上，弥补其...",
-    "summaryEn": "In this course, you will learn a fantastic language, Rust. If you have studied C and have some knowledge of systems programming, you should have heard..."
+    "summary": "斯坦福 CS110L 用 Rust 讲授内存安全、所有权、错误处理、并发与系统编程，配每周练习和两个项目。",
+    "summaryEn": "Stanford CS110L teaches memory safety, ownership, error handling, concurrency, and systems programming in Rust through exercises and two projects."
   },
   {
     "id": "programming-introduction-rust-cs220",
     "title": "CS220: Programming Principles",
     "titleEn": "CS220: Programming Principles",
-    "description": "# CS220: Programming Principles ## 课程简介 - 所属大学：KAIST - 先修要求：其他任何一门编程语言 - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：40 小时 来自 KAIST 的 [Jeehoon Kang](https://cp.kaist.ac.kr/jeehoon.kang) 以及他所领导的 [Concurrency and Pa...",
-    "descriptionEn": "# CS220: Programming Principles ## Descriptions - Offered by: KAIST - Prerequisites: Any programming language - Programming Languages: Rust - Difficulty: 🌟🌟🌟 - Class Hour: 40 hours [Jeehoon Kang](h...",
+    "description": "# CS220: Programming Principles ## 课程简介 - 所属大学：KAIST - 先修要求：建议具备基础编程（CS101）与命题证明（MAS101） - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：40 小时 KAIST CS220 用 Rust 讲授类型、正确性、所有权、函数、迭代器、并发与并行等编程原理。 ### 概述 资料核对：2026-12...",
+    "descriptionEn": "# CS220: Programming Principles ## Descriptions - Offered by: KAIST - Prerequisites: Basic programming (CS101) and propositional proofs (MAS101) recommended - Programming Languages: Rust - Difficult...",
     "university": "KAIST",
     "path": "programming-introduction/rust/cs220",
     "programmingLanguage": "Rust",
@@ -2538,15 +2538,15 @@
     "subcategory": "rust",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "来自 KAIST 的 Jeehoon Kang 以及他所领导的 Concurrency and Parallelism Laboratory 实验室似乎是 Rust 语言的忠实拥趸，csidy 之中的 CS431 和 CS420 都是他们的杰作。自然，他们肯定会开发一款针对 Rust 的入门课程，也...",
-    "summaryEn": "Jeehoon Kang from KAIST and his Concurrency and Parallelism Laboratory appear to be strong advocates of the Rust programming language. Their contribut..."
+    "summary": "KAIST CS220 用 Rust 讲授类型、正确性、所有权、函数、迭代器、并发与并行等编程原理。",
+    "summaryEn": "KAIST CS220 teaches programming principles in Rust across types, correctness, ownership, functions, iterators, concurrency, and parallelism."
   },
   {
     "id": "programming-introduction-rust-cs431",
     "title": "CS431: Concurrent Programming",
     "titleEn": "CS431: Concurrent Programming",
-    "description": "# CS431: Concurrent Programming ## 课程简介 - 所属大学：KAIST - 先修要求：Rust 编程基础与对并发的初步了解 - 编程语言：Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 CS431是一门讨论并发编程的课程，主要使用 Rust 语言。课程内容主要包括理论与实践两个部分。理论部分聚焦于建立并发情形下的编程模型，而实践部分则主要是理解 ...",
-    "descriptionEn": "# CS431: Concurrent Programming ## Descriptions - Offered by: KAIST - Prerequisites: Basic Understanding of Concurrency and Rust Programming - Programming Languages: Rust - Difficulty: 🌟🌟🌟🌟 - Class ...",
+    "description": "# CS431: Concurrent Programming ## 课程简介 - 所属大学：KAIST - 先修要求：强烈建议修过 CS206 数据结构、CS230 或 CS330 系统课程、CS220 或 CS320 编程原理与 MAS101；具备 Rust 基础更佳 - 编程语言：Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 KAIST CS431 用 Rust 讲授并发...",
+    "descriptionEn": "# CS431: Concurrent Programming ## Descriptions - Offered by: KAIST - Prerequisites: Strongly recommended: CS206 data structures, CS230 or CS330 systems, CS220 or CS320 programming principles, and M...",
     "university": "KAIST",
     "path": "programming-introduction/rust/cs431",
     "programmingLanguage": "Rust",
@@ -2559,8 +2559,8 @@
     "subcategory": "rust",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CS431是一门讨论并发编程的课程，主要使用 Rust 语言。课程内容主要包括理论与实践两个部分。理论部分聚焦于建立并发情形下的编程模型，而实践部分则主要是理解 Rust 相关库中锁与无锁数据结构的实现原理。 这门课程同时配有一系列代码量不大但并不简单的作业来巩固你对并发编程的理解，从基于锁的并发安...",
-    "summaryEn": "CS431 is a course about concurrent programming, mainly using Rust. The course consists of two parts: theory and practice. The theory part focuses on b..."
+    "summary": "KAIST CS431 用 Rust 讲授并发编程，涵盖锁与无锁数据结构、原子操作、hazard pointer 与行为导向并发。",
+    "summaryEn": "KAIST CS431 covers concurrency in Rust: lock-based and lock-free data structures, atomics, hazard pointers, and behaviour-oriented concurrency."
   },
   {
     "id": "programming-languages-design-CS242",

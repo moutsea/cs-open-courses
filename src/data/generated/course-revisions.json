@@ -452,72 +452,72 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "en/programming-introduction/DeCal.md": {
-    "hash": "5f4cdd708cfadb95ed5a7dc5de125000298f717cb33956f5e22985b83876cc11",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "97568a6cc7355d0c485b0e96be59324380b2c15b96327c823a366ebaf35b6939",
+    "lastModified": "2026-12-22T17:57:33.000Z"
   },
   "en/programming-introduction/MIT-Missing-Semester.md": {
-    "hash": "b7e17d958b0b57957df9c7e5827f2d107f58e8b0263c517f781b8ceb21c76c58",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "09ab721188f4737157bd65414f591743048a5035675b0f3ed1614a1d64302e4a",
+    "lastModified": "2026-12-22T13:37:04.000Z"
   },
   "en/programming-introduction/c/CS50.md": {
-    "hash": "e6c52fe80613b6b2e013e3763e5a5e90d4e212d0c0f31f08b772c15f95e1ce92",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "46e974d348378ec5da5697cfd1e280cea3c404fd28804228ccaa29426cee0ac8",
+    "lastModified": "2026-12-21T16:40:12.000Z"
   },
   "en/programming-introduction/c/Duke-Coursera-Intro-C.md": {
-    "hash": "ae8c6ef3cd06e925e51b5dd697bce46d983210fae47fb1b1970f08ea28b664a1",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "f7f59b63a6d487b4d021069ec018a95d11dbd3fd77687b2ebe1b6d59f466e40e",
+    "lastModified": "2026-12-21T07:52:13.000Z"
   },
   "en/programming-introduction/cpp/AUT1400.md": {
-    "hash": "feb24c1d875fbcd477012428cb1a9c4aed2363182711a5860c5a1bd0969d24d4",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "4b81082cb152edfbcf6935c689bb57e5d1c2dba3ce95e0bd5f186a683ecefe9f",
+    "lastModified": "2026-12-22T19:10:19.000Z"
   },
   "en/programming-introduction/cpp/CS106B_CS106X.md": {
-    "hash": "bb2c75d2c6aad19e5f843d290d1795b04899d3b43ff92067e7aa3e7c50283086",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "c5428495850832a795f4bd690447ec82d34bcd2a271ba8a4188009e2ac5834b1",
+    "lastModified": "2026-12-22T12:18:52.000Z"
   },
   "en/programming-introduction/cpp/CS106L.md": {
-    "hash": "f2deb2d640805a45e68dfb285c91d43622ee89cdb3d39faeafd814f54afbd670",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "f9defa3593aee5cd26d6caedf0e5b4ce09b58e6127eca6e53696e2431977d609",
+    "lastModified": "2026-12-21T12:39:02.000Z"
   },
   "en/programming-introduction/functional/CS3110.md": {
-    "hash": "a155460c726c0403f68aa6afb91d061d50b9cd5b6f975332c43315041d52581a",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "8fe513b037187fb80b9cd8b8c7d9185da5791eee6d049f7f1505ebe46961b0aa",
+    "lastModified": "2026-12-22T18:30:25.000Z"
   },
   "en/programming-introduction/functional/Haskell-MOOC.md": {
-    "hash": "983f5f4ee659fca2ed2ba5f27a9884f469e5402f2c9ab34ba2131a5704a87683",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "401d34bb9237dcafbe2491a1248705459f24756dfad92832a20ff5aa10e159ff",
+    "lastModified": "2026-12-22T13:37:01.000Z"
   },
   "en/programming-introduction/java/COS126.md": {
-    "hash": "3f0a8ebd4b211b597a7906d013578cabbda67af72144e8b393750c4e7f21bc22",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "b0e3a0821d6dca6f8249832d426d8c59e6bcba27c49ac97bef821673957eefee",
+    "lastModified": "2026-12-21T19:20:58.000Z"
   },
   "en/programming-introduction/java/MIT 6.092.md": {
-    "hash": "cf0ddc463c41df1d3760acc74ba7b8a7cf7a31d5014e3a6b12b00b79e8952ed2",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "3e6f2fe0cf9b22682a1ba8b99f77bba83fe4c421e7a297723b9f256a4f430664",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "en/programming-introduction/python/CS50P.md": {
-    "hash": "a6eef7107ef4ab85828efe18c1125d263a8db338d49c4e2e454b2ae66768a159",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "32f16ec4d01e28838b714602030958a1a4b206d385bc71f4856ea83bd51428ca",
+    "lastModified": "2026-12-21T16:39:08.000Z"
   },
   "en/programming-introduction/python/CS61A.md": {
-    "hash": "064671279b4e30f25b77d0bd7d241071a4cbaa8057cdbdd19fb53ed36b9a0ebf",
-    "lastModified": "2026-12-17T11:21:16.000Z"
+    "hash": "28bd2581594369b94964dac5d943a1bf65dca6a9cef2f5985191c4108cd21f12",
+    "lastModified": "2026-12-22T16:25:44.000Z"
   },
   "en/programming-introduction/python/MIT6.100L.md": {
-    "hash": "2bf8a373244a9558a376d4664bcd5b1c1ed7a772487182f3b83589d5bc0e2ffa",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "abe3ce04d9b033191e9a2d892585571e7313a2bee56b3e20e3b92925fb4dfe4b",
+    "lastModified": "2026-12-21T12:39:02.000Z"
   },
   "en/programming-introduction/rust/CS110L.md": {
-    "hash": "e0d9b323f449357c63d1d5df854d66a60b8195ba88486e87ffd7fabac080f111",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "2960e86ba2971652786f416befeeb30bfc98829fbe5de19d58da8554009d6ea6",
+    "lastModified": "2026-12-21T15:25:09.000Z"
   },
   "en/programming-introduction/rust/cs220.md": {
-    "hash": "e0fed9cef9ee099018fbd606978571f2f326426b50f1b1ddfeec3e7cd2304549",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "2676d7407dc31715a570df4d25803d0013441843aaae46653ff8b65cfe02a557",
+    "lastModified": "2026-12-22T14:12:51.000Z"
   },
   "en/programming-introduction/rust/cs431.md": {
-    "hash": "9bf4a6603c3c9fff34574fd6a67c28ff9cd8abb66bb5cdfe8054f4577fee4b20",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "8212d2e3d8d83d48278e826046e340bda33524f36b54af47fd63a37b32c1a7c6",
+    "lastModified": "2026-12-22T15:12:29.000Z"
   },
   "en/programming-languages-design/CS242.md": {
     "hash": "d7dff04e5797e28f4ded6448cfdfda7658515acb5d819d1b16520eae8db5921d",
@@ -1044,72 +1044,72 @@
     "lastModified": "2026-07-28T09:20:55.000Z"
   },
   "zh/programming-introduction/DeCal.md": {
-    "hash": "7d1f0ffd596545a7fbce1b04777f80475cf6744fd9cf7fc1f78b1c482695428e",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "9242d6a6a4cec6bd73e7d43db9e1de7bfaf530fe61821b80e422b11cdefde852",
+    "lastModified": "2026-12-22T17:57:33.000Z"
   },
   "zh/programming-introduction/MIT-Missing-Semester.md": {
-    "hash": "a933ca38d109311256ba5b8fc3e37ce23253879cf311e9982d2371398d1c5894",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "6018216a2bf6c9764565a81f1c981bf9310b2d5b9c9eaca93ae86c651a9118e8",
+    "lastModified": "2026-12-22T13:37:04.000Z"
   },
   "zh/programming-introduction/c/CS50.md": {
-    "hash": "656afb3e766be8ec19f50425e6e866fcabc672f932d88c9e3a8735be7590f2e8",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "86019016b3ffe6091e371953612cf45e5c3258f34d95d67ba23ce0843bb66ab4",
+    "lastModified": "2026-12-21T19:22:59.000Z"
   },
   "zh/programming-introduction/c/Duke-Coursera-Intro-C.md": {
-    "hash": "4a0910082630b49543de63127ff424e30f1a9485213d78d20c64f2561eb7e03d",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "3fd7debc9d648aff1ed30a1a27941b1eb2945f2663dbe4a07beb62f6cb31cc28",
+    "lastModified": "2026-12-21T07:52:13.000Z"
   },
   "zh/programming-introduction/cpp/AUT1400.md": {
-    "hash": "988911e84bb0c5f7a3545d4a4342c4904f9597cd47d1ab58a33a843d3b6bb832",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "296605089ed7ce907f2955b5f5b2d190b3500377723ac33198122fa6d5eca991",
+    "lastModified": "2026-12-22T19:10:19.000Z"
   },
   "zh/programming-introduction/cpp/CS106B_CS106X.md": {
-    "hash": "4ec9a4ebfed43459ef0ad3df059d7d95db24ee910174626a66a906858d79061f",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "31abf06017efc807c471691fb6d8767963e954fc21d3e0b038d0b727a8ee0340",
+    "lastModified": "2026-12-22T12:18:52.000Z"
   },
   "zh/programming-introduction/cpp/CS106L.md": {
-    "hash": "7eb690b6b3d03bdd183a82136341ec36dd105db1c82cede9f66023dab6f583a0",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "4442476d10e1ca879bee0cf13882fffb3f6b8c1883bd51436a2b1483fff1433f",
+    "lastModified": "2026-12-21T12:39:02.000Z"
   },
   "zh/programming-introduction/functional/CS3110.md": {
-    "hash": "0d8e924105ccce3ea296388bca8e3492e1f68881ff4497dffbd5ee343b9c7582",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "8f65b431ef97de900a7c118fd4f31d1b18377515362d9d4917be02e571f45334",
+    "lastModified": "2026-12-22T18:30:25.000Z"
   },
   "zh/programming-introduction/functional/Haskell-MOOC.md": {
-    "hash": "61b4dac916990f8a703ffc7e14a2f548582965eeca8549e8523c13d4a0376ca5",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "24a073aebb63b3e8605374cdb6b73cd3d18f4e31c71485425c3b2ae30451f3f2",
+    "lastModified": "2026-12-22T13:37:01.000Z"
   },
   "zh/programming-introduction/java/COS126.md": {
-    "hash": "46424cbf55d2380d1ee556aa21d682cbaa52e69e27364c2bad122639f2883642",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "1d81d5fd17cb1a5761e6f0e0818caf21c7300820887ef97efc78193772251bad",
+    "lastModified": "2026-12-21T19:20:58.000Z"
   },
   "zh/programming-introduction/java/MIT 6.092.md": {
-    "hash": "b6e8a1629b6c792dadb3059823d96f586efe3369e2b5c60a00eda6b13bf9ac1b",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "c1cf7fdf50445f1f60153032f5d8ece0cacaa084a8f31db7743da13914dc6328",
+    "lastModified": "2026-12-21T09:56:35.000Z"
   },
   "zh/programming-introduction/python/CS50P.md": {
-    "hash": "07c7502c28b41173bd3d46e2ca215050fc607433e2b9af32b8c858dd73238526",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "d54aea9f212a0df28de88ef3905dc53f412a9b4d5e7ae9c77ebff1546ed4da81",
+    "lastModified": "2026-12-21T16:39:08.000Z"
   },
   "zh/programming-introduction/python/CS61A.md": {
-    "hash": "84428560f9e3a6101a953d1fda24d5f93749b94f545a52fc12df6a3a8ae819e7",
-    "lastModified": "2026-12-17T11:21:16.000Z"
+    "hash": "4eb62a7e2178638b9f6ddc9c154230175265ec30e28abb2f4649316ec97c6fe5",
+    "lastModified": "2026-12-22T16:25:44.000Z"
   },
   "zh/programming-introduction/python/MIT6.100L.md": {
-    "hash": "df9ecd37c9fbd41592ea5582fdbd4459bbb74747da585cfc5b1300deaabb4a49",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "39e7126a3b2aabda45153ad6325f27a820c352fbee20e018361ea3acdfd16b06",
+    "lastModified": "2026-12-21T12:39:02.000Z"
   },
   "zh/programming-introduction/rust/CS110L.md": {
-    "hash": "6886023ad97f271d89cc9c31d5e4881fbdff320e19aee3858dc0d9b6bbb6d14d",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "911d5410e6af67a2ab02f436b69ecbf71bcb82c8706e3ff40b789f95bdd331cf",
+    "lastModified": "2026-12-21T15:25:09.000Z"
   },
   "zh/programming-introduction/rust/cs220.md": {
-    "hash": "b4b9a39a1e79437a90c5f562e96725350f6234a3a8bbfdbc422e3da524bf4f4c",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "0b9c5b1e3a6add8a16d2305c710dcf6263c7b0821234f19d7d7c6596ec8ff9b0",
+    "lastModified": "2026-12-22T14:12:51.000Z"
   },
   "zh/programming-introduction/rust/cs431.md": {
-    "hash": "3b7500611084e66ce5c750a47f1bb465636a67eb2f3da87fd74f534a24603129",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "85244dd211eb64768b2d0d4c836c56ff8b52bfeee9cf807ae4f29be5935aa17b",
+    "lastModified": "2026-12-22T15:12:29.000Z"
   },
   "zh/programming-languages-design/CS242.md": {
     "hash": "bc94f6efd0b60766f1008a65c4a4c097cd70ea3523402d9dfab3be1cf0fffbd9",
