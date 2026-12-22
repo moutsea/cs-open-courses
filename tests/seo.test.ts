@@ -1587,6 +1587,32 @@ test('CMU 15-462 keeps A1 and A4 writeups beside their asset directories', async
   }
 })
 
+test('GAMES202 Assignment 2 separates offline PRT, WebGL rotation, and required screenshots', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/GAMES202')
+      const en = locale === 'en'
+      const assignment = course.content.split('\n').find(line => line.startsWith(en ? '- **Assignment 2 —' : '- **作业 2：')) || ''
+      const week4 = course.content.split(en ? '### Week 4:' : '### 第 4 周：')[1]?.split('\n### ')[0] || ''
+      assert.match(assignment, en
+        ? /Offline in C\+\+[^.]*ProjEnv::PrecomputeCubemapSH[^.]*unshadowed and shadowed[^.]*\./
+        : /离线 C\+\+[^。]*ProjEnv::PrecomputeCubemapSH[^。]*无阴影与有阴影[^。]*。/)
+      assert.match(assignment, /WebGL[^。\n]*`light\.txt`[^。\n]*`transport\.txt`[^。\n]*`precomputeL`[^。\n]*`precomputeLT`/)
+      assert.match(assignment, en
+        ? /`WebGLRenderer\.js`[^.]*rotated `precomputeL`[^.]*shader/
+        : /`WebGLRenderer\.js`[^。]*旋转后的 `precomputeL`[^。]*着色器/)
+      for (const section of [assignment, week4]) {
+        assert.match(section, en
+          ? /Required screenshots[^.\n]*`PRT_Unshadowed_\*\.png`[^\n]*`PRT_Shadowed_\*\.png`/
+          : /必交截图[^。\n]*`PRT_Unshadowed_\*\.png`[^。\n]*`PRT_Shadowed_\*\.png`/)
+        assert.match(section, en
+          ? /Optional outputs[^\n]*`PRT_InterRef_\*\.png`[^\n]*`PRT_Rotation_\*\.gif`/
+          : /提高项[^。\n]*`PRT_InterRef_\*\.png`[^。\n]*`PRT_Rotation_\*\.gif`/)
+      }
+    })
+  }
+})
+
 test('GAMES202 scopes WebGL to Assignments 0-4 and describes Assignment 5 as C++/CMake', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-graphics/GAMES202')

@@ -26,7 +26,7 @@ GAMES202 聚焦实时渲染，覆盖实时阴影、全局光照、基于物理�
 
 - **作业 0：WebGL 框架与 Blinn-Phong（可选）：** 启动本地服务器打开框架，实现 Blinn-Phong 着色模型。检查：模型在移动点光源下正确变化，鼠标旋转/缩放/平移与 GUI 控制可用。易错点：直接从文件系统打开 `index.html` 会被浏览器资源限制拦截，必须通过 HTTP 服务访问。
 - **作业 1：实时阴影：** 完成两遍 Shadow Map，向 `ShadowVertex.glsl` 传递正确的光源 MVP，再在 `phongFragment.glsl` 中实现 Shadow Map、PCF 与 PCSS（含遮挡物搜索与半影计算）。检查：分别输出硬阴影、PCF 边缘模糊与 PCSS 软阴影截图，对照参考效果；截止日期为 2021 年 4 月 9 日。易错点：深度偏移与阴影贴图分辨率伪影、光源 MVP 变换错误、遮挡物平均与半影公式写错。
-- **作业 2：预计算辐射传输（PRT）：** 在离线 C++ 端实现 `ProjEnv::PrecomputeCubemapSH`、diffuse unshadowed/shadowed 光传输与可选的互反射、球谐旋转，再在 WebGL 端实现 PRT 材质读取预计算数据。检查：预计算输出、`PRT_InterRef_*.png` 等渲染截图，以及可选的旋转 GIF；截止日期为 2021 年 5 月 4 日。易错点：球谐阶数与系数缩放不一致、Cubemap 采样坐标错误、修改数据后忘记重新离线预计算。
+- **作业 2：预计算辐射传输（PRT）：** 在离线 C++ 端用 `ProjEnv::PrecomputeCubemapSH` 将 Cubemap 环境光投影到球谐基，并分别计算无阴影与有阴影的漫反射光传输。在 WebGL 端读取 `light.txt` 和 `transport.txt`，分别存入 `precomputeL` 和 `precomputeLT`，用于 PRT 着色。旋转提高项在 `WebGLRenderer.js` 中开启环境光旋转，将实时旋转后的 `precomputeL` 传给着色器。必交截图放在 `/images`，命名为 `PRT_Unshadowed_*.png` 和 `PRT_Shadowed_*.png`。提高项产出为离线互反射截图 `PRT_InterRef_*.png` 和实时旋转动图 `PRT_Rotation_*.gif`。截止日期为 2021 年 5 月 4 日。易错点：球谐阶数与系数缩放不一致、Cubemap 采样坐标错误、修改数据后忘记重新离线预计算。
 - **作业 3：屏幕空间光线追踪：** 在 `ssrFragment.glsl` 中完成带阴影的直接光照（`EvalDiffuse`、`EvalDirectionalLight` 与阴影查询）、屏幕空间光线求交与间接光照；可选用 mipmap 加速 SSR。检查：渲染对比截图，第一个场景的镜面反射可作为快速验证；截止日期为 2021 年 6 月 12 日。易错点：屏幕外或表面后方的错误命中、缺少厚度判断、世界坐标/法线与 G-buffer 阶段不一致。
 - **作业 4：Kulla-Conty BRDF：** 在离线 `lut-gen` 中为 GGX/Smith/Schlick 微表面 BRDF 计算 `E(μ)` 与 `Eavg`，再在实时端查询 LUT 并实现多次散射补偿项 `fms`。检查：LUT 图像、多个粗糙度下的材质渲染，以及实时场景中能量补偿是否生效；截止日期为 2021 年 7 月 13 日。易错点：`E(μ)`/`Eavg` 的积分域与采样测度、高粗糙度下遗漏补偿、离线与实时端粗糙度映射不一致。
 - **作业 5：实时光线追踪降噪：** 在 `src/denoiser.cpp` 中实现 `Filter`（联合双边滤波，包含颜色、法线与平面距离项）、`Reprojection`（利用前后帧矩阵重投影，并检查是否在屏幕内及物体 ID 是否一致）、`TemporalAccumulation`（按 alpha 融合，并用 7×7 邻域均值与标准差限制上一帧颜色）；可选提高项为 À-Trous 小波滤波。检查：把 EXR 序列用脚本转成视频，展示噪声输入、单帧滤波、时域累积与完整结果，并附 README；截止日期为 2021 年 8 月 21 日。易错点：法线与平面距离项依赖归一化法线，重投影公式要用对物体矩阵，历史帧无效时必须把 alpha 设为 1。
@@ -62,7 +62,7 @@ GAMES202 聚焦实时渲染，覆盖实时阴影、全局光照、基于物理�
 
 - **主题：** 反射阴影图、光传播体积、体素锥追踪与 PRT 互反射。
 - **练习：** 实现离线球谐预计算与 WebGL PRT 材质，包含带阴影的光传输。
-- **可检查产出：** 预计算日志、PRT 渲染截图，以及可选的球谐旋转 GIF。
+- **可检查产出：** 预计算日志。必交截图为 `PRT_Unshadowed_*.png` 和 `PRT_Shadowed_*.png`。提高项产出为 `PRT_InterRef_*.png` 和 `PRT_Rotation_*.gif`。
 
 ### 第 5 周：屏幕空间全局光照与作业 3
 
