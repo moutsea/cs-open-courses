@@ -221,6 +221,44 @@ test('FSDL and CS336 render independently organized bilingual project advice', a
   }
 })
 
+test('reviewed self-study weeks render distinct guidance and retain the same checks in both languages', async t => {
+  for (const [course, week, english, chinese] of [
+    ['Full-Stack-Deep-Learning', 2,
+      [/ten test inputs.*expected properties.*three prompt variants/i, /evaluation table.*pass rates.*failure modes/i],
+      [/三种提示.*同一批.*十个.*预期属性/, /失败模式.*评测表.*通过率/]],
+    ['Full-Stack-Deep-Learning', 3,
+      [/Week 1 app.*log each tool call/i, /tool trace.*with and without.*action-safety checklist/i],
+      [/两轮.*第 1 周.*检索或计算器.*逐次记录/, /动作安全清单.*有无工具.*调用轨迹/]],
+    ['CS336', 2,
+      [/Transformer.*causal masking.*overfit a tiny batch/i, /shape and gradient tests.*loss curve/i],
+      [/极小批次.*过拟合.*因果掩码.*Transformer/, /损失曲线.*形状.*梯度/]],
+    ['CS336', 3,
+      [/tiled or fused attention kernel.*Triton.*PyTorch/i, /unit tests.*timing table.*memory traffic/i],
+      [/PyTorch.*Triton.*分块或融合.*对照/, /访存.*耗时表.*单元测试/]],
+    ['CMU11-667', 2,
+      [/public text sample.*two tokenizers.*compression.*duplicates/i, /comparison table.*before\/after statistics/i],
+      [/重复.*公开文本.*两种分词器.*压缩率/, /清洗记录.*清洗前后.*分词对比表/]],
+    ['CMU11-667', 3,
+      [/public benchmark.*LoRA/i, /evaluation script.*metric table.*full fine-tuning versus LoRA.*resource use/i],
+      [/LoRA.*适配.*公开基准.*小型预训练模型/, /资源.*全量微调.*LoRA.*指标表.*评测脚本/]],
+  ] as const) {
+    for (const [locale, rules] of [['en', english], ['zh', chinese]] as const) {
+      await t.test(`${locale}/${course} week ${week}`, async () => {
+        const article = elements(await renderCoursePage(locale, ['deep-generative-models', 'large-language-models', course]), 'article')[0]
+        const body = elements(article, 'div')[0]
+        const heading = body.children.findIndex(node => node.type === 'element' && node.tagName === 'h4'
+          && textContent(node).startsWith(locale === 'en' ? `Week ${week}:` : `第 ${week} 周：`))
+        assert.ok(heading >= 0, 'the week is present')
+        const list = body.children.slice(heading + 1).find(node => node.type === 'element')
+        assert.ok(list?.type === 'element' && list.tagName === 'ul')
+        const [, practice, output] = elements(list, 'li').map(textContent)
+        assert.match(practice, rules[0])
+        assert.match(output, rules[1])
+      })
+    }
+  }
+})
+
 test('Hugging Face and CMU 11-777 render project advice organized separately by language', async t => {
   for (const [path, locale, checks] of [
     ['deep-generative-models/large-language-models/HuggingFace-LLM-Course', 'en', [
