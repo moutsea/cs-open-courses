@@ -2589,6 +2589,16 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 2,|实验 2（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, /implement <code>exargs<\/code> on a whiteboard.*redirection.*short-answer questions|白板上实现 <code>exargs<\/code>.*重定向.*简答题/)
+    assert.match(lab, /<code>0<\/code> only if the child exits normally with status <code>0<\/code>.*<code>1<\/code> otherwise|子命令正常退出且退出状态为 <code>0<\/code>.*返回 <code>0<\/code>.*否则返回 <code>1<\/code>/)
+    assert.doesNotMatch(lab, /match reference utilities|和参考工具一致/)
+  })
+
   test(`CS110 Winter 2020 Lab 4 covers the four official problem groups (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
