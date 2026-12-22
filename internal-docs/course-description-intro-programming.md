@@ -363,6 +363,12 @@ MIT 6.092 的 WebPage 标题仍有既有的编码空格，解码后与 SEO 标�
 
 构建仍有既有的 Next.js middleware 弃用提示，MIT 6.092 双语 WebPage 标题仍含既有的编码空格，解码后与 SEO 标题一致。本轮未使用选课账号向 Google 表单提交作业。复审覆盖相对 `b191994` 的完整 41 文件和全部 17 对双语课程页。未新建 PR、合并或部署。
 
+### 后续复验：DeCal Lab 9（2026-12-22）
+
+在 `f2a88ad` 复审后，`4a7224aa85d34f17aad237ae34775122aab381e0` 补齐了 [英文](../course-content/en/programming-introduction/DeCal.md#lab-9-containers-with-docker-official)和[中文](../course-content/zh/programming-introduction/DeCal.md)的第 9 周与 Lab 9 说明。2026-12-22（新加坡时间）对照当日保存的 [Berkeley DeCal Lab 9 官方题面](https://decal.ocf.berkeley.edu/labs/9/)逐项复核。两种语言均覆盖 `hello-world` 安装验证、交互式 Ubuntu、Missile 与 fortune 镜像、保存 fortune Dockerfile 和 `docker images` 输出，以及三个 Apache 容器从宿主机端口 `4000`、`4001`、`4002` 映射到容器端口 `80`。两页都说明如何逐端口执行 `curl`、在三个容器运行时保存 `docker ps` 输出并解释各自的 ID 或名称，以及记录一条停止命令并确认三个容器均已停止。两页也都提醒重新登录以应用 Docker 组权限、分开两份 Dockerfile 并将 `missile.py` 放入构建上下文，以及确认端口可用和映射顺序。
+
+[`tests/seo-home-links.test.tsx`](../tests/seo-home-links.test.tsx#L734) 的两条渲染用例在修前均因缺少 `hello-world` 验证失败，在 `4a7224a` 上均通过。该提交的 SEO 503/503、搜索 124/124、UI 30/30、lint、`tsc --noEmit` 和整卡 `git diff --check` 均通过。该提交此前的生产构建生成 445/445 个页面，已核对两份 DeCal 静态 HTML 的命令、端口、H1 和 canonical。人工复核覆盖题面、双语说明及渲染产物，未实际运行 Docker 实验或提交 Gradescope。
+
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
 - **R 卡**：`src/lib/markdownProcessor.ts` 仍在中文“课程资源”标题后注入 `liangtangjhz` 推广；本卡 17 对页面正文源文件无该词，但中文构建页仍出现 17 处；全站范围由 R 处理。
