@@ -60,6 +60,15 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
+  test(`MIT linear algebra draws the solutions of one equation as a line (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'mathematics-basics/MITLA')
+    const prerequisites = course.content.split('\n## ').find(section =>
+      section.startsWith(locale === 'en' ? 'Prerequisites and Preparation\n' : '先修要求与准备\n')) ?? ''
+    assert.match(prerequisites, locale === 'en'
+      ? /Graph the solution set of a single linear equation in two variables, such as x \+ y = 2, as a line/
+      : /画出一个二元一次方程（例如 x \+ y = 2）的解集，得到一条直线/)
+  })
+
   test(`MIT calculus Taylor exercise can meet its stated accuracy (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'mathematics-basics/MITmaths')
     const exercise = course.content.match(locale === 'en' ? /^- \*\*Step 3: Series and convergence.*$/m : /^- \*\*步骤三：级数与收敛.*$/m)?.[0] ?? ''

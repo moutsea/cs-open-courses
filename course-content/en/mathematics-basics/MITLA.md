@@ -17,7 +17,7 @@ MIT 18.06SC Linear Algebra is Gilbert Strang's OpenCourseWare course on matrix t
 18.06SC is designed for independent study and requires comfort with vectors, matrices, and three-dimensional coordinate systems. MIT lists 18.02 Multivariable Calculus as a formal prerequisite for its own students, but the OCW course states that calculus knowledge is not required to learn the subject. Review matrix multiplication, linear combinations, and basic set notation before starting.
 
 - Multiply two 3×3 matrices and verify the result with a short script.
-- Write the solution set of two linear equations in two variables as a line.
+- Graph the solution set of a single linear equation in two variables, such as x + y = 2, as a line.
 - Review the definition of a vector space and a subspace.
 - Try one problem from the OCW problem sets to gauge notation familiarity.
 
