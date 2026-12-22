@@ -543,14 +543,22 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(webServers.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/6/"]'))
   })
 
-  test('DeCal rework Lab 7 compares original and decrypted files and verifies the signature (' + locale + ')', async () => {
+  test('DeCal Week 7 renders the official checkoff separately from the signature exercise (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'DeCal'] })
     const document = renderPage(locale, await CoursePage({ params }))
     const week = courseSection(document, /^(Week 7|第 7 周)/)
     const output = week.lastElementChild?.textContent ?? ''
-    assert.match(output, locale === 'zh' ? /原始文件与解密输出一致/ : /decrypted output matches the original file/)
-    assert.match(output, locale === 'zh' ? /签名验证成功/ : /signature verifies/)
-    assert.doesNotMatch(output, /ciphertext|密文/i)
+    assert.match(output, locale === 'zh' ? /file1\.txt\.gpg.*file2\.txt\.gpg.*解密/ : /decrypted.*file1\.txt\.gpg.*file2\.txt\.gpg/)
+    assert.match(output, locale === 'zh' ? /导入.*导出.*列出.*密钥/ : /import.*export.*list.*keys/)
+    assert.match(output, locale === 'zh' ? /file3\.txt 的 MD5/ : /MD5 of file3\.txt/)
+    assert.match(output, /SHA1\(MD5\(file3\.txt\)\)/)
+    assert.match(output, locale === 'zh'
+      ? /file4\.txt.*权限.*file5.*可执行.*输出.*file6\.txt.*所有权.*file7\.txt.*仅自己可读.*file8\.txt.*仅 root 可读.*无写入权限.*file9\.txt.*原所有者.*读取权限/
+      : /permissions on file4\.txt.*output.*file5 executable.*ownership of file6\.txt.*file7\.txt readable only to you.*file8\.txt readable only by root.*no write permission.*file9\.txt.*previous owner's read access/)
+    assert.doesNotMatch(output, /sign(?:ature|ing)|签名|验签/i)
+    assert.ok(week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/7/#lab-checkoff"]'))
+    const signing = week.querySelector('a[href="https://decal.ocf.berkeley.edu/labs/7/#signatures"]')?.closest('li')
+    assert.match(signing?.textContent ?? '', locale === 'zh' ? /签名.*验签/ : /sign.*verify/i)
   })
 }
 

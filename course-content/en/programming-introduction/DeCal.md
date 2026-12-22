@@ -59,8 +59,9 @@ This 11-week sequence follows the Fall 2026 lecture and lab order. Set up a Linu
 ### Week 7: Security fundamentals
 
 - **Topic:** Symmetric and asymmetric cryptography, hashing, digital signatures, GnuPG key management, file permissions, and safe secret handling.
-- **Practice:** Complete Lab 7 using GnuPG to encrypt, decrypt, sign, and verify a file; inspect file modes for exposed secrets.
-- **Checkable output:** The decrypted output matches the original file. Separately, the signature verifies, and a note identifies which file permissions should be tightened.
+- **Practice:** Complete the [Lab 7 checkoff](https://decal.ocf.berkeley.edu/labs/7/#lab-checkoff) on the VM using the supplied files. Submit the answers on Gradescope if enrolled, or record them locally for self-study.
+- **Lecture exercise:** Follow the [signatures walkthrough](https://decal.ocf.berkeley.edu/labs/7/#signatures) to sign a practice file and verify its signature.
+- **Checkable output:** Record the decrypted contents of `file1.txt.gpg` and `file2.txt.gpg`, and answer how to import, export, and list keys in GnuPG. Record the MD5 of `file3.txt` and `SHA1(MD5(file3.txt))`. Explain what the permissions on `file4.txt` allow, capture the output after making `file5` executable and running it, and record the commands for taking ownership of `file6.txt`, making `file7.txt` readable only to you, making `file8.txt` readable only by root with no write permission, and making `file9.txt` readable to you while removing the previous owner's read access.
 
 ### Week 8: Version control and backups
 
