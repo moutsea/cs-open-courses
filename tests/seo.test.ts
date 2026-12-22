@@ -1501,6 +1501,20 @@ test('CS148 requires original focal geometry and at least half the overall geome
   }
 })
 
+test('CS148 lists the Fall 2026 HW8 dates as an exception to the usual schedule', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+      const en = locale === 'en'
+      const schedule = course.content.split('\n').find(line => line.startsWith(en ? 'Fall 2026 grades' : '2026 年秋季学期不设考试')) || ''
+      assert.match(schedule, en ? /usually.*Tuesdays.*following Monday/i : /通常.*周二发布.*下周一截止/)
+      assert.match(schedule, en
+        ? /HW8.*released on November 17, 2026.*due on November 30, 2026/i
+        : /HW8.*2026 年 11 月 17 日发布.*11 月 30 日截止/)
+    })
+  }
+})
+
 test('CS148 distinguishes Cycles project deliverables from ray tracer exercises', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-graphics/CS148')
