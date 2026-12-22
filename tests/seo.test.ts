@@ -3875,6 +3875,23 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(week.includes('href="https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project3/p3.html"'), 'Week 3 handout')
   })
 
+  test(`COS318 Project 4 renders the IRQ1 keyboard input checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 5:|第 5 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 4,|项目 4（).*?<\/li>/)?.[0] ?? ''
+    assert.match(week, /IRQ1 keyboard input|IRQ1 键盘输入/)
+    assert.match(project, /IRQ1 keyboard interrupt.*<code>putchar<\/code>|IRQ1 键盘中断.*<code>putchar<\/code>/)
+    assert.match(project, /<code>putchar<\/code> drops new input when the buffer is full|缓冲区满时 <code>putchar<\/code> 丢弃新输入/)
+    assert.match(project, /<code>get_char<\/code> blocks when the buffer is empty|缓冲区为空时 <code>get_char<\/code> 阻塞/)
+    for (const [section, copy] of [['Week 5', week], ['Project 4', project]]) {
+      const text = copy.replace(/\s+/g, ' ')
+      assert.match(text, /Bochs.*waiting reader.*wakes.*returns the character|Bochs.*等待读取的进程.*被唤醒.*返回该字符/, section)
+      assert.match(text, /fill the buffer.*extra key.*existing characters are read in order|填满缓冲区.*多按一个键.*原有字符按顺序读出/, section)
+    }
+  })
+
   test(`COS318 Project 5 requires disk paging and page replacement (${locale})`, async () => {
     const coursePath = 'operating-systems/COS318'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

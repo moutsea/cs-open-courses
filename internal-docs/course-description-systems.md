@@ -291,6 +291,14 @@ Generated SEO routes and 296 course revisions
 - 串行运行全部测试，887/887 通过。TypeScript 检查、lint 和 `git diff --check` 通过。
 - 已通过复核的 COS318 项目 5 与 CSAPP 前 11 条链接及署名保持原样。完整复审基线继续使用 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。
 
+## 独立复审第三次返工（2026-12-23）
+
+评审版本为 `e67cf5f725ede61533f970431091f31a3125c304`。根据 [Fall 2020 项目资源页](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects.html) 所列的 [Precept 4 课件](https://www.cs.princeton.edu/courses/archive/fall20/cos318/precepts/4-ipc-pm.pdf) 第 5、14–17 页，在 COS318 双语第 5 周与项目 4 补上 IRQ1 键盘输入。项目说明要求解码扫描码，经 `putchar` 写入键盘邮箱，缓冲区满时立即丢弃新输入，`get_char` 在缓冲区为空时阻塞。两处都给出 Bochs 验收场景，验证按键唤醒等待读取的进程并返回字符，以及缓冲区满时多按一个键后仍只按顺序读出原有字符。原有分组、IPC 与进程管理要求保留。
+
+- 两条回归通过 `loadCourse` 和 `markdownToHTML` 检查双语第 5 周及项目 4。旧正文 0/2 通过，修订后 2/2 通过。串行全量测试 889/889 通过，TypeScript、lint 和 `git diff --check` 均通过。本轮验证站点内容和渲染，未运行课程内核或 Bochs。
+- 用 Node 的 `tsx` loader 重新运行数据生成脚本。296 条版本记录中仅双语 COS318 的正文哈希和日期更新，148 条搜索记录及路由表保持原样。核对序列化后的 434 个 sitemap URL，确认双语 COS318 日期与正文修订一致，6.042J 的双语日期仍为 `2026-12-22T09:04:56.000Z`。相对 `main` 的 `9c14ba6`，264 条正文哈希相同的记录保持一致。
+- 保留 COS318 项目 5、CSAPP 前 11 条链接及署名，CSAPP 第 12 条链接继续移除。完整复审基线为 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
