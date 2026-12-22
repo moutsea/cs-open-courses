@@ -2232,6 +2232,16 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(lab, evidence, locale)
     assert.doesNotMatch(lab, /with threads|speedup|多线程|加速比/i, locale)
   })
+
+  test(`CS110 Winter 2020 Lab 5 analyzes rwlock and completes EventBarrier (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labFive = html.match(/<li><strong>(?:Lab 5,|实验 5（).*?<\/li>/)?.[0] ?? ''
+    assert.match(labFive, locale === 'zh'
+      ? /分析给定的 <code>rwlock<\/code>.*唯一编码任务.*补全 <code>EventBarrier<\/code>.*<code>ebtest<\/code>/
+      : /analyze the supplied <code>rwlock<\/code>.*only coding task.*complete <code>EventBarrier<\/code>.*<code>ebtest<\/code>/i)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
