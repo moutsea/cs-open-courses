@@ -1879,3 +1879,27 @@ for (const locale of ['en', 'zh'] as const) {
       : /开始 Lab 5 前.*选择.*make shardkv.*5A–C.*5D.*自编测试.*extension\.md/)
   })
 }
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
+  ['(?:Overview|概述)', [/public offering covered here is Spring 2026/i, /2026-05-15/],
+    [/本页核对的公开课次为 Spring 2026/, /2026-05-15/], [/current offering|当前学期|当前为 Spring/i]]
+])
+
+checkReviewedCourseSections('computer-networks/CS168', [
+  ['(?:Overview|概述)', [/public offering covered here is Fall 2026/i, /2026-12-18/, /fa26\.cs168\.io/],
+    [/本页核对的公开课次为 Fall 2026/, /2026-12-18/, /fa26\.cs168\.io/], [/current offering|当前学期/i]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test('course offering: ' + locale + ' labels the reviewed public materials', async () => {
+    const { course } = await loadCourse(locale, 'computer-networks/CS168')
+    assert.match(course.content, locale === 'en'
+      ? /\[Fall 2026 public course site\]\(https:\/\/fa26\.cs168\.io\/\)/
+      : /\[Fall 2026 公开课程站\]\(https:\/\/fa26\.cs168\.io\/\)/)
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824'][locale]
+    assert.ok(guide)
+    assert.match(guide.version, locale === 'en'
+      ? /public offering covered here is Spring 2026.*2021 archive/i
+      : /本指南核对的公开课次为 Spring 2026.*2021 归档/)
+  })
+}

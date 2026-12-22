@@ -131,7 +131,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: 'Computer architecture and parallel programming are useful, and MIT expects 6.1910 plus 6.1800 or 6.1810; labs use Go with goroutines, locks, and RPC.',
       steps: ['Read the MapReduce paper and clone the Spring 2026 repository. From src, run make mr to build the executables and plugins and test Lab 1.', 'Implement the Lab 2 key/value service and lock and check them with make kvsrv1 and make lock1. Build Raft (3A–3D) and run make raft1 to test it under partitions and crashes.', 'Check Lab 4 with make rsm1 and make kvraft1. Choose between the lab and the final project before starting Lab 5. On the lab track, use make shardkv for the supplied 5A–C tests. For 5D, write and run your own tests and describe the extension in extension.md.', 'Use community lab notes only after local tests fail, and do not publish code or skip the race detector.'],
       pitfalls: 'Solutions are widely available online, and grading runs without -race, so verify timing, persistence, and locking under repeated -race runs and explain your own code at check-offs.',
-      version: 'Spring 2026 is current under number 6.5840, with five labs; the 2021 archive and OneSizeFitsQuorum notes cover an older four-lab sequence.'
+      version: 'The public offering covered here is Spring 2026 under number 6.5840, with five labs. The 2021 archive and OneSizeFitsQuorum notes cover an older four-lab sequence.'
     },
     zh: {
       title: 'MIT 6.824 分布式系统中文学习指南与 Lab',
@@ -139,7 +139,7 @@ export const courseGuides: Record<string, CourseGuide> = {
       prerequisites: '需要计算机体系结构与并行编程基础，MIT 要求 6.1910 及 6.1800 或 6.1810；实验使用 Go 的 goroutine、锁与 RPC。',
       steps: ['阅读 MapReduce 论文并克隆 Spring 2026 仓库。在 src 下运行 make mr，构建程序和插件并测试 Lab 1。', '实现 Lab 2 的 KV 服务与锁，用 make kvsrv1 和 make lock1 验证。分四部分完成 Raft（3A–3D），再用 make raft1 测试分区与崩溃场景。', '用 make rsm1 和 make kvraft1 验证 Lab 4。在开始 Lab 5 前选择实验或期末项目。实验路线用 make shardkv 验证随附的 5A–C 测试，5D 运行自编测试并在 extension.md 中描述扩展。', '只在本地测试失败后参考社区笔记，不要公开代码，也不要跳过 -race 测试。'],
       pitfalls: '网上解答很多，而且评分时不带 -race 运行，因此需要反复用 -race 验证时序、持久化与加锁，并能在口头检查中解释自己的实现。',
-      version: '当前为 Spring 2026（编号 6.5840），包含五个实验；2021 归档与 OneSizeFitsQuorum 笔记对应较早的四实验版本。'
+      version: '本指南核对的公开课次为 Spring 2026（编号 6.5840），包含五个实验。2021 归档与 OneSizeFitsQuorum 笔记对应较早的四实验版本。'
     }
   },
   'computer-networks/CS144': {
