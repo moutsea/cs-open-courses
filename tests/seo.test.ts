@@ -2242,6 +2242,17 @@ for (const locale of ['en', 'zh'] as const) {
       ? /分析给定的 <code>rwlock<\/code>.*唯一编码任务.*补全 <code>EventBarrier<\/code>.*<code>ebtest<\/code>/
       : /analyze the supplied <code>rwlock<\/code>.*only coding task.*complete <code>EventBarrier<\/code>.*<code>ebtest<\/code>/i)
   })
+
+  test(`CS110 Winter 2020 Lab 6 analyzes the supplied networking examples (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labSix = html.match(/<li><strong>(?:Lab 6,|实验 6（).*?<\/li>/)?.[0] ?? ''
+    assert.match(labSix, locale === 'zh'
+      ? /<code>hello-server<\/code>.*网络问答.*分析给定的 <code>file-server<\/code>/
+      : /<code>hello-server<\/code>.*networking questions.*analyze the supplied <code>file-server<\/code>/)
+    assert.doesNotMatch(labSix, /write socket|write a client|编写.*客户端|编写.*服务器/i)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
