@@ -669,6 +669,21 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('Haskell MOOC week 8 teaches parallelism and concurrency within an uneven schedule (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'functional', 'Haskell-MOOC'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const plan = [...document.querySelectorAll('article h2')].find(node => /Weekly Self-Study Plan|自学周计划/.test(node.textContent ?? ''))
+    assert.match(plan?.nextElementSibling?.textContent ?? '', locale === 'zh' ? /平均每周两讲/ : /average of two lectures per week/i)
+    const week7 = courseSection(document, /^(Week 7|第 7 周)/)
+    const week8 = courseSection(document, /^(Week 8|第 8 周)/)
+    assert.match(week7.firstElementChild?.textContent ?? '', locale === 'zh' ? /第 13–15 讲/ : /Lectures 13–15/)
+    assert.match(week8.firstElementChild?.textContent ?? '', locale === 'zh'
+      ? /第 16 讲：.*并行与并发/
+      : /Lecture 16:.*parallelism and concurrency/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('C03 R4 Stanford Assignment 5 includes all stages and submitted files (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106B_CS106X'] })
     const document = renderPage(locale, await CoursePage({ params }))

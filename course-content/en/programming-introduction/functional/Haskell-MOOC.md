@@ -32,7 +32,7 @@ Build a small pure Haskell expression evaluator with a parser, an algebraic synt
 
 ## Weekly Self-Study Plan
 
-This eight-week plan covers the 16 lectures at two lectures per week. The official course is self-paced, so the sequence is a suggested study order; each week ends with the corresponding exercise sets.
+This eight-week plan covers the 16 lectures at an average of two lectures per week. The official course is self-paced, so the sequence is a suggested study order; each week ends with the corresponding exercise sets.
 
 ### Week 1: Expressions, types, and recursion
 - **Topic:** Lectures 1–2: Haskell expressions and types, program structure, indentation, recursion, guards, lists, `Maybe`, `Either`, and pattern matching.
@@ -70,7 +70,7 @@ This eight-week plan covers the 16 lectures at two lectures per week. The offici
 - **Checkable output:** Passing Set 13–15 tests and a local HTTP response from the example server or an equivalent exercise.
 
 ### Week 8: Testing, phantom types, and review
-- **Topic:** Lecture 16: QuickCheck, phantom types, simultaneous reasoning, and where to go next.
+- **Topic:** Lecture 16: QuickCheck, phantom types, parallelism and concurrency, and where to go next.
 - **Practice:** Complete Set 16, write one QuickCheck property for an earlier function, and review weak exercise topics from both parts.
 - **Checkable output:** Passing Set 16 tests, one property test compiled and run, and confirmation that in Part 2, each lecture meets the 50% exercise requirement for credit.
 
