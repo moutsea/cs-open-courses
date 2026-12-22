@@ -1108,6 +1108,30 @@ test('C03 R7 CS3110 Chinese page describes the third semester', async () => {
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test('CS3110 renders the environment model reading in the same week as its evaluator (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'functional', 'CS3110'] }) }))
+    const week8 = courseSection(document, /^(Week 8|第 8 周)/)
+    const week9 = courseSection(document, /^(Week 9|第 9 周)/)
+    assert.match(week8.firstElementChild?.textContent ?? '', /10\.1–10\.3\b/)
+    assert.match(week9.firstElementChild?.textContent ?? '', /10\.4–10\.6\b/)
+    assert.match(week9.children[1]?.textContent ?? '', /environment-based evaluator|基于环境的求值器/)
+  })
+
+  test('CS3110 renders chapter exercises and star targets only where available (' + locale + ')', async () => {
+    const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'functional', 'CS3110'] }) }))
+    const after = (heading: RegExp) => [...document.querySelectorAll('article h2, article h3')]
+      .find(node => heading.test(node.textContent ?? ''))?.nextElementSibling?.textContent ?? ''
+    assert.match(after(/^(Overview|概述)$/), /Chapter 1[^.]*has no exercise set|第 1 章[^。]*没有章末习题/)
+    assert.match(after(/^(Weekly Self-Study Plan|自学周计划)$/),
+      /three-star exercise in chapters that offer one|有 3 星题的章节[^。]*至少尝试一道/)
+    assert.match(after(/^(Textbook Exercises|教材习题)/),
+      /If it offers three-star exercises[^.]*include tests|若该章有 3 星题[^。]*附测试/)
+    assert.match(after(/^(Course Resources|课程资源)$/),
+      /end-of-chapter exercises where available|有章末习题的章节/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('C03 R8 CS50P Response Validation uses an email validator without re (' + locale + ')', async () => {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS50P'] }) }))
     for (const heading of [/^Problem Set 7/, /^(Week 7|第 7 周)/]) {
