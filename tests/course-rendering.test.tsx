@@ -1005,6 +1005,20 @@ test('CMU11-711 renders the official A4 submission after the poster session', as
   }
 })
 
+test('CMU11-711 renders the official A3.2 baseline reproduction criteria', async t => {
+  for (const [locale, label, reproduction, incorrect] of [
+    ['en', 'Check:', /Assignment 3\.2.*original paper.*alongside.*reproduced results.*discuss.*differences.*possible explanations.*substantial.*analyze.*failure cases/, /match or exceed/],
+    ['zh', '检查方法：', /作业 3\.2.*并列.*原论文.*实测结果.*讨论差异.*显著偏差.*可能原因.*分析.*失败样例/, /追平或超过/],
+  ] as const) {
+    await t.test(locale, async () => {
+      const article = elements(await renderCoursePage(locale, ['deep-generative-models', 'large-language-models', 'CMU11-711']), 'article')[0]
+      const check = elements(article, 'li').map(textContent).find(item => item.startsWith(label)) ?? ''
+      assert.match(check, reproduction)
+      assert.doesNotMatch(check, incorrect)
+    })
+  }
+})
+
 test('Chinese course pages reorganize project advice around different reader questions', async t => {
   const cases = [
     [['deep-generative-models', 'CMU10423'], [/三人组队后，先把真实生成建模问题/, /最终报告保留数据、评估流程与可复现代码/]],
@@ -1012,7 +1026,7 @@ test('Chinese course pages reorganize project advice around different reader que
     [['deep-generative-models', 'CS294-158'], [/先在一页提案里写清目标/]],
     [['deep-generative-models', 'MIT6.S184'], [/实验 1 练 ODE 与 SDE/]],
     [['deep-generative-models', 'MIT6.S978'], [/先读近期生成模型论文，把题目收窄/, /研讨课展示要在限定时间内交代问题、方法和结果.*博客则面向一般技术读者/]],
-    [['deep-generative-models', 'large-language-models', 'CMU11-711'], [/最终项目按新颖性、技术深度、证据和分析评分/, /复现阶段的指标要追平或超过引用论文/]],
+    [['deep-generative-models', 'large-language-models', 'CMU11-711'], [/最终项目按新颖性、技术深度、证据和分析评分/]],
     [['deep-generative-models', 'large-language-models', 'CMU11-868'], [/先凑齐 2–3 人小组.*9 月 30 日前的提案/]],
     [['deep-generative-models', 'large-language-models', 'CS224G'], [/先组队并定下一个聚焦的 LLM 应用/]],
     [['deep-generative-models', 'large-language-models', 'CS324'], [/以 1–2 人小组完成：先在 ANLI 上设计提示评测 GPT-3/, /随结果记下/]],
