@@ -256,6 +256,20 @@ Generated SEO routes and 296 course revisions
 
 正文提交后运行 `npm run data:generate`，生成 148 条搜索记录和 296 条课程修订记录。派生差异只涉及本轮改过的五个双语页面的 10 条修订记录。随后串行通过 `npm run test:seo`（465/465）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。构建再次运行数据生成器并成功。lint 无告警；构建仅提示 Next.js 的 `middleware` 文件命名约定弃用。
 
+## 第十一轮评审返工
+
+2026-12-23（新加坡时间）核对，修前版本为 `49755fb`。问题来自双语 Markdown 周计划及部分同路径指南。正文由 `loadCourse` 读取后经 `markdownToHTML` 渲染，指南由 `CourseStudyGuide` 输出。校内安排保留在对应说明，周计划给出可独立核对的产出。
+
+| 评审项与提交 | 官方依据及修正 | 回归 |
+| --- | --- | --- |
+| CS144、CS168 · `65adfcc` | [CS144 Checkpoint 4](https://cs144.github.io/assignments/check4.pdf) 的校内测量涉及私网同学与班级数据，[Checkpoint 7](https://cs144.github.io/assignments/check7.pdf) 提供用 `127.0.0.1` 运行的双端拓扑。自学者在自有或获准探测的两个端点上测量并写本地报告，使用双主机拓扑验证路由与通信。根据 CS168 Fall 2026 [Project 1B](https://fa26.cs168.io/proj1/proj1b/)、[Project 2](https://fa26.cs168.io/proj2/) 和 [Project 3](https://fa26.cs168.io/proj3/)，第 2、6、8 周分别交本地 traceroute 与路由测试记录、独立设计说明及状态机或时序图、带不同种子和负载结果的本地实验报告。 | 修前双语周计划、Checkpoint、CS168 路由测试入口及 CS144 指南断言出现预期失败，修后通过。 |
+| CS149 · `ca552c2`、`6149263` | [Assignment 4 README](https://github.com/stanford-cs149/asst4-trainium2/blob/main/README.md) 说明 `--simulate` 可调试内核，正式设备测试和性能数据依赖 Trainium2。[Assignment 5 README](https://github.com/stanford-cs149/asst5-kernels/blob/main/README.md) 说明课程队列需用 SUNet ID 注册，兼容的 NVIDIA GPU 可以通过 `eval.py` 检查本地正确性，获准使用 Assignment 4 剩余额度的团队可在 Trainium 上做测量。无权限者用小张量比对分块实现与 CPU 参考结果，记录设备、耗时及性能分析。 | 修前双语周计划、作业说明及指南断言出现预期失败。补充的第 8 周和两项作业共六个双语定向用例也在补改前失败，最终均通过。 |
+| CS186 · `baf37b4` | 对照 Fall 2026 [项目页](https://cs186berkeley.net/projects/)、[项目说明](https://cs186.gitbook.io/project) 和[公开 RookieDB 骨架](https://github.com/berkeley-cs186/fa26-rookiedb)。第 3、4、6 周使用公开本地测试、优化前后查询计划及结果对比、锁请求、等待、升级及释放记录。同样把第 7 周的历史提交替换为本地中止、崩溃和重启测试。校内截止日期保留在历史安排，指南与正文一致。 | 修前双语第 3、4、6、7 周和指南断言失败，修后通过。 |
+
+- 正文提交后用 `npm run data:generate` 重新生成数据并提交（`0f3e7e4`、`89641ec`）。相对 `49755fb`，296 条修订记录只变更本轮八份双语正文对应的哈希和 Git 提交时间，148 条搜索索引与目录路由无差异。最终构建重生的三个文件与独立生成时的校验和一致。
+- 串行通过 `npm run test:seo`（501/501）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
+- 英文回环预览会 307 自跳转。本轮在 Chromium 的 375px 视口直接加载生产构建的 HTML 与 CSS，逐一检查整卡 22 个课程页。语言、标题与描述、canonical、双语互链、JSON-LD、八周计划和本轮 40 项可见正文断言均通过，各页无文档级横向溢出。本次验收覆盖站点输出与课程材料，未运行各课程作业或专用硬件。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 当前主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
