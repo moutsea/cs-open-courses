@@ -3063,6 +3063,18 @@ test('Chinese CA explains when to use the current lab handouts and archived reco
   assert.match(resources, /做实验.*所选学期的讲义.*旧版录像.*复习.*核对实验要求/)
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`MIT 6.S081 distinguishes the historical lab solutions from the Rust port (${locale})`, async () => {
+    const coursePath = 'operating-systems/MIT6.S081'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const paragraph = html.match(/<p>[^\n]*href="https:\/\/github\.com\/KuangjuX\/xv6-riscv-solution"[^\n]*<\/p>/)?.[0] ?? ''
+    assert.match(paragraph, /KuangjuX/)
+    assert.match(paragraph, /href="https:\/\/github\.com\/Ko-oK-OS\/xv6-rust"/)
+    assert.match(paragraph, locale === 'zh' ? /历史实验.*核对自己的实现.*对照阅读.*Fall 2026/ : /historical labs.*check your implementation.*compare.*Fall 2026/)
+  })
+}
+
 test('Chinese CSAPP renders the restored baseline links and credits', async () => {
   const coursePath = 'computer-systems-basics/CSAPP'
   const { course, facts } = await loadCourse('zh', coursePath)

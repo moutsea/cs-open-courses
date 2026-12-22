@@ -105,7 +105,7 @@ The Fall 2021 6.S081 archive includes an additional Lab thread (user-level threa
 
 The resources used and assignments implemented by @PKUFlyingPig are in [PKUFlyingPig/MIT6.S081-2020fall - GitHub][github_pkuflyingpig].
 
-@[KuangjuX][KuangjuX] documented solutions in [KuangjuX/xv6-riscv-solution][solution_kuangjux] with detailed explanations and complementary knowledge. @[KuangjuX][KuangjuX] also reimplemented [the xv6 operating system in Rust][xv6-rust] with more detailed reviews and discussions about xv6.
+Use @[KuangjuX][KuangjuX]’s [xv6-riscv lab solutions][solution_kuangjux] after working through the historical labs to check your implementation. Read [the Rust port of xv6][xv6-rust] alongside the C version to compare how the two languages organize the same kernel. Follow the Fall 2026 handouts for that offering’s labs.
 
 [github_pkuflyingpig]: https://github.com/PKUFlyingPig/MIT6.S081-2020fall
 [KuangjuX]: https://github.com/KuangjuX
