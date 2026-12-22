@@ -100,28 +100,28 @@
     "lastModified": "2026-07-28T07:24:40.000Z"
   },
   "en/computer-graphics/15462.md": {
-    "hash": "6abfcc2feb9d8b9c1c6b17292898ff6964936b8f93dc40d31852c90550b07f47",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "58ce6ab599966d7906132ff5cdc04589bc548d579ed33eb32672eae8a1d29f61",
+    "lastModified": "2026-12-22T10:53:08.000Z"
   },
   "en/computer-graphics/CS148.md": {
-    "hash": "9b9524aa869e0a30f4a35ff0b76bfb740a948b35b9e0d97ef385fc9c595b6c34",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "db1e0d0028ca920bd042b363cb6a8b4ff8922b4afcbe26189e1b261cdfef01d3",
+    "lastModified": "2026-12-22T10:53:08.000Z"
   },
   "en/computer-graphics/GAMES101.md": {
-    "hash": "f63b58d32659bd77e663606f411b2b55cf08c7e6cb5b0422fa2751870b7a8d79",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "259cace16d98ae10450d3ebd5f2e6130969766a8179d17617f4a8e9770f0a494",
+    "lastModified": "2026-12-22T08:25:09.000Z"
   },
   "en/computer-graphics/GAMES103.md": {
-    "hash": "0e39fde5f6c9824282c78ac19d4094adbc15ff0dc3c00554340b250b384db2a1",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "f9b91c7949d93d083a3c856bb720cef7402afb8e83ff5ecff373d7820b7d7138",
+    "lastModified": "2026-12-22T10:10:48.000Z"
   },
   "en/computer-graphics/GAMES202.md": {
-    "hash": "9a52010447f26864795f1414c1812bf3aad48b1783cc546b1d87bea83f96adfe",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "e8beaef4cdb70b3636d954edc642e8945fee8a5717022ed1a403d093f50c6d0b",
+    "lastModified": "2026-12-22T09:02:16.000Z"
   },
   "en/computer-graphics/USTC ComputerGraphics.md": {
-    "hash": "b8daf3562fe663a8170603c000cb190fbef7876a3852b095aaf0f01cb680471a",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "a491ed9d52b8901d55fc864af1458efabdfd8084577469b3060dd1ac60b6ae82",
+    "lastModified": "2026-12-21T13:55:37.000Z"
   },
   "en/computer-networks/CS144.md": {
     "hash": "c1ffc5aae86abc4deb55a18f5e02a22ebaad69e06aa05eef12ccd511d26e3815",
@@ -691,28 +691,28 @@
     "lastModified": "2026-07-28T07:24:40.000Z"
   },
   "zh/computer-graphics/15462.md": {
-    "hash": "fbda16a19cb6f646c2845b57481d8fdeac189d41ebabad0f1f76ed4fc49e9364",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "1f1d8ae763c02a2a1eabec288ee6398a665619420c56a27a95fd631fd83da36d",
+    "lastModified": "2026-12-22T10:53:08.000Z"
   },
   "zh/computer-graphics/CS148.md": {
-    "hash": "86ee7f6f0b753bcedd82989b6ef9d38295df86ffaa19bbc426d3b94ab693bc7c",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "62d5d2aa9ff81377cb952d9ad4c74e9e277eecfc85f38f00026cd3b3985b5a2d",
+    "lastModified": "2026-12-22T10:53:08.000Z"
   },
   "zh/computer-graphics/GAMES101.md": {
-    "hash": "7ced1dfdb473685d29e33014fa7a8da2d708c459cc29c575057c670d9540a86e",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "7f494cbefa0a1c6f0f6e5c3dab6d4858112dce7b3acc97c88d65cc587751482a",
+    "lastModified": "2026-12-22T08:25:09.000Z"
   },
   "zh/computer-graphics/GAMES103.md": {
-    "hash": "80aa2f5abbad34eb57e700a47a04d5f03d23e2b1d5f7f9029d15ea2eb9cd496d",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "68e003d71a1aa8695a3b9197d8f7c2d971e3501b24a75bed8e283ca6c5c840f0",
+    "lastModified": "2026-12-22T10:10:32.000Z"
   },
   "zh/computer-graphics/GAMES202.md": {
-    "hash": "e076fcedad8c20f10d142e51275bdbfd5515f843f82934f0af12944b550fc018",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "d81b9be04a2da3443c94a5f90240a86e516d814f7f7b487a65063377de8f79e9",
+    "lastModified": "2026-12-22T09:02:16.000Z"
   },
   "zh/computer-graphics/USTC ComputerGraphics.md": {
-    "hash": "7bd146a8a3d75c5ef59b9262d963d4a158257032869863de4fb70e566494aeb9",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "17f1d588e467cf6ef16044ee2bee6f65cb48233f663191ea64f25c46b60e9dcc",
+    "lastModified": "2026-12-21T13:55:37.000Z"
   },
   "zh/computer-networks/CS144.md": {
     "hash": "0b803bd447c6158e7a476074be604b26b78a8b40ad4d56ea520bc49a4260efe5",
