@@ -1625,6 +1625,29 @@ test('GAMES101 assignments 5–7 use the archive executable name in both locales
   }
 })
 
+test('GAMES101 distinguishes the Assignment 0 transformation from the Assignment 1 rasterizer', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/GAMES101')
+      const en = locale === 'en'
+      const assignment0 = course.content.split('\n').find(line => line.startsWith(en ? '- **Assignment 0 ' : '- **作业 0 ')) || ''
+      const assignment1 = course.content.split('\n').find(line => line.startsWith(en ? '- **Assignment 1 ' : '- **作业 1 ')) || ''
+      const week1 = course.content.split(en ? '### Week 1:' : '### 第 1 周：')[1]?.split('\n### ')[0] || ''
+      const week2 = course.content.split(en ? '### Week 2:' : '### 第 2 周：')[1]?.split('\n### ')[0] || ''
+
+      for (const section of [assignment0, week1]) {
+        assert.match(section, /`\.\/Transformation`/)
+        assert.match(section, en ? /homogeneous coordinates.*\(2, ?1\).*45° counterclockwise.*then translate.*\(1, ?2\)/ : /齐次坐标.*\(2, ?1\).*逆时针旋转 45°.*再平移.*\(1, ?2\)/)
+        assert.match(section, /\(1\.70711, ?4\.12132\)/)
+        assert.doesNotMatch(section, /\.\/Rasterizer/)
+      }
+      for (const section of [assignment1, week2]) {
+        assert.match(section, /`\.\/Rasterizer -r 20 image\.png`/)
+      }
+    })
+  }
+})
+
 test('GAMES101 explains the unavailable Assignment 3 starter in both locales', async () => {
   const path = 'computer-graphics/GAMES101'
   const archive = 'http://games-cn.org/forums/topic/allhw/'

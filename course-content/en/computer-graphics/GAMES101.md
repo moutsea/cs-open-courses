@@ -22,9 +22,9 @@ Lecture videos are public on Bilibili and the GAMES site. The UCSB page and BBS 
 
 ## Assignments, Environment, and Checks
 
-Assignments are C++ programs built with CMake. The early rasterizer assignments use Eigen and OpenCV; the rope simulation needs OpenGL, FreeType, and RandR. The original setup document recommends a supplied Ubuntu 18.04 virtual machine and Visual Studio Code, while the later ray-tracing assignments use small self-contained CMake projects. The course provides eight programming assignments plus one final project; the optional Assignment 0 only sets up the environment.
+Assignments are C++ programs built with CMake. The early rasterizer assignments use Eigen and OpenCV; the rope simulation needs OpenGL, FreeType, and RandR. The original setup document recommends a supplied Ubuntu 18.04 virtual machine and Visual Studio Code, while the later ray-tracing assignments use small self-contained CMake projects. The course provides eight programming assignments plus one final project; the optional Assignment 0 introduces transforms and the build workflow.
 
-- **Assignment 0 — Environment (optional):** Mount the provided virtual disk or prepare a local C++ toolchain with CMake, OpenCV, and Eigen; copy and build the rasterizer framework. Check: the executable runs and produces its sample output. Pitfall: the 2020 virtual machine image is outdated; a local compiler and updated library packages are often easier than repairing the old image.
+- **Assignment 0 — Setup and a 2D transformation (optional):** Use the provided virtual machine or a local C++ toolchain with CMake and Eigen. In homogeneous coordinates, rotate `(2, 1)` by 45° counterclockwise about the origin, then translate by `(1, 2)`. Build with CMake and run `./Transformation`. The result should be approximately `(1.70711, 4.12132)`. Pitfall: the 2020 virtual machine image is outdated; a local compiler and updated library packages are often easier than repairing the old image.
 - **Assignment 1 — Rotation and projection:** Fill `get_model_matrix` with a rotation around the z-axis and `get_projection_matrix` with a perspective projection. Check: `./Rasterizer -r 20 image.png` draws the wireframe triangle at the expected orientation and position. Pitfall: the sign convention of `zNear`/`zFar` and the reversed depth convention can flip the image; verify the projection derivation rather than copying matrix entries.
 - **Assignment 2 — Triangles and Z-buffering:** Implement `rasterize_triangle` and `insideTriangle`, interpolate depth, and maintain a depth buffer. The optional extension adds 2×2 supersampling. Check: `./Rasterizer` draws solid triangles with correct occlusion and no abnormal dark borders; the README and result image are included. Pitfall: depth is stored reversed and positive; supersampling requires a separate sample list with per-sample depth, not one depth per pixel.
 - **Assignment 3 — Pipeline and shading:** Interpolate normals, colors, and texture coordinates in the rasterizer, then implement Blinn-Phong shading, texture shading, bump mapping, and displacement mapping in the original shader exercises. The official starter download was unavailable when checked. Check: render `normal.png`, `phong.png`, `texture.png`, `bump.png`, and `displacement.png` and compare them against the expected lighting and surface detail. Pitfall: bump and displacement mapping depend on tangent-space basis vectors and normalized normals; texture coordinates must be interpolated perspective-correctly.
@@ -46,13 +46,13 @@ The twenty-two lectures are grouped into ten study weeks following the course or
 ### Week 1: Overview, vectors, and setup
 
 - **Topic:** Course overview, vectors, linear algebra, and the graphics pipeline.
-- **Practice:** Watch the opening lectures, prepare a C++ toolchain, and build the rasterizer framework.
-- **Checkable output:** A compiling framework, a runnable `./Rasterizer`, and notes on vector and matrix operations.
+- **Practice:** Watch the opening lectures and set up CMake and Eigen. In homogeneous coordinates, rotate `(2, 1)` by 45° counterclockwise about the origin, then translate by `(1, 2)`.
+- **Checkable output:** Run `./Transformation` and verify that it returns approximately `(1.70711, 4.12132)`. Keep notes on the matrix multiplication order.
 
 ### Week 2: Transformations and Assignment 1
 
 - **Topic:** 2D and 3D transformations, model/view/projection transforms, and viewport mapping.
-- **Practice:** Implement the rotation and perspective projection matrices and run Assignment 1 with a 20-degree rotation.
+- **Practice:** Implement the rotation and perspective projection matrices and run `./Rasterizer -r 20 image.png` for Assignment 1.
 - **Checkable output:** `image.png` showing the wireframe triangle at the expected position, plus the derived matrix formulas.
 
 ### Week 3: Rasterization and Assignment 2
