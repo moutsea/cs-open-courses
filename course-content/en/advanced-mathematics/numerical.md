@@ -56,8 +56,8 @@ This eight-week sequence follows the seven topics in the Fall 2023 syllabus plus
 ### Week 1: Floating point, norms, and error analysis
 
 - **Topic:** Floating-point representation, machine epsilon, normed spaces, conditioning, and stability (syllabus Topic 1; problem set 1).
-- **Practice:** Compute machine epsilon in Julia; compare absolute and relative error for catastrophic cancellation; compute 1-norm, 2-norm, and infinity-norm of a small matrix.
-- **Checkable output:** A table of machine epsilon and norm values checked against Julia's `eps` and `LinearAlgebra.norm`, plus a written conditioning analysis.
+- **Practice:** Compute machine epsilon in Julia and compare absolute and relative error for catastrophic cancellation. Compute the induced matrix norms of `[1 2; 3 4]` for p = 1, 2, and ∞, using Problem Set 1, Question 8(a) for the infinity-norm example.
+- **Checkable output:** A table checked against Julia's `eps` and `LinearAlgebra.opnorm(A, p)` with `1`, `2`, and `Inf`, plus a written conditioning analysis. Confirm that the infinity norm is the maximum absolute row sum of 7.
 
 ### Week 2: Direct methods for linear systems
 

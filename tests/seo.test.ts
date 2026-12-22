@@ -24,6 +24,18 @@ import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`MIT 18.330 checks induced matrix norms with Julia opnorm (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 1:' : '第 1 周：')) ?? ''
+    assert.match(week, locale === 'en' ? /induced matrix norms/ : /诱导矩阵范数/)
+    assert.match(week, /\[1 2; 3 4\]/)
+    assert.match(week, /`LinearAlgebra\.opnorm\(A, p\)`.*`1`.*`2`.*`Inf`/)
+    const infinityNorm = week.match(locale === 'en' ? /maximum absolute row sum of (\d+)/ : /最大绝对行和，结果为 (\d+)/)
+    assert.ok(infinityNorm, week)
+    assert.equal(Number(infinityNorm[1]), Math.max(Math.abs(1) + Math.abs(2), Math.abs(3) + Math.abs(4)))
+    assert.doesNotMatch(week, /`LinearAlgebra\.norm/)
+  })
+
   test(`CS 70 gives the correct polynomial degree for each practice exercise (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/CS70')
     const exercise = course.content.split('\n').find(line => line.includes('2-of-3 Shamir')) ?? ''
