@@ -626,6 +626,23 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+test('Missing Semester overview links to the Chinese guide for subtitle resources', async () => {
+  const path = ['programming-introduction', 'MIT-Missing-Semester']
+  const english = renderPage('en', await CoursePage({ params: Promise.resolve({ locale: 'en', path }) }))
+  const overview = [...english.querySelectorAll('article p')].find(p => p.textContent?.includes('Bilibili subtitle collections'))
+  const link = overview?.querySelector('a[href="/zh/course/programming-introduction/MIT-Missing-Semester"]')
+  assert.ok(link, 'missing link from the English overview to the Chinese guide')
+  assert.match(link.textContent ?? '', /Chinese version/i)
+  assert.match(overview?.textContent ?? '', /Course Resources/)
+
+  const chinese = renderPage('zh', await CoursePage({ params: Promise.resolve({ locale: 'zh', path }) }))
+  for (const href of [
+    'https://missing-semester-cn.github.io/',
+    'https://space.bilibili.com/1010983811?spm_id_from=333.337.search-card.all.click',
+    'https://space.bilibili.com/518734451?spm_id_from=333.337.search-card.all.click',
+  ]) assert.ok(chinese.querySelector(`article li a[href="${href}"]`), 'missing Chinese resource ' + href)
+})
+
 for (const locale of ['en', 'zh'] as const) {
   test('CS106B resources label the Stanford redirect as the Autumn 2026 archive (' + locale + ')', async () => {
     const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'CS106B_CS106X'] })
