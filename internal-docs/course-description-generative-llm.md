@@ -196,6 +196,14 @@ PR #13 的复审基线为 `b191994d4dc9`，输入版本为 `497c6d7ebb16`。本�
 - 最终串行验证：`npm run test:seo` 805 项、`npm run test:ui` 32 项、`npm run test:gaps` 124 项、`npm run test:analytics` 119 项、`npm run test:admin` 53 项全部通过（共 1133 项）；`node_modules/.bin/tsc --noEmit` 与 `npm run lint` 退出码 0；`NEXT_TELEMETRY_DISABLED=1 npm run build` 退出码 0。
 - 生产构建 `.next/server/app/zh/course/deep-generative-models/large-language-models/{Full-Stack-Deep-Learning,CS324,CMU11-667,HuggingFace-LLM-Course}.html` 中已核对重组后的中文访问说明、项目建议与证书表述。
 
+## 2026-12-23 Berkeley LLM Agents 项目交付复审返工
+
+- `896c275` 对照 Berkeley 秋季 2024 课程的 Enrollment and Grading 评分表，修正双语「步骤与产出」。2 学分项目需提交提案、完成两次里程碑、做最终展示并提交报告，报告可采用 LLM 相关方向的调研综述。3–4 学分项目另需提交与 LLM 交互的实现。2 学分的展示占总成绩 15%。
+- 双语课程页的新增渲染回归在旧正文上均失败，修订后均通过。生产 HTML 中复核了两种语言的交付要求。
+- `5d465c4` 在正文提交后执行 `npm run data:generate`，更新两条课程修订记录。核对了正文 SHA-256、Git 提交时间与构建站点地图的 `lastmod`。构建再次生成数据后工作区无差异。
+- 串行验证通过 1,135 项测试，以及类型检查、lint、生产构建和 `git diff --check`。构建生成 443 个静态页面，并复核本卡 40 个页面的唯一 H1、核对日期、canonical 和双语备用链接。
+- 本轮复审以 `387bd573a1b4ad7b41f5a7f2728f2590a3c8904d` 为基线，覆盖 C11 的完整差异。
+
 ## 回滚
 
 1. 从复审基线 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 到本卡合入版本提取 C11 的差异。撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目和本文。保留其他卡片及后续独立修改。
