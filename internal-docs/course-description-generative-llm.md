@@ -206,6 +206,6 @@ PR #13 的复审基线为 `b191994d4dc9`，输入版本为 `497c6d7ebb16`。本�
 
 ## 回滚
 
-1. 从复审基线 `b191994d4dc933eaf912c0849b5ca2e8432825d9` 到本卡合入版本提取 C11 的差异。撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目和本文。保留其他卡片及后续独立修改。
-2. 撤销本卡在 `tests/seo.test.ts` 和 `tests/course-rendering.test.tsx` 的**完整差异**，包括新增测试、辅助函数以及对既有断言和调用处的调整。在当前分支反向应用本卡的差异，遇到冲突按改动归属逐段处理。保留两份测试文件中其他卡片的改动。
+1. 以整卡复审基线 `387bd573a1b4ad7b41f5a7f2728f2590a3c8904d` 和本卡合入时的提交为上下界提取 C11 差异。撤销 40 个目标 Markdown、`src/data/course-guides.ts` 中 `deep-generative-models/roadmap` 条目和本文。保留其他卡片及后续独立修改。
+2. 用同一对提交对 `tests/seo.test.ts` 和 `tests/course-rendering.test.tsx` 执行 `git diff`，提取本卡的完整测试差异。核对补丁中只含本卡新增或调整的测试、辅助函数和调用。用 `git apply --reverse --check` 检查能否应用，再在当前分支反向应用。遇到冲突时按改动归属逐段处理，保留 CS148 等其他卡片及后续的独立改动。
 3. 提交回滚后的正文，执行 `npm run data:generate`。核对 `course-revisions.json` 的正文哈希与恢复后的 Markdown 一致，修订时间以 Git 历史为准。核对 `course-search-index.json` 的目标条目恢复原内容，确认 `catalog-routes.json` 和其他卡片的数据仍正确。执行 `npm run test:seo`，确认恢复的正文与保留的回归断言一致。
