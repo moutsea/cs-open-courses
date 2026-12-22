@@ -24,6 +24,16 @@ import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
 
 for (const locale of ['en', 'zh'] as const) {
+  test('MIT 18.330 proposal checklist matches the archive (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
+    const proposal = course.content.split('\n').find(line => line.startsWith(locale === 'en'
+      ? '- **Stage 1: Proposal.**' : '- **阶段一：提案。**')) ?? ''
+    assert.match(proposal, locale === 'en'
+      ? /one-page proposal explaining the topic.*outline and planned references are optional.*no minimum number of references/
+      : /一页提案说明选题.*提纲和拟用文献均可选.*文献没有最低篇数/)
+    assert.doesNotMatch(proposal, /at least three references|至少三篇/)
+  })
+
   test(`MIT 18.330 checks induced matrix norms with Julia opnorm (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
     const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 1:' : '第 1 周：')) ?? ''

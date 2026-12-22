@@ -39,11 +39,11 @@ The Fall 2023 syllabus assigns seven problem sets, each covering one major topic
 
 ## Projects and Practice
 
-The Fall 2023 course includes an official final project: a technical report on a numerical subject related to the course but not covered in depth in class or on a problem set, roughly equivalent to one 75-minute lecture (usually 5–10 typed pages), with an approved one-page proposal and formal citations. Steps and checks below summarize the official instructions and add a self-designed coding check; the coding extension is not an official requirement.
+The Fall 2023 course includes an official final project: a technical report on a numerical subject related to the course but not covered in depth in class or on a problem set, roughly equivalent to one 75-minute lecture (usually 5–10 typed pages). The report follows approval of a one-page topic proposal and must formally cite all sources used. Steps and checks below summarize the official instructions and add a self-designed coding check; the coding extension is not an official requirement.
 
 **Official final project (Fall 2023 archive).**
 
-- **Stage 1: Proposal.** Choose a topic such as the QR algorithm, conjugate gradient, multigrid, finite elements, or stochastic differential equations; write a one-page proposal with scope and references. **Check:** the proposal states the topic, intended sections, and at least three references, and is submitted on time in the archived schedule.
+- **Stage 1: Proposal.** Choose a topic such as the QR algorithm, conjugate gradient, multigrid, finite elements, or stochastic differential equations. **Check:** submit a one-page proposal explaining the topic by the archived deadline. An outline and planned references are optional, with no minimum number of references.
 - **Stage 2: Mathematical development.** Define every object precisely, derive the method, prove convergence or stability where appropriate, and state assumptions. **Check:** each theorem/derivation has explicit hypotheses; numerical examples include exact values or tolerances.
 - **Stage 3: Report and citations.** Write 5–10 pages with a logical introduction, examples, and properly cited sources. **Check:** structure, clarity, correctness, writing style, and citations are self-scored against the 25-point rubric before submission.
 - **Self-designed coding check (not official).** Implement one algorithm from the report in Julia and compare it with a reference implementation or analytic solution. **Check:** error decays at the predicted order and the measured convergence order is reported.
