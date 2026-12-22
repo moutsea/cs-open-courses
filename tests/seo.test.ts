@@ -3055,6 +3055,14 @@ test('Nand2Tetris Project 7 tests VM input and translated assembly in their resp
   }
 })
 
+test('Chinese CA explains when to use the current lab handouts and archived recordings', async () => {
+  const coursePath = 'computer-architecture/CA'
+  const { content, contentLocale } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+  const resources = html.match(/<h2[^>]*>资源汇总<\/h2>\s*<p>(.*?)<\/p>/)?.[1] ?? ''
+  assert.match(resources, /做实验.*所选学期的讲义.*旧版录像.*复习.*核对实验要求/)
+})
+
 test('Chinese CSAPP renders the restored baseline links and credits', async () => {
   const coursePath = 'computer-systems-basics/CSAPP'
   const { course, facts } = await loadCourse('zh', coursePath)
