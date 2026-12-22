@@ -71,8 +71,8 @@ This eight-week sequence follows the textbook's main themes and lecture order. I
 ### Week 4: Bayesian inference and probabilistic models
 
 - **Topic:** Bayes' rule, priors, likelihoods, model comparison, and Occam factors (Chapters 20–28).
-- **Practice:** Compute a posterior for a coin-bias problem with a beta prior and verify the normalising constant by exact summation.
-- **Checkable output:** Posterior mean and credible interval, exact partition function, and a discussion of how the prior changes the result.
+- **Practice:** Give the heads probability p a Beta(1, 1) prior and observe heads followed by tails. Derive the Beta(2, 2) posterior and integrate the likelihood against the prior to obtain the marginal likelihood ∫₀¹ p(1−p) dp = 1/6.
+- **Checkable output:** Posterior mean and credible interval, a derivation of the marginal likelihood, and a discussion of how the prior changes the result.
 
 ### Week 5: Message passing and LDPC codes
 

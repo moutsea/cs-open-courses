@@ -24,6 +24,18 @@ import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
 
 for (const locale of ['en', 'zh'] as const) {
+  test('MacKay Week 4 integrates the continuous coin-bias prior (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'advanced-mathematics/The_Information_Theory_Pattern_Recognition_and_Neural_Networks')
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 4:' : '第 4 周：')) ?? ''
+    assert.match(week, /Beta\(1, 1\)/)
+    assert.match(week, locale === 'en' ? /heads followed by tails/ : /先正面后反面/)
+    assert.match(week, /Beta\(2, 2\)/)
+    const evidence = week.match(/∫₀¹ p\(1−p\) dp = 1\/(\d+)/)
+    assert.ok(evidence, week)
+    assert.ok(Math.abs(1 / Number(evidence[1]) - (1 / 2 - 1 / 3)) < 1e-12)
+    assert.doesNotMatch(week, /exact summation|精确求和/)
+  })
+
   test('MIT 18.330 proposal checklist matches the archive (' + locale + ')', async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
     const proposal = course.content.split('\n').find(line => line.startsWith(locale === 'en'
