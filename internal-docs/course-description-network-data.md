@@ -284,6 +284,16 @@ Generated SEO routes and 296 course revisions
 - 修前回归组为 60/92，32 项新增用例全部按预期失败。修后定向检查 92/92。随后串行通过 `npm run test:seo`（533/533）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
 - 用 Chromium 在 375px 视口加载生产构建的 HTML 和 CSS，验证整卡 22 个课程页的元数据、双语链接、JSON-LD、八周计划及 70 项可见正文和指南断言。页面均无文档级横向溢出。课程作业和专用硬件未实测。
 
+## 第十三轮评审返工
+
+2026-12-23（新加坡时间）复核，修前为 `499652fc60e1dd70f0a84dd9447b864e08e02257`。本轮修复一项 P1，涉及 CS149 Assignment 1 的校外自学路线。
+
+- 对照 Stanford [Assignment 1 README 的 Program 5 和 6](https://github.com/stanford-cs149/asst1/blob/master/README.md#L357-L392)、[Program 6 公开目录](https://github.com/stanford-cs149/asst1/tree/master/prog6_kmeans)、[数据读取源码](https://github.com/stanford-cs149/asst1/blob/master/prog6_kmeans/main.cpp#L90-L93)和 [Makefile](https://github.com/stanford-cs149/asst1/blob/master/prog6_kmeans/Makefile)。公开目录缺少 `data.dat`。有权限时可通过 Stanford AFS 链接或用 SUNet ID 从 myth 复制，程序固定读取 `./data.dat`。
+- `38a0dc7` 同步更新双语正文和指南。第 1 周保留 Program 1–4，第 2 周在本机比较 Program 5 SAXPY 启用与不启用 ISPC 任务的耗时。无数据时提交给自己核对的本地报告覆盖 Program 1–5 并注明跳过 Program 6。有授权数据时补做 Program 6，在 `prog6_kmeans` 构建运行，核对收敛与聚类结果并记录优化前后耗时。保留校内评分条件及 Assignment 2 的 `runtasks` 验收。定向检查覆盖双语第 2 周、Assignment 1 段落和指南，修前 0/6，修后 6/6。
+- 正文提交后运行 `npm run data:generate`。仅两条 CS149 修订记录变化（`fcfcdd1`），目录路由和搜索索引无差异。提交后再生成，派生文件无差异。
+- 串行通过 `npm run test:seo`（533/533）、`npm run test:ui`（30/30）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（445/445 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
+- Chromium 在 375px 视口加载生产 HTML 和 CSS，整卡 22 页的元数据、双语链接、JSON-LD、八周计划和 70 项可见正文及指南检查通过，无文档级横向溢出。未运行课程作业，也未使用专用硬件或课程数据实测。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS168 Fall 2026 主页断言（恢复原 `su26` 期望或保留归档检查并说明）、本说明与派生数据，并在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
