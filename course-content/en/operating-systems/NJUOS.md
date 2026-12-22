@@ -49,8 +49,8 @@ Checked on 2026-12-21. The current offering is Spring 2026 at jyywiki.cn/OS/2026
 ### Week 6: Concurrency bugs, parallelism, and async I/O
 
 - **Topic:** Races, deadlocks, parallel data structures, event loops, and HTTP serving.
-- **Practice:** Complete M7 httpd and run a small benchmark with concurrent clients.
-- **Checkable output:** Passing M7 tests, concurrent request log, and a note on blocking vs event-driven design.
+- **Practice:** Follow the [M7 httpd handout](https://jyywiki.cn/OS/2026/labs/M7.md) and have `GET /cgi-bin/…` execute the requested CGI program. Process incoming requests in parallel, with at most four requests at a time.
+- **Checkable output:** Verify the CGI response body and status codes, including 404 for an invalid path or missing script and 500 for execution failure. Overlap five requests, sending a slow request first and letting a faster one finish ahead of it. Check the concurrency limit and verify that logs appear on stdout in arrival order and flush each entry. Include a note on blocking vs event-driven design.
 
 ### Week 7: Persistence, devices, and file-system API
 
@@ -76,7 +76,7 @@ All nine labs use the same Git workbench; `make` records work in `.shadow` and t
 - **M4 crepl:** Steps: implement the C read-eval-print loop/compile-run behavior required by the lab. Check: all input programs compile/run with correct statuses and outputs. Pitfalls: shell quoting, timeout/child cleanup, and compiler error handling.
 - **M5 mymalloc:** Steps: implement a thread-safe allocator with alignment, reuse, and safe metadata. Check: correctness/stress tests pass and memory is not corrupted. Pitfalls: free-list races, alignment errors, and coalescing bugs.
 - **M6 gpt.c:** Manually download `gpt2_124M.bin` into the lab directory and parallelize the supplied serial GPT-2 inference code. For identical inputs, compare the output tokens from both versions one by one. The sequences must match exactly and contain 10 tokens including the input. Exclude model loading and time the same workload over multiple inference rounds. Verify near-linear speedup over the serial version, approaching k-fold on k processors.
-- **M7 httpd:** Steps: implement an HTTP server with concurrent request handling and robust parsing. Check: test client receives correct responses under concurrency. Pitfalls: partial reads, blocking writes, malformed request handling, and fd leaks.
+- **M7 httpd:** For `GET /cgi-bin/…`, execute the CGI program with `REQUEST_METHOD` and `QUERY_STRING` set and return its output as the HTTP response. Verify the CGI response body and status codes, including a status from the program such as 403. Return 404 for an invalid path or missing script and 500 for execution failure. Overlap five requests and confirm that the server executes at most four requests at a time. Send a slow request first and let a faster one finish ahead of it. Use `log_request` to write each path and its actual status to stdout in arrival order, and call `fflush` to flush each entry.
 - **M8 fsrecov:** Recover complete BMP files from a quick-formatted FAT32 disk image. Compute each recovered file’s SHA-1 with `sha1sum` and write to standard output one line per file, with the checksum first and the filename second. Verify that both the SHA-1 and filename match the reference output. Check file boundaries and filenames when a line differs.
 - **M9 libkvdb:** Steps: implement the key-value persistence layer required by the lab, handling records and recovery. Check: supplied read/write/recovery tests pass. Pitfalls: torn writes, stale indexes, and resource leaks.
 

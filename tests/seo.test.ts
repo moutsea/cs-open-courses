@@ -2616,6 +2616,26 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M6.md"'), 'Week 5 handout')
   })
 
+  test(`NJU OS M7 renders CGI, concurrency, and log order checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M7 httpd[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 6', week], ['M7 project', project]]) {
+      for (const fact of [
+        /<code>GET \/cgi-bin\/.*?<\/code>.*execut.*CGI|<code>GET \/cgi-bin\/.*?<\/code>.*执行 CGI/i,
+        /CGI.*(?:response body|响应正文)/i,
+        /(?:status codes?|状态码).*404.*500/i,
+        /at most four requests at a time|最多同时执行 4 个请求/i,
+        /(?:slow request first.*faster|慢请求先到.*快请求)/i,
+        /(?:log.*arrival order.*flush each|日志.*到达顺序.*逐条刷新)/i,
+      ]) assert.match(copy.replace(/\s+/g, ' '), fact, section)
+    }
+    for (const name of ['REQUEST_METHOD', 'QUERY_STRING', 'log_request', 'fflush']) assert.ok(project.includes(`<code>${name}</code>`), name)
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M7.md"'), 'Week 6 handout')
+  })
+
   test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/COS217'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
