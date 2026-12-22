@@ -991,6 +991,18 @@ for (const locale of ['en', 'zh'] as const) {
       if ([1, 3, 4].includes(n)) assert.match(check, /src\/main\.cpp.*\btrue\b.*\bfalse\b/)
     }
   })
+
+  test('AUT1400 HW1 directs learners to declare the interfaces before implementing them (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'cpp', 'AUT1400'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const assignment = courseSection(document, /^(Homework|作业) 1[:：]/)
+    const week = courseSection(document, /^(Week 1:|第 1 周：)/)
+    for (const steps of [assignment.firstElementChild, week.children[1]]) {
+      assert.match(steps?.textContent ?? '', locale === 'zh'
+        ? /README.*先在 include\/hw1\.h.*Matrix.*algebra.*声明.*再在 src\/hw1\.cpp.*实现/
+        : /README.*first.*include\/hw1\.h.*Matrix.*declare.*algebra.*Then implement.*src\/hw1\.cpp/)
+    }
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
