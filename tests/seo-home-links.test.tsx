@@ -1212,7 +1212,9 @@ for (const locale of ['en', 'zh'] as const) {
     const document = renderPage(locale, await CoursePage({ params: Promise.resolve({ locale, path: ['programming-introduction', 'rust', 'cs431'] }) }))
     const plan = [...document.querySelectorAll('article h2')].find(node => /^(Weekly Self-Study Plan|自学周计划)$/.test(node.textContent ?? ''))
     const introduction = plan?.nextElementSibling?.textContent ?? ''
-    assert.match(introduction, locale === 'en' ? /14 teaching weeks and 2 exam weeks/ : /14 个教学周和 2 个考试周/)
+    assert.match(introduction, locale === 'en'
+      ? /^The official semester has 14 teaching weeks and 2 exam weeks\. This twelve-week self-study plan groups topics with homework and sets aside time for review\./
+      : /^官方学期有 14 个教学周和 2 个考试周。这份 12 周自学计划按主题安排课程内容和作业，并留出时间复习。/)
     const weeks = [...document.querySelectorAll('article h3')].flatMap(node => {
       const week = /^(?:Week |第 )(\d+)(?::| 周：)/.exec(node.textContent ?? '')
       return week ? [Number(week[1])] : []
