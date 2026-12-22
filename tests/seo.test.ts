@@ -3820,6 +3820,22 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`NJU OS M3 renders the judge's syscall timing output requirements (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M3 sperf[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 3', week], ['M3 project', project]]) {
+      assert.match(copy, /<code>sperf COMMAND \[ARG\]\.\.\.<\/code>/, section)
+      assert.match(copy, /top five system calls by share of syscall time|按系统调用耗时占比输出前五项/i, section)
+      assert.match(copy, /80 NUL bytes.*flush|80 个 NUL 字节.*刷新/i, section)
+      assert.match(copy, /about 10 reports per second.*continuous system calls|系统调用持续发生时约每秒输出 10 次/i, section)
+    }
+    assert.match(project, /<code>name \(XX%\)<\/code>/)
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M3.md"'), 'Week 3 handout')
+  })
+
   test(`NJU OS M6 renders the model setup and parallel inference checks (${locale})`, async () => {
     const coursePath = 'operating-systems/NJUOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

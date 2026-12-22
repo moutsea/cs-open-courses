@@ -305,6 +305,8 @@ Generated SEO routes and 296 course revisions
 
 - CS110 作业 2。复核 [Winter 2020 公开讲义](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/assign2/)的 Getting started 与 Building, running, testing。双语概述、首周和项目说明区分公开讲义与 Myth 个人 starter 仓库、v6 测试镜像及 `.gold` 输出。校外练习用自制 v6 小镜像和手写预期，通过 `diff`、`cmp` 及路径缺失检查验证目录查找和文件读取。双语页面渲染回归从 0/2 通过变为 2/2 通过。
 
+- NJUOS M3。按 [M3 讲义](https://jyywiki.cn/OS/2026/labs/M3.md)第 2–3 节，将双语第 3 周和项目验收改为启动指定命令、按系统调用耗时占比输出前五项。每轮以 80 个 NUL 字节结束并刷新，持续有调用时每秒约 10 轮。用管道检查进程运行时的输出。双语页面渲染回归从 0/2 通过变为 2/2 通过。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

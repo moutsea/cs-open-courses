@@ -31,8 +31,8 @@ Checked on 2026-12-21. The current offering is Spring 2026 at jyywiki.cn/OS/2026
 ### Week 3: C libraries, linking, and loading
 
 - **Topic:** libc, dynamic linking, ELF loading, and runtime relocation.
-- **Practice:** Complete M3 sperf and M4 crepl; inspect ELF sections/symbols with `readelf` and `nm`.
-- **Checkable output:** Passing M3/M4 tests and a written ELF/linking walkthrough explaining a loaded program's mappings.
+- **Practice:** Use [M3 sperf](https://jyywiki.cn/OS/2026/labs/M3.md) to launch a single-threaded command with `sperf COMMAND [ARG]...` and profile its system calls. Complete M4 crepl and inspect ELF sections and symbols with `readelf` and `nm`.
+- **Checkable output:** Capture M3 stdout through a pipe. Check that each report lists the top five system calls by share of syscall time, ends with 80 NUL bytes, and is flushed. Check for about 10 reports per second during continuous system calls. Include passing M4 tests and a written ELF/linking walkthrough explaining a loaded program's mappings.
 
 ### Week 4: Concurrency and mutual exclusion
 
@@ -72,7 +72,7 @@ All nine labs use the same Git workbench; `make` records work in `.shadow` and t
 
 - **M1 labyrinth:** Steps: navigate the supplied program/state environment and implement the required path/search operations. Check: local tests pass on provided maps and edge cases. Pitfalls: not treating the program as a state machine and ignoring input-buffer limits.
 - **M2 pstree:** Steps: inspect process information, build the process tree, and print it in the required format. Check: output matches the reference tree for test processes. Pitfalls: pid/ppid races, zombie handling, and formatting differences.
-- **M3 sperf:** Steps: implement the specified profiler/performance observation exercise. Check: measured counts/timings agree with the test harness. Pitfalls: sampling overhead distorting results and misreading symbol/section data.
+- **M3 sperf:** Implement `sperf COMMAND [ARG]...`. Resolve the command through `PATH` unless it is an absolute path, pass the supplied arguments, and profile the launched program's system calls. Each report lists the top five system calls by share of syscall time, with each lowercase name listed once as `name (XX%)`. End each report with 80 NUL bytes and flush stdout. Pipe stdout to a local checker and verify that reports arrive while the target runs, at about 10 reports per second during continuous system calls. Exit when the target exits.
 - **M4 crepl:** Steps: implement the C read-eval-print loop/compile-run behavior required by the lab. Check: all input programs compile/run with correct statuses and outputs. Pitfalls: shell quoting, timeout/child cleanup, and compiler error handling.
 - **M5 mymalloc:** Steps: implement a thread-safe allocator with alignment, reuse, and safe metadata. Check: correctness/stress tests pass and memory is not corrupted. Pitfalls: free-list races, alignment errors, and coalescing bugs.
 - **M6 gpt.c:** Manually download `gpt2_124M.bin` into the lab directory and parallelize the supplied serial GPT-2 inference code. For identical inputs, compare the output tokens from both versions one by one. The sequences must match exactly and contain 10 tokens including the input. Exclude model loading and time the same workload over multiple inference rounds. Verify near-linear speedup over the serial version, approaching k-fold on k processors.
