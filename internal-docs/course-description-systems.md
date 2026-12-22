@@ -25,7 +25,7 @@
 | `computer-systems-basics/COS217` | 重写 | 重写 | 对齐 Fall 2026 公开页 7 个作业（0–6）、armlab/gcc217/ARMv8 工具链与两本教材；保留 Fall 2023 归档链接，标注 Canvas/Ed/armlab 权限 |
 | `computer-systems-basics/CS110` | 重写 | 重写 | 核对 Winter 2022 页面与 Winter 2020 完整归档（7 个带解答 Lab、8 个 Assignment、校方教材 Saltzer & Kaashoek），区分作业 8 不计分背景；保留 @xuzheng465 署名与 CSAPP 补充资料链接 |
 | `computer-systems-basics/CSAPP` | 重写 | 重写 | CMU 站点直连超时，按 Internet Archive 快照（2026-12-21 获取）与检索页核对 Fall 2026 讲师、Spring 2026 L0–L8/50% 实验权重及 Autolab 限制；保留 Panopto、CS:APP 3e 11 Lab 链接并区分公开骨架与受限实验 |
-| `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、Fall 2020 项目 1–3 为双人组、项目 4–6 重新组成三人组，含设计评审与 README 判据；保留中文测试要求的 Fall 2020 projects 链接 |
+| `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、Fall 2020 项目 1–3 为双人组、项目 4–6 重新组成三人组，项目 1–5 有设计评审，项目 6 随代码提交 PDF 设计文档及独立 Python 测试；保留中文测试要求的 Fall 2020 projects 链接 |
 | `operating-systems/CS162` | 重写 | 重写 | 对齐 Fall 2026：Project 0 Pregame–Project 3 File Systems、Homework 0–6、Anderson & Dahlin 第 2 版；保留 Pintos 文档、论文、Quora 链接引用与北大实验记录，标注 bCourses/Autograder 限制 |
 | `operating-systems/HITOS` | 重写 | 重写 | 依据 icourse163 公开数据（41 讲、12 配套实验、3–5 学时/周、2020 归档学期）与蓝桥课程 115 的九个 Linux 0.11 实验单元；核对 Bochs/Ubuntu 替代环境与 as86/Bochs 易错点；保留 `100 hours+` 事实、@TonyWriting 署名 |
 | `operating-systems/MIT6.S081` | 重写 | 重写 | 区分 6.1810 Fall 2026（9 个 Lab、23 次作业）、Fall 2025 归档与 6.S081 Fall 2021 归档（10 个 Lab 含 thread、2021 版 xv6 book）；核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链、WSL2 与 MIT handin 限制；保留全部 xv6 资源、博客与署名引用 |
@@ -50,7 +50,7 @@
 | `computer-systems-basics/COS217` | `cs.princeton.edu/courses/archive/fall26/cos217/{info,classes,assignments,exams}.php`、assignment5/1/4 页、fall23 归档 | 课程页、作业说明、往年考试公开；Canvas/Ed/Zoom/电子保留与 armlab 提交限普林斯顿；armlab 上 gcc217 wrapper + ARMv8 + bash/Emacs/gdb/make/gprof | 对齐 Fall 2026 七个作业（0–6）与教材 K. N. King、Pyeatt/Ughetta；保留 fall23 归档链接与 Topics/Access 锚点 |
 | `computer-systems-basics/CS110` | `web.stanford.edu/class/cs110/`（Winter 2022）、`class/archive/cs/cs110/cs110.1204/`（Winter 2020）、YouTube Spring 2019、ScienceDirect 教材页 | 课程页/归档 Lab 与作业页公开；Gradescope/Ed/Canvas/Panopto 限斯坦福；C/C++、Unix、gdb、Valgrind、Make | 核对官方教材为 Saltzer & Kaashoek，CSAPP PDF 保留为补充参考；记录 7 labs + 8 assignments 与作业 8 取消计分背景；保留 @xuzheng465 署名 |
 | `computer-systems-basics/CSAPP` | Internet Archive 快照（`213/labs.html` 归档于 2026-05-20、`213/schedule.html` 归档于 2026-12-17、`syllabus.pdf` Spring 2026）、检索到的 Fall 2026 列表；`csapp.cs.cmu.edu` 链接 | 2026-12-21 直连 CMU 域名超时；Autolab/Canvas/Ed/Panopto 限 CMU；公开 CS:APP 3e 站点列 11 个 Lab 骨架 | 明确标注核对限制与来源；保留 Panopto 视频 URL、CS:APP 教材与 11 Lab 链接；指南同步 L0–L8/50% 事实 |
-| `operating-systems/COS318` | `cs.princeton.edu/courses/archive/fall20/cos318/`（info/schedule/projects/policies/project1）、fall21 归档；fall26 路径 404 | Fall 2020/2021 页面与项目说明公开；录像、Piazza、Canvas 不公开；环境 Bochs + GCC + Make + IA-32 汇编 + createimage | 保留中文测试要求的 fall20 projects 链接；纠正“设计评审与提交公开”的误解，强调 README/design review 判据；保留 Topics/Access 锚点 |
+| `operating-systems/COS318` | `cs.princeton.edu/courses/archive/fall20/cos318/`（info/schedule/projects/policies/project1/project6）、fall21 归档；fall26 路径 404 | Fall 2020/2021 页面与项目说明公开；录像、Piazza、Canvas 不公开；环境 Bochs + GCC + Make + IA-32 汇编 + createimage | 保留中文测试要求的 fall20 projects 链接；纠正“设计评审与提交公开”的误解，区分项目 1–5 的设计评审与项目 6 的 PDF 和自编测试；保留 Topics/Access 锚点 |
 | `operating-systems/CS162` | `cs162.org/` Fall 2026 首页/日程/resources、Pintos docs 与 proj-pregame/proj-userprog/proj-threads/proj-filesys、benpfaff 论文、PKU gitbook | 课程页、讲座 PDF、项目说明、Pintos 文档公开；bCourses 视频、Zoom、Ed、Gradescope、Autograder 限伯克利；环境为 Pintos + gdb + C/x86 | 对齐 Fall 2026 P0–P3 与 HW0–HW6，替代旧“4 projects/3 projects”混用；保留论文/Quora/PKU 记录链接与 Personal Resources 说明 |
 | `operating-systems/HITOS` | `icourse163.org/course/HIT-1002531008` 课程数据（41 讲、12 实验、3–5 学时/周、2020 学期）、`lanqiao.cn/courses/115` 九个实验单元、`TonyWriting/Linux0.11` README | MOOC 公开可看、认证证书可选付费；蓝桥平台部分功能/SSH 可能需账号或会员；本地 Ubuntu + Bochs + as86/ld86 可复现；Linux 0.11 源码约两万行 | 保留 `100 hours+` 事实字段与全部资源/署名链接；纠正“只看视频”等旧口吻，实验步骤与 Bochs 易错点来自公开实验记录 |
 | `operating-systems/MIT6.S081` | `pdos.csail.mit.edu/6.1810/`（2026 首页、schedule、tools 与 util、syscall、net、fs 讲义）、`/6.1810/2025/`、`/6.828/2021/schedule.html`、xv6 book 2021 PDF 与 mit-pdos xv6 仓库 | 课程站点、讲义、xv6、往年测验公开；Piazza、MIT handin 与线下考试限 MIT；QEMU 7.2+、GDB 8.3+、RISC-V GCC/binutils、make、WSL2/Linux VM | 保留 `Offered by: MIT` 与 xv6/博客/署名链接。返工复核 Fall 2026 的 `xv6-labs-2026`、`util`/`syscall`/`net` 分支、sandbox 与 Tulip；2021 日程列出十项 Lab 作业（含 thread），另有 Guidance，不计入实验 |
@@ -60,7 +60,7 @@
 
 - **去除亲历口吻与翻译腔：** 删除“the best computer architecture course I have ever taken”“The name of the instructor…enough reason”“这门课最精华的部分…就更牛了”“之前一直听说…有幸…”“I had always heard…”等自述与宣传语气；全部改为围绕课程、版本、实验与检查点的第三人称客观说明。中英文按各自语言组织，不逐句翻译。
 - **每页摘要与元数据：** 摘要段均 ≤150 字符并以句号/。结束，无 `...`/`…`；6 个既有指南（`DDCA`、`CS61C`、`CSAPP`、`CS162`、`MIT6.S081`、`NJUOS`）的 `description` 同步重写为 ≤158 字符完整句并更新 `updatedAt: 2026-12-21`，CS61C 中英文标题保持既有测试要求不变。目录、搜索索引与 API 摘要由同一摘要生成。
-- **H1/锚点/链接保留：** 32 个文件保留了既有 H1–H3 标题。CS61C 双语正文保留 `[CS61B](../data-structures-algorithms/CS61B.md)` 与 `Nand2Tetris` 链接，中文版保留 `./N2T.md` 内链。首次评审确认，中文 CSAPP 相对基线缺少 12 个 URL。返工恢复课程录像、九曲阑干与 Arthals 的署名及八篇实验笔记，共 12 个基线 URL。逐条核对渲染后的链接和署名，12 个地址随重定向均返回 HTTP 200。Panopto 入口仍保留，访问需 CMU 账号。
+- **H1/锚点/链接保留：** 32 个文件保留了既有 H1–H3 标题。CS61C 双语正文保留 `[CS61B](../data-structures-algorithms/CS61B.md)` 与 `Nand2Tetris` 链接，中文版保留 `./N2T.md` 内链。首次评审确认，中文 CSAPP 相对基线缺少 12 个 URL。第九轮按已定决定保留其中 11 个 URL，包括课程录像、九曲阑干与 Arthals 的署名及七篇实验笔记。第 12 条 Attack Lab 教程链接移除，无替代链接。双语课程实验范围与中文既有署名继续保留。Panopto 入口仍保留，访问需 CMU 账号。
 - **第一人称与旧自述扫描：** 对 32 个 Markdown 源文件、摘要、SEO 描述、搜索索引与目录摘要扫描英文 `I/me/my/we/us/our` 与中文 `我/咱/笔者/本人/亲测`，以及 `I took the version`、`微信号`、`加微信`、`liangtangjhz` 等残留；正文、摘要与元数据均零命中。人工排除的误报：EE16 H1 中的罗马数字 `I&II`、N2T 课程名 `Nand2Tetris I/II` 与 `Part I/II`、技术缩写 `I/O`、中文书名《程序员的自我修养》。
 - **电路/架构/系统/OS 实验环境：** EE16 核对 Arduino Leonardo、面包板、运放、S1XT33N 小车与 DataHub；EE120 核对 Python/NumPy/SciPy/scikit-learn 六个 notebook；DDCA 核对 Basys 3 + Vivado 九个线下实验；CS61C 核对 Venus、Logisim Evolution、Gradle/Gradescope 与 `61c-teach` starter；CA 核对 SystemVerilog/C 模拟器与 Fall 2026 Labs 1–4 + Bonus 5；COS217 核对 armlab/gcc217/ARMv8；CS110 核对 C/C++/Unix/gdb/Valgrind/Make；COS318 核对 Bochs/GCC/createimage/IA-32；HITOS 核对 Bochs/as86/Linux 0.11；CS162 核对 Pintos/gdb/C/x86；MIT6.S081 核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链；NJUOS 核对 Ubuntu 22.04 容器与本地测试。
 - **版本配套：** CS61C 标明 Fall 2026 与 Su26/Fa24/Fa20 归档；MIT 6.S081 区分 2021 6.S081（10 labs 含 thread + 2021 book）与 Fall 2026 6.1810（9 labs + 当前 book）、Fall 2025 归档；CSAPP 区分 15-213 L0–L8 与 CS:APP 3e 11 个公开骨架；CS162 以 Fall 2026 日程替代旧目录项目数；NJUOS 区分 2026 M1–M9 与 2022 M1–M5+L0–L4；COS318 标注 Fall 2026 归档 404；EE16/EE120 标注伯克利页需 CalNet；CSAPP 标注 CMU 直连超时与快照来源。
@@ -252,6 +252,24 @@ Generated SEO routes and 296 course revisions
 - 受限环境中的 `tsx` CLI 因创建 `/tmp/tsx-1001/20.pipe` 收到 `EPERM`，所以数据生成和测试使用相同 `tsx` loader 由 Node 直接执行。Next.js 默认构建也受沙箱本地 worker 通信限制。获准进行本地构建后，生产模式以 4 个 worker 生成全部 445/445 页，调试 prerender 也通过。构建日志保留既有 middleware 命名约定弃用提示。
 - 用 Node 的 `tsx` loader 顺序运行搜索索引与 SEO 数据生成脚本，生成 148 条搜索记录和 296 条课程版本记录。相对第七轮 head，只有本轮四份双语正文的 SHA-256 与修改时间更新。搜索索引和路由表未变化。生产构建后再次生成，三个派生文件的 SHA-256 均保持不变。
 - 三项每一项都是独立的原子提交，均包含针对性回归。课程实验、判题器和模拟器没有在本轮实际运行。
+
+## 第九轮返工（2026-12-22）
+
+第九轮被评审版本为 `1a68e8825a6ed1940259bb5efa07fed9efc92fd0`。完整 C06 复审仍以 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6` 为基线。合并提交 `373c19f` 纳入当日确认的 `main`（`58eccfdccf78094771178a0d31e3406273b2824a`），其中包括图形学改写和课程标题调整。
+
+| 提交 | 修正与回归 |
+| --- | --- |
+| `882a1ef` | EE16 暴露出系统课页面标题断言仍期待字符串。按课程页面的返回结构检查 `{ absolute: seo.title }`，继续检查社交标题字符串。 |
+| `b850d95` | 依据 [Fall 2020 项目 1](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project1/p1.html)，双语周计划和项目说明要求实现 `createimage.c`。先用给定工具验证引导器，再用自编工具构建镜像并在 Bochs 验证。 |
+| `818f104` | 依据 [Fall 2020 项目 6](https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project6/p6.html)，项目 1–5 有设计评审。项目 6 随最终代码提交五页以内的 PDF 设计文档和独立的自编 Python 测试，写明各项测试用途。双语周计划保留重新挂载后的一致性检查。 |
+| `e86d9a0` | 重写中文 CA 资源段，解释当期实验讲义与旧录像的用途，并检查页面渲染结果。 |
+| `28b669f` | 重写 MIT 6.S081 双语资源段，区分历史题解、自查、Rust 与 C 实现对照及当期讲义，检查署名和链接。 |
+| `b004ad2` | 按已定决定移除中文 CSAPP 第 12 条教程链接。回归检查保留的 11 条链接、署名及视频资源识别。 |
+
+- EE16 标题断言和八条正文渲染断言均先复现失败，再验证通过。这里验证的是站内文案和渲染，未运行课程实验。
+- 重新生成搜索索引和 SEO 数据，共 148 条搜索记录、296 条版本记录。搜索索引和路由表与合并后版本一致。六份本轮正文的哈希更新。12 份图形学正文和哈希保持与 `main` 一致，版本时间由生成器按照主分支合入提交计算。
+- 串行全量测试执行 31 个文件，共 840 条，836 条通过。四条失败都来自 `tests/searchGapIndex.test.ts` 对 MIT 6.031 作业资源的旧预期。在未经 C06 修改的 `58eccfd` 上单独运行该文件，同样四条失败（59/63）。课程已有可用作业，对应查询只缺下载资源。该断言已在另一任务分支的 `b06444f` 修正，尚未进入 `main`。将该补丁应用到独立的主分支快照后，搜索索引测试 63/63 通过。本轮保留现有搜索实现和断言，复审步骤等待全量通过。
+- `npx --no-install tsc --noEmit` 与 `npm run lint` 均通过。生产构建用 4 个 worker 生成 443/443 页，保留基线的 middleware 弃用提示。构建前后三个派生文件的 SHA-256 一致。
 
 ## 回滚
 
