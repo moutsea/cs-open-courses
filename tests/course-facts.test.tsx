@@ -1026,7 +1026,7 @@ test('negative textbook qualifiers do not hide optional reference books or title
 
 test('MIT6.050J summaries and SEO contain the visible reference label without its definition', async () => {
   const course = await readCourse('zh', 'mathematics-basics/information')
-  const expected = 'MIT 面向大一新生的信息论入门课程，Penfield 教授专门为这门课写了一本教材作为课程 notes，内容深入浅出，生动有趣。'
+  const expected = 'MIT 6.050J 是面向大一新生的信息与熵入门课，Penfield 与 Seth Lloyd 合授，配有课程教材和 13 个单元，内容从编码、压缩延伸到量子信息。'
   const facts = extractCourseFacts(course.content, 'zh')
   assert.equal(course.summary, expected)
   assert.equal(getCourseSeo(course, 'zh', facts).description, expected)
