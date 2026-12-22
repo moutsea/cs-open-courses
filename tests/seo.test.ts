@@ -1486,6 +1486,24 @@ test('CS148 distinguishes Cycles project deliverables from ray tracer exercises'
   }
 })
 
+test('CS148 HW2 and week 2 describe the three Blender deliverables', async t => {
+  for (const locale of ['en', 'zh'] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, 'computer-graphics/CS148')
+      const en = locale === 'en'
+      const hw2 = course.content.split('\n').find(line => /^- \*\*\[?HW2\b/.test(line)) || ''
+      const week2 = course.content.split(en ? '### Week 2:' : '### 第 2 周：')[1]?.split('\n### ')[0] || ''
+      for (const text of [hw2, week2]) {
+        assert.match(text, en ? /write.*cube OBJ.*import/i : /编写.*立方体.*OBJ.*导入/)
+        assert.match(text, en ? /four.*cone.*script.*Blender GUI/i : /脚本.*Blender GUI.*四组圆锥变换/)
+        assert.match(text, en ? /compare|match/i : /比对|一致/)
+        assert.match(text, en ? /reference image.*model/i : /参考图.*自建模型/)
+        assert.doesNotMatch(text, en ? /verify camera views|camera\/projection behavior|rendered triangle scene|projection pipeline/i : /验证不同相机视角|相机与投影行为正确|三角形场景渲染图|投影管线说明/)
+      }
+    })
+  }
+})
+
 test('CS148 HW3-HW5 and the weekly plan match the Blender exercises in both locales', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-graphics/CS148')
