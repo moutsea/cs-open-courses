@@ -1607,13 +1607,13 @@ checkReviewedCourseSections('parallel-distributed-systems/CS149', [
     /correctness.*basic workload.*profiler evidence/i],
     [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2/, /基础负载正确性.*profiler 证据/]],
   ['Week 8', [/eligible H100 queue account or course-approved Trainium2 access.*Otherwise, finish the independent kernel exercise/i,
-    /CPU-reference comparison.*local measurements/i],
-    [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2.*没有这些权限时完成自拟内核练习/, /CPU 参考对比.*本地测量/]],
+    /CPU-reference comparison.*local measurements/i, /H100 queue submission or Trainium run record/i],
+    [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2.*没有这些权限时完成自拟内核练习/, /CPU 参考对比.*本地测量/, /H100 队列提交或 Trainium 运行记录/]],
   ['Assignment 4', [/cloud_readme.*start a course-authorized AWS Trainium2 instance/i,
-    /Local machines without Trainium cannot execute this assignment/i],
-    [/cloud_readme.*启动课程授权的 AWS Trainium2 实例/, /本地机器无法执行该作业/]],
-  ['Assignment 5', [/H100 queue.*eligible SUNet ID/i, /Local runs do not replace these checks/i],
-    [/H100 队列.*符合条件的 SUNet ID/, /本地运行不能替代这些检查/]],
+    /CPU simulation can help debug kernels.*official device tests/i],
+    [/cloud_readme.*启动课程授权的 AWS Trainium2 实例/, /CPU 模拟可辅助调试内核.*正式设备测试/]],
+  ['Assignment 5', [/H100 queue.*eligible SUNet ID/i, /Local runs do not replace these checks/i, /CUDA-capable NVIDIA GPU.*eval\.py.*correctness/i],
+    [/H100 队列.*符合条件的 SUNet ID/, /本地运行不能替代这些检查/, /支持 CUDA 的 NVIDIA GPU.*eval\.py.*正确性/]],
 ])
 
 checkReviewedCourseSections('database-systems/CS122', [
