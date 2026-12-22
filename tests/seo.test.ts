@@ -1454,6 +1454,8 @@ test('CS186 guide separates local self-study checks from the ended Fall 2026 sch
     assert.match(guide.steps[0], locale === 'en' ? /local test report/ : /本地测试记录/)
     assert.match(guide.steps[0], locale === 'en' ? /enrolled-student Gradescope activity/ : /在校生的 Gradescope 课程活动/)
     assert.match(guide.version, locale === 'en' ? /Fall 2026, which has ended/ : /已结束的 Fall 2026/)
+    assert.match(guide.steps[1], locale === 'en' ? /public tests locally.*before-and-after plans and costs.*query results/i : /本地运行公开测试.*优化前后的查询计划与代价.*核对查询结果/)
+    assert.match(guide.steps[2], locale === 'en' ? /local tests.*lock requests, waits, grants, upgrades, and releases/i : /运行本地测试.*锁请求、等待、授予、升级和释放轨迹/)
     assert.doesNotMatch(guide.steps[1], /part deadlines|分阶段截止日期/)
   }
 })
@@ -1645,6 +1647,14 @@ checkReviewedCourseSections('computer-networks/CS144', [
 checkReviewedCourseSections('database-systems/CS186', [
   ['Week 1', [/SQL queries.*compare their results with SQLite/i, /local.*test report/i], [/SQL 查询.*SQLite/, /本地.*测试记录/], [/submit.*Vitamin|Vitamin.*submitted/i]],
   ['Week 2', [/Project 2.*public tests/i, /query.*comparison.*report/i], [/Project 2.*公开测试/, /查询.*对比.*记录/], [/Project 1.*2026-09-10.*submit|Project 1.*2026-09-10.*提交/]],
+  ['Week 3', [/public Project 2 tests locally/i, /local Project 3 Part 1 join tests/i],
+    [/本地.*Project 2 公开测试/, /本地 Project 3 Part 1 连接测试/], [/Project 2 submitted|Project 2 已提交/]],
+  ['Week 4', [/before-and-after plans.*costs/i, /matching query results/i],
+    [/优化前后.*计划.*代价/, /一致的查询结果/], [/submit.*2026-10-15|2026-10-15.*提交/]],
+  ['Week 6', [/local Project 4 tests/i, /trace.*lock requests.*waits.*upgrades.*releases/i],
+    [/本地运行 Project 4 测试/, /保存.*锁请求.*等待.*升级.*释放/], [/submit.*2026-11-09|2026-11-09.*提交/]],
+  ['Week 7', [/public Project 5 Recovery tests locally.*abort.*crash.*restart/i],
+    [/本地运行 Project 5 Recovery 公开测试.*中止.*崩溃.*重启/], [/2026-11-23/]],
   ['Project 1', [/public tests locally.*compare query results/i], [/本地运行公开测试.*查询结果与预期输出对比/], [/submit to Gradescope by 2026-09-10|2026-09-10 前提交到 Gradescope/]],
   ['Project 2', [/split nodes on insertion/i, /remove only the key and its record ID/i, /without rebalancing/i, /Empty leaves may remain/],
     [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]],
