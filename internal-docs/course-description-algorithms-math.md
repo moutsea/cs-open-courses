@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | `data-structures-algorithms/6.006` | 重写 | 重写 | Fall 2011 OCW：7 套编程+理论习题、两次测验、期末；Demaine/Devadas；CLRS；Python；Gradetacular 不再提供、用 ZIP 测试数据自评；更新指南 |
 | `data-structures-algorithms/6.046` | 重写 | 重写 | Spring 2015 OCW：10 套证明题、两次各 2 小时晚间测验、期末；Demaine/Devadas/Lynch；CLRS；补全试卷页与证明练习 |
-| `data-structures-algorithms/Algo` | 重写 | 重写 | Coursera Algorithms Part I/II：Part I 5 周、Part II 6 周（每周 10 小时）；每部分 5 个编程作业（共 10 个）；Java；Coursera 免费注册与助学金说明、证书受平台条款约束 |
+| `data-structures-algorithms/Algo` | 重写 | 重写 | Coursera Algorithms Part I/II：Part I 5 周、Part II 6 周（每周 10 小时）；每部分 5 个编程作业（共 10 个）；Java；Coursera 免费选课，两门课均不颁发结课证书 |
 | `data-structures-algorithms/CS170` | 重写 | 重写 | Fall 2026：14 次可选不计分书面习题、3 次课堂测验、两次线下期中、线下期末；成绩测验 10%/参与 5%/考试 85%；DPV 教材；补策略/资源页；更新指南 |
 | `data-structures-algorithms/CS61B` | 重写 | 重写 | 区分 Spring 2026 CS61B 与 Summer 2026 CS61BL；按学期核实 10 次作业、Mini-project 0–3、设计项目 4–5、CS61BL 21 个实验/8 次作业/4 个项目/300 分制；Gradescope/Beacon/Ed/bCourses 入口与限制；复核旧邀请码 MNXYKX 与 MB7ZPY；保留 #9 中文指南标题及 CS61A、CS61C 关联 |
 | `mathematics-basics/MITLA` | 重写 | 重写 | 18.06SC Fall 2011 OCW：Strang、三单元、3 次单元考试+期末、习题与解答、约 150 小时、教材第 4/5 版、2023-05-15 最后一课；保留封面图 |
@@ -34,7 +34,7 @@
 | --- | --- | --- | --- |
 | `6.006` | OCW Fall 2011 课程页、Syllabus、Calendar、Assignments、Exams（均 200）：Demaine/Devadas；7 套习题（编程 Python + 理论）；两次 quiz + final；30%/20%/20%/30%；CLRS 第 3 版；Gradetacular 不在 OCW 提供；Bilibili 链接 200 | OCW 公开无登录；Bilibili 第三方 | 删除“MIT-EECS 瑰宝/算法奇才/个人感觉/大家”等；保留与 CS106B/X 的中文内链；补 7 周习题与 8 周计划 |
 | `6.046` | OCW Spring 2015 课程页、Syllabus、Calendar、Assignments、Exams（均 200）：Demaine/Devadas/Lynch；明确“Ten problem sets”；两次 2 小时晚间 quiz + final；30/20/20/30；CLRS 第 3 版；Bilibili 链接 200 | OCW 公开无登录；Bilibili 第三方 | 纠正“主要是 Python 编程/6.854 第三部”式介绍；改成证明导向；补试卷页链接 |
-| `Algo` | Coursera Part I / Part II（200）：Part I 5 周@10h、Part II 6 周@10h；两页均“Enroll for free”、Financial Aid；Part I 每周练习/编程作业/面试题/final，Part II 每周编程作业/面试题；各 5 个编程作业（Part I: Percolation, Deques and Randomized Queues, Collinear Points, 8 Puzzle, Kd-Trees；Part II: WordNet, Seam Carving, Baseball Elimination, Boggle, Burrows–Wheeler）；algs4 课本/代码页 200；CUvids 为第三方 | Coursera 账号；评测/证书受选课条款；CUvids 第三方（本环境连接超时，保留原链接） | 删除“最高评分/魔法/困扰我多年/光说不练”等；不再声称“生产级/工业级”；核对 10 个作业名称与自动评测说明；新增 10 周计划 |
+| `Algo` | Coursera Part I / Part II（200）：Part I 5 周@10h、Part II 6 周@10h；两页均说明所有课程功能免费且无结课证书；Part I 每周练习/编程作业/面试题/final，Part II 每周编程作业/面试题；各 5 个编程作业（Part I: Percolation, Deques and Randomized Queues, Collinear Points, 8 Puzzle, Kd-Trees；Part II: WordNet, Seam Carving, Baseball Elimination, Boggle, Burrows–Wheeler）；algs4 课本/代码页 200；CUvids 为第三方 | 使用 Coursera 账号免费选课后可看视频并使用自动评测；CUvids 第三方（本环境连接超时，保留原链接） | 删除“最高评分/魔法/困扰我多年/光说不练”等；不再声称“生产级/工业级”；核对 10 个作业名称与自动评测说明；新增 10 周计划 |
 | `CS170` | Fall 2026 主页、Policies、Resources（均 200）：Haghtalab/Wright；TueTh 9:30–10:59；先修 CS61B+CS70；DPV 教材；14 次可选不计分作业（周日出、周六 22:00+119 分钟宽限、Gradescope、周一 22:00 解答）；3 次课堂 quiz、2 次线下期中、线下 final；quiz 10%/参与 5%/考试 85%（25/25/35）；日期 2026-10-01、11-05、12-15；资源页列 Spring 2020、Fall 2020、Fall 2022 录像 | 课程页公开；Ed/Gradescope/线下考试与录音需选课；YouTube Fall 2022、B 站为往期第三方 | 纠正旧“13 次书面作业/只有书面作业”与指南中“无教材”说法；改为 DPV；补 policies/resources；保留原 CS170 YouTube/B 站链接并标为往期 |
 | `CS61B` | 详见下节专项复核 | 详见下节 | 详见下节 |
 | `MITLA` | OCW 18.06SC Fall 2011 课程页、Syllabus（200）：Strang；三单元；problem sets/3 次 unit exam/final 均含解答；估计约 150 小时；教材 4th ed (2009)/5th ed (2016)；2023-05-15 最后一课页 200；封面图 `linearalgebra5_Front.jpg` 200；3Blue1Brown 播放列表 200 | OCW 公开；3Blue1Brown 第三方 YouTube | 删除“数学大牛/年逾古稀/盗版 PDF/含泪购买/清华官方教材/向老先生致敬”等无来源或亲历表述；改为三项计算/证明核对与 8 周计划 |

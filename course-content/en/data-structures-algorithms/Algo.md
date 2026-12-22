@@ -23,14 +23,14 @@ The two Coursera courses assume introductory programming and comfort with Java o
 
 ## Course Materials and Access
 
-The selected version is the Coursera offering of Algorithms, Part I and Algorithms, Part II by Robert Sedgewick (Princeton), checked on 2026-12-22. Coursera lists Part I as five weeks at about ten hours per week and Part II as six weeks at about ten hours per week. Both course pages describe free enrollment and financial aid for eligible learners; graded assignments and the Coursera certificate follow Coursera's current access terms and require a Coursera account. The textbook is Algorithms, 4th Edition, by Robert Sedgewick and Kevin Wayne; its Princeton booksite, Java code, exercises, and assignment descriptions are publicly readable. The linked CUvids recording page is a third-party mirror and may be unavailable.
+The selected version is the Coursera offering of Algorithms, Part I and Algorithms, Part II by Robert Sedgewick (Princeton), checked on 2026-12-22. Coursera lists Part I as five weeks at about ten hours per week and Part II as six weeks at about ten hours per week. Both course pages say that all course features are free and that neither course offers a certificate upon completion. The textbook is Algorithms, 4th Edition, by Robert Sedgewick and Kevin Wayne; its Princeton booksite, Java code, exercises, and assignment descriptions are publicly readable. The linked CUvids recording page is a third-party mirror and may be unavailable.
 
 - **Course pages:** [Algorithms, Part I](https://www.coursera.org/learn/algorithms-part1), [Algorithms, Part II](https://www.coursera.org/learn/algorithms-part2)
 - **Platform:** [Coursera](https://www.coursera.org)
 - **Textbook and booksite:** [Algorithms, 4th Edition](https://algs4.cs.princeton.edu/home/)
 - **Source code:** [Algorithms, 4th Edition code](https://algs4.cs.princeton.edu/code/)
 - **Recordings:** [CUvids: Algorithms, 4th Edition](https://cuvids.io/app/course/2/)
-- **Access notes:** Course pages and booksite are public. Video access, autograder submissions, and certificates depend on Coursera enrollment; the CUvids mirror is operated by a third party.
+- **Access notes:** Course pages and the booksite are public. Enroll with a Coursera account for free access to videos and autograder submissions. The CUvids mirror is operated by a third party.
 
 ## Assignments and Assessment
 

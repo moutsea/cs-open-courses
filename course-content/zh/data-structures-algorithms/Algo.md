@@ -23,14 +23,14 @@
 
 ## 课程资料与访问限制
 
-选用版本为 Robert Sedgewick（普林斯顿）在 Coursera 上的 Algorithms, Part I 与 Algorithms, Part II，2026-12-22 核对。Coursera 页面标注 Part I 约 5 周、每周 10 小时，Part II 约 6 周、每周 10 小时；两门课均显示可免费注册，并向符合条件的学员提供助学金。课程视频、作业提交与 Coursera 证书受平台当前选课与访问条款约束，需要 Coursera 账号。教材为 Sedgewick 与 Kevin Wayne 合著的 Algorithms 第 4 版；普林斯顿教材网站公开课文摘要、Java 代码、练习与作业说明。所附 CUvids 页面是第三方录像镜像，可能不可用。
+选用版本为 Robert Sedgewick（普林斯顿）在 Coursera 上的 Algorithms, Part I 与 Algorithms, Part II，2026-12-22 核对。Coursera 页面标注 Part I 约 5 周、每周 10 小时，Part II 约 6 周、每周 10 小时。两门课均不颁发结课证书，所有课程功能均可免费使用。教材为 Sedgewick 与 Kevin Wayne 合著的 Algorithms 第 4 版；普林斯顿教材网站公开课文摘要、Java 代码、练习与作业说明。所附 CUvids 页面是第三方录像镜像，可能不可用。
 
 - **课程页面：** [Algorithms, Part I](https://www.coursera.org/learn/algorithms-part1)、[Algorithms, Part II](https://www.coursera.org/learn/algorithms-part2)
 - **平台：** [Coursera](https://www.coursera.org)
 - **教材与网站：** [Algorithms, 4th Edition](https://algs4.cs.princeton.edu/home/)
 - **源代码：** [Algorithms, 4th Edition code](https://algs4.cs.princeton.edu/code/)
 - **课程视频：** [CUvids: Algorithms, 4th Edition](https://cuvids.io/app/course/2/)
-- **访问限制：** 课程介绍页与教材网站公开；视频、自动评测与证书取决于 Coursera 选课状态；CUvids 为第三方镜像。
+- **访问限制：** 课程介绍页与教材网站公开。使用 Coursera 账号免费选课后，可观看视频并提交作业接受自动评测。CUvids 为第三方镜像。
 
 ## 作业、考试与评分
 

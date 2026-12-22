@@ -2008,6 +2008,19 @@ test('algorithms and math rewrites keep metadata, weekly plans, clean wording an
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  const accessHeading = locale === 'en' ? 'Course Materials and Access' : '课程资料与访问限制'
+
+  test(`Algorithms Parts I and II offer free access without completion certificates (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-structures-algorithms/Algo')
+    const section = course.content.split('\n## ').find(section => section.startsWith(`${accessHeading}\n`))
+    assert.ok(section, 'Missing course access section')
+    assert.match(section, locale === 'en' ? /neither course offers a certificate upon completion/i : /两门课均不颁发结课证书/)
+    assert.match(section, locale === 'en' ? /Access notes:.*Enroll.*free access to videos and autograder submissions/i : /访问限制：.*免费选课后.*观看视频.*提交作业接受自动评测/)
+    assert.doesNotMatch(section, locale === 'en' ? /certificates? (?:depend on|follow)/i : /证书(?:受|取决于)/)
+  })
+}
+
 test('algorithms and math rewrites document verified versions, access limits and course facts', async () => {
   const cases: Array<[string, RegExp[], RegExp[], RegExp[]]> = [
     ['data-structures-algorithms/6.006',
