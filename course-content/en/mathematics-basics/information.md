@@ -89,7 +89,7 @@ This eight-week plan groups the 13 OpenCourseWare units. It is a self-designed s
 
 - **Topic:** Units 12–13: temperature, entropy, and quantum information (Chapters 12–13).
 - **Practice:** Derive the Boltzmann distribution and compute the entropy of a qubit density matrix in a simple basis.
-- **Checkable output:** A verified Boltzmann derivation and a density-matrix trace/positivity check with eigenvalues recorded.
+- **Checkable output:** A verified Boltzmann derivation and a check that the density matrix has trace 1 and is positive semidefinite. Record its nonnegative eigenvalues, including the zero eigenvalue for the pure-state example diag(1, 0).
 
 ### Week 8: Review and quiz
 

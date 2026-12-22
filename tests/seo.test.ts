@@ -43,6 +43,15 @@ for (const locale of ['en', 'zh'] as const) {
       : /大纲预告.*每套 6 题.*实发.*p1\.pdf.*p4\.pdf.*每套 8 题.*p5\.pdf.*p7\.pdf.*每套 7 题.*每套中任选 4 题/)
   })
 
+  test('MIT 6.050J density-matrix check accepts a pure state (' + locale + ')', async () => {
+    const { course } = await loadCourse(locale, 'mathematics-basics/information')
+    const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 7:' : '第 7 周：')) ?? ''
+    const output = week.split('\n').find(line => line.startsWith(locale === 'en'
+      ? '- **Checkable output:**' : '- **可检查产出：**')) ?? ''
+    assert.match(output, locale === 'en' ? /trace 1.*positive semidefinite.*nonnegative eigenvalues/ : /迹为 1.*半正定.*特征值均非负/)
+    assert.match(output, /diag\(1, 0\)/)
+  })
+
   test(`MIT 18.330 checks induced matrix norms with Julia opnorm (${locale})`, async () => {
     const { course } = await loadCourse(locale, 'advanced-mathematics/numerical')
     const week = course.content.split('\n### ').find(section => section.startsWith(locale === 'en' ? 'Week 1:' : '第 1 周：')) ?? ''
