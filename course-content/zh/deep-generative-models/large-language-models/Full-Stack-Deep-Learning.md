@@ -10,13 +10,15 @@
 
 ### 概述
 
-Full Stack Deep Learning 的免费 LLM Bootcamp（2023）与 2022 课程覆盖提示工程、检索、LLMOps、评估、部署和机器学习运维。
+想做一款能上线的语言模型应用，可以用 2023 年免费 Bootcamp 练提示、检索、评估和 LLMOps，再用 FSDL 2022 的实验补齐部署与机器学习运维。
 
 ### 范围、版本与访问
 
-2026-12-21 核对。LLM Bootcamp 是 2023 年春季（4 月）在旧金山举办的为期两天的线下活动，讲座录像与材料免费公开，页面注明内容录制于工具和模型能力与当前不同的时期。讲师为 Charles Frye、Sergey Karayev 与 Josh Tobin，团队由具有业界经验的伯克利博士校友组成。更宽泛的 Deep Learning Course 页面收录了免费的 FSDL 2022 讲座、实验，以及 2021、2020、2019 与 2018 年往期链接。站点导航还列出 The Full Stack 较新的 “Working with AI Agents” 内容，它不属于本指南。
+自学可以免费、免账号观看录像和下载幻灯片与实验材料。想做一个 LLM 应用，先看 2023 年春季（4 月）的旧金山两天线下 LLM Bootcamp，由具有业界经验的伯克利博士校友 Charles Frye、Sergey Karayev 与 Josh Tobin 授课。示例反映录制当时的工具和模型能力，复现时记得核对所用版本。
 
-公开录像、幻灯片和实验材料均免费且无需账号。自学不提供评分或证书。2022 年同步班当时需要报名，报名说明列有结业证书。独立学习者的材料问题可联系 admin@fullstackdeeplearning.com。
+如果手上已有一个机器学习项目，需要补测试、部署和监控，去 Deep Learning Course 找 2022 年课程的免费讲座和实验。往期索引还有 2021、2020、2019 与 2018 年的材料。导航里较新的 The Full Stack「Working with AI Agents」属于另一套内容，本指南只用 Bootcamp 和 2022 年课程。
+
+自学作业不评分，也不发证书。2022 年同步班当时须报名参加，结业证书面向该班学员。遇到材料问题可联系 admin@fullstackdeeplearning.com。核对日期为 2026-12-21。
 
 ### 课程内容
 

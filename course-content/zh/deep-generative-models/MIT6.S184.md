@@ -10,13 +10,13 @@
 
 ### 概述
 
-MIT 2026 年 IAP 课程从常微分与随机微分方程推导流匹配和扩散模型，并用三个实验从零构建潜空间扩散模型。
+可以边看方程边做实验。MIT IAP 2026 的三份 Notebook 把常微分方程、随机微分方程与流匹配、扩散推导连到一个从零搭建的潜空间扩散模型。
 
 ### 范围、版本与访问
 
-2026-12-21 核对。课程主页现跳转至 2026 年版本，在 MIT IAP 2026 学期开设；Peter Holderrieth 负责讲座，Ron Shprints 与 Ezra Erives 也列在授课团队中。2026 版课程笔记引用为 arXiv:2506.02070，作者为 Peter Holderrieth 与 Ezra Erives，采用 CC BY-NC-SA 许可。页面仍保留 2025 年版本链接。
+自学实验可以从课程主页打开 GitHub Notebook 或 Colab，在本地或云端把结果和公开参考答案对照。推导卡住时查公开幻灯片与 PDF 笔记。校内需要交实验 PDF 的 MIT 学生从 Canvas 进入 Gradescope。
 
-课程主页、讲座幻灯片、课程笔记 PDF、GitHub 实验 Notebook、Colab 链接与参考答案均公开。通过 Canvas 向 Gradescope 提交实验 PDF 仅限 MIT 学生。独立学习者可在本地或 Colab 运行 Notebook 并自行核对输出。
+2026-12-21 核对时，主页默认进入 MIT IAP 2026，旧版可由页面的 2025 年链接返回。2026 版课程笔记为 Peter Holderrieth 与 Ezra Erives 的 arXiv:2506.02070，采用 CC BY-NC-SA 许可。Peter Holderrieth 负责讲座，Ron Shprints 与 Ezra Erives 也列入授课团队。
 
 ### 课程内容
 
@@ -27,7 +27,7 @@ MIT 2026 年 IAP 课程从常微分与随机微分方程推导流匹配和扩散
 公开的 2026 年材料没有官方期末项目或考试，考核为三个实验 Notebook。每个实验要求完成引导练习、保留 Notebook 输出，再导出 PDF 通过 Canvas 提交到 Gradescope。
 
 - **步骤与产出：** 阅读对应课程笔记，从公开仓库或 Colab 打开实验 1（ODE 与 SDE）、实验 2（流匹配与得分匹配）和实验 3（Diffusion Transformer 与 VAE），补全各节代码，并保存含输出的可复现 Notebook。
-- **检查方法：** 将 ODE/SDE 数值解与流匹配损失同笔记中的解析关系对照，检查张量形状与时间步嵌入，确认生成样本和重建图已保存；导出 PDF 前不要清除输出。
+- **检查方法：** 交付前打开保存的 Notebook 查看生成样本和重建图，确保它们也进入 PDF。若曲线或输出与预期不符，先回到笔记核查 ODE/SDE 数值解和流匹配损失对应的解析关系，再检查张量形状与时间步嵌入。
 - **易错点：** 准备导出实验 PDF 时，先确认 Notebook 保留了单元格输出。轨迹图看似合理也要复核，尤其是 ODE 与 SDE 的求解方式、符号和离散化约定。使用无分类器引导时，应在各处统一无条件或空类设置。完成课程实验后，想继续练习可用公开数据训练小型潜空间扩散模型，作为额外的自拟项目。
 
 ### 每周自学计划

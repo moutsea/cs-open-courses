@@ -140,9 +140,9 @@ test('Berkeley LLM Agents separates public MOOC coursework from enrolled-course 
     ['en', /Original Recording[^.]*require[^.]*Berkeley login/, /Edited Video[^.]*public[^.]*MOOC/,
       /MOOC Coursework.*public.*self-study.*Lab 1.*archived quizzes/i,
       /public MOOC materials.*official Berkeley course submissions.*staff feedback.*grades.*enrolled/i],
-    ['zh', /原始录像[^。]*Original Recording[^。]*需[^。]*伯克利账号登录/, /剪辑视频[^。]*Edited Video[^。]*公开[^。]*MOOC/,
-      /MOOC Coursework.*公开自学.*Lab 1.*Instructions\.md.*main\.py.*test\.py.*测验归档/,
-      /公开的 MOOC 材料.*正式课程.*作业提交.*教职员反馈.*评分.*选课学生/]
+    ['zh', /原始录像[^。]*Original Recording[^。]*伯克利账号[^。]*bCourses/, /剪辑视频[^。]*Edited Video[^。]*公开/,
+      /MOOC Coursework.*匿名查看 Lab 1.*Instructions\.md.*main\.py.*test\.py.*测验归档/,
+      /正式课程.*作业提交.*教职员反馈.*评分.*只面向选课学生/]
   ] as const) {
     await t.test(locale, async () => {
       const article = elements(await renderCoursePage(locale, path), 'article')[0]
@@ -447,10 +447,10 @@ test('FSDL distinguishes the 2022 cohort project from the public self-study mate
   const schedule = 'https://fullstackdeeplearning.com/course/2022/'
   const announcement = `${schedule}announcement/#how-do-the-projects-work`
   for (const [locale, access, project, practice] of [
-    ['en', /Public recordings.*free.*no account.*Self-study.*grading or a certificate.*2022 cohort.*certificate of completion/,
+    ['en', [/Public recordings.*free.*no account/, /Self-study.*grading or a certificate/, /2022 cohort.*certificate of completion/],
       /teams of five.*four weeks.*graded on completion.*September 5.*October 10.*showcase.*deadline/i,
       /2023 LLM Bootcamp.*askFSDL.*2022 labs.*self-designed/],
-    ['zh', /公开录像.*免费.*无需账号.*自学.*评分或证书.*2022 年同步班.*结业证书/,
+    ['zh', [/免费、免账号观看录像/, /自学作业不评分，也不发证书/, /2022 年同步班.*须报名.*结业证书面向该班学员/],
       /五人.*四周.*按完成度评分.*9 月 5 日.*10 月 10 日.*展示.*截止/,
       /2023 年 LLM Bootcamp.*askFSDL.*2022 年实验.*自拟/]
   ] as const) {
@@ -458,7 +458,7 @@ test('FSDL distinguishes the 2022 cohort project from the public self-study mate
       const article = elements(await renderCoursePage(locale, path), 'article')[0]
       const paragraphs = elements(article, 'p')
       const projectDetails = paragraphs.find(p => elements(p, 'a').some(a => a.properties.href === announcement))
-      assert.match(paragraphs.map(textContent).join('\n'), access)
+      for (const requirement of access) assert.ok(paragraphs.some(p => requirement.test(textContent(p))), String(requirement))
       assert.ok(projectDetails, 'the project details link to the cohort announcement')
       assert.match(textContent(projectDetails), project)
       assert.ok(elements(projectDetails, 'a').some(a => a.properties.href === schedule))
@@ -560,6 +560,12 @@ test('the generative models roadmap opens with course choices and preserves attr
       assert.match(text, foundations)
       assert.match(text, languageModels)
       assert.match(text, /AIGC/)
+      const fsdl = elements(article, 'li').find(item =>
+        elements(item, 'a').some(link => textContent(link).includes('Full Stack Deep Learning')))
+      assert.ok(fsdl, 'the roadmap links to the FSDL guide')
+      assert.match(textContent(fsdl), locale === 'zh'
+        ? /已有机器学习应用.*2022 年课程.*部署和监控.*LLM 应用.*2023 年 4 月免费录像/
+        : /free April 2023 bootcamp recordings.*2022 course/)
     })
   }
 })
@@ -903,4 +909,42 @@ test('CS189 Berkeley renders one matching heading and the full study guide plan'
   const zhText = textContent(zhDocument)
   assert.doesNotMatch(zhText, /Self-study plan and common pitfalls/)
   assert.doesNotMatch(zhText, /CS189 Berkeley/)
+})
+
+test('bilingual course pages present version, access, and project advice around distinct reader questions', async t => {
+  for (const [course, locale, section, checks] of [
+    ['Full-Stack-Deep-Learning', 'zh', 'access', [
+      /^自学可以免费/, /2023 年春季.*两天.*LLM/, /机器学习项目.*测试、部署和监控.*2022 年课程/,
+      /自学.*不评分.*不发证书/, /同步班.*报名.*证书/, /admin@fullstackdeeplearning\.com/
+    ]],
+    ['Full-Stack-Deep-Learning', 'en', 'access', [
+      /Spring 2023.*two-day/, /2022.*cohort/, /certificate/, /admin@fullstackdeeplearning\.com/
+    ]],
+    ['CS324', 'zh', 'access', [
+      /^从归档自学/, /两项项目的规范/, /没有.*提交入口/, /GPT-3.*token/, /CodaLab.*GPU/
+    ]],
+    ['CS324', 'en', 'access', [
+      /Winter 2021-22/, /first two weeks/, /GPT-3 davinci/, /CodaLab Worksheets/
+    ]],
+    ['CMU11-667', 'zh', 'project', [
+      /检查方法：\s*先看报告里的结论/, /实测.*推测/, /代码或提示/, /课堂展示.*局限/
+    ]],
+    ['CMU11-667', 'en', 'project', [
+      /focused question/, /settings and evaluation data/, /separate observed results from speculation/
+    ]],
+  ] as const) {
+    await t.test(`${locale}/${course}`, async () => {
+      const article = elements(await renderCoursePage(locale, ['deep-generative-models', 'large-language-models', course]), 'article')[0]
+      const body = elements(article, 'div')[0]
+      const headings = section === 'access'
+        ? ['Scope, Version, and Access', '范围、版本与访问']
+        : ['Assignments and Projects', '作业与项目']
+      const start = body.children.findIndex(node => node.type === 'element' && node.tagName === 'h3' && headings.includes(textContent(node)))
+      assert.ok(start >= 0, 'expected the section heading in the rendered article')
+      const end = body.children.findIndex((node, index) => index > start && node.type === 'element' && /^h[23]$/.test(node.tagName))
+      assert.ok(end > start)
+      const visible = body.children.slice(start + 1, end).map(textContent).join(' ').replace(/\s+/g, ' ').trim()
+      for (const check of checks) assert.match(visible, check)
+    })
+  }
 })

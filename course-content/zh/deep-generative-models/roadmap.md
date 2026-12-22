@@ -6,38 +6,38 @@
 
 ## 生成模型基础
 
-- [MIT 6.S184: Generative AI with Stochastic Differential Equations](./MIT6.S184.md)：MIT 2026 年 IAP 课程，从常微分与随机微分方程讲解流匹配和扩散模型，三个公开实验从零构建潜空间扩散模型。
-- [MIT 6.S978: Deep Generative Models](./MIT6.S978.md)：2024 年秋季研究生研讨课，覆盖 VAE、自回归、GAN、扩散、流匹配与应用论文，含双周习题与期末项目。
-- [Stanford CS236: Deep Generative Models](https://deepgenerativemodels.github.io/)：上游路线图补充的外部推荐，从概率建模视角系统讲解自回归模型、VAE、流、GAN、能量模型、得分匹配与扩散。
-- [UC Berkeley CS294-158: Deep Unsupervised Learning](./CS294-158.md)：2024 年春季课程，覆盖生成模型与自监督学习，含四次实现作业、期中考试与研究型期末项目。
-- [CMU 10-423/623/723: Generative AI](./CMU10423.md)：2026 年秋季课程，把 Transformer 语言模型、扩散、多模态生成、适配、安全与扩展训练连在一起，含团队项目与海报展示。
+- [MIT 6.S184: Generative AI with Stochastic Differential Equations](./MIT6.S184.md)：想从方程推到代码，可以做三个公开实验，把潜空间扩散模型搭起来。MIT 2026 年 IAP 的讲解用常微分与随机微分方程说明流匹配和扩散。
+- [MIT 6.S978: Deep Generative Models](./MIT6.S978.md)：习题每两周一次，完成后可用期末项目把一个问题做深。阅读范围包括 VAE、自回归模型、GAN、扩散、流匹配和应用论文，依据 2024 年秋季研究生研讨课。
+- [Stanford CS236: Deep Generative Models](https://deepgenerativemodels.github.io/)：如果更习惯从概率模型入手，可以选上游推荐的这门外部课程。用流和能量模型理解密度建模，再对照自回归、VAE、GAN 以及从得分匹配到扩散的方法。
+- [UC Berkeley CS294-158: Deep Unsupervised Learning](./CS294-158.md)：想练模型实现和研究，可以跟 2024 年春季课的四次作业，再挑一个问题做期末项目。生成模型与自监督学习都在课内，另有期中考核。
+- [CMU 10-423/623/723: Generative AI](./CMU10423.md)：团队项目和海报适合练习解释模型取舍。2026 年秋季的内容从语言模型和图像扩散出发，也讨论多模态生成、适配、安全与如何扩展训练。
 
 ## deep-generative-models/large-language-models 目录下的大语言模型课程
 
 以下指南位于深度生成模型目录下嵌套的 `large-language-models` 子目录：
 
-- [Stanford CS336: Language Modeling from Scratch](./large-language-models/CS336.md)：2026 年春季课程，从零实现分词、Transformer 架构、系统优化、扩展律、数据管线与推理强化学习，作业需要较多 GPU 时间。
-- [Stanford CS224G: Building and Scaling LLM Applications](./large-language-models/CS224G.md)：2026 年冬季项目课程，以四个双周冲刺组织上下文工程、Agent 工作流、评测、生产部署、语音 AI 与 Demo Day。
-- [Hugging Face LLM Course](./large-language-models/HuggingFace-LLM-Course.md)：免费自定进度课程，通过 Notebook 与测验学习 Transformers、Datasets、Tokenizers、微调、模型分享、演示、数据集整理与推理模型强化学习。
-- [Full Stack Deep Learning: LLM Bootcamp](./large-language-models/Full-Stack-Deep-Learning.md)：2023 年 4 月免费 Bootcamp 录像与 2022 年课程，覆盖提示工程、增强语言模型、LLMOps、评测、部署与监控。
-- [Stanford CS324: Large Language Models](./large-language-models/CS324.md)：2021–2022 冬季归档课程，梳理 LLM 能力、危害、数据、安全、法律、建模、训练、并行、扩展与适配，含两个项目。
-- [CMU 11-868: Large Language Model Systems](./large-language-models/CMU11-868.md)：2026 年秋季系统课程，覆盖 GPU 算子、MiniTorch、Transformer、分布式训练、量化、服务部署与团队项目，含五次必做和两次选做作业。
-- [CMU 11-667: Large Language Models: Methods and Applications](./large-language-models/CMU11-667.md) 与 [CMU 11-711: Advanced NLP](./large-language-models/CMU11-711.md)：偏重模型与应用的课程，覆盖 LLM 训练、评测、适配、检索、对齐与研究项目。当前 cmu-llms.org 展示 2026 年春季 11-766，2025 年秋季是 11-667 最近一期。
+- [Stanford CS336: Language Modeling from Scratch](./large-language-models/CS336.md)：做实现之前先估算 GPU 时间。沿斯坦福 2026 年春季作业，可以从写分词和 Transformer 入手，再处理系统性能、扩展律、数据和推理强化学习。
+- [Stanford CS224G: Building and Scaling LLM Applications](./large-language-models/CS224G.md)：想把原型推进到 Demo Day，可以参考 2026 年冬季的四次双周冲刺。项目涉及上下文工程、Agent 工作流和语音 AI，评测与上线也是交付的一部分。
+- [Hugging Face LLM Course](./large-language-models/HuggingFace-LLM-Course.md)：想边读边运行代码，可用免费的 Notebook 和测验按自己的进度学习。工具从分词、数据集和 Transformers 开始，练习延伸到微调、分享模型、做演示、整理数据和推理强化学习。
+- [Full Stack Deep Learning: LLM Bootcamp](./large-language-models/Full-Stack-Deep-Learning.md)：如果已有机器学习应用，2022 年课程可以补部署和监控。刚开始做 LLM 应用，可看 2023 年 4 月免费录像来练提示、模型增强和评测，再串起 LLMOps 流程。
+- [Stanford CS324: Large Language Models](./large-language-models/CS324.md)：要了解早期研究怎样检验语言模型的长处与风险，可从这两项项目进入 2021–2022 冬季归档。讲座把数据、安全和法律问题与建模、训练、并行、扩展及适配放在同一学期。
+- [CMU 11-868: Large Language Model Systems](./large-language-models/CMU11-868.md)：可用五次必做和两次选做作业检查系统实现，再通过团队项目整合。2026 年秋季从 GPU 算子和 MiniTorch 做到 Transformer、分布式训练、量化与服务部署。
+- [CMU 11-667: Large Language Models: Methods and Applications](./large-language-models/CMU11-667.md) 与 [CMU 11-711: Advanced NLP](./large-language-models/CMU11-711.md)：想把训练、适配、检索或对齐做成研究项目，可以在两份指南里比较评测和项目要求。找 11-667 时选 2025 年秋季版，该课最近一期在归档里。cmu-llms.org 现展示的是 2026 年春季 11-766。
 
 ## `deep-generative-models` 目录下的大语言模型系统课程
 
-- [CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)](./CMU15-779.md)：系统课程，覆盖 GPU 编程、机器学习编译、图级优化、分布式训练与 LLM 服务，含每周论文阅读和团队项目。
+- [CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)](./CMU15-779.md)：偏重系统研究的读者可以用每周论文和团队项目串起两类问题：GPU 程序如何通过编译与图优化跑得更快，以及如何分布式训练模型并在训练后提供 LLM 服务。
 
 ## 顶级 large-language-models 目录下的大语言模型课程
 
 以下指南位于同级的 `large-language-models` 目录，侧重推理、Agent、对齐与多模态系统：
 
-- [UC Berkeley CS294/194-196: Large Language Model Agents](../large-language-models/Berkeley-LLM-Agents.md)：2024 年秋季系列讲座与公开 MOOC，覆盖推理、规划、工具调用、RAG、代码生成、机器人、评测、安全与多智能体系统。
-- [CMU 11-664/763: Inference Algorithms for Language Modeling](../large-language-models/CMU11-664.md)：2025 年秋季课程，实现解码、奖励引导元解码与带批处理、KV cache、投机解码的推理服务。
-- [CMU 11-777: Multimodal Machine Learning](../large-language-models/CMU11-777.md)：2024 年秋季项目制课程，覆盖多模态表示、融合、对齐、Transformer、生成、具身与视觉语言模型。
-- [ETH Zurich: Large Language Models](../large-language-models/ETH-LLM.md)：2025 年春季课程，从概率基础讲到微调、RAG、RLHF、安全与隐私，配有公开课程笔记。
-- [Peking University: Large Language Models and Alignment](../large-language-models/PKU-LLM-Alignment.md)：2025 年春季课程，覆盖预训练、SFT、RLHF、DPO、多模态对齐、CUDA 与 NVIDIA DPU 编程，含三次大作业。
-- [Tsinghua IIIS: Large Language Models from Scratch](../large-language-models/Tsinghua-LLM-From-Scratch.md)：2025 年秋季课程，覆盖 GPU 编程、Triton 算子、扩展律、优化器、数据筛选、Qwen 架构、后训练系统与团队项目。
+- [UC Berkeley CS294/194-196: Large Language Model Agents](../large-language-models/Berkeley-LLM-Agents.md)：想跟着公开 MOOC 动手，可从 2024 年秋季讲座找规划和工具调用的例子，再按任务选 RAG、代码生成或机器人。推理、评测、安全和多智能体协作也在讲座范围内。
+- [CMU 11-664/763: Inference Algorithms for Language Modeling](../large-language-models/CMU11-664.md)：要自己实现推理服务，可以用 2025 年秋季的作业做对照。先比较解码与奖励引导的元解码，再用批处理、KV cache 和投机解码分析服务表现。
+- [CMU 11-777: Multimodal Machine Learning](../large-language-models/CMU11-777.md)：如果已有一个图文、语音或具身方向的题目，可以沿 2024 年秋季项目课做评测。课程讨论表示如何融合、怎样对齐，也涉及 Transformer、生成和视觉语言模型。
+- [ETH Zurich: Large Language Models](../large-language-models/ETH-LLM.md)：公开笔记适合回查概率推导。跟 2025 年春季课程练过语言模型基础后，可以用微调、RAG 或 RLHF 检查理解，并读安全和隐私材料。
+- [Peking University: Large Language Models and Alignment](../large-language-models/PKU-LLM-Alignment.md)：可从三次大作业估算自学所需时间和硬件。2025 年春季课把预训练、SFT、RLHF、DPO 和多模态对齐，同 CUDA 及 NVIDIA DPU 编程放在一起。
+- [Tsinghua IIIS: Large Language Models from Scratch](../large-language-models/Tsinghua-LLM-From-Scratch.md)：想从算子一路练到训练流程，可以跟 2025 年秋季课从 GPU 编程和 Triton 开始，接着读扩展律、优化器、数据筛选、Qwen 架构及后训练系统，最后参考团队项目选题。
 
 ## 其他参考资料
 

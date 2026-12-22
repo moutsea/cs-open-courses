@@ -10,13 +10,13 @@
 
 ### 概述
 
-Hugging Face 免费自定进度 LLM 课程，通过 Notebook 与测验学习 Transformers、Datasets、Tokenizers、微调、演示和推理模型。
+第一次用 Hugging Face 工具链，可以按自己的节奏免费做 Notebook。课程从 Transformers、Datasets 和 Tokenizers 练到微调、演示及推理模型，并用测验检查理解。
 
 ### 范围、版本与访问
 
-2026-12-21 核对。课程地址为 <https://huggingface.co/learn/llm-course/en/chapter1/1>，源码位于公开仓库 <https://github.com/huggingface/course>。课程完全免费且开源，并提供包括简体中文在内的社区翻译。课程主页说明目前没有官方证书，但正在筹备认证项目；目录中部分章节测验仍带有认证标记。
+只读讲义或打开 Notebook 可以从 <https://huggingface.co/learn/llm-course/en/chapter1/1> 直接开始。课程免费开源，源码在 <https://github.com/huggingface/course>，社区提供简体中文等译本。部分章节同时给 PyTorch 和 TensorFlow 版本。复跑旧 Notebook 时先固定依赖，减少库更新带来的差异。
 
-阅读章节与打开链接的 Notebook 无需账号。[第 1 章考试](https://huggingface.co/learn/llm-course/en/chapter1/11)和[第 11 章考试](https://huggingface.co/learn/llm-course/en/chapter11/7)需登录 Hugging Face 账号。在 Google Colab 中运行 Notebook 需要 Google 账号；向 Hugging Face Hub 推送模型、数据集或 Space 需要免费 Hugging Face 账号。部分章节提供 PyTorch 与 TensorFlow 两种框架选项。库版本会随时间变化，复现旧 Notebook 时应固定依赖版本。
+要在 Colab 执行代码，先登录 Google。参加[第 1 章考试](https://huggingface.co/learn/llm-course/en/chapter1/11)与[第 11 章考试](https://huggingface.co/learn/llm-course/en/chapter11/7)均需登录 Hugging Face 账号。用同一个免费账号也可把模型、数据集或演示推到 Hub。2026-12-21 核对时，目录部分测验虽带认证标记，主页说明官方证书仍在筹备中。
 
 ### 课程内容
 
