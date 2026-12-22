@@ -626,6 +626,21 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test('CS61A Cats uses one Provenance ZIP for each submission (' + locale + ')', async () => {
+    const params = Promise.resolve({ locale, path: ['programming-introduction', 'python', 'CS61A'] })
+    const document = renderPage(locale, await CoursePage({ params }))
+    const project = courseSection(document, /^(Project 2:|项目 2：)\s*Computer Aided Typing Software/)
+    const pitfalls = project.lastElementChild?.textContent ?? ''
+    assert.match(pitfalls, locale === 'zh' ? /只修改\s*cats\.py/ : /edit only cats\.py/i)
+    assert.match(pitfalls, locale === 'zh'
+      ? /检查点和正式提交.*各.*上传.*Provenance.*一个 ZIP/
+      : /checkpoint and final submission.*upload one ZIP.*Provenance/i)
+    assert.match(pitfalls, /Gradescope/)
+    assert.doesNotMatch(pitfalls, /multi-file submission|多文件提交/i)
+  })
+}
+
 test('Missing Semester overview links to the Chinese guide for subtitle resources', async () => {
   const path = ['programming-introduction', 'MIT-Missing-Semester']
   const english = renderPage('en', await CoursePage({ params: Promise.resolve({ locale: 'en', path }) }))
