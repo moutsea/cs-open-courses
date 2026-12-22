@@ -1433,6 +1433,16 @@ function checkReviewedCourseSections(
   }
 }
 
+test('CMU 15-445 guide gives self-learners a local Project 0 check without the expired course deadline', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['database-systems/15445'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[0], /make check-tests/)
+    assert.doesNotMatch(guide.steps[0], /2026-09-06/)
+    assert.match(guide.steps[0], /Gradescope/)
+  }
+})
+
 checkReviewedCourseSections('database-systems/15799', [
   ['Spring 2025 Project #1', [
     /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
@@ -1543,8 +1553,10 @@ checkReviewedCourseSections('database-systems/CS122', [
 ])
 
 checkReviewedCourseSections('database-systems/15445', [
-  ['Project 0', [/perfect score/, /2026-09-06/],
-    [/取得满分/, /2026-09-06/], [/DISABLED_/]],
+  ['Week 1', [/<code>cmake -S \. -B build -DCMAKE_BUILD_TYPE=Debug<\/code>/, /<code>cmake --build build --parallel<\/code>/, /<code>make check-tests<\/code>/, /enabled public tests passing/i],
+    [/<code>cmake -S \. -B build -DCMAKE_BUILD_TYPE=Debug<\/code>/, /<code>cmake --build build --parallel<\/code>/, /<code>make check-tests<\/code>/, /启用的公开测试通过/]],
+  ['Project 0', [/students enrolled at CMU.*perfect score by 2026-09-06/i, /independent study/i, /make check-tests/, /Gradescope.*after.*CMU deadline/i],
+    [/CMU 在校学生于 2026-09-06 前取得满分/, /自学者/, /make check-tests/, /课程截止日期已经过去/, /非 CMU 学习者开放后核对官方评分/]],
   ['Project 4', [/primary-key index maintenance/i, /SERIALIZABLE/],
     [/主键索引维护/, /可串行化隔离/]]
 ])
