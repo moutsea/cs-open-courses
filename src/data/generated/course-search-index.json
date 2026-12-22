@@ -488,8 +488,8 @@
     "id": "computer-graphics-15462",
     "title": "CMU 15-462 : COMPUTER GRAPHICS",
     "titleEn": "CMU 15-462 : COMPUTER GRAPHICS",
-    "description": "# CMU 15-462 : COMPUTER GRAPHICS ## 课程简介 - 所属大学：CMU - 先修要求：基础的向量微积分和线性代数 , 基础的 C/C++ 编程能力。 - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 本课程全面介绍了计算机图形学。它侧重于基本概念和技术，以及它们与图形中多个问题领域（渲染、动画、几何、成像）的交叉关系。主题包括：采样...",
-    "descriptionEn": "# CMU 15-462 : COMPUTER GRAPHICS ## Descriptions - Offered by: CMU - Prerequisites: Basic vector calculus and linear algebra , basic C/C++ programming skills. - Programming Languages: C/C++ - Diffic...",
+    "description": "# CMU 15-462 : COMPUTER GRAPHICS ## 课程简介 - 所属大学：CMU - 先修要求：15-213/18-213、21-259 与 21-240/21-241（或 18-202）；向量微积分、线性代数与 C/C++ 编程基础。 - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 ### 概述 CMU 15-362/662（原 15-...",
+    "descriptionEn": "# CMU 15-462 : COMPUTER GRAPHICS ## Descriptions - Offered by: CMU - Prerequisites: 15-213 or 18-213, 21-259, and 21-240/21-241 (or 18-202); basic vector calculus, linear algebra, and C/C++ programm...",
     "university": "CMU",
     "path": "computer-graphics/15462",
     "programmingLanguage": "C/C++",
@@ -501,15 +501,15 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "本课程全面介绍了计算机图形学。它侧重于基本概念和技术，以及它们与图形中多个问题领域（渲染、动画、几何、成像）的交叉关系。主题包括：采样、混叠、插值、光栅化、几何变换、参数化、可见性、合成、过滤、卷积、曲线和曲面、几何数据结构、细分、网格划分、空间层次结构、光线追踪、辐射测量、反射率、光场、几何光学，...",
-    "summaryEn": "This course provides a comprehensive introduction to computer graphics. It focuses on fundamental concepts and techniques, and their cross-cutting rel..."
+    "summary": "CMU 15-362/662（原 15-462）计算机图形学系统讲解渲染、几何、动画与成像，强调从数学原理到 C++ 实现。",
+    "summaryEn": "CMU 15-362/662 (formerly 15-462) Computer Graphics is an intensive introduction to rendering, geometry, animation, and imaging."
   },
   {
     "id": "computer-graphics-CS148",
     "title": "Stanford CS148",
     "titleEn": "Stanford CS148",
-    "description": "# Stanford CS148 ## 课程简介 - 所属大学：Stanford - 先修要求：线性代数，高等数学，Python - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：40 小时 官方介绍: 这是一门计算机图形学的入门课程，这门课的一开始使用 Blender 去生成图像，并且理解底层的数学知识，包括三角形、法向量、插值、纹理映射、凹凸贴图等等。之后会介绍光线和颜色...",
-    "descriptionEn": "# Stanford CS148 ## Course Introduction - **University**: Stanford - **Prerequisites**: Linear Algebra, Advanced Mathematics, Python - **Programming Language**: Python - **Course Difficulty**: 🌟🌟🌟 -...",
+    "description": "# Stanford CS148 ## 课程简介 - 所属大学：Stanford - 先修要求：CS 107、MATH 51，熟练使用 Python；掌握向量、矩阵与基础线性代数。 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：40 小时 ### 概述 斯坦福 CS148 通过 Blender、着色与光线追踪讲解图形学与成像，并以光线追踪图像作为期末项目。 ## 课程范...",
+    "descriptionEn": "# Stanford CS148 ## Course Introduction - **University**: Stanford - **Prerequisites**: CS 107, MATH 51, and fluency in Python; vectors, matrices, and basic linear algebra. - **Programming Language*...",
     "university": "Stanford",
     "path": "computer-graphics/CS148",
     "programmingLanguage": "Python",
@@ -521,15 +521,15 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍: 这是一门计算机图形学的入门课程，这门课的一开始使用 Blender 去生成图像，并且理解底层的数学知识，包括三角形、法向量、插值、纹理映射、凹凸贴图等等。之后会介绍光线和颜色以及它们如何影响计算机的显示和打印。同时也会介绍 BRDF 以及一些基本的光照和着色模型。课程的最后，会涉及到光线...",
-    "summaryEn": "Official Description: This introductory course in computer graphics begins with using Blender to generate images and understanding the underlying math..."
+    "summary": "斯坦福 CS148 通过 Blender、着色与光线追踪讲解图形学与成像，并以光线追踪图像作为期末项目。",
+    "summaryEn": "Stanford CS148 introduces computer graphics and imaging through Blender, shading, ray tracing, and a final ray-traced image project."
   },
   {
     "id": "computer-graphics-GAMES101",
     "title": "GAMES101",
     "titleEn": "GAMES101",
-    "description": "# GAMES101 ## 课程简介 - 所属大学：UCSB - 先修要求：线性代数，高等数学，C++ - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：80 小时 官方介绍: > 本课程将全面而系统地介绍现代计算机图形学的四大组成部分：（1）光栅化成像，（2）几何表示，（3）光的传播理论，以及（4）动画与模拟。每个方面都会从基础原理出发讲解到实际应用，并介绍前沿的理论研究。通过本...",
-    "descriptionEn": "# GAMES101 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: Linear Algebra, Advanced Mathematics, C++ - **Programming Language**: C++ - **...",
+    "description": "# GAMES101 ## 课程简介 - 所属大学：UCSB - 先修要求：线性代数、微积分、算法与数据结构、C++。 - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：80 小时 ### 概述 GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传输与动画，配套 8 个 C++ 作业和期末项目。 ## 课程范围、版本与访问 课程页面、BBS 作业归档与公开作业...",
+    "descriptionEn": "# GAMES101 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: Linear algebra, calculus, algorithms and data structures, and C++. - **Program...",
     "university": "University of California, Santa Barbara (UCSB)",
     "path": "computer-graphics/GAMES101",
     "programmingLanguage": "C++",
@@ -541,16 +541,16 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍: 本课程将全面而系统地介绍现代计算机图形学的四大组成部分：（1）光栅化成像，（2）几何表示，（3）光的传播理论，以及（4）动画与模拟。每个方面都会从基础原理出发讲解到实际应用，并介绍前沿的理论研究。通过本课程，你可以学习到计算机图形学背后的数学和物理知识，并锻炼实际的编程能力。 作为入门，...",
-    "summaryEn": "Official Introduction: This course comprehensively and systematically introduces the four major components of modern computer graphics: (1) rasterizat..."
+    "summary": "GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传输与动画，配套 8 个 C++ 作业和期末项目。",
+    "summaryEn": "GAMES101 is a 22-lecture introduction to modern computer graphics with eight C++ assignments and a final project."
   },
   {
     "id": "computer-graphics-GAMES103",
     "title": "GAMES103",
     "titleEn": "GAMES103",
-    "description": "# GAMES103 ## 课程简介 - 所属大学：Style3D/OSU - 先修要求：线性代数，高等数学，大学物理，编程能力，基本图形知识 - 编程语言：C# - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 官方介绍： > 本课程将作为基于物理的计算机动画技术入门，着重介绍各种基础的物理动画模拟技术。 > > 该课程主要涵盖四个方向，分别为：1）刚体模拟；2）质点弹簧、约束与布料模拟...",
-    "descriptionEn": "# GAMES103 ## Course Introduction - **University**: Style3D / Oregon State University (OSU) - **Prerequisites**: Linear Algebra, Advanced Mathematics, College Physics, Programming Skills, Basic Grap...",
-    "university": "Style3D / Oregon State University (OSU)",
+    "description": "# GAMES103 ## 课程简介 - 所属大学：Style3D／俄亥俄州立大学（OSU） - 先修要求：线性代数、微积分、编程能力（C/C++/C#/JavaScript）与基础图形学知识；大学物理有助于理解力学部分。 - 编程语言：C# - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 ### 概述 GAMES103 以 Unity 与 C# 讲解基于物理的计算机动画，覆盖刚体、布料...",
+    "descriptionEn": "# GAMES103 ## Course Introduction - **University**: Style3D / Ohio State University (OSU) - **Prerequisites**: Linear algebra, calculus, programming (C/C++/C#/JavaScript), and basic graphics knowled...",
+    "university": "Style3D / Ohio State University (OSU)",
     "path": "computer-graphics/GAMES103",
     "programmingLanguage": "C#",
     "difficulty": "Intermediate",
@@ -561,18 +561,18 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍： 本课程将作为基于物理的计算机动画技术入门，着重介绍各种基础的物理动画模拟技术。 该课程主要涵盖四个方向，分别为：1）刚体模拟；2）质点弹簧、约束与布料模拟；3）基于有限元的弹性体模拟；4）流体模拟。 本课程内容将不会涉及具体的物理模拟引擎，但会讨论各种引擎背后的技术，以及它们的优缺点等等...",
-    "summaryEn": "Official Introduction: This course serves as an introduction to physics-based computer animation techniques, focusing on various fundamental physical ..."
+    "summary": "GAMES103 以 Unity 与 C# 讲解基于物理的计算机动画，覆盖刚体、布料、有限元弹性体与流体仿真。",
+    "summaryEn": "GAMES103 introduces physics-based computer animation through rigid bodies, cloth, finite-element elasticity, and fluid simulation in Unity."
   },
   {
     "id": "computer-graphics-GAMES202",
     "title": "GAMES202",
     "titleEn": "GAMES202",
-    "description": "# GAMES202 ## 课程简介 - 所属大学：UCSB - 先修要求：线性代数，高等数学，C++，GAMES101 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 官方介绍: > 本课程将全面地介绍现代实时渲染中的关键问题与解决方法。由于实时渲染 (>30 FPS) 对速度要求极高，因此本课程的关注点将是在苛刻的时间限制下，人们如何打破速度与质量之间的权衡，同...",
-    "descriptionEn": "# GAMES202 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: Linear Algebra, Advanced Mathematics, C++, GAMES101 - **Programming Language**...",
+    "description": "# GAMES202 ## 课程简介 - 所属大学：UCSB - 先修要求：GAMES101 或同等图形学入门课程；微积分；具备 GLSL/HLSL 与 C++ 基础更佳。 - 编程语言：C++、GLSL/JavaScript（WebGL） - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 ### 概述 GAMES202 聚焦实时渲染，覆盖实时阴影、全局光照、基于物理着色、实时光线追踪与降...",
+    "descriptionEn": "# GAMES202 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: GAMES101 or an equivalent introductory graphics course; calculus; GLSL/HLSL an...",
     "university": "University of California, Santa Barbara (UCSB)",
     "path": "computer-graphics/GAMES202",
-    "programmingLanguage": "C++",
+    "programmingLanguage": "C++, GLSL/JavaScript (WebGL)",
     "difficulty": "Intermediate",
     "duration": {
       "value": 60,
@@ -581,15 +581,15 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍: 本课程将全面地介绍现代实时渲染中的关键问题与解决方法。由于实时渲染 (>30 FPS) 对速度要求极高，因此本课程的关注点将是在苛刻的时间限制下，人们如何打破速度与质量之间的权衡，同时保证实时的高速度与照片级的真实感。 本课程将以专题的形式呈现，课程内容会覆盖学术界与工业界的前沿内容，包...",
-    "summaryEn": "Official Introduction: This course comprehensively introduces the key issues and solutions in modern real-time rendering. Since real-time rendering (>..."
+    "summary": "GAMES202 聚焦实时渲染，覆盖实时阴影、全局光照、基于物理着色、实时光线追踪与降噪。",
+    "summaryEn": "GAMES202 covers real-time rendering: shadows, global illumination, physically based shading, real-time ray tracing, and denoising."
   },
   {
     "id": "computer-graphics-USTC ComputerGraphics",
     "title": "USTC Computer Graphics",
     "titleEn": "USTC Computer Graphics",
-    "description": "# USTC Computer Graphics ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：微积分，线性代数，C/C++编程，数据结构 - 编程语言：C/C++ - 课程难度：🌟🌟🌟 - 预计学时：100小时 中科大数学学院的刘利刚老师在20年疫情期间上传的课程，个人感觉跟 Games101 的注重渲染相比在内容上更全面，有着后者所没有的离散几何处理等...",
-    "descriptionEn": "# USTC Computer Graphics ## Descriptions - Offered by: USTC - Prerequisites: Calculus, Linear Algebra, C/C++ Programming, Data Structures - Programming Languages: C/C++ - Difficulty: 🌟🌟🌟 - C...",
+    "description": "# USTC Computer Graphics ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：微积分，线性代数，C/C++ 编程，数据结构 - 编程语言：C/C++ - 课程难度：🌟🌟🌟 - 预计学时：100 小时 ### 概述 中国科学技术大学《计算机图形学》（00106501）覆盖几何处理、仿真、渲染、着色器与图像处理，含 9 次作业和期末项目。 ## 课程范围、版...",
+    "descriptionEn": "# USTC Computer Graphics ## Descriptions - Offered by: USTC - Prerequisites: Calculus, Linear Algebra, C/C++ Programming, Data Structures - Programming Languages: C/C++ - Difficulty: 🌟🌟🌟 - Class Hou...",
     "university": "USTC",
     "path": "computer-graphics/USTC ComputerGraphics",
     "programmingLanguage": "C/C++",
@@ -601,8 +601,8 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "中科大数学学院的刘利刚老师在20年疫情期间上传的课程，个人感觉跟 Games101 的注重渲染相比在内容上更全面，有着后者所没有的离散几何处理等内容，看起来更加数学化，可以与 Games101 进行互补，课程资料全面公开。",
-    "summaryEn": "Mr. Liu Ligang from the School of Mathematics at USTC uploaded the course during the 2020 epidemic, and I personally feel that it is more comprehensiv..."
+    "summary": "中国科学技术大学《计算机图形学》（00106501）覆盖几何处理、仿真、渲染、着色器与图像处理，含 9 次作业和期末项目。",
+    "summaryEn": "USTC Computer Graphics (00106501) covers geometry processing, simulation, rendering, shaders, and image processing through nine C++ assignments."
   },
   {
     "id": "computer-networks-CS144",

@@ -290,24 +290,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-graphics/GAMES101': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'http://games-cn.org/intro-graphics/',
     related: ['computer-graphics/GAMES202', 'computer-graphics/GAMES103', 'computer-graphics/15462', 'computer-graphics/CS148'],
     en: {
       title: 'GAMES101 Study Guide: Modern Graphics, 8 Projects & Book',
-      description: 'GAMES101 is the Chinese graphics course that most learners in the country start with, taught at UCSB and organised around the four pillars of modern computer graphics: rasterisation, geometric representation, light transport, and animation and simulation. Difficulty is three stars and the estimate is eighty hours, which makes it far gentler than its reputation suggests, provided you arrive with linear algebra, calculus, and C++. Each of the eight projects adds a small but complete piece of a renderer: you implement rasterisation and shading of a simple model, then ray tracing for better quality, with optional extensions that trade speed for fidelity. The textbook is Fundamentals of Computer Graphics, used as a reference rather than read cover to cover. The course exists to make clear that graphics is not OpenGL and not ray tracing, but a method for generating a whole virtual world.',
-      prerequisites: 'Linear algebra, advanced mathematics, and C++ are the stated prerequisites: you need matrix and vector manipulation plus enough calculus to read the rendering equation, and C++ to finish the projects.',
-      steps: ['Watch the transformation and rasterisation lectures, then complete the first two projects until a model renders correctly with correct depth.', 'Study shading and textures, and finish the shading project by comparing the output of each model you implement.', 'Move to geometry and light transport, implementing ray tracing and checking noise and convergence behaviour quantitatively.', 'Attempt the optional extensions on at least two projects, measuring render time against image quality.'],
-      pitfalls: 'The project skeletons invite you to fill in formulas without understanding the matrices, so keep a written derivation of each transform, otherwise ray tracing later feels like adjusting random parameters.',
-      version: 'Use the official games-cn course page and the UCSB course page for the current project set; the Bilibili recordings match the original release.'
+      description: "GAMES101 is UCSB's 22-lecture graphics course: rasterization, geometry, ray tracing and animation, with eight C++ projects and a final project.",
+      prerequisites: 'Linear algebra, calculus, algorithms and data structures, plus C++ for the assignments; the rasterizer projects also use CMake, Eigen, and OpenCV.',
+      steps: ['Set up a C++/CMake toolchain with Eigen and OpenCV, then finish Assignment 0 or verify the rasterizer builds locally.', 'Complete Assignments 1–2 and check the transformed wireframe and z-buffered triangles. For Assignment 3, practise shading, texture, bump, and displacement mapping in your own rasterizer.', 'Move through Bézier curves and ray tracing (Assignments 4–7), comparing images against references and measuring BVH or path-tracing runtime.', 'Finish the mass-spring rope (Assignment 8) and a self-designed renderer extension; keep README files and result images for each deliverable.'],
+      pitfalls: 'Matrix sign conventions and reversed depth cause flipped images in the early rasterizer; ray tracing later fails silently on BVH edge cases or missing sampling weights. Keep build folders out of archives and label any self-study extension.',
+      version: 'Checked 2026-12-21. Spring 2020 recordings, slides, and BBS posts are public. The Assignment 3 starter was unavailable when checked. Its correction notice remains in the BBS archive. SmartChair submission and grading are closed. The original Ubuntu 18.04 VM is optional legacy tooling.'
     },
     zh: {
       title: 'GAMES101 图形学中文资料：8 个 Project 与教材',
-      description: 'GAMES101 中文课程资料：按光栅化、几何、光传播、动画四大板块讲现代图形学，三星难度约 80 小时。八个 Project 从光栅化做到光线追踪，教材 Fundamentals of Computer Graphics，附先修与顺序。',
-      prerequisites: '先修要求是线性代数、高等数学与 C++：需要熟练做矩阵与向量运算，能读懂渲染方程里的积分，并用 C++ 完成作业。',
-      steps: ['看完变换与光栅化两讲，完成前两个 Project，直到模型能正确渲染且深度关系正确。', '学习着色与纹理后完成着色 Project，逐个对比自己实现的每种模型输出。', '进入几何与光传播部分，实现光线追踪并定量观察噪声与收敛情况。', '至少在两个 Project 上尝试可选拓展，把渲染耗时与画面质量一起记录下来。'],
-      pitfalls: '骨架代码很容易让人直接抄公式而不理解矩阵，务必把每个变换的推导写下来，否则后面做光线追踪就像在盲调参数。',
-      version: '以 games-cn 官方页面与 UCSB 课程页面的当前 Project 集合为准；B 站视频对应最初发布版本。'
+      description: 'GAMES101 中文学习指南：22 讲覆盖光栅化、几何、光线追踪与动画，含 8 个 C++ 作业、教材与先修要求。',
+      prerequisites: '先修要求是线性代数、微积分、算法与数据结构及 C++；光栅化作业还需 CMake、Eigen 与 OpenCV。',
+      steps: ['准备 C++/CMake、Eigen 与 OpenCV 环境，完成作业 0 或确认光栅化框架能在本机编译运行。', '完成作业 1–2，检查变换后的线框与带深度缓冲的实体三角形。作业 3 可自行在光栅化器中练习着色、纹理、凹凸与位移渲染。', '推进 Bézier 曲线与光线追踪作业 4–7，对照参考图验证结果，并记录 BVH 或路径追踪的耗时。', '完成质点弹簧绳子作业 8 和自拟渲染扩展；每份交付保留 README 与结果图片。'],
+      pitfalls: '早期光栅化作业常因矩阵符号和深度取反导致画面翻转；后期光线追踪则容易在 BVH 边界情况或采样权重上出错。提交包不要残留构建目录，自拟扩展需明确标注。',
+      version: '2026-12-21 核对。2020 年春季录像、课件与 BBS 归档仍公开。作业 3 更正帖可查阅，核对时作业 3 起始包不可下载。SmartChair 提交与批改已关闭，原始 Ubuntu 18.04 虚拟机为可选的旧环境。'
     }
   },
   'data-structures-algorithms/6.006': {
