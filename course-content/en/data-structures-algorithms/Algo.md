@@ -48,8 +48,15 @@ The ten Coursera assignments are the official projects. The outlines below summa
 **Official programming assignments (Coursera).**
 
 - **Percolation (Part I).** Model an n-by-n grid with weighted quick-union and virtual top and bottom sites. **Step:** implement `open`, `isOpen`, `isFull`, and `percolates`, keeping a separate full-site structure to avoid backwash. **Completion check:** autograder plus local tests on n = 1, blocked grids, and repeated opens; report the estimated percolation threshold with a 95% confidence interval. **Common pitfalls:** using a single union-find structure for both percolation and fullness, connecting virtual sites in the wrong direction, and ignoring the percolation-threshold simulation requirement.
+- **Deques and Randomized Queues (Part I).** Build two generic collections with different removal rules. **Step:** implement a deque with insertion and removal at either end, then a randomized queue with uniform removal and sampling, independent shuffled iterators, and the `Permutation` client. **Completion check:** cover empty collections, both ends of the deque, queue growth and shrinkage, and two iterators that each visit every item once. Check that `Permutation` prints exactly k input occurrences without replacement. **Common pitfalls:** letting `sample()` remove an item, sharing iterator state, and shifting the whole array on each random removal.
+- **Collinear Points (Part I).** Find line segments containing at least four points. **Step:** use quadruple enumeration for `BruteCollinearPoints`, then sort the other points by slope from each origin for `FastCollinearPoints`. Emit each maximal segment once from its smallest endpoint. **Completion check:** compare the two implementations on fixtures with at most four points on each line, then check that the fast version emits one maximal segment for five points on a line. **Common pitfalls:** missing duplicate input points, mishandling vertical or horizontal slopes, and emitting subsegments or duplicates in the fast version.
+- **8 Puzzle (Part I).** Find a shortest solution for a sliding-tile board. **Step:** implement `Board` with neighbors and Manhattan distance, then use A* ordered by moves so far plus Manhattan distance. Search the initial board and its twin to detect unsolvable inputs. **Completion check:** a solved board takes zero moves, known puzzles yield a sequence of legal moves of the expected minimum length, and an unsolvable board reports `moves() == -1`. **Common pitfalls:** counting the blank in Manhattan distance, mutating the original board while making neighbors, and re-enqueuing the immediate predecessor.
 - **Kd-Trees (Part I).** Build a 2-d tree from a point set and support range and nearest-neighbor queries. **Step:** implement insertion, rectangle containment and intersection checks, range search, and nearest-neighbor pruning. **Completion check:** compare query results with brute force on random sets of 50 points, then run the provided visualizer and timing tests. **Common pitfalls:** revisiting the wrong subtree, pruning a subtree before testing its bounding rectangle, and inserting duplicate points in the wrong order.
 - **WordNet (Part II).** Represent synsets and hypernym relations as a directed graph; support shortest common ancestor and semantic relatedness. **Step:** parse the WordNet files, build adjacency lists, run breadth-first search from each synset, and compute distance and ancestor queries. **Completion check:** run the provided tests and check a few known synset pairs by hand. **Common pitfalls:** confusing noun and verb files, measuring distance to the wrong root, and treating unreachable synsets as zero distance.
+- **Seam Carving (Part II).** Resize an image by removing low-energy seams. **Step:** compute pixel energies, find a minimum-energy seam by dynamic programming in each direction, and update the picture after removal. **Completion check:** match the minimum energy found by enumerating seams on a tiny image, then verify both orientations, surviving pixels, and dimensions after consecutive removals. **Common pitfalls:** swapping x and y, ignoring the prescribed border energy, and using energies from stale pixel coordinates after a removal.
+- **Baseball Elimination (Part II).** Decide which teams can still finish tied for first or better. **Step:** check trivial elimination from the win totals, then model games among the other teams as a flow network. Use the min cut to report an elimination certificate when the source edges cannot all be saturated. **Completion check:** verify the surviving, trivially eliminated, and nontrivially eliminated teams against the supplied `teams4.txt` example and check the certificate inequality. **Common pitfalls:** including games of the team under test, double-counting matchups, and treating a tie for first as elimination.
+- **Boggle (Part II).** Find dictionary words on a letter board. **Step:** use a trie to prune a depth-first search over eight neighbors, track visited dice along each path, and advance the trie by `QU` for a `Q` die. **Completion check:** check a supplied board against its expected words and total score, then test diagonal paths, duplicate discoveries, forbidden die reuse, and a `QU` word. **Common pitfalls:** forgetting to clear visited marks on backtracking, returning one word multiple times, and counting dice instead of letters for word length.
+- **Burrows–Wheeler (Part II).** Transform a byte stream and recover it exactly. **Step:** implement `CircularSuffixArray`, the Burrows–Wheeler transform with its starting-row index, the inverse using `next[]`, and move-to-front encoding and decoding. **Completion check:** match the published `ABRACADABRA!` transform and round-trip repeated bytes and a binary file through the forward and inverse pipeline. **Common pitfalls:** sorting ordinary suffixes instead of circular ones, losing the order of equal bytes when building `next[]`, and using text I/O for binary data.
 - **Self-designed consolidation (not an official assignment).** After the five Part I tasks, write a short report comparing the measured runtime of weighted quick-union, merge sort, and hash-table insertion on random inputs of doubling size. **Completion check:** measured slopes match the theoretical order for each structure; include the raw CSV and a plotting script. **Common pitfalls:** timing too few inputs, ignoring Java warm-up, and comparing only one input shape.
 
 ## Weekly Self-Study Plan
@@ -59,62 +66,72 @@ This ten-week plan follows the public Part I and Part II syllabus, pairing each 
 ### Week 1: Union-find and algorithm analysis
 
 - **Topic:** Dynamic connectivity, quick-find, quick-union, weighted quick-union with path compression, and order-of-growth analysis (Part I, week 1).
+- **Assignment:** Percolation
 - **Practice:** Implement all union-find variants and test them on random connectivity sequences; derive the amortized cost of weighted quick-union with path compression.
 - **Checkable output:** A table of operation counts for each variant on 1,000 random unions and finds, plus a written cost analysis.
 
 ### Week 2: Stacks, queues, and elementary sorts
 
 - **Topic:** Stacks, queues, generic collections, selection sort, insertion sort, and shellsort (Part I, weeks 1–2).
+- **Assignment:** Deques and Randomized Queues
 - **Practice:** Implement a generic stack and queue with resizing arrays; benchmark elementary sorts on sorted, reversed, and random data.
 - **Checkable output:** Unit tests for resizing and iterator behavior, and a comparison table of comparisons and swaps for each sort.
 
 ### Week 3: Divide-and-conquer sorting
 
 - **Topic:** Merge sort, quicksort, quickselect, priority queues, and heapsort (Part I, week 3).
+- **Assignment:** Collinear Points
 - **Practice:** Implement mergesort and quicksort with a cutoff to insertion sort; implement a binary heap and verify the heap invariant after each operation.
 - **Checkable output:** Tests on duplicates and already-sorted arrays, plus empirical confirmation of O(n log n) growth.
 
 ### Week 4: Symbol tables and balanced trees
 
 - **Topic:** Binary search trees, red–black trees, and 2-3 trees (Part I, week 4).
+- **Assignment:** 8 Puzzle
 - **Practice:** Implement a BST and check its shape and search cost on random insertion orders; implement a red–black tree or test the provided implementation on sorted keys.
 - **Checkable output:** A comparison of height and search comparisons for random and sorted insertions, with a written explanation of the red–black invariants.
 
 ### Week 5: Hash tables, geometric search, and the final exam
 
 - **Topic:** Separate chaining, linear probing, BSTs for geometric search, range search, and kd-trees (Part I, week 5); review for the Part I final exam.
-- **Practice:** Implement linear probing and measure probe counts at load factors 0.5 and 0.9; complete the Kd-Trees assignment and a timed Part I practice exam.
+- **Assignment:** Kd-Trees
+- **Practice:** Implement linear probing and measure probe counts at load factors 0.5 and 0.9. Take a timed Part I practice exam.
 - **Checkable output:** Probe-count tables, passing local Kd-Trees checks against brute force, and a scored practice-exam summary.
 
 ### Week 6: Undirected graphs and minimum spanning trees
 
-- **Topic:** Undirected graph API, depth-first search, breadth-first search, connected components, and minimum spanning trees (Part II, weeks 1–2).
+- **Topic:** Graph APIs, depth-first search, breadth-first search, connected components, and minimum spanning trees (Part II, weeks 1–2).
+- **Assignment:** WordNet
 - **Practice:** Implement BFS/DFS and Kruskal/Prim; verify the cut property on small graphs with a brute-force MST checker.
 - **Checkable output:** Agreement between both MST algorithms and brute force on 100 random graphs, with the MST weight recorded.
 
 ### Week 7: Directed graphs and shortest paths
 
 - **Topic:** Directed acyclic graphs, topological sort, shortest paths, Dijkstra, and edge-weighted negative-cycle detection (Part II, weeks 2–3).
+- **Assignment:** Seam Carving
 - **Practice:** Implement topological sort and Dijkstra with an indexed priority queue; test negative cycles with Bellman–Ford.
 - **Checkable output:** Cross-checks against brute force on random weighted graphs and a report on runtime at increasing graph sizes.
 
-### Week 8: String sorting and substring search
+### Week 8: Maximum flow and minimum cuts
 
-- **Topic:** Radix sorts, tries, ternary search tries, Knuth–Morris–Pratt, Boyer–Moore, Rabin–Karp, and regular-expression matching (Part II, weeks 4–5).
-- **Practice:** Implement LSD/MSD radix sort and KMP; test substring search on repetitive and random text.
-- **Checkable output:** Verified occurrence positions and counts on generated inputs, plus timing comparisons between naive search and KMP.
+- **Topic:** Maximum flow and minimum cuts (Part II, week 3). Start radix sorting and substring search (Part II, weeks 4–5).
+- **Assignment:** Baseball Elimination
+- **Practice:** Solve a small flow network by hand. Implement LSD/MSD radix sort and KMP, then test substring search on repetitive and random text.
+- **Checkable output:** A flow value that equals the capacity of the cut, verified match positions and counts, and timings for naive search and KMP.
 
-### Week 9: Data compression and context
+### Week 9: Tries and string search
 
-- **Topic:** Run-length coding, Huffman coding, LZW compression, and the Burrows–Wheeler transform (Part II, week 5 and Part I review topics).
-- **Practice:** Implement Huffman coding and check the encoded bitstream decodes to the original text; implement circular suffix sorting for the Burrows–Wheeler transform.
-- **Checkable output:** Round-trip tests on binary and text files, compression ratios, and a table comparing original and encoded sizes.
+- **Topic:** Tries, ternary search tries, Boyer–Moore, Rabin–Karp, and regular-expression matching (Part II, weeks 4–5).
+- **Assignment:** Boggle
+- **Practice:** Compare dictionary lookups with prefix queries. On a tiny board, compare trie-pruned search with exhaustive enumeration.
+- **Checkable output:** Matching sets of words and a count of how many fewer paths the search visits with prefix pruning.
 
-### Week 10: Part II assignments and final review
+### Week 10: Data compression and final review
 
-- **Topic:** WordNet, Seam Carving, Baseball Elimination, Boggle, and Burrows–Wheeler review (Part II assignments).
-- **Practice:** Finish the remaining Part II assignments and verify each with the provided local tests; revisit weak quiz topics.
-- **Checkable output:** A checklist of all ten assignments with local test results and notes on any failing or unsubmitted assignment.
+- **Topic:** Run-length coding, Huffman coding, LZW compression, and the Burrows–Wheeler transform.
+- **Assignment:** Burrows–Wheeler
+- **Practice:** Implement a Huffman encoder and decoder, compare original and encoded sizes, and revisit weak quiz topics.
+- **Checkable output:** Byte-for-byte round trips for text and binary inputs, a size comparison for Huffman coding, and a checklist of local test results for all ten assignments.
 
 ## Course Resources
 

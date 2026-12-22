@@ -67,6 +67,36 @@ for (const locale of ['en', 'zh'] as const) {
         `Composite Simpson order from ${8 * 2 ** (i - 1)} to ${8 * 2 ** i} intervals: ${observedOrder}`)
     }
   })
+
+  test(`Princeton Algorithms gives each assignment a practice outline and one week (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'data-structures-algorithms/Algo')
+    const section = (heading: string) => course.content.split('\n## ').find(part => part.startsWith(`${heading}\n`)) ?? ''
+    const projects = section(locale === 'en' ? 'Projects and Practice' : '项目与练习')
+    const plan = section(locale === 'en' ? 'Weekly Self-Study Plan' : '每周自学计划')
+    const weeks = plan.split('\n### ').slice(1)
+    const assignments = [
+      'Percolation', 'Deques and Randomized Queues', 'Collinear Points', '8 Puzzle', 'Kd-Trees',
+      'WordNet', 'Seam Carving', 'Baseball Elimination', 'Boggle', 'Burrows–Wheeler'
+    ]
+    assert.equal(weeks.length, assignments.length)
+
+    for (const [index, assignment] of assignments.entries()) {
+      const part = index < 5 ? 'I' : 'II'
+      const title = locale === 'en' ? `**${assignment} (Part ${part}).**` : `**${assignment}（Part ${part}）。**`
+      const outline = projects.split('\n').find(line => line.startsWith(`- ${title}`))
+      assert.ok(outline, `Missing assignment outline: ${assignment}`)
+      assert.match(outline, locale === 'en'
+        ? /\*\*Step:\*\* .+ \*\*Completion check:\*\* .+ \*\*Common pitfalls:\*\* .+/
+        : /\*\*步骤：\*\* .+\*\*完成判据：\*\* .+\*\*易错点：\*\* .+/)
+
+      const label = locale === 'en' ? '- **Assignment:** ' : '- **作业：** '
+      const assignmentLines = weeks[index].split('\n').filter(line => line.startsWith(label))
+      assert.deepEqual(assignmentLines, [`${label}${assignment}`], `Week ${index + 1}`)
+    }
+    const html = await markdownToHTML(course.content, { locale, coursePath: course.path }, { removeFirstHeading: true })
+    assert.equal([...html.matchAll(locale === 'en' ? /<strong>Assignment:<\/strong>/g : /<strong>作业：<\/strong>/g)].length, 10)
+    assert.doesNotMatch(weeks[9], /remaining Part II assignments|剩余 Part II 作业/)
+  })
 }
 
 test('video edits update both language sitemap dates without using link verification dates', () => {
