@@ -4262,6 +4262,27 @@ test('HIT OS lists all nine Lanqiao experiments and labels the synthesis as self
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`HIT OS Week 2 and Experiment 3 verify both naming syscalls (${locale})`, async () => {
+    const coursePath = 'operating-systems/HITOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const lab = html.match(/<li><strong>(?:Experiment 3,|实验 3（)[\s\S]*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, lab]) {
+      assert.match(section, locale === 'en'
+        ? /<code>iam\(\)<\/code> to store a name.*<code>whoami\(\)<\/code> to read it back/
+        : /<code>iam\(\)<\/code> 保存名字.*<code>whoami\(\)<\/code> 读回/)
+    }
+    const output = week.match(/<li><strong>(?:Checkable output:|可检查产出：)[\s\S]*?<\/li>/)?.[0] ?? ''
+    for (const section of [output, lab]) {
+      assert.match(section, locale === 'en'
+        ? /user program.*retrieved name matches.*both return values.*number of characters copied/
+        : /用户程序.*读回的名字与输入一致.*两次调用.*返回.*复制的字符数/)
+    }
+  })
+}
+
 test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'operating-systems/MIT6.S081')

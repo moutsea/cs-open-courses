@@ -25,8 +25,8 @@ Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Instit
 ### Week 2: System calls and process basics
 
 - **Topic:** User/kernel separation, `int 0x80`, syscall table, and process creation.
-- **Practice:** Complete the "系统调用" experiment: add a syscall and write a small user program that invokes it.
-- **Checkable output:** A syscall that returns the expected value in user space, with a table of modified kernel files and test output.
+- **Practice:** Complete the "系统调用" experiment. Implement `iam()` to store a name in the kernel and `whoami()` to read it back into a user buffer.
+- **Checkable output:** A user program verifies that the retrieved name matches the input and both return values report the number of characters copied. Record the modified kernel files and test output.
 
 ### Week 3: CPU management and process scheduling
 
@@ -72,7 +72,7 @@ The nine experiments are guided Linux 0.11 tasks on the Lanqiao platform (browse
 
 - **Experiment 1, Environment setup:** Inspect the Linux 0.11 workspace, build the unmodified system, and verify that the supplied environment boots it. Check the toolchain and emulator configuration if the baseline fails.
 - **Experiment 2, OS boot:** Steps: edit `bootsect.s`, assemble/link, and boot in Bochs. Check: the expected boot banner appears and the system reaches the target state. Pitfalls: as86 syntax, trailing newline requirements, wrong image offsets, and Bochs config errors.
-- **Experiment 3, System calls:** Steps: locate the syscall table and handler, add a new syscall number and implementation, rebuild, and call it from a user program. Check: the user program receives the correct return value and the system still boots. Pitfalls: mismatched user/kernel headers and forgetting to copy arguments safely.
+- **Experiment 3, System calls:** Register both syscall numbers and rebuild the kernel. Implement `iam()` to store a name in the kernel and `whoami()` to read it back into a user buffer. In a user program, verify that the retrieved name matches the input and both return values report the number of characters copied. Also check that a name longer than 23 characters or a buffer that is too small produces a return value of `-1` and sets `errno` to `EINVAL`. Keep the user and kernel headers in sync and respect the user buffer bounds.
 - **Experiment 4, Process trace and statistics:** Steps: instrument process state transitions, run a multi-process workload, and analyze the log. Check: trace captures runnable/blocked/running states and statistics match observed behavior. Pitfalls: logging inside interrupt-sensitive code without protecting output.
 - **Experiment 5, Kernel-stack process switch:** Steps: rewrite switch logic using kernel stacks, update TSS/stack setup, and test two alternating processes. Check: output alternates and gdb/serial trace shows correct stack contents. Pitfalls: wrong stack layout, clobbered registers, and incorrect user return frame.
 - **Experiment 6, Semaphore implementation and application:** Implement semaphores and use them to synchronize a bounded producer-consumer buffer. Check for correct blocking and wakeups when the buffer is full or empty. Watch for lost wakeups and concurrent updates to the semaphore count.
