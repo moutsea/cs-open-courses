@@ -151,7 +151,7 @@ export default function MDXRenderer({
             <div className="mb-6 rounded-2xl border border-amber-200/40 bg-amber-200/10 px-4 py-4 text-sm text-amber-100">
               {isChinese
                 ? '提示：此课程暂无完整中文内容，当前展示英文原版。'
-                : "Heads up: this course is not available in English yet, so we're showing the Chinese version."}
+                : 'Heads up: this course has no English version yet; the Chinese version is shown instead.'}
             </div>
           )}
 
