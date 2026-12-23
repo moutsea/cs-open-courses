@@ -388,7 +388,7 @@
     "id": "computer-architecture-CA",
     "title": "ETH: Computer Architecture",
     "titleEn": "ETH: Computer Architecture",
-    "description": "# ETH: Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：[DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/) - 编程语言：C/C++，verilog - 课程难度：🌟🌟🌟🌟 - 预计学时：70 小时 + 讲解计算机体系结构，授课教师是 O...",
+    "description": "# ETH: Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：[DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/) - 编程语言：C/C++，Verilog - 课程难度：🌟🌟🌟🌟 - 预计学时：70 小时 + 苏黎世联邦理工的计算机体系结构课把...",
     "descriptionEn": "# ETH: Computer Architecture ## Course Overview - University: ETH Zurich - Prerequisites: [DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/) - Programming Language: C/C++, Verilog...",
     "university": "ETH Zurich",
     "path": "computer-architecture/CA",
@@ -401,15 +401,15 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "讲解计算机体系结构，授课教师是 Onur Mutlu 教授。本课程根据课程描述应该是DDCA的进阶课程，课程目标是学习如何为类MIPS处理器设计控制和数据通路硬件，如何通过流水线和简单的超标量执行使机器指令同时执行，以及如何设计快速的内存和存储系统。根据同学反馈，从课程本身的难度上说，至少高于 CS...",
-    "summaryEn": "This course, taught by Professor Onur Mutlu, delves into computer architecture. It appears to be an advanced course following DDCA, aimed at teaching ..."
+    "summary": "苏黎世联邦理工的计算机体系结构课把类 MIPS 流水线处理器、周期精确 C 模拟器与存储系统/PIM 实验结合起来。",
+    "summaryEn": "ETH Zurich's Computer Architecture course pairs a MIPS-like pipelined processor and cycle-accurate C simulator with memory-system and PIM labs."
   },
   {
     "id": "computer-architecture-CS61C",
     "title": "CS61C: Great Ideas in Computer Architecture",
     "titleEn": "CS61C: Great Ideas in Computer Architecture",
-    "description": "# CS61C: Great Ideas in Computer Architecture ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 CS61 系列的最后一门课程，深入计算机的硬件细节，带领学生逐步理解 C 语言是如何一步步转化为 RISC-V 汇编并在 CPU ...",
-    "descriptionEn": "# CS61C: Great Ideas in Computer Architecture ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours This is t...",
+    "description": "# CS61C: Great Ideas in Computer Architecture ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 CS61C 通过 RISC-V 汇编、Logisim CPU、Cache、虚拟内存与并行项目，把 C 程序和真实硬件层次连接起来。...",
+    "descriptionEn": "# CS61C: Great Ideas in Computer Architecture ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours Berkeley ...",
     "university": "UC Berkeley",
     "path": "computer-architecture/CS61C",
     "programmingLanguage": "C",
@@ -421,15 +421,15 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61 系列的最后一门课程，深入计算机的硬件细节，带领学生逐步理解 C 语言是如何一步步转化为 RISC-V 汇编并在 CPU 上执行的。和 Nand2Tetris 不同，这门课 在难度和深度上都会提高很多，具体会涉及到流水线、Cache、虚存以及并发相关的内容。如果还没学过 CS61B，...",
-    "summaryEn": "This is the last course in Berkeley's CS61 series, which dives into the internal of computer architecture and will make you understand how the C langu..."
+    "summary": "伯克利 CS61C 通过 RISC-V 汇编、Logisim CPU、Cache、虚拟内存与并行项目，把 C 程序和真实硬件层次连接起来。",
+    "summaryEn": "Berkeley CS61C connects C programs to RISC-V hardware through assembly, Logisim CPU design, caches, virtual memory, and parallelism projects."
   },
   {
     "id": "computer-architecture-DDCA",
     "title": "ETH Zurich：Digital Design and Computer Architecture",
     "titleEn": "Digital Design and Computer Architecture",
-    "description": "# ETH Zurich：Digital Design and Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：CS50 或同阶课程，最好有 C 语言基础。 - 编程语言：C，Verilog，MIPS 汇编，LC3 汇编 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 体系结构领域的大牛 Onur Mutlu 来教你数字电路和计...",
-    "descriptionEn": "# Digital Design and Computer Architecture ## Descriptions - Offered by: ETH Zurich - Prerequisites: CS50 or same level course; Better have a basic knowledge of C - Programming Languages: C, Verilog...",
+    "description": "# ETH Zurich：Digital Design and Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：ETH 无正式先修要求。上游资料建议先学 CS50 或同等课程，并具备 C 语言基础。 - 编程语言：C，Verilog，MIPS 汇编，LC3 汇编 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 苏黎世联邦理工 D...",
+    "descriptionEn": "# Digital Design and Computer Architecture ## Descriptions - Offered by: ETH Zurich - Prerequisites: ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course...",
     "university": "ETH Zurich",
     "path": "computer-architecture/DDCA",
     "programmingLanguage": "C, Verilog, MIPS, LC3",
@@ -441,14 +441,14 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "体系结构领域的大牛 Onur Mutlu 来教你数字电路和计算机体系结构。课程完全从计算机设计的角度出发，从晶体管、逻辑门开始，一直讲解到微架构、缓存和虚拟内存，还会介绍 很多体系结构领域最新的研究进展。课程共有 9 个 lab，使用 Basys 3 FPGA 开发板（可自行购买）和 AMD 公司的...",
-    "summaryEn": "In this course, Onur Mutlu, a great expert in the field of Computer Architecture, will teach you about digital circuits and computer architecture. The..."
+    "summary": "苏黎世联邦理工 DDCA 从晶体管与 Verilog 出发，通过 Basys 3 开发板和 Vivado 的九个 FPGA 实验逐步搭出 MIPS 处理器。",
+    "summaryEn": "ETH Zurich's DDCA course builds a MIPS processor from transistors and Verilog through nine FPGA labs using a Basys 3 board and Vivado."
   },
   {
     "id": "computer-architecture-N2T",
     "title": "Coursera: Nand2Tetris",
     "titleEn": "Coursera: Nand2Tetris",
-    "description": "# Coursera: Nand2Tetris ## 课程简介 - 所属大学：希伯来大学 - 先修要求：无 - 编程语言：任选一个编程语言 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 [Coursera](https://www.coursera.org) 上被数万人评为满分，在全球四百多所高校、高中被采用，让一个完全没有计算机基础的人从与非门开始造一台计算机，并在上面运行俄罗斯方块小游...",
+    "description": "# Coursera: Nand2Tetris ## 课程简介 - 所属大学：希伯来大学 - 先修要求：无 - 编程语言：任选一个编程语言 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 Nand2Tetris 用 12 个官方项目从与非门搭到 Jack 编译器与操作系统，完整走完一台计算机的硬件和软件层次。 ### 概述 2026-12-21 核对。nand2tetris.org 课程...",
     "descriptionEn": "# Coursera: Nand2Tetris ## Descriptions - Offered by: Hebrew University of Jerusalem - Prerequisites: None - Programming Languages: Chosen by the course taker - Difficulty: 🌟🌟🌟 - Class Hour: 40 hour...",
     "university": "Hebrew University of Jerusalem",
     "path": "computer-architecture/N2T",
@@ -461,14 +461,14 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Coursera 上被数万人评为满分，在全球四百多所高校、高中被采用，让一个完全没有计算机基础的人从与非门开始造一台计算机，并在上面运行俄罗斯方块小游戏。 听起来就很酷对不对？实现起来更酷！这门课分为硬件和软件两个部分。在硬件部分，你将进入 01 的世界，用与非门构造出逻辑电路，并逐步搭建出一个 C...",
-    "summaryEn": "As one of the most popular courses on Coursera, tens of thousands of people give it a full score, and over four hundred colleges and high schools teac..."
+    "summary": "Nand2Tetris 用 12 个官方项目从与非门搭到 Jack 编译器与操作系统，完整走完一台计算机的硬件和软件层次。",
+    "summaryEn": "Nand2Tetris builds a complete computer from NAND gates to a Jack compiler and operating system across 12 official projects in two parts."
   },
   {
     "id": "computer-architecture-Princeton-Computer-Architecture",
     "title": "Princeton: Computer Architecture",
     "titleEn": "Princeton: Computer Architecture",
-    "description": "# Princeton: Computer Architecture ## 课程简介 - 所属大学：Princeton - 先修要求：数字逻辑、数据结构与基础汇编知识 - 编程语言：Assembly - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 这门 Princeton Coursera 课程由 David Wentzlaff 教授讲授，系统介绍现代复杂微处理器的设计。课程从指令集架构和...",
+    "description": "# Princeton: Computer Architecture ## 课程简介 - 所属大学：Princeton - 先修要求：数字逻辑、数据结构与基础汇编知识 - 编程语言：Assembly - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 普林斯顿 Coursera 计算机体系结构课从指令集与微码讲到流水线、Cache、超标量与多核设计，适合已有数字逻辑基础的学习者。 ### 概...",
     "descriptionEn": "# Princeton: Computer Architecture ## Descriptions - Offered by: Princeton - Prerequisites: Digital logic, data structures, and basic assembly language - Programming Languages: Assembly - Difficulty...",
     "university": "Princeton",
     "path": "computer-architecture/Princeton-Computer-Architecture",
@@ -481,8 +481,8 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门 Princeton Coursera 课程由 David Wentzlaff 教授讲授，系统介绍现代复杂微处理器的设计。课程从指令集架构和微码开始，逐步进入流水线、数据与控制冒险、缓存、存储系统、超标量处理器以及多核架构。 课程重点不是使用某一种处理器，而是掌握评价和设计微架构的通用方法。大量...",
-    "summaryEn": "Taught by Princeton professor David Wentzlaff, this Coursera course presents the design of complex modern microprocessors. It begins with instruction-..."
+    "summary": "普林斯顿 Coursera 计算机体系结构课从指令集与微码讲到流水线、Cache、超标量与多核设计，适合已有数字逻辑基础的学习者。",
+    "summaryEn": "Princeton's Coursera architecture course traces microprocessors from ISA and microcode through pipelining, caches, and superscalar design."
   },
   {
     "id": "computer-graphics-15462",
@@ -688,8 +688,8 @@
     "id": "computer-systems-basics-COS217",
     "title": "Princeton COS 217: Introduction to Programming Systems",
     "titleEn": "Princeton COS 217: Introduction to Programming Systems",
-    "description": "# Princeton COS 217: Introduction to Programming Systems ## 课程简介 - 所属大学：Princeton - 先修要求：熟悉至少一门编程语言、基础数据结构与算法 - 编程语言：C, ARM64 Assembly, Bash - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 COS 217 是普林斯顿大学的系统编程核心课，目标是让学生...",
-    "descriptionEn": "# Princeton COS 217: Introduction to Programming Systems ## Descriptions - Offered by: Princeton - Prerequisites: Proficiency in one programming language plus basic data structures and algorithms - ...",
+    "description": "# Princeton COS 217: Introduction to Programming Systems ## 课程简介 - 所属大学：Princeton - 先修要求：COS 126、ECE 115 或经分级批准；熟悉一门编程语言与基础数据结构 - 编程语言：C, ARM64 Assembly, Bash - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 普林斯顿 COS 217...",
+    "descriptionEn": "# Princeton COS 217: Introduction to Programming Systems ## Descriptions - Offered by: Princeton - Prerequisites: COS 126, ECE 115, or placement approval; one programming language plus basic data st...",
     "university": "Princeton",
     "path": "computer-systems-basics/COS217",
     "programmingLanguage": "C, ARM64 Assembly, Bash",
@@ -701,14 +701,14 @@
     "category": "computer-systems-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "COS 217 是普林斯顿大学的系统编程核心课，目标是让学生理解高级语言程序如何经过编译、汇编和链接，最终在操作系统与硬件上运行。课程以 C 和 Unix/Linux 开发环境为主，并通过 ARM64 汇编连接程序、编译器、操作系统和处理器之间的层次。 公开的 2023 秋季归档包含课程讲义和 7 ...",
-    "summaryEn": "COS 217 is Princeton University's core systems programming course. Its goal is to explain how programs written in a high-level language are compiled, ..."
+    "summary": "普林斯顿 COS 217 用 C 与 ARM64 汇编讲授系统编程，通过 7 个作业覆盖内存、模块化设计、链接、进程与开发工具。",
+    "summaryEn": "Princeton COS 217 teaches systems programming in C and ARM64 assembly, covering memory, modular design, linking, processes, and tooling."
   },
   {
     "id": "computer-systems-basics-CS110",
     "title": "CS110: Principles of Computer Systems",
     "titleEn": "CS110: Principles of Computer Systems",
-    "description": "# CS110: Principles of Computer Systems ## 课程简介 - 所属大学：Stanford - 先修要求：编程基础、Unix、GDB、Valgrind - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150小时 这门课程在 [CS107](https://web.stanford.edu/class/archive/cs/cs107/cs...",
+    "description": "# CS110: Principles of Computer Systems ## 课程简介 - 所属大学：Stanford - 先修要求：能编写中等规模程序、阅读大型代码片段、手画内存布局图，并熟练使用 Unix、GDB、Valgrind 与 Make - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福 CS110 通过 C/C++ 实验与作业讲授系统...",
     "descriptionEn": "# CS110: Principles of Computer Systems ## Descriptions - Offered by: Stanford - Prerequisites: Students should be able to write moderately complex programs, read and understand portions of large co...",
     "university": "Stanford",
     "path": "computer-systems-basics/CS110",
@@ -721,15 +721,15 @@
     "category": "computer-systems-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程在 CS107 的基础知识上进行拓展，深入研究计算机系统和程序构建。它专注于设计大型系统、跨多台机器的软件以及并行计算。课程的目标是教授学生计算机软件和硬件系统工程的原理和实践。 课程涵盖了广泛的主题，包括你的程序如何映射到计算机系统的组件上，理解程序行为和执行，理解大型系统的设计和权衡，编...",
-    "summaryEn": "This course builds upon the foundational knowledge gained in CS107 and delves into advanced computer systems and program construction. It focuses on d..."
+    "summary": "斯坦福 CS110 通过 C/C++ 实验与作业讲授系统编程，覆盖 Unix、进程、线程、网络、Shell、代理服务器与 MapReduce。",
+    "summaryEn": "Stanford CS110 teaches systems programming through C/C++ labs and assignments on Unix, processes, threads, networking, shells, proxies, and MapReduce."
   },
   {
     "id": "computer-systems-basics-CSAPP",
     "title": "CMU CS15213: CSAPP",
     "titleEn": "CMU CS15213: CSAPP",
-    "description": "# CMU CS15213: CSAPP ## 课程简介 - 所属大学：CMU - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 CMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和...",
-    "descriptionEn": "# CMU CS15213: CSAPP ## Descriptions - Offered by: CMU - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 hours This course is one of CMU's most reputabl...",
+    "description": "# CMU CS15213: CSAPP ## 课程简介 - 所属大学：CMU - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码、性能、存储层次、链接、并发和网络连接起来。 ### 概述 2026-12-21 核对。本环境直接访问...",
+    "descriptionEn": "# CMU CS15213: CSAPP ## Descriptions - Offered by: CMU - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 hours CMU 15-213/CSAPP connects C programs to m...",
     "university": "CMU",
     "path": "computer-systems-basics/CSAPP",
     "programmingLanguage": "C",
@@ -741,8 +741,8 @@
     "category": "computer-systems-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和代码功底。 这门课配合的教材由 CMU 计算机系主任 Bryant 教授执笔，也即所谓的 CSAP...",
-    "summaryEn": "This course is one of CMU's most reputable courses, and is known for its extensive content and difficult projects. The course covers assembly language..."
+    "summary": "CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码、性能、存储层次、链接、并发和网络连接起来。",
+    "summaryEn": "CMU 15-213/CSAPP connects C programs to machine code, performance, memory, linking, concurrency, and networks through labs and the CS:APP textbook."
   },
   {
     "id": "data-science-Data100",
@@ -1433,7 +1433,7 @@
     "id": "electronics-basics-EE16",
     "title": "UCB EE16A&B: Designing Information Devices and Systems I&II",
     "titleEn": "UCB EE16A&B: Designing Information Devices and Systems I&II",
-    "description": "# UCB EE16A&B: Designing Information Devices and Systems I&II ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：150 小时 UC Berkeley 电子系学生的大一入门课，通过电路基础知识的讲授，配合各类动手实操的 lab，让学生体验通过电路从...",
+    "description": "# UCB EE16A&B: Designing Information Devices and Systems I&II ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：150 小时 伯克利 EECS 16A/B 两学期基础课以电路、线性代数与信号为主线，通过实验和语音控制小车把理论落到可验证的产出。 ...",
     "descriptionEn": "# UCB EE16A&B: Designing Information Devices and Systems I&II ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: Python - Difficulty: 🌟🌟🌟 - Class Hour: 150 hour...",
     "university": "UC Berkeley",
     "path": "electronics-basics/EE16",
@@ -1446,15 +1446,15 @@
     "category": "electronics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "UC Berkeley 电子系学生的大一入门课，通过电路基础知识的讲授，配合各类动手实操的 lab，让学生体验通过电路从环境中收集信息并进行分析，作出预测和反馈。由于疫情的缘故，所有 lab 都有远程在线版，非常适合大家在家自学。",
-    "summaryEn": "This introductory class for freshmen majoring in electronics at UC Berkeley teaches the fundamentals of circuitry. Through a variety of hands-on labs,..."
+    "summary": "伯克利 EECS 16A/B 两学期基础课以电路、线性代数与信号为主线，通过实验和语音控制小车把理论落到可验证的产出。",
+    "summaryEn": "Berkeley's EECS 16A/B sequence teaches circuits, linear algebra, and signals through lectures and hands-on labs building a voice-controlled robot car."
   },
   {
     "id": "electronics-basics-Signals_and_Systems_AVO",
     "title": "MIT 6.007 Signals and Systems",
     "titleEn": "MIT 6.007 Signals and Systems",
-    "description": "# MIT 6.007 Signals and Systems ## 课程简介 - 所属大学：MIT - 先修要求：Calculus, Linear Algebra - 编程语言：Matlab Preferred - 课程难度：🌟🌟 - 预计学时：50-70 小时 看到课程老师的名字：Prof. Alan V. Oppenheim 好的，上这门课的理由已经足够了。 ## 课程资源 - ...",
-    "descriptionEn": "# MIT 6.007 Signals and Systems ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra - Programming Languages: Matlab Preferred - Difficulty: 🌟🌟 - Class Hour: 50-70 hours The ...",
+    "description": "# MIT 6.007 Signals and Systems ## 课程简介 - 所属大学：MIT - 先修要求：微积分、线性代数 - 编程语言：Matlab 优先 - 课程难度：🌟🌟 - 预计学时：50-70 小时 MIT RES.6-007 是 Alan Oppenheim 的经典信号与系统课程，覆盖连续与离散时间信号、傅里叶分析、滤波、采样与反馈。 ### 概述 2026-12-...",
+    "descriptionEn": "# MIT 6.007 Signals and Systems ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra - Programming Languages: Matlab Preferred - Difficulty: 🌟🌟 - Class Hour: 50-70 hours MIT ...",
     "university": "MIT",
     "path": "electronics-basics/Signals_and_Systems_AVO",
     "programmingLanguage": "Matlab Preferred",
@@ -1466,14 +1466,14 @@
     "category": "electronics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "看到课程老师的名字：Prof. Alan V. Oppenheim 好的，上这门课的理由已经足够了。",
-    "summaryEn": "The name of the instructor: Prof. Alan V. Oppenheim Okay, enough reason to take this class."
+    "summary": "MIT RES.6-007 是 Alan Oppenheim 的经典信号与系统课程，覆盖连续与离散时间信号、傅里叶分析、滤波、采样与反馈。",
+    "summaryEn": "MIT RES.6-007 is Alan Oppenheim's classic course on continuous and discrete-time signals, Fourier analysis, filtering, sampling, and feedback."
   },
   {
     "id": "electronics-basics-signal",
     "title": "UCB EE120: Signal and Systems",
     "titleEn": "UCB EE120: Signal and Systems",
-    "description": "# UCB EE120: Signal and Systems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS70，微积分，线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 这门课最精华的部分就是 6 个超有趣的编程作业了，会让你用 Python 通过学习到的信号与系统的理论知识，解决各类实际问题。例如 lab...",
+    "description": "# UCB EE120: Signal and Systems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS70，微积分，线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 EE120 用六个 Python 实验把信号与系统理论落到 FFT、心率检测、哈勃图像去卷积与反馈控制等任务上。 ### 概述 ...",
     "descriptionEn": "# UCB EE120: Signal and Systems ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS70, Calculus, Linear Algebra - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100...",
     "university": "UC Berkeley",
     "path": "electronics-basics/signal",
@@ -1486,8 +1486,8 @@
     "category": "electronics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课最精华的部分就是 6 个超有趣的编程作业了，会让你用 Python 通过学习到的信号与系统的理论知识，解决各类实际问题。例如 lab3 会让你实现 FFT 算法，并和 Numpy 的官方实现进行性能对比；lab4 会通过分析手指头的影像数据推断心率；lab5 就更牛了，会让你给哈勃望远镜拍到的...",
-    "summaryEn": "The highlight of this course is the six exciting labs that will allow you to use signals and systems theory to solve practical problems in Python. For..."
+    "summary": "伯克利 EE120 用六个 Python 实验把信号与系统理论落到 FFT、心率检测、哈勃图像去卷积与反馈控制等任务上。",
+    "summaryEn": "Berkeley EE120 teaches signals and systems through six Python labs, from FFT and heart-rate sensing to Hubble deconvolution and control."
   },
   {
     "id": "essential-tools-CMake",
@@ -2071,7 +2071,7 @@
     "id": "operating-systems-COS318",
     "title": "Princeton COS 318: Operating Systems",
     "titleEn": "Princeton COS 318: Operating Systems",
-    "description": "# Princeton COS 318: Operating Systems ## 课程简介 - 所属大学：Princeton - 先修要求：系统编程、数据结构与算法；官方要求 COS 217 与 COS 226 或同等基础 - 编程语言：C, x86 Assembly - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：140 小时 COS 318 是普林斯顿大学的本科操作系统课程。课程从进程、线程和...",
+    "description": "# Princeton COS 318: Operating Systems ## 课程简介 - 所属大学：Princeton - 先修要求：系统编程、数据结构与算法；官方要求 COS 217 与 COS 226 或同等基础 - 编程语言：C, x86 Assembly - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：140 小时 普林斯顿 COS 318 通过六个基于 Bochs 的项目搭建小型 ...",
     "descriptionEn": "# Princeton COS 318: Operating Systems ## Descriptions - Offered by: Princeton - Prerequisites: Systems programming and data structures; the official prerequisite is COS 217 and COS 226 or equivalen...",
     "university": "Princeton",
     "path": "operating-systems/COS318",
@@ -2084,15 +2084,15 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "COS 318 是普林斯顿大学的本科操作系统课程。课程从进程、线程和同步讲起，继续深入 CPU 调度、虚拟内存、文件系统、可靠性、虚拟机与网络，强调理解操作系统抽象背后的实现取舍。 这门课最有价值的部分是 6 个递进式项目：从 Bootloader 开始，逐步实现非抢占式内核、抢占式调度、进程间通信...",
-    "summaryEn": "COS 318 is Princeton University's undergraduate operating systems course. It begins with processes, threads, and synchronization, then moves through C..."
+    "summary": "普林斯顿 COS 318 通过六个基于 Bochs 的项目搭建小型 x86 操作系统内核，从引导器、调度器一直做到虚拟内存与文件系统。",
+    "summaryEn": "Princeton COS 318 builds a small x86 kernel through six Bochs-based projects, from bootloader and scheduler to virtual memory and file systems."
   },
   {
     "id": "operating-systems-CS162",
     "title": "CS162: Operating System",
     "titleEn": "CS162: Operating System",
-    "description": "# CS162: Operating System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B, CS61C - 编程语言：C, x86汇编 - 课程难度：🌟🌟🌟🌟🌟🌟 - 预计学时：200 小时+，上不封顶 这门课让我记忆犹新的有两个部分： 首先是教材，这本书用的教材 *Operating Systems: Principles and ...",
-    "descriptionEn": "# CS162: Operating System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B, CS61C - Programming Languages: C, x86 Assembly - Difficulty: 🌟🌟🌟🌟🌟🌟 - Class Hour: 200 hours+ The c...",
+    "description": "# CS162: Operating System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B, CS61C - 编程语言：C, x86 汇编 - 课程难度：🌟🌟🌟🌟🌟🌟 - 预计学时：200 小时+ 伯克利 CS162 把 Pintos 内核项目与 Anderson、Dahlin 的教材结合，覆盖线程、调度、内存、文件系统与分布式系统。 ...",
+    "descriptionEn": "# CS162: Operating System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B, CS61C - Programming Languages: C, x86 Assembly - Difficulty: 🌟🌟🌟🌟🌟🌟 - Class Hour: 200 hours+ Berke...",
     "university": "UC Berkeley",
     "path": "operating-systems/CS162",
     "programmingLanguage": "C, x86 Assembly",
@@ -2104,14 +2104,14 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课让我记忆犹新的有两个部分： 首先是教材，这本书用的教材 Operating Systems: Principles and Practice (2nd Edition) 一共四卷，写得非常深入浅出，很好地弥补了 MIT6.S081 在理论知识上的些许空白，非常建议大家阅读。相关资源会分享在本书...",
-    "summaryEn": "The course impressed me in two aspects: Firstly, the textbook: Operating Systems: Principles and Practice (2nd Edition) is written in an insightful bu..."
+    "summary": "伯克利 CS162 把 Pintos 内核项目与 Anderson、Dahlin 的教材结合，覆盖线程、调度、内存、文件系统与分布式系统。",
+    "summaryEn": "Berkeley CS162 pairs Pintos kernel projects with Anderson and Dahlin's textbook, covering threads, scheduling, memory, and file systems."
   },
   {
     "id": "operating-systems-HITOS",
     "title": "HIT OS: Operating System",
     "titleEn": "HIT OS: Operating System",
-    "description": "# HIT OS: Operating System ## 课程简介 - 所属大学：哈尔滨工业大学 - 先修要求：C 语言 - 编程语言：C 语言、汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时+ 如果你在知乎上搜索“操作系统如何自学”、“操作系统的公开课推荐”、“有哪些让你相见恨晚的计算机课程”等问题，哈工大李治军老师的操作系统课程大概率都会在某条高赞回答的推荐里。这是一门知名度...",
+    "description": "# HIT OS: Operating System ## 课程简介 - 所属大学：哈尔滨工业大学 - 先修要求：C 语言 - 编程语言：C 语言、汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时+ 哈工大李治军的操作系统课程以 Linux 0.11 源码、九个在线实验和 Bochs 实验流程把原理与代码对应起来。 ### 概述 2026-12-21 核对。中国大学 MOOC 页...",
     "descriptionEn": "# HIT OS: Operating System ## Course Introduction - University: Harbin Institute of Technology - Prerequisites: C Language - Programming Languages: C Language, Assembly - Course Difficulty: 🌟🌟🌟🌟 - E...",
     "university": "Harbin Institute of Technology",
     "path": "operating-systems/HITOS",
@@ -2124,14 +2124,14 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "如果你在知乎上搜索“操作系统如何自学”、“操作系统的公开课推荐”、“有哪些让你相见恨晚的计算机课程”等问题，哈工大李治军老师的操作系统课程大概率都会在某条高赞回答的推荐里。这是一门知名度较高、颇受欢迎的中文计算机课程。 这门课善于站在学生角度循循善诱。例如，课程从“弱弱地问，什么是操作系统”来“揭开...",
-    "summaryEn": "If you search on Zhihu for questions like \"how to self-study operating systems\", \"recommended open courses for operating systems\", \"computer courses y..."
+    "summary": "哈工大李治军的操作系统课程以 Linux 0.11 源码、九个在线实验和 Bochs 实验流程把原理与代码对应起来。",
+    "summaryEn": "Li Zhijun's HIT operating systems course uses Linux 0.11 source, nine online labs, and a Bochs workflow to connect theory with code."
   },
   {
     "id": "operating-systems-MIT6.S081",
     "title": "MIT 6.S081: Operating System Engineering",
     "titleEn": "MIT 6.S081: Operating System Engineering",
-    "description": "# MIT 6.S081: Operating System Engineering ## 课程简介 - 所属大学：麻省理工学院 - 先修要求：体系结构 + 扎实的 C 语言功底 + RISC-V 汇编语言 - 编程语言：C, RISC-V - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向MIT本科生的操作系统课程。开设这门课的教授之一...",
+    "description": "# MIT 6.S081: Operating System Engineering ## 课程简介 - 所属大学：麻省理工学院 - 先修要求：体系结构 + 扎实的 C 语言功底 + RISC-V 汇编语言 - 编程语言：C, RISC-V - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实验覆盖...",
     "descriptionEn": "# MIT 6.S081: Operating System Engineering ## Descriptions - Offered by: MIT - Prerequisites: Computer Architecture + Solid C Programming Skills + RISC-V Assembly - Programming Languages: C, RISC-V ...",
     "university": "MIT",
     "path": "operating-systems/MIT6.S081",
@@ -2144,14 +2144,14 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向MIT本科生的操作系统课程。开设这门课的教授之一 —— Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris 就是出自他之手。 这门课的前身是 MIT 著名的课程 6.828，MIT 的几位教授为了这门课曾专门开发了一...",
-    "summaryEn": "This is the undergraduate operating system course at MIT, offered by the well-known PDOS Group. One of the instructors, Robert Morris, was once a famo..."
+    "summary": "MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实验覆盖系统调用、页表、锁与文件系统。",
+    "summaryEn": "MIT 6.1810, formerly 6.S081, teaches operating systems through xv6 on RISC-V, with public labs on system calls, page tables, locks, and file systems."
   },
   {
     "id": "operating-systems-NJUOS",
     "title": "NJU OS: Operating System Design and Implementation",
     "titleEn": "NJU OS: Operating System Design and Implementation",
-    "description": "# NJU OS: Operating System Design and Implementation ## 课程简介 - 所属大学：南京大学 - 先修要求：体系结构 + 扎实的 C 语言功底 - 编程语言：C 语言 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获...",
+    "description": "# NJU OS: Operating System Design and Implementation ## 课程简介 - 所属大学：南京大学 - 先修要求：体系结构 + 扎实的 C 语言功底 - 编程语言：C 语言 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 南京大学蒋炎岩的操作系统课以精选阅读和 2026 年的九个 MiniLab 组织并发、虚拟化与持久化学习。 ### 概述...",
     "descriptionEn": "# NJU OS: Operating System Design and Implementation ## Course Introduction - **University**: Nanjing University - **Prerequisites**: Computer Architecture + Solid C programming skills - **Programmi...",
     "university": "Nanjing University",
     "path": "operating-systems/NJUOS",
@@ -2164,8 +2164,8 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获良多。蒋老师作为非常年轻的老师，有着丰富的一线代码的经验，因此课程讲授有着满满的 Hacker 风格，课上经常“一言不合”就在命令行里开始写代码，很多重要知识点也都配有生动直白的...",
-    "summaryEn": "I had always heard that the operating system course taught by Professor Yanyan Jiang at Nanjing University was excellent. This semester, I had the opp..."
+    "summary": "南京大学蒋炎岩的操作系统课以精选阅读和 2026 年的九个 MiniLab 组织并发、虚拟化与持久化学习。",
+    "summaryEn": "Yanyan Jiang's Nanjing University operating systems course uses nine 2026 MiniLabs to teach concurrency, virtualization, and persistence."
   },
   {
     "id": "parallel-distributed-systems-CS149",
