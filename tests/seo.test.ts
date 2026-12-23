@@ -2475,6 +2475,20 @@ function checkReviewedCourseSections(
   }
 }
 
+test('reviewed course wording: zh/database-systems/15445 credits the homework resource and states its scope', async () => {
+  const coursePath = 'database-systems/15445'
+  const { content, contentLocale } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+  const resources = html.split(/<h2[^>]*>/).find(part => part.startsWith('资源汇总</h2>'))
+  assert.ok(resources)
+  const homeworkResource = resources.split('</p>').find(part => part.includes('https://github.com/ysj1173886760/Learning/tree/master/db'))
+  assert.ok(homeworkResource)
+  assert.match(homeworkResource, /@ysj1173886760/)
+  assert.match(homeworkResource, /Homework 解答/)
+  assert.match(homeworkResource, /Homework 1.*Shell 脚本.*<code>autograde\.sh<\/code>.*判分/)
+  assert.match(homeworkResource, /不含课程项目的实现/)
+})
+
 test('CMU 15-445 guide gives self-learners a local Project 0 check without the expired course deadline', () => {
   for (const locale of ['en', 'zh'] as const) {
     const guide = courseGuides['database-systems/15445'][locale]
