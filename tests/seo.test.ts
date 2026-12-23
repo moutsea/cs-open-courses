@@ -4333,6 +4333,21 @@ for (const locale of ['en', 'zh'] as const) {
       assert.match(section, /(?:boundary|边界).*<code>dlc<\/code>/)
     }
   })
+
+  test(`HIT OS Week 7 and Experiment 8 verify both F12 toggles (${locale})`, async () => {
+    const coursePath = 'operating-systems/HITOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 7:|第 7 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const output = week.match(/<li><strong>(?:Checkable output:|可检查产出：).*?<\/li>/)?.[0] ?? ''
+    const lab = html.match(/<li><strong>(?:Experiment 8,|实验 8（).*?<\/li>/)?.[0] ?? ''
+    assert.match(week, /F12.*(?:toggle|切换)/)
+    for (const section of [output, lab]) {
+      assert.match(section, locale === 'en'
+        ? /same directory.*same <code>ls<\/code>.*normal.*F12.*letters.*<code>\*<\/code>.*F12.*matches the first/
+        : /同一目录.*同一条 <code>ls<\/code>.*正常.*F12.*字母.*<code>\*<\/code>.*F12.*与首次一致/)
+    }
+  })
 }
 
 test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {

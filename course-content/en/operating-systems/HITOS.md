@@ -55,8 +55,8 @@ Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Instit
 ### Week 7: Device drivers and terminal control
 
 - **Topic:** I/O ports, keyboard/display, interrupt handling, and tty buffering.
-- **Practice:** Complete the "终端设备的控制" experiment by modifying terminal handling and verifying input/output behavior.
-- **Checkable output:** A terminal test transcript covering normal input, special keys, and output redirection/control codes.
+- **Practice:** Modify terminal handling so F12 toggles whether the terminal replaces letters in application output.
+- **Checkable output:** In the same directory, run the same `ls` command three times. Record normal output, then press F12 and verify that letters display as `*`. Press F12 again and verify that the output matches the first run.
 
 ### Week 8: File systems and proc
 
@@ -77,7 +77,7 @@ The nine experiments are guided Linux 0.11 tasks on the Lanqiao platform (browse
 - **Experiment 5, Kernel-stack process switch:** Steps: rewrite switch logic using kernel stacks, update TSS/stack setup, and test two alternating processes. Check: output alternates and gdb/serial trace shows correct stack contents. Pitfalls: wrong stack layout, clobbered registers, and incorrect user return frame.
 - **Experiment 6, Semaphore implementation and application:** Implement semaphores and use them to synchronize a bounded producer-consumer buffer. Check for correct blocking and wakeups when the buffer is full or empty. Watch for lost wakeups and concurrent updates to the semaphore count.
 - **Experiment 7, Address mapping and sharing:** Steps: inspect page tables, add a shared mapping, and verify read/write visibility and protection. Check: both processes observe shared writes and invalid addresses fault. Pitfalls: wrong page-table flags, not flushing/updating mappings, and confusion between linear and physical addresses.
-- **Experiment 8, Terminal control:** Steps: trace keyboard interrupt handling and tty queues, modify behavior as required, and test special keys/output. Check: terminal behavior matches the experiment specification. Pitfalls: race conditions between interrupt and read paths and mishandling control characters.
+- **Experiment 8, Terminal control:** Trace keyboard interrupts and tty queues, then make F12 switch letter replacement on and off. In the same directory, run the same `ls` command three times. Record normal output, press F12 and verify that letters display as `*`, then press F12 again and verify that the output matches the first run. Pitfalls: race conditions between interrupt and read paths and mishandling control characters.
 - **Experiment 9, proc file system:** Implement `/proc/psinfo` and route reads to the proc handler. Run `cat /proc/psinfo` from user space and verify the PID and state of every current process against the kernel's process table. Check buffer bounds and advance the offset on partial reads.
 ### Self-designed practice
 
