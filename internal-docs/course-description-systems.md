@@ -465,6 +465,19 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,253 项。SEO 925 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
 
+## CSAPP Proxy 与 EE120 FFT 复审返工（2026-12-23）
+
+退回版本为 `716c84ce64749008ea314b1cb8e5bf7e08e388c1`。完整 C06 复审基线为 `96185f9758d2688228dda7f453be7279300cce24`，覆盖四个系统分类的 32 份双语正文及 7 个配套文件。
+
+- `14ea92a` 按 [CMU Spring 2026 Recitation 11](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s26/www/recitations/rec11_slides.pdf) 第 26、29 页修订双语第 8 周与项目清单。L7 Part I 转发 HTTP 请求和响应，Part II 使用 POSIX 线程处理并发，缓存不计入 L7 验收。[CS:APP 3e 教材讲义](https://csapp.cs.cmu.edu/3e/proxylab.pdf) 的 Part III 单列内存缓存。CSAPP 前 11 条链接及署名维持原样，第 12 条继续移除。
+- `6d102eb` 按 [EE120 Fall 2019 Lab 3 notebook](https://github.com/PKUFlyingPig/UCB-EE120/blob/master/labs/lab3/lab3.ipynb) 修订双语实验检查。Q3a 观察不补零时自写 FFT 和朴素 DFT 的耗时曲线大致重合，以及 FFT 在长度为 2 的幂时的低谷。Q3b 核对补零到下一个 2 的幂后的阶梯状耗时。
+
+四条双语页面渲染回归修前 0/4 通过，修后 4/4 通过。核对生产构建中四页正文和中英文互链。未执行课程实验。
+
+重新生成 148 条搜索记录及 296 条正文修订记录。搜索索引与目录路由表按字节比对一致。逐条核对 434 个 sitemap URL 及其语言互链，仅双语 CSAPP 与 EE120 的四个 `lastmod` 更新至 `2026-12-23T08:04:56.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,257 项。SEO 929 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
