@@ -9,7 +9,7 @@
 | 路径 | 英文正文 | 中文正文 | 本次处理 |
 | --- | --- | --- | --- |
 | `computer-networks/CS144` | 重写 | 重写 | 对齐 Fall 2026 的正式先修 CS111、Keith Winstein、八个 Checkpoint、`cs144/imp` 起始仓库与 `checkN-startercode` 分支、Ubuntu 26.04/g++ 15.2.0、评分权重与 Gradescope/私有仓库提交；重写 Checkpoint 4 真实网络测量与 Checkpoint 7 综合互联网；更新同路径指南 |
-| `computer-networks/CS168` | 重写 | 重写 | 对齐本页核对的 Fall 2026 公开课次（`fa26.cs168.io`），保留 Summer 2026 与 Spring 2025 归档；区分 Fall 2026 三个项目与 Summer 2026 的 TCP 子集 Project 3；记录 50%/25%/25% 评分、团队/LLM/合作政策与 Gradescope/本地测试差异；更新 CS168 回归断言（无既有指南）|
+| `computer-networks/CS168` | 重写 | 重写 | 对齐本页核对的 Fall 2026 公开课次（`fa26.cs168.io`），保留 Summer 2026 与 Spring 2025 归档；区分 Fall 2026 三个项目与 Summer 2026 的 TCP 子集 Project 3；记录 50%/25%/25% 评分、团队/LLM/合作政策与 Gradescope/本地测试差异；注明课表和课件公开、讲课录像受限，并更新 CS168 回归断言（无既有指南）|
 | `computer-networks/topdown` | 重写 | 重写 | 对齐 Kurose & Ross 第 9 版（Pearson，2025）配套站：在线讲座仍基于第 8 版更新中、Wireshark 9.0 实验主题与抓包包、交互题/知识点自测与公开编程练习；保留 CS144 内链与 @PKUFlyingPig 署名；更新同路径指南 |
 | `computer-networks/topdown_ustc` | 重写 | 重写 | 对齐郑烇、杨坚中科大课程：第 7 版（2016）、B 站 69 讲 2020 年秋季录制、课件压缩包与 2020/2025 课件说明、评论区仅答原理问题；明确无官方作业，给出自拟练习；2026-12-23 复核官方 Wireshark 实验页与 trace 下载入口；抓包验收允许如实记录未观察到重传或重复 ACK，出现时引用包号和序号/ACK 值；更新同路径指南 |
 | `parallel-distributed-systems/CS149` | 重写 | 重写 | 对齐最新公开 Fall 2025 页面：Kayvon Fatahalian 与 Kunle Olukotun、五次编程作业（myth/ISPC、任务图、CUDA T4、Trainium2、H100 队列）、CS111 建议先修、56/12/4/12/16 评分、八天迟交规则与硬件权限；保留 Fall 2021、CMU 15-418 Spring 2018 归档与录像；修正旧“同一授课人”表述；更新同路径指南 |
@@ -29,7 +29,7 @@
 | 路径 | 一手来源与核对版本 | 受限入口 / 环境 | 改写或保留理由 |
 | --- | --- | --- | --- |
 | `computer-networks/CS144` | `cs144.github.io`（Fall 2026 首页与 `lab_faq.html`）、`assignments/check0..check7.pdf`、`github.com/cs144/imp` 分支列表（均 200） | Ed、Gradescope、Canvas、实验课与考试限斯坦福；私有 GitHub `imp` 仓库需添加 `cs144-grader`；环境 Ubuntu 26.04 LTS / g++ 15.2.0 / C++ 2023 标准，工具 git、cmake、gdb、clang 系列、tcpdump、tshark | 旧文为通用/Winter 2024 描述，未含 Fall 2026 权重、Imp 仓库、Checkpoint 4 一小时测量与 Checkpoint 7 班级互联网；按新版重写并说明每学期起始代码变化 |
-| `computer-networks/CS168` | `cs168.io`（2026-12-21 核对时重定向至 `fa26.cs168.io`）、`fa26.cs168.io/{policies,proj1,proj1/proj1a,proj1/proj1b,proj2,proj3}`、`su26.cs168.io`、`sp25.cs168.io`、`textbook.cs168.io`（均 200） | Ed、Gradescope、OH 队列、延期表与 bCourses 录像限伯克利；P1 自动评测在 Gradescope 且本地无测试，P2 本地单元测试无隐藏测试，P3 隐藏 ns-3 负载；P3 需 Python 3.10+、C++ 编译器、CMake 3.25+ 或教学机 | 旧文写 Summer 2026 当前、先修 CS61B+建议 CS61C、P1–P3 为旧版；2026-12-21 核对时 `cs168.io` 指向 Fall 2026，政策页注明 CS61C 为正确先修且不强制检查，Project 3 已改为 Transport It Your Way（Teams 2–3、ns-3、Stage 0–3、编码代理仅限 Stage 2/3），与 Summer 2026 的 TCP 子集项目不同；同步更新事实列表与操作说明 |
+| `computer-networks/CS168` | `cs168.io`（2026-12-21 核对时重定向至 `fa26.cs168.io`）、`fa26.cs168.io/{policies,proj1,proj1/proj1a,proj1/proj1b,proj2,proj3}`、`su26.cs168.io`、`sp25.cs168.io`、`textbook.cs168.io`（均 200） | 课表与课件公开，YouTube 录像无法匿名播放。Ed、Gradescope、OH 队列、延期表与 bCourses 录像限伯克利；P1 自动评测在 Gradescope 且本地无测试，P2 本地单元测试无隐藏测试，P3 隐藏 ns-3 负载；P3 需 Python 3.10+、C++ 编译器、CMake 3.25+ 或教学机 | 旧文写 Summer 2026 当前、先修 CS61B+建议 CS61C、P1–P3 为旧版；2026-12-21 核对时 `cs168.io` 指向 Fall 2026，政策页注明 CS61C 为正确先修且不强制检查，Project 3 已改为 Transport It Your Way（Teams 2–3、ns-3、Stage 0–3、编码代理仅限 Stage 2/3），与 Summer 2026 的 TCP 子集项目不同；同步更新事实列表与操作说明 |
 | `computer-networks/topdown` | `gaia.cs.umass.edu/kurose_ross/{index,lectures,wireshark,programming}.php`（均 200） | 公开页面、Wireshark 9.0 实验/抓包包与编程练习。教师可获取答案，配套站不统一评分 | 旧文称“经典教材”但未标版次与 9 版视频/实验更新状态；补充第 9 版（2025 年夏）、在线讲座仍为 8 版更新中、9.0 Wireshark 主题与 trace 包、公开编程练习；保留 CS144 内链与署名 |
 | `computer-networks/topdown_ustc` | `staff.ustc.edu.cn/~qzheng/teaching.html`、B 站 API/页面 `BV1JV411t7ow`、`cn.zip` 链接（均 200） | 公开网页、B 站视频与课件压缩包；视频简介中的夸克网盘为第三方可能需要账号；无官方作业/答案，评论区仅一般原理问题 | 旧文以宣传口吻描述“神书”“火的课”且未给录制年份与版本；改为客观说明 1996 年起课程、2020 年秋季录制 69 讲、2021-01-07 发布、第 7 版 2016 与无官方作业；给出自拟抓包/路由/拥塞控制练习 |
 | `parallel-distributed-systems/CS149` | `gfxcourses.stanford.edu/cs149/fall25` 与 `courseinfo`、`fall21`；`github.com/stanford-cs149/{asst1,asst2,asst3,asst4-trainium2,asst5-kernels}` README；CMU 15-418 Spring 2018 首页与 schedule（Wayback 2025-11-27 快照） | Ed/Canvas 与正式提交限斯坦福；PA1 用 myth 机器，PA2 AWS c7g.4xlarge，PA3 AWS T4 GPU，PA4 AWS Trainium2 `Trn2.3xlarge`，PA5 H100 队列需 SUNet 注册与 `popcorn-cli` | 旧文称 15-418 与 CS149 同一教师、作业含 OpenMP/Spark；实际最新公开页为 Fall 2025，五个作业为 myth 剖析、任务图、CUDA 圆形渲染、Trainium2 融合卷积、H100 内核，OpenMP/Big Graph 属 Fall 2021 归档；CMU 15-418 Spring 2018 为 Bryant/Kesden，含公开录像；据此重写并标注硬件限制 |
@@ -44,7 +44,7 @@
 
 - **去除亲历口吻、翻译腔与宣传语：** 删除“a giant in the field”“一位拥有自己创业公司的学界业界双巨佬”“神书”“火的课”“个人建议”“我个人是观看的”等表达；全部改为围绕课程、版本、实验、检查点与访问权限的第三人称客观说明。中英文按各自语言组织，不逐句互译，未跨课套用模板。
 - **摘要与元数据：** 22 个首段摘要均 ≤150 字符、完整句并带句末标点，无 `...`/`…`；15-445 与 CS186 双语指南 `updatedAt` 为 `2026-12-22`，其余五个指南 `updatedAt` 为 `2026-12-21`，描述 ≤158 字符、完整句，标题与 `related` 保持不变。目录、搜索索引与课程 API 摘要由同一首段生成。
-- **CS168 现有资源断言：** 2026-12-21 核对时 `cs168.io` 重定向到 Fall 2026 站点 `fa26.cs168.io`，`su26.cs168.io` 页面顶部明确提示为 past semester；原测试把 `sameAs` 与 FAQ 主页固定在 `su26.cs168.io`，属于已过时的学期断言。已把 `tests/course-facts.test.tsx` 的Fall 2026 主页断言更新为 `fa26.cs168.io`，并额外验证 `fa26`、`su26`、`sp25` 三个网站资源与 `textbook.cs168.io` 教材资源仍在；FAQ 因新增教材与视频条目的 5 条上限会挤掉第 6 条，因此视频链接只放在 Overview 正文与课程日历说明中，确保 FAQ 仍包含 Fall 2026 主页 URL。属于事实更新，不是放宽或掩盖回退。
+- **CS168 现有资源断言：** 2026-12-21 核对时 `cs168.io` 重定向到 Fall 2026 站点 `fa26.cs168.io`，`su26.cs168.io` 页面顶部明确提示为 past semester；原测试把 `sameAs` 与 FAQ 主页固定在 `su26.cs168.io`，属于已过时的学期断言。已把 `tests/course-facts.test.tsx` 的Fall 2026 主页断言更新为 `fa26.cs168.io`，并额外验证 `fa26`、`su26`、`sp25` 三个网站资源与 `textbook.cs168.io` 教材资源仍在；第二十轮复核后，播放列表链接仅在概述中用于说明访问限制，资源列表将录像标为未公开。速览、FAQ 和结构化数据继续使用 Fall 2026 主页。
 - **版本与学期区分：** CS168 明确 Fall 2026 的 P1 Traceroute、P2 距离向量路由（10 个 Stage、本地测试）与 P3 Transport It Your Way（4 个 Stage、ns-3、Teams 2–3、隐藏负载），并单列 Summer 2026 归档的旧 TCP 子集 P3，避免混用；MIT 6.824 区分 Spring 2026 6.5840 与 2021 归档的四实验结构；15-445 当前版本为 Fall 2026，P0 是 C++ Primer，评分为 15/40/20/25，Spring 2023 COW Trie 保留为历史项目记录；CS186 将 Fall 2026 截止日和 Vitamins 标为在校历史安排，为自学者提供本地 Project 0、SQL/SQLite 查询比对与测试记录；15799 与 CS346 将原校内截止日期标为历史安排，并给出可本地检查的代码、测试、报告和演示产出；CS149 区分 Fall 2025 五作业与 Fall 2021 四作业、CMU 15-418 Spring 2018 归档。
 - **材料归属与检查点：** CS144 核对实际的起始分支和 CMake 测试目标，以及 Checkpoint 4 一小时 ping 测量要求；CS168 核对 P1A/1B 通过 Gradescope 评测而 P2 本地单元测试、P3 `make setup`/`make doctor`/`make run SCENARIO=...`；MIT 6.824 核对 `6.5840-golabs-2026`、各 Lab 测试目录与 `go test -v -race`；15-445 按 Fall 2026 Project 0–4 页面及固定 BusTub 源码提交核对：P0 使用 Debug 构建，`robin_hood_hash_set_test` 由 CMake 注册但排除在默认构建之外，需显式构建并运行该目标；整套 `make check-tests` 会包含 P3 顺序扫描 SQLLogicTest，不能作为只完成 P0 的验收；校外 Gradescope 评分须等校内截止后开放；CS186 核对 `fa26-rookiedb` 骨架与 Gradescope/Classroom 50 的访问限制；自学者通过本地 Project 0、SQL/SQLite 比对与测试报告验收，不要求提交受限 Vitamins；CS122 核对 `mvn test`、TestNG 与 IDEA 断点配置注意；CS346 核对 PF 提供与 RM/IX/SM/QL/EX 结构；2015 截止日只作校内历史日程，自学验收使用本地测试、效率数据、报告与演示。
 - **访问限制：** 15445、15799、CS122、CS346 与 CMU 15-418 页面在各自核对日直连超时或返回 404，均以已注明日期的 Internet Archive 快照核对并在正文写明；CS149 的 myth/AWS/H100、CS144 的私有仓库/Gradescope、CS186 的 Classroom 50/bCourses、CS168 的 Ed/Gradescope、MIT 6.824 的 Gradescope/Piazza/check-off、15-445 Fall 2026 录像仅 CMU 可访问且 Gradescope 在校内截止后开放给非 CMU 学习者、CS122 的团队仓库与 CS346 的 Student Center 等限制逐页写明。
@@ -367,6 +367,16 @@ Generated SEO routes and 296 course revisions
 - 用 `npm run data:generate` 重建派生数据。296 条修订中更新 CS186 双语和中科大中文共三条记录，148 条搜索记录中只更新 CS186。路由无变更。Cloudflare 构建重生后，三个派生文件的 SHA-256 均一致。
 - 串行通过 `npm run test:seo`（1135/1135）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）及 `git diff --check`。构建仍有既有的 `middleware` 弃用提示。
 - Chromium 在 375px 下复核 22 个课程页的元数据、双语链接、结构化数据、八周计划、40 处既有正文与本轮修复，未发现文档级横向溢出。未运行伯克利作业测试，命令及准备步骤按公开讲义和仓库核对。
+
+## 第二十轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `8930ba9abc984ba189a94da9f0851ee0fa6a4a73`，修前 PR #15 为 `5c4a04601f1313452538e11bd7147fc7663a5aab`。整卡覆盖 28 个文件和 11 对双语课程。
+
+- 匿名访问 [Fall 2026 官网](https://fa26.cs168.io/)及第 1、13、26 讲幻灯片均返回 HTTP 200。同三讲的 YouTube 播放状态均为 `LOGIN_REQUIRED`，原因为 `Private video`。[Fall 2026 播放列表](https://www.youtube.com/playlist?list=PLC-TJxRRxRyA)显示隐藏 27 条不可用录像，匿名响应中没有可播放条目。
+- 双语正文的概述和资源列表区分公开课表、课件与受限录像。沿用既有的资源可用性标记，速览、FAQ、FAQPage 结构化数据和搜索缺口均按原有规则处理。新增 6 项断言覆盖双语渲染及资源提取，修前 0/6，修后 6/6。
+- 用 `npm run data:generate` 重建派生数据。296 条修订中只更新 CS168 的两条记录，148 条搜索记录和目录路由无变化。Cloudflare 构建重生后，三个派生文件的 SHA-256 均一致。
+- 串行通过 `npm run test:seo`（1141/1141）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）。构建仍有既有的 `middleware` 弃用提示。
+- Chromium 加载构建产物，在 375px 下复核 22 页元数据、双语链接、结构化数据、八周计划与 40 处既有正文检查。另验证 CS168 双语概述、资源列表、速览和 FAQ 的录像限制。未发现文档级横向溢出。
 
 ## 回滚
 

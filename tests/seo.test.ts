@@ -3321,6 +3321,35 @@ checkReviewedCourseSections('computer-networks/CS168', [
 ])
 
 for (const locale of ['en', 'zh'] as const) {
+  const coursePath = 'computer-networks/CS168'
+  for (const [heading, publicMaterials, restrictedVideos] of (locale === 'en' ? [
+    ['Overview', /public materials include.*course calendar.*lecture slides/i, /lecture recordings are restricted/i],
+    ['Course Materials', /calendar and lecture slides are public/i, /lecture recordings are restricted/i]
+  ] : [
+    ['概述', /公开资料包括.*课程日历.*课堂幻灯片/, /讲课录像访问受限/],
+    ['课程资源', /课程日历和课堂幻灯片公开/, /讲课录像访问受限/]
+  ]) as Array<[string, RegExp, RegExp]>) {
+    test('CS168 recording access: ' + locale + ' ' + heading, async () => {
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const section = html.split(/<h[23][^>]*>/).find(part => part.startsWith(heading + '</h'))
+      assert.ok(section, 'missing section ' + heading)
+      assert.match(section, publicMaterials)
+      assert.match(section, restrictedVideos)
+      assert.match(section, locale === 'en' ? /no videos playable without signing in/i : /未登录时没有可播放的录像/)
+    })
+  }
+
+  test('CS168 recording access: ' + locale + ' resource facts', async () => {
+    const { facts, faq } = await loadCourse(locale, coursePath)
+    const videos = facts.resources.filter(resource => resource.kind === 'video')
+    assert.ok(videos.length > 0, 'video availability is declared')
+    assert.ok(videos.every(resource => resource.available === false), 'recordings are marked unavailable')
+    assert.ok(!faq.some(item => /video lectures|有视频吗/i.test(item.q)), 'FAQ does not offer recordings')
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test('course offering: ' + locale + ' labels the reviewed public materials', async () => {
     const { course } = await loadCourse(locale, 'computer-networks/CS168')
     assert.match(course.content, locale === 'en'
