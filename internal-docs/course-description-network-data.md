@@ -308,8 +308,8 @@ Generated SEO routes and 296 course revisions
 
 - 合入新基线后串行通过 `npm run test:seo`（1020/1020）、`npm run test:ui`（32/32）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建仍提示 Next.js `middleware` 命名弃用。
 - Chromium 在 375px 视口加载生产构建的 HTML 与 CSS。22 个双语课程页的页面标题与描述、canonical、双语互链、JSON-LD 类型、8 周计划及 76 项可见正文或指南断言均通过。CS144 的 Course JSON-LD 先修、两种语言的课程说明链接和 15-799 的完整评分另行核对。各页无文档级横向溢出。未运行课程实验或专用硬件。
-- 搜索缺口套件 `npm run test:gaps` 在 `main` 的 `96185f9` 为 124/124，在修前 PR 的 `6a700fa` 和本轮为 123/124。`tests/searchGapIndex.test.ts` 的 CS144 教材断言沿用旧版预期。现有双语正文列出官方推荐的可选教材，`extractCourseFacts` 识别后，`buildContentIndex` 将课程标记为有教材资源。该用例在本轮前已经失败，教材文案、索引逻辑和相关断言均保留原样。
+- 搜索缺口套件 `npm run test:gaps` 在 `main` 的 `96185f9` 为 124/124，在修前 PR 的 `6a700fa` 和本轮为 123/124。失败来自中文 CS144 资源标签「可选教材」。`extractCourseFacts` 将该组链接归类为配套教材，导致中文 FAQ、FAQPage JSON-LD 和搜索缺口索引与「课程教材：无」冲突。英文标题 `Optional Texts` 下的选读链接没有触发教材分类。基线及英文页均保持教材缺口。
 
 ## 回滚
 
-回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS144 先修与 CS168 Fall 2026 主页断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
+回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS144 先修和教材 FAQ 及 CS168 Fall 2026 主页断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

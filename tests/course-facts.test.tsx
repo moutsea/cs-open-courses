@@ -339,6 +339,32 @@ for (const locale of ['en', 'zh'] as const) {
     const html = renderToStaticMarkup(<CourseComparisonTable locale={locale} rows={[{title: course.title, routePath: course.path, prerequisites: facts.prerequisites}]} />)
     assert.ok(html.includes('CS111'))
   })
+
+  test(`CS144 ${locale} keeps optional reading without a textbook FAQ`, async () => {
+    const { course, faq } = await loadCourse(locale, 'computer-networks/CS144')
+    const dom = new JSDOM(await markdownToHTML(course.content) +
+      renderToStaticMarkup(<CourseFaq items={faq} locale={locale} variant="flat" />))
+    try {
+      const { document } = dom.window
+      const absence = locale === 'zh' ? '课程教材：无' : 'Textbook: None'
+      assert.ok([...document.querySelectorAll('li')].some(item => item.textContent === absence))
+      for (const url of [
+        'https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/mitres6_033_s09_textbook.pdf',
+        'https://gaia.cs.umass.edu/kurose_ross/index.php',
+        'https://book.systemsapproach.org/'
+      ]) {
+        assert.ok(document.querySelector(`li a[href="${url}"]`), url)
+      }
+
+      const textbook = locale === 'zh' ? /教材/ : /textbook/i
+      const questions = [...document.querySelectorAll('details summary')].map(item => item.textContent ?? '')
+      assert.ok(questions.length > 0)
+      assert.deepEqual(questions.filter(q => textbook.test(q)), [])
+      assert.deepEqual(faqSchema(faq, locale).mainEntity.filter(item => textbook.test(item.name)), [])
+    } finally {
+      dom.window.close()
+    }
+  })
 }
 
 test('metadata heading aliases respect section boundaries and Windows line endings', () => {
