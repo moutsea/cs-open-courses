@@ -22,6 +22,7 @@ import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
 import CourseStudyGuide from '../src/components/CourseStudyGuide'
 import { categoryFaqs, categoryGuides } from '../src/data/category-guides'
+import { courseGuides } from '../src/data/course-guides'
 import { loadCourse } from '../src/lib/coursePageData'
 import { parseMarkdownFile, type Course } from '../src/lib/courseParser'
 import { buildCourseFaq, extractCourseFacts, factSheetRows, formatStudyHours, type FactLocale } from '../src/lib/courseFacts'
@@ -338,6 +339,42 @@ for (const locale of ['en', 'zh'] as const) {
     assert.equal(courseSchema(course, locale, facts).coursePrerequisites, 'CS111')
     const html = renderToStaticMarkup(<CourseComparisonTable locale={locale} rows={[{title: course.title, routePath: course.path, prerequisites: facts.prerequisites}]} />)
     assert.ok(html.includes('CS111'))
+  })
+
+  test(`MIT 6.824 ${locale} uses the official prerequisites in facts, comparison, FAQ and schema`, async () => {
+    const course = await readCourse(locale, 'parallel-distributed-systems/MIT6.824')
+    const facts = extractCourseFacts(course.content, locale)
+    const prerequisites = locale === 'en'
+      ? 'MIT 6.1910 and one of 6.1800 or 6.1810 (or equivalent); substantial programming experience is recommended'
+      : 'MIT 6.1910 和 6.1800 或 6.1810 中的一门（或同等基础）；建议具备较强编程经验'
+    assert.equal(facts.prerequisites, prerequisites)
+    assert.match(course.content, locale === 'en'
+      ? /6\.1810 \(or equivalent\) as prerequisites\. Substantial programming experience is helpful/
+      : /6\.1810 中的一门（或同等基础）。具备较强编程经验有助于完成实验/)
+
+    const rows = factSheetRows(course, facts, locale)
+    assert.ok(rows.some(row => row.label === (locale === 'en' ? 'Prerequisites' : '先修要求') && row.value === prerequisites))
+    const comparison = renderToStaticMarkup(<CourseComparisonTable locale={locale} rows={[
+      { title: course.title, routePath: course.path, prerequisites: facts.prerequisites }
+    ]} />)
+    assert.ok(comparison.includes(prerequisites))
+
+    const faq = buildCourseFaq(course, facts, locale)
+    const prerequisiteFaq = faq.find(item => /prerequisites|先修要求/.test(item.q))
+    assert.ok(prerequisiteFaq)
+    assert.ok(prerequisiteFaq.a.includes(prerequisites))
+    assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === prerequisiteFaq.q)?.acceptedAnswer.text, prerequisiteFaq.a)
+    assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+    const list = courseListSchema([course], locale, 'Distributed Systems', new Map([[course.path, facts]]))
+    assert.equal(list.itemListElement[0].item.coursePrerequisites, prerequisites)
+
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824'][locale]
+    assert.ok(guide)
+    assert.ok(guide.prerequisites.includes('6.1910'))
+    assert.ok(guide.prerequisites.includes(locale === 'en' ? '6.1800 or 6.1810' : '6.1800 或 6.1810'))
+    assert.match(guide.prerequisites, locale === 'en'
+      ? /substantial programming experience is recommended/
+      : /建议具备较强编程经验/)
   })
 
   test(`CS144 ${locale} keeps optional reading without a textbook FAQ`, async () => {
