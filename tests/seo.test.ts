@@ -4591,6 +4591,16 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(textbooks, /href="https:\/\/www\.cs\.sfu\.ca\/~ashriram\/Courses\/CS295\/assets\/books\/CSAPP_2016\.pdf"[^>]*>(?:Unofficial PDF|非官方 PDF)/)
   })
 
+  test('CS110 renders its Winter 2020 prerequisite (' + locale + ')', async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*([\s\S]*?)<h2/)?.[1] ?? ''
+    assert.match(overview, locale === 'zh'
+      ? /Winter 2020 的正式先修课为 <a[^>]*href="https:\/\/web\.stanford\.edu\/class\/archive\/cs\/cs107\/cs107\.1246\/calendar"[^>]*>CS107<\/a>/
+      : /Winter 2020 formally required CS107/)
+  })
+
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
