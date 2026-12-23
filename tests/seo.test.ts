@@ -4197,10 +4197,13 @@ for (const locale of ['en', 'zh'] as const) {
     const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
     const labFive = html.match(/<li><strong>(?:Lab 5,|实验 5（).*?<\/li>/)?.[0] ?? ''
     const weekFour = html.match(/<h3[^>]*>(?:Week 4:|第 4 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
-    for (const section of [labFive, weekFour]) {
+    const weekFourLabFive = weekFour.match(/<li>[^\n]*(?:For Lab 5,|实验 5 实现)[^\n]*<\/li>/)?.[0] ?? ''
+    for (const section of [labFive, weekFourLabFive]) {
       assert.deepEqual([...section.matchAll(/<code>(\w+)<\/code>/g)].map(([, term]) => term), [
         'add', 'sub', 'and', 'or', 'xor', 'nor', 'slt', 'Result', 'Zero',
       ])
+    }
+    for (const section of [labFive, weekFour]) {
       assert.match(section, /32-bit <code>Result<\/code>.*1-bit <code>Zero<\/code>|32 位 <code>Result<\/code>.*1 位 <code>Zero<\/code>/)
       assert.match(section, /Vivado.*(?:synthesis and implementation|综合与实现)/)
       assert.match(section, /LUT.*IOB.*(?:longest path|最长路径)/)
@@ -4218,6 +4221,22 @@ for (const locale of ['en', 'zh'] as const) {
     assert.ok(guide)
     assert.match(guide.steps[1], /Result.*Zero.*Vivado.*LUT.*IOB.*(?:longest path|最长路径)/)
     assert.match(guide.steps[2], /srl.*multu.*mflo.*(?:remeasure|复测).*(?:original instructions|原有指令)/)
+  })
+
+  test('C06 DDCA renders Lab 6 debugging and FSM deliverables (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/DDCA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const lab = html.match(/<li><strong>(?:Lab 6,|实验 6（).*?<\/li>/)?.[0] ?? ''
+    const week = html.match(/<h3[^>]*>(?:Week 4:|第 4 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    for (const section of [lab, week]) {
+      assert.match(section, /<code>bad_ALU\.v<\/code>.*12 .*?(?:at least 7 errors|至少报 7 个错误)/)
+      assert.match(section, /(?:repair.*rerun.*demonstrate|修复后复测并演示)/i)
+      assert.match(section, /(?:Lab 4 FSM testbench, FSM source, input file|实验 4 的 FSM 测试台、FSM 源码、输入文件)/)
+      assert.match(section, /(?:current and next states.*<code>right=1<\/code>|<code>right=1<\/code>.*当前和下一状态)/)
+      assert.doesNotMatch(section, /random(?:ized)?|随机测试/)
+    }
+    assert.match(lab, /(?:clock and initialization reset|时钟和初始化复位)/)
   })
 }
 

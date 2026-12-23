@@ -37,7 +37,8 @@ Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught 
 ### Week 4: ALU design and testing
 
 - **Topic:** ALU structure, the zero flag, and systematic testing.
-- **Practice:** For Lab 5, implement `add`, `sub`, `and`, `or`, `xor`, `nor`, and `slt` with a 32-bit `Result` and a 1-bit `Zero`. Use directed and random tests in Lab 6 to cover edge cases.
+- **Practice:** For Lab 5, implement `add`, `sub`, `and`, `or`, `xor`, `nor`, and `slt` with a 32-bit `Result` and a 1-bit `Zero`.
+- **Lab 6:** Reuse the ALU testbench with `bad_ALU.v`. The 12 test vectors should initially report at least 7 errors. Repair the ALU, rerun the vectors, and demonstrate the working circuit. Submit the Lab 4 FSM testbench, FSM source, input file, and a waveform showing current and next states with `right=1`.
 - **Checkable output:** Run Vivado synthesis and implementation. Report LUT and bonded IOB usage and longest path delay, and retain the simulation results.
 
 ### Week 5: MIPS ISA and assembly programming
@@ -75,7 +76,7 @@ The nine labs (Lab 8 spans two sessions) are completed in pairs, require an in-p
 3. **Lab 3, Verilog for Combinational Circuits:** Steps: write synthesizable Verilog, run a testbench, and compare against truth tables. Check: all test vectors pass without latches. Pitfalls: incomplete `case` assignments creating latches and unintended bit widths.
 4. **Lab 4, Finite State Machines:** Steps: encode states, implement next-state/output logic, and verify reset and every transition. Check: simulation trace matches the state diagram. Pitfalls: missing reset and non-deterministic initial states.
 5. **Lab 5, Implementing an ALU:** Implement Table 1 operations `add`, `sub`, `and`, `or`, `xor`, `nor`, and `slt`. Verify the 32-bit `Result` and the 1-bit `Zero`, which is set when the result is zero. Run Vivado synthesis and implementation. Report LUT and bonded IOB counts, the Zero output pin, and the longest path’s endpoints, delay, routing share, and logic depth.
-6. **Lab 6, Testing the ALU:** Steps: build a testbench with directed and randomized vectors, diagnose failures, and fix the design. Check: test suite covers boundary cases and explains coverage. Pitfalls: only testing happy-path values and comparing against the same buggy model.
+6. **Lab 6, Testing the ALU:** Reuse your ALU testbench with `bad_ALU.v`. Check that the 12 test vectors initially report at least 7 errors. Use the simulator to locate and repair the faults, rerun the vectors, and demonstrate the working circuit. For the report, submit the Lab 4 FSM testbench, FSM source, input file, and a waveform showing transitions of the current and next states with `right=1`. Drive the FSM with a clock and initialization reset.
 7. **Lab 7, Writing Assembly Code:** Steps: translate the given C behavior into MIPS assembly, trace register values, and test on the simulator/board. Check: output matches the C reference on supplied inputs. Pitfalls: clobbering saved registers, stack alignment, and delay-slot assumptions.
 8. **Lab 8.1/8.2, Full System Integration:** Steps: combine CPU, memory, and I/O across two sessions and resolve interface/wiring errors. Check: the full system executes the test program and passes the in-class demonstration. Pitfalls: leaving integration until the last session and not keeping a working checkpoint.
 9. **Lab 9, The Performance of MIPS:** Time the sum of consecutive integers on the Lab 8 processor and identify the loop bottleneck. Extend the processor with standard MIPS instructions. The manual’s recommended approach adds `srl`, `multu`, and `mflo` to run the faster summation program. Remeasure cycle counts in Vivado and verify that the original instructions still work. At the end loop, check the sum in `$t2`.
