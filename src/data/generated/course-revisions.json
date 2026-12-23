@@ -56,28 +56,28 @@
     "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "en/compilers/CS143.md": {
-    "hash": "23d43d26856c40acc3f545e336706cf9c9e6a39b72520906e4c77fb165337108",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "cf2a2daa255ae4192907c10d79a0143c10560782384ed04a579f1e550b621edf",
+    "lastModified": "2026-12-21T20:28:08.000Z"
   },
   "en/compilers/CS420.md": {
-    "hash": "59d4f57edeab71511e133132a7244d18a8e501a7ed512d62f1587b6515e598fe",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "73c7b683c1bd63e83a59a8c413a1a2e59272091680c606882ec07ed676cb6f04",
+    "lastModified": "2026-12-23T02:23:36.000Z"
   },
   "en/compilers/NJU-Compilers.md": {
-    "hash": "742e475a70af9fd63d31015af2962c436b1bcf5dfee692a96212074be336bdc4",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "4d385d86301862e61e954e14fbc967f6106f6a195772c4484e16d03350a935a3",
+    "lastModified": "2026-12-22T22:28:44.000Z"
   },
   "en/compilers/PKU-Compilers.md": {
-    "hash": "92e3e14607833a09c2b158be1a885ad77e29db96837acfd8e1edbbc5f7750e02",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "3de3e3b60664a5b7b24bd50a31a3fbb7a974bbf2a9324e8613a2e867c24fac89",
+    "lastModified": "2026-12-21T17:33:21.000Z"
   },
   "en/compilers/SJTU-Compilers.md": {
-    "hash": "c23fd8794216845ee3188048b8ff13c97c8ace435e52fa13c08c2bc43c2409b9",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "fdcd9456eadd0e26ace3458a99b8a1d2d1468461f69e6111cc1451ee1938a713",
+    "lastModified": "2026-12-21T19:09:40.000Z"
   },
   "en/compilers/USTC-Compilers.md": {
-    "hash": "ff2bee3ac67fc7455bd6fa2b4b25a69462a3a1c4a6dc12237023922b97a7ae32",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "c9fc266f72b20d6adaff8cab26f6bec5331c41941ba28b5d9c670d4af7106516",
+    "lastModified": "2026-12-21T14:04:06.000Z"
   },
   "en/computer-architecture/CA.md": {
     "hash": "32ba0b106bcbddbfb04a013e80db685d1b3b80d4e99c265ebde7bf831883afa1",
@@ -520,20 +520,20 @@
     "lastModified": "2026-12-22T15:12:29.000Z"
   },
   "en/programming-languages-design/CS242.md": {
-    "hash": "d7dff04e5797e28f4ded6448cfdfda7658515acb5d819d1b16520eae8db5921d",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "3c2b9eba9389a2b1e8d385ed7e36288f98476b5f5ec821c6182beec17925d112",
+    "lastModified": "2026-12-23T01:34:19.000Z"
   },
   "en/programming-languages-design/Cambridge-Semantics.md": {
-    "hash": "716475dc240a6b55b5a5111d6e51ca792245705017adfb4a10ba7282a3de0f1f",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "a8ea3b2092e7944204080608c8330b01d917d5aaf199a930f4133cc781284d87",
+    "lastModified": "2026-12-21T09:47:17.000Z"
   },
   "en/programming-languages-design/NJU-SoftwareAnalysis.md": {
-    "hash": "e4d7aa1dc1e6a980190057524b665cf9b3e12468a90c1d1d19a8f98ef9f459ed",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "95503b89b28c3e256d6cecfcb0ac9c4543482611e2e89b3b24023db9ae28723d",
+    "lastModified": "2026-12-21T05:18:57.000Z"
   },
   "en/programming-languages-design/PKU-SoftwareAnalysis.md": {
-    "hash": "468b0db51b9bf55c65cfea470fbc6c6f5ff198a34d7496b9788a5ed3cd06201e",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "79bcc97f35df372eb144eeb07df47e319df852cd6cc8b0ee6b7035fe72f90df0",
+    "lastModified": "2026-12-21T17:52:13.000Z"
   },
   "en/software-engineering/17803.md": {
     "hash": "eff9b66ce4798d8d1ac86ae2402e6a7713b099f3e146aabddfc0d26451a712bb",
@@ -648,28 +648,28 @@
     "lastModified": "2026-12-20T22:59:06.000Z"
   },
   "zh/compilers/CS143.md": {
-    "hash": "6d851591e53001fdf55a4fe96b5e8556a42d77f478ae652824a001a36155d09b",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "3d5d47d738c1ebf5efb60f8dfacb8baff24d9efea322be96f72010df61ea0fe9",
+    "lastModified": "2026-12-21T20:34:23.000Z"
   },
   "zh/compilers/CS420.md": {
-    "hash": "389dc35b712f8b07a41d458468cdaa8a0114814129f780811349d027c51ec4eb",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "45b9ed72ddecdb11630f87d9f5c41a1391334c7bd37bbea6dbedeb8c3db47612",
+    "lastModified": "2026-12-23T02:23:36.000Z"
   },
   "zh/compilers/NJU-Compilers.md": {
-    "hash": "8bf4cf60ea740829d4b56f182ff5641dfdb523d3fbd52c9d4ef0416f1605b26e",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "449ab59d0f29e25481bda977465bc24c0d6215318462b7888f5ea83b010a0268",
+    "lastModified": "2026-12-22T22:28:44.000Z"
   },
   "zh/compilers/PKU-Compilers.md": {
-    "hash": "6e72481c0c44f4d4f94acf073fa00ae7913bc2b06a27e699d73069540abaf6a2",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "b0a6008385dbe3bc304779cd6cfb14e68f8fdf89ceeb2ac040be7c6ec9ba7455",
+    "lastModified": "2026-12-21T17:33:21.000Z"
   },
   "zh/compilers/SJTU-Compilers.md": {
-    "hash": "60888437bad26c554bac9c5d63ef9faea4a804f448aafd6d7b0f70a1094b195a",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "4d549b27407ce24cadd9a0af39ea07e97c9d2d26874313da135b801117b2a137",
+    "lastModified": "2026-12-21T19:09:40.000Z"
   },
   "zh/compilers/USTC-Compilers.md": {
-    "hash": "126b9f018b63092c6f0261dfd6b9bc8f8557b216f86b9b128dd69c4e79985409",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "7abb0b6c866f997a68bcbbd65b074f803080a82a1c37ec4f14cb07ac033f9530",
+    "lastModified": "2026-12-21T14:04:06.000Z"
   },
   "zh/computer-architecture/CA.md": {
     "hash": "b5848a2ff4ecae90a9cb743e2179ae6b6e989f1d04b4306e8bd452d5ce7262fc",
@@ -1112,20 +1112,20 @@
     "lastModified": "2026-12-22T15:12:29.000Z"
   },
   "zh/programming-languages-design/CS242.md": {
-    "hash": "bc94f6efd0b60766f1008a65c4a4c097cd70ea3523402d9dfab3be1cf0fffbd9",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "cf537b2c22e9c152d5bc7e8e5950dd7c2d11455bdba0b9ee1e6385a122277bf6",
+    "lastModified": "2026-12-23T01:34:19.000Z"
   },
   "zh/programming-languages-design/Cambridge-Semantics.md": {
-    "hash": "7b71d9155805c8f02d5cd755171c1031d69348ccb2a0bf177f048cb183bbfb8a",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "14498bbb1891e743223cbb5e3acfee90ca1cdaaf0f8e52c0e9d631dc025c15f4",
+    "lastModified": "2026-12-21T09:47:17.000Z"
   },
   "zh/programming-languages-design/NJU-SoftwareAnalysis.md": {
-    "hash": "857d4ca54d4d0190f95b21ab55abf63693a068e3b86ffd2740f31fc5e0538b6f",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "26bb17fdb7f866a79d7d3759784c2c720531b43a5099935642925346f1b10229",
+    "lastModified": "2026-12-21T05:18:57.000Z"
   },
   "zh/programming-languages-design/PKU-SoftwareAnalysis.md": {
-    "hash": "ecf9ce26c7bb64771715bfa769d3c237c88ea26329efc7ae62ff7b514f5364b9",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "881b72ea0b809e8dc4156f11a04aa3785e55f25fa291bc0ffef0006a06ca9b42",
+    "lastModified": "2026-12-21T17:52:13.000Z"
   },
   "zh/software-engineering/17803.md": {
     "hash": "7bc1ba16d8e04e748065afc649e3a141c3f6e2fe43f4a7519db9109590e6df3c",

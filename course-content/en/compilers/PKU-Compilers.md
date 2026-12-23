@@ -8,35 +8,126 @@
 - Difficulty: 🌟🌟🌟🌟
 - Class Hour: 60 hours
 
-The practice course of Compiler Principles at Peking University aims to teach student to implement a compiler that translates from a simplified version of the C language — SysY to RISC-V assembly. Unlike other courses that provide skeleton code, this course grants you a great degree of freedom. The test programs only check the correctness of the assembly code your compiler outputs, without imposing any restrictions on the specific design of your compiler or even the programming language used. You need to start from scratch and gradually build your own compiler. However, this is quite challenging even for Peking University students, so in 2022, the course TA [@MaxXing](https://github.com/MaxXSoft) significantly upgraded this course, designing a special intermediate representation, Koopa IR, for the course. Koopa IR is more rationally designed and, while similar to LLVM IR, it simplifies many details, focusing only on the practical aspects needed. At the same time, a corresponding runtime library was designed for Koopa IR, allowing you to easily parse/generate/modify/output Koopa IR without having to consider other superfluous details. Additionally, a detailed document breaks down the large project of building a compiler into nine small steps, making it easier for any student willing to invest the time to implement their own compiler.
+PKU Compiler Practice builds a SysY-to-RISC-V compiler in C/C++/Rust through Koopa IR, Docker tests and optional optimization levels.
 
-The following content is excerpted from @MaxXing's [Blog](https://blog.maxxsoft.net/index.php/archives/145/) which introduces this course in more details:
+### Overview
 
----
+**Resource check: 2026-12-21.** The public online documentation repository was last updated on 2026-11-18; its text describes the practice course redesign completed by 2022 and retains 2022 spring deadlines and a grading section still marked TODO. The current public edition is therefore best treated as a self-paced technical guide rather than a live semester schedule.
 
-You may have seen countless tutorials teaching how to write a compiler, but they may have various issues that still leave you puzzled about where to start:
+The course asks learners to build a compiler that translates SysY, a simplified C-like language, to RISC-V assembly. The design is split into two stages—SysY to Koopa IR, then Koopa IR to RISC-V—and then into ten incremental levels. The original collection credits @PKUFlyingPig's `cs-self-learning` write-up, while the tutorial and tooling were designed by course teaching assistant [@MaxXing](https://github.com/MaxXSoft). His linked blog explains the motivation: avoid long setup delays and toy output, give a Docker environment with automatic tests, and make learners implement the AST, semantic analysis, IR generation and target code instead of hiding them behind a framework.
 
-- The tutorials are not aimed at people with "zero compiler foundation," and can be difficult to understand.
-- They teach how to make a compiler but not why to do it that way, leaving you still in a fog after reading.
-- Complicated environment setup is required before starting coding, discouraging beginners at the start.
-- The initial tasks are unrelated to "compiling a program," and it can take a month following the tutorial to see a running program from your compiler, resulting in a long feedback cycle.
-- What you finally write is just an interpreter, or it can't compile to a real ISA (like outputting some bytecode), or it's highly dependent on other frameworks (like LLVM), which doesn't let you feel the accomplishment of "I really made a compiler" and the exhilaration of "doing everything myself."
-- The compiler implemented can only compile simple programs, such as sorting algorithms, which seem very boring. Who sorts just for fun?
-- Tutorials and their resources are not in Chinese, or they require payment and are not open source.
+The published environment uses the Docker image `maxxing/compiler-dev`, a Koopa IR runtime library, and local test programs packaged with the documentation. The course supports C/C++, Rust and other implementation choices as long as the project exposes a Makefile, CMakeLists.txt or Cargo.toml that builds an executable named `compiler` in the requested build directory. The online judge at `course.educg.net` and code hosting at `gitlab.eduxiji.net` use accounts issued to enrolled students; repositories must be private and GitLab access uses HTTPS rather than SSH. The command-line contract has three modes: `-koopa` for SysY-to-Koopa tests, `-riscv` for SysY-to-RISC-V tests, and `-perf` for performance testing with the same RISC-V output format.
 
-During my graduate studies, I was the TA in the undergraduate Compiler Principles course. To help undergraduates better understand how compilers work, after referring to several other tutorials, I designed a new set of tutorials that teach you how to write a compiler from scratch:
+The documentation, Koopa library, example compiler `kira-rs`, and support scripts are public. The judge and its issued accounts are restricted. The original text from the online documentation and @MaxXing's blog was reorganized here into a third-person guide while preserving the attribution, source links and technical requirements.
 
-- You can use C/C++/Rust to develop your compiler, the tutorial only requires you to have the ability to program in these languages, without any need for foundational knowledge of compiler principles or related practical experience.
-- The tutorial not only tells you how to write a compiler but also why to do it that way, and what else you could do.
-- The tutorial adopts an incremental, iterative approach, guiding you from a compiler that can only handle the main function to gradually expanding to implement a compiler for a C-like language that includes control flow, function calls, and arrays. The compiler can output RISC-V assembly.
-- Providing a Docker-based environment for one-click setup. The environment also includes automatic testing scripts for one-click testing of your compiler.
-- The tutorial introduces tools that can take over some of the tedious grunt work, such as generating lexer/parser, parsing and generating IR, etc. The rest, like building AST, semantic analysis, generating IR, and producing target code, is entirely up to you to implement.
-- The compiler you ultimately implement will be capable of compiling many complex programs, such as the Mandelbrot set drawing program or a Lisp interpreter (this interpreter can even interpret another Lisp interpreter). We will provide these programs for you to experience the real joy of using your compiler.
-- The tutorial and its accompanying tools, experimental environments, etc., are all open source and completely free!
-- You can access this tutorial on GitHub Pages: [Peking University Compiler Practice Course Online Documentation](https://pku-minic.github.io/online-doc/#/). If you have never tried writing a compiler yourself, why not try it now?
+### Prerequisites and Preparation
 
-My wish is that everyone feels the joy of writing compilers.
+The listed background is basic computer systems, data structures and algorithms, and programming fundamentals. The documentation also assumes basic Linux command-line skills and Git.
 
----
+Before Lv0:
 
-Finally, my highest regards to @MaxXing. — from PKUFlyingPig
+- **One implementation language:** C, C++ or Rust. Rust users can inspect the `kira-rs` example and use Cargo; C/C++ users can use Make or CMake. The build must place the final binary in the build directory as `compiler`.
+- **Docker:** install Docker and pull `maxxing/compiler-dev`. The course recommends developing and testing inside the container so local and judge environments match. Mount the project directory into `/root/compiler` when starting the container.
+- **Koopa IR and RISC-V:** understand basic blocks, SSA values, instructions and the RV32 subset used by the course. The Koopa IR library can parse, build and verify IR, so learners do not need to write a parser for the IR itself.
+- **Compiler structure:** lexing, parsing, AST construction, symbol tables, semantic analysis, IR generation and instruction selection. The preface explicitly warns that this is not a low-effort course and recommends reading the documentation in order without skipping.
+- **Testing tools:** use the local test scripts inside Docker and the Koopa IR interpreter/validator. Keep expected output and input files with each test so regressions are easy to reproduce.
+
+### Assignments and Project Steps
+
+The course is one cumulative project: grow a compiler from a single `main` function into a full SysY-to-RISC-V compiler. Treat each level as a checkpoint and keep a working commit before starting the next one.
+
+1. **Lv0 — Environment:** configure Docker, inspect Koopa IR and RISC-V, and verify that commands run in the mounted container. Output: a working container shell and a hello-world build. Check: no host-path or permission errors and the project directory appears under `/root/compiler`.
+2. **Lv1 — Compile `main`:** implement lexing/parsing for the minimal `main` grammar and generate Koopa IR. Output: Koopa IR for a function returning a constant. Check: the file passes Koopa validation and the level's local tests.
+3. **Lv2 — First target code:** lower Koopa IR for the minimal `main` to RISC-V assembly. Output: RV32 assembly that returns the expected value. Check: local tests run the assembly and compare behavior.
+4. **Lv3 — Expressions:** support unary operators, arithmetic, comparisons and logical expressions. Output: IR and assembly for expression test programs. Check: the operator precedence and boolean conversion cases pass.
+5. **Lv4 — Constants and variables:** support local variables, assignments and constants. Output: stack-frame allocation and load/store instructions. Check: tests for declarations, initializers and assignments pass.
+6. **Lv5 — Blocks and scopes:** implement nested blocks and lexical scope. Output: correctly resolved variable bindings. Check: in nested blocks, inner bindings shadow outer bindings of the same name.
+7. **Lv6 — `if` statements:** translate `if`/`if-else` and short-circuit conditions. Output: basic blocks and branch instructions. Check: nested conditionals behave as expected and the IR branches skip the right operand when the left operand determines the result.
+8. **Lv7 — `while` loops:** support loops, `break` and `continue`. Output: loop headers, exits and back edges. Check: loop-termination and nested-loop tests pass.
+9. **Lv8 — Functions and globals:** implement function definitions/calls, calling conventions, SysY library functions and global variables. Output: correct argument passing, return values and global data layout. Check: recursive and multi-argument tests pass. Verify that short-circuiting skips a right-hand function call with side effects.
+10. **Lv9 — Arrays:** support one-dimensional arrays, multidimensional arrays and array parameters. Output: address computation and memory accesses. Check: all Lv9 functional tests pass in the Docker environment.
+11. **Lv9+ — Optional extension:** implement register allocation, optimizations, SSA form, performance testing, or compile more ambitious programs. Output: an optional pass or extension with a measured effect. Check: functional tests remain green and performance numbers are reproducible.
+
+A complete required submission passes both `-koopa` and `-riscv` functional tests through the local harness. The OJ also offers a `-perf` entry that checks correctness and records execution time for a leaderboard. Any extra language feature or optimization beyond the published levels should be labeled as self-designed work.
+
+### Weekly Self-Study Plan
+
+This ten-week plan follows the documentation levels. It is a self-designed schedule, not the official Peking University calendar.
+
+#### Week 1: Docker, Koopa IR and RISC-V basics
+
+- **Topic:** Course rules, container setup, Koopa IR syntax, RV32 registers and instructions.
+- **Practice:** Pull the image, mount a project, run the sample IR through the Koopa tools, and compile a minimal C program to RISC-V by hand.
+- **Checkable output:** A running container and a hand-written Koopa program that validates.
+
+#### Week 2: Lv1 — minimal compiler
+
+- **Topic:** Lexer/parser structure for SysY and IR generation for `main`.
+- **Practice:** Implement the smallest end-to-end frontend and emit Koopa IR.
+- **Checkable output:** Lv1 tests pass and the generated IR matches the expected shape.
+
+#### Week 3: Lv2 — first RISC-V backend
+
+- **Topic:** Translating Koopa IR functions, returns and constants to RV32.
+- **Practice:** Emit assembly, assemble it in the container and inspect register use.
+- **Checkable output:** Lv2 tests compile, run and return the expected values.
+
+#### Week 4: Lv3 — expressions
+
+- **Topic:** Operator precedence, unary and binary expressions, comparisons and logical operators.
+- **Practice:** Implement expression translation recursively and test every operator.
+- **Checkable output:** Lv3 expression suite passes, including edge values and boolean conversions.
+
+#### Week 5: Lv4 — constants and variables
+
+- **Topic:** Local variables, initializers, constants and stack frames.
+- **Practice:** Add stack allocation and load/store generation. Test declarations, initializers and assignments, including cases with large stack offsets.
+- **Checkable output:** Lv4 tests pass and stack frames are documented in a short note.
+
+#### Week 6: Lv5 — blocks and scopes
+
+- **Topic:** Nested blocks, lexical scope and symbol-table lookup.
+- **Practice:** Maintain a scoped symbol table. Verify that inner bindings shadow outer bindings of the same name and that the outer bindings are visible again after leaving the block.
+- **Checkable output:** Lv5 scope tests pass with a symbol-table trace for one nested example.
+
+#### Week 7: Lv6 — conditionals and short-circuit logic
+
+- **Topic:** `if`/`if-else`, basic-block construction and short-circuit evaluation.
+- **Practice:** Lower conditions with explicit true/false blocks.
+- **Checkable output:** Lv6 tests pass, including nested conditionals. Inspect the IR branches to confirm they skip the right operand for false `&&` and true `||` left operands.
+
+#### Week 8: Lv7 — loops
+
+- **Topic:** `while`, `break`, `continue` and nested control flow.
+- **Practice:** Add loop headers, exit blocks and branch patching; test zero-iteration loops.
+- **Checkable output:** Lv7 tests pass and a trace shows correct break/continue targets.
+
+#### Week 9: Lv8 — functions and global variables
+
+- **Topic:** Calling conventions, stack frame layout, recursion, SysY library calls and globals.
+- **Practice:** Implement argument passing beyond register arguments, return values and global initialization.
+- **Checkable output:** Lv8 tests pass, including recursion and calls with many arguments. Verify that short-circuiting skips a right-hand function call with side effects.
+
+#### Week 10: Lv9 arrays and optional Lv9+
+
+- **Topic:** One-dimensional and multidimensional arrays, array parameters, and optional register allocation/optimization.
+- **Practice:** Finish Lv9, rerun the full local suite in Docker, then attempt one Lv9+ topic such as register allocation or constant folding.
+- **Checkable output:** Clean full-suite run, submission directory, and an optional measured optimization note.
+
+### Common Pitfalls
+
+- **Mixing host and container state.** Build and test inside the provided Docker image; local compiler versions or paths can make a project that works on the host fail on the judge.
+- **Ignoring the command-line contract.** The compiler must accept `compiler 阶段 输入文件 -o 输出文件` and support `-koopa`, `-riscv` and `-perf`. The build system must emit `compiler` in the requested build directory.
+- **Skipping validation in early levels.** A malformed IR may look plausible but fail later. Run Koopa validation and local tests after each level rather than debugging a large backend at once.
+- **Assuming public deadlines and grading are current.** The documentation retains 2022 spring deadlines and says grading is TODO; verify current course rules with the instructor or current OJ if enrolled.
+- **Pushing work to a public repository.** The official judge expects private repositories under the issued GitLab account and uses HTTPS; leaking code can trigger academic-integrity checks.
+- **Treating optional Lv9+ as required.** Extra optimization and SSA work can earn bonus attention in self-study, but required functional levels should be complete and reproducible first.
+
+## Course Resources
+
+- Course Website: [Peking University Compiler Practice Online Documentation](https://pku-minic.github.io/online-doc/#/), [documentation source repository](https://github.com/pku-minic/online-doc)
+- Assignments: [Online Judge](https://course.educg.net) and [EduXiji GitLab](https://gitlab.eduxiji.net) (course-issued accounts; private repositories), [Koopa IR library](https://github.com/pku-minic/koopa)
+- Textbook: None; the online documentation is self-contained
+- Reference: [kira-rs example compiler](https://github.com/pku-minic/kira-rs), [@MaxXing's introduction to the course practice](https://blog.maxxsoft.net/index.php/archives/145/)
+
+Resource check: 2026-12-21.
