@@ -378,6 +378,20 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1141/1141）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）。构建仍有既有的 `middleware` 弃用提示。
 - Chromium 加载构建产物，在 375px 下复核 22 页元数据、双语链接、结构化数据、八周计划与 40 处既有正文检查。另验证 CS168 双语概述、资源列表、速览和 FAQ 的录像限制。未发现文档级横向溢出。
 
+## 第二十一轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `8930ba9abc984ba189a94da9f0851ee0fa6a4a73`，修前 PR #15 为 `0e10ca1a7c359c648c62b5cad289f81a6ee325fe`。整卡覆盖 28 个文件和 11 对双语课程。
+
+| 评审项与提交 | 核验依据及修正 | 回归 |
+| --- | --- | --- |
+| CS144 · `0277aa9` | Stanford 的 [Check 3 发送窗口测试](https://github.com/cs144/imp/blob/check3-startercode/tests/send_window.cc#L130-L168)覆盖 ACK 不变时窗口从 3 增至 8，发送排队的 `4567` 和 FIN，也覆盖窗口从零重开。英文 Checkpoint 3 说明发送方按可用窗口发送尚未发送的数据，保留原有超时重传说明和中文正文。 | 双语渲染断言分别核对窗口打开后的发送和超时重传，旧英文措辞触发失败。 |
+| CMU 15-445 · `66598ed` | 对照 [原资源说明](https://github.com/PKUFlyingPig/cs-self-learning/blob/ea99fb1/docs/数据库系统/15445.md#L56-L58)与 [作业目录](https://github.com/ysj1173886760/Learning/tree/master/db)，重写中文资源段，保留署名和链接，说明 Homework 解答、Homework 1 的本地 `autograde.sh` 及资料不含课程项目实现。 | 中文渲染断言核对署名、链接、解答、判分脚本和资源范围，旧段落触发失败。 |
+
+- 同一组定向回归修前 3/5、修后 5/5，两项失败分别对应本轮两条评审意见。
+- 用 `npm run data:generate` 重建派生数据。296 条修订中只更新英文 CS144 和中文 15-445，148 条搜索记录与目录路由无变化。Cloudflare 构建重生后，三个派生文件的 SHA-256 均与构建前一致。
+- 串行通过 `npm run test:seo`（1142/1142）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）和 `git diff --check`。构建仍提示既有的 `middleware` 命名弃用。
+- Chromium 在 375px 视口加载构建产物，复核整卡 22 页的元数据、双语链接、结构化数据、八周计划、40 处既有正文检查和本轮两项修复。各页无文档级横向溢出。课程原生作业脚本未运行，行为依据来自上游测试和公开目录。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
