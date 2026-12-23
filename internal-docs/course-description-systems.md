@@ -478,6 +478,19 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,257 项。SEO 929 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
 
+## CA Lab 2 与加分 Lab 5 复审返工（2026-12-23）
+
+退回版本为 `58a1dc85980d40d624c242eaebc0bd80f3d716db`。完整 C06 复审基线为 `96185f9758d2688228dda7f453be7279300cce24`，覆盖四个系统分类的 32 份双语正文及 7 个配套文件。
+
+- `56ad42f` 对照 [ETH Fall 2026 Lab 2](https://safari.ethz.ch/architecture/fall2026/lib/exe/fetch.php?media=lab2.pdf) 第 2–6、10 节同步双语实验条目。补充 UPMEM SDK、主机与 MRAM 的传输带宽图、AXPY 验证及每个 tasklet 的指令数图、六类数据的算术指令计数、四种向量归约与提交产物。
+- `5d499d6` 对照 [ETH Fall 2026 Lab 5](https://safari.ethz.ch/architecture/fall2026/lib/exe/fetch.php?media=lab5.pdf) 第 3.1–3.5、4 节同步双语第 7 周与加分实验条目。用 ChampSim 跑 14 条轨迹，三种预取器分别对照同带宽的无预取基线，提交两种带宽下逐轨迹 IPC 加速比及几何均值、代码、配置和报告。双语易错点保留同带宽比较和避免只凭单条轨迹下结论的提醒。
+
+四条双语渲染回归修前 0/4 通过，修后 4/4 通过。核对了两页生产 HTML 的 Lab 2、Lab 5 和第 7 周正文。未执行课程实验或判题器。CSAPP 前 11 条链接与署名维持原样，第 12 条继续移除。
+
+重新生成 148 条搜索记录和 296 条正文修订记录。搜索索引和目录路由表按字节比对一致。核对生产 sitemap 的 434 个 URL 和语言互链，仅双语 CA 的 `lastmod` 从 `2026-12-23T05:21:42.000Z` 更新为 `2026-12-23T08:39:11.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,261 项。SEO 933 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
