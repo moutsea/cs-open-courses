@@ -4462,6 +4462,26 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(assignment, /failing to free replaced values|替换后未释放旧值/)
   })
 
+  test('C06 COS217 Assignment 4 distinguishes armlab from self-study (' + locale + ')', async () => {
+    const coursePath = 'computer-systems-basics/COS217'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 5:|第 5 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const assignment = html.match(/<li><strong>(?:Assignment 4,|作业 4（).*?<\/li>/)?.[0] ?? ''
+    const access = html.match(/<p>(?:The seven assignment|7 个作业)[^\n]*<\/p>/)?.[0] ?? ''
+    assert.match(access, /precompiled.*<code>armlab<\/code>|预编译.*<code>armlab<\/code>/)
+    assert.match(access, /self-designed|自拟/)
+    for (const section of [week, assignment]) {
+      assert.match(section, /debug.*BDT|BDT.*排错/i)
+      assert.match(section, /<code>checkerDT\.c<\/code>/)
+      assert.match(section, /implement.*FT|实现.*FT/i)
+      assert.match(section, /Makefile/)
+      assert.match(section, /supplied <code>ft_client\.c<\/code>|给定的 <code>ft_client\.c<\/code>/)
+      assert.match(section, /<code>armlab<\/code>/)
+      assert.match(section, /self-designed.*client|自拟.*客户端/i)
+    }
+  })
+
   test(`COS318 Project 1 separates the CourseLab starter and self-study boot check (${locale})`, async () => {
     const coursePath = 'operating-systems/COS318'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
