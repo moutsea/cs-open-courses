@@ -4298,6 +4298,19 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('EE120 Lab 3 distinguishes both FFT timing checks (' + locale + ')', async () => {
+    const coursePath = 'electronics-basics/signal'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 3, FFT|实验 3（FFT）).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, locale === 'en'
+      ? /Q3a.*without zero-padding.*FFT and naive DFT.*largely overlap.*dips.*powers of two/
+      : /Q3a.*不补零.*FFT 与朴素 DFT.*大致重合.*2 的幂.*低谷/)
+    assert.match(lab, locale === 'en'
+      ? /Q3b.*zero-pad.*next power of two.*staircase/
+      : /Q3b.*补零.*下一个 2 的幂.*阶梯/)
+  })
+
   test(`EE120 Week 6 and Lab 5 follow the deconvolution checks (${locale})`, async () => {
     const coursePath = 'electronics-basics/signal'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
