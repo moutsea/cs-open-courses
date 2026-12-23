@@ -342,6 +342,20 @@ Generated SEO routes and 296 course revisions
 - `npm run data:generate` 生成 296 条版本记录和 148 条搜索记录。与 main 逐条比较，仅 32 条正文哈希变化的版本记录和 16 条目标课程搜索记录更新。目录路由表保持一致。用站点路由和 Next.js 的序列化器生成 434 个 URL 的 sitemap XML。COS318、NJUOS、DDCA 双语共六页的 `lastmod` 均为 `2026-12-23T01:19:52.000Z`，双语 6.042J 均保留 `2026-12-22T09:04:56.000Z`。
 - 串行全量测试 1,214/1,214 通过，包括 SEO 886/886、搜索缺口 124/124、UI 32/32、analytics 119/119 和 admin 53/53。TypeScript、lint 和 Git 差异检查通过。
 
+## COS217、EE16 和 Nand2Tetris 复审返工（2026-12-23）
+
+本轮退回版本为 `483263c751f57a421a87f5182d2099c838c1b69d`，完整 C06 复审基线为 `96185f9758d2688228dda7f453be7279300cce24`。
+
+- COS217。按 [Princeton Fall 2026 作业 4](https://www.cs.princeton.edu/courses/archive/fall26/cos217/assignment4.php)的 Setup、Step 3.1 和提交要求，双语第 5 周、资源说明和作业清单要求在 `armlab` 排查预编译 BDT，补全 `checkerDT.c`，并实现 FT 和 Makefile，与课程提供的 `ft_client.c` 构建验证。校外只做标为自拟的源码检查，额外客户端命令属于可选扩展。
+- EE16。按 [EECS 16A APS2 notebook](https://github.com/PKUFlyingPig/EE16A/blob/master/labs/eecs16a_aps2/eecs16a_aps_lab2.ipynb)的 Task 3a，用给定信号估计麦克风位置，比较真值 `(0, 0.4)` 与示例估计 `(-0.0011, 0.4011)`，并以米报告误差。
+- Nand2Tetris。核对 [Coursera Part I](https://www.coursera.org/learn/build-a-computer)和 [Part II](https://www.coursera.org/learn/nand2tetris2)的入口说明。分阶段同步正文和速览字段，以及体系结构分类简介、问答、结构化数据和搜索摘要。Part I 无先修要求，Part II 需要大学计算机导论水平的编程能力。全量首跑发现分类文案的一人称检查误判正式名称 `Nand2Tetris Part I`，已按现有模式把例外限定在该名称。
+
+六条针对性双语回归修订前 0/6 通过，修订后 6/6 通过。本轮验证课程说明在站点中的呈现，未运行 `armlab` 作业或定位 notebook。
+
+`npm run data:generate` 产出 296 条修订记录和 148 条搜索记录。相对本轮修订前，仅更新六份目标正文的哈希与日期，以及 Nand2Tetris 的双语搜索摘要。目录路由表保持原样。逐条核对 434 个 sitemap URL，仅六个目标页面的 `lastmod` 更新。双语 COS217、EE16 为 `2026-12-23T01:56:59.000Z`，双语 Nand2Tetris 为 `2026-12-23T01:57:16.000Z`，双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,220 项。SEO 892 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint 和 Git 差异检查通过。
+
 ## 回滚
 
-回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
+回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
