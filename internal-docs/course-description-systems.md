@@ -438,6 +438,20 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,243 项。SEO 915 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建仍有既存的 middleware 弃用提示。完整复审以 `96185f9758d2688228dda7f453be7279300cce24` 为基线，覆盖四个系统分类的 32 份双语正文与 7 个配套文件。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
 
+## EE120、CSAPP 与 HIT OS 实验验收复审返工（2026-12-23）
+
+本轮退回版本为 `73244579a168ebde21233fc8a0d736934c10f31f`。完整 C06 复审基线为 `96185f9758d2688228dda7f453be7279300cce24`，覆盖四个系统分类的 32 份双语正文和 7 个配套文件。
+
+- `6166c1b` 按 [EE120 Fall 2019 Lab 5 notebook](https://github.com/PKUFlyingPig/UCB-EE120/blob/master/labs/lab5/lab5.ipynb) 的 Q1d 和 Q2c 修订双语第 6 周和实验 5。对照频谱记录噪声放大的频段，扫描高斯 σ 和核尺寸，记录相对参考图的最小 RMSE 与对应参数。移除正则化及噪声不得放大的通过条件。
+- `855b19a` 按 [CMU Spring 2026 C Programming Lab](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s26/www/labs/cprogramminglab.pdf) 第 7、8 节拆开双语第 1 周和作业清单中的 L0 与 L1。L0 实现单链表队列并以 `qtest` 验证给定轨迹。L1 保留位运算、边界测试和 `dlc` 检查。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
+- `6928e0c` 按 [Linux 0.11 实验说明](https://github.com/TonyWriting/Linux0.11)的终端设备控制一节修订双语第 7 周和实验 8。在同一目录三次运行同一条 `ls`，依次核对正常输出、按 F12 后字母变为 `*`、再次按 F12 后恢复。
+
+六条双语回归通过 `loadCourse` 和 `markdownToHTML` 检查周计划和实验条目。退回版 0/6 通过，修订版 6/6 通过。已从六份生产 HTML 核对正文。本轮验证的是课程说明与渲染，未执行课程实验。
+
+生成 148 条搜索记录和 296 条修订记录。搜索索引与目录路由表按字节比对一致。逐条核对生产 sitemap 的 434 个 URL，只有六个目标页面的 `lastmod` 更新。双语 EE120 与 CSAPP 为 `2026-12-23T06:30:34.000Z`，双语 HITOS 为 `2026-12-23T06:30:35.000Z`。双语 6.042J 保持 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,249 项。SEO 921 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

@@ -148,8 +148,8 @@
     "lastModified": "2026-12-23T03:36:36.000Z"
   },
   "en/computer-systems-basics/CSAPP.md": {
-    "hash": "841cd088c8c1d7eb40938c6af10eeee8bfd6611e9b2008b413ab6298aaee5eef",
-    "lastModified": "2026-12-23T01:19:52.000Z"
+    "hash": "64098eb68ed8830f57a691898e5626f8fe1c6a0e5c1f5fa9021700537c710798",
+    "lastModified": "2026-12-23T06:30:34.000Z"
   },
   "en/data-science/Data100.md": {
     "hash": "641e208e1ed18b3f09d8115e9f5b159655531c43df66bea57c4469372ad9f3bf",
@@ -296,8 +296,8 @@
     "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "en/electronics-basics/signal.md": {
-    "hash": "851eb7c460dad81c3ae5f204030fd7b6d17878ba684e6b7f8e2f6092d7b600ae",
-    "lastModified": "2026-12-23T01:19:52.000Z"
+    "hash": "7465191fc9054ca5441b7edf9a90c3e5afdae08eff8ce7137f7fa6462e56fc07",
+    "lastModified": "2026-12-23T06:30:34.000Z"
   },
   "en/essential-tools/CMake.md": {
     "hash": "3d586287acaf344ae2b16e908958029301a6fec0063d05df8d287471815e027c",
@@ -432,8 +432,8 @@
     "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "en/operating-systems/HITOS.md": {
-    "hash": "4ef6d392c42e6b6179e5dd0a34312e08b7ed647613f347ff10c679d7e293f6f1",
-    "lastModified": "2026-12-23T05:50:11.000Z"
+    "hash": "a338928795fc80a92216712a853600db6a47901eca5508da24c6cb9ded233431",
+    "lastModified": "2026-12-23T06:30:35.000Z"
   },
   "en/operating-systems/MIT6.S081.md": {
     "hash": "9073443c905fd4887d4100c1a3979e1b26414a6c95f6ddba1503306b8b3b5a4d",
@@ -740,8 +740,8 @@
     "lastModified": "2026-12-23T03:36:36.000Z"
   },
   "zh/computer-systems-basics/CSAPP.md": {
-    "hash": "926b103de46d9ff848878bb8aeecc4dc2ce1f6d994dc93fd9cf64ded11573522",
-    "lastModified": "2026-12-23T01:19:52.000Z"
+    "hash": "266bbe4b86c30b0ee190c6cfa017d6f9cfd639eef67d127623c617886a5b1e20",
+    "lastModified": "2026-12-23T06:30:34.000Z"
   },
   "zh/data-science/Data100.md": {
     "hash": "305937b78af58237ac2cc181b9bed1c41e5dd0180919d15232a13c6bc0ba20d7",
@@ -888,8 +888,8 @@
     "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "zh/electronics-basics/signal.md": {
-    "hash": "db50068915ad8c80cfb85845575c4db1f814889b83a45e52bee226478d7c6149",
-    "lastModified": "2026-12-23T01:19:52.000Z"
+    "hash": "1deb7d74bca283c88f7479f482b89f94d8daefc71acefb9df0e05b924cda5574",
+    "lastModified": "2026-12-23T06:30:34.000Z"
   },
   "zh/essential-tools/CMake.md": {
     "hash": "6dae8c54fe8780bfbe40632bd5aae5bc41c1d5c2860abf1a123d48e81e6c741b",
@@ -1024,8 +1024,8 @@
     "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "zh/operating-systems/HITOS.md": {
-    "hash": "e0bb103ed13be0e2fd2b0345130a4d6d0ab355aa503fc7e746a3501684d3a369",
-    "lastModified": "2026-12-23T05:50:11.000Z"
+    "hash": "426f0a1ac362e80ec620579609a1df562a75979228d0e9cc31e103adbc8f7867",
+    "lastModified": "2026-12-23T06:30:35.000Z"
   },
   "zh/operating-systems/MIT6.S081.md": {
     "hash": "ca66f1cd88658a6e734b23755f8d241d5f678b424667599f922164b886f81373",
