@@ -377,6 +377,31 @@ for (const locale of ['en', 'zh'] as const) {
       : /建议具备较强编程经验/)
   })
 
+  test(`CS346 ${locale} uses the archived course homepage across visible links and schema`, async () => {
+    const { course, facts, faq } = await loadCourse(locale, 'database-systems/CS346')
+    const original = 'https://web.stanford.edu/class/cs346/2015/'
+    const archive = `https://web.archive.org/web/20260924064932/${original}`
+    const dom = new JSDOM(renderToStaticMarkup(<>
+      <CourseFactSheet rows={factSheetRows(course, facts, locale)} resources={facts.resources} locale={locale} />
+      <CourseFaq items={faq} locale={locale} variant="flat" />
+    </>) + await markdownToHTML(course.content))
+    try {
+      const { document } = dom.window
+      assert.equal(document.querySelector('section[aria-label] a')?.getAttribute('href'), archive)
+      const faqAnswer = document.querySelector(`section[aria-labelledby="course-faq"] a[href="${archive}"]`)?.closest('details')
+      assert.ok(faqAnswer)
+      const question = faqAnswer.querySelector('h3')?.textContent
+      assert.ok(faqSchema(faq, locale).mainEntity.find(item => item.name === question)?.acceptedAnswer.text.includes(archive))
+      assert.equal(courseSchema(course, locale, facts).sameAs, archive)
+      assert.equal(document.querySelector(`a[href="${original}"]`), null)
+      const resource = document.querySelector(`body > ul a[href="${archive}"]`)?.closest('li')
+      assert.equal(resource?.querySelector('code')?.textContent, original)
+      assert.match(resource?.textContent ?? '', /404/)
+    } finally {
+      dom.window.close()
+    }
+  })
+
   test(`CS144 ${locale} keeps optional reading without a textbook FAQ`, async () => {
     const { course, faq } = await loadCourse(locale, 'computer-networks/CS144')
     const dom = new JSDOM(await markdownToHTML(course.content) +
