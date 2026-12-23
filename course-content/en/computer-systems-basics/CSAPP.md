@@ -60,9 +60,9 @@ Checked on 2026-12-21. Direct requests to `csapp.cs.cmu.edu` and `www.cs.cmu.edu
 
 ### Week 8: Concurrency, networking, and proxy
 
-- **Topic:** Threads, synchronization, race conditions, sockets, HTTP, and proxy caching.
-- **Practice:** Complete L7 Proxy with concurrent event/thread handling; optionally study the final L8 lab materials.
-- **Checkable output:** Proxy passes correctness/concurrency tests under valgrind and a summary of locking vs event-driven tradeoffs.
+- **Topic:** Threads, synchronization, race conditions, sockets, and HTTP proxying.
+- **Practice:** For Spring 2026 L7 Proxy, forward HTTP requests and responses in Part I. In Part II, handle concurrent requests with POSIX threads. Caching is outside the L7 assessment. Optionally study the final L8 lab materials.
+- **Checkable output:** Verify that the proxy forwards requests and returns the origin server's responses, including when multiple clients connect concurrently.
 
 ## Projects and Practice
 
@@ -77,7 +77,8 @@ The 15-213 labs are distributed through Autolab and restricted to CMU students, 
 - **Cache Lab:** Steps: implement a cache simulator for the trace format, validate against reference, then optimize the matrix kernel. Check: simulator passes trace tests and kernel meets miss thresholds. Pitfalls: incorrectly handling address fields, LRU updates on writes, and ignoring block size.
 - **Malloc Lab:** Steps: choose an allocator design, implement headers/free lists/coalescing, then run correctness and throughput tests. Check: checkpoint and final tests pass with alignment and no overlap. Pitfalls: fragmentation, payload alignment, and boundary-tag mistakes.
 - **Shell Lab:** Steps: parse jobs, handle `fork`/`exec`/`wait`, implement built-ins and job control, and test with the driver. Check: all trace tests pass without races or zombie processes. Pitfalls: signal-handler safety, `waitpid` flags, and terminal process-group handling.
-- **Proxy Lab:** Steps: implement an HTTP/1.0-compatible proxy, then add caching and concurrency, and test with supplied client/server scripts. Check: correctness and concurrency tests pass under load. Pitfalls: partial reads/writes, unbounded buffers, cache locking, and request smuggling/validation.
+- **Spring 2026 L7 Proxy:** In Part I, forward HTTP requests to the origin server and relay its responses. In Part II, use POSIX threads to serve concurrent clients. Check request and response forwarding with the supplied tests for single and concurrent clients. Caching is outside the L7 assessment.
+- **CS:APP 3e Proxy Lab:** Follow the textbook handout for this version. Part III adds an in-memory cache for web objects. Check that a repeated request for a cached object can be served without contacting the origin server again.
 - **Final lab (L8):** Check the current course schedule because the archived offering lists a final lab after Proxy; complete its provided tests if using the archived materials.
 
 ### Supplementary reading

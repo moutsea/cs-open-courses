@@ -4314,6 +4314,23 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
+  test('CSAPP Week 8 and projects distinguish Spring 2026 L7 from the textbook lab (' + locale + ')', async () => {
+    const coursePath = 'computer-systems-basics/CSAPP'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 8:|第 8 周：)[\s\S]*?(?=<h2)/)?.[0] ?? ''
+    const l7 = html.match(/<li><strong>Spring 2026 L7 Proxy[^<]*<\/strong>.*?<\/li>/)?.[0] ?? ''
+    const textbook = html.match(/<li><strong>CS:APP 3e Proxy Lab[^<]*<\/strong>.*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, l7]) {
+      assert.match(section, /Spring 2026 L7 Proxy/)
+      assert.match(section, /(?:forward.*requests|转发.*请求)/)
+      assert.match(section, /Part II.*POSIX.*(?:threads|线程)/)
+      assert.match(section, /Caching is outside the L7 assessment|L7 不考核缓存/)
+      assert.doesNotMatch(section, /event.driven|事件驱动/i)
+    }
+    assert.match(textbook, /Part III.*(?:in-memory cache|内存缓存)/)
+  })
+
   test(`CSAPP Week 1 and project entries verify C Programming separately from Data Lab (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CSAPP'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
