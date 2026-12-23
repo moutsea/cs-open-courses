@@ -4493,6 +4493,18 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(project, /<code>-V<\/code> (?:prints version information|输出版本信息)/)
   })
 
+  test(`NJU OS lab guide distinguishes Git tracking from grading (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const policy = html.match(/<h3[^>]*>(?:Official Spring 2026 labs|官方 Spring 2026 实验)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    assert.match(policy, /keep Git tracking.*submission checks|保留 Git 追踪.*检查提交/)
+    assert.match(policy, /Git history does not count toward the grade|Git 历史不计分/)
+    assert.match(policy, /Grading uses the code that <code>make<\/code> saves in <code>\.shadow<\/code>|评分以 <code>make<\/code> 保存到 <code>\.shadow<\/code> 的代码为准/)
+    assert.match(policy, /local test kits|本地测试套件/)
+    assert.match(policy, /AIGC/)
+  })
+
   test(`NJU OS M3 renders the judge's syscall timing output requirements (${locale})`, async () => {
     const coursePath = 'operating-systems/NJUOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
