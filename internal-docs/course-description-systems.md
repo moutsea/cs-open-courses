@@ -24,7 +24,7 @@
 | `computer-architecture/Princeton-Computer-Architecture` | 重写 | 重写 | 核对 Coursera 课程页免费/不提供证书与模块范围；保留 Topics/Access 锚点，明确无公开项目并单列自拟流水线/Cache/预测器/乱序练习 |
 | `computer-systems-basics/COS217` | 重写 | 重写 | 对齐 Fall 2026 公开页 7 个作业（0–6）、armlab/gcc217/ARMv8 工具链与两本教材；保留 Fall 2023 归档链接，标注 Canvas/Ed/armlab 权限 |
 | `computer-systems-basics/CS110` | 重写 | 重写 | 核对 Winter 2022 页面与 Winter 2020 归档（7 个带解答 Lab、8 个 Assignment）。区分作业 8 不计分背景，按学期记录两本教材及 CS:APP 版次，保留 @xuzheng465 署名与上游目录的非官方 PDF 链接 |
-| `computer-systems-basics/CSAPP` | 重写 | 重写 | CMU 站点直连超时，按 Internet Archive 快照（2026-12-21 获取）与检索页核对 Fall 2026 讲师、Spring 2026 L0–L8/50% 实验权重及 Autolab 限制；保留 Panopto、CS:APP 3e 11 Lab 链接并区分公开骨架与受限实验 |
+| `computer-systems-basics/CSAPP` | 重写 | 重写 | CMU 站点直连超时，按 Internet Archive 快照（2026-12-21 获取）与检索页核对 Fall 2026 讲师、Spring 2026 L0–L8/50% 实验权重及 Autolab 限制；保留 Panopto 和 CS:APP 3e 的 11 个实验骨架链接。Spring 2026 课表公开提供 L0 讲义和起始包，Autolab 提交需 CMU 账号 |
 | `operating-systems/COS318` | 重写 | 重写 | 核对 Fall 2020/2021 公开归档与 Fall 2026 归档 404；Bochs/GCC/createimage/IA-32 环境、Fall 2020 项目 1–3 为双人组、项目 4–6 重新组成三人组，项目 1–5 有设计评审，项目 6 随代码提交 PDF 设计文档及独立 Python 测试；保留中文测试要求的 Fall 2020 projects 链接 |
 | `operating-systems/CS162` | 重写 | 重写 | 对齐 Fall 2026：Project 0 Pregame–Project 3 File Systems、Homework 0–6、Anderson & Dahlin 第 2 版；保留 Pintos 文档、论文、Quora 链接引用与北大实验记录，标注 bCourses/Autograder 限制 |
 | `operating-systems/HITOS` | 重写 | 重写 | 依据 icourse163 公开数据（41 讲、12 配套实验、3–5 学时/周、2020 归档学期）与蓝桥课程 115 的九个 Linux 0.11 实验单元；核对 Bochs/Ubuntu 替代环境与 as86/Bochs 易错点；保留 `100 hours+` 事实、@TonyWriting 署名 |
@@ -49,7 +49,7 @@
 | `computer-architecture/Princeton-Computer-Architecture` | Coursera `coursera.org/learn/comparch` 页面 JSON/描述 | Coursera 账号，页面称所有功能免费且不提供证书；无独立公开实验仓库 | 保留 Topics/Access 锚点和 Coursera 链接；明确自拟实践，不冒充官方作业 |
 | `computer-systems-basics/COS217` | `cs.princeton.edu/courses/archive/fall26/cos217/{info,classes,assignments,exams}.php`、assignment5/1/4 页、fall23 归档 | 课程页、作业说明、往年考试公开；Canvas/Ed/Zoom/电子保留与 armlab 提交限普林斯顿；armlab 上 gcc217 wrapper + ARMv8 + bash/Emacs/gdb/make/gprof | 对齐 Fall 2026 七个作业（0–6）与教材 K. N. King、Pyeatt/Ughetta；保留 fall23 归档链接与 Topics/Access 锚点 |
 | `computer-systems-basics/CS110` | `web.stanford.edu/class/cs110/`（Winter 2022）、`class/archive/cs/cs110/cs110.1204/`（Winter 2020）、YouTube Spring 2019、ScienceDirect 教材页 | 课程页/归档 Lab 与作业页公开；Gradescope/Ed/Canvas/Panopto 限斯坦福；Winter 2020 的正式先修为 CS107，另需具备 C/C++、Unix、gdb、Valgrind、Make 等技能 | [Winter 2020 课程说明](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/static/handouts/CS110-Course-Information.pdf)的 Readings 指定 CS:APP 第 2 或第 3 版和 Saltzer 与 Kaashoek 的教材为必读。[Winter 2022 第一讲](https://web.stanford.edu/class/cs110/lectures/cs110-win2122-lecture-1.pdf)幻灯片第 23 页同样列出两本教材，CS:APP 为第 3 版。保留上游目录的非官方 PDF 链接、7 个实验、8 个作业、作业 8 取消计分的说明和 @xuzheng465 署名 |
-| `computer-systems-basics/CSAPP` | Internet Archive 快照（`213/labs.html` 归档于 2026-05-20、`213/schedule.html` 归档于 2026-12-17、`syllabus.pdf` Spring 2026）、检索到的 Fall 2026 列表；`csapp.cs.cmu.edu` 链接 | 2026-12-21 直连 CMU 域名超时；Autolab/Canvas/Ed/Panopto 限 CMU；公开 CS:APP 3e 站点列 11 个 Lab 骨架 | 明确标注核对限制与来源；保留 Panopto 视频 URL、CS:APP 教材与 11 Lab 链接；指南同步 L0–L8/50% 事实 |
+| `computer-systems-basics/CSAPP` | Internet Archive 快照（`213/labs.html` 归档于 2026-05-20、`213/schedule.html` 归档于 2026-12-17、`syllabus.pdf` Spring 2026）、检索到的 Fall 2026 列表；`csapp.cs.cmu.edu` 链接 | 2026-12-21 直连 CMU 域名超时。2026-12-23 已访问 Spring 2026 官方课表并匿名下载 L0 起始包。Autolab 提交、Canvas、Ed 和 Panopto 需 CMU 账号。公开 CS:APP 3e 站点另列 11 个实验骨架 | 明确标注核对限制与来源；保留 Panopto 视频 URL、CS:APP 教材与 11 Lab 链接；指南同步 L0–L8/50% 事实 |
 | `operating-systems/COS318` | `cs.princeton.edu/courses/archive/fall20/cos318/`（info/schedule/projects/policies/project1/project6）、fall21 归档；fall26 路径 404 | Fall 2020/2021 页面与项目说明公开；录像、Piazza、Canvas 不公开；环境 Bochs + GCC + Make + IA-32 汇编 + createimage | 保留中文测试要求的 fall20 projects 链接；纠正“设计评审与提交公开”的误解，区分项目 1–5 的设计评审与项目 6 的 PDF 和自编测试；保留 Topics/Access 锚点 |
 | `operating-systems/CS162` | `cs162.org/` Fall 2026 首页/日程/resources、Pintos docs 与 proj-pregame/proj-userprog/proj-threads/proj-filesys、benpfaff 论文、PKU gitbook | 课程页、讲座 PDF、项目说明、Pintos 文档公开；bCourses 视频、Zoom、Ed、Gradescope、Autograder 限伯克利；环境为 Pintos + gdb + C/x86 | 对齐 Fall 2026 P0–P3 与 HW0–HW6，替代旧“4 projects/3 projects”混用；保留论文/Quora/PKU 记录链接与 Personal Resources 说明 |
 | `operating-systems/HITOS` | `icourse163.org/course/HIT-1002531008` 课程数据（41 讲、12 实验、3–5 学时/周、2020 学期）、`lanqiao.cn/courses/115` 九个实验单元、`TonyWriting/Linux0.11` README | MOOC 公开可看、认证证书可选付费；蓝桥平台部分功能/SSH 可能需账号或会员；本地 Ubuntu + Bochs + as86/ld86 可复现；Linux 0.11 源码约两万行 | 保留 `100 hours+` 事实字段与全部资源/署名链接；纠正“只看视频”等旧口吻，实验步骤与 Bochs 易错点来自公开实验记录 |
@@ -64,7 +64,7 @@
 - **第一人称与旧自述扫描：** 对 32 个 Markdown 源文件、摘要、SEO 描述、搜索索引与目录摘要扫描英文 `I/me/my/we/us/our` 与中文 `我/咱/笔者/本人/亲测`，以及 `I took the version`、`微信号`、`加微信`、`liangtangjhz` 等残留；正文、摘要与元数据均零命中。人工排除的误报：EE16 H1 中的罗马数字 `I&II`、N2T 课程名 `Nand2Tetris I/II` 与 `Part I/II`、技术缩写 `I/O`、中文书名《程序员的自我修养》。
 - **电路/架构/系统/OS 实验环境：** EE16 核对 Arduino Leonardo、面包板、运放、S1XT33N 小车与 DataHub；EE120 核对 Python/NumPy/SciPy/scikit-learn 六个 notebook；DDCA 核对 Basys 3 + Vivado 九个线下实验；CS61C 核对 Venus、Logisim Evolution、Gradle/Gradescope 与 `61c-teach` starter；CA 核对 SystemVerilog/C 模拟器与 Fall 2026 Labs 1–4 + Bonus 5；COS217 核对 armlab/gcc217/ARMv8；CS110 核对 C/C++/Unix/gdb/Valgrind/Make；COS318 核对 Bochs/GCC/createimage/IA-32；HITOS 核对 Bochs/as86/Linux 0.11；CS162 核对 Pintos/gdb/C/x86；MIT6.S081 核对 QEMU 7.2+/GDB 8.3+/RISC-V 工具链；NJUOS 核对 Ubuntu 22.04 容器与本地测试。
 - **版本配套：** CS61C 标明 Fall 2026 与 Su26/Fa24/Fa20 归档；MIT 6.S081 区分 2021 6.S081（10 labs 含 thread + 2021 book）与 Fall 2026 6.1810（9 labs + 当前 book）、Fall 2025 归档；CSAPP 区分 15-213 L0–L8 与 CS:APP 3e 11 个公开骨架；CS162 以 Fall 2026 日程替代旧目录项目数；NJUOS 区分 2026 M1–M9 与 2022 M1–M5+L0–L4；COS318 标注 Fall 2026 归档 404；EE16/EE120 标注伯克利页需 CalNet；CSAPP 标注 CMU 直连超时与快照来源。
-- **项目与自拟练习边界：** 公开官方项目均按步骤/检查/易错点拆解（EE16 labs、CA/DDCA labs、CS61C projects、N2T 12 projects、COS217 7 assignments、CS110 7 labs + 8 assignments、CSAPP L0–L8、COS318 6 projects、CS162 P0–P3 + HW、HITOS 9 experiments、MIT6.S081 9 labs、NJUOS M1–M9）。无公开官方项目或受限的课程明确标注自拟练习：Princeton Computer Architecture、MIT 6.007 代码练习、EE16 无硬件替代，以及 CSAPP 在无法访问 Autolab 时使用公开 CS:APP 骨架。所有页面均含 8 周计划，每周含主题/练习/可检查产出，每页含课程特有易错点。
+- **项目与自拟练习边界：** 公开官方项目均按步骤/检查/易错点拆解（EE16 labs、CA/DDCA labs、CS61C projects、N2T 12 projects、COS217 7 assignments、CS110 7 labs + 8 assignments、CSAPP L0–L8、COS318 6 projects、CS162 P0–P3 + HW、HITOS 9 experiments、MIT6.S081 9 labs、NJUOS M1–M9）。无公开官方项目或受限的课程明确标注自拟练习：Princeton Computer Architecture、MIT 6.007 代码练习、EE16 无硬件替代，以及 CSAPP 使用公开 CS:APP 教材骨架开展独立练习。Spring 2026 官方 L0 资料可从课表下载。所有页面均含 8 周计划，每周含主题/练习/可检查产出，每页含课程特有易错点。
 
 ## 其他卡尚未处理的来源（仅登记，不在本卡修改）
 
@@ -490,6 +490,19 @@ Generated SEO routes and 296 course revisions
 重新生成 148 条搜索记录和 296 条正文修订记录。搜索索引和目录路由表按字节比对一致。核对生产 sitemap 的 434 个 URL 和语言互链，仅双语 CA 的 `lastmod` 从 `2026-12-23T05:21:42.000Z` 更新为 `2026-12-23T08:39:11.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
 
 五组测试串行通过，共 1,261 项。SEO 933 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
+
+## CSAPP L0 与 CS162 Project 0 复审返工（2026-12-23）
+
+退回版本为 `a59fadcba45b1b523ebdd0e40daa65cd3d640313`。完整复审从 `96185f9758d2688228dda7f453be7279300cce24` 起，覆盖四个系统分类的 32 份双语正文及 7 个配套文件。
+
+- `fae96ce` 按 [CMU Spring 2026 课表](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s26/www/schedule.html) 核对 1 月 13 日的 `L0-writeup` 和 `L0-tar-file`。匿名请求起始包返回 HTTP 200，共 112640 字节。双语第 1 周指向公开下载入口，项目说明区分下载、需 CMU 账号的 Autolab 提交，以及教材的另一套 11 个实验骨架。原约定保留的 11 条资源链接及署名维持原样，第 12 条继续移除。
+- `341ae13` 按 Berkeley CS162 Project 0 的 [调试任务](https://cs162.org/static/proj/proj-pregame/docs/tasks/debug/)和[交付要求](https://cs162.org/static/proj/proj-pregame/docs/deliverables/)补齐双语第 1 周和项目检查。用 GDB 定位崩溃、修复 Pintos 内核并检查 `do-nothing`、`do-not-much` 与 `stack-align-v`。实现 `practice(i)` 返回 `i + 1`，以 `practice-rc` 验收，完成 17 道书面题。
+
+四条双语渲染回归在修前全部失败，修后全部通过。核对四页生产 HTML 的正文、官方链接和语言互链。未执行课程实验或校内判题。
+
+重新生成 148 条搜索记录及 296 条正文修订记录。搜索索引和目录路由表与退回版本一致。核对生产 sitemap 的 434 个 URL 和语言互链，只有 CSAPP 与 CS162 双语共四页的正文哈希和修订记录变化，`lastmod` 均更新为 `2026-12-23T09:12:16.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,265 项。SEO 937 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
 
 ## 回滚
 
