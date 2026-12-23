@@ -4476,6 +4476,23 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(project, /leave the map unchanged|地图保持不变/)
   })
 
+  test(`NJU OS M2 renders checks for tree relationships and options (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M2 pstree[：:].*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, project]) {
+      assert.match(section, /parent-child relationships|父子关系/)
+      assert.doesNotMatch(section, /required format|formatting differences|指定格式|格式差异/)
+    }
+    assert.match(project, /choose any tree layout|可自由排版/)
+    assert.match(project, /slight differences in the process list|进程列表允许有轻微出入/)
+    assert.match(project, /<code>-p<\/code> (?:shows each PID|显示每个进程的 PID)/)
+    assert.match(project, /<code>-n<\/code> (?:sorts direct children by ascending PID|按 PID 升序排列直接子进程)/)
+    assert.match(project, /<code>-V<\/code> (?:prints version information|输出版本信息)/)
+  })
+
   test(`NJU OS M3 renders the judge's syscall timing output requirements (${locale})`, async () => {
     const coursePath = 'operating-systems/NJUOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
