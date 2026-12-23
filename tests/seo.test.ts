@@ -2821,6 +2821,16 @@ checkReviewedCourseSections('computer-networks/topdown_ustc', [
     [/A written explanation of one retransmission or duplicate ACK|对一次重传或重复 ACK 的书面解释/]]
 ])
 
+test('reviewed congestion exercise: zh/topdown_ustc Week 4 treats Reno loss events separately', async () => {
+  const coursePath = 'computer-networks/topdown_ustc'
+  const { course, contentLocale } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(course.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+  const week = html.split(/<h[23][^>]*>/).find(section => /^第 4 周[：:]/.test(section))
+  assert.ok(week)
+  assert.match(week, /<strong>练习：<\/strong>.*分别手算.*超时.*三次冗余 ACK.*下一轮.*cwnd/)
+  assert.doesNotMatch(week, /同时发生/)
+})
+
 checkReviewedCourseSections('database-systems/15445', [
   ['Project 3', [/From the build directory/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
     /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /each <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> file/, /<code>EXPLAIN<\/code>/],
