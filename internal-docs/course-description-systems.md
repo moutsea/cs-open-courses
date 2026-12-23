@@ -43,7 +43,7 @@
 | `electronics-basics/Signals_and_Systems_AVO` | MIT OCW `res-6-007-signals-and-systems-spring-2011` 首页、assignments、readings | OCW 全站公开无需登录；B 站链接为第三方镜像；无官方编程实验 | 核对 26 套习题与解答、1982 教材引用及第二版说明；清除“老师名字就足够”口吻 |
 | `electronics-basics/signal` | `inst.eecs.berkeley.edu/~ee120/`（跳转 Spring 2026 CalNet）、`~ee120/fa19/`（CalNet）、`PKUFlyingPig/UCB-EE120` 六个 Lab notebook | 伯克利站点需 CalNet；公开 GitHub notebook 使用 numpy/scipy/matplotlib/scikit-learn | 逐 Lab 核对 Lab 1 Python、Lab 2 LTI 滤波、Lab 3 FFT、Lab 4 FastICA 心率、Lab 5 哈勃/音频去卷积、Lab 6 控制与倒立摆 |
 | `computer-architecture/CA` | `safari.ethz.ch/architecture/fall2026/` 首页与 labs 页（更新于 2026-12-06）、fall2025/fall2022 归档 | 课程 wiki、讲义、阅读、考试与 lab handout/code 公开；Moodle 提交/论坛受限；Fall 2026 实验室 w/ SystemVerilog 与 C 模拟器描述，实际 Labs 1–4 + Bonus 5 | 旧页“Fall 2025 当前”已过时；保留无指定教材字段以维持事实表与既有测试；不虚构未在页面出现的项目内容 |
-| `computer-architecture/CS61C` | `cs61c.org/fa26/`、`/fa26/projects/proj1..3`、`/fa26/labs/lab08`、policies、`/su26/` 归档、`61c-teach` starter 链接 | 课程页与讲义公开；bCourses 录像、Ed、Gradescope/Gradar、in-person 考试限选课学生；工具为 Venus、Logisim Evolution、Git、Java | 保留 CS61C→CS61B 内链与 N2T 内链；记录 Fall 2026 项目名/截止/Provenance，以及可选 61kaChow 沿用 Fall 2025；保留全部旧录像与三家署名 |
+| `computer-architecture/CS61C` | `cs61c.org/fa26/`、`/fa26/projects/proj1..3`、`/fa26/labs/lab00` 与 `/fa26/labs/lab08`、policies、`/su26/` 归档、`61c-teach` starter 链接 | 课程页与讲义公开；bCourses 录像、Ed、Gradescope/Gradar、in-person 考试限选课学生；正式 Project 1 需教学账号与 Hive，使用 VS Code Remote-SSH 在远端录制；工具为 Venus、Logisim Evolution、Git、Java | 保留 CS61C→CS61B 内链与 N2T 内链；记录 Fall 2026 项目名与截止日期，区分 Project 1 本地自学和需提交 Provenance 日志的正式路线，以及可选 61kaChow 沿用 Fall 2025；保留全部旧录像与三家署名 |
 | `computer-architecture/DDCA` | `safari.ethz.ch/ddca/spring2026/` 首页与 labs 页（更新于 2026-05-26）、spring2023/spring2020 归档 | wiki、slides、手册/报告模板、YouTube 公开；Moodle 提交与论坛、线下实验需 ETH 参与；Basys 3 + Vivado，九实验两人组 | 按 Spring 2026 实际实验名与顺序重写；指南同步更新；保留两本教材与旧归档 |
 | `computer-architecture/N2T` | `nand2tetris.org/course`、`project01`、`project07`、`project09`、`project12`、Coursera Part I/II 页面 | 课程页与项目规格公开；Coursera 需账号；软件套件在 `nand2tetris/tools` 本地运行 | 旧页“10 projects”更正为官网 12 projects。第 5 周按 Project 7 区分 VM 模拟器运行 `.vm` 与 CPU 模拟器用 `.tst` 和 `.cmp` 验收 `.asm`。保留中文教材引用链接与 @PKUFlyingPig 仓库 |
 | `computer-architecture/Princeton-Computer-Architecture` | Coursera `coursera.org/learn/comparch` 页面 JSON/描述 | Coursera 账号，页面称所有功能免费且不提供证书；无独立公开实验仓库 | 保留 Topics/Access 锚点和 Coursera 链接；明确自拟实践，不冒充官方作业 |
@@ -516,6 +516,16 @@ Generated SEO routes and 296 course revisions
 重新生成 148 条搜索记录及 296 条正文修订记录。搜索索引和目录路由表按字节比对一致，正文修订记录仅双语 DDCA 的哈希及日期变化。逐条核对生产 sitemap 的 434 个 URL 及语言互链，仅双语 DDCA 的 `lastmod` 从 `2026-12-23T05:21:42.000Z` 更新为 `2026-12-23T09:42:45.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
 
 五组测试串行通过，共 1,269 项。SEO 941 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 公开 L0、CS162 Project 0 及 CSAPP 资源链接与署名的既定处理均未改动。AVO 措辞按评审延后。
+
+## CS61C Project 1 复审返工（2026-12-23）
+
+退回版本为 `03611718e84bb37dccbc07120244dd31be7c011e`。完整复审从 `96185f9758d2688228dda7f453be7279300cce24` 起，覆盖四个系统分类的 32 份双语正文及 7 个配套文件。
+
+对照 Berkeley Fall 2026 [Project 1 的录制与提交说明](https://cs61c.org/fa26/projects/proj1/#provenance)及 [Lab 0 的教学账号和 Hive 设置](https://cs61c.org/fa26/labs/lab00/#exercise-3-instructional-accounts-and-servers-hive-machines)。双语第 1 周和项目说明区分本地自学与正式提交，补齐教学账号、Hive 访问和 VS Code Remote-SSH。学生在 Hive 安装 Provenance Recorder，首次编辑前检查 `Provenance: recording`，提交时附上 `.provenance/` 和 `.provenance-manifest`。缺少日志扣 100 分。速览将要求限定在 Project 1。
+
+两条双语渲染回归在修前均失败，修后均通过。核对双语生产 HTML 的项目说明和官方链接。五组测试串行通过，共 1,271 项。SEO 943 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。未登录 Hive、运行课程实验或提交 Gradescope。
+
+按现有流程生成 148 条搜索记录及 296 条正文修订记录。搜索索引和目录路由表与退回版本逐字节一致。核对生产 sitemap 中 434 个 URL 和语言互链，仅双语 CS61C 的正文哈希与修订日期变化，`lastmod` 更新为 `2026-12-23T10:16:50.000Z`。已通过的 DDCA Lab 6、Lab 7、CSAPP L0、CS162 Project 0 与 CSAPP 资源链接处理均保持原样。
 
 ## 回滚
 

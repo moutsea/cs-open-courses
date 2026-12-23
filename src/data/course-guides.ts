@@ -122,23 +122,23 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-architecture/CS61C': {
-    updatedAt: '2026-12-21',
+    updatedAt: '2026-12-23',
     source: 'https://cs61c.org/',
     related: ['data-structures-algorithms/CS61B', 'computer-systems-basics/CSAPP', 'operating-systems/MIT6.S081', 'parallel-distributed-systems/CS149'],
     en: {
       title: 'CS61C Study Guide: Prerequisites, Projects & Textbook',
       description: 'Berkeley CS61C connects C to RISC-V through Fall 2026 projects on C, assembly, Logisim CPU design, caches, virtual memory, and parallelism.',
       prerequisites: 'CS61A and CS61B are the stated prerequisites: you should already write recursive programs comfortably and know how to use a debugger before the C and assembly work begins.',
-      steps: ['Finish Lab 0-2 and Project 1 snek to rebuild C, pointers, memory debugging, and Git submission habits.', 'Use Venus for Lab 3-4 and Project 2 CS61Classify; trace calling convention and heap/file handling.', 'Build the Logisim CPU for Project 3, then cover caches, virtual memory, and optional Lab 8/61kaChow for parallelism.'],
-      pitfalls: 'Logisim wiring, RISC-V calling-convention mistakes, and mixing project specs from different semesters cause most lost time; keep the Provenance log for Fall 2026 projects.',
+      steps: ['Use Labs 0–2 and Project 1 snek to practice C, pointers, and memory debugging. For graded Project 1 work, set up Hive and start recording before editing with Provenance Recorder.', 'Use Venus for Lab 3-4 and Project 2 CS61Classify; trace calling convention and heap/file handling.', 'Build the Logisim CPU for Project 3, then cover caches, virtual memory, and optional Lab 8/61kaChow for parallelism.'],
+      pitfalls: 'Check Logisim wiring and RISC-V calling conventions and use the assignment for the correct semester. Graded Fall 2026 Project 1 submissions must include the Provenance log.',
       version: 'Fall 2026 is current: Projects 1-3 are snek, CS61Classify, and CS61CPU, with optional Lab 8/61kaChow following Fall 2025; Su26, Fa24, and Fa20 archives remain linked.'
     },
     zh: {
       title: 'CS61C 计算机组成中文资料：先修、难度与教材',
       description: '伯克利 CS61C 以 Fall 2026 的 C、RISC-V 汇编、Logisim CPU、Cache、虚存与并行项目，把 C 程序与硬件层次连接起来。',
       prerequisites: '官方先修要求是 CS61A 与 CS61B：开始写 C 和汇编之前，你应当能熟练写递归程序，并会用调试器定位问题。',
-      steps: ['先完成 Lab 0–2 与 Project 1 snek，补齐 C、指针、内存调试与 Git 提交流程。', '用 Venus 完成 Lab 3–4 与 Project 2 CS61Classify，追踪调用约定、堆与文件操作。', '完成 Project 3 的 Logisim CPU，再学习 Cache、虚存与可选 Lab 8/61kaChow 并行内容。'],
-      pitfalls: 'Logisim 连线、RISC-V 调用约定错误以及混用不同学期项目说明最耗时；Fall 2026 项目需保留 Provenance 日志。',
+      steps: ['用 Lab 0–2 与 Project 1 snek 练习 C、指针与内存调试。正式提交 Project 1 时，先配置 Hive，并在编辑前通过 Provenance Recorder 开始录制。', '用 Venus 完成 Lab 3–4 与 Project 2 CS61Classify，追踪调用约定、堆与文件操作。', '完成 Project 3 的 Logisim CPU，再学习 Cache、虚存与可选 Lab 8/61kaChow 并行内容。'],
+      pitfalls: '检查 Logisim 连线与 RISC-V 调用约定，使用对应学期的项目说明。Fall 2026 Project 1 正式提交时须附 Provenance 日志。',
       version: 'Fall 2026 当前项目为 snek、CS61Classify、CS61CPU，另有沿用 Fall 2025 的可选 Lab 8/61kaChow；Su26、Fa24 与 Fa20 归档见正文。'
     }
   },

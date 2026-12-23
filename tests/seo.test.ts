@@ -3838,7 +3838,7 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 const systemsRecheckedPaths = new Set([
-  'computer-architecture/DDCA', 'operating-systems/COS318', 'operating-systems/NJUOS'
+  'computer-architecture/CS61C', 'computer-architecture/DDCA', 'operating-systems/COS318', 'operating-systems/NJUOS'
 ])
 
 const systemsCoursePaths = [
@@ -5024,6 +5024,24 @@ for (const locale of ['en', 'zh'] as const) {
     }
     assert.match(html, /<p>[^<]*(?:Lab handouts|实验讲义).*?<code>make zipball<\/code>.*?Gradescope.*?<\/p>/)
     assert.doesNotMatch(html, /MIT handin|bcachetest|per-bucket|分桶锁/i)
+  })
+
+  test(`C06 CS61C Project 1 records graded work before editing (${locale})`, async () => {
+    const coursePath = 'computer-architecture/CS61C'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekOne = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>Project 1\b.*?<\/li>/)?.[0] ?? ''
+    assert.match(weekOne, locale === 'zh' ? /正式提交.*编辑前.*Project 1.*录制/ : /graded submission.*Project 1.*recording.*before editing/)
+    assert.match(project, locale === 'zh'
+      ? /本地自学.*本机.*正式提交.*教学账号.*Hive.*VS Code Remote-SSH.*远端安装 Provenance Recorder.*首次编辑前.*<code>Provenance: recording<\/code>/
+      : /Local self-study.*locally.*Graded submission.*instructional account.*Hive.*VS Code Remote-SSH.*install Provenance Recorder.*remote.*Before.*first edit.*<code>Provenance: recording<\/code>/)
+    assert.match(project, /Gradescope.*<code>\.provenance\/<\/code>.*<code>\.provenance-manifest<\/code>.*100/)
+    assert.match(project, /href="https:\/\/cs61c\.org\/fa26\/projects\/proj1\/"/)
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide)
+    assert.match(guide.steps[0], /Project 1.*(?:before editing|编辑前).*Provenance/)
+    assert.match(guide.pitfalls, /Fall 2026 Project 1[^.。]*Provenance/)
   })
 
   test(`CS61C Fall 2026 uses discussion worksheets for caches and virtual memory (${locale})`, async () => {

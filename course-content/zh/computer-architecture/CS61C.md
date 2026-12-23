@@ -12,14 +12,14 @@
 
 ### 概述
 
-2026-12-21 核对。<https://cs61c.org/> 当前展示 Fall 2026（Dan Garcia；线下授课与考试，bCourses 录像限伯克利账号），Summer 2026 保留为归档。Fall 2026 日程列出 Lab 0–8（Lab 8 可选）与 Project 1–3：C 语言 snek、RISC-V 汇编 CS61Classify、Logisim CS61CPU；可选 Lab 8/Project 4 为 61kaChow，沿用 Fall 2025 作业。起始仓库位于 GitHub `61c-teach` 组织，提交平台 Gradar/Gradescope 仅对选课学生开放。下方保留 Summer 2020 与 Fall 2020 的公开录像与备份资料。官方先修是 CS61A 与 CS61B，开始 C 与汇编之前应先完成 [CS61B](../data-structures-algorithms/CS61B.md)。与 [Nand2Tetris](./N2T.md) 相比，CS61C 节奏更快、更深入流水线、Cache、虚存与并发。
+2026-12-23 核对。<https://cs61c.org/> 当前展示 Fall 2026（Dan Garcia；线下授课与考试，bCourses 录像限伯克利账号），Summer 2026 保留为归档。Fall 2026 日程列出 Lab 0–8（Lab 8 可选）与 Project 1–3：C 语言 snek、RISC-V 汇编 CS61Classify、Logisim CS61CPU；可选 Lab 8/Project 4 为 61kaChow，沿用 Fall 2025 作业。起始仓库位于 GitHub `61c-teach` 组织，提交平台 Gradar/Gradescope 仅对选课学生开放。下方保留 Summer 2020 与 Fall 2020 的公开录像与备份资料。官方先修是 CS61A 与 CS61B，开始 C 与汇编之前应先完成 [CS61B](../data-structures-algorithms/CS61B.md)。与 [Nand2Tetris](./N2T.md) 相比，CS61C 节奏更快、更深入流水线、Cache、虚存与并发。
 
 ## 每周自学计划
 
 ### 第 1 周：C、指针与内存
 
 - **主题：** 编译流程、C 类型、指针、数组、字符串、结构体、动态内存与调试。
-- **练习：** 完成 Lab 0–2 风格练习与 Project 1 起始任务；用 AddressSanitizer 或 Valgrind 检查小程序。
+- **练习：** 完成 Lab 0–2 风格练习，用 AddressSanitizer 或 Valgrind 检查小程序。正式提交者须在编辑前按下方 Project 1 说明确认录制状态。自学者可在本机完成起始任务。
 - **可检查产出：** 带状态更新测试的 C 贪吃蛇游戏、valgrind/ASan 无错误记录，以及一页调试日志。
 
 ### 第 2 周：RISC-V 汇编与调用约定
@@ -68,7 +68,7 @@
 
 ### 官方 Fall 2026 项目与实验
 
-- **Project 1（snek，截止 2026-09-20）：** 步骤：配置 GitHub 起始仓库，在 `snake.c` 与 `game.c` 实现 `game_t`/`snake_t` 相关函数，在 `custom_tests.c` 补充用例，并携带 Provenance 日志提交 Gradescope。检查：给定测试与自写边界测试全部通过。易错点：内存泄漏、移动越界、修改允许范围外的文件、遗漏 `.provenance` 文件。
+- **Project 1（snek，截止 2026-09-20）：** [官方 Project 1 说明](https://cs61c.org/fa26/projects/proj1/)。**本地自学**可在本机使用公开起始仓库，运行给定测试和自写测试，无需提交。**正式提交**须按 [Lab 0](https://cs61c.org/fa26/labs/lab00/#exercise-3-instructional-accounts-and-servers-hive-machines) 配置 CS61C 教学账号、校园 VPN 和 Hive 访问。用 VS Code Remote-SSH 连接 Hive，在 Hive 上打开起始仓库并在远端安装 Provenance Recorder。首次编辑前确认状态栏显示 `Provenance: recording`，每次做项目都保持录制。在 `snake.c` 与 `game.c` 实现 `game_t`/`snake_t` 相关函数，在 `custom_tests.c` 补充用例。通过给定测试与自写边界测试。提交 Gradescope 时同时包含 `.provenance/` 日志目录与 `.provenance-manifest`。缺少日志扣 100 分。检查内存泄漏、移动越界以及是否修改了允许范围外的文件。
 - **Project 2（CS61Classify，Part A 截止 2026-09-25，Part B 截止 2026-10-08）：** 步骤：用 `bash test.sh download_tools` 下载 Venus，在 Venus 中挂载本地工程，先完成 Part A RISC-V 例程，再完成 Part B 并用给定脚本测试。检查：两部分测试通过，文件与堆操作正确。易错点：违反 RISC-V 调用约定、破坏 callee-saved 寄存器、堆指针使用错误、混淆有符号/无符号比较。
 - **Project 3（CS61CPU，Part A 截止 2026-10-21，Part B 截止 2026-11-20）：** 步骤：拉取起始仓库，运行 `bash test.sh download_tools`，用 `java -jar tools/logisim-evolution.jar` 打开 Logisim Evolution，逐步搭建 CPU 并按指令组测试。检查：对应部分测试通过，CPU 能运行真实 RISC-V 指令。易错点：Logisim 时钟/连线错误、符号扩展缺失、store/branch 控制信号错误、只在线调试而未保存可用检查点。
 - **可选 Lab 8 / Project 4（61kaChow）：** Fall 2026 为可选内容，沿用 Fall 2025 作业；动手前先看 Ed 与当期实验页。检查：以当期测试为准，不要混用 Fall 2025 与 Fall 2026 说明。
