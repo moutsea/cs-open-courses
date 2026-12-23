@@ -332,6 +332,16 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1122/1122）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
 - Chromium 以 375px 视口加载标准构建的 HTML 和 CSS。整卡 22 个课程页的元数据、双语链接、JSON-LD、八周计划及 40 处既有正文断言通过，无文档级横向溢出。另外核对双语 MIT 速览、可见 FAQ、两类 JSON-LD、学习指南、分类对比卡片及表格，以及双语 CS168 可复制命令。环境未安装 `make`，未运行 ns-3 或课程作业。
 
+## 第十七轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `8930ba9abc984ba189a94da9f0851ee0fa6a4a73`，修前 PR #15 为 `ac8b94201270603a42918c43c86bb2e30af4f9d8`。
+
+- `ce9bf8f` 修正 15-799 双语简介、课次说明和项目步骤。[Spring 2025 Project #1 讲义](https://15799.courses.cs.cmu.edu/spring2025/project1.html) 提供 Java 起始代码。官方仓库的 [setup.sh](https://github.com/cmu-db/15799-s25-project1/blob/main/setup.sh) 安装 OpenJDK 17，并下载 DuckDB 和 `workload.tgz`。[optimize.sh](https://github.com/cmu-db/15799-s25-project1/blob/main/optimize.sh) 通过 Gradle Wrapper 构建后用 Java 执行。双语本地示例使用实际下载的文件名 `./optimize.sh workload.tgz output_dir`。Spring 2022 的 C++ 说明限定在 NoisePage Pilot 的组件。
+- 双语编程语言字段经课程事实提取供速览、FAQ、FAQPage JSON-LD 和目录 API 使用，也写入搜索索引并由搜索 API 返回。新增双语断言覆盖这些消费端及项目和课次正文，修前 0/6，修后 6/6。共享解析逻辑未改。
+- 正文提交后运行 `npm run data:generate`。296 条修订中只更新 15-799 的两条双语记录，148 条搜索记录中只更新 15-799 的一条共享记录及其双语摘要。目录路由无差异。标准构建重生后，三份派生文件的校验和一致。
+- 串行通过 `npm run test:seo`（1124/1124）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
+- Chromium 在 375px 视口加载生产 HTML 和 CSS，整卡 22 个课程页的元数据、双语互链、JSON-LD、八周计划与 40 处既有正文检查通过，无文档级横向溢出。两种语言的 15-799 速览、展开后的 FAQ、FAQPage JSON-LD、课次语言及可见项目命令均通过。未运行课程作业。
+
 ## 回滚
 
-回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS144 先修和教材 FAQ 及 CS168 Fall 2026 主页断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
+回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
