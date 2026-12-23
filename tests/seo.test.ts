@@ -2863,6 +2863,8 @@ checkReviewedCourseSections('database-systems/15445', [
 ])
 
 checkReviewedCourseSections('computer-networks/topdown', [
+  ['(?:Overview|概述)', [/by Jim Kurose and Keith Ross/], [/Jim Kurose 与 Keith Ross/],
+    [/Keith Ross\s*[（(]\s*(?:University of Massachusetts Amherst|马萨诸塞大学阿默斯特分校)/]],
   ['Week 2', [
     /<strong>Practice:<\/strong>.*Separately sketch.*root.*TLD.*authoritative.*cache miss/,
     /<strong>Checkable output:<\/strong>.*DNS.*between the client and its local resolver.*separate.*upstream/

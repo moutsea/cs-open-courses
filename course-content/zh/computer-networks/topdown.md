@@ -12,7 +12,7 @@ Kurose 与 Ross 的《计算机网络：自顶向下方法》配套站，提供�
 
 ### 概述
 
-2026-12-21 核对。这是 Jim Kurose 与 Keith Ross（马萨诸塞大学阿默斯特分校）为教材《Computer Networking: A Top-Down Approach》维护的作者配套网站，不是有学分的正式大学课程，也不对应固定学期。第 9 版由 Pearson 于 2025 年夏季出版；首版距今已有 26 年，教材被翻译成 14 种语言。网站按自学组织：在线视频讲座、PowerPoint 课件、交互式章末练习、知识点自测（Knowledge Checks）、交互动画，以及免费的 Wireshark 抓包实验。
+2026-12-21 核对。这是 Jim Kurose 与 Keith Ross为教材《Computer Networking: A Top-Down Approach》维护的作者配套网站，不是有学分的正式大学课程，也不对应固定学期。第 9 版由 Pearson 于 2025 年夏季出版；首版距今已有 26 年，教材被翻译成 14 种语言。网站按自学组织：在线视频讲座、PowerPoint 课件、交互式章末练习、知识点自测（Knowledge Checks）、交互动画，以及免费的 Wireshark 抓包实验。
 
 在线视频仍基于第 8 版，正在更新到第 9 版：第 1–7 章有讲座链接（第 5、6 章仍缺少数小节，第 7 章之后标注为后续补充），第 8 章网络安全暂时没有对应讲座。知识点自测和交互练习可与视频配套使用。Wireshark 9.0 版实验可免费下载 PDF 与 Word 文档，并附 `wireshark-traces-9e.zip` 抓包文件；主题包括 Getting Started、HTTP、DNS、TCP、UDP、IP、NAT、DHCP、Ethernet 与 ARP、802.11 WiFi（Basic 与 WiFi Radio）、5G（Radio，以及 Finding and Joining）与 TLS。9.0 版与 8.1 版内容基本相同，但使用更新的抓包文件。实验答案仅通过出版社向授课教师提供，公开页面没有答案。
 

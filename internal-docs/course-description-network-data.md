@@ -412,6 +412,15 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1278/1278）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）。构建仍提示已有的 `middleware` 命名弃用。
 - Chromium 在 375px 下核对整卡 22 个课程页的元数据、双语链接、结构化数据、八周计划及 40 处既有正文检查，未发现文档级横向溢出。另核对了两种语言的 SMTP 条件和本地练习路径。
 
+## 第二十四轮评审返工
+
+2026-12-23（新加坡时间）复核。复审基线为 `e98d17494ec9fa10c9a2f3beab3926e5b5607741`，修前 PR #15 为 `1329af6b0406d1b34a3b032eaf96682f85e89d9e`。
+
+- [Pearson 第 9 版作者栏](https://www.pearson.com/en-us/subject-catalog/p/computer-networking-a-top-down-approach/P200000013385/9780135415603)将 James F. Kurose 列为 University of Massachusetts Amherst，将 Keith Ross 列为 NYU Abu Dhabi。双语概述删去错接在 Keith Ross 名后的机构括注，保留两位作者的署名及其余正文。
+- 双语概述渲染回归修前 0/2、修后 2/2。`npm run data:generate` 更新双语课程的两条修订记录，搜索索引和目录路由保持原样。
+- 串行通过 SEO 1280 项、UI 32 项、搜索 124 项、分析 119 项、管理 53 项，以及 TypeScript、lint 和 Cloudflare 构建（443/443 页）。构建仍提示既有的 `middleware` 命名弃用。构建前后三份派生文件的 SHA-256 一致。
+- Chromium 在 375px 视口复核整卡 22 个课程页，核对元数据、双语链接、结构化数据、八周计划及 40 处既有正文检查，未发现文档级横向溢出。另确认两种语言的 Top-Down 概述均保留两位作者，且未出现错误的机构括注。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
