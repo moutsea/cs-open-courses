@@ -452,6 +452,19 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,249 项。SEO 921 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
 
+## NJUOS M2 与实验评分复审返工（2026-12-23）
+
+本轮退回版本为 `94379e02b68c2ded9db641b58a6b2a75646fac89`。完整 C06 复审基线为 `96185f9758d2688228dda7f453be7279300cce24`，覆盖四个系统分类的 32 份双语正文和 7 个配套文件。
+
+- `ce39aff` 按 [Spring 2026 M2 讲义](https://jyywiki.cn/OS/2026/labs/M2.md)第 2、3 节修订双语周计划和实验条目。进程树可自由排版，进程列表允许轻微差异。核对父子关系，并验证 `-p` 显示 PID、`-n` 按 PID 升序排列直接子进程、`-V` 输出版本。
+- `559c5d8` 按 [Spring 2026 实验须知](https://jyywiki.cn/OS/2026/labs/Labs.md)第 3 节修订双语评分说明。修改 Makefile 时保留 Git 追踪供检查。Git 历史不计分，评分以 `make` 保存到 `.shadow` 的代码为准。
+
+四条双语回归通过 `loadCourse` 和 `markdownToHTML` 检查正文。退回版 0/4 通过，修订版 4/4 通过。已核对双语生产 HTML，未执行课程实验。
+
+重新生成 148 条搜索记录和 296 条修订记录。搜索索引与目录路由表按字节比对一致。逐条比对生产 sitemap 的 434 个 URL，只有双语 NJUOS 的 `lastmod` 从 `2026-12-23T01:19:52.000Z` 更新为 `2026-12-23T07:10:41.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,253 项。SEO 925 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
