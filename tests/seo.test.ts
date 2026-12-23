@@ -4130,6 +4130,37 @@ test('Chinese CA explains when to use the current lab handouts and archived reco
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test('C06 CA renders Fall 2026 lab implementations and report checks (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/CA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const labOne = html.match(/<li><strong>(?:Lab 1,|实验 1（).*?<\/li>/)?.[0] ?? ''
+    assert.match(labOne, /(?:Implement|实现).*L2.*DRAM.*(?:dirty-block writebacks|脏块写回).*(?:DRAM refresh|DRAM 刷新)/)
+    assert.match(labOne, /<code>make run<\/code>.*<code>report_writeback_refresh\.pdf<\/code>/)
+    assert.match(labOne, /(?:hit and miss rates|命中率与缺失率).*(?:disabled|禁用)/)
+    assert.match(labOne, /(?:exploration.*extra credit|配置探索仅为加分)/)
+    assert.match(html, /(?:traces.*Moodle|轨迹.*Moodle)/)
+    const labThree = html.match(/<li><strong>(?:Lab 3,|实验 3（).*?<\/li>/)?.[0] ?? ''
+    const weekSix = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    for (const section of [labThree, weekSix]) {
+      assert.match(section, /Ramulator2/)
+      assert.match(section, /(?:implement|实现) FCFS.*ATLAS.*BLISS/)
+      assert.match(section, /FCFS.*FRFCFS/)
+      assert.match(section, /instruction throughput.*maximum slowdown|指令吞吐量.*最大减速比/)
+    }
+    const labFour = html.match(/<li><strong>(?:Lab 4,|实验 4（).*?<\/li>/)?.[0] ?? ''
+    const weekSeven = html.match(/<h3[^>]*>(?:Week 7:|第 7 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    for (const section of [labFour, weekSeven]) {
+      assert.match(section, /page-size-aware L2 TLB replacement|区分页大小的 L2 TLB 替换/)
+      assert.match(section, /LLC replacement.*page-table entries|页表项的 LLC 替换/)
+      assert.match(section, /DRAM-aware allocation.*page-table and data pages|页表页和数据页的 DRAM 感知分配/)
+      assert.match(section, /TLB hit rate.*cycles.*IPC|TLB 命中率.*执行周期.*IPC/)
+      assert.match(section, /row-buffer hit rates.*page walks.*data requests|页表遍历.*普通数据请求.*行缓冲命中率/)
+    }
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
   test(`MIT 6.S081 distinguishes the historical lab solutions from the Rust port (${locale})`, async () => {
     const coursePath = 'operating-systems/MIT6.S081'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

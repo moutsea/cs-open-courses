@@ -49,14 +49,14 @@ Checked on 2026-12-21. The current offering is Fall 2026 (227-2210-00L), taught 
 ### Week 6: Processing-in-memory and memory scheduling
 
 - **Topic:** Near-data/PIM architectures, memory request scheduling, row-buffer locality, and Fairness/QoS tradeoffs.
-- **Practice:** Read the Fall 2026 Lab 2 and Lab 3 handouts; run the provided simulator and compare two scheduling policies on the supplied traces.
-- **Checkable output:** Plots/tables of latency, throughput, and fairness metrics with a statement of which policy wins and why.
+- **Practice:** Read the Lab 2 handout for PIM. For Lab 3, implement FCFS, ATLAS, and BLISS in Ramulator2 and use FCFS and FRFCFS as baselines.
+- **Checkable output:** Plots of instruction throughput and maximum slowdown for the four schedulers on the same workloads.
 
 ### Week 7: Virtual memory and prefetching
 
 - **Topic:** Address translation, TLBs, page-table walks, huge pages, and hardware prefetchers.
-- **Practice:** Work through the Lab 4 and bonus Lab 5 handouts; model TLB reach and prefetch accuracy on a trace.
-- **Checkable output:** TLB/page-walk calculations and a prefetcher evaluation table reporting coverage, accuracy, and timeliness.
+- **Practice:** For Lab 4, implement page-size-aware L2 TLB replacement, LLC replacement that favors page-table entries, and DRAM-aware allocation that separates page-table and data pages. Use bonus Lab 5 for prefetching practice.
+- **Checkable output:** Compare TLB hit rate, execution cycles, and IPC with the baseline. Break down DRAM row-buffer hit rates by page walks and ordinary data requests. For bonus Lab 5, report prefetch coverage, accuracy, and timeliness.
 
 ### Week 8: Parallel systems and review
 
@@ -68,12 +68,12 @@ Checked on 2026-12-21. The current offering is Fall 2026 (227-2210-00L), taught 
 
 ### Official Fall 2026 labs
 
-The Fall 2026 labs are public handouts and code archives; submissions and Q&A run through Moodle, so self-learners can complete the coding/measurement work but cannot submit grades.
+The Fall 2026 lab page links to public handouts and starter code where available. Some Lab 3 materials and traces are on Moodle, which also handles submissions and Q&A.
 
-- **Lab 1, Memory Hierarchy (due 22.10):** Steps: read the handout, build the supplied code, run the baseline workloads, and compare hierarchy configurations. Check: the report presents measured results and identifies the configuration with the best tradeoff for the chosen metric. Pitfalls: mixing simulator units, ignoring warm-up effects, and comparing configurations with different traces.
+- **Lab 1, Memory Hierarchy (due 22.10):** Implement the L2 cache, DRAM timing, dirty-block writebacks at L1 and L2, and DRAM refresh in the supplied simulator. Use `make run` to check program output against the supplied baseline. In `report_writeback_refresh.pdf`, explain both mechanisms and report performance and cache hit and miss rates. Compare against runs with writebacks or refresh disabled. Cache configuration exploration is extra credit.
 - **Lab 2, Programming a Real Processing-in-Memory Architecture (due 6.11):** Steps: inspect the PIM API and starter code, port the workload to the PIM execution model, verify correctness on small inputs, then measure speedup. Check: results match CPU reference and performance data are reported. Pitfalls: assuming host memory accesses are free and forgetting data movement/transfer overhead.
-- **Lab 3, Memory Request Scheduling (due 21.11):** Steps: build the Ramulator2-based simulator with the supplied code, run the provided traces, and evaluate scheduling policies. Check: throughput/latency/fairness numbers are reproducible and tradeoffs explained. Pitfalls: changing queue depths or trace lengths between comparisons.
-- **Lab 4, Advanced Virtual Memory Features (due 04.12):** Steps: read the handout, enable the relevant address-translation mechanisms, run the workload, and analyze page-walk/TLB behavior. Check: functional tests pass and the report quantifies the effect of each mechanism. Pitfalls: counting TLB hits without page-walk cost and ignoring huge-page alignment constraints.
+- **Lab 3, Memory Request Scheduling (due 21.11):** In Ramulator2, implement FCFS in the setup exercise, then implement ATLAS and BLISS. Run the assigned workloads under these policies and the existing FRFCFS scheduler. Plot instruction throughput and maximum slowdown for ATLAS and BLISS against the FCFS and FRFCFS baselines.
+- **Lab 4, Advanced Virtual Memory Features (due 04.12):** In the simulator, implement page-size-aware L2 TLB replacement that favors 2 MB pages, LLC replacement that prioritizes page-table entries, and DRAM-aware allocation that separates page-table and data pages. Compare TLB hit rate, execution cycles, and IPC with the baseline. Report DRAM row-buffer hit rates separately for page walks and ordinary data requests.
 - **Bonus Lab 5, Hardware Data Prefetcher Design and Analysis (due 06.01):** Steps: implement the specified prefetcher, collect coverage/accuracy metrics, and compare against the baseline. Check: implementation passes the provided checks and evaluation tables are complete. Pitfalls: overfitting to one trace and reporting only accuracy without timeliness.
 
 ### Lecture programming practice
