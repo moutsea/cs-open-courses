@@ -4464,6 +4464,24 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(assignment, /later submissions.*rejected until|否则.*后续作业.*拒收/i)
   })
 
+  test(`COS217 Assignment 2 renders both string implementations and the supplied client checks (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/COS217'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const assignment = html.match(/<li><strong>(?:Assignment 2,|作业 2（).*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, assignment]) {
+      assert.match(section, /stateless|无状态/i)
+      assert.match(section, /array(?: notation)?[\s\S]*?<code>stra\.c<\/code>|数组版 <code>stra\.c<\/code>/i)
+      assert.match(section, /pointer(?: notation)?[\s\S]*?<code>strp\.c<\/code>|指针版 <code>strp\.c<\/code>/i)
+      for (const file of ['str.h', 'teststr.c', 'replace.c', 'samplereplace', 'stdout', 'stderr']) {
+        assert.ok(section.includes(`<code>${file}</code>`), file)
+      }
+      assert.doesNotMatch(section, /ADT|ownership|所有权/i)
+    }
+    assert.match(assignment, /submit <code>str\.h<\/code>|提交 <code>str\.h<\/code>/i)
+  })
+
   test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/COS217'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
