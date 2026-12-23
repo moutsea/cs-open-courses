@@ -425,6 +425,19 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,239 项。SEO 911 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建仍有既存的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。NJUOS 仓库地址的窄屏裁切为本轮非阻塞项，暂未改动。
 
+## HIT OS 实验 3 与实验 9 复审返工（2026-12-23）
+
+本轮退回版本为 `be70dc24943f932459a30f5c0f1a0624505dfbf0`。依照[蓝桥云课 115 的实验清单](https://www.lanqiao.cn/courses/115)和 [Linux 0.11 实验说明](https://github.com/TonyWriting/Linux0.11)，按实验标题对应两份资料中的编号。
+
+- `12bd823` 在双语第 2 周和实验 3 补齐 `iam()` 存名和 `whoami()` 读回。用户程序核对读回的名字和两次调用返回的字符数，实验条目还列出名字过长和缓冲区过小的错误检查。
+- `47af0a5` 在双语第 8 周和实验 9 指定实现 `/proc/psinfo`，从用户态读取并对照内核进程表核对所有当前进程的 PID 和状态。
+
+四项双语渲染回归在退回正文上均失败，在修订正文上均通过。已在双语生产 HTML 中核对两周的练习和产出，以及两个实验的完成判据。未执行 Linux 0.11 实验。
+
+生成 148 条搜索记录和 296 条修订记录。搜索索引和目录路由表内容未变。逐条比对生产 sitemap 的 434 个 URL，只有双语 HITOS 的 `lastmod` 从 `2026-12-23T01:19:52.000Z` 更新为 `2026-12-23T05:50:11.000Z`。双语 6.042J 保持 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,243 项。SEO 915 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建仍有既存的 middleware 弃用提示。完整复审以 `96185f9758d2688228dda7f453be7279300cce24` 为基线，覆盖四个系统分类的 32 份双语正文与 7 个配套文件。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
