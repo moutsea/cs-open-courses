@@ -4452,6 +4452,18 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
+  test(`COS217 Assignment 0 renders both surveys and the required submissions (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/COS217'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const assignment = html.match(/<li><strong>(?:Assignment 0,|作业 0（).*?<\/li>/)?.[0] ?? ''
+    assert.match(assignment, /LabTA survey.*COS 217 topics survey|LabTA 调查.*COS 217 主题调查/i)
+    assert.match(assignment, /own GitHub repository|自己的 GitHub 仓库/)
+    assert.match(assignment, /Bash exercise|Bash 练习/)
+    assert.match(assignment, /<code>armlab<\/code>.*<code>submit<\/code>.*<code>survey<\/code>.*<code>readme<\/code>/)
+    assert.match(assignment, /later submissions.*rejected until|否则.*后续作业.*拒收/i)
+  })
+
   test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/COS217'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
