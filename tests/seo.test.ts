@@ -1676,7 +1676,7 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
       }, `${label}: language alternates`)
 
       const content = course.content
-      const checkDate = ['computer-networks/CS144', 'computer-networks/CS168', 'parallel-distributed-systems/MIT6.824'].includes(coursePath)
+      const checkDate = ['computer-networks/CS144', 'computer-networks/CS168', 'parallel-distributed-systems/MIT6.824', 'database-systems/15799'].includes(coursePath)
         ? '2026-12-23'
         : ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'
       assert.ok(content.includes(checkDate), `${label}: visible check date`)
@@ -2105,6 +2105,15 @@ test('CS149 guide separates course hardware access from the independent CPU exer
 })
 
 checkReviewedCourseSections('database-systems/15799', [
+  ['(?:Overview|概述)', [
+    /Project #1 \(20%, individual\)/, /Project #2 \(40%, groups of three\)/,
+    /in-class written final exam counted for 15%/, /reading assignments and reviews counted for 15%/i,
+    /synopsis of each required paper/i, /lecture notes counted for 10%/i, /take notes for one class/i
+  ], [
+    /Project #1（占 20%，个人完成）/, /Project #2（占 40%，三人一组）/,
+    /随堂期末笔试占 15%/, /阅读作业与论文摘要占 15%/, /每篇必读论文摘要/,
+    /课堂记录占 10%/, /每位学生负责一次课堂记录/
+  ], [/remaining 15%|剩余 15%/i]],
   ['Week 8', [/For self-study.*local or recorded demonstration/i, /final project report.*runnable code.*evaluation results/i,
     /Spring 2025 enrolled-student submission deadline was 2025-05-01/],
     [/自学时.*本地或录制的演示/, /期末项目报告.*可运行代码.*评测结果/, /Spring 2025 在校生提交截止日期为 2025-05-01/],
