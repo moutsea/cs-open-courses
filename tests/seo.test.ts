@@ -4158,6 +4158,35 @@ for (const locale of ['en', 'zh'] as const) {
       assert.match(section, /row-buffer hit rates.*page walks.*data requests|页表遍历.*普通数据请求.*行缓冲命中率/)
     }
   })
+
+  test('C06 DDCA renders Spring 2026 ALU and MIPS performance checks (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/DDCA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const labFive = html.match(/<li><strong>(?:Lab 5,|实验 5（).*?<\/li>/)?.[0] ?? ''
+    const weekFour = html.match(/<h3[^>]*>(?:Week 4:|第 4 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    for (const section of [labFive, weekFour]) {
+      assert.deepEqual([...section.matchAll(/<code>(\w+)<\/code>/g)].map(([, term]) => term), [
+        'add', 'sub', 'and', 'or', 'xor', 'nor', 'slt', 'Result', 'Zero',
+      ])
+      assert.match(section, /32-bit <code>Result<\/code>.*1-bit <code>Zero<\/code>|32 位 <code>Result<\/code>.*1 位 <code>Zero<\/code>/)
+      assert.match(section, /Vivado.*(?:synthesis and implementation|综合与实现)/)
+      assert.match(section, /LUT.*IOB.*(?:longest path|最长路径)/)
+      assert.doesNotMatch(section, /overflow|shift operations|溢出|移位/)
+    }
+    const labNine = html.match(/<li><strong>(?:Lab 9,|实验 9（).*?<\/li>/)?.[0] ?? ''
+    const weekEight = html.match(/<h3[^>]*>(?:Week 8:|第 8 周：)[\s\S]*?(?=<h2)/)?.[0] ?? ''
+    for (const section of [labNine, weekEight]) {
+      assert.match(section, /(?:sum of consecutive integers|连续整数求和).*(?:bottleneck|瓶颈)/)
+      assert.match(section, /<code>srl<\/code>.*<code>multu<\/code>.*<code>mflo<\/code>/)
+      assert.match(section, /(?:remeasure|复测).*(?:original instructions|原有指令)/i)
+      assert.match(section, /(?:end loop|结束循环).*<code>\$t2<\/code>/)
+    }
+    const guide = courseGuides[coursePath]?.[locale]
+    assert.ok(guide)
+    assert.match(guide.steps[1], /Result.*Zero.*Vivado.*LUT.*IOB.*(?:longest path|最长路径)/)
+    assert.match(guide.steps[2], /srl.*multu.*mflo.*(?:remeasure|复测).*(?:original instructions|原有指令)/)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {

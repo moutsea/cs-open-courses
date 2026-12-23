@@ -36,9 +36,9 @@ Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught 
 
 ### Week 4: ALU design and testing
 
-- **Topic:** Arithmetic/logic unit structure, status flags, and systematic test strategies.
-- **Practice:** Complete Lab 5 and Lab 6 style tasks: implement an ALU and build directed/random tests for edge cases.
-- **Checkable output:** ALU simulation/testbench report covering overflow, zero, negative, and shift/compare cases.
+- **Topic:** ALU structure, the zero flag, and systematic testing.
+- **Practice:** For Lab 5, implement `add`, `sub`, `and`, `or`, `xor`, `nor`, and `slt` with a 32-bit `Result` and a 1-bit `Zero`. Use directed and random tests in Lab 6 to cover edge cases.
+- **Checkable output:** Run Vivado synthesis and implementation. Report LUT and bonded IOB usage and longest path delay, and retain the simulation results.
 
 ### Week 5: MIPS ISA and assembly programming
 
@@ -61,8 +61,8 @@ Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught 
 ### Week 8: Full system integration and MIPS performance
 
 - **Topic:** System integration, FPGA constraints, performance measurement, and design tradeoffs.
-- **Practice:** Complete Lab 8.1/8.2 and Lab 9 style tasks: integrate the full system and measure MIPS performance.
-- **Checkable output:** Working integrated design demonstrated in simulation or on board, plus a performance table with cycle counts and bottlenecks.
+- **Practice:** Integrate the CPU in Labs 8.1/8.2. In Lab 9, time the sum of consecutive integers on that CPU and identify the loop bottleneck. Then add `srl`, `multu`, and `mflo` using the manual’s recommended approach.
+- **Checkable output:** Remeasure the workload in Vivado and verify that the original instructions still work. At the end loop, check the sum in `$t2`. Record cycle counts before and after the extension.
 
 ## Projects and Practice
 
@@ -74,11 +74,11 @@ The nine labs (Lab 8 spans two sessions) are completed in pairs, require an in-p
 2. **Lab 2, Mapping Your Circuit to FPGA:** Steps: add constraints, synthesize with [Vivado](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html), program the Basys 3 board, and verify inputs/outputs. Check: hardware behaves like simulation. Pitfalls: wrong pin constraints, clock/reset issues, and forgetting to set the top module.
 3. **Lab 3, Verilog for Combinational Circuits:** Steps: write synthesizable Verilog, run a testbench, and compare against truth tables. Check: all test vectors pass without latches. Pitfalls: incomplete `case` assignments creating latches and unintended bit widths.
 4. **Lab 4, Finite State Machines:** Steps: encode states, implement next-state/output logic, and verify reset and every transition. Check: simulation trace matches the state diagram. Pitfalls: missing reset and non-deterministic initial states.
-5. **Lab 5, Implementing an ALU:** Steps: implement arithmetic/logic/shift operations and flags, then test edge cases. Check: ALU passes directed tests and demonstration. Pitfalls: signed/unsigned confusion, overflow flag logic, and shift amount masking.
+5. **Lab 5, Implementing an ALU:** Implement Table 1 operations `add`, `sub`, `and`, `or`, `xor`, `nor`, and `slt`. Verify the 32-bit `Result` and the 1-bit `Zero`, which is set when the result is zero. Run Vivado synthesis and implementation. Report LUT and bonded IOB counts, the Zero output pin, and the longest path’s endpoints, delay, routing share, and logic depth.
 6. **Lab 6, Testing the ALU:** Steps: build a testbench with directed and randomized vectors, diagnose failures, and fix the design. Check: test suite covers boundary cases and explains coverage. Pitfalls: only testing happy-path values and comparing against the same buggy model.
 7. **Lab 7, Writing Assembly Code:** Steps: translate the given C behavior into MIPS assembly, trace register values, and test on the simulator/board. Check: output matches the C reference on supplied inputs. Pitfalls: clobbering saved registers, stack alignment, and delay-slot assumptions.
 8. **Lab 8.1/8.2, Full System Integration:** Steps: combine CPU, memory, and I/O across two sessions and resolve interface/wiring errors. Check: the full system executes the test program and passes the in-class demonstration. Pitfalls: leaving integration until the last session and not keeping a working checkpoint.
-9. **Lab 9, The Performance of MIPS:** Steps: run the performance workload, collect cycle/instruction counts, and compute CPI/MIPS. Check: measurements are reproducible and bottlenecks identified. Pitfalls: mixing clock frequency units and ignoring instruction mix.
+9. **Lab 9, The Performance of MIPS:** Time the sum of consecutive integers on the Lab 8 processor and identify the loop bottleneck. Extend the processor with standard MIPS instructions. The manual’s recommended approach adds `srl`, `multu`, and `mflo` to run the faster summation program. Remeasure cycle counts in Vivado and verify that the original instructions still work. At the end loop, check the sum in `$t2`.
 
 ## Course Resources
 
