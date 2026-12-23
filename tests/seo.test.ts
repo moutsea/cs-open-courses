@@ -4561,9 +4561,12 @@ for (const locale of ['en', 'zh'] as const) {
       assert.match(copy, /<code>diff<\/code>.*<code>cmp<\/code>.*(?:missing path|不存在的路径)/, section)
     }
     assert.match(access, /is public.*requires access to Stanford's Myth cluster|公开.*需要访问斯坦福的 Myth 集群/)
-    for (const resource of ['/usr/class/cs110/repos/assign2/$USER', '/usr/class/cs110/samples/assign2/testdisks', '.gold']) {
-      assert.ok(access.includes(`<code>${resource}</code>`), resource)
-    }
+    const fixtures = html.slice(html.indexOf(access), html.indexOf(exercise))
+    assert.match(fixtures, /<code>\.gold<\/code>/)
+    assert.deepEqual(Array.from(fixtures.matchAll(/<pre><code[^>]*>([^<]+)<\/code><\/pre>/g), match => match[1].trim()), [
+      '/usr/class/cs110/repos/assign2/$USER',
+      '/usr/class/cs110/samples/assign2/testdisks',
+    ])
   })
 
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
