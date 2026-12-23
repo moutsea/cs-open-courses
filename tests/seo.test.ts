@@ -4704,6 +4704,18 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(lab, /held-out trace|model is stable|留出轨迹|模型稳定/)
   })
 
+  test('C06 EECS 16B Labs 2–3 check converter waveforms and four encoder phases (' + locale + ')', async () => {
+    const coursePath = 'electronics-basics/EE16'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labs = html.match(/<li><strong>(?:Labs 2-3,|实验 2–3：).*?<\/li>/)?.[0] ?? ''
+    assert.match(labs, locale === 'zh' ? /实验 2.*示波器.*三位和四位 DAC.*SAR ADC.*波形/ : /Lab 2.*oscilloscope.*3-bit and 4-bit DAC outputs.*SAR ADC.*waveform/)
+    assert.match(labs, locale === 'zh' ? /实验 3.*电机驱动.*稳压.*编码器/ : /Lab 3.*motor drivers.*voltage regulator.*encoders/)
+    assert.match(labs, locale === 'zh'
+      ? /<code>encoder_test_0_ticks\.ino<\/code>.*双轮静止、仅左轮转动、仅右轮转动、双轮转动.*计数/
+      : /<code>encoder_test_0_ticks\.ino<\/code>.*encoder counts.*both wheels at rest, left wheel only, right wheel only, and both wheels turning/)
+  })
+
   test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
     const coursePath = 'electronics-basics/EE16'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
