@@ -4121,15 +4121,18 @@ test('Nand2Tetris Project 7 tests VM input and translated assembly in their resp
   }
 })
 
-test('Chinese CA explains when to use the current lab handouts and archived recordings', async () => {
-  const coursePath = 'computer-architecture/CA'
-  const { content, contentLocale } = await loadCourse('zh', coursePath)
-  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
-  const resources = html.match(/<h2[^>]*>资源汇总<\/h2>\s*<p>(.*?)<\/p>/)?.[1] ?? ''
-  assert.match(resources, /做实验.*所选学期的讲义.*旧版录像.*复习.*核对实验要求/)
-})
-
 for (const locale of ['en', 'zh'] as const) {
+  test('C06 CA uses semester-specific labs and archived recordings (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/CA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const resources = html.match(/<h2[^>]*>(?:Resource Summary|资源汇总)<\/h2>\s*<p>(.*?)<\/p>/)?.[1] ?? ''
+    assert.match(resources, locale === 'zh'
+      ? /做实验.*所选学期的讲义.*旧版录像.*复习.*核对实验要求/
+      : /handouts and starter code.*semester.*older recordings.*datapaths and pipelining/i)
+    assert.doesNotMatch(resources, /Some universities in China have introduced this course/)
+  })
+
   test('C06 CA renders Fall 2026 lab implementations and report checks (' + locale + ')', async () => {
     const coursePath = 'computer-architecture/CA'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

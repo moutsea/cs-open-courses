@@ -89,4 +89,4 @@ The lecture description also covers a SystemVerilog register-transfer MIPS-like 
 
 ## Resource Summary
 
-Some universities in China have introduced this course, so interested students can find additional resources through online searches.
+Use the handouts and starter code from the same semester when working through the labs. The older recordings are useful for reviewing datapaths and pipelining. Check the selected semester’s handouts before starting an implementation.
