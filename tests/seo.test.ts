@@ -4297,6 +4297,24 @@ for (const locale of ['en', 'zh'] as const) {
   })
 }
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`EE120 Week 6 and Lab 5 follow the deconvolution checks (${locale})`, async () => {
+    const coursePath = 'electronics-basics/signal'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const output = week.match(/<li><strong>(?:Checkable output:|可检查产出：).*?<\/li>/)?.[0] ?? ''
+    const lab = html.match(/<li><strong>(?:Lab 5,|实验 5（).*?<\/li>/)?.[0] ?? ''
+    assert.match(output, /heart-rate.*spectrum|心率.*频谱/)
+    for (const section of [output, lab]) {
+      assert.match(section, /Q1d.*(?:frequency bands.*noise.*amplifi|噪声放大的频段)/)
+      assert.match(section, /Q2c.*σ.*(?:kernel size|核尺寸).*RMSE.*(?:reference image|参考图)|Q2c.*σ.*核尺寸.*参考图.*RMSE/)
+      assert.match(section, /minimum RMSE|最小 RMSE/)
+      assert.doesNotMatch(section, /regulariz|正则化|without blowing up noise|噪声未被放大/i)
+    }
+  })
+}
+
 test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'operating-systems/MIT6.S081')

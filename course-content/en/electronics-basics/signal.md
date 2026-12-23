@@ -48,9 +48,9 @@ Checked on 2026-12-21. The current EE120 site redirects to a CalNet-authenticate
 
 ### Week 6: Biomedical and image applications
 
-- **Topic:** Independent component analysis for heart-rate estimation and Fourier deconvolution for blurred images/audio.
-- **Practice:** Extract a pulse signal from a finger-video dataset using FastICA; deblur a supplied image or audio signal and analyze noise amplification.
-- **Checkable output:** Recovered heart-rate estimate with spectrum plot, and deconvolution results with PSNR or waveform error before/after regularization.
+- **Topic:** Independent component analysis for heart-rate estimation and Fourier deconvolution for audio echoes and blurred images.
+- **Practice:** Extract a pulse signal from a finger-video dataset using FastICA. In Lab 5, deconvolve the noisy audio and sweep Gaussian blur parameters for the supplied image.
+- **Checkable output:** Report the heart-rate estimate with a spectrum plot. For Q1d, record the frequency bands where noise is amplified. For Q2c, report the Gaussian σ and kernel size that give the minimum RMSE against the manually cleaned reference image.
 
 ### Week 7: Laplace and z-transforms
 
@@ -72,7 +72,7 @@ The official Fall 2019 labs are six Python notebooks with real datasets and prew
 - **Lab 2, LTI filtering:** Steps: build convolution and moving-average/edge filters, compare time and frequency views. Check: filtered outputs match hand-computed samples and filter frequency response follows the expected shape. Pitfalls: using circular instead of linear convolution and forgetting group delay.
 - **Lab 3, FFT:** Steps: implement recursive/iterative FFT, compare with NumPy, benchmark different input sizes. Check: relative error is small and runtime scales better than a naive DFT. Pitfalls: bit-reversal order, missing normalization, and timing startup overhead.
 - **Lab 4, Non-contact heart rate monitoring:** Steps: preprocess finger-video traces, apply FastICA, and extract the heart-rate peak in frequency. Check: recovered rate is stable across the selected window. Pitfalls: motion artifacts, wrong sampling frequency, and mixing independent components.
-- **Lab 5, Deconvolution:** Steps: model blur as convolution, invert in frequency domain, add regularization, and compare image/audio recovery. Check: recovery improves an objective metric without blowing up noise. Pitfalls: dividing by near-zero frequency bins and ignoring noise amplification.
+- **Lab 5, Deconvolution:** For Q1d, deconvolve the noisy audio and compare spectra to identify the frequency bands where noise is amplified. For Q2c, sweep Gaussian σ and kernel size, compute the RMSE against the manually cleaned reference image for each pair, and record the minimum RMSE with its parameters. Use the filter response to explain amplification near small frequency-domain magnitudes.
 - **Lab 6, Control:** Steps: model a plant, compute root locus, tune PID gains, and optionally stabilize the inverted pendulum. Check: closed-loop poles are in the left half-plane and time-domain metrics meet the target. Pitfalls: confusing plant gain with controller gain and testing only one initial condition.
 
 ## Course Resources
