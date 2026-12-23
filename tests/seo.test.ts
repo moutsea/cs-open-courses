@@ -2708,6 +2708,13 @@ checkReviewedCourseSections('parallel-distributed-systems/CS149', [
 ])
 
 checkReviewedCourseSections('database-systems/CS122', [
+  ...(['Week 2', 'Assignment ?2'] as const).map(heading => [
+    heading,
+    [/<code>prepare<\/code>.*<code>initialize<\/code>.*<code>getNextTuple\(\)<\/code>/,
+      /older handout.*<code>getTuple<\/code>/],
+    [/<code>prepare<\/code>.*<code>initialize<\/code>.*<code>getNextTuple\(\)<\/code>/,
+      /旧讲义.*<code>getTuple<\/code>/]
+  ] satisfies [string, RegExp[], RegExp[]]),
   ['Assignment ?7', [
     /Before evicting a dirty page, force the WAL through its in-memory <code>pageLSN<\/code>/,
     /At restart, the old <code>pageLSN<\/code> is unavailable from the disk page/,

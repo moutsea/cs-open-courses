@@ -437,6 +437,12 @@ Generated SEO routes and 296 course revisions
 2026-12-23（新加坡时间）复核。复审基线为 `e98d17494ec9fa10c9a2f3beab3926e5b5607741`，修前 PR #15 为 `658559cf131d0fd6bdf4caf2570581fbbb035d9c`。整卡覆盖 28 个文件和 11 对双语课程。
 
 - CS122 [Assignment 7](https://courses.cms.caltech.edu/cs122/assignments/lab7.html) 的双语易错点区分了换出脏页前的 WAL 刷盘和重启重演。按 [NanoDB 起始代码](https://gitlab.caltech.edu/cs122-19wi/nanodb-base) 核对，`TransactionManager.beforeWriteDirtyPages` 的实现说明使用内存页上的 `pageLSN`，`DBPage` 构造时将其置空。`WALManager.performRedo` 的框架从 `firstLSN` 扫描到 `nextLSN` 之前，要求沿途更新 `RecoveryInfo` 并重演页更新。保留逆序 undo 与 CS186 的说明。双语正文渲染回归修前 0/2、修后 2/2。
+- CS122 [Assignment 2](https://courses.cms.caltech.edu/cs122/assignments/lab2.html) 与第 2 周均采用起始代码的 `getNextTuple()`，并标出旧讲义中的 `getTuple`。`PlanNode.java` 第 334 行声明该入口，`NestedLoopJoinNode.java` 第 178–182 行覆盖该方法并调用辅助方法 `getTuplesToJoin()`。四项正文渲染回归修前 0/4、修后 4/4。
+- 两处均从双语 Markdown 修正，经 `loadCourse` 和 `markdownToHTML` 进入课程页。本轮以起始代码为核对依据，未运行 NanoDB 原生作业。
+
+- `npm run data:generate` 只更新 CS122 双语的两条修订记录。搜索索引与目录路由保持原样，三个派生文件在构建重生前后的 SHA-256 一致。
+- 串行通过 SEO 1288 项、UI 32 项、搜索 124 项、分析 119 项、管理 53 项，以及 TypeScript、lint、Cloudflare 构建（443/443 页）和 `git diff --check`。构建仍提示既有的 `middleware` 命名弃用。
+- Chromium 在 375px 视口离线复核 22 个课程页、2 个对比页和 40 处既有正文断言。另在双语 CS122 构建页核对第 2 周和 Assignment 2 的真实方法名、旧讲义的异名，以及 Assignment 7 的刷盘条件与重启 redo 范围。
 
 ## 回滚
 
