@@ -3243,7 +3243,13 @@ checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
 
 checkReviewedCourseSections('computer-networks/CS168', [
   ['(?:Overview|概述)', [/public offering covered here is Fall 2026/i, /2026-12-18/, /fa26\.cs168\.io/],
-    [/本页核对的公开课次为 Fall 2026/, /2026-12-18/, /fa26\.cs168\.io/], [/current offering|当前学期/i]]
+    [/本页核对的公开课次为 Fall 2026/, /2026-12-18/, /fa26\.cs168\.io/], [/current offering|当前学期/i]],
+  ['Week 7', [/<code>make run SCENARIO=leo<\/code>/], [/<code>make run SCENARIO=leo<\/code>/],
+    [/SCENARIO=&lt;scenario&gt;/]],
+  ['Project 3',
+    [/<code>make run SCENARIO=leo<\/code>/, /replace <code>leo<\/code> with <code>datacenter<\/code> or <code>sensor<\/code>/],
+    [/<code>make run SCENARIO=leo<\/code>/, /将 <code>leo<\/code> 分别替换为 <code>datacenter<\/code> 或 <code>sensor<\/code>/],
+    [/make run SCENARIO=leo\|datacenter\|sensor/]]
 ])
 
 for (const locale of ['en', 'zh'] as const) {
