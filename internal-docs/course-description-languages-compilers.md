@@ -187,3 +187,9 @@
 
 - 串行验证通过：`npm run test:seo` 735/735、`npm run test:ui` 32/32、`npm run test:gaps` 124/124、`tsc --noEmit`、`npm run lint`、`npm run build` 443/443。逐页核对本卡 20 个生产课程页的 H1、描述、canonical 与周计划，另在南大双语生产页面核对报告要求、L7 步骤与第 9 周产出。
 - `npm run data:generate` 生成 148 条搜索记录与 296 条课程修订记录。296 个正文哈希均匹配，相对评审提交 `8cf225cb` 只有南大双语修订记录变化，搜索索引与目录路由逐字节一致。复审覆盖 `387bd573..HEAD` 的完整 26 个文件与原始 10 对课程需求。
+
+## 第二十四轮复审事实核对
+
+- 2026-12-23 对照斯坦福 [Fall 2019 期末项目页](https://stanford-cs242.github.io/f19/assignments/final/)与 [Fall 2026 课表](https://web.stanford.edu/class/cs242/materials.html)。2019 秋季期末项目为 Lean、RLU、NFStar 和 DLang 四选一。Agda 是 2026 秋季第 16 讲，仍保留在该学期的主题概况中。
+- 双语课程 Markdown 的第 10 周曾把 Agda 列为期末方向，该文案经 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 展示在课程页。两页第 10 周改为四选一，按上方项目清单核对交付物并记录可复现的检查结果，保留自学结课项目的环境与设计说明。新增双语渲染回归修前 0/2、修后 2/2，原有两项期末交付回归也通过。
+- 串行验证通过。SEO 737/737、UI 32/32、gaps 124/124、`tsc --noEmit`、`npm run lint` 和 `npm run build` 443/443。本卡 20 个生产课程页均通过 H1、描述、canonical 与周计划核对，并在 CS242 双语生产页面核实第 10 周和 2026 主题概况。`npm run data:generate` 生成 148 条搜索记录与 296 条课程修订记录，296 个正文哈希均匹配。相对评审提交 `d24df2a` 仅两条 CS242 修订记录变化，搜索索引与目录路由逐字节一致。复审仍覆盖 `387bd573..HEAD` 的完整 26 个文件及原始 10 对课程需求。

@@ -1652,6 +1652,22 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(html, locale === 'zh' ? /2019 秋季的八次作业和期末项目均公开/ : /Fall 2019 sequence is public and can still be used as a complete study path/)
   })
 
+  test(`CS242 Week 10 follows the four Fall 2019 final options (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const week10 = html.split(/<h4[^>]*>(?:Week 10:|第 10 周：)/)[1]?.split('</ul>')[0] || ''
+    const topic = week10.split('\n').find(line => /<strong>(?:Topic|主题)/.test(line)) || ''
+    const output = week10.split('\n').find(line => /<strong>(?:Checkable output|可检查产出)/.test(line)) || ''
+
+    assert.doesNotMatch(week10, /\bAgda\b/)
+    assert.match(topic, locale === 'zh' ? /2019 秋季.*四.*方向/ : /four Fall 2019 final projects/)
+    assert.deepEqual(topic.match(/\b(?:Lean|RLU|NFStar|DLang)\b/g)?.sort(), ['DLang', 'Lean', 'NFStar', 'RLU'])
+    assert.match(output, locale === 'zh'
+      ? /按上文项目清单.*所选期末方向的交付物.*可复现的检查结果/
+      : /selected final option's deliverables from the checklist above and reproducible checks/)
+  })
+
   test(`CS242 Fall 2019 final has option-specific submissions (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
