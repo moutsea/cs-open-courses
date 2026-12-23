@@ -397,6 +397,20 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,230 项。SEO 902 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 及 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
 
+
+## COS217 作业 0 与作业 2 复审返工（2026-12-23）
+
+本轮退回版本为 `206f134c58b91a378cbcba1830bf2ee3b0bc4f18`。完整 C06 复审基线为 `96185f9758d2688228dda7f453be7279300cce24`，范围为四个系统分类的 32 份双语正文及 7 个配套文件。
+
+- `f661e22` 对照 Princeton Fall 2026 [作业 0](https://www.cs.princeton.edu/courses/archive/fall26/cos217/assignment0.php) 的 The Tasks、Step 3.4 和 Grading，补齐双语的 LabTA 匿名调查、课程主题调查、个人仓库和 Bash 练习。完成时在 `armlab` 核对 `submit` 输出，确认 `survey` 和 `readme` 均已提交。
+- `369dab5` 对照 [作业 2](https://www.cs.princeton.edu/courses/archive/fall26/cos217/assignment2.php) 的 Steps 3–10、Step 14 和 Grading，修订双语第 2 周及作业条目。两版无状态字符串模块共用 `str.h`，分别结合 `teststr.c` 构建并运行。完成提供的 `replace.c`，以同样的输入和参数对照 `samplereplace` 检查 `stdout` 与 `stderr`，并指向官方文件提交清单。
+
+四条双语回归经 `loadCourse` 和 `markdownToHTML` 检查相应条目，修前 0/4 通过，修后 4/4 通过。也检查了两种语言的生产 HTML。未登录 Princeton `armlab` 或代交作业。
+
+重新生成 148 条搜索记录和 296 条修订记录。搜索索引和目录路由表按字节比对一致，修订记录只有双语 COS217 的哈希和日期更新。逐条比对 434 个生产 sitemap URL，仅双语 COS217 的 `lastmod` 从 `2026-12-23T01:56:59.000Z` 更新为 `2026-12-23T04:25:23.000Z`。双语 6.042J 保持 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,234 项。SEO 906 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
