@@ -504,6 +504,19 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,265 项。SEO 937 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。
 
+## DDCA Lab 6 与 Lab 7 复审返工（2026-12-23）
+
+退回版本为 `00976fa214af1cf7e685456b3236983f5b926038`。完整复审从 `96185f9758d2688228dda7f453be7279300cce24` 起，覆盖四个系统分类的 32 份双语正文及 7 个配套文件。
+
+- `f9a91b0` 对照 [ETH Spring 2026 Lab 6](https://safari.ethz.ch/ddca/spring2026/doku.php?id=labs) Manual 第 6–7 页及 Report 第 1 页，修订双语第 4 周和实验条目。复用测试台执行 `bad_ALU.v` 的 12 个向量，确认修复前至少报 7 个错误。定位故障、修复、复测并演示。报告包含 Lab 4 FSM 测试台、源码、输入文件及 `right=1` 时当前和下一状态的转换波形。
+- `40d343a` 对照同一实验页的 Lab 7 Manual 第 1、8–9 页及 Report 第 2 页，修订双语实验条目。用 MARS 核对区间求和与灰度图像 SAD，检查 `$t2` 和内存中的 SAD 数组。提交 `abs_diff_color` 和说明，前四个参数通过 `$a0` 至 `$a3` 传递，后两个通过栈传递。
+
+四条双语渲染回归在修前全部失败，修后全部通过。已核对两份生产 HTML 的周计划和实验判据，未执行课程实验。
+
+重新生成 148 条搜索记录及 296 条正文修订记录。搜索索引和目录路由表按字节比对一致，正文修订记录仅双语 DDCA 的哈希及日期变化。逐条核对生产 sitemap 的 434 个 URL 及语言互链，仅双语 DDCA 的 `lastmod` 从 `2026-12-23T05:21:42.000Z` 更新为 `2026-12-23T09:42:45.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,269 项。SEO 941 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 公开 L0、CS162 Project 0 及 CSAPP 资源链接与署名的既定处理均未改动。AVO 措辞按评审延后。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
