@@ -4175,6 +4175,22 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(lab, /16 KB.*1 MB.*16 MB.*(?:source files.*PDF report|源文件.*PDF 报告)/)
   })
 
+  test('C06 CA renders the Fall 2026 bonus Lab 5 IPC report checks (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/CA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const lab = html.match(/<li><strong>(?:Bonus Lab 5,|加分实验 5（).*?<\/li>/)?.[0] ?? ''
+    const weekSeven = html.match(/<h3[^>]*>(?:Week 7:|第 7 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    for (const section of [lab, weekSeven]) {
+      assert.match(section, /ChampSim.*14 (?:traces|条轨迹)/)
+      assert.match(section, /GHB.*(?:stride.*system-aware.*your own|步幅.*系统感知.*自设计)/)
+      assert.match(section, /full and limited bandwidth.*no-prefetch baseline at the same bandwidth|全带宽和受限带宽.*同带宽的无预取基线/)
+      assert.match(section, /per-trace IPC speedup.*geometric mean|逐轨迹 IPC 加速比.*几何均值/)
+      assert.match(section, /prefetcher code.*report|预取器代码.*报告/)
+      assert.doesNotMatch(section, /coverage, accuracy, and timeliness|覆盖率、准确率与及时性/)
+    }
+  })
+
   test('C06 DDCA renders Spring 2026 ALU and MIPS performance checks (' + locale + ')', async () => {
     const coursePath = 'computer-architecture/DDCA'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
