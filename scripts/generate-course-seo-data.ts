@@ -2,11 +2,19 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { getCategoriesForLocale } from '../src/lib/getServerData'
 import { getUniversityKey, getUniversityCourses } from '../src/lib/universityUtils'
 import { universities } from '../src/components/UniversitiesData'
 
 interface Revision { hash: string; lastModified?: string }
+
+export function resolveLastModified(previous: Revision | undefined, hash: string, historyDate: string | undefined, dirty: boolean, hasGitHistory: boolean): string | undefined {
+  let date: string | undefined
+  if (previous?.hash === hash) date = previous.lastModified
+  else if (hasGitHistory && !dirty) date = historyDate
+  return date && Number.isFinite(Date.parse(date)) && Date.parse(date) > 0 ? new Date(date).toISOString() : undefined
+}
 
 async function main() {
   const directory = path.join(process.cwd(), 'src/data/generated')
@@ -46,11 +54,7 @@ async function main() {
     for (const course of courses) {
       const hash = createHash('sha256').update(course.content).digest('hex')
       const file = `course-content/${course.path}`
-      const date = hasGitHistory
-        ? (dirtyFiles.has(file) ? undefined : dates.get(file))
-        : (previous[course.path]?.hash === hash ? previous[course.path].lastModified : undefined)
-      // Never substitute build time or filesystem mtime for a content revision.
-      const lastModified = date && Number.isFinite(Date.parse(date)) && Date.parse(date) > 0 ? new Date(date).toISOString() : undefined
+      const lastModified = resolveLastModified(previous[course.path], hash, dates.get(file), dirtyFiles.has(file), hasGitHistory)
       revisions[course.path] = { hash, ...(lastModified ? { lastModified } : {}) }
     }
   }
@@ -59,4 +63,6 @@ async function main() {
   console.log(`Generated SEO routes and ${Object.keys(revisions).length} course revisions`)
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1 })
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(error => { console.error(error); process.exitCode = 1 })
+}

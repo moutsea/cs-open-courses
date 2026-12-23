@@ -332,6 +332,12 @@ Generated SEO routes and 296 course revisions
 
 - 最终串行验证通过 SEO 测试 573/573、全量测试 901/901、TypeScript、lint 和 `git diff --check`。默认沙箱限制了测试启动器的本地 IPC，最终在获准的本地执行环境完成检查。
 
+## C06 原子范围与最终 sitemap 复核（2026-12-23）
+
+- 对照完整复审基线 `496a04cbab9f162fb0b84599fccb2a6c2dd901f6`，最终课程正文差异只落在 `electronics-basics`、`computer-architecture`、`computer-systems-basics`、`operating-systems` 四个目录。数学、算法、图形学等目录的返工内容已从 C06 差异中移除。指南、SEO 测试、核对记录和派生数据保留为这些课程改动所需的配套文件。
+- NJUOS 双语 M1 的地图起始状态为尚未放置玩家，首次成功移动才放置玩家 0。回归通过 `loadCourse` 检查双语文案，并对六个 COS318、NJUOS、DDCA sitemap 条目逐一断言最终 `lastModified`。
+- 检查到 COS318 双语条目均输出 `2026-12-22T22:42:37.000Z`，NJUOS 与 DDCA 双语条目均输出 `2026-12-23T00:00:00.000Z`。NJUOS 的 M1 正文在最终复核后另有一次修订，双语正文修订日期为 `2026-12-22T23:54:48.000Z`，sitemap 仍取较新的指南 `updatedAt` 日期。六个课程页面均显示 `2026-12-23` 的核对日期。生成器测试确认正文 hash 未变时保留既有修订日期。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、`tests/seo.test.ts` 中的本卡断言及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

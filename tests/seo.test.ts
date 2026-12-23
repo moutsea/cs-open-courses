@@ -22,6 +22,14 @@ import revisions from '../src/data/generated/course-revisions.json'
 import videos from '../src/data/course-videos.json'
 import { GET as search } from '../src/app/api/search/route'
 import sitemap from '../src/app/sitemap'
+import { resolveLastModified } from '../scripts/generate-course-seo-data'
+
+test('course SEO generation preserves the revision date when content hash is unchanged', () => {
+  const previous = { hash: 'same-content', lastModified: '2026-07-28T07:24:40.000Z' }
+  assert.equal(resolveLastModified(previous, 'same-content', '2026-12-22T22:42:37.000Z', false, true), previous.lastModified)
+  assert.equal(resolveLastModified(previous, 'new-content', '2026-12-22T22:42:37.000Z', false, true), '2026-12-22T22:42:37.000Z')
+  assert.equal(resolveLastModified(previous, 'new-content', '2026-12-22T22:42:37.000Z', true, true), undefined)
+})
 
 test('video edits update both language sitemap dates without using link verification dates', () => {
   const entries = new Map(sitemap().map(entry => [entry.url, entry]))
@@ -41,6 +49,17 @@ test('video edits update both language sitemap dates without using link verifica
 })
 
 test('C06 rechecks keep course dates, M1 first-move semantics, guide dates, and SEO revisions aligned', async () => {
+  const expectedSitemapDates: Record<string, string> = {
+    'computer-architecture/DDCA': '2026-12-23T00:00:00.000Z',
+    'operating-systems/COS318': '2026-12-22T22:42:37.000Z',
+    'operating-systems/NJUOS': '2026-12-23T00:00:00.000Z'
+  }
+  const expectedRevisionDates: Record<string, string> = {
+    'computer-architecture/DDCA': '2026-12-22T22:42:37.000Z',
+    'operating-systems/COS318': '2026-12-22T22:42:37.000Z',
+    'operating-systems/NJUOS': '2026-12-22T23:54:48.000Z'
+  }
+  const entries = new Map(sitemap().map(entry => [entry.url, entry]))
   const paths = [
     'computer-architecture/DDCA',
     'operating-systems/COS318',
@@ -49,10 +68,13 @@ test('C06 rechecks keep course dates, M1 first-move semantics, guide dates, and 
   for (const path of paths) {
     for (const locale of ['en', 'zh'] as const) {
       const { course } = await loadCourse(locale, path)
-      assert.match(course.content, /2026-12-23/, `${locale}/${path}: visible recheck date`)
+      const visibleDate = locale === 'zh' ? /^2026-12-23 核对/m : /^Checked on 2026-12-23/m
+      assert.match(course.content, visibleDate, `${locale}/${path}: visible recheck date`)
       const revision = revisions[`${locale}/${path}.md` as keyof typeof revisions]
       assert.ok(revision?.hash, `${locale}/${path}: generated revision hash`)
-      assert.ok(Date.parse(String(revision?.lastModified)) >= Date.parse('2026-12-22T00:00:00Z'), `${locale}/${path}: generated SEO date`)
+      assert.equal(revision?.lastModified, expectedRevisionDates[path], `${locale}/${path}: generated SEO date`)
+      const url = `https://www.cs61bbeyond.com${locale === 'zh' ? '/zh' : ''}/course/${path}`
+      assert.equal(entries.get(url)?.lastModified, expectedSitemapDates[path], `${locale}/${path}: rendered sitemap date`)
     }
   }
   assert.equal(courseGuides['operating-systems/NJUOS'].updatedAt, '2026-12-23')
