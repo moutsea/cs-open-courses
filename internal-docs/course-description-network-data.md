@@ -432,6 +432,12 @@ Generated SEO routes and 296 course revisions
 - 串行通过 SEO 1282 项、UI 32 项、搜索 124 项、分析 119 项、管理 53 项，以及 TypeScript、lint、Cloudflare 构建（443/443 页）和 `git diff --check`。构建仍提示既有的 `middleware` 命名弃用。
 - Chromium 在 375px 视口复核整卡 22 个课程页、2 个对比页与 40 处既有正文断言，并核对双语 Project 5 的阶段顺序、未提交写入和写前日志说明。
 
+## 第二十六轮评审返工
+
+2026-12-23（新加坡时间）复核。复审基线为 `e98d17494ec9fa10c9a2f3beab3926e5b5607741`，修前 PR #15 为 `658559cf131d0fd6bdf4caf2570581fbbb035d9c`。整卡覆盖 28 个文件和 11 对双语课程。
+
+- CS122 [Assignment 7](https://courses.cms.caltech.edu/cs122/assignments/lab7.html) 的双语易错点区分了换出脏页前的 WAL 刷盘和重启重演。按 [NanoDB 起始代码](https://gitlab.caltech.edu/cs122-19wi/nanodb-base) 核对，`TransactionManager.beforeWriteDirtyPages` 的实现说明使用内存页上的 `pageLSN`，`DBPage` 构造时将其置空。`WALManager.performRedo` 的框架从 `firstLSN` 扫描到 `nextLSN` 之前，要求沿途更新 `RecoveryInfo` 并重演页更新。保留逆序 undo 与 CS186 的说明。双语正文渲染回归修前 0/2、修后 2/2。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。

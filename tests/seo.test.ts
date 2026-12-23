@@ -2708,6 +2708,17 @@ checkReviewedCourseSections('parallel-distributed-systems/CS149', [
 ])
 
 checkReviewedCourseSections('database-systems/CS122', [
+  ['Assignment ?7', [
+    /Before evicting a dirty page, force the WAL through its in-memory <code>pageLSN<\/code>/,
+    /At restart, the old <code>pageLSN<\/code> is unavailable from the disk page/,
+    /redo so it scans forward from <code>firstLSN<\/code> up to but excluding <code>nextLSN<\/code>.*updates <code>RecoveryInfo<\/code>.*replays page updates/,
+    /Undo processes log records in reverse order/
+  ], [
+    /换出脏页前，按内存中的 <code>pageLSN<\/code> 强制刷 WAL/,
+    /重启时无法从磁盘页读到旧的 <code>pageLSN<\/code>/,
+    /redo 时，从 <code>firstLSN<\/code> 正向扫描到 <code>nextLSN<\/code>（不含）.*更新 <code>RecoveryInfo<\/code>.*重演页更新/,
+    /undo 按逆序处理日志记录/
+  ]],
   ['Week 7', [/<strong>Checkable output:<\/strong>.*the corresponding WAL record is durable before the dirty page is written back/],
     [/<strong>可检查产出：<\/strong>.*脏页在其日志记录强制落盘之前不会被换出/]],
   ['(?:Overview|概述)', [/CS122 emphasizes cost estimation and join-order optimization/],
