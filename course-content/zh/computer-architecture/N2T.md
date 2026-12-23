@@ -3,7 +3,7 @@
 ## 课程简介
 
 - 所属大学：希伯来大学
-- 先修要求：无
+- 先修要求：Part I 无先修要求。Part II 要求具备大学计算机导论水平的编程能力。
 - 编程语言：任选一个编程语言
 - 课程难度：🌟🌟🌟
 - 预计学时：40 小时
@@ -12,7 +12,7 @@ Nand2Tetris 用 12 个官方项目从与非门搭到 Jack 编译器与操作系�
 
 ### 概述
 
-2026-12-21 核对。nand2tetris.org 课程页列出 12 个项目，分为 Part I 硬件（项目 1–6，从布尔逻辑到汇编器）与 Part II 软件（项目 7–12，虚拟机、高级语言、编译器与操作系统）。Coursera 提供对应的 Nand2Tetris I 与 II 两门课；免费的 Nand2Tetris Software Suite 在 `nand2tetris/tools` 提供硬件模拟器、CPU 模拟器、VM 模拟器、汇编器、编译器与 OS 工具，项目文件在 `nand2tetris/projects`，每个芯片可通过 `.hdl`、`.tst`、`.cmp` 在本地检查。课程不要求计算机基础；Coursera 需要账号，具体开放与收费规则以当期页面为准。下方教材链接是上游 cs-self-learning 条目保留的中文扫描版。
+2026-12-21 核对。nand2tetris.org 课程页列出 12 个项目，分为 Part I 硬件（项目 1–6，从布尔逻辑到汇编器）与 Part II 软件（项目 7–12，虚拟机、高级语言、编译器与操作系统）。Coursera 提供对应的 Nand2Tetris I 与 II 两门课；免费的 Nand2Tetris Software Suite 在 `nand2tetris/tools` 提供硬件模拟器、CPU 模拟器、VM 模拟器、汇编器、编译器与 OS 工具，项目文件在 `nand2tetris/projects`，每个芯片可通过 `.hdl`、`.tst`、`.cmp` 在本地检查。Part I 无先修要求。Part II 要求具备大学计算机导论水平的编程能力。Coursera 需要账号，具体开放与收费规则以当期页面为准。下方教材链接是上游 cs-self-learning 条目保留的中文扫描版。
 
 ## 每周自学计划
 

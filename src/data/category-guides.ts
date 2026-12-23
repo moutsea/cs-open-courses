@@ -37,8 +37,8 @@ export const categoryGuides: Record<string, { en: string; zh: string }> = {
     zh: '系统基础课解决一个具体问题：为什么这段 C 代码在机器上跑成了这样。CSAPP 是最有名也最重的一门，150 小时覆盖汇编、体系结构、链接、异常控制流、虚拟内存、并发与网络，先修是 CS61A 加 CS61B，Project 难度公认很高。CS110 走的是另一条路，用 C/C++ 配合 Unix、GDB、Valgrind 讲系统编程，同样 150 小时，对调试能力要求极高。COS217 相对温和，110 小时、以 C 与 ARM64 汇编为主，适合已经有数据结构基础、想先建立系统视角的人。'
   },
   'computer-architecture': {
-    en: 'If you want to know how source code becomes signals on a chip, you can build up from gates or drill down from programs. Nand2Tetris assumes nothing and in about 40 hours has you construct a CPU from NAND gates, then write a compiler and a small OS — an excellent first pass. DDCA adds Verilog, pipelining, and the memory hierarchy from the ETH curriculum. CS61C is the hardest entry, expecting CS61A and CS61B first, and uses C and RISC-V with projects such as writing a neural network in assembly.',
-    zh: '想搞清楚「代码怎么变成电路上的电信号」，可以从最底层往上搭，也可以从上往下拆。Nand2Tetris 没有先修要求，40 小时内用与非门搭出 CPU，再自己写编译器和简易操作系统，最后在上面跑俄罗斯方块，是极佳的全局入门；DDCA 在这个基础上补上 Verilog、流水线与存储层次，是 ETH 体系结构的正式课程。CS61C 则要求先学完 CS61A 与 CS61B，用 C 和 RISC-V 讲清楚程序到硬件的映射，Project 里甚至有汇编写神经网络这类硬活。'
+    en: 'If you want to know how source code becomes signals on a chip, you can build up from gates or drill down from programs. Nand2Tetris Part I has no prerequisites and takes you from NAND gates to a CPU. Part II requires programming skills at the level of an introductory college computer science course and has you write a compiler and a small OS. The full sequence takes about 40 hours. DDCA adds Verilog, pipelining, and the memory hierarchy from the ETH curriculum. CS61C is the hardest entry, expecting CS61A and CS61B first, and uses C and RISC-V with projects such as writing a neural network in assembly.',
+    zh: '想搞清楚「代码怎么变成电路上的电信号」，可以从最底层往上搭，也可以从上往下拆。Nand2Tetris Part I 无先修要求，从与非门搭出 CPU。Part II 要求具备大学计算机导论水平的编程能力，项目包括编译器和简易操作系统，最后在上面跑俄罗斯方块。全系列约 40 小时。DDCA 在这个基础上补上 Verilog、流水线与存储层次，是 ETH 体系结构的正式课程。CS61C 则要求先学完 CS61A 与 CS61B，用 C 和 RISC-V 讲清楚程序到硬件的映射，Project 里甚至有汇编写神经网络这类硬活。'
   },
   'operating-systems': {
     en: 'An operating systems course is worth almost exactly what its labs are worth, so check which kernel they use first. MIT 6.S081 works inside xv6 on RISC-V, runs about 150 hours, and assumes architecture plus solid C and RISC-V assembly; it is the most respected lab sequence available. Berkeley CS162 expects CS61A, CS61B, and CS61C, and runs 200 hours and up. To lower the entry cost, NJU OS and HIT OS both stay in C with complete labs, while Princeton COS318 builds on COS217-level systems programming.',
@@ -197,13 +197,13 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   },
   'computer-architecture': {
     zh: [
-      { q: '计算机组成原理课程怎么入门？', a: '从 Nand2Tetris 开始最稳：没有先修要求、约 40 小时，用与非门搭出 CPU 再写编译器和简易 OS，能从门电路一路理解到程序。' },
+      { q: '计算机组成原理课程怎么入门？', a: '可以从 Nand2Tetris 入门。Part I 无先修要求，可以从与非门一路搭到 CPU。Part II 要求具备大学计算机导论水平的编程能力，再动手写编译器和简易操作系统。全系列约 40 小时。' },
       { q: 'CS61C 和 Nand2Tetris 有什么区别？', a: 'Nand2Tetris 从逻辑门开始搭建计算机。CS61C 要求先学 CS61A 和 CS61B，用 C 与 RISC-V 进一步学习流水线、缓存和虚拟内存。' },
       { q: 'DDCA 需要什么基础？', a: 'ETH 无正式先修要求。上游目录建议先学 CS50 或同等课程，并具备 C 语言基础。课程用 Verilog、MIPS 与 LC3 汇编，学完可以接 ETH 的 Computer Architecture。' },
       { q: '计算机体系结构和组成原理是一回事吗？', a: '不完全相同。DDCA 与 Nand2Tetris 偏组成与数字设计，CS61C 讲程序到硬件的映射，Princeton 的 Computer Architecture 更偏体系结构，要求数字逻辑与汇编基础。' }
     ],
     en: [
-      { q: 'How is computer architecture best learned from the start?', a: 'Begin with Nand2Tetris: no prerequisites, about 40 hours, building a CPU from NAND gates and then a compiler and small OS — the clearest path from gates to programs.' },
+      { q: 'How is computer architecture best learned from the start?', a: 'Begin with Nand2Tetris. Part I has no prerequisites and covers building a CPU from NAND gates. Part II requires programming skills at the level of an introductory college computer science course and leads to a compiler and small OS. The full sequence takes about 40 hours.' },
       { q: 'What is the difference between CS61C and Nand2Tetris?', a: 'N2T gives a three-star overview from the bottom up. CS61C goes deeper, requires CS61A and CS61B, and uses C and RISC-V to cover pipelining, caches, and virtual memory in 100 hours.' },
       { q: 'What does DDCA assume?', a: 'ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course and basic C. DDCA uses Verilog, MIPS, and LC3 assembly across about 100 hours at three stars, and leads into ETH’s Computer Architecture.' },
       { q: 'Which architecture course is the hardest?', a: 'CS61C demands CS61A and CS61B first and is four stars; ETH Computer Architecture builds on DDCA, adds Verilog and C/C++, and runs about 70 hours and up.' }

@@ -3,7 +3,7 @@
 ## Descriptions
 
 - Offered by: Hebrew University of Jerusalem
-- Prerequisites: None
+- Prerequisites: Part I has no prerequisites. Part II requires programming skills at the level of an introductory college computer science course.
 - Programming Languages: Chosen by the course taker
 - Difficulty: 🌟🌟🌟
 - Class Hour: 40 hours
@@ -12,7 +12,7 @@ Nand2Tetris builds a complete computer from NAND gates to a Jack compiler and op
 
 ### Overview
 
-Checked on 2026-12-21. The official nand2tetris.org course page lists 12 projects split into Part I (hardware: Projects 1-6, Boolean logic through assembler) and Part II (software: Projects 7-12, virtual machine, high-level language, compiler, and operating system). Coursera hosts the two matching courses, Nand2Tetris I and II; the free Nand2Tetris Software Suite provides the hardware simulator, CPU emulator, VM emulator, assembler, compiler, and OS tools under `nand2tetris/tools` with project folders under `nand2tetris/projects`. The site supplies `.hdl`, `.tst`, and `.cmp` files so each chip can be checked locally. No prior computer-science knowledge is required; Coursera access requires an account and platform access terms vary by session. The Chinese textbook scan link below is the one preserved from the upstream cs-self-learning entry.
+Checked on 2026-12-21. The official nand2tetris.org course page lists 12 projects split into Part I (hardware: Projects 1-6, Boolean logic through assembler) and Part II (software: Projects 7-12, virtual machine, high-level language, compiler, and operating system). Coursera hosts the two matching courses, Nand2Tetris I and II; the free Nand2Tetris Software Suite provides the hardware simulator, CPU emulator, VM emulator, assembler, compiler, and OS tools under `nand2tetris/tools` with project folders under `nand2tetris/projects`. The site supplies `.hdl`, `.tst`, and `.cmp` files so each chip can be checked locally. Part I has no prerequisites. Part II requires programming skills at the level of an introductory college computer science course. Coursera access requires an account and platform access terms vary by session. The Chinese textbook scan link below is the one preserved from the upstream cs-self-learning entry.
 
 ## Study Plan
 

@@ -17,7 +17,7 @@ import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { absoluteUrl, localizedPath } from '../src/lib/seo'
 import { buildCourseCatalog, buildSearchIndex } from '../src/lib/searchIndex'
 import { generateMetadata } from '../src/app/[locale]/course/[...path]/page'
-import { categoryFaqs } from '../src/data/category-guides'
+import { categoryFaqs, categoryGuides } from '../src/data/category-guides'
 import { courseGuides } from '../src/data/course-guides'
 import searchIndex from '../src/data/generated/course-search-index.json'
 import catalogRoutes from '../src/data/generated/catalog-routes.json'
@@ -4674,6 +4674,21 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(lab, /\(-0\.0011, 0\.4011\)/)
     assert.match(lab, /position error in meters|以米为单位.*误差/)
     assert.doesNotMatch(lab, /matches the supplied beacons|位置与给定信标一致/)
+  })
+
+  test('C06 Nand2Tetris separates Part I and II prerequisites (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/N2T'
+    const { course, facts, faq } = await loadCourse(locale, coursePath)
+    const stages = locale === 'en'
+      ? /Part I has no prerequisites.*Part II requires programming skills at the level of an introductory college computer science course/
+      : /Part I 无先修要求.*Part II 要求具备大学计算机导论水平的编程能力/
+    assert.match(facts.prerequisites ?? '', stages)
+    const overview = course.content.split('\n').find(line => line.includes('nand2tetris.org') && line.includes('Part II')) ?? ''
+    assert.match(overview, stages)
+    assert.ok(faq.some(({ a }) => stages.test(a)))
+    assert.equal(courseSchema(course, locale, facts).coursePrerequisites, facts.prerequisites)
+    assert.match(categoryGuides['computer-architecture'][locale], stages)
+    assert.match(categoryFaqs['computer-architecture'][locale][0].a, stages)
   })
 
   test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
