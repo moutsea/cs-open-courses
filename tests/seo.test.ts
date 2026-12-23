@@ -4569,6 +4569,28 @@ for (const locale of ['en', 'zh'] as const) {
     ])
   })
 
+  test('CS110 renders both textbooks and their editions by quarter (' + locale + ')', async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*([\s\S]*?)<h2/)?.[1] ?? ''
+    const textbooks = html.match(/<li>(?:Textbooks:|课程教材：).*?<\/li>/)?.[0] ?? ''
+    const winter2020 = locale === 'zh'
+      ? /Winter 2020[^。]*必读[^。]*Computer Systems[^。]*第 2 或第 3 版[^。]*Principles of Computer System Design/
+      : /Winter 2020[^.]*required[^.]*Computer Systems[^.]*2nd or 3rd edition[^.]*Principles of Computer System Design/
+    const winter2022 = locale === 'zh'
+      ? /Winter 2022[^。]*第一讲[^。]*同样[^。]*CS:APP[^。]*第 3 版/
+      : /Winter 2022[^.]*first lecture[^.]*same two[^.]*CS:APP[^.]*3rd edition/
+    for (const [label, section] of [['overview', overview], ['textbooks', textbooks]]) {
+      const text = section.replace(/<[^>]+>/g, '')
+      assert.match(text, winter2020, label)
+      assert.match(text, winter2022, label)
+      assert.doesNotMatch(section, /supplementary|补充参考/i, label)
+    }
+    assert.match(textbooks, /href="https:\/\/www\.sciencedirect\.com\/book\/9780123749574\/principles-of-computer-system-design"/)
+    assert.match(textbooks, /href="https:\/\/www\.cs\.sfu\.ca\/~ashriram\/Courses\/CS295\/assets\/books\/CSAPP_2016\.pdf"[^>]*>(?:Unofficial PDF|非官方 PDF)/)
+  })
+
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
