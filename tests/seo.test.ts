@@ -10,6 +10,7 @@ import { allowsAdminHost, canonicalRedirect } from '../src/lib/canonicalRedirect
 import { legacyCatalogRedirect } from '../src/lib/catalogRedirect'
 import { getAllCourses } from '../src/lib/getServerData'
 import { courseSchema, courseListSchema, faqSchema, getCourseSeo } from '../src/lib/courseSeo'
+import { factSheetRows } from '../src/lib/courseFacts'
 import { loadCourse } from '../src/lib/coursePageData'
 import { getUniversityCatalog } from '../src/lib/catalog'
 import { markdownToHTML } from '../src/lib/markdownProcessor'
@@ -1148,6 +1149,640 @@ test('essential-tools Git distinguishes default and shallow clones in the articl
   assert.match(entry.description, /默认克隆包含源仓库中可用的完整历史，浅克隆/)
   assert.doesNotMatch(entry.description, /每次克隆都包含完整历史/)
 })
+
+test('programming-languages-design and compilers pages keep original titles, clean third-person content and complete metadata', async () => {
+  const courses = [
+    ['programming-languages-design/CS242', 'CS242 Programming Languages', 'CS242 Programming Languages'],
+    ['programming-languages-design/Cambridge-Semantics', 'Cambridge: Semantics of Programming Languages', 'Cambridge: Semantics of Programming Languages'],
+    ['programming-languages-design/NJU-SoftwareAnalysis', 'NJU Software Analysis', 'NJU 软件分析'],
+    ['programming-languages-design/PKU-SoftwareAnalysis', 'PKU Software Analysis', '北京大学 软件分析技术'],
+    ['compilers/CS143', 'Stanford CS143: Compilers', 'Stanford CS143: Compilers'],
+    ['compilers/CS420', 'CS420: Compiler Design', 'CS420: Compiler Design'],
+    ['compilers/NJU-Compilers', 'NJU Compilers', 'NJU 编译原理'],
+    ['compilers/PKU-Compilers', 'PKU Compiler Principles Practice', 'PKU 编译原理实践'],
+    ['compilers/SJTU-Compilers', 'SJTU Compiler Principles', 'SJTU 编译原理'],
+    ['compilers/USTC-Compilers', 'USTC: Principles and Techniques of Compiler', 'USTC: Principles and Techniques of Compiler']
+  ] as const
+  const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const oldWording = [
+    /I took the version/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i,
+    /why I wrote/i, /my college/i, /my laptop/i, /我的理解/, /我推荐/, /我选择/, /我的学院/,
+    /我当时/, /本人不承担/, /与本人毫无关系/, /我需要安装/, /我告诉你/
+  ]
+  // Chinese course pages receive a shared contact promo after the 课程资源 heading
+  // from markdownProcessor; keep that out-of-scope injection out of the article scan
+  // and assert instead that the submitted Markdown has no contact residue.
+  const contactPromo = /公众号|加微信|微信号|WeChat ID|liangtangjhz/i
+  const htmlParser = unified().use(rehypeParse, { fragment: true })
+  const blockTags: Record<string, true> = {
+    address: true, article: true, aside: true, blockquote: true, dd: true, div: true, dl: true, dt: true,
+    figcaption: true, figure: true, footer: true, h1: true, h2: true, h3: true, h4: true, h5: true, h6: true,
+    hr: true, li: true, main: true, nav: true, ol: true, p: true, pre: true, section: true, table: true,
+    td: true, th: true, tr: true, ul: true
+  }
+  const visibleText = (node: Root | RootContent): string => {
+    if (node.type === 'text') return node.value
+    if (node.type === 'element' && ['pre', 'code', 'script', 'style', 'template'].includes(node.tagName)) return ''
+    const text = 'children' in node ? node.children.map(visibleText).join('') : ''
+    return node.type === 'element' && blockTags[node.tagName] ? ` ${text} ` : text
+  }
+  const assertClean = (value: string, label: string) => {
+    assert.doesNotMatch(value, firstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(value, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldWording) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  const searchEntries = await buildSearchIndex()
+  for (const locale of ['en', 'zh'] as const) {
+    for (const [coursePath, enTitle, zhTitle] of courses) {
+      const filePath = `course-content/${locale}/${coursePath}.md`
+      const markdown = await readFile(filePath, 'utf8')
+      const label = `${locale}/${coursePath}`
+      assert.match(markdown, locale === 'zh' ? /资料核对：2026-12-21/ : /Resource check: 2026-12-21/, `${label}: visible check date`)
+      assert.match(markdown, locale === 'zh' ? /^### 自学周计划$/m : /^### Weekly Self-Study Plan$/m, `${label}: study plan heading`)
+      assert.match(markdown, locale === 'zh' ? /^### 常见误区$/m : /^### Common Pitfalls$/m, `${label}: pitfalls heading`)
+      assert.ok((markdown.match(locale === 'zh' ? /^- \*\*可检查产出：\*\*/gm : /^- \*\*Checkable output:\*\*/gm) || []).length >= 8, `${label}: checkable outputs`)
+      assert.doesNotMatch(markdown, contactPromo, `${label}: contact or promotion residue`)
+
+      const loaded = await loadCourse(locale, coursePath)
+      assert.equal(loaded.course.title, locale === 'zh' ? zhTitle : enTitle, `${label}: H1 title`)
+      const summary = locale === 'zh' ? loaded.course.summary : loaded.course.summaryEn
+      assert.ok(summary && summary.length <= 150 && !summary.includes('...'), `${label}: complete summary`)
+      assertClean(summary, `${label}: summary`)
+      assert.doesNotMatch(summary, contactPromo, `${label}: summary contact residue`)
+
+      const html = await markdownToHTML(loaded.course.content, { locale, coursePath }, { removeFirstHeading: true })
+      const rendered = htmlParser.parse(html)
+      const body = visibleText(rendered)
+      assert.match(body, locale === 'zh' ? /资料核对：2026-12-21/ : /Resource check: 2026-12-21/, `${label}: visible check date`)
+      assertClean(body, `${label}: rendered body`)
+
+      const seo = getCourseSeo(loaded.course, locale, loaded.facts)
+      assert.ok(seo.description.length <= 158, `${label}: description length`)
+      assertClean(seo.description, `${label}: SEO description`)
+      assert.doesNotMatch(seo.description, contactPromo, `${label}: SEO contact residue`)
+      const schema = courseSchema(loaded.course, locale, loaded.facts)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.name, loaded.course.title, `${label}: Course schema name`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const search = searchEntries.find(entry => entry.path === coursePath)
+      assert.ok(search, `${label}: search entry`)
+      for (const value of [search.title, search.titleEn, search.description, search.descriptionEn, search.summary!, search.summaryEn!]) {
+        assert.ok(value, `${label}: search metadata`)
+        assertClean(value, `${label}: search metadata`)
+        assert.doesNotMatch(value, contactPromo, `${label}: search contact residue`)
+      }
+      const categorySlug = coursePath.split('/')[0]
+      const catalogEntry = buildCourseCatalog(locale).find(category => category.slug === categorySlug)
+        ?.courses.find(course => course.path === coursePath)
+      assert.ok(catalogEntry, `${label}: catalog entry`)
+      assert.ok(catalogEntry.description && catalogEntry.summary, `${label}: catalog text`)
+      assertClean(catalogEntry.description, `${label}: catalog description`)
+      assertClean(catalogEntry.summary, `${label}: catalog summary`)
+      assert.doesNotMatch(catalogEntry.description, contactPromo, `${label}: catalog contact residue`)
+      assert.doesNotMatch(catalogEntry.summary, contactPromo, `${label}: catalog summary contact residue`)
+    }
+  }
+})
+
+test('language and compiler pages record verified version, access and course-specific corrections', async () => {
+  const expectations: Array<[string, string, RegExp, RegExp]> = [
+    ['programming-languages-design/CS242', 'en', /Fall 2026/, /Fall 2019/],
+    ['programming-languages-design/CS242', 'zh', /2026 秋季/, /2019 秋季/],
+    ['programming-languages-design/Cambridge-Semantics', 'en', /2023\/24/, /supervision/i],
+    ['programming-languages-design/Cambridge-Semantics', 'zh', /2023\/24/, /supervision/i],
+    ['programming-languages-design/NJU-SoftwareAnalysis', 'en', /Tai-e/, /educational email/i],
+    ['programming-languages-design/NJU-SoftwareAnalysis', 'zh', /Tai-e/, /教育邮箱/],
+    ['programming-languages-design/PKU-SoftwareAnalysis', 'en', /Fall 2026/, /JavaSMT/],
+    ['programming-languages-design/PKU-SoftwareAnalysis', 'zh', /2026 秋季/, /JavaSMT/],
+    ['compilers/CS143', 'en', /Spring 2026/, /four written assignments/i],
+    ['compilers/CS143', 'zh', /2026 春季/, /4 次书面作业/],
+    ['compilers/CS420', 'en', /KECC/, /RISC-V/],
+    ['compilers/CS420', 'zh', /KECC/, /RISC-V/],
+    ['compilers/NJU-Compilers', 'en', /2024/, /4\.9\.1/],
+    ['compilers/NJU-Compilers', 'zh', /2024/, /4\.9\.1/],
+    ['compilers/PKU-Compilers', 'en', /Koopa IR/, /maxxing\/compiler-dev/],
+    ['compilers/PKU-Compilers', 'zh', /Koopa IR/, /maxxing\/compiler-dev/],
+    ['compilers/SJTU-Compilers', 'en', /2026/, /CompilerLab/],
+    ['compilers/SJTU-Compilers', 'zh', /2026/, /CompilerLab/],
+    ['compilers/USTC-Compilers', 'en', /2023/, /Mem2Reg/],
+    ['compilers/USTC-Compilers', 'zh', /2023/, /Mem2Reg/]
+  ] as const
+  for (const [coursePath, locale, version, detail] of expectations) {
+    const { course, facts } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, version, `${locale}/${coursePath}: version`)
+    assert.match(html, detail, `${locale}/${coursePath}: verified detail`)
+    if (coursePath === 'compilers/CS143') {
+      assert.equal(course.programmingLanguage, 'C++', `${locale}/${coursePath}: current language`)
+      const markdown = await readFile(`course-content/${locale}/${coursePath}.md`, 'utf8')
+      assert.doesNotMatch(markdown, locale === 'zh' ? /5 个书面作业加 5 个编程作业/ : /5 written assignments \+ 5 programming labs/i)
+    }
+    if (coursePath === 'compilers/SJTU-Compilers') {
+      assert.match(html, locale === 'zh' ? /自行设计源语言/ : /design their own source language|design a typed, Turing-complete source language/i, `${locale}/${coursePath}: 2026 self-designed lab`)
+      assert.doesNotMatch(html, /gitee\.com\/east-china-normal-university/i, `${locale}/${coursePath}: stale lab link`)
+    }
+    if (coursePath === 'programming-languages-design/CS242') {
+      assert.equal(facts.resources.some(resource => resource.kind === 'video' && resource.available !== false), false, `${locale}/${coursePath}: no public video`)
+    }
+    if (coursePath === 'programming-languages-design/PKU-SoftwareAnalysis') {
+      assert.equal(facts.resources.some(resource => resource.kind === 'textbook' && resource.available !== false), false, `${locale}/${coursePath}: no textbook`)
+      assert.match(html, locale === 'zh' ? /href="\/zh\/course\/programming-languages-design\/NJU-SoftwareAnalysis"/ : /href="\/course\/programming-languages-design\/NJU-SoftwareAnalysis"/, `${locale}/${coursePath}: NJU internal link`)
+    }
+  }
+  const guides = courseGuides as Record<string, { updatedAt: string; en?: { description: string }; zh?: { description: string } }>
+  for (const key of ['compilers/CS143', 'programming-languages-design/Cambridge-Semantics', 'compilers/USTC-Compilers']) {
+    assert.equal(guides[key]?.updatedAt, '2026-12-21', `${key}: guide update date`)
+  }
+  assert.match(guides['compilers/CS143']?.en?.description || '', /four labs/)
+  assert.doesNotMatch(guides['compilers/CS143']?.zh?.description || '', /5 个书面作业加 5 个编程作业/)
+  assert.doesNotMatch(guides['programming-languages-design/Cambridge-Semantics']?.en?.description || '', /denotational/)
+  assert.doesNotMatch(guides['programming-languages-design/Cambridge-Semantics']?.zh?.description || '', /指称语义/)
+  assert.match(guides['compilers/USTC-Compilers']?.en?.description || '', /six C\+\+ labs/)
+})
+
+test('PKU Software Analysis A1 separates analyzer output from grading bounds', async () => {
+  const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    assert.match(html, locale === 'zh'
+      ? /每个查询[^。]*一个抽象符号[^。]*<code>1: \+0<\/code>/
+      : /one abstract sign per query[^.]*<code>1: \+0<\/code>/, locale)
+    assert.match(html, locale === 'zh'
+      ? /参考答案[^。]*<code>id: L \.\. U<\/code>[^。]*判分/
+      : /reference answer file[^.]*<code>id: L \.\. U<\/code>[^.]*grading/, locale)
+  }
+})
+
+const sjtuCoursePath = 'compilers/SJTU-Compilers'
+const sjtuLanguageFacts = {
+  en: 'C (textbook examples), with no restriction on the 2026 lab implementation language',
+  zh: 'C（教材示例），2026 年实验实现语言不限'
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`SJTU distinguishes the textbook's C examples from the 2026 lab language choice (${locale})`, async () => {
+    const { course, facts } = await loadCourse(locale, sjtuCoursePath)
+    const language = sjtuLanguageFacts[locale]
+    assert.equal(course.programmingLanguage, language)
+    assert.equal(factSheetRows(course, facts, locale).find(row => row.label === (locale === 'zh' ? '编程语言' : 'Language'))?.value, language)
+    const html = await markdownToHTML(course.content, { locale, coursePath: sjtuCoursePath }, { removeFirstHeading: true })
+    assert.ok(html.includes(`<li>${locale === 'zh' ? '编程语言：' : 'Programming Language: '}${language}</li>`))
+  })
+}
+
+test('SJTU search index preserves the textbook and lab language distinction', () => {
+  assert.equal(searchIndex.find(entry => entry.path === sjtuCoursePath)?.programmingLanguage, sjtuLanguageFacts.en)
+})
+
+test('SJTU compiler lab weights all five components against the final course grade', async () => {
+  const coursePath = 'compilers/SJTU-Compilers'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const weights = locale === 'zh'
+      ? [/编译器设计与实现（总评 30%）/, /语言功能完备性（总评 15%）/, /选做任务（总评 10%）/, /语言设计和其他开放性内容占总评 3%/, /软件开发管理占总评 2%/, /五项合计占总评 60%/]
+      : [/Compiler design and implementation \(30% of the final grade\)/, /Language feature completeness \(15% of the final grade\)/, /Optional task selection \(10% of the final grade\)/, /Language design and other open-ended work account for 3% of the final grade/, /software development management accounts for 2%/, /five components total 60% of the final grade/]
+    for (const weight of weights) assert.match(html, weight, `${locale}: ${weight}`)
+    assert.doesNotMatch(html, /实验 (?:30|15|10)%|(?:30|15|10)% of the lab/)
+  }
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS143 PA1 and PA4 use the student's implementation (${locale})`, async () => {
+    const coursePath = 'compilers/CS143'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const pa1 = html.split('\n').find(line => line.startsWith('<li><strong>PA1 ')) || ''
+    const pa4 = html.split('\n').find(line => line.startsWith('<li><strong>PA4 ')) || ''
+    assert.match(pa1, /<code>cool\.flex<\/code>.*<code>test\.cl<\/code>.*<code>make lexer<\/code>/)
+    assert.doesNotMatch(pa1, /lexer\.flex/)
+    assert.match(pa4, /<code>cgen<\/code>.*<code>\.\/mycoolc file\.cl<\/code>.*<code>file\.s<\/code>.*SPIM/)
+    assert.match(pa4, locale === 'zh' ? /<code>coolc<\/code> 是参考编译器/ : /<code>coolc<\/code> is the reference compiler/)
+    assert.match(html, /<h4[^>]*>[^<]*(?:Week 8|第 8 周)[^<]*<\/h4>[\s\S]*?<code>mycoolc<\/code>[^\n]*SPIM/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS143 distinguishes restricted course tools from account-free self-tests (${locale})`, async () => {
+    const coursePath = 'compilers/CS143'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const pa1 = html.split('\n').find(line => line.startsWith('<li><strong>PA1 ')) || ''
+    const pa4 = html.split('\n').find(line => line.startsWith('<li><strong>PA4 ')) || ''
+    const week1 = html.split(/<h4[^>]*>(?:Week 1|第 1 周)[^<]*<\/h4>/)[1]?.split('<h4')[0] || ''
+    const week8 = html.split(/<h4[^>]*>(?:Week 8|第 8 周)[^<]*<\/h4>/)[1]?.split('<h4')[0] || ''
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, `${locale}: CS143 study guide exists`)
+
+    assert.match(pa1, locale === 'zh'
+      ? /有课程权限[^。]*<code>myth<\/code>[^。]*<code>pa_fetch<\/code>[^。]*<code>make lexer<\/code>[^。]*课程参考 lexer/
+      : /with course access[^.]*<code>myth<\/code>[^.]*<code>pa_fetch<\/code>[^.]*<code>make lexer<\/code>[^.]*course reference lexer/i)
+    assert.match(pa4, locale === 'zh'
+      ? /<code>mycoolc<\/code> 默认接入课程参考前端[^。]*有课程权限/
+      : /official <code>mycoolc<\/code> uses the course reference front end by default[^.]*course access/)
+    assert.match(week1, locale === 'zh'
+      ? /无账号时[^。]*按公开规范手列期望 token[^。]*对照自写扫描器输出[^。]*记录为自测/
+      : /without an account[^.]*list expected tokens and error classes[^.]*compare a self-written scanner[^.]*record the result as a self-test/i)
+    assert.match(week8, locale === 'zh'
+      ? /无课程账号时[^。]*自写前端[和与]代码生成器[^。]*生成汇编[^。]*本地 SPIM[^。]*预期输出[^。]*记录为自测/
+      : /without an account[^.]*implement your own front end and code generator[^.]*generate assembly[^.]*local SPIM[^.]*expected results[^.]*recording the work as self-tests/i)
+
+    assert.match(guide.steps[0], locale === 'zh'
+      ? /有课程权限[^。]*myth[^。]*pa_fetch[^。]*make lexer[^。]*课程参考 lexer/
+      : /with course access[^.]*myth[^.]*pa_fetch[^.]*make lexer[^.]*course reference lexer/i)
+    assert.match(guide.steps[0], locale === 'zh'
+      ? /无权限[^。]*期望 token[^。]*自写扫描器[^。]*自测/
+      : /without access[^.]*expected tokens[^.]*self-written scanner[^.]*self-test/i)
+    assert.match(guide.steps[3], locale === 'zh'
+      ? /有课程权限[^。]*myth[^。]*pa_fetch[^。]*mycoolc[^。]*课程参考前端/
+      : /with course access[^.]*myth[^.]*pa_fetch[^.]*mycoolc[^.]*course reference front end/i)
+    assert.match(guide.steps[3], locale === 'zh'
+      ? /无权限[^。]*自写前端[^。]*代码生成器[^。]*独立汇编[^。]*本地 SPIM/ : /without access[^.]*self-contained front end[^.]*code generator[^.]*standalone assembly[^.]*local SPIM/i)
+    assert.match(guide.steps[3], /out_int\(1 \+ 2\).*3/)
+    assert.match(guide.steps[3], /(?:self-test|自测)/i)
+  })
+}
+
+test('CS143 separates lecture entries from downloadable handouts', async () => {
+  const coursePath = 'compilers/CS143'
+  const { course } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'zh', coursePath }, { removeFirstHeading: true })
+  const overview = html.split('\n').find(line => line.includes('公开课程主页列出')) || ''
+  assert.match(overview, /18 个讲次，其中 17 个链接到课件 PDF/)
+  assert.match(overview, /第 18 讲 JIT Compilers and Fast Compilation 仅列标题，没有可下载课件/)
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`Cambridge past questions are public and solution notes require Raven (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/Cambridge-Semantics'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const access = locale === 'zh' ? /所有往年试题题解均需 Raven 登录/ : /All past-paper solution notes require a Raven login/
+    const selfCheck = locale === 'zh' ? /用公开讲义中的操作语义或类型规则自检/ : /check .* against the operational semantics or typing rules in the public lecture notes/i
+    assert.match(html.split('\n').find(line => line.includes('1994')) || '', access)
+    assert.match(html.split('\n').find(line => line.includes('t-SemanticsofProgrammingLanguages.html')) || '', access)
+    assert.match(html.split('\n').find(line => line.includes(locale === 'zh' ? '并发与综合' : 'Concurrency and consolidation')) || '', selfCheck)
+    assert.match(html.split('\n').find(line => line.includes(locale === 'zh' ? '交错图、可串行化论证' : 'An interleaving diagram, a serializability argument')) || '', selfCheck)
+    assert.doesNotMatch(html, /public solution notes|some solution notes|公开答案|部分答案/i)
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, `${locale}: Cambridge course guide exists`)
+    assert.match(guide.version, access)
+    assert.match(guide.pitfalls, access)
+    assert.match(guide.steps[3], selfCheck)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers explains which labs require reports (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const assessment = html.split('\n').find(line => /^(?:<p>2024 评分构成|<p>Assessment in the 2024 edition)/.test(line)) || ''
+    const git = html.split('\n').find(line => /<strong>(?:Skipping Git and Makefile|忽略 Git 与 Makefile)/.test(line)) || ''
+
+    assert.doesNotMatch(assessment, /部分实验包含实验报告分数|Lab reports may account for part of an experiment's score/)
+    assert.match(assessment, locale === 'zh'
+      ? /L0 不计入总分，选做时按手册提交 PDF 实验报告。L1–L8 均无需提交实验报告/
+      : /L0 does not count toward the overall grade\. If you attempt it, submit the PDF report specified in the manual\. L1–L8 require no lab reports/)
+    assert.match(git, /Makefile/)
+    assert.doesNotMatch(git, /报告|reports?/i)
+  })
+
+  test(`NJU Compilers documents archive submission and the L0 stdout check (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const git = html.split('\n').find(line => /<strong>(?:Git and submission|Git discipline|Git 规范)/.test(line)) || ''
+    const lab0 = html.split('\n').find(line => line.startsWith('<li><strong>L0')) || ''
+    assert.doesNotMatch(git, /pulls the repository|拉取仓库/)
+    assert.match(git, /<code>lab0<\/code>.*<code>lab1<\/code>/)
+    assert.match(git, locale === 'zh' ? /保留编译时自动生成的 Git 提交记录/ : /preserve the Git commits created automatically during compilation/)
+    assert.match(git, locale === 'zh'
+      ? /<code>make submit<\/code>.*打包并自动上传.*手动上传 <code>submit\.zip<\/code>/
+      : /<code>make submit<\/code>.*package and automatically upload.*manually upload <code>submit\.zip<\/code>/)
+    assert.match(lab0, locale === 'zh'
+      ? /<code>src\/Main\.java<\/code>.*从命令行参数读取文件路径.*原样输出到.*<code>stdout<\/code>/
+      : /<code>src\/Main\.java<\/code>.*file path from the command line.*unchanged to <code>stdout<\/code>/)
+    assert.match(lab0, /<code>make run FILEPATH=hello\.txt<\/code>.*<code>cat hello\.txt<\/code>/)
+    assert.match(lab0, locale === 'zh' ? /多余的换行/ : /extra newline/)
+  })
+
+  test(`NJU Compilers separates graded submissions from post-deadline practice (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lines = html.split('\n')
+    const git = lines.find(line => /<strong>(?:Git and submission|Git 规范)/.test(line)) || ''
+    const extension = lines.find(line => /<strong>(?:Graded extensions|延期计分)/.test(line)) || ''
+    const practice = lines.find(line => /<strong>(?:Self-testing after the deadline|截止后自测)/.test(line)) || ''
+    const lab0 = lines.find(line => line.startsWith('<li><strong>L0')) || ''
+    const week10 = html.split(/<h4[^>]*>(?:Week 10:|第 10 周：)/)[1]?.split('</ul>')[0] || ''
+
+    assert.match(git, locale === 'zh' ? /正常提交在截止前.*常规作业/ : /Before the deadline.*regular assignment/)
+    assert.match(extension, locale === 'zh' ? /申请延期.*72 小时.*70%/ : /request an extension.*72 hours.*70%/)
+    assert.match(practice, locale === 'zh'
+      ? /有 OJ 账号.*<code>lab2-copy<\/code> 分支.*同名作业/
+      : /OJ account.*assignment of the same name.*<code>lab2-copy<\/code> branch.*<code>lab2-copy<\/code> assignment/)
+    assert.match(lab0, locale === 'zh' ? /按上文分流.*截止后自测.*本地/ : /submission routes above.*after the deadline.*local/)
+    assert.match(week10, locale === 'zh' ? /切到对应的 <code>copy<\/code> 分支.*同名作业/ : /switch to the corresponding <code>copy<\/code> branch.*matching assignment/)
+    assert.match(week10, locale === 'zh' ? /无账号时记录本地自测结果/ : /local test results if no OJ account is available/)
+  })
+
+  test(`NJU Compilers L4 covers both IR checks (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab4 = html.split('\n').find(line => line.startsWith('<li><strong>L4')) || ''
+    const week5 = html.split(/<h4[^>]*>(?:Week 5:|第 5 周：)/)[1]?.split('</ul>')[0] || ''
+    assert.match(lab4, /Part 1.*mainEntry.*ModuleID.*source_filename/)
+    assert.match(lab4, locale === 'zh'
+      ? /Part 1.*匹配样例.*第三行空行.*Part 2.*局部与全局变量.*<code>const int<\/code>.*声明.*使用.*赋值/
+      : /Part 1.*[Mm]atch the sample.*blank third line.*Part 2.*local and global variables.*<code>const int<\/code>.*declarations.*uses.*assignments/)
+    assert.match(lab4, /<code>return a \+ g_var<\/code>/)
+    assert.match(week5, locale === 'zh' ? /局部与全局变量.*常量/ : /local and global variables.*constants/)
+    assert.match(week5, locale === 'zh'
+      ? /Part 1.*格式匹配样例.*Part 2.*return a \+ g_var.*返回 3/
+      : /Part 1.*format matches the sample.*Part 2.*including 3 for the.*return a \+ g_var/)
+  })
+
+  test(`NJU Compilers L6 uses the L4 subset and requires linear scan (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab6 = html.split('\n').find(line => line.startsWith('<li><strong>L6')) || ''
+    const week7 = html.split(/<h4[^>]*>(?:Week 7:|第 7 周：)/)[1]?.split('</ul>')[0] || ''
+    const week8 = html.split(/<h4[^>]*>(?:Week 8:|第 8 周：)/)[1]?.split('</ul>')[0] || ''
+    assert.match(lab6, locale === 'zh'
+      ? /输入限于 L4.*Part 1.*main.*表达式.*Part 2.*局部与全局变量.*Part 3.*必须实现线性扫描/
+      : /inputs are limited to the L4 subset.*Part 1.*main.*expressions.*Part 2.*local and global variables.*Part 3 requires linear scan/)
+    assert.match(week7, locale === 'zh'
+      ? /Part 1.*main.*表达式.*Part 2.*局部与全局变量/
+      : /main.*expressions.*Part 1.*local and global variables.*Part 2/)
+    assert.match(week7, /RARS.*(?:Part 1 和 Part 2|Parts 1 and 2)/)
+    assert.match(week8, locale === 'zh' ? /Part 3.*线性扫描/ : /Part 3.*linear scan/)
+    assert.match(week8, /RARS.*load\/store|load\/store.*RARS/)
+  })
+
+  test(`NJU Compilers specifies L7 checker output in the lab and Week 9 (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const lab7 = html.split('\n').find(line => line.startsWith('<li><strong>L7')) || ''
+    const week9 = html.split(/<h4[^>]*>(?:Week 9:|第 9 周：)/)[1]?.split('</ul>')[0] || ''
+    const output = week9.split('\n').find(line => /<strong>(?:Checkable output|可检查产出)/.test(line)) || ''
+
+    for (const section of [lab7, output]) {
+      assert.match(section, locale === 'zh' ? /无语义错误的.*无任何输出/ : /inputs? without semantic errors.*no output/i)
+      assert.match(section, /<code>stderr<\/code>/)
+      assert.match(section, locale === 'zh'
+        ? /<code>Error type 12 at Line 20<\/code> 一次.*<code>Error type 16 at Line 43<\/code> 三次/
+        : /one <code>Error type 12 at Line 20<\/code>.*three <code>Error type 16 at Line 43<\/code>/)
+      assert.doesNotMatch(section, /No semantic errors in the program!/)
+    }
+  })
+
+  test(`NJU Compilers L8 checks one-dimensional array parameters in LLVM IR (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab8 = html.split('\n').find(line => line.startsWith('<li><strong>L8')) || ''
+    assert.match(lab8, locale === 'zh' ? /一维数组作为函数参数/ : /one-dimensional arrays as function parameters/)
+    assert.match(lab8, /LLVM IR.*<code>combine<\/code>/)
+    assert.doesNotMatch(lab8, /assembly|nested arrays|multidimensional|汇编|多维/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`NJU Compilers L2 and L3 use different diagnostic counts (${locale})`, async () => {
+    const coursePath = 'compilers/NJU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /^<li><strong>(?:Mixing up L2 and L3 diagnostics|Reporting only the first syntax or semantic error|混用 L2 与 L3|只报告第一个错误)/.test(line)) || ''
+    assert.match(item, locale === 'zh' ? /L2 报告所有语法错误/ : /L2 reports all syntax errors/)
+    assert.match(item, locale === 'zh'
+      ? /L3 中，.*<code>int b = a\(c\);<\/code>.*多种错误类型时只报一次/
+      : /L3 reports one diagnostic when.*<code>int b = a\(c\);<\/code>.*triggers multiple error types/)
+    assert.match(item, locale === 'zh' ? /同一种错误触发几次就报几次/ : /reports each occurrence when the same error type is triggered repeatedly/)
+  })
+}
+
+test('NJU Compilers L3 checks the success message on standard error', async () => {
+  const coursePath = 'compilers/NJU-Compilers'
+  const { course } = await loadCourse('en', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'en', coursePath }, { removeFirstHeading: true })
+  const l3 = html.split('\n').find(line => line.startsWith('<li><strong>L3')) || ''
+  const check = l3.split('Check: ')[1] || ''
+  assert.match(check, /valid programs print <code>No semantic errors in the program!<\/code> on standard error without false positives/)
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`USTC Compilers Lab2 and Lab4 list platform submissions (${locale})`, async () => {
+    const coursePath = 'compilers/USTC-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /^<li><strong>(?:Lab2 )/.test(line)) || ''
+    assert.match(item, locale === 'zh'
+      ? /阶段一在希冀提交 <code>answer\.pdf<\/code> 和实验仓库 URL.*阶段二、三在希冀提交实验仓库 URL/
+      : /Submit <code>answer\.pdf<\/code> and the lab repository URL on 希冀 for Stage 1.*repository URL on 希冀 for Stages 2 and 3/)
+    const lab4 = html.split('\n').find(line => line.startsWith('<li><strong>Lab4 ')) || ''
+    assert.match(lab4, locale === 'zh'
+      ? /在希冀提交实验仓库 URL 和实验报告，报告包含实现方法、正确性验证与性能验证/
+      : /On 希冀, submit the lab repository URL and a report covering the implementation, correctness checks and performance validation/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`Cambridge L1 and L2 examples both run in Standard ML (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/Cambridge-Semantics'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /^<li><strong>(?:Functional programming|函数式编程)/.test(line)) || ''
+    assert.match(item, locale === 'zh'
+      ? /L1 提供 OCaml、Java 和 Standard ML 实现，L2 提供 Standard ML 实现/
+      : /L1 implementations are available in OCaml, Java and Standard ML\. The L2 implementation uses Standard ML/)
+    assert.match(item, locale === 'zh'
+      ? /在本地运行两套示例时请选择 Standard ML/
+      : /Use Standard ML to run both sets of examples locally/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS143 Spring 2026 submissions use myth and the correct PA commands (${locale})`, async () => {
+    const coursePath = 'compilers/CS143'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const submission = html.split('\n').find(line => line.includes('<code>myth</code>')) || ''
+    assert.match(submission, /PA1–PA4[^.。]*<code>make submit<\/code>/)
+    assert.match(submission, /PA5[^.。]*<code>\/afs\/ir\/class\/cs143\/bin\/pa_submit PA5<\/code>/)
+    assert.doesNotMatch(html, /\brice\b/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`SJTU compiler lab extensions do not affect grading (${locale})`, async () => {
+    const coursePath = 'compilers/SJTU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /Optional task selection|选做任务（总评/.test(line)) || ''
+    for (const addition of locale === 'zh' ? ['多个错误', '递归变体类型'] : ['multiple errors', 'recursive variant types']) {
+      assert.match(item, new RegExp(locale === 'zh'
+        ? `不影响评分的附加项包括[^。]*${addition}`
+        : `Ungraded extensions include[^.]*${addition}`))
+    }
+    assert.doesNotMatch(item, /requires[^.]*deterministic error reporting|requires[^.]*recursive variant types|要求[^；。]*多错误|要求[^；。]*和递归类型/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS420 AST printing produces C that parses to an equivalent AST (${locale})`, async () => {
+    const coursePath = 'compilers/CS420'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const stage = html.match(/<li><strong>(?:AST printing:|AST 打印：)<\/strong>[^\n]*/)?.[0] || ''
+    const week = html.split(/<h4[^>]*>(?:Week 1:|第 1 周：)/)[1]?.split('</ul>')[0] || ''
+
+    assert.match(stage, locale === 'zh' ? /已有 AST.*合法 C 源码/ : /valid C source code from the existing AST/)
+    assert.match(stage, /<code>-p<\/code>\/<code>--print<\/code>/)
+    assert.match(stage, /<code>temp\.c<\/code>/)
+    assert.match(week, /<code>fibonacci\.c<\/code>/)
+    for (const section of [stage, week]) {
+      assert.match(section, locale === 'zh' ? /重新解析[^。.]*等价的 AST/ : /repars\w*[^.]*equivalent AST/)
+      assert.match(section, /<code>test_examples_write_c<\/code>/)
+    }
+    assert.match(week, locale === 'zh' ? /可检查产出：[\s\S]*两个示例程序的 C 源码/ : /Checkable output:[\s\S]*C source code for two example programs/)
+  })
+
+  test(`CS420 checks IR optimization before full backend validation (${locale})`, async () => {
+    const coursePath = 'compilers/CS420'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const optimization = html.match(/<li><strong>(?:IR optimization — GVN and dead-code elimination:|GVN 与死代码消除：)<\/strong>[^\n]*/)?.[0] || ''
+    const backend = html.match(/<li><strong>(?:RISC-V assembly generation:|RISC-V 汇编生成：)<\/strong>[^\n]*/)?.[0] || ''
+    const week9 = html.split(/<h4[^>]*>(?:Week 9:|第 9 周：)/)[1]?.split('</ul>')[0] || ''
+
+    assert.match(optimization, /<code>-O<\/code>/)
+    assert.doesNotMatch(optimization, /end.to.end|端到端|Csmith/i)
+    for (const suite of ['gvn', 'deadcode', 'optimize']) {
+      assert.ok(optimization.includes(`<code>test_examples_${suite}</code>`), `Missing ${suite} test in the optimization step`)
+    }
+    assert.match(backend, /QEMU/)
+    assert.match(backend, /<code>test_examples_end_to_end<\/code>/)
+    assert.match(week9, /<code>test_examples_end_to_end<\/code>/)
+    assert.match(week9, locale === 'zh' ? /端到端测试通过.*递归与内存访问/ : /End-to-end tests pass.*recursion and memory operations/)
+  })
+
+  test(`CS242 distinguishes public Fall 2026 lecture PDFs from restricted coursework (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const overview = html.split(/<h3[^>]*>(?:Overview|课程概况)<\/h3>/)[1]?.split('<h3')[0] || ''
+
+    assert.match(overview, /href="https:\/\/web\.stanford\.edu\/class\/cs242\/materials\.html"/)
+    assert.match(overview, locale === 'zh'
+      ? /18 份讲义和 1 份 Haskell 笔记.*无需登录/
+      : /18 lecture PDFs and one Haskell notes PDF without signing in/)
+    assert.match(overview, /href="https:\/\/web\.stanford\.edu\/class\/cs242\/materials\/lectures\/lecture08\.pdf"[^>]*>[^<]*Continuations/)
+    assert.match(overview, locale === 'zh'
+      ? /2026 秋季作业说明和课堂录像通过 Canvas 提供.*需要课程权限/
+      : /Fall 2026 assignment handouts and lecture recordings are available through Canvas with course access/)
+    assert.match(html, /href="https:\/\/stanford-cs242\.github\.io\/f19\/assignments\/"[^>]*>/)
+    assert.match(html, locale === 'zh' ? /2019 秋季的八次作业和期末项目均公开/ : /Fall 2019 sequence is public and can still be used as a complete study path/)
+  })
+
+  test(`CS242 Week 10 follows the four Fall 2019 final options (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const week10 = html.split(/<h4[^>]*>(?:Week 10:|第 10 周：)/)[1]?.split('</ul>')[0] || ''
+    const topic = week10.split('\n').find(line => /<strong>(?:Topic|主题)/.test(line)) || ''
+    const output = week10.split('\n').find(line => /<strong>(?:Checkable output|可检查产出)/.test(line)) || ''
+
+    assert.doesNotMatch(week10, /\bAgda\b/)
+    assert.match(topic, locale === 'zh' ? /2019 秋季.*四.*方向/ : /four Fall 2019 final projects/)
+    assert.deepEqual(topic.match(/\b(?:Lean|RLU|NFStar|DLang)\b/g)?.sort(), ['DLang', 'Lean', 'NFStar', 'RLU'])
+    assert.match(output, locale === 'zh'
+      ? /按上文项目清单.*所选期末方向的交付物.*可复现的检查结果/
+      : /selected final option's deliverables from the checklist above and reproducible checks/)
+  })
+
+  test(`CS242 Fall 2019 final has option-specific submissions (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const item = html.split('\n').find(line => /Take-home final \(four options\)|期末大作业（四选一）/.test(line)) || ''
+    const deliverables = locale === 'zh'
+      ? [/Lean[^；。]*提交证明压缩包/, /RLU[^；。]*<code>final\.pdf<\/code>[^；。]*仅用于额外加分/, /NFStar[^；。]*书面报告/, /DLang[^；。]*<code>dlang\.zip<\/code>[^；。]*单独提交 PDF 书面报告/]
+      : [/Lean[^.]*submit the proof archive/, /RLU[^.]*<code>final\.pdf<\/code>[^.]*for extra credit only/, /NFStar[^.]*written report/, /DLang[^.]*<code>dlang\.zip<\/code>[^.]*separate written report/]
+    for (const deliverable of deliverables) assert.match(item, deliverable)
+    const capstone = html.split('\n').find(line => line.startsWith(locale === 'zh' ? '<p>自学结课项目' : '<p>For a self-study capstone')) || ''
+    assert.match(capstone, locale === 'zh' ? /一页设计报告/ : /short design note/)
+    const finalWeek = html.split('\n').find(line => line.includes(locale === 'zh' ? '所选期末方向的交付物' : "selected final option's deliverables")) || ''
+    assert.match(finalWeek, locale === 'zh' ? /自学结课项目另附/ : /For the self-study capstone, also include/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`SJTU compiler lab late submissions retain a percentage of the original score (${locale})`, async () => {
+    const coursePath = 'compilers/SJTU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const submission = html.split('\n').find(line => /Submission and delivery|提交与答辩/.test(line)) || ''
+    assert.match(submission, locale === 'zh'
+      ? /迟交三天内按 90%、一周内按 80%、超过一周按 70% 计分/
+      : /Late submissions retain 90% of the original lab score within three days, 80% after three days and up to one week, and 70% after one week/)
+    if (locale === 'en') assert.match(submission, /score of 55 becomes 44 if submitted four days late/)
+    assert.doesNotMatch(submission, /late penalties of/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`USTC Compilers Lab0 lists warmup files and platform submissions (${locale})`, async () => {
+    const coursePath = 'compilers/USTC-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab = html.split('\n').find(line => line.startsWith('<li><strong>Lab0 ')) || ''
+    assert.match(lab, locale === 'zh'
+      ? /生成 <code>Test\.ll<\/code>，完成 Git 练习/
+      : /Generate <code>Test\.ll<\/code> and complete the Git exercises/)
+    assert.match(lab, /<code>2023_warm_up_b<\/code>[^.。]*<code>warm_up\.txt<\/code>[^.。]*<code>readme\.md<\/code>[^.。]*<code>Test\.ll<\/code>/)
+    assert.match(lab, locale === 'zh'
+      ? /检查：在希冀上传 <code>answer\.pdf<\/code> 并提交该仓库链接/
+      : /Check: upload <code>answer\.pdf<\/code> and submit the repository URL on 希冀/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`USTC Compilers Jianmu Cup scope is consistent with Week 11 (${locale})`, async () => {
+    const coursePath = 'compilers/USTC-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lab = html.split('\n').find(line => /<li><strong>(?:Jianmu Cup|建木杯)/.test(line)) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 11|第 11 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const target = locale === 'zh' ? /将 SysY 编译为龙芯汇编/ : /compile SysY to Loongson assembly/
+    const scoring = locale === 'zh' ? /功能测试通过率、性能分数[^。]*答辩/ : /functional test pass rate(?:,| and) performance score[^.]*defense/
+    for (const section of [lab, week]) {
+      assert.match(section, target)
+      assert.match(section, scoring)
+    }
+    assert.match(week, locale === 'zh' ? /自拟扩展：/ : /Self-designed extension:/)
+    assert.doesNotMatch(lab, /original compilation tool|原创编译方向/)
+  })
+}
 
 const deepLearningAndSystemsPaths = [
   'deep-learning/CS224n', 'deep-learning/CS224w', 'deep-learning/CS230', 'deep-learning/CS231', 'deep-learning/CS285',
@@ -2622,6 +3257,266 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(guide.version, locale === 'en'
       ? /public offering covered here is Spring 2026.*2021 archive/i
       : /本指南核对的公开课次为 Spring 2026.*2021 归档/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('Cambridge Semantics separates the written exam from ungraded supervisions (' + locale + ')', async () => {
+    const coursePath = 'programming-languages-design/Cambridge-Semantics'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assessment = html.match(/<h3[^>]*>(?:Assignments and Project Work|作业与自拟练习)<\/h3>\s*<p>([^<]*)/)?.[1] || ''
+    assert.match(assessment, locale === 'zh'
+      ? /笔试对应 Paper 6 的第 9、10 题。官方建议安排 3 小时辅导，辅导不计分/
+      : /written assessment is Paper 6, Questions 9 and 10\. The syllabus recommends three hours of supervisions, which are ungraded/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('SJTU Compilers checks the full suite after implementing both algorithms in Week 10 (' + locale + ')', async () => {
+    const coursePath = 'compilers/SJTU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const week8 = html.match(/<h4[^>]*>(?:Week 8|第 8 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const week10 = html.match(/<h4[^>]*>(?:Week 10|第 10 周)[\s\S]*?(?=<h3)/)?.[0] || ''
+    const docker = html.split('\n').find(line => line.startsWith('<li><strong>Docker')) || ''
+    assert.match(docker, locale === 'zh'
+      ? /<code>grader\/<\/code> 和 <code>public-tests\/<\/code>.+登录.+<code>course\/materials<\/code>.+预构建镜像.+挂载/
+      : /<code>grader\/<\/code> and <code>public-tests\/<\/code>.+<code>course\/materials<\/code>.+course login.+prebuilt image.+mount/)
+    assert.match(week8, locale === 'zh'
+      ? /有课程权限时，在课程 Docker 镜像内用 grader 验证配置与必做功能点/
+      : /With course access, use the grader in the course Docker image to check the configuration and required language features/)
+    assert.match(week8, locale === 'zh'
+      ? /<code>compilerlab\.yaml<\/code> 校验无误，必做功能点测试通过/
+      : /<code>compilerlab\.yaml<\/code> validates and the required feature tests pass/)
+    assert.doesNotMatch(week8, /算法题|algorithm tests|public suite/i)
+    assert.match(week8, locale === 'zh'
+      ? /无课程账号时，按公开功能点表自建正反例，检查合法程序的运行结果和非法程序的诊断/
+      : /Without a course account, write positive and negative cases from the public feature list and check the run output for valid programs and diagnostics for invalid programs/)
+    assert.match(week10, locale === 'zh'
+      ? /用自设计语言实现两道算法题，将源码登记到 <code>compilerlab\.yaml<\/code> 的 <code>algorithms<\/code> 列表/
+      : /Implement both algorithms in the designed language and register the source files under <code>algorithms<\/code> in <code>compilerlab\.yaml<\/code>/)
+    assert.match(week10, locale === 'zh'
+      ? /有课程权限时，完整公开套件通过，包括功能点和两道算法题/
+      : /With course access, the full public suite passes, including the feature tests and both algorithm tasks/)
+    assert.match(week10, locale === 'zh'
+      ? /无课程账号时，运行两道算法题的公开样例，逐项比对实际输出和预期输出/
+      : /Without a course account, run the public samples for both algorithms and compare actual and expected outputs/)
+    assert.match(week10, locale === 'zh'
+      ? /把功能正反例和算法样例的结果记为自测/
+      : /record the feature case and algorithm sample results as self-tests/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Software Analysis distinguishes local and Docker grader prerequisites (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lines = html.split('\n')
+    const local = lines.find(line => /<li><strong>(?:Java and build tools|Java 与构建)/.test(line)) || ''
+    const grader = lines.find(line => /<li><strong>Docker grader/.test(line)) || ''
+
+    assert.match(local, locale === 'zh'
+      ? /需要 JDK 17\+、Python 3\.8\+ 和 Make/
+      : /requires JDK 17\+, Python 3\.8\+, and Make/)
+    assert.match(local, locale === 'zh'
+      ? /Make 调用仓库自带的 Gradle Wrapper（<code>\.\/gradlew<\/code>）/
+      : /Make invokes the bundled Gradle Wrapper \(<code>\.\/gradlew<\/code>\)/)
+    assert.match(grader, locale === 'zh'
+      ? /仅运行 Docker grader 时，本机只需 Python 和 Docker/
+      : /Running only the Docker grader requires just Python and Docker on the host/)
+  })
+
+  test(`PKU Software Analysis separates Docker self-testing and submission packaging (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/PKU-SoftwareAnalysis'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const week = html.match(/<h4[^>]*>(?:Week 8|第 8 周)[\s\S]*?(?=<h3)/)?.[0] || ''
+    assert.match(week, locale === 'zh'
+      ? /Docker grader 自测[\s\S]*在 <code>handout\/<\/code> 运行 <code>make package<\/code>/
+      : /Docker grader to self-test[\s\S]*run <code>make package<\/code> in <code>handout\/<\/code>/)
+    assert.match(week, locale === 'zh'
+      ? /可检查产出[^\n]*仓库根目录的 <code>submission\.tar\.gz<\/code>/
+      : /Checkable output[^\n]*<code>submission\.tar\.gz<\/code> in the repository root/)
+    assert.doesNotMatch(week, /package the assigned project with the container grader|用容器 grader 打包/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A2 includes the dynamic scoping and typed extensions write-ups (${locale})`, async t => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lines = html.split('\n')
+    const assignment = lines.find(line => line.startsWith('<li><strong>Lambda Theory')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 2|第 2 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const output = week.split('\n').find(line => /<strong>(?:Checkable output|可检查产出)/.test(line)) || ''
+
+    for (const [label, section] of [['assignment', assignment], ['week 2 output', output]] as const) {
+      await t.test(label, () => {
+        assert.match(section, locale === 'zh' ? /第 3 题[^。]*40%/ : /Problem 3[^.]*40%/)
+        assert.match(section, /40%[^.。\n]*<code>let<\/code>[^.。\n]*<code>rec<\/code>/)
+        assert.match(section, locale === 'zh'
+          ? /不安全[^。]*反例[^。]*说明[^。]*违反/
+          : /counterexample[^.]*unsafe[^.]*explain[^.]*violates/)
+        assert.match(section, locale === 'zh'
+          ? /证明另一套[^。]*进展性与保持性/
+          : /prove (?:both )?progress and preservation for the other/i)
+        assert.match(section, locale === 'zh'
+          ? /第 2\.2 题[^。]*15%[^。]*书面解答第 2 部分[^。]*保持动态作用域[^。]*<code>let<\/code>[^。]*操作语义/
+          : /Problem 2\.2[^\n]*?15%[^.]*operational semantics for <code>let<\/code> that preserve dynamic scoping in Part 2 of the written solution/i)
+        assert.match(section, locale === 'zh'
+          ? /第 2\.1 题[^。]*求值证明[^。]*书面解答第 2 部分/
+          : /Problem 2\.1[^.]*evaluation proof in Part 2 of the written solution/i)
+      })
+    }
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A5 checks the browser tests and the written WASM rules (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.split('\n').find(line => line.startsWith('<li><strong>WebAssembly')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 5|第 5 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    assert.match(assignment, /45%/)
+    for (const section of [assignment, week]) {
+      assert.match(section, locale === 'zh'
+        ? /<code>mystery\.wat<\/code>[^。\n]*通过浏览器测试/
+        : /<code>mystery\.wat<\/code>[^.\n]*pass(?:es)? (?:the )?browser tests/)
+      assert.match(section, /<code>if<\/code>.*<code>for<\/code>.*<code>try<\/code>\/<code>except<\/code>/)
+      assert.match(section, locale === 'zh'
+        ? /类型规则与单步求值规则[^。\n]*<code>assign5\/written\/solution\.tex<\/code>/
+        : /typing and small-step evaluation rules[^.\n]*<code>assign5\/written\/solution\.tex<\/code>/)
+      assert.match(section, locale === 'zh' ? /控制流完整性/ : /control-flow integrity/)
+    }
+    assert.doesNotMatch(week, /Valid WebAssembly for all extension cases|所有扩展用例均有合法模块/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A6 includes the Problem 1 write-up and linear type checker (${locale})`, async (t) => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.split('\n').find(line => line.startsWith('<li><strong>Linear Types')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 6|第 6 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    assert.match(assignment, locale === 'zh'
+      ? /第 1 题（占作业 60%）[^。]*第 1\.1 节（占作业 20%）[^。]*Wadler/
+      : /Problem 1 \(60% of the assignment\)[^.]*Section 1\.1 \(20% of the assignment\)[^.]*Wadler/)
+    assert.match(assignment, locale === 'zh'
+      ? /给出示例程序的类型或解释为何无法定型/
+      : /give each example program’s type or explain why it cannot be typed/)
+    assert.match(assignment, locale === 'zh'
+      ? /产出：第 1 题书面答案与通过测试的两部分程序/
+      : /Output is the Problem 1 write-up and both tested programs/)
+    assert.match(assignment, /<code>assign6\.zip<\/code>/)
+    assert.match(week, /Wadler[\s\S]*<code>Concat<\/code>/)
+    assert.match(week, locale === 'zh'
+      ? /可检查产出：<\/strong> 第 1 题书面答案齐备，两组测试通过/
+      : /Checkable output:<\/strong> The Problem 1 write-up is complete and both test suites pass/)
+
+    const section13 = locale === 'zh' ? /第 1\.3 节[^。]*占作业 20%/ : /Section 1\.3[^.]*20% of the assignment/
+    const linearTypeChecker = locale === 'zh'
+      ? /改造 <code>assign6\/program\/ocaml\/src\/slang\.ml<\/code> 的类型检查器，要求每个绑定变量恰好使用一次，函数调用次数不受限制/
+      : /update the type checker in <code>assign6\/program\/ocaml\/src\/slang\.ml<\/code> so each bound variable is used exactly once and functions may be called any number of times/i
+    const rejectsBothCases = locale === 'zh'
+      ? /拒绝重复使用变量的 <code>p_overused_var<\/code> 和未使用变量的 <code>p_unused_var<\/code>/
+      : /reject <code>p_overused_var<\/code> for repeated use and <code>p_unused_var<\/code> for an unused binding/i
+
+    await t.test('assignment checklist', () => {
+      assert.match(assignment, section13)
+      assert.match(assignment, linearTypeChecker)
+      assert.match(assignment, rejectsBothCases)
+    })
+    await t.test('week 6 practice and output', () => {
+      const practice = week.split('\n').find(line => /<strong>(?:Practice:|练习：)<\/strong>/.test(line)) || ''
+      const output = week.split('\n').find(line => /<strong>(?:Checkable output:|可检查产出：)<\/strong>/.test(line)) || ''
+      assert.match(practice, section13)
+      assert.match(practice, linearTypeChecker)
+      assert.match(output, rejectsBothCases)
+    })
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS242 A7 independently verifies async reading and pointer uses (${locale})`, async () => {
+    const coursePath = 'programming-languages-design/CS242'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const assignment = html.split('\n').find(line => line.startsWith('<li><strong>Futures')) || ''
+    const week = html.match(/<h4[^>]*>(?:Week 7|第 7 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    for (const section of [assignment, week]) {
+      assert.match(section, locale === 'zh'
+        ? /<code>FileReader<\/code>[^。]*异步读取文件/
+        : /<code>FileReader<\/code>[^.]*read files asynchronously/)
+      assert.match(section, locale === 'zh'
+        ? /<code>UseCounter<\/code>[^。]*统计[^。]*引用的次数/
+        : /<code>UseCounter<\/code>[^.]*count how many times a reference is created/)
+      assert.match(section, locale === 'zh'
+        ? /取消 <code>tests\/usecount_tests\.rs<\/code> 中的测试注释后运行 <code>cargo test<\/code>/
+        : /Uncomment the tests in <code>tests\/usecount_tests\.rs<\/code> before running <code>cargo test<\/code>/)
+    }
+    assert.doesNotMatch(week, /where time and allocations|时间与分配热点/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Compilers links the original GitHub profile in the attribution (${locale})`, async () => {
+    const coursePath = 'compilers/PKU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const attribution = html.split('\n').find(line => line.startsWith('<p>') && line.includes('@PKUFlyingPig')) || ''
+    assert.match(attribution, /<a href="https:\/\/github\.com\/MaxXSoft"(?:\s[^>]*)?>@MaxXing<\/a>/)
+    assert.match(html, /href="https:\/\/blog\.maxxsoft\.net\/index\.php\/archives\/145\/"/)
+  })
+
+  test(`PKU Compilers checks short-circuit IR in Lv6 and call side effects in Lv8 (${locale})`, async () => {
+    const coursePath = 'compilers/PKU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const levels = html.split('\n')
+    const lv3 = levels.find(line => line.startsWith('<li><strong>Lv3')) || ''
+    const lv6 = levels.find(line => line.startsWith('<li><strong>Lv6')) || ''
+    const lv8 = levels.find(line => line.startsWith('<li><strong>Lv8')) || ''
+    const week7 = html.match(/<h4[^>]*>(?:Week 7|第 7 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const week9 = html.match(/<h4[^>]*>(?:Week 9|第 9 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+
+    assert.match(lv3, locale === 'zh' ? /检查：.*运算符优先级、布尔转换/ : /Check:.*operator precedence and boolean conversion/)
+    assert.doesNotMatch(lv3, /short-circuit|短路/)
+    for (const section of [lv6, week7]) {
+      assert.match(section, /short-circuit|短路/)
+      assert.match(section, locale === 'zh'
+        ? /嵌套条件.*IR 分支.*跳过右操作数/
+        : /nested conditionals.*IR branches.*skip the right operand/)
+      assert.doesNotMatch(section, /side effect|side-effect|副作用/)
+    }
+    for (const section of [lv8, week9]) {
+      assert.match(section, locale === 'zh'
+        ? /短路时.*跳过右操作数.*函数调用.*副作用/
+        : /short-circuiting.*skips.*right-hand function call.*side effects/)
+    }
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`PKU Compilers checks shadowing only after introducing nested blocks in Lv5 (${locale})`, async () => {
+    const coursePath = 'compilers/PKU-Compilers'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const lv4 = html.split('\n').find(line => line.startsWith('<li><strong>Lv4')) || ''
+    const lv5 = html.split('\n').find(line => line.startsWith('<li><strong>Lv5')) || ''
+    const week5 = html.match(/<h4[^>]*>(?:Week 5|第 5 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    const week6 = html.match(/<h4[^>]*>(?:Week 6|第 6 周)[\s\S]*?(?=<h4)/)?.[0] || ''
+    for (const section of [lv4, week5]) {
+      assert.match(section, locale === 'zh' ? /声明、初始化与赋值/ : /declarations, initializers and assignments/)
+      assert.doesNotMatch(section, /shadow|遮蔽/)
+    }
+    for (const section of [lv5, week6]) {
+      assert.match(section, locale === 'zh' ? /内层同名绑定遮蔽外层绑定/ : /inner bindings shadow outer bindings of the same name/)
+    }
   })
 }
 
