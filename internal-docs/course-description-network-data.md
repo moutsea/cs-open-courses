@@ -342,6 +342,19 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1124/1124）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
 - Chromium 在 375px 视口加载生产 HTML 和 CSS，整卡 22 个课程页的元数据、双语互链、JSON-LD、八周计划与 40 处既有正文检查通过，无文档级横向溢出。两种语言的 15-799 速览、展开后的 FAQ、FAQPage JSON-LD、课次语言及可见项目命令均通过。未运行课程作业。
 
+## 第十八轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `8930ba9abc984ba189a94da9f0851ee0fa6a4a73`，修前 PR #15 为 `8a676891ac066f310b80b8ffba1c70c89de1542c`。整卡仍覆盖 28 个文件和 11 对双语课程。
+
+| 评审项与提交 | 核验依据及修正 | 双语回归 |
+| --- | --- | --- |
+| FAIL · MIT 6.824 · `d42c36f` | [官方 Lab 5A](https://pdos.csail.mit.edu/6.824/labs/lab-shard1.html) 给出 `TestStaticOneShardGroup5A` 的运行示例。双语正文说明该测试在固定配置和可靠网络下验证单个分片组的读写，原有测试命令及 5D 要求保留。 | 新增的双语正文断言修前 0/2，修后 2/2。同名的其余 4 项既有检查继续通过。 |
+| P1 · CS346 · `7d2f691` | 只改双语资源列表中的课程网站。事实提取按资源顺序供速览、FAQ、FAQPage JSON-LD 和 Course `sameAs` 使用。[Spring 2015 归档](https://web.archive.org/web/20260924064932/https://web.stanford.edu/class/cs346/2015/) 实测 HTTP 200，原址实测 HTTP 404，以正文代码保留地址和 2026-12-21 的记录。RedBase 项目归档保持原样。 | 双语断言覆盖正文、速览、可见 FAQ 和两类结构化数据。修前 0/2，修后 2/2。 |
+
+- 正文提交后重生派生数据。296 条修订中只更新两门课程的四份双语记录，搜索索引和目录路由无差异。标准构建重生后三份文件的 SHA-256 一致。
+- 串行通过 `npm run test:seo`（1126/1126）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）和 `git diff --check`。构建仍提示 Next.js 的 `middleware` 命名弃用。
+- Chromium 以 375px 视口加载生产 HTML 与 CSS，整卡 22 页的元数据、双语链接、JSON-LD、八周计划与 40 处既有正文检查通过，无文档级横向溢出。另核对两种语言的 Lab 5 描述与相邻命令，以及 CS346 正文、速览、展开后的 FAQ 和结构化数据。未运行课程实验。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
