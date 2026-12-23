@@ -319,6 +319,19 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1022/1022）、`npm run test:ui`（32/32）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建仍提示 Next.js `middleware` 命名弃用。
 - Chromium 在 375px 视口加载本地构建的 HTML 和 CSS。全卡 22 页的标题与描述、canonical、双语互链、课程 JSON-LD 和八周计划均通过，另复核 40 处课程段落，无文档级横向溢出。两种语言的 CS144 页面均保留三本选读及无指定教材说明，可见 FAQ 和 FAQPage JSON-LD 均没有教材问答。未运行课程作业或专用硬件。
 
+## 第十六轮评审返工
+
+2026-12-23（新加坡时间）复核。修前 PR #15 为 `1104ebb1a0218c01bf2730ac4d7b8893731d376e`。合并提交 `73ff2ea` 纳入 `main` 的 `8930ba9abc984ba189a94da9f0851ee0fa6a4a73`，解决 `tests/seo.test.ts` 一处冲突。CS149 与主分支的 Cambridge 等用例均保留。相对新基线，整卡仍覆盖 28 个文件和 11 对双语课程。
+
+| 评审项与提交 | 核验依据及修正 | 双语回归 |
+| --- | --- | --- |
+| MIT 6.824 · `89a0952` | [Spring 2026 官网](https://pdos.csail.mit.edu/6.824/) 列明 6.1910 加 6.1800 或 6.1810 中的一门，接受同等基础，并说明编程经验有助于实验。统一双语简介、概述和学习指南。简介经 `extractCourseFacts` 进入速览、FAQ、课程对比和 Course JSON-LD。 | 修前 2 项失败，修后 2 项通过。 |
+| CS168 · `6442bd2` | [Project 3 Workflow](https://fa26.cs168.io/proj3/#workflow) 列出 `leo`、`datacenter` 和 `sensor`，起始仓库的 [Makefile help](https://github.com/berkeley-cs168/cs168-fa26-transport-it-your-way-student/blob/main/Makefile#L25) 示例为 `make run SCENARIO=leo`。双语第 7 周和 Project 3 都给出可复制的命令，项目段另列替换值。Bash 参数检查中旧命令退出 127，新示例及两种替换值均向 `make` 传递 `run` 和一个 `SCENARIO` 参数。 | 修前 4 项失败，修后 4 项通过，覆盖双语两处渲染后的示例。 |
+
+- 正文提交后运行 `npm run data:generate`。296 条版本记录中只更新 MIT 6.824 和 CS168 的四份双语修订，148 条搜索记录中只更新 MIT 6.824 的双语摘要，目录路由无差异。标准构建重生后三份文件的校验和一致。
+- 串行通过 `npm run test:seo`（1122/1122）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建保留已有的 Next.js `middleware` 命名弃用提示。
+- Chromium 以 375px 视口加载标准构建的 HTML 和 CSS。整卡 22 个课程页的元数据、双语链接、JSON-LD、八周计划及 40 处既有正文断言通过，无文档级横向溢出。另外核对双语 MIT 速览、可见 FAQ、两类 JSON-LD、学习指南、分类对比卡片及表格，以及双语 CS168 可复制命令。环境未安装 `make`，未运行 ns-3 或课程作业。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS144 先修和教材 FAQ 及 CS168 Fall 2026 主页断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
