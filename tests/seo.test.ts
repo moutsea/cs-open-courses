@@ -4448,6 +4448,24 @@ test('Nand2Tetris Projects 9 and 12 require a chosen Jack app and Pong integrati
 })
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS162 Week 1 and Project 0 cover the Pintos fix and required deliverables (${locale})`, async () => {
+    const coursePath = 'operating-systems/CS162'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>Project 0[^<]*<\/strong>.*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, project]) {
+      assert.match(section, /fix the Pintos kernel|修复 Pintos 内核/i)
+      for (const name of ['do-nothing', 'do-not-much', 'stack-align-v', 'practice-rc']) {
+        assert.ok(section.includes(`<code>${name}</code>`), `missing rendered test ${name}`)
+      }
+      assert.match(section, /17 written questions|17 道书面题/)
+    }
+    assert.match(project, /stack alignment|栈对齐/)
+    assert.match(project, /<code>i \+ 1<\/code>/)
+    assert.match(project, /href="https:\/\/cs162\.org\/static\/proj\/proj-pregame\/docs\/deliverables\/"/)
+  })
+
   test(`CS162 Project 3 supports extensible files with noncontiguous blocks (${locale})`, async () => {
     const coursePath = 'operating-systems/CS162'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
