@@ -411,6 +411,20 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,234 项。SEO 906 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
 
+## CA 与 DDCA 实验验收复审返工（2026-12-23）
+
+本轮退回版本为 `8391d7c694530ee1b04b3c140f3e7aa4b441339a`。完整 C06 复审从 `96185f9758d2688228dda7f453be7279300cce24` 起算，覆盖四个系统分类的 32 份双语正文及 7 个配套文件。
+
+- `7df18c0` 按 [ETH Fall 2026 实验讲义](https://safari.ethz.ch/architecture/fall2026/doku.php?id=labs)修订双语 CA。Lab 1 §§4–8、11 要求实现 L2、DRAM 时序、两级写回和刷新，用 `make run` 核对输出，提交写回和刷新报告。配置探索列为加分。Lab 3 的 FCFS、ATLAS、BLISS 实现及基线比较和 Lab 4 的 TLB、LLC 替换与 DRAM 感知分配同时写入周计划与实验栏。
+- `6b6b97f` 按 [ETH Spring 2026 实验讲义](https://safari.ethz.ch/digitaltechnik/spring2026/doku.php?id=labs)修订双语 DDCA 正文和指南。Lab 5 使用表 1 的七项运算、`Result`、`Zero` 以及 Part 3 的资源和时序评估。Lab 9 按 To Do 扩展 MIPS，记录扩展前后性能，复测原有指令及 `$t2` 的结果。
+- `c3686df` 独立改写 CA 英文资源段，区分同学期讲义和起始代码的实验用途，以及旧录像对数据通路、流水线的复习用途。原有中文核验保留。
+
+六条定向渲染回归在退回版为 1/6 通过，在修订版为 6/6 通过。已从四份生产 HTML 的 `article` 核对双语实验判据与 CA 资源说明。验收覆盖页面文案和渲染，未执行课程实验。
+
+重新生成 148 条搜索记录和 296 条修订记录。搜索索引和目录路由表内容未变。逐条比对 434 个生产 sitemap URL，只有双语 CA 和 DDCA 的四个 `lastmod` 更新为 `2026-12-23T05:21:42.000Z`。双语 6.042J 均保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,239 项。SEO 911 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 和 Git 差异检查通过。构建仍有既存的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。NJUOS 仓库地址的窄屏裁切为本轮非阻塞项，暂未改动。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
