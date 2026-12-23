@@ -17,6 +17,7 @@ import { buildDynamicRoutePath } from '../src/lib/pathUtils'
 import { absoluteUrl, localizedPath } from '../src/lib/seo'
 import { buildCourseCatalog, buildSearchIndex } from '../src/lib/searchIndex'
 import { generateMetadata } from '../src/app/[locale]/course/[...path]/page'
+import { categoryFaqs } from '../src/data/category-guides'
 import { courseGuides } from '../src/data/course-guides'
 import searchIndex from '../src/data/generated/course-search-index.json'
 import catalogRoutes from '../src/data/generated/catalog-routes.json'
@@ -3833,5 +3834,839 @@ for (const locale of ['en', 'zh'] as const) {
     assert.doesNotMatch(schedule, locale === 'en'
       ? /ceremony[^.]*January 30/
       : /1 月 30 日[^。]*颁奖|1 月 29 日[^。]*公布[^。]*半决赛/)
+  })
+}
+
+const systemsRecheckedPaths = new Set([
+  'computer-architecture/DDCA', 'operating-systems/COS318', 'operating-systems/NJUOS'
+])
+
+const systemsCoursePaths = [
+  'electronics-basics/EE16', 'electronics-basics/Signals_and_Systems_AVO', 'electronics-basics/signal',
+  'computer-architecture/CA', 'computer-architecture/CS61C', 'computer-architecture/DDCA', 'computer-architecture/N2T', 'computer-architecture/Princeton-Computer-Architecture',
+  'computer-systems-basics/COS217', 'computer-systems-basics/CS110', 'computer-systems-basics/CSAPP',
+  'operating-systems/COS318', 'operating-systems/CS162', 'operating-systems/HITOS', 'operating-systems/MIT6.S081', 'operating-systems/NJUOS'
+] as const
+
+const guidePaths = [
+  'computer-architecture/DDCA', 'computer-architecture/CS61C', 'computer-systems-basics/CSAPP',
+  'operating-systems/CS162', 'operating-systems/MIT6.S081', 'operating-systems/NJUOS'
+] as const
+
+function scanTextForWording(markdown: string): { body: string; oldNarration: RegExp[] } {
+  const oldNarration = [
+    /I took the version/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i, /I graduated/i,
+    /my college/i, /my laptop/i, /why I wrote/i, /nothing to do with me/i,
+    /我的理解/, /我推荐/, /我选择/, /我的笔记本/, /我的学院/, /我当时/, /本人不承担/, /与本人毫无关系/,
+    /公众号/, /加微信/, /微信号/, /WeChat ID/i, /liangtangjhz/i
+  ]
+  const body = markdown
+    .replace(/^# .*$/m, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]*`/g, '')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/I\/O/g, '')
+    .replace(/Part I\b/g, '')
+    .replace(/\bNand2Tetris I\b/g, '')
+    .replace(/Virtual machine I\b/g, 'Virtual machine')
+    .replace(/compiler I\b/g, 'compiler')
+    .replace(/虚拟机\s*I+/g, '虚拟机')
+    .replace(/编译器\s*I+/g, '编译器')
+    .replace(/《程序员的自我修养[^》]*》/g, '')
+  return { body, oldNarration }
+}
+
+test('electronics, architecture, systems and OS rewrites keep complete metadata, weekly plans, clean wording and derived indexes', async () => {
+  const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const searchIndex = await buildSearchIndex()
+  const assertClean = (value: string, label: string) => {
+    const { body, oldNarration } = scanTextForWording(value)
+    assert.doesNotMatch(body, englishFirstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(body, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldNarration) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    for (const coursePath of systemsCoursePaths) {
+      const label = `${locale}/${coursePath}`
+      const { course, facts } = await loadCourse(locale, coursePath)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: SEO description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: SEO description must end with punctuation`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: SEO description truncated`)
+      assertClean(seo.description, `${label}: SEO description`)
+
+      const summary = (locale === 'zh' ? course.summary : course.summaryEn) || ''
+      assert.ok(summary && [...summary].length <= 150, `${label}: complete summary`)
+      assert.match(summary, /[.!?。！？]$/, `${label}: summary must end with punctuation`)
+      assert.doesNotMatch(summary, /\.\.\.|…/, `${label}: summary truncated`)
+      assertClean(summary, `${label}: summary`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const content = course.content
+      assert.ok(content.includes(systemsRecheckedPaths.has(coursePath) ? '2026-12-23' : '2026-12-21'), `${label}: visible check date`)
+      assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID/i, `${label}: contact or promotion residue`)
+      assertClean(content, `${label}: body`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周[：:]/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      assert.ok(weeks.length >= 8, `${label}: weekly plan count`)
+      for (const marker of markers) {
+        assert.equal(content.split(marker).length - 1, weeks.length, `${label}: ${marker} count`)
+      }
+      assert.match(content, /Pitfalls:|易错点/, `${label}: course-specific pitfalls`)
+    }
+  }
+
+  for (const coursePath of systemsCoursePaths) {
+    const [zh, en] = await Promise.all([loadCourse('zh', coursePath), loadCourse('en', coursePath)])
+    const entry = searchIndex.find(item => item.path === coursePath)
+    assert.ok(entry, `${coursePath}: generated search entry`)
+    assert.equal(entry.title, zh.course.title, `${coursePath}: search title`)
+    assert.equal(entry.titleEn, en.course.title, `${coursePath}: search titleEn`)
+    assert.equal(entry.summary, zh.course.summary, `${coursePath}: search Chinese summary`)
+    assert.equal(entry.summaryEn, en.course.summaryEn, `${coursePath}: search English summary`)
+    assert.equal(entry.university, en.course.university, `${coursePath}: search university`)
+    assert.equal(entry.programmingLanguage, en.course.programmingLanguage, `${coursePath}: search language`)
+    for (const value of [entry.summary!, entry.summaryEn!]) {
+      assert.doesNotMatch(value, /\.\.\.|…/, `${coursePath}: search summary truncated`)
+      assert.match(value, /[.!?。！？]$/, `${coursePath}: search summary complete`)
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const catalog = buildCourseCatalog(locale)
+    for (const categorySlug of ['electronics-basics', 'computer-architecture', 'computer-systems-basics', 'operating-systems']) {
+      const category = catalog.find(item => item.slug === categorySlug)
+      assert.ok(category, `${locale}: missing category ${categorySlug}`)
+      const expected = systemsCoursePaths.filter(path => path.startsWith(`${categorySlug}/`))
+      assert.equal(category.courses.length, expected.length, `${locale}/${categorySlug}: catalog size`)
+      for (const coursePath of expected) {
+        const entry = category.courses.find(course => course.path === coursePath)
+        assert.ok(entry, `${locale}/${coursePath}: catalog entry`)
+        assert.ok(entry.summary && entry.summaryEn, `${locale}/${coursePath}: catalog summaries`)
+        assert.ok(entry.description, `${locale}/${coursePath}: catalog description`)
+      }
+    }
+  }
+
+  for (const coursePath of guidePaths) {
+    const guide = courseGuides[coursePath]
+    assert.equal(guide.updatedAt, systemsRecheckedPaths.has(coursePath) ? '2026-12-23' : '2026-12-21', `${coursePath}: guide check date`)
+    for (const locale of ['en', 'zh'] as const) {
+      const text = guide[locale]
+      assert.ok(text, `${coursePath}/${locale}: guide text`)
+      assert.ok([...text.description].length <= 158, `${coursePath}/${locale}: guide description too long`)
+      assert.match(text.description, /[.!?。！？]$/, `${coursePath}/${locale}: guide description punctuation`)
+      assert.doesNotMatch(text.description, /\.\.\.|…/, `${coursePath}/${locale}: guide description truncated`)
+      assertClean(text.description, `${coursePath}/${locale}: guide description`)
+    }
+  }
+})
+
+test('C06 sitemap dates reflect the rechecked courses and retain the 6.042J revision', () => {
+  const entries = new Map(sitemap().map(entry => [entry.url, entry.lastModified]))
+  for (const locale of ['en', 'zh'] as const) {
+    for (const coursePath of systemsRecheckedPaths) {
+      const url = absoluteUrl(localizedPath(locale, `/course/${coursePath}`))
+      assert.match(String(entries.get(url)), /^2026-12-23T/, url)
+    }
+    const mathUrl = absoluteUrl(localizedPath(locale, '/course/advanced-mathematics/6.042J'))
+    assert.equal(entries.get(mathUrl), '2026-12-22T09:04:56.000Z')
+  }
+})
+
+test('systems rewrites document verified versions, lab environments, access limits and preserved facts', async () => {
+  const cases: Array<[string, RegExp[], RegExp[]]> = [
+    ['electronics-basics/EE16', [/EECS 16A/, /S1XT33N/, /Arduino Leonardo/, /Spring 2024/, /CalNet/],
+      [/EECS 16A/, /S1XT33N/, /Arduino Leonardo/, /2024 春季/, /CalNet/]],
+    ['electronics-basics/Signals_and_Systems_AVO', [/RES\.6-007/, /Spring 2011/, /26 problem sets/, /Oppenheim/],
+      [/RES\.6-007/, /2011 春季/, /26 套/, /Oppenheim/]],
+    ['electronics-basics/signal', [/Fall 2019/, /six .*labs|six labs/i, /CalNet/, /Hubble/, /heart-rate/],
+      [/Fall 2019/, /六个/, /CalNet/, /哈勃/, /心率/]],
+    ['computer-architecture/CA', [/Fall 2026/, /SystemVerilog/, /Ramulator2/, /processing-in-memory/, /Moodle/],
+      [/Fall 2026/, /SystemVerilog/, /Ramulator2/, /存内计算/, /Moodle/]],
+    ['computer-architecture/CS61C', [/Fall 2026/, /snek/, /CS61Classify/, /CS61CPU/, /61kaChow/, /Venus/, /Logisim/, /CS61B/],
+      [/Fall 2026/, /snek/, /CS61Classify/, /CS61CPU/, /61kaChow/, /Venus/, /Logisim/, /CS61B/]],
+    ['computer-architecture/DDCA', [/Spring 2026/, /nine labs/, /Basys 3/, /Vivado/, /Lab 9/],
+      [/Spring 2026/, /九个/, /Basys 3/, /Vivado/, /实验 9/]],
+    ['computer-architecture/N2T', [/12 projects/, /Part I/, /Part II/, /\.tst/, /\.cmp/, /software suite/i],
+      [/12 个项目/, /Part I/, /Part II/, /\.tst/, /\.cmp/, /Software Suite/]],
+    ['computer-architecture/Princeton-Computer-Architecture', [/Coursera/, /free/, /no certificate/, /self-designed/],
+      [/Coursera/, /免费/, /不提供证书/, /自拟练习/]],
+    ['computer-systems-basics/COS217', [/Fall 2026/, /seven programming assignments|seven assignments/i, /armlab/, /gcc217/, /ARMv8|ARM64/],
+      [/Fall 2026/, /7 个/, /armlab/, /gcc217/, /ARMv8|ARM64/]],
+    ['computer-systems-basics/CS110', [/Winter 2020 archive/, /7 labs|seven labs/i, /8 assignments|eight assignments/i, /Saltzer/, /ThreadPool/, /Proxy/, /MapReduce/],
+      [/Winter 2020/, /7 个实验/, /8 个作业/, /Saltzer/, /ThreadPool/, /代理/, /MapReduce/]],
+    ['computer-systems-basics/CSAPP', [/L0-L8/, /Autolab/, /timed out/, /50%/, /11 .*skeleton|11 open lab/i],
+      [/L0[-–]L8/, /Autolab/, /超时/, /50%/, /11 个/]],
+    ['operating-systems/COS318', [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /pairs for Projects 1–3.*teams of three for Projects 4–6/i],
+      [/Fall 2020/, /Fall 2021/, /404/, /Bochs/, /createimage/, /项目 1–3 由双人组完成.*重新组成三人组完成项目 4–6/]],
+    ['operating-systems/CS162', [/Fall 2026/, /Project 0 Pregame/, /Project 1 User Programs/, /Project 2 Threads/, /Project 3 File Systems/, /Homework 0-6/],
+      [/Fall 2026/, /Project 0 Pregame/, /Project 1 User Programs/, /Project 2 Threads/, /Project 3 File Systems/, /Homework 0–6/]],
+    ['operating-systems/HITOS', [/41 lessons/, /12 accompanying experiments/, /Linux 0\.11/, /Bochs/, /nine browser-based Linux 0\.11 lab units/],
+      [/41 讲/, /12 个配套实验/, /Linux 0\.11/, /Bochs/, /九个/]],
+    ['operating-systems/MIT6.S081', [/Fall 2026/, /nine labs/, /Fall 2025 archive/, /2021 6\.S081 archive|Fall 2021 6\.S081 archive/i, /QEMU 7\.2\+/, /GDB 8\.3\+/, /thread lab/],
+      [/Fall 2026/, /9 个实验/, /Fall 2025 归档/, /6\.S081 2021 归档|Fall 2021 的 6\.S081 归档/, /QEMU 7\.2\+/, /GDB 8\.3\+/, /thread 实验/]],
+    ['operating-systems/NJUOS', [/Spring 2026/, /M1 labyrinth/, /M9 libkvdb/, /Online Judge/, /Ubuntu 22\.04/, /GCC 11\.4\.0/, /2026-07-31/],
+      [/Spring 2026|2026 春季/, /M1 labyrinth/, /M9 libkvdb/, /Online Judge/, /Ubuntu 22\.04/, /GCC 11\.4\.0/, /2026-07-31/]]
+  ]
+  for (const [coursePath, enPatterns, zhPatterns] of cases) {
+    for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
+      const { course } = await loadCourse(locale, coursePath)
+      for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+    }
+  }
+
+  const ca = await loadCourse('en', 'computer-architecture/CA')
+  assert.equal(ca.course.difficulty, 'Intermediate')
+  assert.equal(ca.facts.resources.find(resource => resource.kind === 'textbook')?.available, false)
+  assert.doesNotMatch(getCourseSeo(ca.course, 'en', ca.facts).title, /Textbook|教材/)
+
+  const ee16 = await loadCourse('en', 'electronics-basics/EE16')
+  for (const [kind, url] of [
+    ['website', 'https://eecs16b.org/'],
+    ['textbook', 'https://eecs16b.org/#notes'],
+    ['assignment', 'https://eecs16b.org/#schedule']
+  ]) assert.ok(ee16.facts.resources.some(resource => resource.kind === kind && resource.url === url), url)
+
+  const hitos = await loadCourse('en', 'operating-systems/HITOS')
+  assert.equal(hitos.facts.hours, '100 hours+')
+
+  for (const locale of ['en', 'zh'] as const) {
+    const n2t = await loadCourse(locale, 'computer-architecture/N2T')
+    const textbooks = n2t.facts.resources.filter(resource => resource.kind === 'textbook' && resource.url)
+    assert.equal(textbooks.length, 1)
+    assert.match(textbooks[0].url, /PKUFlyingPig\/NandToTetris/)
+  }
+
+  const csapp = await loadCourse('en', 'computer-systems-basics/CSAPP')
+  assert.ok(csapp.facts.resources.some(resource => resource.kind === 'video' &&
+    resource.url === 'https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22b96d90ae-9871-4fae-91e2-b1627b43e25e%22'))
+  const cos318zh = await loadCourse('zh', 'operating-systems/COS318')
+  assert.ok(cos318zh.facts.resources.some(resource => resource.kind === 'assignment' &&
+    resource.url === 'https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects.html'))
+  const mit = await loadCourse('en', 'operating-systems/MIT6.S081')
+  const mitProvider = courseSchema(mit.course, 'en', mit.facts).provider
+  assert.equal(Array.isArray(mitProvider) ? mitProvider[0]?.name : mitProvider?.name, 'Massachusetts Institute of Technology (MIT)')
+
+  for (const locale of ['en', 'zh'] as const) {
+    const coursePath = 'computer-architecture/CS61C'
+    const { course } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(course.content, { locale, coursePath }, { removeFirstHeading: true })
+    const cs61bHref = localizedPath(locale, '/course/data-structures-algorithms/CS61B')
+    assert.match(html, new RegExp(`<a[^>]*href="${cs61bHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>CS61B</a>`), `${locale}: CS61C to CS61B link`)
+    assert.match(course.content, /\[CS61B\]\(\.\.\/data-structures-algorithms\/CS61B\.md\)/, `${locale}: CS61C source link`)
+    if (locale === 'zh') {
+      const n2tHref = localizedPath(locale, '/course/computer-architecture/N2T')
+      assert.match(html, new RegExp(`<a[^>]*href="${n2tHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>Nand2Tetris</a>`), `${locale}: CS61C to N2T link`)
+    } else {
+      assert.match(html, /<a[^>]*href="https:\/\/github\.com\/PKUFlyingPig\/cs-self-learning[^"]*"[^>]*>Nand2Tetris<\/a>/, 'en: CS61C Nand2Tetris link')
+    }
+  }
+})
+
+test('MIT xv6 study plans and guides use matching Fall 2026 lab branches', async () => {
+  const coursePath = 'operating-systems/MIT6.S081'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const weekOne = course.content.match(/^### (?:Week 1:|第 1 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    assert.match(weekOne, /git clone git:\/\/g\.csail\.mit\.edu\/xv6-labs-2026/, locale)
+    assert.match(weekOne, /git checkout util[\s\S]*make qemu[\s\S]*make grade/, locale)
+    assert.doesNotMatch(weekOne, /mit-pdos\/xv6-riscv/, locale)
+    assert.match(course.content, /Lab util[^\n]*sixfive[^\n]*memdump[^\n]*find -exec/, locale)
+    assert.match(course.content, /git checkout syscall[^\n]*sandbox/, locale)
+    assert.match(course.content, /Lab syscall[^\n]*interpose[^\n]*sandbox/, locale)
+    assert.match(course.content, /git checkout net[^\n]*Tulip/, locale)
+    assert.match(course.content, /Lab net[^\n]*kernel\/tulip\.c[^\n]*nettest/, locale)
+    assert.doesNotMatch(course.content, /\bsysinfo\b|virtio-net|e1000_transmit/, locale)
+    const archivedCount = locale === 'en' ? /10[- ]lab|10 labs/ : /10 个实验/
+    assert.match(course.content, archivedCount, locale)
+
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, `${locale}: missing xv6 guide`)
+    assert.match(guide.steps[0], /xv6-labs-2026[^\n]*\butil\b[^\n]*make grade/, locale)
+    assert.match(guide.version, archivedCount, locale)
+  }
+})
+
+test('Nand2Tetris Project 7 tests VM input and translated assembly in their respective emulators', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-architecture/N2T')
+    const weekFive = course.content.match(/^### (?:Week 5:|第 5 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    const output = weekFive.split('\n').find(line => /Checkable output|可检查产出/.test(line)) ?? ''
+    assert.match(output, /VM (?:Emulator|模拟器)[^.;。；]*`\.vm`/i, locale)
+    const cpuCheck = output.match(/CPU (?:Emulator|模拟器).*/i)?.[0] ?? ''
+    for (const extension of ['.asm', '.tst', '.cmp']) assert.ok(cpuCheck.includes(extension), `${locale}: ${extension}`)
+  }
+})
+
+test('Chinese CA explains when to use the current lab handouts and archived recordings', async () => {
+  const coursePath = 'computer-architecture/CA'
+  const { content, contentLocale } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+  const resources = html.match(/<h2[^>]*>资源汇总<\/h2>\s*<p>(.*?)<\/p>/)?.[1] ?? ''
+  assert.match(resources, /做实验.*所选学期的讲义.*旧版录像.*复习.*核对实验要求/)
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`MIT 6.S081 distinguishes the historical lab solutions from the Rust port (${locale})`, async () => {
+    const coursePath = 'operating-systems/MIT6.S081'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const paragraph = html.match(/<p>[^\n]*href="https:\/\/github\.com\/KuangjuX\/xv6-riscv-solution"[^\n]*<\/p>/)?.[0] ?? ''
+    assert.match(paragraph, /KuangjuX/)
+    assert.match(paragraph, /href="https:\/\/github\.com\/Ko-oK-OS\/xv6-rust"/)
+    assert.match(paragraph, locale === 'zh' ? /历史实验.*核对自己的实现.*对照阅读.*Fall 2026/ : /historical labs.*check your implementation.*compare.*Fall 2026/)
+  })
+}
+
+test('Chinese CSAPP retains eleven restored resources and omits the Attack Lab tutorial', async () => {
+  const coursePath = 'computer-systems-basics/CSAPP'
+  const { course, facts } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(course.content, { locale: 'zh', coursePath }, { removeFirstHeading: true })
+  const courseVideo = 'https://www.bilibili.com/video/BV1iW411d7hd'
+  const panopto = 'https://scs.hosted.panopto.com/Panopto/Pages/Sessions/List.aspx#folderID=%22b96d90ae-9871-4fae-91e2-b1627b43e25e%22'
+  const baselineLinks = [
+    courseVideo,
+    'https://space.bilibili.com/354767108/',
+    'https://www.bilibili.com/video/BV1cD4y1D7uR',
+    'https://arthals.ink/about',
+    ...['data', 'bomb', 'arch', 'cache', 'tsh', 'malloc', 'proxy'].map(lab => `https://arthals.ink/blog/${lab}-lab`)
+  ]
+  assert.equal(baselineLinks.length, 11)
+  assert.doesNotMatch(html, /href="https:\/\/arthals\.ink\/blog\/attack-lab\/?"/)
+  assert.deepEqual(baselineLinks.filter(url => !html.includes(`href="${url}"`)), [], 'Missing baseline links')
+  assert.match(html, /href="https:\/\/space\.bilibili\.com\/354767108\/"[^>]*>九曲阑干<\/a>/)
+  assert.match(html, /href="https:\/\/arthals\.ink\/about"[^>]*>Arthals<\/a>/)
+  for (const url of [courseVideo, panopto]) {
+    assert.ok(html.includes(`href="${url}"`), url)
+    assert.ok(facts.resources.some(resource => resource.kind === 'video' && resource.url === url), url)
+  }
+})
+
+test('NJU M8 lessons and guides require FAT32 BMP recovery with matched SHA-1 and filenames', async () => {
+  const coursePath = 'operating-systems/NJUOS'
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, coursePath)
+    const week = course.content.match(/^### (?:Week 7:|第 7 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    const project = course.content.split('\n').find(line => line.startsWith('- **M8 fsrecov')) ?? ''
+    const guideText = courseGuides[coursePath]?.[locale]
+    assert.ok(guideText, `${locale}: NJU OS must have a course guide`)
+    const guide = guideText.steps.find(step => step.includes('M8 fsrecov')) ?? ''
+    const quickFormat = /quick[- ]formatted|快速格式化/i
+    const bothMatch = /both the SHA-1 and (?:the )?filename match|SHA-1 与文件名均须匹配/i
+    for (const [section, copy] of [['week 7', week], ['M8 project', project], ['guide', guide]]) {
+      const label = `${locale}: ${section}`
+      for (const fact of [quickFormat, /FAT32/, /BMP/, bothMatch]) assert.match(copy, fact, label)
+      assert.doesNotMatch(copy, /\breplay\b|崩溃重放|重放后/i, label)
+    }
+    assert.match(project, /sha1sum.*standard output.*one line per file|sha1sum.*标准输出.*逐行/, locale)
+  }
+})
+
+test('HIT OS lists all nine Lanqiao experiments and labels the synthesis as self-designed', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'operating-systems/HITOS')
+    const experiments = course.content.match(/^- \*\*(?:Experiment \d|实验 \d).*$/gm) ?? []
+    assert.deepEqual(experiments.map(line => Number(line.match(/\d+/)?.[0])), [1, 2, 3, 4, 5, 6, 7, 8, 9], locale)
+    const titles = locale === 'en'
+      ? [/Environment setup/, /OS boot/, /System calls/, /Process trace/, /Kernel-stack process switch/, /Semaphore implementation/, /Address mapping/, /Terminal control/, /proc file system/]
+      : [/熟悉实验环境/, /操作系统的引导/, /系统调用/, /进程运行轨迹的跟踪与统计/, /基于内核栈切换的进程切换/, /信号量的实现和应用/, /地址映射与共享/, /终端设备的控制/, /proc文件系统的实现/]
+    for (const [index, title] of titles.entries()) assert.match(experiments[index], title, locale)
+    assert.match(course.content, /^- \*\*(?:Self-designed synthesis and review|自拟综合复习)/m, locale)
+    assert.match(course.content, /nine browser-based Linux 0\.11 lab units|九个基于浏览器的 Linux 0\.11 实验单元/, locale)
+  }
+})
+
+test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'operating-systems/MIT6.S081')
+    const lab = course.content.split('\n').find(line => line.startsWith('- **Lab fs')) ?? ''
+    for (const fact of [/doubly-indirect|二级间接块/, /symbolic links|符号链接/, /bigfile[^.。]*(?:65803 blocks|65803 个块)/, /symlinktest/, /usertests -q/]) {
+      assert.match(lab, fact, locale)
+    }
+    assert.doesNotMatch(lab, /\bextent\b/i, locale)
+  }
+})
+
+test('Nand2Tetris Projects 9 and 12 require a chosen Jack app and Pong integration', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const { course } = await loadCourse(locale, 'computer-architecture/N2T')
+    const weekSeven = course.content.match(/^### (?:Week 7:|第 7 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    const weekEight = course.content.match(/^### (?:Week 8:|第 8 周：)[\s\S]*?(?=^## )/m)?.[0] ?? ''
+    assert.match(weekSeven, /Project 9[^\n]*Jack application of your choice|项目 9[^\n]*自选 Jack 应用/, locale)
+    assert.match(weekSeven, /(?:VM Emulator|VM 模拟器)/, locale)
+    assert.match(weekEight, /projects\/11\/Pong[^\n]*(?:compile|编译)[^\n]*(?:VM Emulator|VM 模拟器)/, locale)
+    const practice = course.content.match(/^## (?:Projects and Practice|项目与练习)[\s\S]*?(?=^## )/m)?.[0] ?? ''
+    assert.match(practice, /depend on the project|按各项目说明/, locale)
+    assert.doesNotMatch(weekEight + practice, /\bTetris\b|俄罗斯方块|Each project folder|每个项目文件夹带有/, locale)
+  }
+})
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS162 Project 3 supports extensible files with noncontiguous blocks (${locale})`, async () => {
+    const coursePath = 'operating-systems/CS162'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekSeven = html.match(/<h3[^>]*>(?:Week 7:|第 7 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const practice = weekSeven.match(/<li><strong>(?:Practice:|练习：).*?<\/li>/)?.[0] ?? ''
+    for (const fact of [/extensible files|可扩展文件/, /external fragmentation|外部碎片/, /grow across noncontiguous blocks|跨不连续的块增长/, /other designs.*requirements|其他满足要求的方案/]) {
+      assert.match(practice, fact)
+    }
+    assert.doesNotMatch(practice, /extent-based files/)
+  })
+
+  test(`EE120 Week 2 checks the impulse response separately from general convolution (${locale})`, async () => {
+    const coursePath = 'electronics-basics/signal'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekTwo = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const output = weekTwo.match(/<li><strong>(?:Checkable output:|可检查产出：).*?<\/li>/)?.[0] ?? ''
+    assert.match(output, /unit impulse.*analytical impulse response|单位冲激.*解析冲激响应/)
+    assert.match(output, /other inputs.*hand calculations.*<code>scipy\.signal\.convolve<\/code>.*same.*mode|其他输入.*手算结果.*相同.*模式.*<code>scipy\.signal\.convolve<\/code>/)
+  })
+
+  test(`Nand2Tetris Project 6 compares against machine code generated by the supplied Assembler (${locale})`, async () => {
+    const coursePath = 'computer-architecture/N2T'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekThree = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const output = weekThree.match(/<li><strong>(?:Checkable output:|可检查产出：).*?<\/li>/)?.[0] ?? ''
+    assert.match(output, locale === 'zh'
+      ? /配套 Assembler.*七个.*\.asm.*生成.*\.hack.*逐一比对/
+      : /supplied Assembler.*generate.*\.hack.*seven.*\.asm.*compare/)
+    assert.doesNotMatch(output, /supplied .*\.hack.*comparison file|给定 .*\.hack.*对比文件/i)
+  })
+
+  test(`Nand2Tetris Project 5 tests the implemented Computer in the Hardware Simulator (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'computer-architecture/N2T')
+    const weekFour = course.content.match(/^### (?:Week 4:|第 4 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
+    assert.match(weekFour, /(?:test `Memory\.hdl` and `CPU\.hdl` separately|分别测试 `Memory\.hdl` 和 `CPU\.hdl`)[^\n]*(?:Hardware Simulator|硬件模拟器)[^\n]*Computer\.hdl/, locale)
+    const output = weekFour.split('\n').find(line => /Checkable output|可检查产出/.test(line)) ?? ''
+    assert.match(output, /Add\.hack[^\n]*Max\.hack[^\n]*Rect\.hack[^\n]*\.cmp/, locale)
+    assert.doesNotMatch(weekFour, /CPU (?:emulator|模拟器)/i, locale)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`NJU OS renders Spring 2026 as the latest public edition (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<p>[^\n]*2026-07-02[^\n]*<\/p>/)?.[0] ?? ''
+    const courseLink = html.match(/<a href="https:\/\/jyywiki\.cn\/OS\/2026\/"[^>]*>[^<]*<\/a>/)?.[0] ?? ''
+    assert.match(overview, locale === 'en' ? /The latest publicly available edition is Spring 2026/ : /最新公开版本为 2026 年春季/)
+    assert.match(overview, /2026-07-02.*2026-07-31/)
+    assert.match(courseLink, locale === 'en' ? />Spring 2026 \(latest public edition\)<\/a>/ : />2026 年春季（最新公开版本）<\/a>/)
+  })
+
+  test(`DDCA distinguishes public edition and recommended preparation (${locale})`, async () => {
+    const coursePath = 'computer-architecture/DDCA'
+    const { content, contentLocale, facts } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<p>[^\n]*227-0003-10V[^\n]*<\/p>/)?.[0] ?? ''
+    const link = html.match(/<a href="https:\/\/safari\.ethz\.ch\/digitaltechnik\/spring2026\/"[^>]*>[^<]*<\/a>/)?.[0] ?? ''
+    const guide = courseGuides[coursePath][locale]
+    assert.ok(guide, 'DDCA must have a guide for this locale')
+    const preparation = locale === 'en' ? /no formal prerequisites.*recommend.*CS50.*basic C/i : /无正式先修要求.*建议.*CS50.*C 语言基础/
+    const edition = locale === 'en' ? /Spring 2026 public edition/i : /Spring 2026 公开版本/
+    assert.match(facts.prerequisites ?? '', preparation)
+    assert.match(overview, preparation)
+    for (const copy of [overview, link, guide.version]) {
+      assert.match(copy, edition)
+      assert.doesNotMatch(copy, /current (?:offering|edition|version)|当前学期|当前版本/i)
+    }
+    assert.match(guide.prerequisites, preparation)
+    const faq = categoryFaqs['computer-architecture'][locale].find(({ q }) => q.includes('DDCA'))
+    assert.match(faq?.a ?? '', preparation)
+  })
+
+  test(`NJU OS M1 renders local CLI persistence and error checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M1 labyrinth[：:].*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, project]) {
+      assert.match(section, /load and validate.*map|加载并校验(?:矩形)?地图/i)
+      assert.match(section, /rerun.*(?:new|saved) position|重新运行.*(?:新|已保存的)位置/i)
+      assert.match(section, /(?:wall.*(?:status|return) |撞墙.*返回 )<code>1<\/code>/i)
+    }
+    assert.match(project, /connected|连通/)
+    assert.match(project, /<code>labyrinth -m map\.txt -p 0<\/code>/)
+    assert.match(project, /<code>labyrinth -m map\.txt -p 0 --move right<\/code>/)
+    assert.match(project, locale === 'en' ? /saves the updated map/ : /保存到地图文件/)
+    assert.match(project, locale === 'en'
+      ? /print a fresh map before player 0 is placed.*first .*call places player 0 in the first empty cell and does not move it right/
+      : /打印尚未放置玩家 0 的新地图。首次运行 .*只把玩家 0 放进第一个空格，不会在这次调用中向右移动/)
+    assert.match(project, /returns status <code>0<\/code>|返回 <code>0<\/code>/)
+    assert.match(project, /leave the map unchanged|地图保持不变/)
+  })
+
+  test(`NJU OS M3 renders the judge's syscall timing output requirements (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M3 sperf[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 3', week], ['M3 project', project]]) {
+      assert.match(copy, /<code>sperf COMMAND \[ARG\]\.\.\.<\/code>/, section)
+      assert.match(copy, /top five system calls by share of syscall time|按系统调用耗时占比输出前五项/i, section)
+      assert.match(copy, /80 NUL bytes.*flush|80 个 NUL 字节.*刷新/i, section)
+      assert.match(copy, /about 10 reports per second.*continuous system calls|系统调用持续发生时约每秒输出 10 次/i, section)
+    }
+    assert.match(project, /<code>name \(XX%\)<\/code>/)
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M3.md"'), 'Week 3 handout')
+  })
+
+  test(`NJU OS M4 renders same-process evaluation and a cross-line check (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M4 crepl[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 3', week], ['M4 project', project]]) {
+      assert.match(copy, /load.*same process|载入同一个进程/i, section)
+      assert.match(copy, /later functions and expressions.*earlier functions|后续函数和表达式.*先前定义的函数/i, section)
+      assert.match(copy, /expression result immediately.*flush|立即输出表达式结果.*刷新/i, section)
+      assert.match(copy, /reports? an error.*without crashing|报错.*不崩溃/i, section)
+    }
+    assert.match(project, /<code>int twice\(int x\) \{ return x \* 2; \}<\/code>.*<code>twice\(21\)<\/code>/)
+    assert.match(project, /result <code>42<\/code> arrives before sending EOF|无需发送 EOF 即可看到结果 <code>42<\/code>/i)
+    assert.match(project, /<code>1 \+<\/code>.*(?:can still evaluate|仍能计算) <code>twice\(21\)<\/code>/)
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M4.md"'), 'Week 3 handout')
+  })
+
+  test(`NJU OS M6 renders the model setup and parallel inference checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 5:|第 5 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M6 gpt\.c[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 5', week], ['M6 project', project]]) {
+      for (const fact of [
+        /manually download <code>gpt2_124M\.bin<\/code> into the lab directory|手动下载 <code>gpt2_124M\.bin<\/code> 到实验目录/i,
+        /parallelize the supplied serial GPT-2 inference|将给定的串行 GPT-2 推理并行化/i,
+        /compare .*output tokens? .*one by one|逐个比对.*输出 token/i,
+        /exclude model loading.*multiple inference rounds.*near-linear speedup|排除模型加载耗时.*多轮推理.*近线性加速/i,
+      ]) assert.match(copy, fact, section)
+    }
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M6.md"'), 'Week 5 handout')
+  })
+
+  test(`NJU OS M7 renders CGI, concurrency, and log order checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/NJUOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>M7 httpd[：:].*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 6', week], ['M7 project', project]]) {
+      for (const fact of [
+        /<code>GET \/cgi-bin\/.*?<\/code>.*execut.*CGI|<code>GET \/cgi-bin\/.*?<\/code>.*执行 CGI/i,
+        /CGI.*(?:response body|响应正文)/i,
+        /(?:status codes?|状态码).*404.*500/i,
+        /at most four requests at a time|最多同时执行 4 个请求/i,
+        /(?:slow request first.*faster|慢请求先到.*快请求)/i,
+        /(?:log.*arrival order.*flush each|日志.*到达顺序.*逐条刷新)/i,
+      ]) assert.match(copy.replace(/\s+/g, ' '), fact, section)
+    }
+    for (const name of ['REQUEST_METHOD', 'QUERY_STRING', 'log_request', 'fflush']) assert.ok(project.includes(`<code>${name}</code>`), name)
+    assert.ok(week.includes('href="https://jyywiki.cn/OS/2026/labs/M7.md"'), 'Week 6 handout')
+  })
+
+  test(`COS318 Project 3 renders Fall 2020 preemption and synchronization checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 3:|第 3 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 3,|项目 3（).*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 3', week], ['Project 3', project]]) {
+      assert.match(copy, /kernel threads.*<code>nested_count = 1<\/code>|内核线程.*<code>nested_count = 1<\/code>/i, section)
+      assert.match(copy, /<code>test_preempt<\/code>.*two user processes.*never yield|<code>test_preempt<\/code>.*两个不主动让出的用户进程/i, section)
+      assert.doesNotMatch(copy, /CPU-bound threads|CPU 密集型线程/i, section)
+      for (const fact of [
+        /blocking sleep|阻塞睡眠/i, /condition variables|条件变量/i, /semaphores|信号量/i, /barriers|屏障/i,
+        /<code>test_blocksleep<\/code>/, /<code>test_barrier<\/code>/, /<code>test_all<\/code>/,
+      ]) assert.match(copy, fact, section)
+    }
+    assert.ok(week.includes('href="https://www.cs.princeton.edu/courses/archive/fall20/cos318/projects/project3/p3.html"'), 'Week 3 handout')
+  })
+
+  test(`COS318 Project 4 renders the IRQ1 keyboard input checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 5:|第 5 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 4,|项目 4（).*?<\/li>/)?.[0] ?? ''
+    assert.match(week, /IRQ1 keyboard input|IRQ1 键盘输入/)
+    assert.match(project, /IRQ1 keyboard interrupt.*<code>putchar<\/code>|IRQ1 键盘中断.*<code>putchar<\/code>/)
+    assert.match(project, /<code>putchar<\/code> drops new input when the buffer is full|缓冲区满时 <code>putchar<\/code> 丢弃新输入/)
+    assert.match(project, /<code>get_char<\/code> blocks when the buffer is empty|缓冲区为空时 <code>get_char<\/code> 阻塞/)
+    for (const [section, copy] of [['Week 5', week], ['Project 4', project]]) {
+      const text = copy.replace(/\s+/g, ' ')
+      assert.match(text, /Bochs.*waiting reader.*wakes.*returns the character|Bochs.*等待读取的进程.*被唤醒.*返回该字符/, section)
+      assert.match(text, /fill the buffer.*extra key.*existing characters are read in order|填满缓冲区.*多按一个键.*原有字符按顺序读出/, section)
+    }
+  })
+
+  test(`COS318 Project 5 requires disk paging and page replacement (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 5,|项目 5（).*?<\/li>/)?.[0] ?? ''
+    for (const [section, copy] of [['Week 6', week], ['Project 5', project]]) {
+      const text = copy.replace(/\s+/g, ' ')
+      assert.match(text, /demand paging|按需分页/i, section)
+      assert.match(text, /page replacement|页替换/i, section)
+      assert.match(text, /swap pages out to disk and back in|将页换出到磁盘并从磁盘换回/i, section)
+      assert.match(text, /<code>PAGEABLE_PAGES<\/code>/, section)
+      assert.match(text, /memory pressure.*original contents|内存压力.*原有内容/i, section)
+      assert.match(text, /invalid access|非法访问/i, section)
+      assert.doesNotMatch(text, /copy-on-write|写时复制/i, section)
+    }
+    for (const name of ['page_fault_handler', 'page_replacement_policy', 'page_swap_in', 'page_swap_out']) {
+      assert.ok(project.includes(`<code>${name}</code>`), name)
+    }
+  })
+
+  test(`COS217 Assignment 3 renders both implementations and caller-owned values (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/COS217'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const assignment = html.match(/<li><strong>(?:Assignment 3,|作业 3（).*?<\/li>/)?.[0] ?? ''
+    assert.match(assignment, /linked list and (?:a )?hash table|链表和哈希表/)
+    assert.match(assignment, /owns and frees its key copies|持有并释放键的副本/)
+    assert.match(assignment, /<code>SymTable_replace<\/code> returns the old value.*caller manages.*value|<code>SymTable_replace<\/code> 返回旧值.*调用者管理.*值/)
+    assert.doesNotMatch(assignment, /failing to free replaced values|替换后未释放旧值/)
+  })
+
+  test(`COS318 Project 1 separates the CourseLab starter and self-study boot check (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const project = html.match(/<li><strong>(?:Project 1,|项目 1（).*?<\/li>/)?.[0] ?? ''
+    const overview = html.match(/<p>[^\n]*Jaswinder P\. Singh[^\n]*<\/p>/)?.[0] ?? ''
+    assert.match(overview, /public.*CourseLab|公开.*CourseLab/)
+    for (const section of [week, project]) {
+      assert.match(section, /CourseLab.*SSH|SSH.*CourseLab/)
+      assert.match(section, /<code>\/u\/318\/code\/project1\/<\/code>/)
+      assert.match(section, /<code>bootblock\.s<\/code>.*<code>createimage\.given<\/code>.*(?:supplied kernel|给定内核)/)
+      assert.match(section, /(?:implement|实现|补全) <code>createimage\.c<\/code>/i)
+      assert.match(section, /self-designed.*Bochs|自拟.*Bochs/i)
+    }
+    assert.match(project, /<code>createimage\.given<\/code>.*(?:your own|自编).*Bochs/)
+  })
+
+  test(`COS318 Project 6 replaces the design review with a PDF and requires student tests (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    const practice = html.match(/<h3[^>]*>(?:Official Fall 2020\/2021 projects|官方 Fall 2020\/2021 项目)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    for (const paragraph of [overview, practice]) {
+      assert.match(paragraph, /Projects 1–5.*design review.*Project 6.*PDF|项目 1–5.*设计评审.*项目 6.*PDF/)
+    }
+    const project = html.match(/<li><strong>(?:Project 6,|项目 6（).*?<\/li>/)?.[0] ?? ''
+    assert.match(project, /PDF design document of at most five pages.*in place of the design review|五页以内的 PDF 设计文档.*替代设计评审/)
+    assert.match(project, /(?:separate Python.*purpose|单独的 Python.*用途)/)
+  })
+
+  test(`COS318 Project 2 renders the Fall 2020 starter code, tasks and checks (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const project = html.match(/<li><strong>(?:Project 2,|项目 2（).*?<\/li>/)?.[0] ?? ''
+    for (const fact of [
+      /supplied <code>bootblock\.S<\/code>.*protected mode.*GDT and segment registers|给定的 <code>bootblock\.S<\/code>.*保护模式.*GDT 和段寄存器/,
+      /non-preemptive round-robin scheduling|非抢占式轮转调度/,
+      /x86 context switching for threads and processes|用 x86 汇编实现线程和进程的上下文切换/,
+      /mutual exclusion.*FIFO|互斥.*FIFO/,
+      /<code>do_yield<\/code> and <code>yield<\/code>.*<code>th3\.c<\/code>.*<code>process3\.c<\/code>|<code>th3\.c<\/code>.*<code>process3\.c<\/code>.*<code>do_yield<\/code>.*<code>yield<\/code>/,
+      /a single task.*all supplied tasks.*save and restore|单个任务.*全部给定任务.*保存和恢复/,
+    ]) assert.match(project, fact)
+    assert.doesNotMatch(project, /\bIDT\b/)
+    const week = html.match(/<h3[^>]*>(?:Week 2:|第 2 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    assert.match(week, /Start from the supplied bootblock|从给定的 bootblock 开始/)
+  })
+
+  test(`COS318 renders separate Fall 2020 team sizes for Projects 1–3 and 4–6 (${locale})`, async () => {
+    const coursePath = 'operating-systems/COS318'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const phases = /(?:pairs for Projects 1–3|Projects 1–3 in pairs).*new teams of three.*Projects 4–6|项目 1–3.*双人组.*重新组成三人组.*项目 4–6/i
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    const practice = html.match(/<h3[^>]*>(?:Official Fall 2020\/2021 projects|官方 Fall 2020\/2021 项目)<\/h3>\s*(<p>.*?<\/p>)/)?.[1] ?? ''
+    for (const paragraph of [overview, practice]) assert.match(paragraph, phases)
+    const project = html.match(/<li><strong>(?:Project 4,|项目 4（).*?<\/li>/)?.[0] ?? ''
+    assert.match(project, /new team of three.*without your previous partner|重新组成三人组.*不得包含原搭档/)
+  })
+
+  test(`CS110 Winter 2020 Assignment 2 distinguishes Myth files from a local check (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>[\s\S]*?(?=<h2)/)?.[0] ?? ''
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const access = html.match(/<p>[^\n]*href="https:\/\/web\.stanford\.edu\/class\/archive\/cs\/cs110\/cs110\.1204\/assign2\/"[^\n]*<\/p>/)?.[0] ?? ''
+    const exercise = html.match(/<p>(?:For off-campus practice|校外自拟练习).*?<\/p>/)?.[0] ?? ''
+    assert.doesNotMatch(overview, /fully accessible|完整可访问/i)
+    assert.match(overview, /assignment handouts.*public|作业讲义公开/i)
+    for (const [section, copy] of [['Week 1', week], ['Assignment 2', exercise]]) {
+      assert.match(copy, /(?:off-campus.*synthetic|校外.*自拟)/i, section)
+      assert.match(copy, /<code>\/demo\/note<\/code>.*hello/, section)
+      assert.match(copy, /<code>diff<\/code>.*<code>cmp<\/code>.*(?:missing path|不存在的路径)/, section)
+    }
+    assert.match(access, /is public.*requires access to Stanford's Myth cluster|公开.*需要访问斯坦福的 Myth 集群/)
+    for (const resource of ['/usr/class/cs110/repos/assign2/$USER', '/usr/class/cs110/samples/assign2/testdisks', '.gold']) {
+      assert.ok(access.includes(`<code>${resource}</code>`), resource)
+    }
+  })
+
+  test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 2,|实验 2（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, /implement <code>exargs<\/code> on a whiteboard.*redirection.*short-answer questions|白板上实现 <code>exargs<\/code>.*重定向.*简答题/)
+    assert.match(lab, /<code>0<\/code> only if the child exits normally with status <code>0<\/code>.*<code>1<\/code> otherwise|子命令正常退出且退出状态为 <code>0<\/code>.*返回 <code>0<\/code>.*否则返回 <code>1<\/code>/)
+    assert.doesNotMatch(lab, /match reference utilities|和参考工具一致/)
+  })
+
+  test(`CS110 Winter 2020 Lab 4 covers the four official problem groups (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 4,|实验 4（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, locale === 'zh'
+      ? /复习作业 3.*比较线程与进程.*互斥锁.*多线程快速排序/
+      : /review Assignment 3.*compare threads and processes.*mutexes.*multithreaded quicksort/i)
+    assert.doesNotMatch(lab, /\bpipes?\b|\bsignal\b|\bhandlers?\b|管道|信号/i)
+  })
+
+  test(`CS110 Winter 2020 Lab 7 is a ThreadPool and proxy discussion (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 7,|实验 7（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, locale === 'zh'
+      ? /讨论两组问题.*线程池.*唤醒.*代理.*持久连接/
+      : /discuss two groups.*thread pool.*notifications.*proxy.*persistent connections/i)
+    assert.doesNotMatch(lab, /integrate|implement|concurrent client tests|接入|实现|并发客户端测试/i)
+  })
+
+  test(`CS110 Winter 2020 Lab 3 covers the three official problems (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'computer-systems-basics/CS110')
+    const lab = course.content.match(/^- \*\*(?:Lab 3,|实验 3（).*$/m)?.[0] ?? ''
+    const subjects = locale === 'zh'
+      ? /多进程 mergesort.*SIGSTOP.*SIGCONT.*内存映射.*进程调度/
+      : /multiprocess mergesort.*SIGSTOP.*SIGCONT.*memory mapping.*process scheduling/
+    assert.match(lab, subjects, locale)
+    const evidence = locale === 'zh'
+      ? /合并顺序.*页边界.*阻塞.*就绪/
+      : /merge order.*page boundaries.*blocked.*ready/
+    assert.match(lab, evidence, locale)
+    assert.doesNotMatch(lab, /with threads|speedup|多线程|加速比/i, locale)
+  })
+
+  test(`CS110 Winter 2020 Lab 5 analyzes rwlock and completes EventBarrier (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labFive = html.match(/<li><strong>(?:Lab 5,|实验 5（).*?<\/li>/)?.[0] ?? ''
+    assert.match(labFive, locale === 'zh'
+      ? /分析给定的 <code>rwlock<\/code>.*唯一编码任务.*补全 <code>EventBarrier<\/code>.*<code>ebtest<\/code>/
+      : /analyze the supplied <code>rwlock<\/code>.*only coding task.*complete <code>EventBarrier<\/code>.*<code>ebtest<\/code>/i)
+  })
+
+  test(`CS110 Winter 2020 Lab 6 analyzes the supplied networking examples (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CS110'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labSix = html.match(/<li><strong>(?:Lab 6,|实验 6（).*?<\/li>/)?.[0] ?? ''
+    assert.match(labSix, locale === 'zh'
+      ? /<code>hello-server<\/code>.*网络问答.*分析给定的 <code>file-server<\/code>/
+      : /<code>hello-server<\/code>.*networking questions.*analyze the supplied <code>file-server<\/code>/)
+    assert.doesNotMatch(labSix, /write socket|write a client|编写.*客户端|编写.*服务器/i)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`MIT xv6 Fall 2026 lock uses per-CPU free lists and a writer-priority lock (${locale})`, async () => {
+    const coursePath = 'operating-systems/MIT6.S081'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekSix = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const lab = html.match(/<li><strong>Lab lock\b.*?<\/li>/)?.[0] ?? ''
+    for (const section of [weekSix, lab]) {
+      assert.match(section, /per-CPU free lists|每 CPU 空闲链表/)
+      assert.match(section, /writer-priority read-write spinlock|写者优先的读写自旋锁/)
+      for (const command of ['kalloctest', 'rwlktest', 'usertests -q']) {
+        assert.ok(section.includes(`<code>${command}</code>`), command)
+      }
+    }
+    assert.match(html, /<p>[^<]*(?:Lab handouts|实验讲义).*?<code>make zipball<\/code>.*?Gradescope.*?<\/p>/)
+    assert.doesNotMatch(html, /MIT handin|bcachetest|per-bucket|分桶锁/i)
+  })
+
+  test(`CS61C Fall 2026 uses discussion worksheets for caches and virtual memory (${locale})`, async () => {
+    const coursePath = 'computer-architecture/CS61C'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const weekSix = html.match(/<h3[^>]*>(?:Week 6:|第 6 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    assert.match(weekSix, /href="https:\/\/cs61c\.org\/fa26\/discussions\/disc10\/"[^>]*>Discussion 10[^<]*(?:Caches|Cache)/)
+    assert.match(weekSix, /href="https:\/\/cs61c\.org\/fa26\/discussions\/disc13\/"[^>]*>Discussion 13[^<]*(?:Virtual Memory|虚拟内存)/)
+    assert.doesNotMatch(weekSix, /\bLab [67]\b/)
+    assert.match(html, /Lab 6 (?:CPU\/pipelining|CPU\/流水线).*Lab 7 (?:parallelism|并行)/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
+    const coursePath = 'electronics-basics/EE16'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const labs = html.match(/<li><strong>(?:Labs 4-5,|实验 4–5：).*?<\/li>/)?.[0] ?? ''
+    assert.match(labs, locale === 'zh'
+      ? /麦克风偏置.*频率响应.*低通.*高通.*RLC 带通.*CR-RC 带通/
+      : /microphone bias.*frequency response.*low-pass.*high-pass.*RLC band-pass.*CR-RC band-pass/)
+    assert.match(labs, /different frequencies independently light.*LEDs|不同频率分别点亮.*LED/)
+    assert.doesNotMatch(labs, /classif|分类/i)
+  })
+
+  test(`EECS 16B Labs 7–8 check straight driving and evaluate on held-out recordings (${locale})`, async () => {
+    const { course } = await loadCourse(locale, 'electronics-basics/EE16')
+    const labs = course.content.match(/^5\. \*\*(?:Labs 7-8,|实验 7–8：).*$/m)?.[0] ?? ''
+    const control = locale === 'zh'
+      ? /左右轮等速直行/
+      : /drive straight with both wheels at the same speed/
+    assert.match(labs, control, locale)
+    const split = locale === 'zh'
+      ? /仅用训练集.*PCA.*质心.*仅用留出集.*评估.*准确率/
+      : /fit.*PCA.*centroids.*using only the training set.*evaluate.*accuracy.*using only the held-out test set/
+    assert.match(labs, split, locale)
+    assert.doesNotMatch(labs, /train and evaluate|训练与评估|balances\/stabilizes|稳定\/平衡/i, locale)
   })
 }

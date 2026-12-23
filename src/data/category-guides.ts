@@ -198,14 +198,14 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
   'computer-architecture': {
     zh: [
       { q: '计算机组成原理课程怎么入门？', a: '从 Nand2Tetris 开始最稳：没有先修要求、约 40 小时，用与非门搭出 CPU 再写编译器和简易 OS，能从门电路一路理解到程序。' },
-      { q: 'CS61C 和 Nand2Tetris 有什么区别？', a: '官方建议先修 CS50 或同阶课程，最好有 C 语言基础。课程用 Verilog、MIPS 与 LC3 汇编，100 小时、三星，讲完流水线与存储层次后可以接 ETH 的 Computer Architecture。' },
-      { q: 'DDCA 需要什么基础？', a: '不完全相同。Nand2Tetris 与 DDCA 偏数字设计与组成，CS61C 讲程序到硬件的映射并用 RISC-V 实现，Princeton 的 Computer Architecture 更偏体系结构，要求数字逻辑与汇编基础。' },
+      { q: 'CS61C 和 Nand2Tetris 有什么区别？', a: 'Nand2Tetris 从逻辑门开始搭建计算机。CS61C 要求先学 CS61A 和 CS61B，用 C 与 RISC-V 进一步学习流水线、缓存和虚拟内存。' },
+      { q: 'DDCA 需要什么基础？', a: 'ETH 无正式先修要求。上游目录建议先学 CS50 或同等课程，并具备 C 语言基础。课程用 Verilog、MIPS 与 LC3 汇编，学完可以接 ETH 的 Computer Architecture。' },
       { q: '计算机体系结构和组成原理是一回事吗？', a: '不完全相同。DDCA 与 Nand2Tetris 偏组成与数字设计，CS61C 讲程序到硬件的映射，Princeton 的 Computer Architecture 更偏体系结构，要求数字逻辑与汇编基础。' }
     ],
     en: [
       { q: 'How is computer architecture best learned from the start?', a: 'Begin with Nand2Tetris: no prerequisites, about 40 hours, building a CPU from NAND gates and then a compiler and small OS — the clearest path from gates to programs.' },
       { q: 'What is the difference between CS61C and Nand2Tetris?', a: 'N2T gives a three-star overview from the bottom up. CS61C goes deeper, requires CS61A and CS61B, and uses C and RISC-V to cover pipelining, caches, and virtual memory in 100 hours.' },
-      { q: 'What does DDCA assume?', a: 'CS50 or an equivalent course, ideally with C experience. DDCA uses Verilog, MIPS, and LC3 assembly across about 100 hours at three stars, and leads into ETH’s Computer Architecture.' },
+      { q: 'What does DDCA assume?', a: 'ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course and basic C. DDCA uses Verilog, MIPS, and LC3 assembly across about 100 hours at three stars, and leads into ETH’s Computer Architecture.' },
       { q: 'Which architecture course is the hardest?', a: 'CS61C demands CS61A and CS61B first and is four stars; ETH Computer Architecture builds on DDCA, adds Verilog and C/C++, and runs about 70 hours and up.' }
     ]
   },
