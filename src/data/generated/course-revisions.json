@@ -80,24 +80,24 @@
     "lastModified": "2026-12-21T14:04:06.000Z"
   },
   "en/computer-architecture/CA.md": {
-    "hash": "32ba0b106bcbddbfb04a013e80db685d1b3b80d4e99c265ebde7bf831883afa1",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "21b477b7acbf4f21037b81358cca64771cfd3e1ddc0eae87ce6872560eaa7ae3",
+    "lastModified": "2026-12-23T08:39:11.000Z"
   },
   "en/computer-architecture/CS61C.md": {
-    "hash": "32fb5cc6804e88ddc4a3842f1daba1fda6a3e061ae8067cf4a376a997b0dd796",
-    "lastModified": "2026-12-17T11:21:16.000Z"
+    "hash": "0a3e44dc5733cc09debb646a193464115588b98a4f04a593df02a000e5a93c5d",
+    "lastModified": "2026-12-23T10:16:50.000Z"
   },
   "en/computer-architecture/DDCA.md": {
-    "hash": "31136d0bb72b3ac987c7cadcf6fbc39a6eb61ac419c2e24036599715c202d683",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "abd1ddda7e6cb6206a73a1df98810a92252b116e815b975295fc0f458d938119",
+    "lastModified": "2026-12-23T09:42:45.000Z"
   },
   "en/computer-architecture/N2T.md": {
-    "hash": "7ef9deae5f04c1e28b1aba96a56e5beb399daaf5216ba6bbc25d0ac93fc8a3c9",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "593cad4dc41c565dc797258533eee2daaed5c2f60ff3610ef2885dacdfc3700f",
+    "lastModified": "2026-12-23T01:57:16.000Z"
   },
   "en/computer-architecture/Princeton-Computer-Architecture.md": {
-    "hash": "dd17b781685d1c6f90178b0612a3bedd93b57f030f6eda7df833a2f8ff2f5623",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "e352b430cb32ca02c1204e33c1602c0457e7d417336fc6698ad9690613053d8a",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "en/computer-graphics/15462.md": {
     "hash": "58ce6ab599966d7906132ff5cdc04589bc548d579ed33eb32672eae8a1d29f61",
@@ -140,16 +140,16 @@
     "lastModified": "2026-12-22T16:06:24.000Z"
   },
   "en/computer-systems-basics/COS217.md": {
-    "hash": "0dbe622e81a4e815309e6c70dee9eb0f59e3801a8ee094a497666984b9bfca88",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "233a0404775f5e2c215086d173b28f22619c28b8d12cfda56a9a93adb25afdbc",
+    "lastModified": "2026-12-23T04:25:23.000Z"
   },
   "en/computer-systems-basics/CS110.md": {
-    "hash": "1f6d5c1f9c96f86397033f58172acbd2c56932bb03f99131e287e9dc734f1345",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "8d51ad8fcd7785d37b07ff9e0db9954ea8b4f03a351d5124ec3556f17c6331fc",
+    "lastModified": "2026-12-23T03:36:36.000Z"
   },
   "en/computer-systems-basics/CSAPP.md": {
-    "hash": "845586f550aa6724b2028b0c0fd11562897c58b1bdc826f2f3e3a4f6e30565db",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "0ef49898b061f7eaf8b014856be5b79128f23b45276b9416ab902085566a80af",
+    "lastModified": "2026-12-23T09:12:16.000Z"
   },
   "en/data-science/Data100.md": {
     "hash": "641e208e1ed18b3f09d8115e9f5b159655531c43df66bea57c4469372ad9f3bf",
@@ -288,16 +288,16 @@
     "lastModified": "2026-12-21T02:44:45.000Z"
   },
   "en/electronics-basics/EE16.md": {
-    "hash": "d9f3a63623b4554df00340b7ba40b6fbf2734aa911234cc8152348d803279f43",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "22550cc53dcf1c4c56dcfd96053b2bf66ff5ae1ed1ef7986d6a46d1cda4c0674",
+    "lastModified": "2026-12-23T02:36:38.000Z"
   },
   "en/electronics-basics/Signals_and_Systems_AVO.md": {
-    "hash": "7a2e052f493522c831f870992d05907d060277965bd7fe7362c5d1e5d070aca1",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "7c021ac005c8b2f4cabf436564813a3245aa963068b3f1e9e9644facf9867ac6",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "en/electronics-basics/signal.md": {
-    "hash": "a60116b62d06ad973233ce92c16c407ac6228533a9fcb4da6cd3fa081c1af904",
-    "lastModified": "2025-09-11T23:06:07.000Z"
+    "hash": "e61f98c1ee4a0b2c91029c2200419463ae22d397cb74a4f407eeae2dcb00961d",
+    "lastModified": "2026-12-23T08:04:56.000Z"
   },
   "en/essential-tools/CMake.md": {
     "hash": "3d586287acaf344ae2b16e908958029301a6fec0063d05df8d287471815e027c",
@@ -424,24 +424,24 @@
     "lastModified": "2026-12-22T11:02:52.000Z"
   },
   "en/operating-systems/COS318.md": {
-    "hash": "bf2ca6f959cf1a3c0bc3076a301b561740cc60ba443321207133704e77444117",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "0c10e61353d05aad8ceb66f143df0777e3680ca5b70a79a5643ad20cbc58d6d9",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "en/operating-systems/CS162.md": {
-    "hash": "7a6449fad403fa8ddc37337a11abf8b957f225a7185db6e628377f583cc5dbc2",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "e3d46cbd25b503f1617603c542a9bd29f75346d8e1038a1e261c124a5e03f0c4",
+    "lastModified": "2026-12-23T09:12:16.000Z"
   },
   "en/operating-systems/HITOS.md": {
-    "hash": "b5f289488a6c46ad0b862e95ce8289c77293272fe635ffad90b3c09da303faa4",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "a338928795fc80a92216712a853600db6a47901eca5508da24c6cb9ded233431",
+    "lastModified": "2026-12-23T06:30:35.000Z"
   },
   "en/operating-systems/MIT6.S081.md": {
-    "hash": "7dcbf6bd4cf9d571f07737db981f98b5c8c6c1d2545796455128b85941e037b4",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "9073443c905fd4887d4100c1a3979e1b26414a6c95f6ddba1503306b8b3b5a4d",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "en/operating-systems/NJUOS.md": {
-    "hash": "05687d2cdba8ac525420aefab5a3c4810bff6692bd0bc10462559db44582e8cd",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "2fce9f1c7e482b2e89d7cc35f5e26fcaf508f9c7c210f92b332c7d44c9107013",
+    "lastModified": "2026-12-23T07:10:41.000Z"
   },
   "en/parallel-distributed-systems/CS149.md": {
     "hash": "f2de4a98a8a698d62920af3a4ff806d7e4af6e6cb78ab1e640b70c973e397fa1",
@@ -672,24 +672,24 @@
     "lastModified": "2026-12-21T14:04:06.000Z"
   },
   "zh/computer-architecture/CA.md": {
-    "hash": "b5848a2ff4ecae90a9cb743e2179ae6b6e989f1d04b4306e8bd452d5ce7262fc",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "ef1731b9181450b7295930fac84cd8118a02304b323c070fec8d01edc1bd60d0",
+    "lastModified": "2026-12-23T08:39:11.000Z"
   },
   "zh/computer-architecture/CS61C.md": {
-    "hash": "cfaa8859ef80d90ed20a965f70c462b0852aa8d753f6344d1799f439f5305279",
-    "lastModified": "2026-12-17T11:21:16.000Z"
+    "hash": "3d59190b75a5f53ab977bdf722f182c7c2f63bd2f22bc019e9feef7c2f09c82b",
+    "lastModified": "2026-12-23T10:16:50.000Z"
   },
   "zh/computer-architecture/DDCA.md": {
-    "hash": "2b709e7175683d541354cc4b5628945ceac2027ca234eda0e2342b1179204f9b",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "aaecf03c3fdacd5798969b6cc8c8baaaafee10a5edbedeb3e3402e72195cca4a",
+    "lastModified": "2026-12-23T09:42:45.000Z"
   },
   "zh/computer-architecture/N2T.md": {
-    "hash": "251f957ca39c97a3fcb417d857a2098f0903d6a6ba3e2c826a5becc577fab003",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "57bf71c12eeb5bc48c723151d3554feb683f86077800df629e51a9fdbf9bc843",
+    "lastModified": "2026-12-23T01:57:16.000Z"
   },
   "zh/computer-architecture/Princeton-Computer-Architecture.md": {
-    "hash": "b0c76415cf3f7450c1714e91f80fb0827fe5a667c4e9102ede6c5a6f07813a4d",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "c5b0416dba0a83162c01255d09aa1d5f8f69a92b6177eeeda585aa98de2172c7",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "zh/computer-graphics/15462.md": {
     "hash": "1f1d8ae763c02a2a1eabec288ee6398a665619420c56a27a95fd631fd83da36d",
@@ -732,16 +732,16 @@
     "lastModified": "2026-12-23T09:10:23.000Z"
   },
   "zh/computer-systems-basics/COS217.md": {
-    "hash": "b3d1e8cc6f45a7c0537a4ff081a703fc563c136ecaac3879cd11f098cb115995",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "e7abadb324e269b8431da7251f51a6ac4f9f075ddf09b1fb2535528d30e616c9",
+    "lastModified": "2026-12-23T04:25:23.000Z"
   },
   "zh/computer-systems-basics/CS110.md": {
-    "hash": "e1995f95f861e30e753e71ecff3056b6ba7c109243039b671944f28b84efeaff",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "df2b06b0f1ef4e33029d3d8c7ab57b4f17eb1b0f5873c29effe7102e5d7143bb",
+    "lastModified": "2026-12-23T03:36:36.000Z"
   },
   "zh/computer-systems-basics/CSAPP.md": {
-    "hash": "cb9727a5a51d8667a57bfba62eb0e627df5f011d8e342cfb92361382bd8cd8d7",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "d3e7dac224987666976753cbfa28f2241caf01cc3bf5d9ea3e81f47e63e4975e",
+    "lastModified": "2026-12-23T09:12:16.000Z"
   },
   "zh/data-science/Data100.md": {
     "hash": "305937b78af58237ac2cc181b9bed1c41e5dd0180919d15232a13c6bc0ba20d7",
@@ -880,16 +880,16 @@
     "lastModified": "2026-12-21T02:44:45.000Z"
   },
   "zh/electronics-basics/EE16.md": {
-    "hash": "02a46e34fe02a40a40d4cebfecab41ae6a26352964c73d3f04d61bfcbebba24b",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "1cf8a488cf934a06bfb620b0b40b0a4ea94e7700083a928066b2fc47b54a8eeb",
+    "lastModified": "2026-12-23T02:36:38.000Z"
   },
   "zh/electronics-basics/Signals_and_Systems_AVO.md": {
-    "hash": "6daea7b6e10a42f94f9bd82d6fb2cb1f5770aa5ad6b961e2cad12cebbfa58e3a",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "0fb8e4bb1870b0fe45b7355da5f382fd8c7a64383ab292d92354246d13c764ca",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "zh/electronics-basics/signal.md": {
-    "hash": "e9659a3458cfb64c52a1d7e0621533e675f80f72bc9a6be029c1a84fd4249a9d",
-    "lastModified": "2025-09-11T17:44:04.000Z"
+    "hash": "341f6cedeabdbe0a49bcb5188dc1945bf3d6d22622430f3d1bed87918ef7233e",
+    "lastModified": "2026-12-23T08:04:56.000Z"
   },
   "zh/essential-tools/CMake.md": {
     "hash": "6dae8c54fe8780bfbe40632bd5aae5bc41c1d5c2860abf1a123d48e81e6c741b",
@@ -1016,24 +1016,24 @@
     "lastModified": "2026-12-22T11:02:52.000Z"
   },
   "zh/operating-systems/COS318.md": {
-    "hash": "984312b83d822e0cb11f5265fe6ef3a104542f0ed05ae1d9a2984f0c4e399d85",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "2dd9bb2c68a843abd3f0a13aab699f79d5806662d527c5211dfde36a9764ece2",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "zh/operating-systems/CS162.md": {
-    "hash": "81aec5d9fb5fe8dea666192fdbb602f0994c3b5327639a9fb08bf296a6a25005",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "543bf976e2cca9af07773ff06759529294911f2ca8788407e4e18978a5ff79e0",
+    "lastModified": "2026-12-23T09:12:16.000Z"
   },
   "zh/operating-systems/HITOS.md": {
-    "hash": "5c686840712182503adf9f7a15ffc5fee43badb2de5da52d3c9c7e1e9c01e7ea",
-    "lastModified": "2026-07-28T07:24:40.000Z"
+    "hash": "426f0a1ac362e80ec620579609a1df562a75979228d0e9cc31e103adbc8f7867",
+    "lastModified": "2026-12-23T06:30:35.000Z"
   },
   "zh/operating-systems/MIT6.S081.md": {
-    "hash": "343de6e64439d9450f06b10b1011e8c8e5fbdc0adf0573282f34b6fae95de8ff",
-    "lastModified": "2026-10-25T01:53:20.000Z"
+    "hash": "ca66f1cd88658a6e734b23755f8d241d5f678b424667599f922164b886f81373",
+    "lastModified": "2026-12-23T01:19:52.000Z"
   },
   "zh/operating-systems/NJUOS.md": {
-    "hash": "4db5a9adcd9e18b3cfb313133de5bfec10dbc06fddb824fad73876fe0253e69d",
-    "lastModified": "2026-07-28T09:20:55.000Z"
+    "hash": "9748c3fecb7ab24daa6e0c64dc85be272af4849ddf5b49f0f0f6ef63af62515e",
+    "lastModified": "2026-12-23T07:10:41.000Z"
   },
   "zh/parallel-distributed-systems/CS149.md": {
     "hash": "e418b8dcbccd60ce4995c7b25b0d821cf1a3bd57a09d702f9c39e41e337604b3",
