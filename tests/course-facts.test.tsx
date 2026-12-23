@@ -1550,8 +1550,10 @@ const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|
 const chineseFirstPerson = /我|咱|笔者|本人|亲测/
 
 function assertPublicCopyClean(text: string, locale: 'en' | 'zh', label: string) {
-  // Roman numerals and course names are not pronouns; exclude the documented title explicitly.
-  const normalized = text.replace(/Algorithms I & II/g, 'Algorithms 1 & 2')
+  // Exclude Roman numerals in these documented names from the pronoun check.
+  const normalized = text
+    .replace(/Algorithms I & II/g, 'Algorithms 1 & 2')
+    .replace(/\bNand2Tetris Part I\b/g, 'Nand2Tetris Part 1')
   assert.doesNotMatch(normalized, locale === 'zh' ? chineseFirstPerson : englishFirstPerson, label)
 }
 
