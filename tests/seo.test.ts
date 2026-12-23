@@ -2749,6 +2749,15 @@ checkReviewedCourseSections('database-systems/CS186', [
   ['Project 1', [/public tests locally.*compare query results/i], [/本地运行公开测试.*查询结果与预期输出对比/], [/submit to Gradescope by 2026-09-10|2026-09-10 前提交到 Gradescope/]],
   ['Project 2', [/split nodes on insertion/i, /remove only the key and its record ID/i, /without rebalancing/i, /Empty leaves may remain/],
     [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]],
+  ['Project 5', [
+    /Analysis rebuilds the transaction table and dirty page table/,
+    /Redo uses the log, dirty page table, and <code>pageLSN<\/code>.*including writes from uncommitted transactions/,
+    /Undo then rolls back unfinished transactions/
+  ], [
+    /analysis 重建事务表和脏页表/,
+    /redo 根据日志、脏页表和 <code>pageLSN<\/code>.*包括未提交事务的写入/,
+    /undo 再回滚未完成且需要中止的事务/
+  ], [/redo winners|analysis tables|分析表|winner.*redo/i]],
   ['(?:Overview|概述)', [/Fall 2026 enrolled-student project schedule.*2026-09-10.*These dates have passed/i, /independent learners/i],
     [/Fall 2026.*在校生.*2026-09-10.*这些日期都已过去/, /自学者/]]
 ])

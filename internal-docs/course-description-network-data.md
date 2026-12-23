@@ -421,6 +421,17 @@ Generated SEO routes and 296 course revisions
 - 串行通过 SEO 1280 项、UI 32 项、搜索 124 项、分析 119 项、管理 53 项，以及 TypeScript、lint 和 Cloudflare 构建（443/443 页）。构建仍提示既有的 `middleware` 命名弃用。构建前后三份派生文件的 SHA-256 一致。
 - Chromium 在 375px 视口复核整卡 22 个课程页，核对元数据、双语链接、结构化数据、八周计划及 40 处既有正文检查，未发现文档级横向溢出。另确认两种语言的 Top-Down 概述均保留两位作者，且未出现错误的机构括注。
 
+## 第二十五轮评审返工
+
+2026-12-23（新加坡时间）复核。复审基线为 `e98d17494ec9fa10c9a2f3beab3926e5b5607741`，修前 PR #15 为 `eb97a4a7fafcdc09e41f4dd38cf7109225053771`。整卡覆盖 28 个文件和 11 对双语课程。
+
+- Fall 2026 RookieDB 的 [恢复阶段说明](https://github.com/berkeley-cs186/fa26-rookiedb/blob/main/src/main/java/edu/berkeley/cs186/database/recovery/ARIESRecoveryManager.java#L462-L556)和 [testSimpleRestart](https://github.com/berkeley-cs186/fa26-rookiedb/blob/main/src/test/java/edu/berkeley/cs186/database/recovery/TestRecoveryManager.java#L1301-L1344)明确了阶段顺序。该用例记录一个未提交的页更新并模拟停机，重启后先检查更新被重演，再检查回滚产生补偿日志。
+- 双语 CS186 Project 5 易错点说明 analysis 重建事务表和脏页表，redo 按日志、脏页表和 `pageLSN` 重演必要的页更新，包括未提交写入，undo 随后回滚需要中止的未完成事务。保留写前日志要求。课程页直接渲染这两份 Markdown。
+- 双语正文渲染回归修前 0/2、修后 2/2。未运行 RookieDB 原生测试，本轮依据公开起始代码和测试断言核对。
+- 用 `npm run data:generate` 更新 CS186 的两条双语修订记录。搜索索引和目录路由无变更。Cloudflare 构建重生后三份派生文件的 SHA-256 一致。
+- 串行通过 SEO 1282 项、UI 32 项、搜索 124 项、分析 119 项、管理 53 项，以及 TypeScript、lint、Cloudflare 构建（443/443 页）和 `git diff --check`。构建仍提示既有的 `middleware` 命名弃用。
+- Chromium 在 375px 视口复核整卡 22 个课程页、2 个对比页与 40 处既有正文断言，并核对双语 Project 5 的阶段顺序、未提交写入和写前日志说明。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
