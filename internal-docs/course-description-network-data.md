@@ -310,6 +310,15 @@ Generated SEO routes and 296 course revisions
 - Chromium 在 375px 视口加载生产构建的 HTML 与 CSS。22 个双语课程页的页面标题与描述、canonical、双语互链、JSON-LD 类型、8 周计划及 76 项可见正文或指南断言均通过。CS144 的 Course JSON-LD 先修、两种语言的课程说明链接和 15-799 的完整评分另行核对。各页无文档级横向溢出。未运行课程实验或专用硬件。
 - 搜索缺口套件 `npm run test:gaps` 在 `main` 的 `96185f9` 为 124/124，在修前 PR 的 `6a700fa` 和本轮为 123/124。失败来自中文 CS144 资源标签「可选教材」。`extractCourseFacts` 将该组链接归类为配套教材，导致中文 FAQ、FAQPage JSON-LD 和搜索缺口索引与「课程教材：无」冲突。英文标题 `Optional Texts` 下的选读链接没有触发教材分类。基线及英文页均保持教材缺口。
 
+## 第十五轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `96185f9758d2688228dda7f453be7279300cce24`，修前 PR #15 为 `f6325781724ba287e9a91ffce7cc09c832330588`。
+
+- `c4c4116` 将 CS144 中文资源标签改为「补充阅读（选读）」，保留三本书、原链接和双语页面的无指定教材说明。双语回归覆盖正文链接、可见 FAQ 和 FAQPage JSON-LD。修前英文通过、中文出现教材问答而失败，修后两项通过。现有搜索缺口测试由 123/124 恢复至 124/124，双语索引均无教材能力，中文查询「CS144 教材」为 `page_gap`。共享解析器及索引断言均未改动。
+- 正文提交后运行 `npm run data:generate`。只更新中文 CS144 一条修订的哈希与提交时间，搜索索引和目录路由文件无差异。构建重生后三份文件的校验和一致。
+- 串行通过 `npm run test:seo`（1022/1022）、`npm run test:ui`（32/32）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）。构建仍提示 Next.js `middleware` 命名弃用。
+- Chromium 在 375px 视口加载本地构建的 HTML 和 CSS。全卡 22 页的标题与描述、canonical、双语互链、课程 JSON-LD 和八周计划均通过，另复核 40 处课程段落，无文档级横向溢出。两种语言的 CS144 页面均保留三本选读及无指定教材说明，可见 FAQ 和 FAQPage JSON-LD 均没有教材问答。未运行课程作业或专用硬件。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、`tests/seo.test.ts` 本卡断言、`tests/course-facts.test.tsx` 的 CS144 先修和教材 FAQ 及 CS168 Fall 2026 主页断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
