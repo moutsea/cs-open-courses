@@ -4281,6 +4281,20 @@ for (const locale of ['en', 'zh'] as const) {
         : /用户程序.*读回的名字与输入一致.*两次调用.*返回.*复制的字符数/)
     }
   })
+
+  test(`HIT OS Week 8 and Experiment 9 check process states through psinfo (${locale})`, async () => {
+    const coursePath = 'operating-systems/HITOS'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 8:|第 8 周：)[\s\S]*?(?=<h2)/)?.[0] ?? ''
+    const lab = html.match(/<li><strong>(?:Experiment 9,|实验 9（)[\s\S]*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, lab]) {
+      assert.match(section, /(?:implement|实现) <code>\/proc\/psinfo<\/code>/i)
+      assert.match(section, locale === 'en'
+        ? /<code>cat \/proc\/psinfo<\/code>.*PID and state of every current process/
+        : /<code>cat \/proc\/psinfo<\/code>.*当前全部进程的 PID 和状态/)
+    }
+  })
 }
 
 test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {

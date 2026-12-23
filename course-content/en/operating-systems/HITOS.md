@@ -61,8 +61,8 @@ Checked on 2026-12-21. The China University MOOC page (icourse163, Harbin Instit
 ### Week 8: File systems and proc
 
 - **Topic:** Block devices, inode/directory structures, buffer cache, and proc pseudo-files.
-- **Practice:** Complete the "proc 文件系统的实现" experiment and read a proc entry from user space.
-- **Checkable output:** A user program that reads live kernel/process information from the implemented proc file, plus a self-designed review of the nine experiments.
+- **Practice:** In the "proc 文件系统的实现" experiment, implement `/proc/psinfo` in Linux 0.11.
+- **Checkable output:** Run `cat /proc/psinfo` from user space and verify the PID and state of every current process. Keep a self-designed review of the nine experiments.
 
 ## Projects and Practice
 
@@ -78,7 +78,7 @@ The nine experiments are guided Linux 0.11 tasks on the Lanqiao platform (browse
 - **Experiment 6, Semaphore implementation and application:** Implement semaphores and use them to synchronize a bounded producer-consumer buffer. Check for correct blocking and wakeups when the buffer is full or empty. Watch for lost wakeups and concurrent updates to the semaphore count.
 - **Experiment 7, Address mapping and sharing:** Steps: inspect page tables, add a shared mapping, and verify read/write visibility and protection. Check: both processes observe shared writes and invalid addresses fault. Pitfalls: wrong page-table flags, not flushing/updating mappings, and confusion between linear and physical addresses.
 - **Experiment 8, Terminal control:** Steps: trace keyboard interrupt handling and tty queues, modify behavior as required, and test special keys/output. Check: terminal behavior matches the experiment specification. Pitfalls: race conditions between interrupt and read paths and mishandling control characters.
-- **Experiment 9, proc file system:** Steps: add a proc directory/entry exposing kernel state, implement read dispatch, and read it from a user program. Check: user program sees the expected live values. Pitfalls: buffer bounds, unsafe pointer access, and stale offsets on partial reads.
+- **Experiment 9, proc file system:** Implement `/proc/psinfo` and route reads to the proc handler. Run `cat /proc/psinfo` from user space and verify the PID and state of every current process against the kernel's process table. Check buffer bounds and advance the offset on partial reads.
 ### Self-designed practice
 
 - **Self-designed synthesis and review:** Re-run the earlier experiments from a clean workspace and record build/run procedures. Check: each experiment's expected output is reproducible. Pitfalls: mixing per-experiment patches; keep a clean baseline and document each patch.
