@@ -4124,6 +4124,41 @@ test('GAMES103 shows Ohio State on both course pages and search API responses', 
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  const path = 'parallel-distributed-systems/CS149'
+  const assignments = locale === 'en'
+    ? /^Stanford CS149 Fall 2025[^.]*Trainium2[^.]*H100[^.]*\./
+    : /^斯坦福 CS149 Fall 2025[^。]*Trainium2[^。]*H100[^。]*。/
+  const archive = locale === 'en'
+    ? /\. [^.]*CMU 15-418 Spring 2018 archive\.$/
+    : /。[^。]*CMU 15-418 Spring 2018 归档。$/
+
+  test(`CS149 search for 15-418 distinguishes Stanford projects from the CMU archive (${locale})`, async () => {
+    const response = await search(new NextRequest(`http://localhost/api/search?q=15-418&locale=${locale}`))
+    assert.equal(response.status, 200)
+    const { results } = await response.json() as {
+      results: Array<{ course: { path: string; summary?: string; summaryEn?: string } }>
+    }
+    const result = results.find(({ course }) => course.path === path)
+    assert.ok(result)
+    const { summary, summaryEn } = result.course
+    const description = locale === 'en' ? summaryEn : summary
+    assert.ok(description)
+    assert.match(description, assignments)
+    assert.match(description, archive)
+  })
+
+  test(`CS149 guide and share descriptions name the Stanford term and CMU archive (${locale})`, async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+    for (const description of [courseGuides[path][locale]?.description, metadata.description,
+      metadata.openGraph?.description, metadata.twitter?.description]) {
+      assert.ok(description)
+      assert.match(description, assignments)
+      assert.match(description, archive)
+    }
+  })
+}
+
 test('Chinese GAMES103 credits indevn and explains how to use the resource archive', async () => {
   const path = 'computer-graphics/GAMES103'
   const { content, contentLocale } = await loadCourse('zh', path)

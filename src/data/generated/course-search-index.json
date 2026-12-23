@@ -2171,7 +2171,7 @@
     "id": "parallel-distributed-systems-CS149",
     "title": "CMU 15-418/Stanford CS149: Parallel Computing",
     "titleEn": "CMU 15-418/Stanford CS149: Parallel Computing",
-    "description": "# CMU 15-418/Stanford CS149: Parallel Computing ## 课程简介 - 所属大学：CMU 和 Stanford - 先修要求：计算机体系结构，熟悉 C++ - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福 CS149 与 CMU 15-418 讲授并行硬件与软件权衡，作业覆盖性能剖析、任务调度、CUDA、Train...",
+    "description": "# CMU 15-418/Stanford CS149: Parallel Computing ## 课程简介 - 所属大学：CMU 和 Stanford - 先修要求：计算机体系结构，熟悉 C++ - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福 CS149 Fall 2025 的作业覆盖性能剖析、任务调度、CUDA 及 Trainium2 与 H100 ...",
     "descriptionEn": "# CMU 15-418/Stanford CS149: Parallel Computing ## Descriptions - Offered by: CMU and Stanford - Prerequisites: Computer Architecture, C++ - Programming Languages: C++ - Difficulty: 🌟🌟🌟🌟🌟 - Class Ho...",
     "university": "CMU and Stanford",
     "path": "parallel-distributed-systems/CS149",
@@ -2184,8 +2184,8 @@
     "category": "parallel-distributed-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "斯坦福 CS149 与 CMU 15-418 讲授并行硬件与软件权衡，作业覆盖性能剖析、任务调度、CUDA、Trainium2 与 H100 内核。",
-    "summaryEn": "Stanford CS149 and CMU 15-418 teach parallel hardware and software through profiling, task scheduling, CUDA, Trainium2, and H100 kernel projects."
+    "summary": "斯坦福 CS149 Fall 2025 的作业覆盖性能剖析、任务调度、CUDA 及 Trainium2 与 H100 内核。另可查阅 CMU 15-418 Spring 2018 归档。",
+    "summaryEn": "Stanford CS149 Fall 2025 covers profiling, scheduling, CUDA, and projects on Trainium2 and H100. See also the CMU 15-418 Spring 2018 archive."
   },
   {
     "id": "parallel-distributed-systems-MIT6.824",

@@ -392,6 +392,17 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1142/1142）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）和 `git diff --check`。构建仍提示既有的 `middleware` 命名弃用。
 - Chromium 在 375px 视口加载构建产物，复核整卡 22 页的元数据、双语链接、结构化数据、八周计划、40 处既有正文检查和本轮两项修复。各页无文档级横向溢出。课程原生作业脚本未运行，行为依据来自上游测试和公开目录。
 
+## 第二十二轮评审返工
+
+2026-12-23（新加坡时间）复核。修前 PR #15 为 `93d3f1eb1f00c29ad6deb5e507d39f08444bcb3e`。本轮合入 C06 并以 `e98d17494ec9fa10c9a2f3beab3926e5b5607741` 为复审基线。
+
+- [Stanford CS149 Fall 2025 课表](https://gfxcourses.stanford.edu/cs149/fall25/)列出 Trainium2 作业与内核作业。[Assignment 5 说明](https://github.com/stanford-cs149/asst5-kernels)指定 H100，符合条件的团队可以用剩余额度改用 Trainium。[CMU 15-418 Spring 2018 作业归档](https://www.cs.cmu.edu/afs/cs/academic/class/15418-s18/www/assignments.html)的 Assignment 3、4 分别是共享内存 OpenMP 与消息传递 MPI。
+- 双语 Markdown 简介和指南描述明确两项作业属于 Stanford Fall 2025，另句介绍 CMU Spring 2018 归档。Markdown 简介进入搜索索引，由搜索 API 返回并显示在结果列表。指南描述供页面 SEO、Open Graph 和 Twitter 使用。
+- 搜索 `15-418` 的双语 API 摘要与双语指南、分享描述共四项回归，修前 0/4，修后 4/4。用 `npm run data:generate` 更新 CS149 的一条共享搜索记录及两条语言修订，目录路由保持原样。
+
+- 以 C06 为基线串行通过 `npm run test:seo`（1276/1276）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）及 `git diff --check`。构建仍提示已有的 Next.js `middleware` 命名弃用。三个派生文件的 SHA-256 与构建前一致。
+- Chromium 用 375px 视口核对整卡 28 个文件对应的 22 个课程页。全部通过元数据、双语链接、结构化数据、八周计划和 40 处既有正文检查，无文档级横向溢出。CS149 双语正文及 meta、Open Graph、Twitter 描述均保留 Stanford 学期和 CMU 归档归属。未运行课程原生作业。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
