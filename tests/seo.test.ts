@@ -4601,6 +4601,17 @@ for (const locale of ['en', 'zh'] as const) {
       : /Winter 2020 formally required CS107/)
   })
 
+  test('DDCA renders the original Vivado link in the overview and lab (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/DDCA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const overview = html.match(/<h3[^>]*>(?:Overview|概述)<\/h3>\s*([\s\S]*?)<h2/)?.[1] ?? ''
+    const lab = html.match(/<li><strong>(?:Lab 2,|实验 2（).*?<\/li>/)?.[0] ?? ''
+    for (const section of [overview, lab]) {
+      assert.match(section, /href="https:\/\/www\.amd\.com\/en\/products\/software\/adaptive-socs-and-fpgas\/vivado\.html"[^>]*>Vivado<\/a>/)
+    }
+  })
+
   test(`CS110 Winter 2020 Lab 2 describes exargs and its binary exit status (${locale})`, async () => {
     const coursePath = 'computer-systems-basics/CS110'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

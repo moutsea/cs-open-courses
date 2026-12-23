@@ -12,7 +12,7 @@ ETH Zurich's DDCA course builds a MIPS processor from transistors and Verilog th
 
 ### Overview
 
-Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and Vivado. Spring 2023 and Spring 2020 archives remain available.
+Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught by Onur Mutlu and Mohammad Sadrosadati; lectures, readings, optional homeworks, labs, extra assignments, exams, and technical docs are public on the course wiki, while lab submissions and forums are on Moodle. The official start page lists no formal prerequisites, though the upstream catalogue recommends CS50-level preparation and basic C. The nine labs are held in person in pairs and cover circuits, Verilog, finite-state machines, ALU design and testing, assembly, full-system integration, and MIPS performance using Basys 3 FPGA boards and [Vivado](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html). Spring 2023 and Spring 2020 archives remain available.
 
 ## Study Plan
 
@@ -71,7 +71,7 @@ Checked on 2026-12-23. The Spring 2026 public edition (227-0003-10V) was taught 
 The nine labs (Lab 8 spans two sessions) are completed in pairs, require an in-person demonstration at the next lab session, and have hard report deadlines on Moodle. Manuals, reports, and slides are public on the lab page.
 
 1. **Lab 1, Drawing a Basic Circuit:** Steps: read the manual, draw the schematic, simulate, and demonstrate it. Check: circuit matches the required behavior and passes the in-class check. Pitfalls: missing ground/reference connections and mislabeled pins.
-2. **Lab 2, Mapping Your Circuit to FPGA:** Steps: add constraints, synthesize with Vivado, program the Basys 3 board, and verify inputs/outputs. Check: hardware behaves like simulation. Pitfalls: wrong pin constraints, clock/reset issues, and forgetting to set the top module.
+2. **Lab 2, Mapping Your Circuit to FPGA:** Steps: add constraints, synthesize with [Vivado](https://www.amd.com/en/products/software/adaptive-socs-and-fpgas/vivado.html), program the Basys 3 board, and verify inputs/outputs. Check: hardware behaves like simulation. Pitfalls: wrong pin constraints, clock/reset issues, and forgetting to set the top module.
 3. **Lab 3, Verilog for Combinational Circuits:** Steps: write synthesizable Verilog, run a testbench, and compare against truth tables. Check: all test vectors pass without latches. Pitfalls: incomplete `case` assignments creating latches and unintended bit widths.
 4. **Lab 4, Finite State Machines:** Steps: encode states, implement next-state/output logic, and verify reset and every transition. Check: simulation trace matches the state diagram. Pitfalls: missing reset and non-deterministic initial states.
 5. **Lab 5, Implementing an ALU:** Steps: implement arithmetic/logic/shift operations and flags, then test edge cases. Check: ALU passes directed tests and demonstration. Pitfalls: signed/unsigned confusion, overflow flag logic, and shift amount masking.
