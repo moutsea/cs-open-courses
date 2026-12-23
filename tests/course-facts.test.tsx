@@ -22,6 +22,7 @@ import CourseFaq from '../src/components/CourseFaq'
 import CourseComparisonTable from '../src/components/CourseComparisonTable'
 import CourseStudyGuide from '../src/components/CourseStudyGuide'
 import { categoryFaqs, categoryGuides } from '../src/data/category-guides'
+import { courseGuides } from '../src/data/course-guides'
 import { loadCourse } from '../src/lib/coursePageData'
 import { parseMarkdownFile, type Course } from '../src/lib/courseParser'
 import { buildCourseFaq, extractCourseFacts, factSheetRows, formatStudyHours, type FactLocale } from '../src/lib/courseFacts'
@@ -325,20 +326,108 @@ test('FAQ does not imply an estimate exists when only difficulty is provided', (
   }
 })
 
-test('CS144 Introduction supplies prerequisites to fact sheet, comparison, FAQ and schema', async () => {
-  const course = await readCourse('en', 'computer-networks/CS144')
-  const facts = extractCourseFacts(course.content, 'en')
-  const prerequisites = 'Computer System Fundamentals, CS106L'
-  assert.equal(facts.prerequisites, prerequisites)
-  assert.equal(facts.language, 'C++')
-  assert.equal(facts.hours, '100 hours')
-  const rows = factSheetRows(course, facts, 'en')
-  assert.ok(rows.some(row => row.label === 'Prerequisites' && row.value === prerequisites))
-  assert.ok(buildCourseFaq(course, facts, 'en').some(item => /prerequisites/.test(item.q) && item.a.includes(prerequisites)))
-  assert.equal(courseSchema(course, 'en', facts).coursePrerequisites, prerequisites)
-  const html = renderToStaticMarkup(<CourseComparisonTable locale="en" rows={[{title: course.title, routePath: course.path, prerequisites: facts.prerequisites}]} />)
-  assert.ok(html.includes(prerequisites))
-})
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS144 ${locale} supplies CS111 to fact sheet, comparison, FAQ and schema`, async () => {
+    const course = await readCourse(locale, 'computer-networks/CS144')
+    const facts = extractCourseFacts(course.content, locale)
+    assert.equal(facts.prerequisites, 'CS111')
+    assert.equal(facts.language, 'C++')
+    assert.equal(facts.hours, locale === 'en' ? '100 hours' : '100 小时')
+    const rows = factSheetRows(course, facts, locale)
+    assert.ok(rows.some(row => row.label === (locale === 'en' ? 'Prerequisites' : '先修要求') && row.value === 'CS111'))
+    assert.ok(buildCourseFaq(course, facts, locale).some(item => /prerequisites|先修要求/.test(item.q) && item.a.includes('CS111')))
+    assert.equal(courseSchema(course, locale, facts).coursePrerequisites, 'CS111')
+    const html = renderToStaticMarkup(<CourseComparisonTable locale={locale} rows={[{title: course.title, routePath: course.path, prerequisites: facts.prerequisites}]} />)
+    assert.ok(html.includes('CS111'))
+  })
+
+  test(`MIT 6.824 ${locale} uses the official prerequisites in facts, comparison, FAQ and schema`, async () => {
+    const course = await readCourse(locale, 'parallel-distributed-systems/MIT6.824')
+    const facts = extractCourseFacts(course.content, locale)
+    const prerequisites = locale === 'en'
+      ? 'MIT 6.1910 and one of 6.1800 or 6.1810 (or equivalent); substantial programming experience is recommended'
+      : 'MIT 6.1910 和 6.1800 或 6.1810 中的一门（或同等基础）；建议具备较强编程经验'
+    assert.equal(facts.prerequisites, prerequisites)
+    assert.match(course.content, locale === 'en'
+      ? /6\.1810 \(or equivalent\) as prerequisites\. Substantial programming experience is helpful/
+      : /6\.1810 中的一门（或同等基础）。具备较强编程经验有助于完成实验/)
+
+    const rows = factSheetRows(course, facts, locale)
+    assert.ok(rows.some(row => row.label === (locale === 'en' ? 'Prerequisites' : '先修要求') && row.value === prerequisites))
+    const comparison = renderToStaticMarkup(<CourseComparisonTable locale={locale} rows={[
+      { title: course.title, routePath: course.path, prerequisites: facts.prerequisites }
+    ]} />)
+    assert.ok(comparison.includes(prerequisites))
+
+    const faq = buildCourseFaq(course, facts, locale)
+    const prerequisiteFaq = faq.find(item => /prerequisites|先修要求/.test(item.q))
+    assert.ok(prerequisiteFaq)
+    assert.ok(prerequisiteFaq.a.includes(prerequisites))
+    assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === prerequisiteFaq.q)?.acceptedAnswer.text, prerequisiteFaq.a)
+    assert.equal(courseSchema(course, locale, facts).coursePrerequisites, prerequisites)
+    const list = courseListSchema([course], locale, 'Distributed Systems', new Map([[course.path, facts]]))
+    assert.equal(list.itemListElement[0].item.coursePrerequisites, prerequisites)
+
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824'][locale]
+    assert.ok(guide)
+    assert.ok(guide.prerequisites.includes('6.1910'))
+    assert.ok(guide.prerequisites.includes(locale === 'en' ? '6.1800 or 6.1810' : '6.1800 或 6.1810'))
+    assert.match(guide.prerequisites, locale === 'en'
+      ? /substantial programming experience is recommended/
+      : /建议具备较强编程经验/)
+  })
+
+  test(`CS346 ${locale} uses the archived course homepage across visible links and schema`, async () => {
+    const { course, facts, faq } = await loadCourse(locale, 'database-systems/CS346')
+    const original = 'https://web.stanford.edu/class/cs346/2015/'
+    const archive = `https://web.archive.org/web/20260924064932/${original}`
+    const dom = new JSDOM(renderToStaticMarkup(<>
+      <CourseFactSheet rows={factSheetRows(course, facts, locale)} resources={facts.resources} locale={locale} />
+      <CourseFaq items={faq} locale={locale} variant="flat" />
+    </>) + await markdownToHTML(course.content))
+    try {
+      const { document } = dom.window
+      assert.equal(document.querySelector('section[aria-label] a')?.getAttribute('href'), archive)
+      const faqAnswer = document.querySelector(`section[aria-labelledby="course-faq"] a[href="${archive}"]`)?.closest('details')
+      assert.ok(faqAnswer)
+      const question = faqAnswer.querySelector('h3')?.textContent
+      assert.ok(faqSchema(faq, locale).mainEntity.find(item => item.name === question)?.acceptedAnswer.text.includes(archive))
+      assert.equal(courseSchema(course, locale, facts).sameAs, archive)
+      assert.equal(document.querySelector(`a[href="${original}"]`), null)
+      const resource = document.querySelector(`body > ul a[href="${archive}"]`)?.closest('li')
+      assert.equal(resource?.querySelector('code')?.textContent, original)
+      assert.match(resource?.textContent ?? '', /404/)
+    } finally {
+      dom.window.close()
+    }
+  })
+
+  test(`CS144 ${locale} keeps optional reading without a textbook FAQ`, async () => {
+    const { course, faq } = await loadCourse(locale, 'computer-networks/CS144')
+    const dom = new JSDOM(await markdownToHTML(course.content) +
+      renderToStaticMarkup(<CourseFaq items={faq} locale={locale} variant="flat" />))
+    try {
+      const { document } = dom.window
+      const absence = locale === 'zh' ? '课程教材：无' : 'Textbook: None'
+      assert.ok([...document.querySelectorAll('li')].some(item => item.textContent === absence))
+      for (const url of [
+        'https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/mitres6_033_s09_textbook.pdf',
+        'https://gaia.cs.umass.edu/kurose_ross/index.php',
+        'https://book.systemsapproach.org/'
+      ]) {
+        assert.ok(document.querySelector(`li a[href="${url}"]`), url)
+      }
+
+      const textbook = locale === 'zh' ? /教材/ : /textbook/i
+      const questions = [...document.querySelectorAll('details summary')].map(item => item.textContent ?? '')
+      assert.ok(questions.length > 0)
+      assert.deepEqual(questions.filter(q => textbook.test(q)), [])
+      assert.deepEqual(faqSchema(faq, locale).mainEntity.filter(item => textbook.test(item.name)), [])
+    } finally {
+      dom.window.close()
+    }
+  })
+}
 
 test('metadata heading aliases respect section boundaries and Windows line endings', () => {
   for (const heading of ['## Introduction', '### INTRODUCTION', '## Course Introduction', '## Descriptions', '## 课程简介']) {
@@ -826,6 +915,31 @@ test('nested CMU15-799 homepages retain their website role in facts, FAQ and sch
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CMU 15-799 ${locale} exposes both project languages in the fact sheet, FAQ and APIs`, async () => {
+    const route = 'database-systems/15799'
+    const language = 'Java, C++'
+    const { course, facts, faq } = await loadCourse(locale, route)
+    assert.equal(facts.language, language)
+    assert.ok(factSheetRows(course, facts, locale).some(row =>
+      row.label === (locale === 'en' ? 'Language' : '编程语言') && row.value === language))
+    const question = faq.find(item => /programming language|编程语言/.test(item.q))
+    assert.ok(question)
+    assert.ok(question.a.includes(language))
+    assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text, question.a)
+
+    const catalogResponse = await getCourses(new Request(`https://example.com/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+    assert.equal(catalogResponse.status, 200)
+    const catalog: CourseCatalogCategory[] = await catalogResponse.json()
+    assert.equal(catalog.find(category => category.slug === 'database-systems')?.courses.find(item => item.path === route)?.programmingLanguage, language)
+
+    const searchResponse = await searchCourses(new NextRequest(`https://example.com/api/search?q=15-799&locale=${locale}`))
+    assert.equal(searchResponse.status, 200)
+    const { results }: { results: SearchResult[] } = await searchResponse.json()
+    assert.equal(results.find(item => item.course.path === route)?.course.programmingLanguage, language)
+  })
+}
+
 test('CMU15-462 nested videos and supplementary textbooks keep their resource roles', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const course = await readCourse(locale, 'computer-graphics/15462')
@@ -885,9 +999,11 @@ test('English resource keywords match whole words without losing Chinese labels'
 test('CS168 materials and CS230 page identify Stanford CS230, its summary and H1', async () => {
   const cs168 = await readCourse('en', 'computer-networks/CS168')
   const cs168Facts = extractCourseFacts(cs168.content, 'en')
-  assert.equal(courseSchema(cs168, 'en', cs168Facts).sameAs, 'https://su26.cs168.io/')
-  assert.ok(cs168Facts.resources.some(item => item.kind === 'website' && item.url === 'https://su26.cs168.io/'))
-  assert.ok(buildCourseFaq(cs168, cs168Facts, 'en').some(item => item.a.includes('https://su26.cs168.io/')))
+  assert.equal(courseSchema(cs168, 'en', cs168Facts).sameAs, 'https://fa26.cs168.io/')
+  for (const url of ['https://fa26.cs168.io/', 'https://su26.cs168.io/', 'https://sp25.cs168.io/']) {
+    assert.ok(cs168Facts.resources.some(item => item.kind === 'website' && item.url === url), url)
+  }
+  assert.ok(buildCourseFaq(cs168, cs168Facts, 'en').some(item => item.a.includes('https://fa26.cs168.io/')))
   assert.ok(cs168Facts.resources.some(item => item.kind === 'textbook' && item.url === 'https://textbook.cs168.io/'))
 
   const course = await readCourse('en', 'deep-learning/CS230')

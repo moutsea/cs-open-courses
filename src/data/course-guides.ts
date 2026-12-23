@@ -143,66 +143,66 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'parallel-distributed-systems/MIT6.824': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://pdos.csail.mit.edu/6.824/',
     related: ['parallel-distributed-systems/CS149', 'operating-systems/MIT6.S081', 'system-security/MIT6.858', 'operating-systems/CS162'],
     en: {
       title: 'MIT 6.824 Distributed Systems Study Guide & Labs',
-      description: 'MIT 6.824, now numbered 6.5840, is the distributed systems course from the PDOS group and one of the hardest self-study targets on this site at six stars of difficulty and an estimated two hundred hours. Each lecture dissects a classic paper rather than a textbook chapter, using those papers to derive the design principles behind real systems, and there is no assigned textbook at all. The Spring 2026 offering walks through five progressive labs: MapReduce, a key/value service, Raft, a fault-tolerant key/value service, and sharding. Go is the language throughout, and most learners report that debugging the Raft lab alone consumes many evenings. Because solutions are easy to find, the educational value depends almost entirely on writing the code yourself. A community Chinese translation of the lectures exists for learners who want help with the English recordings.',
-      prerequisites: 'The course expects computer architecture and parallel programming background: you should be fluent in Go or another systems language, comfortable with goroutines and locks, and able to read a research paper critically.',
-      steps: ['Read the MapReduce paper before the first lab and implement a coordinator and workers that survive worker crashes.', 'Implement Raft in isolation and test it with a random network partition harness before wiring it into anything else.', 'Build the fault-tolerant key/value service on top of your Raft, then add sharding with configuration changes.', 'Use the lab documentation of previous students only after your own tests fail, and write down each invariant you broke.'],
-      pitfalls: 'Watching or reading the widely available solutions feels productive but destroys the only thing the course teaches, which is diagnosing the non-deterministic bugs that distributed code produces.',
-      version: 'The course now uses the 6.5840 number; the linked site is the Spring 2026 offering with five labs.'
+      description: 'MIT 6.5840 (6.824) studies distributed systems through papers and five Go labs: MapReduce, a KV server, Raft, fault-tolerant KV, and sharded KV.',
+      prerequisites: 'MIT requires 6.1910 plus either 6.1800 or 6.1810, or equivalent preparation; substantial programming experience is recommended. Labs use Go with goroutines, locks, and RPC.',
+      steps: ['Read the MapReduce paper and clone the Spring 2026 repository. From src, run make mr to build the executables and plugins and test Lab 1.', 'Implement the Lab 2 key/value service and lock and check them with make kvsrv1 and make lock1. Build Raft (3A–3D) and run make raft1 to test it under partitions and crashes.', 'Check Lab 4 with make rsm1 and make kvraft1. Choose between the lab and the final project before starting Lab 5. On the lab track, use make shardkv for the supplied 5A–C tests. For 5D, write and run your own tests and describe the extension in extension.md.', 'Use community lab notes only after local tests fail, and do not publish code or skip the race detector.'],
+      pitfalls: 'Solutions are widely available online, and grading runs without -race, so verify timing, persistence, and locking under repeated -race runs and explain your own code at check-offs.',
+      version: 'The public offering covered here is Spring 2026 under number 6.5840, with five labs. The 2021 archive and OneSizeFitsQuorum notes cover an older four-lab sequence.'
     },
     zh: {
       title: 'MIT 6.824 分布式系统中文学习指南与 Lab',
-      description: 'MIT 6.824（6.5840）中文学习指南：没有教材，每课精读一篇分布式系统论文，Spring 2026 用五个 Lab 覆盖 MapReduce、KV、Raft、容错 KV 与分片。六星难度、200 小时，附先修与 Go 实现建议。',
-      prerequisites: '课程要求计算机体系结构与并行编程基础：你应当能熟练使用 Go 或其他系统级语言，理解 goroutine 与锁，并具备批判性阅读论文的能力。',
-      steps: ['先读 MapReduce 论文，再实现 coordinator 与 worker，并让它在 worker 崩溃时仍然正确。', '单独把 Raft 写完，用随机网络分区的测试框架反复验证，再接入其他组件。', '在 Raft 之上实现容错 KV 服务，然后加入分片与配置变更。', '只有在自己的测试失败后才去参考他人的 Lab 文档，并把每次破坏的不变量记录下来。'],
-      pitfalls: '直接读网上流传的答案看起来很高效，实际上把课程唯一的价值——定位分布式代码里那些不确定复现的 bug——整个跳过了。',
-      version: '课程现已使用 6.5840 编号，链接为 Spring 2026 版本，包含 5 个 Lab。'
+      description: 'MIT 6.5840（原 6.824）以论文研讨和五个 Go 实验讲授分布式系统：MapReduce、KV 服务、Raft、容错 KV 与分片 KV。',
+      prerequisites: 'MIT 要求 6.1910 以及 6.1800 或 6.1810 中的一门，或同等基础；建议具备较强编程经验。实验使用 Go 的 goroutine、锁与 RPC。',
+      steps: ['阅读 MapReduce 论文并克隆 Spring 2026 仓库。在 src 下运行 make mr，构建程序和插件并测试 Lab 1。', '实现 Lab 2 的 KV 服务与锁，用 make kvsrv1 和 make lock1 验证。分四部分完成 Raft（3A–3D），再用 make raft1 测试分区与崩溃场景。', '用 make rsm1 和 make kvraft1 验证 Lab 4。在开始 Lab 5 前选择实验或期末项目。实验路线用 make shardkv 验证随附的 5A–C 测试，5D 运行自编测试并在 extension.md 中描述扩展。', '只在本地测试失败后参考社区笔记，不要公开代码，也不要跳过 -race 测试。'],
+      pitfalls: '网上解答很多，而且评分时不带 -race 运行，因此需要反复用 -race 验证时序、持久化与加锁，并能在口头检查中解释自己的实现。',
+      version: '本指南核对的公开课次为 Spring 2026（编号 6.5840），包含五个实验。2021 归档与 OneSizeFitsQuorum 笔记对应较早的四实验版本。'
     }
   },
   'computer-networks/CS144': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-23',
     source: 'https://cs144.github.io/',
     related: ['computer-systems-basics/CSAPP', 'operating-systems/MIT6.S081', 'parallel-distributed-systems/MIT6.824', 'database-systems/15445'],
     en: {
       title: 'Stanford CS144 Study Guide: Build a TCP/IP Stack in C++',
-      description: 'Stanford CS144 asks you to build an entire TCP/IP stack in C++, one checkpoint at a time, and many learners describe it as the best modern C++ primer they ever finished. Difficulty is five stars with roughly one hundred hours, and there is no textbook: the framework code is the text. Checkpoint zero warms up with telnet, netcat, a webget crawler, and an in-memory reliable byte stream. Checkpoints one through three implement a standards-compliant TCP that interoperates with industrial stacks. Checkpoint four swaps the kernel socket for your own TCP and asks you to analyse real traffic patterns with Python. Checkpoints five and six add a NetworkInterface with ARP and an IP router, and checkpoint seven wires everything together through a relay server. Prerequisites are a systems background plus CS106L-level C++.',
-      prerequisites: 'Expect computer systems fundamentals and solid C++: the course lists CS106L as preparation, and you will need smart pointers, move semantics, and buffer handling before the framework code makes sense.',
-      steps: ['Do checkpoint zero properly: learn telnet and netcat, then write webget and the in-memory byte stream with clean tests.', 'Implement the TCP receiver and sender for checkpoints one to three, verifying segment handling against the provided fuzz-style tests.', 'At checkpoint four, replace the kernel socket with your own TCP and plot the real traffic traces in Python rather than skipping the analysis.', 'Finish with NetworkInterface, the IP router, and the end-to-end relay, reading the glue code line by line until nothing feels like magic.'],
-      pitfalls: 'The framework is where the course actually lives, so treating checkpoints five and seven as copy-paste glue work means the handshake, retransmission, and threading details stay permanently mysterious.',
-      version: 'The official site tracks the current offering and starter code changes each time; the Winter 2024 site is preserved on the Wayback Machine as a stable reference.'
+      description: 'Stanford CS144 builds a TCP/IP stack in modern C++, with eight checkpoints from a byte stream and TCP to a router and capstone internet.',
+      prerequisites: 'The formal prerequisite for Fall 2026 is CS111. Suggested preparation is fluency with C++ and standard debugging tools such as gdb.',
+      steps: ['Finish Checkpoint 0: telnet/netcat, webget, and the in-memory ByteStream, passing check0 and its speed benchmark.', 'Merge check1 to check3 starter branches and implement the reassembler, TCPReceiver, and TCPSender, verifying each with cmake --build build --target checkN.', 'Measure endpoints you own or are authorized to probe for Checkpoint 4 and save a local report. Then implement NetworkInterface and Router for Checkpoints 5 and 6.', 'For Checkpoint 7, run the local two-host topology with fun_router and tcp_eth_udp. Save the routing table, test results, and a demonstration of a small networking program.'],
+      pitfalls: 'Checkpoints build on one another, starters change each term, and code style is graded; read the framework code and run format/tidy instead of treating Checkpoints 5–7 as glue.',
+      version: 'Fall 2026 is current with the cs144/imp starter and Ubuntu 26.04/g++ 15.2.0; the Winter 2024 site is archived on the Wayback Machine.'
     },
     zh: {
       title: '斯坦福 CS144 中文课程资料：C++ 手写 TCP/IP',
-      description: '斯坦福 CS144 中文资料：用 C++ 从零搭出整个 TCP/IP 协议栈，八个 checkpoint 从 webget 做到 IP 路由与端到端中继。五星难度、约 100 小时，附先修、框架代码读法与视频入口。',
-      prerequisites: '需要一定的计算机系统基础并熟悉 C++：官方把 CS106L 列为准备课程，读懂框架代码前你应当掌握智能指针、移动语义与缓冲区管理。',
-      steps: ['认真做完 checkpoint 0：先用 telnet 与 netcat 熟悉环境，再写 webget 与内存版可靠字节流，并配上自己的测试。', '完成 checkpoint 1 到 3 的 TCP 收发端，用课程提供的乱序、丢包测试验证分段处理。', '到 checkpoint 4 时把内核 socket 换成自己的 TCP，并用 Python 真正画出真实链路的流量曲线，不要跳过数据分析。', '最后实现 NetworkInterface、IP Router 与端到端中继，逐行读完胶水代码，直到不再觉得这是魔法。'],
-      pitfalls: '这门课的精华全在框架代码里，把 checkpoint 5 和 7 当成抄胶水，三次握手、重传与多线程的细节就会一直停留在迷雾中。',
-      version: '官网随学期更新且配套代码每轮都会变化，建议以当前站点为准；24 Winter 版本已由 Wayback Machine 存档，可作为稳定参考。'
+      description: '斯坦福 CS144 用现代 C++ 分八个 Checkpoint 实现可靠字节流、TCP、网络接口、路由器与端到端互联网。',
+      prerequisites: 'Fall 2026 的正式先修是 CS111。建议在实验前熟练使用 C++ 并熟悉 gdb 等标准调试工具。',
+      steps: ['完成 Checkpoint 0：telnet/netcat、webget 与内存版 ByteStream，通过 check0 与速度基准。', '依次合并 check1 至 check3 起始分支，实现重组器、TCPReceiver 与 TCPSender，并用 cmake --build build --target checkN 验证。', '为 Checkpoint 4 测量自有或获准探测的端点并保存本地报告，再实现 NetworkInterface 与 Router（Checkpoint 5、6）。', '用 fun_router 与 tcp_eth_udp 跑通 Checkpoint 7 的本地双主机拓扑，保存路由表、测试结果及小型网络程序的演示。'],
+      pitfalls: '各 Checkpoint 前后依赖，起始代码每学期变化且代码风格计分；应研读框架代码并运行 format/tidy，不要把 Checkpoint 5–7 当成抄胶水。',
+      version: '当前为 Fall 2026，起始仓库 cs144/imp，环境为 Ubuntu 26.04 与 g++ 15.2.0；Winter 2024 站点已存档于 Wayback Machine。'
     }
   },
   'database-systems/15445': {
-    updatedAt: '2026-10-23',
-    source: 'https://15445.courses.cs.cmu.edu/',
+    updatedAt: '2026-12-22',
+    source: 'https://15445.courses.cs.cmu.edu/fall2026/',
     related: ['database-systems/CS186', 'computer-systems-basics/CSAPP', 'database-systems/15799', 'operating-systems/CS162'],
     en: {
       title: 'CMU 15-445 Database Systems Study Guide & Bustub Labs',
-      description: 'CMU 15-445 is the database course most self-learners start with, because the CMU Database Group publishes the lectures, notes, homework, and the entire Bustub teaching database in the open. Difficulty is four stars and the estimate is about one hundred hours, assuming you already write C++ and know data structures plus systems basics at the CSAPP level. Across the projects you implement the parts of a disk-oriented relational database: a buffer pool manager, a B+ tree storage engine, query executors and an optimizer, and concurrency control. A bustub-shell binary lets you query your own implementation as you build it, so feedback arrives quickly. The textbook is Database System Concepts and the Fall 2022 YouTube lectures remain watchable. Spring 2026 is the current offering, and project numbering shifts between semesters.',
-      prerequisites: 'You need C++, data structures and algorithms, and systems background equivalent to CMU 15-213, which is the prerequisite CMU itself states for enrolled students.',
-      steps: ['Watch the lecture series on storage and buffer management, then finish the buffer pool manager project and its eviction policies.', 'Build the B+ tree index project with a debugger open, checking split and merge cases against the provided unit tests.', 'Move to query executors and the optimizer, tracing a query plan through bustub-shell output at each stage.', 'Do the concurrency control project last, and only then read the recovery material in the textbook notes.'],
-      pitfalls: 'Project numbering and content change every semester, so following a two-year-old walkthrough guarantees that the skeleton code, tests, and grading expectations no longer match.',
-      version: 'Spring 2026 is the current offering. Historical archives for Spring 2023 and Fall 2022 are linked, and bustub versions before 2020 are no longer maintained.'
+      description: 'CMU 15-445/645 builds BusTub in C++, covering buffer pool management, B+ trees, query execution, and optimistic MVCC concurrency control.',
+      prerequisites: 'C++, data structures and algorithms, and systems background equivalent to CMU 15-213 are expected; BusTub projects are cumulative and do not teach C++.',
+      steps: ['Set up a private BusTub mirror, configure and build Debug, complete the Fall 2026 C++ primer in Project 0, and run only its GTest target with cmake --build build --target robin_hood_hash_set_test --parallel followed by ./build/test/robin_hood_hash_set_test; make check-tests also runs later Project 3 SQLLogicTests.', 'Implement Project 1 ARC replacer, disk scheduler, and buffer pool manager, then Project 2 B+ tree pages, operations, iterator, and concurrency.', 'Implement Project 3 query executors, optimizer rules, external merge sort, limit, and window functions; inspect plans with bustub-shell.', 'Finish Project 4 optimistic MVCC, watermark, primary-key index maintenance, and SERIALIZABLE isolation, then review homeworks and concurrency lectures.'],
+      pitfalls: 'Projects are cumulative and change each semester; use the Fall 2026 assignment page for the current specifications and dates, keep project code private, and prepare for the two required DRC checks worth 10% of the grade.',
+      version: 'Fall 2026 is the latest published offering. Projects are 40% of the grade, including 30% for project submissions and 10% for two Debugging & Reasoning Checks; homework is 15%, the midterm 20%, and the final 25%. Official Fall 2026 pages were checked on 2026-12-22; direct site access timed out from this network.'
     },
     zh: {
       title: 'CMU 15-445 数据库中文课程资料：Bustub 实验',
-      description: 'CMU 15-445 数据库中文资料：用 Bustub 实现缓冲池、B+ 树、查询算子与并发控制，四星难度约 100 小时。讲义、notes 与教材 Database System Concepts 全部开源，附先修与实验顺序。',
-      prerequisites: '需要 C++、数据结构与算法，以及 CSAPP（CMU 15-213）级别的系统基础，这也是 CMU 对本校选课学生列出的先修要求。',
-      steps: ['先看存储与缓冲池相关讲义，再完成 Buffer Pool Manager 项目与淘汰策略。', '做 B+ 树索引项目时把调试器打开，对照单元测试检查分裂与合并的边界情况。', '进入查询算子与优化器部分，用 bustub-shell 的输出逐步核对查询计划的每一层。', '把并发控制项目放到最后做，之后再回头读教材里恢复与日志相关章节。'],
-      pitfalls: '每学期 Project 编号和内容都会调整，照着两年前的攻略做，骨架代码、测试和评分要求几乎一定对不上。',
-      version: 'Spring 2026 为当前学期，另附 Spring 2023 与 Fall 2022 归档；2020 年以前的 bustub 版本已停止维护。'
+      description: 'CMU 15-445/645 在 BusTub 中用 C++ 实现缓冲池、B+ 树、查询执行与乐观 MVCC 并发控制，附实验顺序与先修要求。',
+      prerequisites: '需要 C++、数据结构与算法，以及相当于 CMU 15-213 的系统基础；BusTub 项目前后依赖，课程不会从头教 C++。',
+      steps: ['建立私有 BusTub 镜像，配置并构建 Debug 版本，按 Fall 2026 Project 0 的 C++ 入门说明完成评估；运行 cmake --build build --target robin_hood_hash_set_test --parallel 构建 P0 测试，再运行 ./build/test/robin_hood_hash_set_test；make check-tests 还会运行后续 Project 3 SQLLogicTest。', '实现 Project 1 的 ARC 替换策略、磁盘调度器与缓冲池管理器，再完成 Project 2 的 B+ 树页面、操作、迭代器与并发控制。', '实现 Project 3 的查询执行器、优化器规则、外部归并排序、Limit 与窗口函数，并用 bustub-shell 查看计划。', '完成 Project 4 的乐观 MVCC、watermark、主键索引维护与可串行化隔离，再复习作业与并发控制讲义。'],
+      pitfalls: '项目前后依赖且每学期调整；按 Fall 2026 作业页核对当前规格和日期，项目代码应保持私有；两次必做的 Debugging & Reasoning Check 合计占总评 10%。',
+      version: 'Fall 2026 是最新发布的课程版本。Project 占总评 40%，其中提交占 30%、两次 Debugging & Reasoning Check 合计占 10%；作业占 15%、期中占 20%、期末占 25%。2026-12-22 核对官方 Fall 2026 页面时，本网络直连官网超时。'
     }
   },
   'computer-systems-basics/CSAPP': {
@@ -290,24 +290,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'database-systems/CS186': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-22',
     source: 'https://cs186berkeley.net/',
     related: ['database-systems/15445', 'database-systems/CS346', 'computer-architecture/CS61C', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'UCB CS186 Database Study Guide: Java Projects & SQL',
-      description: 'Berkeley CS186 approaches databases from the implementation side: five stars of difficulty, an estimated one hundred fifty hours, and six projects in which you build a relational database in Java that supports concurrent SQL queries, B+ tree indexes, and crash recovery. The lectures answer the questions that a pure SQL course skips, namely how a query is parsed, optimised, and turned into disk operations, how concurrency is controlled, and how a system recovers after a failure. Practical work also includes writing SQL and NoSQL queries, which pays off immediately if you build full-stack applications. There is no textbook: the project documentation and lecture material are the course. Prerequisites are CS61A, CS61B, and CS61C, so the systems background matters as much as the database content. Recordings are available on YouTube.',
-      prerequisites: 'CS61A, CS61B, and CS61C are the prerequisites, and the course expects working Java: without the architecture background the buffer manager and recovery projects become guesswork.',
-      steps: ['Start with the SQL and relational algebra material, then complete the early project that implements query operators in Java.', 'Build the B+ tree index project and test it with the provided checker before layering anything on top.', 'Do the concurrency project with a clear lock hierarchy written down first, since deadlocks here are timing dependent.', 'Finish the recovery project, then write a set of NoSQL queries against the same data to compare models directly.'],
-      pitfalls: 'Passing the project tests does not mean your index or lock manager is correct: the hidden tests use concurrent workloads, so single-threaded reasoning leaves races that only appear under load.',
-      version: 'Check the current cs186berkeley.net offering for the semester-specific project list and starter code, since projects are revised between terms.'
+      description: 'Berkeley CS186 covers Projects 2–5 in Java with RookieDB, plus standalone Project 1 (SQL) and Project 6 (MongoDB).',
+      prerequisites: 'CS61A and CS61B are enforced and CS61C content is expected; working Java at CS61B level is required for the Java projects, with no required textbook.',
+      steps: ['Use the public fa26-rookiedb starter for Java setup and keep your working copy private. Run Project 0 setup checks locally. In the separate fa26-proj1 starter, prepare the SQLite database as directed by the handout, run python3 test.py, and compare results with the expected output in a local test report; the Fall 2026 Vitamin was an enrolled-student Gradescope activity.', 'Implement Project 3 join algorithms and query optimization, run the public tests locally, compare before-and-after plans and costs while checking query results, and save the test and plan report. Fall 2026 project deadlines are historical.', 'Build Project 4 lock manager queuing and multigranularity locking, run the local tests, and record lock requests, waits, grants, upgrades, and releases before continuing to Project 5 ARIES-style recovery.', 'For Project 6, use the separate fa26-proj6 starter, load the dataset into MongoDB as directed by the handout, and run python3 test.py in that directory. Write a note explaining your queries.'],
+      pitfalls: 'Project 2 has hidden tests. The Project 6 autograder score comes entirely from the public tests. Walkthrough scores could cap project grades and slip minutes applied to enrolled students. The Fall 2026 weights and deadlines are historical.',
+      version: 'The latest reviewed offering is Fall 2026, which has ended. It had six graded projects plus Project 0; current lectures were on bCourses, while public recordings are from older offerings.'
     },
     zh: {
       title: 'UCB CS186 数据库中文资料：Java 项目与 SQL',
-      description: '伯克利 CS186 中文资料：用 Java 实现支持并发 SQL、B+ 树索引与故障恢复的数据库，五星难度约 150 小时。课程还练 SQL 与 NoSQL 查询，无教材，附先修、六个 Project 顺序与踩坑提醒。',
-      prerequisites: '先修要求是 CS61A、CS61B 与 CS61C，并要求会用 Java；缺少体系结构基础，缓冲池与恢复项目就只能靠猜。',
-      steps: ['先学 SQL 与关系代数，再完成早期那个用 Java 实现查询算子的项目。', '做 B+ 树索引项目时先用课程提供的检查器验证，再在其上叠加其他组件。', '做并发项目前先把锁的层级写清楚，这里的死锁与执行时序高度相关。', '完成恢复项目后，对同一份数据写一组 NoSQL 查询，直接对比两种模型。'],
-      pitfalls: '项目测试通过不代表索引或锁管理器写对了：隐藏测试用的是并发负载，只用单线程思路推理会留下只在压力下才出现的竞态。',
-      version: '请以 cs186berkeley.net 当前学期为准，项目列表与骨架代码每学期都会修订。'
+      description: '伯克利 CS186 的 Project 2–5 用 Java 扩展 RookieDB，Project 1（SQL）与 Project 6（MongoDB）各自独立。',
+      prerequisites: 'CS61A 与 CS61B 强制执行，并预期具备 CS61C 内容；Java 项目要求 CS61B 水平的 Java 能力，课程没有必修教材。',
+      steps: ['使用公开的 fa26-rookiedb 骨架配置 Java 环境，在私有工作副本中学习。先在本地通过 Project 0 环境检查。使用独立的 fa26-proj1 骨架，按讲义准备 SQLite 数据库，运行 python3 test.py 并对照预期输出，保存本地测试记录；Fall 2026 的 Vitamin 是在校生的 Gradescope 课程活动。', '按调试指南实现 Project 3 连接算法与查询优化，在本地运行公开测试，对比优化前后的查询计划与代价并核对查询结果，保存测试和计划记录。Fall 2026 项目截止日期已是历史安排。', '实现 Project 4 锁管理器排队与多粒度锁，运行本地测试，并记录锁请求、等待、授予、升级和释放轨迹，再完成 Project 5 的 ARIES 风格恢复。', 'Project 6 使用独立的 fa26-proj6 骨架。按讲义将数据导入 MongoDB，在项目目录运行 python3 test.py，并写一份说明来讲解自己的查询。'],
+      pitfalls: 'Project 2 有隐藏测试。Project 6 的自动评分全部来自公开测试。代码问答会限制在校生项目分数，顺延分钟用于当期提交。Fall 2026 的权重与截止日期都是历史安排。',
+      version: '最近核对的版本是已结束的 Fall 2026，共六个计分项目加 Project 0；当期课堂录像在 bCourses，公开录像为往期课程。'
     }
   },
   'computer-graphics/GAMES101': {
@@ -476,24 +476,24 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'parallel-distributed-systems/CS149': {
-    updatedAt: '2026-10-23',
-    source: 'https://gfxcourses.stanford.edu/cs149/fall21',
+    updatedAt: '2026-12-21',
+    source: 'https://gfxcourses.stanford.edu/cs149/fall25',
     related: ['computer-architecture/CS61C', 'computer-systems-basics/CSAPP', 'parallel-distributed-systems/MIT6.824', 'operating-systems/CS162'],
     en: {
       title: 'CS149 / 15-418 Parallel Computing Study Guide & Assignments',
-      description: 'CS149 at Stanford and 15-418 at CMU are the same course taught by the same instructor in two places, and the difference matters for self-study: 15-418 has complete lecture recordings and broader coverage, while CS149 has the more modern programming assignments. Difficulty is five stars with an estimated one hundred fifty hours. The course explains the design principles and engineering trade-offs behind modern parallel machines, then teaches you to exploit them with CUDA, MPI, OpenMP, and higher-level frameworks. The five assignments range from analysing the bottlenecks of an existing parallel program, through writing multithreaded synchronisation code, to CUDA, OpenMP, and a Spark-style dataflow task. Content is genuinely low level, covering memory hierarchies, coherence, and network communication, so it pairs well with a systems background. There is no textbook.',
-      prerequisites: 'Computer architecture and working C++ are the stated prerequisites: you need to reason about caches, coherence, and SIMD before profiling a parallel program means anything.',
-      steps: ['Watch the 15-418 lectures on parallel machine models, then use the performance analysis assignment to profile an existing program with a profiler.', 'Write the multithreaded synchronisation assignment from scratch, and prove your lock or barrier cannot deadlock.', 'Learn CUDA for the GPU assignment, starting with a correct kernel and only then optimising occupancy.', 'Finish with the OpenMP and dataflow assignments, reporting speedup curves against thread or core count for each one.'],
-      pitfalls: 'Parallel code that gives the right answer once is not finished; without running under thread sanitizers and scaling tests, race conditions and false sharing stay hidden until a machine with more cores arrives.',
-      version: 'The linked CS149 site is the Fall 2021 offering and the 15-418 recordings are from Spring 2018, which is why the recommended path mixes both.'
+      description: 'Stanford CS149 Fall 2025 covers profiling, scheduling, CUDA, and projects on Trainium2 and H100. See also the CMU 15-418 Spring 2018 archive.',
+      prerequisites: 'CS111 is strongly recommended; expect C/C++ debugging, caches, and threads before starting, while CUDA and ISPC are introduced during the course.',
+      steps: ['On a compatible local machine with ISPC, check correctness and compare scalar, SIMD, and threaded timings in Programs 1–4 in Week 1. In Week 2, compare Program 5 (SAXPY) timings with and without ISPC tasks. Add Program 6 (K-Means) if you have permission to link data.dat from Stanford AFS or copy it from myth with your SUNet ID. Save the CPU model, checks, and timings in a local report. Without the dataset, report Programs 1–5 and mark Program 6 as skipped. Official grading uses Stanford myth.', 'Use a local thread pool to implement bulk launch and task graphs in Assignment 2. Keep runtasks results and timings. Course grading uses AWS c7g.4xlarge. For Assignment 3, use a compatible NVIDIA GPU and CUDA toolkit for the checkers, or verify small SAXPY and scan examples against a CPU reference.', 'Run Assignment 4 tests only with course-authorized Trainium2 access; otherwise compare a small tiled calculation with a CPU reference and record timings.', 'Assignment 5 requires H100 queue access and an eligible SUNet ID, except for teams approved to use Trainium2 with leftover Assignment 4 credits. Without either access route, finish a clearly labeled local kernel exercise with reference results and a performance record.'],
+      pitfalls: 'Assignments 4 and 5 require course-restricted hardware. Check race-free correctness before measuring speedup. Local CPU or GPU measurements are independent practice. The Fall 2025 Assignment 5 grade used the work log and allowed no late days.',
+      version: 'Fall 2025 is the latest published offering with five assignments; Fall 2021 and CMU 15-418 Spring 2018 archives remain available for recordings and earlier assignments.'
     },
     zh: {
       title: 'CS149 / 15-418 并行计算中文资料与作业路线',
-      description: 'CS149 / 15-418 中文课程资料：讲现代并行架构的权衡，用 CUDA、OpenMP、MPI 写高性能程序，五星难度约 150 小时。五个作业从瓶颈分析到数据流框架，无教材，附先修与录像混搭方案。',
-      prerequisites: '先修要求是计算机体系结构与熟练的 C++：你要先理解缓存、一致性与 SIMD，做性能剖析才有意义。',
-      steps: ['看 15-418 关于并行机器模型的几讲，再用性能分析作业拿 profiler 剖析一个现成程序。', '从零完成多线程同步作业，并证明你写的锁或屏障不会死锁。', '学 CUDA 做 GPU 作业，先保证 kernel 正确，再优化 occupancy。', '最后做 OpenMP 与数据流两个作业，为每一个作业画出加速比随线程数或核数变化的曲线。'],
-      pitfalls: '并行程序偶尔跑对一次并不算完成：不过线程检查工具、不做扩展性测试，竞态与伪共享会一直藏到你换到核数更多的机器上才爆发。',
-      version: '链接的是 CS149 Fall 2021 站点，15-418 录影为 Spring 2018，所以推荐路线是把两者搭配使用。'
+      description: '斯坦福 CS149 Fall 2025 的作业覆盖性能剖析、任务调度、CUDA 及 Trainium2 与 H100 内核。另可查阅 CMU 15-418 Spring 2018 归档。',
+      prerequisites: '强烈建议先修 CS111；开始前应熟悉 C/C++ 调试、缓存与线程，CUDA 与 ISPC 会在课程中介绍。',
+      steps: ['第一周在兼容本机使用 ISPC 完成 Program 1–4，验证正确性并对比标量、SIMD 和多线程的耗时。第二周对比 Program 5（SAXPY）有无启用 ISPC 任务的耗时。有权限从 Stanford AFS 链接 data.dat，或用 SUNet ID 从 myth 复制数据时，再做 Program 6（K-Means）。本地报告记录 CPU 型号、正确性和耗时。无数据时报告只覆盖 Program 1–5，并注明 Program 6 已跳过。校内评分使用 Stanford myth。', '在本机用线程池实现 Assignment 2 的批量任务启动与任务图，保留 runtasks 测试结果与耗时。校内评分使用 AWS c7g.4xlarge。Assignment 3 有兼容的 NVIDIA GPU 和 CUDA 工具链时可运行检查器，也可用 CPU 参考结果核对小规模 SAXPY 与 scan 练习。', '只有获得课程授权的 Trainium2 权限才能运行 Assignment 4 测试；没有权限时可用 CPU 参考结果核对小张量分块计算并记录耗时。', 'Assignment 5 需要符合条件的 SUNet ID 和 H100 队列权限；获准且有 Assignment 4 剩余额度的团队可以使用 Trainium2。两种访问途径都不具备时，完成明确标为自拟的本地内核练习并保存参考结果与性能记录。'],
+      pitfalls: 'Assignment 4 与 Assignment 5 需要课程限制的硬件。先验证无竞态的正确性，再测量加速效果。本地 CPU 或 GPU 测量属于独立练习。Fall 2025 的 Assignment 5 按工作日志评分且不接受迟交。',
+      version: '最新公开学期为 Fall 2025，共五次作业；Fall 2021 与 CMU 15-418 Spring 2018 归档保留讲座与较早的作业。'
     }
   },
   'operating-systems/NJUOS': {
@@ -581,45 +581,45 @@ export const courseGuides: Record<string, CourseGuide> = {
     }
   },
   'computer-networks/topdown': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'https://gaia.cs.umass.edu/kurose_ross/index.php',
     related: ['computer-networks/CS144', 'computer-networks/topdown_ustc', 'operating-systems/MIT6.S081', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'Computer Networking Top-Down: Kurose & Ross Guide',
-      description: 'This is the companion site for the Kurose and Ross textbook Computer Networking: A Top-Down Approach, and it is unusual in how much the authors give away free: their own recorded lectures, interactive chapter questions, and Wireshark labs that have you capture and analyse real traffic. Difficulty is three stars and the estimate is forty hours, with no programming language required beyond basic computer systems knowledge. The honest caveat is that there are no hardcore programming assignments here, so treat it as the theory and protocol half of a networking education and pair it with Stanford CS144 for the implementation half. Read a chapter, watch the lectures, then do the lab.',
-      prerequisites: 'Basic computer systems knowledge is the stated prerequisite, and no programming language is required, because the work is reading, online questions, and packet analysis.',
-      steps: ['Read the application layer chapter and run the matching Wireshark lab on your own traffic before moving on.', 'Do the transport layer labs and deliberately inspect a TCP handshake, a retransmission, and a congestion window change.', 'Work the network and link layer labs next, and for each protocol capture the header fields you just read about.', 'Finish with wireless and security, then write one page on how a packet actually gets from your machine to a server.'],
-      pitfalls: 'These labs are easy to do mechanically, clicking through a capture without predicting what you should see, which teaches nothing; predict the header fields first, then check them.',
-      version: 'Use the current material on the gaia.cs.umass.edu companion site, whose textbook edition is the one the lectures follow.'
+      description: 'Kurose and Ross offer free lectures, quizzes, Wireshark labs, and public coding exercises for Computer Networking: A Top-Down Approach.',
+      prerequisites: 'Basic computer systems knowledge is expected; no programming language is required because the companion site focuses on reading, online questions, and packet analysis.',
+      steps: ['Read each chapter and watch the matching online lectures with the knowledge checks open.', 'Complete the 9.0 Wireshark labs from Getting Started through HTTP, DNS, TCP, UDP, IP, NAT, DHCP, Ethernet/ARP, 802.11 WiFi, 5G, and TLS.', 'Predict header fields before opening each trace, then write a short packet-journey report.', 'Try a public coding exercise, or follow Stanford CS144 for a complete TCP/IP stack.'],
+      pitfalls: 'The online lectures are still based on the 8th edition while the textbook is in its 9th edition, HTTP/3 and VPNs can hide traffic, and instructor solutions are not public.',
+      version: 'The textbook is the 9th edition (Pearson, 2025); Wireshark labs are version 9.0, while lecture videos are being updated from the 8th edition.'
     },
     zh: {
       title: 'UMass 自顶向下计算机网络：教材与 Wireshark',
-      description: 'UMass 自顶向下计算机网络中文资料：Kurose 与 Ross 的教材配套站，含录制视频、在线章节测试与 Wireshark 抓包 Lab，三星难度约 40 小时。没有硬核编程作业，适合先建立全貌，再用 CS144 补实现能力。',
-      prerequisites: '先修要求是有一定计算机系统基础；课程不要求编程语言，作业是阅读、在线测试与抓包分析。',
-      steps: ['先读应用层章节，并用自己的流量把对应 Wireshark 实验跑一遍再往下走。', '做传输层实验，刻意观察一次 TCP 三次握手、一次重传和一次拥塞窗口变化。', '接着做网络层与链路层实验，每读一个协议就去抓包里找出刚学的头部字段。', '最后看无线与安全部分，写一页纸说明一个包从本机到服务器究竟经历了什么。'],
-      pitfalls: '抓包实验很容易变成机械点鼠标：先想清楚该看到什么字段再去抓，否则做完一遍什么也没学到。',
-      version: '以 gaia.cs.umass.edu 配套站当前版本为准，视频对应的就是该站的教材版次。'
+      description: 'Kurose 与 Ross《自顶向下方法》配套站提供免费网课、章节测试、Wireshark 抓包实验和公开编程练习。',
+      prerequisites: '需要一定计算机系统基础；课程不要求编程语言，配套站以阅读、在线练习与抓包分析为主。',
+      steps: ['阅读各章并对照知识点自测观看在线讲座。', '依次完成 9.0 版 Wireshark 实验：Getting Started、HTTP、DNS、TCP、UDP、IP、NAT、DHCP、Ethernet/ARP、802.11 WiFi、5G 与 TLS。', '打开抓包前先预测首部字段，完成后写一份简短的数据包旅程报告。', '从公开编程练习中选择一项，或通过斯坦福 CS144 实现完整 TCP/IP 协议栈。'],
+      pitfalls: '在线讲座仍基于第 8 版而教材已是第 9 版，HTTP/3 与 VPN 可能隐藏流量，官方答案不公开。',
+      version: '教材为第 9 版（Pearson，2025）；Wireshark 实验为 9.0 版，讲座视频正在从第 8 版更新。'
     }
   },
   'computer-networks/topdown_ustc': {
-    updatedAt: '2026-10-23',
+    updatedAt: '2026-12-21',
     source: 'http://staff.ustc.edu.cn/~qzheng/teaching.html',
     related: ['computer-networks/topdown', 'computer-networks/CS144', 'operating-systems/MIT6.S081', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'USTC Computer Networking: Top-Down Approach Course',
-      description: 'The USTC version of the top-down networking course is the one to pick if you want to be taught in Chinese, and it has become one of the better known networking courses on the Chinese internet for good reason. It follows the seventh edition of Computer Networking: A Top-Down Approach, covers most of the textbook plus the material the exam tests, and stays practical rather than purely theoretical. Difficulty is three stars and the estimate is forty hours; an operating systems course helps but is explicitly not required. The lectures were uploaded to Bilibili by the instructor and the slides come as one downloadable archive. Read the textbook section before each lecture or the pace feels fast.',
-      prerequisites: 'An operating systems course helps but is explicitly not required, and no programming language is needed since the course is driven by lectures and the textbook.',
-      steps: ['Read the textbook section for a lecture before watching it, because the instructor teaches practically and assumes you have seen the material once.', 'Follow the Bilibili lectures with the slide archive open, annotating the slides rather than taking a fresh set of notes.', 'After each chapter, write out the protocol behaviour from memory, especially the TCP state machine and the routing algorithms.', 'Return to the comment section for the lectures you found hard, since the instructor has been answering questions there since 2020.'],
-      pitfalls: 'Starting the videos cold, without the textbook preview that the course itself recommends, makes the pace feel far faster than it is and leaves you nodding along without retaining it.',
-      version: 'The textbook is the seventh edition of Computer Networking: A Top-Down Approach from 2016; use the current Bilibili recordings.'
+      description: 'USTC top-down networking by Quan Zheng and Jian Yang uses Kurose and Ross 7th edition, with 69 recorded lectures and slides on Bilibili.',
+      prerequisites: 'An operating systems course helps but is explicitly not required; no programming language is needed because the course is lecture and textbook based.',
+      steps: ['Read the textbook section before each Bilibili lecture and annotate the slide archive rather than copying new notes.', 'Write protocol behavior from memory after each chapter, especially the TCP state machine and routing algorithms.', 'Complete the self-designed capture, routing, and congestion-control exercises.', 'Use the comment section only for general principles, since homework solutions are not provided.'],
+      pitfalls: 'Starting videos without reading the textbook makes the pace hard to follow, the public site has no official assignments or answer key, and the recordings date from autumn 2020.',
+      version: 'The textbook is the 7th edition (2016); the Bilibili series has 69 videos from autumn 2020, with 2020 and 2025 slide links in its description.'
     },
     zh: {
       title: '中科大 计算机网络自顶向下：中文视频',
-      description: '中科大计算机网络中文课程资料：郑烇、杨坚讲授，教材为自顶向下方法第 7 版，三星难度约 40 小时。B 站视频配全套课件，覆盖教材大部分内容与考试重点，建议先读教材再听课，附使用路线。',
-      prerequisites: '先修要求是操作系统，但明确标注为非必需；课程不涉及编程语言，以听课与读教材为主。',
-      steps: ['每讲之前先读教材对应小节：老师讲课偏实际，默认你已经见过这些内容。', '对着 B 站视频打开课件压缩包，直接在课件上批注，不要另起一份笔记。', '每章结束后凭记忆写出协议行为，尤其是 TCP 状态机与各类路由算法。', '卡住的讲次回到评论区翻，老师从 2020 年起一直在那里答疑。'],
-      pitfalls: '不按课程自己建议先读教材就直接开视频，会觉得节奏快得反常，而且很容易点头听懂、合上就忘。',
-      version: '教材为《计算机网络（自顶向下方法）》第 7 版（2016），视频以 B 站当前版本为准。'
+      description: '中科大郑烇、杨坚的计算机网络课采用《自顶向下方法》第 7 版，B 站 69 讲录播与全套课件公开。',
+      prerequisites: '操作系统为推荐但非必需的先修；课程不涉及编程语言，以听课与教材学习为主。',
+      steps: ['每讲之前先读教材对应小节，对照课件压缩包在讲义上批注，不要另抄笔记。', '每章结束后凭记忆写出协议行为，尤其是 TCP 状态机与路由算法。', '完成自拟的抓包、路由计算与拥塞控制练习。', '评论区只回答一般原理问题，不提供习题解答。'],
+      pitfalls: '不先读教材直接看视频会跟不上节奏；公开页面没有官方作业与答案，录像录制于 2020 年秋季。',
+      version: '教材为第 7 版（2016）；B 站共 69 讲，录制于 2020 年秋季，视频简介另附 2020 与 2025 两版课件链接。'
     }
   },
   'programming-languages-design/Cambridge-Semantics': {

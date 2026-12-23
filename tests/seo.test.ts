@@ -2237,6 +2237,771 @@ test('deep learning and machine learning systems pages document verified project
   }
 })
 
+const networkCoursePaths = [
+  'computer-networks/CS144', 'computer-networks/CS168', 'computer-networks/topdown', 'computer-networks/topdown_ustc',
+  'parallel-distributed-systems/CS149', 'parallel-distributed-systems/MIT6.824',
+  'database-systems/15445', 'database-systems/15799', 'database-systems/CS122', 'database-systems/CS186', 'database-systems/CS346'
+] as const
+
+const networkGuidePaths = [
+  'parallel-distributed-systems/MIT6.824', 'computer-networks/CS144', 'database-systems/15445',
+  'database-systems/CS186', 'parallel-distributed-systems/CS149', 'computer-networks/topdown', 'computer-networks/topdown_ustc'
+] as const
+
+function scanNetworkTextForWording(markdown: string): { body: string; oldNarration: RegExp[] } {
+  const oldNarration = [
+    /I took the version/i, /as I understand/i, /in my opinion/i, /I recommend/i, /I chose/i, /I graduated/i,
+    /my college/i, /my laptop/i, /why I wrote/i, /nothing to do with me/i,
+    /我的理解/, /我推荐/, /我选择/, /我的笔记本/, /我的学院/, /我当时/, /本人不承担/, /与本人毫无关系/,
+    /公众号/, /加微信/, /微信号/, /WeChat ID/i, /liangtangjhz/i
+  ]
+  const body = markdown
+    .replace(/^# .*$/m, '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]*`/g, '')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/https?:\/\/[^\s)>\]]+/g, '')
+    .replace(/I\/O/g, '')
+  return { body, oldNarration }
+}
+
+test('network, distributed and database rewrites keep complete metadata, weekly plans, clean wording and derived indexes', async () => {
+  const englishFirstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const searchIndex = await buildSearchIndex()
+  const assertClean = (value: string, label: string) => {
+    const { body, oldNarration } = scanNetworkTextForWording(value)
+    assert.doesNotMatch(body, englishFirstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(body, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    for (const pattern of oldNarration) assert.doesNotMatch(value, pattern, `${label}: old wording ${pattern}`)
+  }
+  for (const locale of ['en', 'zh'] as const) {
+    for (const coursePath of networkCoursePaths) {
+      const label = `${locale}/${coursePath}`
+      const { course, facts } = await loadCourse(locale, coursePath)
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: SEO description too long`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: SEO description must end with punctuation`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: SEO description truncated`)
+      assertClean(seo.description, `${label}: SEO description`)
+
+      const summary = (locale === 'zh' ? course.summary : course.summaryEn) || ''
+      assert.ok(summary && [...summary].length <= 150, `${label}: complete summary`)
+      assert.match(summary, /[.!?。！？]$/, `${label}: summary must end with punctuation`)
+      assert.doesNotMatch(summary, /\.\.\.|…/, `${label}: summary truncated`)
+      assertClean(summary, `${label}: summary`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(schema.url, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: Course schema URL`)
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: coursePath.split('/') }) })
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.title, seo.title, `${label}: OG title`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.title, seo.title, `${label}: Twitter title`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${coursePath}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${coursePath}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${coursePath}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${coursePath}`))
+      }, `${label}: language alternates`)
+
+      const content = course.content
+      const checkDate = ['computer-networks/CS144', 'computer-networks/CS168', 'parallel-distributed-systems/MIT6.824', 'database-systems/15799'].includes(coursePath)
+        ? '2026-12-23'
+        : ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'
+      assert.ok(content.includes(checkDate), `${label}: visible check date`)
+      assert.doesNotMatch(content, /liangtangjhz|微信号|加微信|WeChat ID|公众号/i, `${label}: contact or promotion residue`)
+      assertClean(content, `${label}: body`)
+      assert.ok(facts.resources.some(resource => resource.kind === 'website' && resource.url), `${label}: website resource`)
+      const weeks = locale === 'zh' ? content.match(/^### 第 \d+ 周[：:]/gm) || [] : content.match(/^### Week \d+:/gm) || []
+      const markers = locale === 'zh' ? ['**主题：**', '**练习：**', '**可检查产出：**'] : ['**Topic:**', '**Practice:**', '**Checkable output:**']
+      assert.ok(weeks.length >= 8, `${label}: weekly plan count`)
+      for (const marker of markers) {
+        assert.equal(content.split(marker).length - 1, weeks.length, `${label}: ${marker} count`)
+      }
+      assert.match(content, /Pitfalls:|易错点/, `${label}: course-specific pitfalls`)
+    }
+  }
+
+  for (const coursePath of networkCoursePaths) {
+    const [zh, en] = await Promise.all([loadCourse('zh', coursePath), loadCourse('en', coursePath)])
+    const entry = searchIndex.find(item => item.path === coursePath)
+    assert.ok(entry, `${coursePath}: generated search entry`)
+    assert.equal(entry.title, zh.course.title, `${coursePath}: search title`)
+    assert.equal(entry.titleEn, en.course.title, `${coursePath}: search titleEn`)
+    assert.equal(entry.summary, zh.course.summary, `${coursePath}: search Chinese summary`)
+    assert.equal(entry.summaryEn, en.course.summaryEn, `${coursePath}: search English summary`)
+    assert.equal(entry.university, en.course.university, `${coursePath}: search university`)
+    assert.equal(entry.programmingLanguage, en.course.programmingLanguage, `${coursePath}: search language`)
+    for (const value of [entry.summary!, entry.summaryEn!]) {
+      assert.doesNotMatch(value, /\.\.\.|…/, `${coursePath}: search summary truncated`)
+      assert.match(value, /[.!?。！？]$/, `${coursePath}: search summary complete`)
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const catalog = buildCourseCatalog(locale)
+    for (const categorySlug of ['computer-networks', 'parallel-distributed-systems', 'database-systems']) {
+      const category = catalog.find(item => item.slug === categorySlug)
+      assert.ok(category, `${locale}: missing category ${categorySlug}`)
+      const expected = networkCoursePaths.filter(path => path.startsWith(`${categorySlug}/`))
+      assert.equal(category.courses.length, expected.length, `${locale}/${categorySlug}: catalog size`)
+      for (const coursePath of expected) {
+        const entry = category.courses.find(course => course.path === coursePath)
+        assert.ok(entry, `${locale}/${coursePath}: catalog entry`)
+        assert.ok(entry.summary && entry.summaryEn, `${locale}/${coursePath}: catalog summaries`)
+        assert.ok(entry.description, `${locale}/${coursePath}: catalog description`)
+      }
+    }
+  }
+
+  for (const coursePath of networkGuidePaths) {
+    const guide = courseGuides[coursePath]
+    const expectedUpdatedAt = coursePath === 'computer-networks/CS144'
+      ? '2026-12-23'
+      : ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'
+    assert.equal(guide.updatedAt, expectedUpdatedAt, `${coursePath}: guide check date`)
+    for (const locale of ['en', 'zh'] as const) {
+      const text = guide[locale]
+      assert.ok(text, `${coursePath}/${locale}: guide text`)
+      assert.ok([...text.description].length <= 158, `${coursePath}/${locale}: guide description too long`)
+      assert.match(text.description, /[.!?。！？]$/, `${coursePath}/${locale}: guide description punctuation`)
+      assert.doesNotMatch(text.description, /\.\.\.|…/, `${coursePath}/${locale}: guide description truncated`)
+      assertClean(text.description, `${coursePath}/${locale}: guide description`)
+    }
+  }
+})
+
+test('network, distributed and database rewrites document verified versions, access limits and preserved facts', async () => {
+  const cases: Array<[string, RegExp[], RegExp[]]> = [
+    ['computer-networks/CS144', [/Fall 2026/, /Keith Winstein/, /eight-part lab|eight checkpoints/i, /cs144\/imp/, /check1-startercode/, /check3-startercode/, /check5-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/],
+      [/Fall 2026/, /Keith Winstein/, /八个 Lab/, /cs144\/imp/, /check1-startercode/, /check3-startercode/, /check5-startercode/, /Ubuntu 26\.04/, /g\+\+ 15\.2\.0/, /Checkpoint 4/, /check7-startercode/, /NetworkInterface/, /Gradescope/]],
+    ['computer-networks/CS168', [/Fall 2026/, /fa26\.cs168\.io/, /su26\.cs168\.io/, /sp25\.cs168\.io/, /CS 61B/, /CS 61C/, /Traceroute/, /Distance-Vector Routing/, /Transport It Your Way/, /ns-3/, /50%/, /Gradescope/, /Summer 2026 archive/],
+      [/Fall 2026/, /fa26\.cs168\.io/, /su26\.cs168\.io/, /sp25\.cs168\.io/, /CS 61B/, /CS 61C/, /Traceroute/, /距离向量路由/, /Transport It Your Way/, /ns-3/, /50%/, /Gradescope/, /Summer 2026 归档/]],
+    ['computer-networks/topdown', [/9th edition/, /2025/, /8th edition/, /Wireshark/, /9\.0/, /Kurose/, /Ross/, /CS144/],
+      [/第 9 版/, /2025/, /第 8 版/, /Wireshark/, /9\.0/, /Kurose/, /Ross/, /CS144/]],
+    ['computer-networks/topdown_ustc', [/7th edition/, /2016/, /69/, /autumn 2020/, /Bilibili/, /Zheng/, /Yang/, /self-designed/],
+      [/第 7 版|第7版/, /2016/, /69/, /2020/, /B 站|Bilibili/, /郑烇/, /杨坚/, /自拟/]],
+    ['parallel-distributed-systems/CS149', [/Fall 2025/, /Kayvon Fatahalian/, /Kunle Olukotun/, /CS111/, /asst1/, /asst4-trainium2/, /asst5-kernels/, /Trainium2/, /H100/, /myth/, /Fall 2021 archive/, /Spring 2018 archive/, /56%/],
+      [/Fall 2025/, /Kayvon Fatahalian/, /Kunle Olukotun/, /CS111/, /asst1/, /asst4-trainium2/, /asst5-kernels/, /Trainium2/, /H100/, /myth/, /Fall 2021 归档/, /Spring 2018 归档/, /56%/]],
+    ['parallel-distributed-systems/MIT6.824', [/6\.5840/, /Spring 2026/, /6\.5840-golabs-2026/, /MapReduce/, /Raft/, /Sharded Key\/Value/, /Go/, /Gradescope/, /raft1/, /shardkv1/, /72 late hours/],
+      [/6\.5840/, /Spring 2026/, /6\.5840-golabs-2026/, /MapReduce/, /Raft/, /分片 Key\/Value/, /Go/, /Gradescope/, /raft1/, /shardkv1/, /72 小时/]],
+    ['database-systems/15445', [/Fall 2026/, /40% projects \(30% project submissions and 10%[^\n]*Debugging & Reasoning Checks/i, /15%[^\n]*homework/i, /20%[^\n]*midterm/i, /25%[^\n]*final/i, /C\+\+ Primer/, /2026-09-06/, /ARC/, /B\+ Tree/, /Query Execution/, /Optimistic MVCC/, /primary-key index/, /SERIALIZABLE/, /fall2026\/assignments\.html/, /BusTub/],
+      [/Fall 2026/, /Project 占 40%[^\n]*提交占 30%[^\n]*Debugging & Reasoning Check[^\n]*合计占 10%/, /作业占 15%/, /期中占 20%/, /期末占 25%/, /C\+\+ Primer/, /2026-09-06/, /ARC/, /B\+ 树/, /查询执行/, /乐观 MVCC/, /主键索引维护/, /可串行化隔离/, /fall2026\/assignments\.html/, /BusTub/]],
+    ['database-systems/15799', [/Spring 2025/, /Query Optimization/, /Spring 2022/, /Self-Driving/, /PostgreSQL Auto Tuner/, /NoisePage Pilot/, /Fall 2013/, /YouTube/],
+      [/Spring 2025/, /Query Optimization/, /Spring 2022/, /Self-Driving/, /PostgreSQL Auto Tuner/, /NoisePage Pilot/, /Fall 2013/, /YouTube/]],
+    ['database-systems/CS122', [/Winter 2018-2019/, /NanoDB/, /Java 11/, /Maven 3\.6\.0/, /TestNG/, /7 Assignments \+ 2 Challenges/, /Write-Ahead Logging/, /B\+ tree/i, /TPC-H/],
+      [/Winter 2018-2019/, /NanoDB/, /Java 11/, /Maven 3\.6\.0/, /TestNG/, /7 个 Assignment \+ 2 个 Challenge/, /预写日志/, /B\+ 树/, /TPC-H/]],
+    ['database-systems/CS186', [/Fall 2026/, /Alvin Cheung/, /RookieDB/, /fa26-rookiedb/, /Project 0/, /B\+ Trees/, /Joins and Query Optimization/, /Recovery/, /NoSQL/, /Gradescope/, /Classroom 50/, /10080/],
+      [/Fall 2026/, /Alvin Cheung/, /RookieDB/, /fa26-rookiedb/, /Project 0/, /B\+ 树/, /查询优化/, /恢复/, /NoSQL/, /Gradescope/, /Classroom 50/, /10080/]],
+    ['database-systems/CS346', [/Spring 2015/, /RedBase/, /Paged File/, /Record Management/, /Indexing/, /System Management/, /Query Language/, /Personal Extension/, /CS145/, /CS245/, /404/, /Internet Archive/],
+      [/Spring 2015/, /RedBase/, /分页文件/, /记录管理/, /索引/, /系统管理/, /查询语言/, /个人扩展/, /CS145/, /CS245/, /404/, /Internet Archive/]]
+  ]
+  for (const [coursePath, enPatterns, zhPatterns] of cases) {
+    for (const [locale, patterns] of [['en', enPatterns], ['zh', zhPatterns]] as const) {
+      const { course } = await loadCourse(locale, coursePath)
+      for (const pattern of patterns) assert.match(course.content, pattern, `${locale}/${coursePath}: ${pattern}`)
+      if (coursePath === 'database-systems/15445') {
+        assert.doesNotMatch(course.content, /Spring 2026|spring2026|count-min sketch|count_min_sketch|2026-01-25|2026-02-15|2026-03-15|2026-04-05|2026-04-26/)
+        const guide = courseGuides[coursePath]?.[locale]
+        assert.ok(guide, `${locale}/${coursePath}: study guide`)
+        assert.match(guide.version, /Fall 2026/)
+        assert.doesNotMatch(`${guide.steps.join('\n')}\n${guide.pitfalls}\n${guide.version}`, /Spring 2026|spring2026|count-min sketch|count_min_sketch/)
+        assert.match(`${guide.steps.join('\n')}\n${guide.pitfalls}\n${guide.version}`, locale === 'en' ? /serializable/i : /可串行化/)
+      }
+    }
+  }
+
+  for (const locale of ['en', 'zh'] as const) {
+    const cs168 = await loadCourse(locale, 'computer-networks/CS168')
+    assert.equal(courseSchema(cs168.course, locale, cs168.facts).sameAs, 'https://fa26.cs168.io/', `${locale}: CS168 current site`)
+    for (const url of ['https://fa26.cs168.io/', 'https://su26.cs168.io/', 'https://sp25.cs168.io/']) {
+      assert.ok(cs168.facts.resources.some(resource => resource.kind === 'website' && resource.url === url), `${locale}: ${url}`)
+    }
+    assert.ok(cs168.facts.resources.some(resource => resource.kind === 'textbook' && resource.url === 'https://textbook.cs168.io/'), `${locale}: CS168 textbook`)
+
+    const topics = await loadCourse(locale, 'database-systems/15799')
+    const websites = topics.facts.resources.filter(resource => resource.kind === 'website' && resource.url)
+    assert.deepEqual(websites.map(resource => resource.url), [
+      'https://15799.courses.cs.cmu.edu/fall2013',
+      'https://15799.courses.cs.cmu.edu/spring2022/',
+      'https://15799.courses.cs.cmu.edu/spring2025/'
+    ], `${locale}: CMU 15-799 homepages`)
+    assert.equal(courseSchema(topics.course, locale, topics.facts).sameAs, websites[0].url)
+
+    const topdown = await loadCourse(locale, 'computer-networks/topdown')
+    const html = await markdownToHTML(topdown.course.content, { locale, coursePath: 'computer-networks/topdown' }, { removeFirstHeading: true })
+    const cs144Href = localizedPath(locale, '/course/computer-networks/CS144')
+    assert.match(html, new RegExp(`<a[^>]*href="${cs144Href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>CS144</a>`), `${locale}: topdown to CS144 link`)
+  }
+
+  const cs144 = await loadCourse('en', 'computer-networks/CS144')
+  assert.equal(cs144.facts.prerequisites, 'CS111')
+  assert.equal(cs144.facts.language, 'C++')
+  assert.equal(cs144.facts.hours, '100 hours')
+
+  for (const locale of ['en', 'zh'] as const) {
+    const unspecified = locale === 'zh' ? '无' : 'None'
+    const topdown = await loadCourse(locale, 'computer-networks/topdown')
+    assert.equal(topdown.facts.language, unspecified, `${locale}: topdown has no programming language`)
+    const ustc = await loadCourse(locale, 'computer-networks/topdown_ustc')
+    assert.equal(ustc.facts.language, unspecified, `${locale}: USTC topdown has no programming language`)
+  }
+})
+
+function checkReviewedCourseSections(
+  coursePath: string,
+  sections: Array<[heading: string, en: RegExp[], zh: RegExp[], forbidden?: RegExp[]]>
+) {
+  for (const [heading, en, zh, forbidden = []] of sections) {
+    for (const [locale, patterns] of [['en', en], ['zh', zh]] as const) {
+      test(`reviewed course wording: ${locale}/${coursePath} ${heading}`, async () => {
+        const { content, contentLocale } = await loadCourse(locale, coursePath)
+        const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+        const headingPattern = heading.startsWith('Week ') && locale === 'zh'
+          ? new RegExp(`^第 ${heading.slice(5)} 周[：:]`)
+          : heading === 'Checkpoint 3' ? /^Checkpoints? 2 (?:and|与) 3[：:]/ : new RegExp(`^${heading}(?:[：:]|</h3>)`)
+        const section = html.split(/<h[23][^>]*>/).find(part => headingPattern.test(part))
+        assert.ok(section, `missing section: ${heading}`)
+        for (const pattern of patterns) assert.match(section, pattern)
+        for (const pattern of forbidden) assert.doesNotMatch(section, pattern)
+      })
+    }
+  }
+}
+
+test('reviewed course wording: zh/database-systems/15445 credits the homework resource and states its scope', async () => {
+  const coursePath = 'database-systems/15445'
+  const { content, contentLocale } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+  const resources = html.split(/<h2[^>]*>/).find(part => part.startsWith('资源汇总</h2>'))
+  assert.ok(resources)
+  const homeworkResource = resources.split('</p>').find(part => part.includes('https://github.com/ysj1173886760/Learning/tree/master/db'))
+  assert.ok(homeworkResource)
+  assert.match(homeworkResource, /@ysj1173886760/)
+  assert.match(homeworkResource, /Homework 解答/)
+  assert.match(homeworkResource, /Homework 1.*Shell 脚本.*<code>autograde\.sh<\/code>.*判分/)
+  assert.match(homeworkResource, /不含课程项目的实现/)
+})
+
+test('CMU 15-445 guide gives self-learners a local Project 0 check without the expired course deadline', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['database-systems/15445'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[0], /cmake --build build --target robin_hood_hash_set_test --parallel/)
+    assert.match(guide.steps[0], /build\/test\/robin_hood_hash_set_test/)
+    assert.match(guide.steps[0], locale === 'en'
+      ? /make check-tests also runs later Project 3 SQLLogicTests/
+      : /make check-tests 还会运行后续 Project 3 SQLLogicTest/)
+    assert.doesNotMatch(guide.steps[0], /2026-09-06/)
+  }
+})
+
+test('CS186 guide separates local self-study checks from the ended Fall 2026 schedule', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['database-systems/CS186'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[0], locale === 'en' ? /run Project 0 setup checks locally/i : /本地通过 Project 0 环境检查/)
+    assert.match(guide.steps[0], locale === 'en' ? /local test report/ : /本地测试记录/)
+    assert.match(guide.steps[0], locale === 'en' ? /enrolled-student Gradescope activity/ : /在校生的 Gradescope 课程活动/)
+    assert.match(guide.version, locale === 'en' ? /Fall 2026, which has ended/ : /已结束的 Fall 2026/)
+    assert.match(guide.steps[1], locale === 'en' ? /public tests locally.*before-and-after plans and costs.*query results/i : /本地运行公开测试.*优化前后的查询计划与代价.*核对查询结果/)
+    assert.match(guide.steps[2], locale === 'en' ? /local tests.*lock requests, waits, grants, upgrades, and releases/i : /运行本地测试.*锁请求、等待、授予、升级和释放轨迹/)
+    assert.doesNotMatch(guide.steps[1], /part deadlines|分阶段截止日期/)
+  }
+})
+
+test('CS144 guide lets self-learners measure authorized endpoints and verify a local topology', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['computer-networks/CS144'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[2], locale === 'en' ? /endpoints you own or are authorized to probe/i : /自有或获准探测的端点/)
+    assert.match(guide.steps[3], locale === 'en' ? /local two-host topology.*routing table/i : /本地双主机拓扑.*路由表/)
+    assert.doesNotMatch(guide.steps[2] + guide.steps[3], /private-network peer|私网同学/)
+  }
+})
+
+checkReviewedCourseSections('computer-networks/CS144', [
+  ['(?:Overview|概述)', [/formal prerequisite.*CS111.*<a[^>]*href="https:\/\/cs144\.github\.io\/logistics\.pdf"[^>]*>Stanford logistics handout<\/a>.*C\+\+.*debugging tools/i],
+    [/正式先修.*CS111.*<a[^>]*href="https:\/\/cs144\.github\.io\/logistics\.pdf"[^>]*>斯坦福课程说明<\/a>.*C\+\+.*调试工具/], [/CS106L/]]
+])
+
+test('CS144 guide separates the formal prerequisite from lab preparation', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['computer-networks/CS144'][locale]
+    assert.ok(guide)
+    assert.match(guide.prerequisites, locale === 'en'
+      ? /formal prerequisite.*CS111.*suggested preparation.*C\+\+.*debugging tools/i
+      : /正式先修.*CS111.*建议.*C\+\+.*调试工具/)
+    assert.doesNotMatch(guide.prerequisites, /CS106L/)
+  }
+})
+
+checkReviewedCourseSections('database-systems/15799', [
+  ['Spring 2025 Project #1', [
+    /Java starter code.*<code>setup\.sh<\/code>.*OpenJDK 17.*<code>workload\.tgz<\/code>.*Gradle/,
+    /<code>\.\/optimize\.sh workload\.tgz output_dir<\/code>/,
+    /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
+    /DuckDB.*rewritten SQL.*optimizer disabled/,
+    /<code>foo\.sql<\/code>.*<code>foo\.txt<\/code>.*<code>foo_optimized\.txt<\/code>.*<code>foo_results\.csv<\/code>.*<code>foo_optimized\.sql<\/code>/,
+    /<code>reflection\.md<\/code>.*<code>make submit<\/code>.*<code>submission\.zip<\/code>/,
+    /CMU students.*Piazza.*non-CMU.*Gradescope.*<code>R7GNG2<\/code>.*current availability.*unverified/
+  ], [
+    /Java 起始代码.*<code>setup\.sh<\/code>.*OpenJDK 17.*<code>workload\.tgz<\/code>.*Gradle/,
+    /<code>\.\/optimize\.sh workload\.tgz output_dir<\/code>/,
+    /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
+    /DuckDB.*关闭自身优化器.*改写后的 SQL/,
+    /<code>foo\.sql<\/code>.*<code>foo\.txt<\/code>.*<code>foo_optimized\.txt<\/code>.*<code>foo_results\.csv<\/code>.*<code>foo_optimized\.sql<\/code>/,
+    /<code>reflection\.md<\/code>.*<code>make submit<\/code>.*<code>submission\.zip<\/code>/,
+    /校内.*Piazza.*校外.*Gradescope.*<code>R7GNG2<\/code>.*未核实.*可用/
+  ], [/input_workload\.tgz/]],
+  ['Week 5', [/five.*output files/, /<code>reflection\.md<\/code>/], [/五类输出文件/, /<code>reflection\.md<\/code>/]],
+  ['(?:Self-designed practice|自拟练习)', [/archived Project #1 submission instructions/], [/Project #1 的归档提交说明/],
+    [/official projects, grading, and Piazza are limited|官方项目、评分与 Piazza 仅限/]]
+])
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
+  ['Week 2', [/retransmitted <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/],
+    [/重发 <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/]],
+  ['Lab 2', [/<code>Get<\/code>.*versioned <code>Put<\/code>/, /retransmitted <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/],
+    [/<code>Get<\/code>.*带版本的 <code>Put<\/code>/, /重发 <code>Put<\/code>.*<code>ErrVersion<\/code>.*<code>ErrMaybe<\/code>/]],
+  ['Week 5', [/4B.*without snapshots.*4C.*adds snapshots/], [/4B.*无快照.*4C.*加入快照/]],
+  ['Lab 4', [/4B.*without snapshots.*4C.*adds snapshots/], [/4B.*无快照.*4C.*加入快照/]],
+  ['Week 6', [/5A.*move shards between groups/], [/5A.*在组间迁移分片/]],
+  ['Week 7', [/5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/],
+    [/5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]],
+  ['Lab 5', [
+    /5A.*move shards between groups.*5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/,
+    /<code>TestStaticOneShardGroup5A<\/code>.*read and write operations.*single shard group.*fixed configuration.*reliable network/
+  ], [
+    /5A.*在组间迁移分片.*5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/,
+    /<code>TestStaticOneShardGroup5A<\/code>.*固定配置.*可靠网络.*单个分片组.*读写/
+  ], [/check(?:s)? structure|检查代码结构/]]
+])
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', ([
+  ['Week 1', /make mr/],
+  ['Week 2', /make kvsrv1/, /make lock1/],
+  ['Week 3', /make RUN="-run 3A" raft1/, /make RUN="-run 3B" raft1/],
+  ['Week 4', /make raft1/],
+  ['Week 5', /make RUN="-run 4A" rsm1/, /make kvraft1/],
+  ['Week 6', /make RUN="-run 5A" shardkv/],
+  ['Week 7', /make shardkv/],
+  ['Lab 1', /make mr/],
+  ['Lab 2', /make kvsrv1/, /make lock1/, /make RUN="-run Reliable" kvsrv1/],
+  ['Lab 3', /make raft1/, /make RUN="-run 3A" raft1/],
+  ['Lab 4', /make RUN="-run 4A" rsm1/, /make kvraft1/],
+  ['Lab 5', /make RUN="-run 5A" shardkv/, /make shardkv/, /make RUN="-run TestInitQuery5A" shardkv/]
+] satisfies Array<[string, ...RegExp[]]>).map(([heading, ...commands]) => {
+  const patterns = [/<code>src<\/code>/, ...commands]
+  return [heading, patterns, patterns, [/go test/]]
+}))
+
+checkReviewedCourseSections('database-systems/CS346', [
+  ['Week 2', [/fixed-length records/, /reuse of deleted slots/], [/定长记录/, /复用已删除记录的槽位/]],
+  ['Part 1', [/records in the same file have the same length/, /string attributes occupy a fixed <code>n<\/code> bytes/, /reuse of deleted slots/],
+    [/同一文件内的记录等长/, /字符串属性固定占 <code>n<\/code> 字节/, /复用已删除记录的槽位/], [/variable-length fields|变长字段/]],
+  ['Week 3', [/insertion with split/, /lazy deletion/, /retaining underfull nodes and removing empty leaves/],
+    [/带分裂的插入/, /惰性删除/, /保留欠满节点并移除空叶/], [/split\/merge|分裂\/合并/]],
+  ['Part 2', [/insert with node splits/, /underfull nodes may remain/, /remove empty leaves/i, /full rebalancing is extra credit/i],
+    [/带节点分裂的插入/, /欠满节点可以保留/, /移除空叶/, /完整再平衡是加分项/], [/delete with merge\/redistribution|带合并\/重分配的删除/]],
+  ['Week 6', [/For self-study.*local proposal/i, /Spring 2015 enrolled-student submission deadline was 2015-05-17/],
+    [/自学时.*本地提案/, /Spring 2015 在校生提交截止日期为 2015-05-17/], [/submitted by 2015-05-17|2015-05-17 前提交/]],
+  ['Week 8', [/For self-study.*local demonstration/i, /recorded or live demonstration/, /Spring 2015 enrolled-student final demo date was 2015-06-05/],
+    [/自学时.*本地演示/, /录制或现场演示/, /Spring 2015 在校生最终展示日期为 2015-06-05/], [/final demo on 2015-06-05|2015-06-05 最终展示/]]
+])
+
+checkReviewedCourseSections('computer-networks/CS144', [
+  ['Week 3', [/<code>origin\/check2-startercode<\/code>.*receiver message tests/],
+    [/<code>origin\/check2-startercode<\/code>.*接收端消息测试/], [/handshake|握手|真实 TCP 对端|tcp_ipv4|tcp_native/]],
+  ['Week 4', [/<code>origin\/check3-startercode<\/code>.*§4\.1\.2.*<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>.*handshake/],
+    [/<code>origin\/check3-startercode<\/code>.*§4\.1\.2.*<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>.*握手/]],
+  ['Checkpoint 0', [
+    /SMTP exercise.*SUNet ID.*<code>cardinal\.stanford\.edu<\/code>.*your own Stanford email address/i,
+    /without.*skip.*SMTP.*<code>netcat<\/code>.*<code>webget<\/code>.*<code>ByteStream<\/code>.*<code>check0<\/code> locally/i
+  ], [
+    /SMTP 发信练习.*SUNet ID 登录 <code>cardinal\.stanford\.edu<\/code>.*自己的斯坦福邮箱收信/,
+    /没有.*可跳过 SMTP.*<code>netcat<\/code>.*<code>webget<\/code>.*<code>ByteStream<\/code>.*本地运行 <code>check0<\/code>/
+  ]],
+  ['Checkpoint 1', [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/],
+    [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/]],
+  ['Checkpoint 3', [/double the RTO only on a timeout retransmission with a nonzero advertised window/,
+    /keep partially acknowledged segments intact/, /When the timer expires, retransmit the earliest outstanding segment in full/,
+    /remove a segment only after it is fully acknowledged/,
+    /window reopens or grows.*send.*unsent data.*available window/i],
+    [/仅在通告窗口非零时才为超时重传将 RTO 翻倍/,
+      /部分确认的报文段仍须整段保留/, /超时时重传最早未获完整确认的整段/, /完整确认后才移除该报文段/,
+      /窗口重新打开时要及时补发此前因窗口为零而无法发送的数据/],
+    [/must not retransmit already acknowledged bytes|不能重传已确认字节/, /drain previously sent segments/]],
+  ['Week 6', [/reuse the starter code.*Ethernet and IPv4 parsing and serialization/],
+    [/复用起始代码.*以太网帧与 IPv4 数据报的编解码/]],
+  ['Checkpoint 5', [
+    /reuse.*<code>util\/ethernet_frame\.hh<\/code>.*<code>util\/ipv4_datagram\.hh<\/code>/,
+    /<code>send_datagram<\/code>.*queue.*five seconds/,
+    /<code>recv_frame<\/code>.*learn.*requests and replies.*queued/,
+    /<code>tick<\/code>.*30 seconds/
+  ], [
+    /复用.*<code>util\/ethernet_frame\.hh<\/code>.*<code>util\/ipv4_datagram\.hh<\/code>/,
+    /<code>send_datagram<\/code>.*排队.*5 秒/,
+    /<code>recv_frame<\/code>.*请求和应答.*学习.*排队/,
+    /<code>tick<\/code>.*30 秒/
+  ], [/implement Ethernet frame parsing\/serialization|实现以太网帧编解码/]],
+  ['Week 7', [/dropping datagrams with no matching route or an expired TTL/],
+    [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]],
+  ['Week 5', [/two endpoints.*own or are authorized to probe/i, /local measurement report/i],
+    [/两个.*自有或获准探测的端点/, /本地测量报告/], [/CS144 private-network peer|submitted through Gradescope/i, /CS144 私网同学|提交到 Gradescope/]],
+  ['Week 8', [/built-in two-host topology locally/i, /local route tests.*address blocks.*routing tables/i],
+    [/内置双主机拓扑.*本地/, /本地路由测试.*地址块.*路由表/], [/three-person internet|class internet|Gradescope/i, /三人互联网|班级互联网|Gradescope/]],
+  ['Checkpoint 6', [/drop datagrams with no matching route or an expired TTL/],
+    [/丢弃没有匹配路由或 TTL 耗尽的数据报/], [/ICMP/i]],
+  ['Checkpoint 4', [/endpoints.*own or are authorized to probe/i, /local PDF report/i],
+    [/自有或获准探测的端点/, /本地 PDF 报告/], [/private-network student|Gradescope/i, /私网同学|Gradescope/]],
+  ['Checkpoint 7', [/built-in two-host topology locally/i, /local route tests.*traffic report/i],
+    [/内置双主机拓扑.*本地/, /本地路由测试.*流量报告/], [/three-person internet|class internet|Gradescope/i, /三人互联网|班级互联网|Gradescope/]]
+])
+
+checkReviewedCourseSections('computer-networks/CS168', [
+  ['Project 2', [/Run <code>python3 dv_unit_tests\.py &#x3C;stage><\/code> for each stage.*Fall 2026 grade depended only on these supplied unit tests/i],
+    [/逐阶段运行 <code>python3 dv_unit_tests\.py &#x3C;stage><\/code>.*Fall 2026 的成绩仅依据这些公开单元测试/]],
+  ['Week 1', [/<code>sendsock\.sendto<\/code>.*<code>recvsock\.recv_select<\/code>/,
+    /Implement probes with increasing TTLs.*then run <code>sudo python3 traceroute\.py cmu\.edu<\/code> to check the replies/],
+    [/<code>sendsock\.sendto<\/code>.*<code>recvsock\.recv_select<\/code>/,
+      /先实现 TTL 递增的探测逻辑，再运行 <code>sudo python3 traceroute\.py cmu\.edu<\/code> 验证回包/], [/send_packet/]],
+  ['Week 2', [/For self-study, record reachable traceroute replies and timeouts locally/i,
+    /Project 2 Stages 1–2.*local unit tests/i],
+    [/自学时.*本地记录可达 traceroute 回包与超时/, /Project 2 第 1–2 阶段.*本地单元测试/],
+    [/Project 1B submitted to Gradescope|submit Project 1B to Gradescope/i, /Project 1B.*提交到 Gradescope|向 Gradescope 提交 Project 1B/]],
+  ['Week 6', [/For self-study, write an independent design note/i, /self-review.*state machine or timing diagram/i],
+    [/自学时.*独立设计说明/, /复核时.*状态机或时序图/],
+    [/form the Project 3 team|five-minute design review|Stage 0 submitted/i,
+      /组建 Project 3 团队|五分钟设计答辩|Stage 0 提交/]],
+  ['Week 8', [/local runs.*several seeds and harsher workloads/i, /local report.*throughput.*wire overhead.*latency/i],
+    [/本地运行.*多个随机种子.*更苛刻的负载/, /本地报告.*吞吐.*线缆开销.*延迟/],
+    [/submissions on Gradescope|submit.*Gradescope/i, /在 Gradescope 提交|提交.*Gradescope/]]
+])
+
+checkReviewedCourseSections('parallel-distributed-systems/CS149', [
+  ['Week 5', [/Assignment 4.*official tests require.*course-authorized.*Trainium2/i,
+    /CPU reference.*small tensor/i, /tiled calculations/i],
+    [/Assignment 4.*需要.*Trainium2/, /CPU 参考.*小张量/, /分块/],
+    [/scaled inputs.*run Assignment 4|缩小输入.*运行 Assignment 4/i]],
+  ['Week 6', [/Assignment 5.*H100 queue.*SUNet ID/i, /local device.*reference comparison/i],
+    [/Assignment 5.*H100 队列.*SUNet ID/, /实际使用的设备.*参考结果对比/],
+    [/small inputs.*access.*queue|小输入.*访问.*队列/i]],
+  ['Week 7', [/eligible H100 queue account or course-approved Trainium2 access for a team with leftover Assignment 4 credits/i,
+    /correctness.*basic workload.*profiler evidence/i],
+    [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2/, /基础负载正确性.*profiler 证据/]],
+  ['Week 8', [/eligible H100 queue account or course-approved Trainium2 access.*Otherwise, finish the independent kernel exercise/i,
+    /CPU-reference comparison.*local measurements/i, /H100 queue submission or Trainium run record/i],
+    [/符合条件的 H100 队列账号.*获准.*Assignment 4 剩余额度中的 Trainium2.*没有这些权限时完成自拟内核练习/, /CPU 参考对比.*本地测量/, /H100 队列提交或 Trainium 运行记录/]],
+  ['Assignment 4', [/cloud_readme.*start a course-authorized AWS Trainium2 instance/i,
+    /CPU simulation can help debug kernels.*official device tests/i],
+    [/cloud_readme.*启动课程授权的 AWS Trainium2 实例/, /CPU 模拟可辅助调试内核.*正式设备测试/]],
+  ['Assignment 5', [/H100 queue.*eligible SUNet ID/i, /Local runs do not replace these checks/i, /CUDA-capable NVIDIA GPU.*eval\.py.*correctness/i],
+    [/H100 队列.*符合条件的 SUNet ID/, /本地运行不能替代这些检查/, /支持 CUDA 的 NVIDIA GPU.*eval\.py.*正确性/]],
+])
+
+checkReviewedCourseSections('database-systems/CS122', [
+  ...(['Week 2', 'Assignment ?2'] as const).map(heading => [
+    heading,
+    [/<code>prepare<\/code>.*<code>initialize<\/code>.*<code>getNextTuple\(\)<\/code>/,
+      /older handout.*<code>getTuple<\/code>/],
+    [/<code>prepare<\/code>.*<code>initialize<\/code>.*<code>getNextTuple\(\)<\/code>/,
+      /旧讲义.*<code>getTuple<\/code>/]
+  ] satisfies [string, RegExp[], RegExp[]]),
+  ['Assignment ?7', [
+    /Before evicting a dirty page, force the WAL through its in-memory <code>pageLSN<\/code>/,
+    /At restart, the old <code>pageLSN<\/code> is unavailable from the disk page/,
+    /redo so it scans forward from <code>firstLSN<\/code> up to but excluding <code>nextLSN<\/code>.*updates <code>RecoveryInfo<\/code>.*replays page updates/,
+    /Undo processes log records in reverse order/
+  ], [
+    /换出脏页前，按内存中的 <code>pageLSN<\/code> 强制刷 WAL/,
+    /重启时无法从磁盘页读到旧的 <code>pageLSN<\/code>/,
+    /redo 时，从 <code>firstLSN<\/code> 正向扫描到 <code>nextLSN<\/code>（不含）.*更新 <code>RecoveryInfo<\/code>.*重演页更新/,
+    /undo 按逆序处理日志记录/
+  ]],
+  ['Week 7', [/<strong>Checkable output:<\/strong>.*the corresponding WAL record is durable before the dirty page is written back/],
+    [/<strong>可检查产出：<\/strong>.*脏页在其日志记录强制落盘之前不会被换出/]],
+  ['(?:Overview|概述)', [/CS122 emphasizes cost estimation and join-order optimization/],
+    [/CS122 侧重代价估计与连接顺序优化/], [/15-445 does not cover|15-445 未覆盖/]]
+])
+
+checkReviewedCourseSections('database-systems/15445', [
+  ['Week 1', [/<code>cmake -S \. -B build -DCMAKE_BUILD_TYPE=Debug<\/code>/, /<code>cmake --build build --parallel<\/code>/,
+    /<code>cmake --build build --target robin_hood_hash_set_test --parallel<\/code>/, /<code>\.\/build\/test\/robin_hood_hash_set_test<\/code>/,
+    /Project 3 SQLLogicTests.*sequential-scan test/i],
+    [/<code>cmake -S \. -B build -DCMAKE_BUILD_TYPE=Debug<\/code>/, /<code>cmake --build build --parallel<\/code>/,
+      /<code>cmake --build build --target robin_hood_hash_set_test --parallel<\/code>/, /<code>\.\/build\/test\/robin_hood_hash_set_test<\/code>/,
+      /Project 3 的 SQLLogicTest.*顺序扫描测试/],
+    [/run <code>make check-tests<\/code> after implementing the primer|在 <code>build<\/code> 目录运行 <code>make check-tests<\/code>/]],
+  ['Project 0', [/enrolled CMU students.*perfect Project 0 score by 2026-09-06/i, /independent learners/i,
+    /cmake --build build --target robin_hood_hash_set_test --parallel/, /\.\/build\/test\/robin_hood_hash_set_test/, /Gradescope after CMU's deadline.*official assessment opens/i],
+    [/CMU 在校学生于 2026-09-06 前取得满分/, /校外自学者/, /cmake --build build --target robin_hood_hash_set_test --parallel/, /\.\/build\/test\/robin_hood_hash_set_test/, /课程官方评分开放后用 Gradescope 核对/],
+    [/run .*make check-tests.*all enabled public tests|在 .*make check-tests.*所有启用的公开测试/]],
+  ['Project 4', [/primary-key index maintenance/i, /SERIALIZABLE/],
+    [/主键索引维护/, /可串行化隔离/]]
+])
+
+checkReviewedCourseSections('computer-networks/CS144', [
+  ['Checkpoint 3', [/<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>/],
+    [/<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>/], [/tcp_echo/]]
+])
+
+checkReviewedCourseSections('database-systems/CS186', [
+  ['Week 1', [/SQL queries.*compare their results with SQLite/i, /local.*test report/i], [/SQL 查询.*SQLite/, /本地.*测试记录/], [/submit.*Vitamin|Vitamin.*submitted/i]],
+  ['Week 2', [/Project 2.*public tests/i, /query.*comparison.*report/i], [/Project 2.*公开测试/, /查询.*对比.*记录/], [/Project 1.*2026-09-10.*submit|Project 1.*2026-09-10.*提交/]],
+  ['Week 3', [/public Project 2 tests locally/i, /local Project 3 Part 1 join tests/i],
+    [/本地.*Project 2 公开测试/, /本地 Project 3 Part 1 连接测试/], [/Project 2 submitted|Project 2 已提交/]],
+  ['Week 4', [/before-and-after plans.*costs/i, /matching query results/i],
+    [/优化前后.*计划.*代价/, /一致的查询结果/], [/submit.*2026-10-15|2026-10-15.*提交/]],
+  ['Week 6', [/local Project 4 tests/i, /trace.*lock requests.*waits.*upgrades.*releases/i],
+    [/本地运行 Project 4 测试/, /保存.*锁请求.*等待.*升级.*释放/], [/submit.*2026-11-09|2026-11-09.*提交/]],
+  ['Week 7', [/public Project 5 Recovery tests locally.*abort.*crash.*restart/i],
+    [/本地运行 Project 5 Recovery 公开测试.*中止.*崩溃.*重启/], [/2026-11-23/]],
+  ['Project 1', [/public tests locally.*compare query results/i], [/本地运行公开测试.*查询结果与预期输出对比/], [/submit to Gradescope by 2026-09-10|2026-09-10 前提交到 Gradescope/]],
+  ['Project 2', [/split nodes on insertion/i, /remove only the key and its record ID/i, /without rebalancing/i, /Empty leaves may remain/],
+    [/插入时分裂节点/, /删除时只移除键及其记录 ID/, /不做再平衡/, /允许保留空叶节点/]],
+  ['Project 5', [
+    /Analysis rebuilds the transaction table and dirty page table/,
+    /Redo uses the log, dirty page table, and <code>pageLSN<\/code>.*including writes from uncommitted transactions/,
+    /Undo then rolls back unfinished transactions/
+  ], [
+    /analysis 重建事务表和脏页表/,
+    /redo 根据日志、脏页表和 <code>pageLSN<\/code>.*包括未提交事务的写入/,
+    /undo 再回滚未完成且需要中止的事务/
+  ], [/redo winners|analysis tables|分析表|winner.*redo/i]],
+  ['(?:Overview|概述)', [/Fall 2026 enrolled-student project schedule.*2026-09-10.*These dates have passed/i, /independent learners/i],
+    [/Fall 2026.*在校生.*2026-09-10.*这些日期都已过去/, /自学者/]]
+])
+
+checkReviewedCourseSections('database-systems/CS186', [
+  ['(?:Overview|概述)', [
+    /Projects 2–5.*Java.*fa26-rookiedb/,
+    /Project 1.*SQL.*Project 6.*MongoDB/
+  ], [
+    /Project 2–5.*Java.*fa26-rookiedb/,
+    /Project 1.*SQL.*Project 6.*MongoDB/
+  ]],
+  ['Project 1', [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj1\/?"/,
+    /prepare.*SQLite database.*handout/,
+    /<code>python3 test\.py<\/code>/
+  ], [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj1\/?"/,
+    /按<a[^>]*>讲义<\/a>准备 SQLite 数据库/,
+    /<code>python3 test\.py<\/code>/
+  ]],
+  ['Project 6', [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj6\/?"/,
+    /load.*MongoDB.*handout/,
+    /<code>python3 test\.py<\/code>/,
+    /autograder.*entirely.*public tests/
+  ], [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj6\/?"/,
+    /按<a[^>]*>讲义<\/a>.*导入.*MongoDB/,
+    /<code>python3 test\.py<\/code>/,
+    /自动评分.*全部.*公开测试/
+  ], [/assume hidden tests|假定隐藏测试/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS186 ${locale} guide distinguishes the Java projects and standalone test suites`, () => {
+    const guide = courseGuides['database-systems/CS186'][locale]
+    assert.ok(guide)
+    assert.match(guide.description, locale === 'en'
+      ? /Projects 2–5.*Java.*RookieDB.*Project 1.*SQL.*Project 6.*MongoDB/
+      : /Project 2–5.*Java.*RookieDB.*Project 1.*SQL.*Project 6.*MongoDB/)
+    assert.match(guide.steps[0], /fa26-rookiedb.*fa26-proj1.*SQLite.*python3 test\.py/)
+    assert.match(guide.steps[3], /fa26-proj6.*MongoDB.*python3 test\.py/)
+    assert.match(guide.pitfalls, locale === 'en'
+      ? /Project 6.*autograder.*entirely.*public tests/
+      : /Project 6.*自动评分.*全部.*公开测试/)
+  })
+}
+
+test('CS149 guide separates course hardware access from the independent CPU exercise', async () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['parallel-distributed-systems/CS149'][locale]
+    assert.ok(guide, `${locale} guide exists`)
+    assert.match(guide.steps[2], locale === 'en' ? /course-authorized Trainium2.*small tiled calculation with a CPU reference/i : /Trainium2.*Assignment 4.*CPU 参考.*小张量分块计算/)
+    assert.match(guide.steps[3], locale === 'en'
+      ? /H100 queue access and an eligible SUNet ID.*approved to use Trainium2 with leftover Assignment 4 credits.*local kernel exercise/i
+      : /SUNet ID 和 H100 队列权限.*获准且有 Assignment 4 剩余额度.*Trainium2.*本地内核练习/)
+
+    const { course } = await loadCourse(locale, 'parallel-distributed-systems/CS149')
+    assert.match(course.content, locale === 'en'
+      ? /Independent CPU kernel exercise[\s\S]*untiled CPU reference and a tiled implementation[\s\S]*Compare outputs[\s\S]*record tile sizes, the device, timings, and a short performance analysis/
+      : /CPU 内核自拟练习[\s\S]*未分块 CPU 参考实现和分块版本[\s\S]*小张量对比输出[\s\S]*记录分块尺寸、设备、耗时和简短性能分析/)
+    assert.doesNotMatch(course.content, locale === 'en'
+      ? /scaled-down inputs.*run Assignment 4/i
+      : /缩小输入.*运行 Assignment 4/i)
+  }
+})
+
+checkReviewedCourseSections('database-systems/15799', [
+  ['(?:Overview|概述)', [
+    /Project #1 \(20%, individual\).*Java/,
+    /Spring 2022 edition.*Project #2.*NoisePage Pilot.*includes C\+\+ components/,
+    /Project #1 \(20%, individual\)/, /Project #2 \(40%, groups of three\)/,
+    /in-class written final exam counted for 15%/, /reading assignments and reviews counted for 15%/i,
+    /synopsis of each required paper/i, /lecture notes counted for 10%/i, /take notes for one class/i
+  ], [
+    /Project #1（占 20%，个人完成）.*Java/,
+    /Spring 2022 专题.*Project #2.*NoisePage Pilot.*包含 C\+\+ 组件/,
+    /Project #1（占 20%，个人完成）/, /Project #2（占 40%，三人一组）/,
+    /随堂期末笔试占 15%/, /阅读作业与论文摘要占 15%/, /每篇必读论文摘要/,
+    /课堂记录占 10%/, /每位学生负责一次课堂记录/
+  ], [/remaining 15%|剩余 15%|projects use C\+\+|项目使用 C\+\+/i]],
+  ['Week 8', [/For self-study.*local or recorded demonstration/i, /final project report.*runnable code.*evaluation results/i,
+    /Spring 2025 enrolled-student submission deadline was 2025-05-01/],
+    [/自学时.*本地或录制的演示/, /期末项目报告.*可运行代码.*评测结果/, /Spring 2025 在校生提交截止日期为 2025-05-01/],
+    [/submitted by 2025-05-01|2025-05-01.*提交/]]
+])
+
+checkReviewedCourseSections('computer-networks/topdown_ustc', [
+  ['(?:Self-designed packet capture exercise|自拟抓包练习)', [/state whether.*retransmissions or duplicate ACKs appear/i,
+    /If neither appears.*neither was observed/i, /packet number.*sequence\/ACK values/i, /http-wireshark-trace4-1\.pcapng.*port 55027.*10 packets.*no overlapping sequence ranges.*no repeated pure ACKs/i],
+    [/说明.*是否出现重传或重复 ACK/, /没有出现时.*未观察到/, /包号.*序号与 ACK 值/,
+      /http-wireshark-trace4-1\.pcapng.*端口 55027.*10 个包.*没有重叠.*没有重复的纯 ACK/],
+    [/A written explanation of one retransmission or duplicate ACK|对一次重传或重复 ACK 的书面解释/]]
+])
+
+test('reviewed congestion exercise: zh/topdown_ustc Week 4 treats Reno loss events separately', async () => {
+  const coursePath = 'computer-networks/topdown_ustc'
+  const { course, contentLocale } = await loadCourse('zh', coursePath)
+  const html = await markdownToHTML(course.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+  const week = html.split(/<h[23][^>]*>/).find(section => /^第 4 周[：:]/.test(section))
+  assert.ok(week)
+  assert.match(week, /<strong>练习：<\/strong>.*分别手算.*超时.*三次冗余 ACK.*下一轮.*cwnd/)
+  assert.doesNotMatch(week, /同时发生/)
+})
+
+checkReviewedCourseSections('database-systems/15445', [
+  ['Project 3', [/From the build directory/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
+    /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /each <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> file/, /<code>EXPLAIN<\/code>/],
+    [/在构建目录中/, /<code>make -j\$\(\s*nproc\s*\) sqllogictest<\/code>/,
+      /<code>\.\/bin\/bustub-sqllogictest \.\.\/test\/sql\/p3\.00-primer\.slt --verbose<\/code>/, /逐个运行 <code>\.\.\/test\/sql\/p3\.\*\.slt<\/code> 文件/, /<code>EXPLAIN<\/code>/], [/GTest/i]]
+])
+
+checkReviewedCourseSections('computer-networks/topdown', [
+  ['(?:Overview|概述)', [/by Jim Kurose and Keith Ross/], [/Jim Kurose 与 Keith Ross/],
+    [/Keith Ross\s*[（(]\s*(?:University of Massachusetts Amherst|马萨诸塞大学阿默斯特分校)/]],
+  ['Week 2', [
+    /<strong>Practice:<\/strong>.*Separately sketch.*root.*TLD.*authoritative.*cache miss/,
+    /<strong>Checkable output:<\/strong>.*DNS.*between the client and its local resolver.*separate.*upstream/
+  ], [
+    /<strong>练习：<\/strong>.*另行推演.*缓存未命中.*根.*顶级域.*权威/,
+    /<strong>可检查产出：<\/strong>.*标注客户端与本地解析器之间的 DNS 查询和响应.*另附.*上游/
+  ], [/resolver chain labeled|标出.*逐级解析器链路/]],
+  ['Week 3', [
+    /<strong>Practice:<\/strong>.*three-way handshake.*receiver window update.*whether.*retransmission/,
+    /<strong>Checkable output:<\/strong>.*sequence numbers.*acknowledgment numbers.*window values.*no retransmission observed.*overlap/
+  ], [
+    /<strong>练习：<\/strong>.*三次握手.*接收窗口更新.*判断是否.*重传/,
+    /<strong>可检查产出：<\/strong>.*序号.*确认号.*窗口值.*序号区间.*作为依据.*重叠.*未观察到重传/
+  ], [/locate.*one retransmission|找出.*一次重传/]]
+])
+
+checkReviewedCourseSections('computer-networks/topdown_ustc', [
+  ['Week 2', [/<code>nslookup<\/code>.*local DNS resolver/, /client.s DNS query and the resolver.s response/, /upstream iterative queries.*outside this capture/],
+    [/<code>nslookup<\/code>.*本地 DNS 解析器/, /客户端 DNS 查询及解析器的响应/, /抓包范围不包括.*上游迭代查询/],
+    [/trace showing iterative and recursive queries|显示迭代查询与递归查询的 DNS 解析记录/]],
+  ['(?:Self-designed packet capture exercise|自拟抓包练习)', [/label the actual link-layer header/, /SLL or SLL2 for Linux <code>any<\/code>/],
+    [/按实际的链路层头标注/, /Linux <code>any<\/code> 接口对应 SLL 或 SLL2/], [/label the Ethernet,|标注以太网、/]],
+  ['(?:Self-designed routing calculation|自拟路由计算练习)', [/Set a finite infinity metric/, /16 hops in RIP/, /mark the destination unreachable when its metric reaches that limit/],
+    [/设置有限的无穷大度量值/, /RIP 中的 16 跳/, /度量值达到上限时将目的地标为不可达/], [/exceeds infinity|超过无穷大/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`reviewed lab commands: ${locale}/MIT6.824 overview and self-study instructions`, async () => {
+    const path = 'parallel-distributed-systems/MIT6.824'
+    const { course } = await loadCourse(locale, path)
+    const overview = course.content.split(/^### (?:Overview|概述)$/m)[1]?.split(/^## /m)[0]
+    assert.ok(overview)
+    assert.match(overview, /`src`/)
+    assert.match(overview, /`RUN="-run Wc"`/)
+    assert.doesNotMatch(course.content, /go test/)
+  })
+
+  test(`reviewed lab commands: ${locale}/MIT6.824 study guide`, () => {
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824']?.[locale]
+    assert.ok(guide)
+    const steps = guide.steps.join('\n')
+    assert.match(steps, /src[^\n]*make mr/)
+    assert.deepEqual(steps.match(/\bmake \w+/g),
+      ['make mr', 'make kvsrv1', 'make lock1', 'make raft1', 'make rsm1', 'make kvraft1', 'make shardkv'])
+    assert.doesNotMatch(steps, /go test/)
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('second review: ' + locale + '/15445 distinguishes Gradescope access after the CMU deadline', async () => {
+    const { course } = await loadCourse(locale, 'database-systems/15445')
+    assert.match(course.content, locale === 'en'
+      ? /Fall 2026 lecture recordings are available only to CMU students/
+      : /Fall 2026 课程录像仅限 CMU 学生/)
+    assert.match(course.content, locale === 'en'
+      ? /opens to non-CMU learners after the CMU deadline/
+      : /自动评分会在 CMU 截止日期后向非 CMU 学习者开放/)
+    assert.doesNotMatch(course.content, /gradescope_sign\.py|Spring 2026 lecture recordings require CMU access|Spring 2026 录像仅限 CMU/)
+  })
+
+  test('second review: ' + locale + '/CS144 lists existing starter branches and test targets', async () => {
+    const { course } = await loadCourse(locale, 'computer-networks/CS144')
+    const overview = course.content.split(/^### (?:Overview|概述)$/m)[1]?.split(/^## /m)[0]
+    assert.ok(overview)
+    assert.deepEqual(overview.match(/\x60(?:main|check\d-startercode)\x60/g),
+      ['main', 'check1-startercode', 'check2-startercode', 'check3-startercode', 'check5-startercode', 'check6-startercode', 'check7-startercode'].map(name => '\x60' + name + '\x60'))
+    assert.deepEqual(overview.match(/\x60check\d\x60/g),
+      ['check0', 'check1', 'check2', 'check3', 'check5', 'check6'].map(name => '\x60' + name + '\x60'))
+    assert.match(overview, locale === 'en'
+      ? /Checkpoint 4 has no starter branch or test target[^\n]*Checkpoint 7 uses the full test suite/
+      : /Checkpoint 4 没有起始分支和测试目标[^\n]*Checkpoint 7 运行全量测试/)
+    assert.doesNotMatch(course.content, /check[04]-startercode|\x60check[47]\x60/)
+  })
+
+  test('second review: ' + locale + '/topdown lists the public programming exercises', async () => {
+    const { course } = await loadCourse(locale, 'computer-networks/topdown')
+    assert.match(course.content, /programming\.php[^\n]*Webserver[^\n]*UDP Pinger[^\n]*RDT[^\n]*Distance Vector/)
+    assert.match(course.content, locale === 'en' ? /no centralized grading/ : /没有统一评分/)
+    assert.doesNotMatch(course.content, /no implementation projects|no hardcore programming assignments|没有实现项目|没有硬核编程作业/)
+  })
+
+  test('second review: ' + locale + '/topdown describes public coding exercises across metadata', async () => {
+    const path = 'computer-networks/topdown'
+    const { course, facts } = await loadCourse(locale, path)
+    const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+    for (const description of [metadata.description, metadata.openGraph?.description, metadata.twitter?.description, courseSchema(course, locale, facts).description]) {
+      assert.ok(description)
+      assert.match(description, locale === 'en' ? /public coding exercises/ : /公开编程练习/)
+      assert.doesNotMatch(description, /no coding projects|没有编程项目/)
+    }
+  })
+
+  test('second review: ' + locale + '/MIT6.824 distinguishes the schedule from earlier videos', async () => {
+    const { course } = await loadCourse(locale, 'parallel-distributed-systems/MIT6.824')
+    assert.match(course.content, locale === 'en'
+      ? /Spring 2026 schedule[^\n]*lists lecture notes, readings, and labs/
+      : /Spring 2026 日程[^\n]*列出讲义、阅读材料和实验/)
+    assert.match(course.content, locale === 'en'
+      ? /earlier lecture videos[^\n]*mit-public-courses-cn-translatio\.gitbook\.io/
+      : /较早课程的[^\n]*中文翻译视频[^\n]*mit-public-courses-cn-translatio\.gitbook\.io/)
+    assert.doesNotMatch(course.content, /links are provided from each lecture|每讲链接见/)
+  })
+}
+
+test('second review: en/CS144 separates successive RTTs from the autocorrelation lags', async () => {
+  const { course } = await loadCourse('en', 'computer-networks/CS144')
+  assert.match(course.content, /scatter plot of RTTs for pings N and N\+1, packet-loss autocorrelation bars for ±10 lags/)
+  assert.doesNotMatch(course.content, /lag-10 scatter plot/)
+})
+
 const generativeLlmCourses = [
   ['deep-generative-models/CMU10423', 'CMU 10-423/623/723: Generative AI', 'CMU 10-423/623/723：生成式人工智能'],
   ['deep-generative-models/CMU15-779', 'CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)', 'CMU 15-779：机器学习系统高级专题（大语言模型版）'],
@@ -2536,6 +3301,120 @@ test('preview copies are closed off: no public workers.dev host and noindex ever
     assert.equal(shouldNoindex(host), true, host)
   }
 })
+
+checkReviewedCourseSections('parallel-distributed-systems/CS149', [
+  ['Week 1', [/compatible local.*ISPC/i, /CPU model.*correctness.*scalar.*SIMD.*threaded/i],
+    [/兼容本机.*ISPC/, /CPU 型号.*正确性.*标量.*SIMD.*多线程/]],
+  ['Week 2', [/Program 5.*SAXPY.*Program 6.*K-Means.*authorized access.*data\.dat/i, /without the dataset.*report.*Programs 1–5.*Program 6.*skipped/i, /bulk-launch.*runtasks/i],
+    [/Program 5.*SAXPY.*data\.dat.*Program 6.*K-Means/, /无数据.*Program 1–5.*报告.*Program 6.*跳过/, /批量启动.*runtasks/],
+    [/report submitted|提交 Assignment 1 报告|Finish Assignment 1|完成 Assignment 1 并/i]],
+  ['Week 3', [/course grading.*c7g\.4xlarge/i, /locally.*run_test_harness\.py/i],
+    [/校内评分.*c7g\.4xlarge/, /本机.*run_test_harness\.py/]],
+  ['Week 4', [/compatible NVIDIA GPU.*CUDA/i, /Without a compatible GPU.*CPU.*expected/i],
+    [/兼容的 NVIDIA GPU.*CUDA/, /没有兼容 GPU.*CPU.*预期/]],
+  ['Assignment 1', [/Program 5.*SAXPY.*with and without.*tasks/i, /Program 6.*does not include.*data\.dat.*AFS.*myth.*SUNet ID/i, /\.\/data\.dat.*make.*\.\/kmeans/i, /converges.*compare.*clustering.*plot\.py.*starter.*before\/after/i, /official grading.*myth/i, /self-study.*CPU model.*correctness/i, /without.*dataset.*Programs 1–5.*Program 6.*skipped/i],
+    [/Program 5.*SAXPY.*有无.*任务/, /Program 6.*未附.*data\.dat.*AFS.*SUNet ID.*myth/, /\.\/data\.dat.*make.*\.\/kmeans/, /对照.*起始代码.*聚类.*优化前后/, /校内评分.*myth/, /自学.*CPU 型号.*正确性/, /无数据.*Program 1–5.*Program 6.*跳过/]],
+  ['Assignment 2', [/course grading.*c7g\.4xlarge/i, /local.*simple_test_sync/i],
+    [/校内评分.*c7g\.4xlarge/, /本机.*simple_test_sync/]],
+  ['Assignment 3', [/course benchmark.*T4/i, /compatible NVIDIA GPU.*CUDA/i, /CPU reference/i],
+    [/课程基准.*T4/, /兼容的 NVIDIA GPU.*CUDA/, /CPU 参考/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test('course access: ' + locale + '/CS149 guide describes independent work for Assignments 1–3', () => {
+    const guide = courseGuides['parallel-distributed-systems/CS149'][locale]
+    assert.ok(guide)
+    assert.match(guide.steps[0], locale === 'en'
+      ? /compatible local.*correctness.*scalar.*SIMD.*threaded.*local report.*myth/i
+      : /兼容本机.*正确性.*标量.*SIMD.*多线程.*本地报告.*myth/)
+    assert.match(guide.steps[0], locale === 'en'
+      ? /Programs 1–4.*Program 5.*SAXPY.*Program 6.*K-Means.*data\.dat.*AFS.*SUNet ID.*without.*data.*Programs 1–5.*Program 6.*skipped/i
+      : /Program 1–4.*Program 5.*SAXPY.*AFS.*data\.dat.*SUNet ID.*Program 6.*K-Means.*无数据.*Program 1–5.*Program 6.*跳过/)
+    assert.match(guide.steps[1], locale === 'en'
+      ? /local.*runtasks.*c7g\.4xlarge.*compatible NVIDIA GPU.*CPU reference/i
+      : /本机.*runtasks.*c7g\.4xlarge.*兼容的 NVIDIA GPU.*CPU 参考/)
+  })
+}
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
+  ['Week 6', [/choose between Lab 5 and the final project before starting Lab 5/i, /project proposal/i],
+    [/开始 Lab 5 前.*选择 Lab 5 或期末项目/, /项目提案/]],
+  ['Week 7', [/make shardkv.*supplied 5A–C tests/i, /5D.*own tests.*extension\.md/i],
+    [/make shardkv.*随附的 5A–C 测试/, /5D.*自编测试.*extension\.md/], [/and challenge tests|与挑战测试/i]],
+  ['Week 8', [/5A–C.*5D.*extension\.md.*project report/i],
+    [/5A–C.*5D.*extension\.md.*项目报告/]],
+  ['Lab 5', [/make shardkv.*supplied 5A–C tests/i, /5D.*own tests.*extension\.md/i],
+    [/make shardkv.*随附的 5A–C 测试/, /5D.*自编测试.*extension\.md/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test('lab acceptance: ' + locale + '/MIT6.824 guide separates supplied tests and the extension', () => {
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824'][locale]
+    assert.ok(guide)
+    assert.match(guide.steps[2], locale === 'en'
+      ? /choose.*before starting Lab 5.*make shardkv.*5A–C.*5D.*own tests.*extension\.md/i
+      : /开始 Lab 5 前.*选择.*make shardkv.*5A–C.*5D.*自编测试.*extension\.md/)
+  })
+}
+
+checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
+  ['(?:Overview|概述)', [/public offering covered here is Spring 2026/i, /2026-05-15/],
+    [/本页核对的公开课次为 Spring 2026/, /2026-05-15/], [/current offering|当前学期|当前为 Spring/i]]
+])
+
+checkReviewedCourseSections('computer-networks/CS168', [
+  ['(?:Overview|概述)', [/public offering covered here is Fall 2026/i, /2026-12-18/, /fa26\.cs168\.io/],
+    [/本页核对的公开课次为 Fall 2026/, /2026-12-18/, /fa26\.cs168\.io/], [/current offering|当前学期/i]],
+  ['Week 7', [/<code>make run SCENARIO=leo<\/code>/], [/<code>make run SCENARIO=leo<\/code>/],
+    [/SCENARIO=&lt;scenario&gt;/]],
+  ['Project 3',
+    [/<code>make run SCENARIO=leo<\/code>/, /replace <code>leo<\/code> with <code>datacenter<\/code> or <code>sensor<\/code>/],
+    [/<code>make run SCENARIO=leo<\/code>/, /将 <code>leo<\/code> 分别替换为 <code>datacenter<\/code> 或 <code>sensor<\/code>/],
+    [/make run SCENARIO=leo\|datacenter\|sensor/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  const coursePath = 'computer-networks/CS168'
+  for (const [heading, publicMaterials, restrictedVideos] of (locale === 'en' ? [
+    ['Overview', /public materials include.*course calendar.*lecture slides/i, /lecture recordings are restricted/i],
+    ['Course Materials', /calendar and lecture slides are public/i, /lecture recordings are restricted/i]
+  ] : [
+    ['概述', /公开资料包括.*课程日历.*课堂幻灯片/, /讲课录像访问受限/],
+    ['课程资源', /课程日历和课堂幻灯片公开/, /讲课录像访问受限/]
+  ]) as Array<[string, RegExp, RegExp]>) {
+    test('CS168 recording access: ' + locale + ' ' + heading, async () => {
+      const { content, contentLocale } = await loadCourse(locale, coursePath)
+      const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+      const section = html.split(/<h[23][^>]*>/).find(part => part.startsWith(heading + '</h'))
+      assert.ok(section, 'missing section ' + heading)
+      assert.match(section, publicMaterials)
+      assert.match(section, restrictedVideos)
+      assert.match(section, locale === 'en' ? /no videos playable without signing in/i : /未登录时没有可播放的录像/)
+    })
+  }
+
+  test('CS168 recording access: ' + locale + ' resource facts', async () => {
+    const { facts, faq } = await loadCourse(locale, coursePath)
+    const videos = facts.resources.filter(resource => resource.kind === 'video')
+    assert.ok(videos.length > 0, 'video availability is declared')
+    assert.ok(videos.every(resource => resource.available === false), 'recordings are marked unavailable')
+    assert.ok(!faq.some(item => /video lectures|有视频吗/i.test(item.q)), 'FAQ does not offer recordings')
+  })
+}
+
+for (const locale of ['en', 'zh'] as const) {
+  test('course offering: ' + locale + ' labels the reviewed public materials', async () => {
+    const { course } = await loadCourse(locale, 'computer-networks/CS168')
+    assert.match(course.content, locale === 'en'
+      ? /\[Fall 2026 public course site\]\(https:\/\/fa26\.cs168\.io\/\)/
+      : /\[Fall 2026 公开课程站\]\(https:\/\/fa26\.cs168\.io\/\)/)
+    const guide = courseGuides['parallel-distributed-systems/MIT6.824'][locale]
+    assert.ok(guide)
+    assert.match(guide.version, locale === 'en'
+      ? /public offering covered here is Spring 2026.*2021 archive/i
+      : /本指南核对的公开课次为 Spring 2026.*2021 归档/)
+  })
+}
 
 for (const locale of ['en', 'zh'] as const) {
   test('Cambridge Semantics separates the written exam from ungraded supervisions (' + locale + ')', async () => {
@@ -3280,6 +4159,41 @@ test('GAMES103 shows Ohio State on both course pages and search API responses', 
     assert.doesNotMatch(course.content, /Oregon State University/)
   }
 })
+
+for (const locale of ['en', 'zh'] as const) {
+  const path = 'parallel-distributed-systems/CS149'
+  const assignments = locale === 'en'
+    ? /^Stanford CS149 Fall 2025[^.]*Trainium2[^.]*H100[^.]*\./
+    : /^斯坦福 CS149 Fall 2025[^。]*Trainium2[^。]*H100[^。]*。/
+  const archive = locale === 'en'
+    ? /\. [^.]*CMU 15-418 Spring 2018 archive\.$/
+    : /。[^。]*CMU 15-418 Spring 2018 归档。$/
+
+  test(`CS149 search for 15-418 distinguishes Stanford projects from the CMU archive (${locale})`, async () => {
+    const response = await search(new NextRequest(`http://localhost/api/search?q=15-418&locale=${locale}`))
+    assert.equal(response.status, 200)
+    const { results } = await response.json() as {
+      results: Array<{ course: { path: string; summary?: string; summaryEn?: string } }>
+    }
+    const result = results.find(({ course }) => course.path === path)
+    assert.ok(result)
+    const { summary, summaryEn } = result.course
+    const description = locale === 'en' ? summaryEn : summary
+    assert.ok(description)
+    assert.match(description, assignments)
+    assert.match(description, archive)
+  })
+
+  test(`CS149 guide and share descriptions name the Stanford term and CMU archive (${locale})`, async () => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+    for (const description of [courseGuides[path][locale]?.description, metadata.description,
+      metadata.openGraph?.description, metadata.twitter?.description]) {
+      assert.ok(description)
+      assert.match(description, assignments)
+      assert.match(description, archive)
+    }
+  })
+}
 
 test('Chinese GAMES103 credits indevn and explains how to use the resource archive', async () => {
   const path = 'computer-graphics/GAMES103'
