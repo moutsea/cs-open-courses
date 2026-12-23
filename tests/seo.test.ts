@@ -2622,6 +2622,13 @@ checkReviewedCourseSections('computer-networks/CS144', [
     [/<code>origin\/check2-startercode<\/code>.*接收端消息测试/], [/handshake|握手|真实 TCP 对端|tcp_ipv4|tcp_native/]],
   ['Week 4', [/<code>origin\/check3-startercode<\/code>.*§4\.1\.2.*<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>.*handshake/],
     [/<code>origin\/check3-startercode<\/code>.*§4\.1\.2.*<code>tcp_ipv4<\/code>.*<code>tcp_native<\/code>.*握手/]],
+  ['Checkpoint 0', [
+    /SMTP exercise.*SUNet ID.*<code>cardinal\.stanford\.edu<\/code>.*your own Stanford email address/i,
+    /without.*skip.*SMTP.*<code>netcat<\/code>.*<code>webget<\/code>.*<code>ByteStream<\/code>.*<code>check0<\/code> locally/i
+  ], [
+    /SMTP 发信练习.*SUNet ID 登录 <code>cardinal\.stanford\.edu<\/code>.*自己的斯坦福邮箱收信/,
+    /没有.*可跳过 SMTP.*<code>netcat<\/code>.*<code>webget<\/code>.*<code>ByteStream<\/code>.*本地运行 <code>check0<\/code>/
+  ]],
   ['Checkpoint 1', [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/],
     [/<code>Reassembler::insert<\/code>/, /<code>count_bytes_pending<\/code>/]],
   ['Checkpoint 3', [/double the RTO only on a timeout retransmission with a nonzero advertised window/,

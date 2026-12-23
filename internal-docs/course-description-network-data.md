@@ -403,6 +403,15 @@ Generated SEO routes and 296 course revisions
 - 以 C06 为基线串行通过 `npm run test:seo`（1276/1276）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）及 `git diff --check`。构建仍提示已有的 Next.js `middleware` 命名弃用。三个派生文件的 SHA-256 与构建前一致。
 - Chromium 用 375px 视口核对整卡 28 个文件对应的 22 个课程页。全部通过元数据、双语链接、结构化数据、八周计划和 40 处既有正文检查，无文档级横向溢出。CS149 双语正文及 meta、Open Graph、Twitter 描述均保留 Stanford 学期和 CMU 归档归属。未运行课程原生作业。
 
+## 第二十三轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `e98d17494ec9fa10c9a2f3beab3926e5b5607741`，修前 PR #15 为 `c9aa42848ca59f7e6e805daa142b00de50b7a2a9`。整卡覆盖 28 个文件和 11 对双语课程。
+
+- [Fall 2026 Checkpoint 0 讲义第 4 页 §4.2](https://cs144.github.io/assignments/check0.pdf#page=4) 指定用 SUNet ID 登录 `cardinal.stanford.edu`，并用自己的斯坦福邮箱收信。双语 Checkpoint 0 步骤补上这两个条件，说明无账号的自学者可跳过 SMTP 发信练习，继续 `netcat`、`webget`、`ByteStream` 和本地 `check0`。依据讲义核对，未实际发信或运行课程 Lab。
+- 双语正文渲染回归修前 0/2、修后 2/2。`npm run data:generate` 只更新 CS144 双语的两条修订记录，搜索索引和目录路由保持原样。构建前后三份派生文件的 SHA-256 一致。
+- 串行通过 `npm run test:seo`（1278/1278）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint` 和 `NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）。构建仍提示已有的 `middleware` 命名弃用。
+- Chromium 在 375px 下核对整卡 22 个课程页的元数据、双语链接、结构化数据、八周计划及 40 处既有正文检查，未发现文档级横向溢出。另核对了两种语言的 SMTP 条件和本地练习路径。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
