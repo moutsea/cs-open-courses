@@ -295,18 +295,18 @@ export const courseGuides: Record<string, CourseGuide> = {
     related: ['database-systems/15445', 'database-systems/CS346', 'computer-architecture/CS61C', 'computer-systems-basics/CSAPP'],
     en: {
       title: 'UCB CS186 Database Study Guide: Java Projects & SQL',
-      description: 'Berkeley CS186 builds RookieDB in Java across six projects, from SQL and B+ trees to query optimization, locking, recovery, and NoSQL.',
+      description: 'Berkeley CS186 covers Projects 2–5 in Java with RookieDB, plus standalone Project 1 (SQL) and Project 6 (MongoDB).',
       prerequisites: 'CS61A and CS61B are enforced and CS61C content is expected; working Java at CS61B level is required for the Java projects, with no required textbook.',
-      steps: ['Use the public Fall 2026 skeleton as a reference and keep your working copy private. Run Project 0 setup checks locally, then compare Project 1 SQL results with the expected output and SQLite in a local test report; the Fall 2026 Vitamin was an enrolled-student Gradescope activity.', 'Implement Project 3 join algorithms and query optimization, run the public tests locally, compare before-and-after plans and costs while checking query results, and save the test and plan report. Fall 2026 project deadlines are historical.', 'Build Project 4 lock manager queuing and multigranularity locking, run the local tests, and record lock requests, waits, grants, upgrades, and releases before continuing to Project 5 ARIES-style recovery.', 'Finish Project 6 NoSQL and write an implementation note that explains your own code.'],
-      pitfalls: 'Public tests are not comprehensive and hidden tests counted in Fall 2026; walkthrough scores could cap project grades and slip minutes applied to enrolled students. The Fall 2026 weights and deadlines are historical.',
+      steps: ['Use the public fa26-rookiedb starter for Java setup and keep your working copy private. Run Project 0 setup checks locally. In the separate fa26-proj1 starter, prepare the SQLite database as directed by the handout, run python3 test.py, and compare results with the expected output in a local test report; the Fall 2026 Vitamin was an enrolled-student Gradescope activity.', 'Implement Project 3 join algorithms and query optimization, run the public tests locally, compare before-and-after plans and costs while checking query results, and save the test and plan report. Fall 2026 project deadlines are historical.', 'Build Project 4 lock manager queuing and multigranularity locking, run the local tests, and record lock requests, waits, grants, upgrades, and releases before continuing to Project 5 ARIES-style recovery.', 'For Project 6, use the separate fa26-proj6 starter, load the dataset into MongoDB as directed by the handout, and run python3 test.py in that directory. Write a note explaining your queries.'],
+      pitfalls: 'Project 2 has hidden tests. The Project 6 autograder score comes entirely from the public tests. Walkthrough scores could cap project grades and slip minutes applied to enrolled students. The Fall 2026 weights and deadlines are historical.',
       version: 'The latest reviewed offering is Fall 2026, which has ended. It had six graded projects plus Project 0; current lectures were on bCourses, while public recordings are from older offerings.'
     },
     zh: {
       title: 'UCB CS186 数据库中文资料：Java 项目与 SQL',
-      description: '伯克利 CS186 用 Java 在 RookieDB 上完成六个项目，覆盖 SQL、B+ 树、查询优化、并发锁、恢复与 NoSQL。',
+      description: '伯克利 CS186 的 Project 2–5 用 Java 扩展 RookieDB，Project 1（SQL）与 Project 6（MongoDB）各自独立。',
       prerequisites: 'CS61A 与 CS61B 强制执行，并预期具备 CS61C 内容；Java 项目要求 CS61B 水平的 Java 能力，课程没有必修教材。',
-      steps: ['以公开的 Fall 2026 骨架为参考，在自己的私有工作副本中学习。先在本地通过 Project 0 环境检查，再把 Project 1 SQL 结果与预期输出和 SQLite 对照，保存本地测试记录；Fall 2026 的 Vitamin 是在校生的 Gradescope 课程活动。', '按调试指南实现 Project 3 连接算法与查询优化，在本地运行公开测试，对比优化前后的查询计划与代价并核对查询结果，保存测试和计划记录。Fall 2026 项目截止日期已是历史安排。', '实现 Project 4 锁管理器排队与多粒度锁，运行本地测试，并记录锁请求、等待、授予、升级和释放轨迹，再完成 Project 5 的 ARIES 风格恢复。', '完成 Project 6 NoSQL，并写一份说明来讲解自己实现的代码。'],
-      pitfalls: '公开测试并不全面，Fall 2026 的隐藏测试也计分；代码问答会限制在校生项目等级，顺延分钟用于当期提交。Fall 2026 的权重与截止日期都是历史安排。',
+      steps: ['使用公开的 fa26-rookiedb 骨架配置 Java 环境，在私有工作副本中学习。先在本地通过 Project 0 环境检查。使用独立的 fa26-proj1 骨架，按讲义准备 SQLite 数据库，运行 python3 test.py 并对照预期输出，保存本地测试记录；Fall 2026 的 Vitamin 是在校生的 Gradescope 课程活动。', '按调试指南实现 Project 3 连接算法与查询优化，在本地运行公开测试，对比优化前后的查询计划与代价并核对查询结果，保存测试和计划记录。Fall 2026 项目截止日期已是历史安排。', '实现 Project 4 锁管理器排队与多粒度锁，运行本地测试，并记录锁请求、等待、授予、升级和释放轨迹，再完成 Project 5 的 ARIES 风格恢复。', 'Project 6 使用独立的 fa26-proj6 骨架。按讲义将数据导入 MongoDB，在项目目录运行 python3 test.py，并写一份说明来讲解自己的查询。'],
+      pitfalls: 'Project 2 有隐藏测试。Project 6 的自动评分全部来自公开测试。代码问答会限制在校生项目分数，顺延分钟用于当期提交。Fall 2026 的权重与截止日期都是历史安排。',
       version: '最近核对的版本是已结束的 Fall 2026，共六个计分项目加 Project 0；当期课堂录像在 bCourses，公开录像为往期课程。'
     }
   },

@@ -2729,6 +2729,51 @@ checkReviewedCourseSections('database-systems/CS186', [
     [/Fall 2026.*在校生.*2026-09-10.*这些日期都已过去/, /自学者/]]
 ])
 
+checkReviewedCourseSections('database-systems/CS186', [
+  ['(?:Overview|概述)', [
+    /Projects 2–5.*Java.*fa26-rookiedb/,
+    /Project 1.*SQL.*Project 6.*MongoDB/
+  ], [
+    /Project 2–5.*Java.*fa26-rookiedb/,
+    /Project 1.*SQL.*Project 6.*MongoDB/
+  ]],
+  ['Project 1', [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj1\/?"/,
+    /prepare.*SQLite database.*handout/,
+    /<code>python3 test\.py<\/code>/
+  ], [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj1\/?"/,
+    /按<a[^>]*>讲义<\/a>准备 SQLite 数据库/,
+    /<code>python3 test\.py<\/code>/
+  ]],
+  ['Project 6', [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj6\/?"/,
+    /load.*MongoDB.*handout/,
+    /<code>python3 test\.py<\/code>/,
+    /autograder.*entirely.*public tests/
+  ], [
+    /href="https:\/\/github\.com\/berkeley-cs186\/fa26-proj6\/?"/,
+    /按<a[^>]*>讲义<\/a>.*导入.*MongoDB/,
+    /<code>python3 test\.py<\/code>/,
+    /自动评分.*全部.*公开测试/
+  ], [/assume hidden tests|假定隐藏测试/]]
+])
+
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS186 ${locale} guide distinguishes the Java projects and standalone test suites`, () => {
+    const guide = courseGuides['database-systems/CS186'][locale]
+    assert.ok(guide)
+    assert.match(guide.description, locale === 'en'
+      ? /Projects 2–5.*Java.*RookieDB.*Project 1.*SQL.*Project 6.*MongoDB/
+      : /Project 2–5.*Java.*RookieDB.*Project 1.*SQL.*Project 6.*MongoDB/)
+    assert.match(guide.steps[0], /fa26-rookiedb.*fa26-proj1.*SQLite.*python3 test\.py/)
+    assert.match(guide.steps[3], /fa26-proj6.*MongoDB.*python3 test\.py/)
+    assert.match(guide.pitfalls, locale === 'en'
+      ? /Project 6.*autograder.*entirely.*public tests/
+      : /Project 6.*自动评分.*全部.*公开测试/)
+  })
+}
+
 test('CS149 guide separates course hardware access from the independent CPU exercise', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const guide = courseGuides['parallel-distributed-systems/CS149'][locale]
