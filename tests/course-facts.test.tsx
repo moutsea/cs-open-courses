@@ -325,20 +325,21 @@ test('FAQ does not imply an estimate exists when only difficulty is provided', (
   }
 })
 
-test('CS144 Introduction supplies prerequisites to fact sheet, comparison, FAQ and schema', async () => {
-  const course = await readCourse('en', 'computer-networks/CS144')
-  const facts = extractCourseFacts(course.content, 'en')
-  const prerequisites = 'Computer System Fundamentals, CS106L'
-  assert.equal(facts.prerequisites, prerequisites)
-  assert.equal(facts.language, 'C++')
-  assert.equal(facts.hours, '100 hours')
-  const rows = factSheetRows(course, facts, 'en')
-  assert.ok(rows.some(row => row.label === 'Prerequisites' && row.value === prerequisites))
-  assert.ok(buildCourseFaq(course, facts, 'en').some(item => /prerequisites/.test(item.q) && item.a.includes(prerequisites)))
-  assert.equal(courseSchema(course, 'en', facts).coursePrerequisites, prerequisites)
-  const html = renderToStaticMarkup(<CourseComparisonTable locale="en" rows={[{title: course.title, routePath: course.path, prerequisites: facts.prerequisites}]} />)
-  assert.ok(html.includes(prerequisites))
-})
+for (const locale of ['en', 'zh'] as const) {
+  test(`CS144 ${locale} supplies CS111 to fact sheet, comparison, FAQ and schema`, async () => {
+    const course = await readCourse(locale, 'computer-networks/CS144')
+    const facts = extractCourseFacts(course.content, locale)
+    assert.equal(facts.prerequisites, 'CS111')
+    assert.equal(facts.language, 'C++')
+    assert.equal(facts.hours, locale === 'en' ? '100 hours' : '100 小时')
+    const rows = factSheetRows(course, facts, locale)
+    assert.ok(rows.some(row => row.label === (locale === 'en' ? 'Prerequisites' : '先修要求') && row.value === 'CS111'))
+    assert.ok(buildCourseFaq(course, facts, locale).some(item => /prerequisites|先修要求/.test(item.q) && item.a.includes('CS111')))
+    assert.equal(courseSchema(course, locale, facts).coursePrerequisites, 'CS111')
+    const html = renderToStaticMarkup(<CourseComparisonTable locale={locale} rows={[{title: course.title, routePath: course.path, prerequisites: facts.prerequisites}]} />)
+    assert.ok(html.includes('CS111'))
+  })
+}
 
 test('metadata heading aliases respect section boundaries and Windows line endings', () => {
   for (const heading of ['## Introduction', '### INTRODUCTION', '## Course Introduction', '## Descriptions', '## 课程简介']) {

@@ -1676,7 +1676,7 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
       }, `${label}: language alternates`)
 
       const content = course.content
-      const checkDate = ['computer-networks/CS168', 'parallel-distributed-systems/MIT6.824'].includes(coursePath)
+      const checkDate = ['computer-networks/CS144', 'computer-networks/CS168', 'parallel-distributed-systems/MIT6.824'].includes(coursePath)
         ? '2026-12-23'
         : ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'
       assert.ok(content.includes(checkDate), `${label}: visible check date`)
@@ -1727,7 +1727,10 @@ test('network, distributed and database rewrites keep complete metadata, weekly 
 
   for (const coursePath of networkGuidePaths) {
     const guide = courseGuides[coursePath]
-    assert.equal(guide.updatedAt, ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21', `${coursePath}: guide check date`)
+    const expectedUpdatedAt = coursePath === 'computer-networks/CS144'
+      ? '2026-12-23'
+      : ['database-systems/15445', 'database-systems/CS186'].includes(coursePath) ? '2026-12-22' : '2026-12-21'
+    assert.equal(guide.updatedAt, expectedUpdatedAt, `${coursePath}: guide check date`)
     for (const locale of ['en', 'zh'] as const) {
       const text = guide[locale]
       assert.ok(text, `${coursePath}/${locale}: guide text`)
@@ -1803,7 +1806,7 @@ test('network, distributed and database rewrites document verified versions, acc
   }
 
   const cs144 = await loadCourse('en', 'computer-networks/CS144')
-  assert.equal(cs144.facts.prerequisites, 'Computer System Fundamentals, CS106L')
+  assert.equal(cs144.facts.prerequisites, 'CS111')
   assert.equal(cs144.facts.language, 'C++')
   assert.equal(cs144.facts.hours, '100 hours')
 
@@ -1871,6 +1874,22 @@ test('CS144 guide lets self-learners measure authorized endpoints and verify a l
     assert.match(guide.steps[2], locale === 'en' ? /endpoints you own or are authorized to probe/i : /自有或获准探测的端点/)
     assert.match(guide.steps[3], locale === 'en' ? /local two-host topology.*routing table/i : /本地双主机拓扑.*路由表/)
     assert.doesNotMatch(guide.steps[2] + guide.steps[3], /private-network peer|私网同学/)
+  }
+})
+
+checkReviewedCourseSections('computer-networks/CS144', [
+  ['(?:Overview|概述)', [/formal prerequisite.*CS111.*<a[^>]*href="https:\/\/cs144\.github\.io\/logistics\.pdf"[^>]*>Stanford logistics handout<\/a>.*C\+\+.*debugging tools/i],
+    [/正式先修.*CS111.*<a[^>]*href="https:\/\/cs144\.github\.io\/logistics\.pdf"[^>]*>斯坦福课程说明<\/a>.*C\+\+.*调试工具/], [/CS106L/]]
+])
+
+test('CS144 guide separates the formal prerequisite from lab preparation', () => {
+  for (const locale of ['en', 'zh'] as const) {
+    const guide = courseGuides['computer-networks/CS144'][locale]
+    assert.ok(guide)
+    assert.match(guide.prerequisites, locale === 'en'
+      ? /formal prerequisite.*CS111.*suggested preparation.*C\+\+.*debugging tools/i
+      : /正式先修.*CS111.*建议.*C\+\+.*调试工具/)
+    assert.doesNotMatch(guide.prerequisites, /CS106L/)
   }
 })
 
