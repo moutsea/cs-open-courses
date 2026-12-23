@@ -928,7 +928,7 @@
     "id": "database-systems-CS186",
     "title": "UCB CS186: Introduction to Database System",
     "titleEn": "UCB CS186: Introduction to Database System",
-    "description": "# UCB CS186: Introduction to Database System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A、CS61B（建议具备 CS61C） - 编程语言：Java - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 伯克利 CS186 通过 Java 实现 RookieDB 讲授关系数据库内核：SQL、B+ 树、连接与查询优...",
+    "description": "# UCB CS186: Introduction to Database System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A、CS61B（建议具备 CS61C） - 编程语言：Java - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 伯克利 CS186 在 Project 1 练习 SQL，在 Project 2–5 用 Java 扩展 Ro...",
     "descriptionEn": "# UCB CS186: Introduction to Database System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B (CS61C expected) - Programming Languages: Java - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: ...",
     "university": "UC Berkeley",
     "path": "database-systems/CS186",
@@ -941,8 +941,8 @@
     "category": "database-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS186 通过 Java 实现 RookieDB 讲授关系数据库内核：SQL、B+ 树、连接与查询优化、并发锁、故障恢复和 NoSQL。",
-    "summaryEn": "UC Berkeley CS186 teaches database internals by building RookieDB in Java, from SQL and B+ trees to query optimization, locking, recovery, and NoSQL."
+    "summary": "伯克利 CS186 在 Project 1 练习 SQL，在 Project 2–5 用 Java 扩展 RookieDB 学习数据库内核，在 Project 6 练习 MongoDB。",
+    "summaryEn": "UC Berkeley CS186 covers SQL in Project 1, database internals through RookieDB in Java in Projects 2–5, and MongoDB in Project 6."
   },
   {
     "id": "database-systems-CS346",

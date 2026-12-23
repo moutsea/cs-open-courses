@@ -355,6 +355,19 @@ Generated SEO routes and 296 course revisions
 - 串行通过 `npm run test:seo`（1126/1126）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build`（443/443 页）和 `git diff --check`。构建仍提示 Next.js 的 `middleware` 命名弃用。
 - Chromium 以 375px 视口加载生产 HTML 与 CSS，整卡 22 页的元数据、双语链接、JSON-LD、八周计划与 40 处既有正文检查通过，无文档级横向溢出。另核对两种语言的 Lab 5 描述与相邻命令，以及 CS346 正文、速览、展开后的 FAQ 和结构化数据。未运行课程实验。
 
+## 第十九轮评审返工
+
+2026-12-23（新加坡时间）复核。基线为 `8930ba9abc984ba189a94da9f0851ee0fa6a4a73`，修前 PR #15 为 `195d1abb6dfb95ef14cdb11d95e0a6b79d1bc5c8`。整卡覆盖 28 个文件和 11 对双语课程。
+
+| 评审项与提交 | 核验依据及修正 | 回归 |
+| --- | --- | --- |
+| CS186 · `a5bccaa` | [P1 SQL 讲义](https://cs186berkeley.net/projects/1/getting-started/)与 [P6 MongoDB 讲义](https://cs186berkeley.net/projects/6/getting-started/)分别说明数据准备及本地测试。[P1 骨架](https://github.com/berkeley-cs186/fa26-proj1)和 [P6 骨架](https://github.com/berkeley-cs186/fa26-proj6)各有 `test.py`。[P6 任务说明](https://cs186berkeley.net/projects/6/your-tasks/)确认无隐藏测试。双语正文与指南分清 P2–5 的 Java RookieDB 和各自独立的 P1/P6，给出入口与各自目录下的 `python3 test.py`，并说明 P6 的自动评分全部来自公开测试。 | 概述、项目步骤与指南新增 8 项双语断言，修前 0/8，修后 8/8。生产页面核对了链接、命令、指南和元数据。 |
+| 中科大自顶向下 · `3bed817` | [教材作者的 TCP Reno 练习](https://gaia.cs.umass.edu/kurose_ross/interactive/tcp_evolution.php)把超时与三次冗余 ACK 设为同一传输轮次的不同结果。中文第 4 周分别手算两种情形下下一轮的 cwnd，与既有自拟练习检查一致。 | 中文第 4 周渲染断言修前 0/1，修后 1/1。 |
+
+- 用 `npm run data:generate` 重建派生数据。296 条修订中更新 CS186 双语和中科大中文共三条记录，148 条搜索记录中只更新 CS186。路由无变更。Cloudflare 构建重生后，三个派生文件的 SHA-256 均一致。
+- 串行通过 `npm run test:seo`（1135/1135）、`npm run test:ui`（32/32）、`npm run test:gaps`（124/124）、`npm run test:analytics`（119/119）、`npm run test:admin`（53/53）、`npx --no-install tsc --noEmit`、`npm run lint`、`NEXT_TELEMETRY_DISABLED=1 npm run build:cf`（443/443 页）及 `git diff --check`。构建仍有既有的 `middleware` 弃用提示。
+- Chromium 在 375px 下复核 22 个课程页的元数据、双语链接、结构化数据、八周计划、40 处既有正文与本轮修复，未发现文档级横向溢出。未运行伯克利作业测试，命令及准备步骤按公开讲义和仓库核对。
+
 ## 回滚
 
 回滚本卡时撤销 22 个目标 Markdown、7 个同路径指南更新、两份测试文件中的本卡断言、本说明与派生数据。在回滚后的正文上重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
