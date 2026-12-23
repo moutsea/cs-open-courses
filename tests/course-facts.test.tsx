@@ -890,6 +890,31 @@ test('nested CMU15-799 homepages retain their website role in facts, FAQ and sch
   }
 })
 
+for (const locale of ['en', 'zh'] as const) {
+  test(`CMU 15-799 ${locale} exposes both project languages in the fact sheet, FAQ and APIs`, async () => {
+    const route = 'database-systems/15799'
+    const language = 'Java, C++'
+    const { course, facts, faq } = await loadCourse(locale, route)
+    assert.equal(facts.language, language)
+    assert.ok(factSheetRows(course, facts, locale).some(row =>
+      row.label === (locale === 'en' ? 'Language' : '编程语言') && row.value === language))
+    const question = faq.find(item => /programming language|编程语言/.test(item.q))
+    assert.ok(question)
+    assert.ok(question.a.includes(language))
+    assert.equal(faqSchema(faq, locale).mainEntity.find(item => item.name === question.q)?.acceptedAnswer.text, question.a)
+
+    const catalogResponse = await getCourses(new Request(`https://example.com/api/${locale}/courses`), { params: Promise.resolve({ locale }) })
+    assert.equal(catalogResponse.status, 200)
+    const catalog: CourseCatalogCategory[] = await catalogResponse.json()
+    assert.equal(catalog.find(category => category.slug === 'database-systems')?.courses.find(item => item.path === route)?.programmingLanguage, language)
+
+    const searchResponse = await searchCourses(new NextRequest(`https://example.com/api/search?q=15-799&locale=${locale}`))
+    assert.equal(searchResponse.status, 200)
+    const { results }: { results: SearchResult[] } = await searchResponse.json()
+    assert.equal(results.find(item => item.course.path === route)?.course.programmingLanguage, language)
+  })
+}
+
 test('CMU15-462 nested videos and supplementary textbooks keep their resource roles', async () => {
   for (const locale of ['en', 'zh'] as const) {
     const course = await readCourse(locale, 'computer-graphics/15462')

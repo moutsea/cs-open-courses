@@ -2530,18 +2530,22 @@ test('CS144 guide separates the formal prerequisite from lab preparation', () =>
 
 checkReviewedCourseSections('database-systems/15799', [
   ['Spring 2025 Project #1', [
+    /Java starter code.*<code>setup\.sh<\/code>.*OpenJDK 17.*<code>workload\.tgz<\/code>.*Gradle/,
+    /<code>\.\/optimize\.sh workload\.tgz output_dir<\/code>/,
     /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
     /DuckDB.*rewritten SQL.*optimizer disabled/,
     /<code>foo\.sql<\/code>.*<code>foo\.txt<\/code>.*<code>foo_optimized\.txt<\/code>.*<code>foo_results\.csv<\/code>.*<code>foo_optimized\.sql<\/code>/,
     /<code>reflection\.md<\/code>.*<code>make submit<\/code>.*<code>submission\.zip<\/code>/,
     /CMU students.*Piazza.*non-CMU.*Gradescope.*<code>R7GNG2<\/code>.*current availability.*unverified/
   ], [
+    /Java 起始代码.*<code>setup\.sh<\/code>.*OpenJDK 17.*<code>workload\.tgz<\/code>.*Gradle/,
+    /<code>\.\/optimize\.sh workload\.tgz output_dir<\/code>/,
     /<code>EnumerableConvention<\/code>.*<code>RelRunner<\/code>/,
     /DuckDB.*关闭自身优化器.*改写后的 SQL/,
     /<code>foo\.sql<\/code>.*<code>foo\.txt<\/code>.*<code>foo_optimized\.txt<\/code>.*<code>foo_results\.csv<\/code>.*<code>foo_optimized\.sql<\/code>/,
     /<code>reflection\.md<\/code>.*<code>make submit<\/code>.*<code>submission\.zip<\/code>/,
     /校内.*Piazza.*校外.*Gradescope.*<code>R7GNG2<\/code>.*未核实.*可用/
-  ]],
+  ], [/input_workload\.tgz/]],
   ['Week 5', [/five.*output files/, /<code>reflection\.md<\/code>/], [/五类输出文件/, /<code>reflection\.md<\/code>/]],
   ['(?:Self-designed practice|自拟练习)', [/archived Project #1 submission instructions/], [/Project #1 的归档提交说明/],
     [/official projects, grading, and Piazza are limited|官方项目、评分与 Piazza 仅限/]]
@@ -2741,14 +2745,18 @@ test('CS149 guide separates course hardware access from the independent CPU exer
 
 checkReviewedCourseSections('database-systems/15799', [
   ['(?:Overview|概述)', [
+    /Project #1 \(20%, individual\).*Java/,
+    /Spring 2022 edition.*Project #2.*NoisePage Pilot.*includes C\+\+ components/,
     /Project #1 \(20%, individual\)/, /Project #2 \(40%, groups of three\)/,
     /in-class written final exam counted for 15%/, /reading assignments and reviews counted for 15%/i,
     /synopsis of each required paper/i, /lecture notes counted for 10%/i, /take notes for one class/i
   ], [
+    /Project #1（占 20%，个人完成）.*Java/,
+    /Spring 2022 专题.*Project #2.*NoisePage Pilot.*包含 C\+\+ 组件/,
     /Project #1（占 20%，个人完成）/, /Project #2（占 40%，三人一组）/,
     /随堂期末笔试占 15%/, /阅读作业与论文摘要占 15%/, /每篇必读论文摘要/,
     /课堂记录占 10%/, /每位学生负责一次课堂记录/
-  ], [/remaining 15%|剩余 15%/i]],
+  ], [/remaining 15%|剩余 15%|projects use C\+\+|项目使用 C\+\+/i]],
   ['Week 8', [/For self-study.*local or recorded demonstration/i, /final project report.*runnable code.*evaluation results/i,
     /Spring 2025 enrolled-student submission deadline was 2025-05-01/],
     [/自学时.*本地或录制的演示/, /期末项目报告.*可运行代码.*评测结果/, /Spring 2025 在校生提交截止日期为 2025-05-01/],
