@@ -16,6 +16,27 @@ export interface CourseGuide {
 }
 
 export const courseGuides: Record<string, CourseGuide> = {
+  'deep-generative-models/roadmap': {
+    updatedAt: '2026-12-21',
+    source: 'https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md',
+    related: ['deep-generative-models/MIT6.S184', 'deep-generative-models/MIT6.S978', 'deep-generative-models/large-language-models/CS336', 'large-language-models/ETH-LLM'],
+    en: {
+      title: 'Deep Generative Models & LLM Roadmap',
+      description: "A self-study route through generative models and LLMs, preserving Yinmin Zhong's cs-self-learning reading order with checked official course links.",
+      prerequisites: 'No formal prerequisites; readers benefit from basic deep learning and probability, and can choose the generative-model or LLM track according to background.',
+      steps: ['Start with MIT 6.S184 for flow matching and diffusion foundations, then use MIT 6.S978 for the broader research seminar.', 'Cover VAEs, GANs, autoregressive and flow models through CS294-158 and CMU 10-423 before moving into LLM-specific courses.', 'Follow the LLM track from CS336 and CS224G to systems and application courses, then use the top-level directory for inference, agents, alignment, and multimodal work.'],
+      pitfalls: 'Course pages change by semester and some labs or assignments require restricted compute or enrollment; verify versions and access limits before planning a schedule, and treat the order as one curated path rather than the only valid route.',
+      version: 'Checked 2026-12-21. The reading order and author attribution follow Yinmin Zhong’s cs-self-learning roadmap (commit 2b4ba63b, 2025-06-07), with official course links updated.'
+    },
+    zh: {
+      title: '深度生成模型与大语言模型学习路线',
+      description: '沿用 Yinmin Zhong 的 cs-self-learning 深度生成模型路线图，按生成模型与大语言模型两条主线整理经核对的官方课程与资料。',
+      prerequisites: '无正式先修要求；具备基础深度学习与概率论知识即可按背景选择生成模型或大语言模型主线。',
+      steps: ['先通过 MIT 6.S184 掌握流匹配与扩散基础，再用 MIT 6.S978 扩展研究生层面的生成模型视野。', '结合 CS294-158 与 CMU 10-423 覆盖 VAE、GAN、自回归与流模型，再进入大语言模型课程。', 'LLM 主线从 CS336 与 CS224G 走向系统与应用课程，再用顶级目录补推理、Agent、对齐与多模态方向。'],
+      pitfalls: '课程页面会随学期变化，部分实验和作业受选课或算力限制；安排学习前应核对版本与访问条件，这条路线只是精选路径，并非唯一顺序。',
+      version: '2026-12-21 核对。阅读次序与作者署名沿用 Yinmin Zhong 的 cs-self-learning 路线图（提交 2b4ba63b，2025-06-07），课程链接已按官方页面更新。'
+    }
+  },
   'data-structures-algorithms/CS61B': {
     updatedAt: '2026-12-22',
     source: 'https://sp26.datastructur.es/',

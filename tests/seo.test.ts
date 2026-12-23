@@ -882,6 +882,21 @@ test('English-only guide dates do not bump the Chinese sitemap entry', async () 
   assert.ok(Date.parse(String(enEntry?.lastModified)) >= Date.parse('2026-12-17'))
 })
 
+test('Berkeley LLM Agents and CMU 11-664 expose both language revision dates in the sitemap', () => {
+  const entries = new Map(sitemap().map(entry => [entry.url, entry]))
+  for (const course of ['Berkeley-LLM-Agents', 'CMU11-664'] as const) {
+    const coursePath = `large-language-models/${course}`
+    for (const locale of ['en', 'zh'] as const) {
+      const file = `${locale}/${coursePath}.md` as keyof typeof revisions
+      const revision: { lastModified?: string } = revisions[file]
+      const url = absoluteUrl(localizedPath(locale, `/course/${coursePath}`))
+      const date = revision.lastModified
+      assert.ok(date && Date.parse(date) > 0, `Missing revision date for ${file}`)
+      assert.equal(entries.get(url)?.lastModified, date, url)
+    }
+  }
+})
+
 test('sitemap includes every course and topic with reciprocal language alternates and no epoch dates', async () => {
   const entries = sitemap()
   const urls = new Set(entries.map(entry => entry.url))
@@ -1583,6 +1598,291 @@ test('deep learning and machine learning systems pages document verified project
       assert.ok([...description].length <= 158, `${path} ${locale}: guide description length`)
       assert.doesNotMatch(description, /\.\.\.|…/, `${path} ${locale}: guide description truncation`)
     }
+  }
+})
+
+const generativeLlmCourses = [
+  ['deep-generative-models/CMU10423', 'CMU 10-423/623/723: Generative AI', 'CMU 10-423/623/723：生成式人工智能'],
+  ['deep-generative-models/CMU15-779', 'CMU 15-779: Advanced Topics in Machine Learning Systems (LLM Edition)', 'CMU 15-779：机器学习系统高级专题（大语言模型版）'],
+  ['deep-generative-models/CS294-158', 'UC Berkeley CS294-158: Deep Unsupervised Learning', 'UC Berkeley CS294-158：深度无监督学习'],
+  ['deep-generative-models/MIT6.S184', 'MIT6.S184: Generative AI with Stochastic Differential Equations', 'MIT6.S184: Generative AI with Stochastic Differential Equations'],
+  ['deep-generative-models/MIT6.S978', 'MIT 6.S978: Deep Generative Models', 'MIT 6.S978：深度生成模型'],
+  ['deep-generative-models/large-language-models/CMU11-667', 'CMU11-667: Large Language Models: Methods and Applications', 'CMU11-667: Large Language Models: Methods and Applications'],
+  ['deep-generative-models/large-language-models/CMU11-711', 'CMU 11-711: Advanced Natural Language Processing (ANLP)', 'CMU 11-711: Advanced Natural Language Processing (ANLP)'],
+  ['deep-generative-models/large-language-models/CMU11-868', 'CMU 11-868: Large Language Model Systems', 'CMU 11-868: Large Language Model Systems'],
+  ['deep-generative-models/large-language-models/CS224G', 'Stanford CS224G: Building and Scaling LLM Applications', 'Stanford CS224G：构建和扩展大语言模型应用'],
+  ['deep-generative-models/large-language-models/CS324', 'Stanford CS324: Large Language Models', 'Stanford CS324：大语言模型'],
+  ['deep-generative-models/large-language-models/CS336', 'Stanford CS336: Language Modeling from Scratch', 'Stanford CS336：从零开始构建语言模型'],
+  ['deep-generative-models/large-language-models/Full-Stack-Deep-Learning', 'Full Stack Deep Learning: LLM Bootcamp', 'Full Stack Deep Learning：LLM Bootcamp'],
+  ['deep-generative-models/large-language-models/HuggingFace-LLM-Course', 'Hugging Face LLM Course', 'Hugging Face LLM Course'],
+  ['deep-generative-models/roadmap', 'Deep Generative Models Roadmap', '深度生成模型学习路线'],
+  ['large-language-models/Berkeley-LLM-Agents', 'UC Berkeley CS294/194-196: Large Language Model Agents', 'UC Berkeley CS294/194-196：Large Language Model Agents'],
+  ['large-language-models/CMU11-664', 'CMU 11-664/763: Inference Algorithms for Language Modeling', 'CMU 11-664/763：Inference Algorithms for Language Modeling'],
+  ['large-language-models/CMU11-777', 'CMU 11-777: Multimodal Machine Learning', 'CMU 11-777：Multimodal Machine Learning'],
+  ['large-language-models/ETH-LLM', 'ETH Zürich: Large Language Models', 'ETH Zürich：Large Language Models'],
+  ['large-language-models/PKU-LLM-Alignment', 'Peking University: Large Language Models and Alignment', '北京大学：Large Language Models and Alignment'],
+  ['large-language-models/Tsinghua-LLM-From-Scratch', 'Tsinghua IIIS: Large Language Models from Scratch', '清华 IIIS：Large Language Models from Scratch']
+] as const
+
+test('generative models and LLM rewrites keep original titles, complete metadata, visible content and derived indexes', async () => {
+  const firstPerson = /\b(?:I|I'm|I've|I'd|I'll|me|my|mine|myself|we|we're|we've|we'd|we'll|us|our|ours|ourselves)\b/i
+  const chineseFirstPerson = /我|咱|笔者|本人|亲测/
+  const oldWording = /I took the version|I did not take|as I understand|in my opinion|I recommend|I chose|my college|my laptop|why I wrote|nothing to do with me|没有系统上过|重装系统|白嫖|圣经级|巨佬|网红|个人感觉|我当时|我的理解|我推荐|我选择|大家|朋友们|author's PhD|the author has not|私心推荐/i
+  const contactOrPromotion = /liangtangjhz|微信号|加微信|WeChat ID|公众号/i
+  const htmlParser = unified().use(rehypeParse, { fragment: true })
+  const blockTags: Record<string, true> = {
+    address: true, article: true, aside: true, blockquote: true, dd: true, div: true, dl: true, dt: true,
+    figcaption: true, figure: true, footer: true, h1: true, h2: true, h3: true, h4: true, h5: true, h6: true,
+    hr: true, li: true, main: true, nav: true, ol: true, p: true, pre: true, section: true, table: true,
+    td: true, th: true, tr: true, ul: true
+  }
+  const visibleText = (node: Root | RootContent): string => {
+    if (node.type === 'text') return node.value
+    if (node.type === 'element' && ['pre', 'code', 'script', 'style', 'template'].includes(node.tagName)) return ''
+    const text = 'children' in node ? node.children.map(visibleText).join('') : ''
+    return node.type === 'element' && blockTags[node.tagName] ? ` ${text} ` : text
+  }
+  const assertClean = (value: string, label: string) => {
+    assert.doesNotMatch(value, firstPerson, `${label}: English first-person wording`)
+    assert.doesNotMatch(value, chineseFirstPerson, `${label}: Chinese first-person wording`)
+    assert.doesNotMatch(value, oldWording, `${label}: old wording`)
+    assert.doesNotMatch(value, contactOrPromotion, `${label}: contact or promotion residue`)
+  }
+  const searchIndex = await buildSearchIndex()
+  for (const locale of ['en', 'zh'] as const) {
+    for (const [path, enTitle, zhTitle] of generativeLlmCourses) {
+      const label = `${locale}/${path}`
+      const markdown = await readFile(`course-content/${locale}/${path}.md`, 'utf8')
+      assert.ok(markdown.includes('2026-12-21'), `${label}: visible check date`)
+      assert.doesNotMatch(markdown, contactOrPromotion, `${label}: source contact residue`)
+      const { course, facts, faq } = await loadCourse(locale, path)
+      assert.equal(course.title, locale === 'zh' ? zhTitle : enTitle, `${label}: H1 title`)
+
+      const seo = getCourseSeo(course, locale, facts)
+      assert.ok(seo.title.trim().length > 0, `${label}: SEO title`)
+      assert.ok([...seo.description].length <= 158, `${label}: description limit`)
+      assert.match(seo.description, /[.!?。！？]$/, `${label}: complete description`)
+      assert.doesNotMatch(seo.description, /\.\.\.|…/, `${label}: truncated description`)
+      assertClean(seo.description, `${label}: SEO description`)
+
+      const schema = courseSchema(course, locale, facts)
+      assert.equal(schema.name, course.title, `${label}: Course schema name`)
+      assert.equal(schema.description, seo.description, `${label}: Course schema description`)
+      assert.equal(faqSchema(faq, locale).mainEntity.length, faq.length, `${label}: FAQ schema count`)
+      if (path !== 'deep-generative-models/roadmap') {
+        assert.ok(schema.sameAs, `${label}: Course schema sameAs`)
+        const summary = locale === 'zh' ? course.summary : course.summaryEn
+        assert.ok(summary, `${label}: description summary`)
+        assert.ok([...summary!].length <= 150, `${label}: summary limit`)
+        assert.match(summary!, /[.!?。！？]$/, `${label}: complete summary`)
+        assert.doesNotMatch(summary!, /\.\.\.|…/, `${label}: truncated summary`)
+        assertClean(summary!, `${label}: summary`)
+        const html = await markdownToHTML(course.content, { locale, coursePath: path }, { removeFirstHeading: true })
+        const renderedBody = visibleText(htmlParser.parse(html))
+        assert.doesNotMatch(renderedBody, firstPerson, `${label}: rendered English first-person wording`)
+        assert.doesNotMatch(renderedBody, chineseFirstPerson, `${label}: rendered Chinese first-person wording`)
+        assert.doesNotMatch(renderedBody, oldWording, `${label}: rendered old wording`)
+        if (locale === 'en') assert.doesNotMatch(renderedBody, /\blabel\w*\b[^.!?]*\bself-study rather than\b/i, `${label}: repeated self-study sign-off`)
+        const weeks = [...markdown.matchAll(/^#### (?:Week \d+|第 \d+ 周)/gm)].length
+        assert.ok(weeks >= 6, `${label}: weekly self-study plan`)
+        for (const pattern of locale === 'zh'
+          ? [/\*\*主题：\*\*/g, /\*\*练习：\*\*/g, /\*\*可检查产出：\*\*/g]
+          : [/\*\*Topic:\*\*/g, /\*\*Practice:\*\*/g, /\*\*Checkable output:\*\*/g]) {
+          assert.equal((markdown.match(pattern) || []).length, weeks, `${label}: ${pattern} count`)
+        }
+        const entry = searchIndex.find(item => item.path === path)
+        assert.ok(entry, `${label}: generated search entry`)
+        const indexSummary = locale === 'zh' ? entry.summary : entry.summaryEn
+        assert.equal(indexSummary, summary, `${label}: search summary parity`)
+        assert.doesNotMatch(indexSummary!, /\.\.\.|…/, `${label}: search summary truncated`)
+        assertClean(indexSummary!, `${label}: search summary`)
+        for (const value of [entry.title, entry.titleEn, entry.description, entry.descriptionEn, entry.summary || '', entry.summaryEn || '']) {
+          assertClean(value, `${label}: search index`)
+        }
+      }
+
+      const metadata = await generateMetadata({ params: Promise.resolve({ locale, path: path.split('/') }) })
+      assert.deepEqual(metadata.title, { absolute: seo.title }, `${label}: page title`)
+      assert.equal(metadata.description, seo.description, `${label}: page description`)
+      assert.equal(metadata.openGraph?.description, seo.description, `${label}: OG description`)
+      assert.equal(metadata.twitter?.description, seo.description, `${label}: Twitter description`)
+      assert.equal(metadata.alternates?.canonical, absoluteUrl(localizedPath(locale, `/course/${path}`)), `${label}: canonical`)
+      assert.deepEqual(metadata.alternates?.languages, {
+        en: absoluteUrl(localizedPath('en', `/course/${path}`)),
+        zh: absoluteUrl(localizedPath('zh', `/course/${path}`)),
+        'x-default': absoluteUrl(localizedPath('en', `/course/${path}`))
+      }, `${label}: language alternates`)
+    }
+
+    for (const [slug, count] of [['deep-generative-models', 14], ['large-language-models', 6]] as const) {
+      const category = buildCourseCatalog(locale).find(item => item.slug === slug)
+      assert.ok(category, `${locale}: ${slug} catalog category`)
+      assert.equal(category.courses.length, count, `${locale}: ${slug} catalog entries`)
+      for (const entry of category.courses) {
+        assert.ok(generativeLlmCourses.some(([path]) => path === entry.path), `${locale}: unexpected catalog path ${entry.path}`)
+        assert.ok(entry.description, `${locale} ${entry.path}: catalog description`)
+        if (entry.path !== 'deep-generative-models/roadmap') assert.ok(entry.summary, `${locale} ${entry.path}: catalog summary`)
+        assertClean(entry.description, `${locale} ${entry.path}: catalog description`)
+        if (entry.summary) assertClean(entry.summary, `${locale} ${entry.path}: catalog summary`)
+      }
+    }
+  }
+})
+
+test('generative models and LLM pages document verified versions, projects, compute and access limits', async () => {
+  const required: Record<string, { en: RegExp[]; zh: RegExp[] }> = {
+    'deep-generative-models/CMU10423': {
+      en: [/Fall 2026/, /mlcourse\.org\/10423/, /Slot A/, /Slot B/, /teams of three/, /November 5/, /PhiGrade/],
+      zh: [/2026 年秋季/, /mlcourse\.org\/10423/, /Slot A/, /Slot B/, /三人/, /11 月 5 日/, /PhiGrade/]
+    },
+    'deep-generative-models/CMU15-779': {
+      en: [/Internet Archive/, /2026-10-21/, /Zhihao Jia/, /50% team course project/, /reading assignments/, /MLSys/],
+      zh: [/Internet Archive/, /2026-10-21/, /Zhihao Jia/, /50%/, /MLSys/, /阅读作业/]
+    },
+    'deep-generative-models/CS294-158': {
+      en: [/Spring 2024/, /Pieter Abbeel/, /HW1 Autoregressive Models/, /May 10/, /six-page/],
+      zh: [/2024 年春季/, /Pieter Abbeel/, /作业 1 自回归模型/, /5 月 10 日/, /六页/]
+    },
+    'deep-generative-models/MIT6.S184': {
+      en: [/IAP 2026/, /arXiv:2506\.02070/, /three labs/, /Gradescope/, /CC BY-NC-SA/],
+      zh: [/IAP 2026/, /arXiv:2506\.02070/, /三个实验/, /Gradescope/, /CC BY-NC-SA/]
+    },
+    'deep-generative-models/MIT6.S978': {
+      en: [/Fall 2024/, /Kaiming He/, /bi-weekly problem sets/, /40% final project/, /blog/, /26-168/],
+      zh: [/2024 年秋季/, /Kaiming He/, /双周习题/, /期末项目占 40%/, /博客/, /26-168/]
+    },
+    'deep-generative-models/large-language-models/CMU11-667': {
+      en: [/Fall 2025/, /2025\.cmu-llms\.org/, /11-766/, /Spring 2026/, /mini-project/, /20% midterm exam/],
+      zh: [/2025 年秋季/, /2025\.cmu-llms\.org/, /11-766/, /2026 年春季/, /小型项目/, /期中考试 20%/]
+    },
+    'deep-generative-models/large-language-models/CMU11-711': {
+      en: [/Fall 2025/, /cmu-l3\.github\.io\/anlp-fall2025/, /Sean Welleck/, /Build Your Own LLaMa/, /poster session/, /20% quizzes/],
+      zh: [/2025 年秋季/, /cmu-l3\.github\.io\/anlp-fall2025/, /Sean Welleck/, /Build Your Own LLaMa/, /海报/, /测验 20%/]
+    },
+    'deep-generative-models/large-language-models/CMU11-868': {
+      en: [/Fall 2026/, /11868/, /Lei Li/, /five required and two optional/, /44% homework/, /Assignment 7|JAX on TPU v5e/, /PSC/],
+      zh: [/2026 年秋季/, /11868/, /Lei Li/, /五次必做和两次选做/, /作业 44%/, /TPU v5e/, /PSC/]
+    },
+    'deep-generative-models/large-language-models/CS224G': {
+      en: [/Winter 2026/, /John Whaley/, /Jan Jannink/, /ten-week|ten weeks/, /Demo Day/, /March 19/, /not recorded or available over Zoom/, /two to five/],
+      zh: [/2026 年冬季/, /John Whaley/, /Jan Jannink/, /十周/, /Demo Day/, /3 月 19 日/, /不提供录像/, /2 至 5 人/]
+    },
+    'deep-generative-models/large-language-models/CS324': {
+      en: [/Winter 2021-22/, /Percy Liang/, /ANLI/, /OpenWebText-WordLength/, /CodaLab/, /20% paper reviews/, /40% each/],
+      zh: [/2021–2022 冬季/, /Percy Liang/, /ANLI/, /OpenWebText-WordLength/, /CodaLab/, /20%/, /40%/]
+    },
+    'deep-generative-models/large-language-models/CS336': {
+      en: [/Spring 2026/, /Tatsunori Hashimoto/, /Percy Liang/, /Assignment 1/, /FlashAttention2/, /Common Crawl/, /Modal/, /6\.25/, /Gradescope/],
+      zh: [/2026 年春季/, /Tatsunori Hashimoto/, /Percy Liang/, /作业 1/, /FlashAttention2/, /Common Crawl/, /Modal/, /6\.25/, /Gradescope/]
+    },
+    'deep-generative-models/large-language-models/Full-Stack-Deep-Learning': {
+      en: [/Spring 2023/, /Charles Frye/, /askFSDL/, /FSDL 2022/, /graded on completion/],
+      zh: [/2023 年春季/, /Charles Frye/, /askFSDL/, /FSDL 2022/, /按完成度评分/]
+    },
+    'deep-generative-models/large-language-models/HuggingFace-LLM-Course': {
+      en: [/Chapter 12/, /no certification is currently available/i, /SFTTrainer/, /Gradio/, /Argilla/, /Hugging Face account/],
+      zh: [/第 12 章/, /没有官方证书/, /SFTTrainer/, /Gradio/, /Argilla/, /Hugging Face 账号/]
+    },
+    'large-language-models/Berkeley-LLM-Agents': {
+      en: [/Fall 2024/, /Dawn Song/, /Xinyun Chen/, /llmagents-learning\.org\/f24/, /variable-unit/, /four-unit/, /December 17/, /Gradescope/],
+      zh: [/2024 年秋季/, /Dawn Song/, /Xinyun Chen/, /llmagents-learning\.org\/f24/, /1 至 4 学分/, /12 月 17 日/, /Gradescope/]
+    },
+    'large-language-models/CMU11-664': {
+      en: [/Fall 2025/, /Graham Neubig/, /Amanda Bertsch/, /capped at 45/, /Homework 3/, /vLLM and SGLang|vLLM, SGLang/, /COLM/, /December 4/],
+      zh: [/2025 年秋季/, /Graham Neubig/, /Amanda Bertsch/, /45 人/, /作业 3/, /vLLM、SGLang/, /COLM/, /12 月 4 日/]
+    },
+    'large-language-models/CMU11-777': {
+      en: [/Fall 2024/, /Daniel Fried/, /Yonatan Bisk/, /70% project/, /six late days/i, /AWS/, /December 11/, /Canvas/],
+      zh: [/2024 年秋季/, /Daniel Fried/, /Yonatan Bisk/, /70%/, /6 个迟交日/, /AWS/, /12 月 11 日/, /Canvas/]
+    },
+    'large-language-models/ETH-LLM': {
+      en: [/Spring 2025/, /Ryan Cotterell/, /Mrinmaya Sachan/, /Florian Tramèr/, /50% final exam and 50% assignments/, /April 30/, /May 30/, /Moodle/],
+      zh: [/2025 年春季/, /Ryan Cotterell/, /Mrinmaya Sachan/, /Florian Tramèr/, /期末考试 50%/, /5 月 30 日/, /Moodle/]
+    },
+    'large-language-models/PKU-LLM-Alignment': {
+      en: [/Spring 2025/, /Yaodong Yang/, /Yixin Zhu/, /BPE/, /align-anything/, /DPO/, /BlueField-3/, /26 NVIDIA DOCA/, /Dropbox/],
+      zh: [/2025 年春季/, /Yaodong Yang/, /Yixin Zhu/, /BPE/, /align-anything/, /DPO/, /BlueField-3/, /26 套/, /Dropbox/]
+    },
+    'large-language-models/Tsinghua-LLM-From-Scratch': {
+      en: [/Fall 2025/, /Kaifeng Lyu/, /Qwen3/, /FlashAttention/, /FineWeb-Edu/, /0\.6B/, /10B tokens/, /15% each/, /40% a group project/],
+      zh: [/2025 年秋季/, /Kaifeng Lyu/, /Qwen3/, /FlashAttention/, /FineWeb-Edu/, /0\.6B/, /10B token/, /15%/, /40%/]
+    }
+  }
+  for (const [path, rules] of Object.entries(required)) {
+    for (const locale of ['en', 'zh'] as const) {
+      const { course } = await loadCourse(locale, path)
+      for (const pattern of rules[locale]) assert.match(course.content, pattern, `${locale}/${path}: ${pattern}`)
+    }
+  }
+  const roadmapGuide = courseGuides['deep-generative-models/roadmap']
+  assert.equal(roadmapGuide.updatedAt, '2026-12-21')
+  for (const locale of ['en', 'zh'] as const) {
+    const markdown = await readFile(`course-content/${locale}/deep-generative-models/roadmap.md`, 'utf8')
+    for (const expected of [
+      'Yinmin Zhong', 'cs-self-learning', '2b4ba63b', '2026-12-21', './MIT6.S184.md', './CMU15-779.md',
+      './large-language-models/CS336.md', '../large-language-models/ETH-LLM.md'
+    ]) assert.ok(markdown.includes(expected), `${locale}/roadmap: ${expected}`)
+    const guide = roadmapGuide[locale]
+    assert.ok(guide, `${locale}/roadmap guide metadata`)
+    assert.ok([...guide.description].length <= 158, `${locale}/roadmap guide description length`)
+    assert.match(guide.description, /[.!?。！？]$/, `${locale}/roadmap guide description end`)
+    assert.doesNotMatch(guide.description, /\.\.\.|…/, `${locale}/roadmap guide description truncation`)
+  }
+})
+
+test('CMU 11-664 lists all four HW2 components separately from HW3 and the final API', async t => {
+  const path = 'large-language-models/CMU11-664'
+  for (const [locale, sharedTasks, homeworkPackaging, hw2Label, hw3Label, finalLabel, hw2Rule, hw2Wrong, hw3Rule, hw3Wrong, finalRule] of [
+    ['en', /shares three tasks across model scales.*mathematical reasoning.*multiple-choice question answering.*open-ended generation/i,
+      /the three homework assignments are individual and submitted through Canvas as a zip containing `code\/` and `report\.pdf`/i,
+      'Homework 2', 'Homework 3', 'The final shared task', [
+        /Best-of-n and MBR \(30 points\)/i, /Self-Refine \(30 points\)/i,
+        /MCP and agentic APIs \(30 points\)[^.]*ReAct[^.]*deep-research agent/i, /shared tasks \(10 points\)/i
+      ],
+      /Python code execution/i, /hardware benchmark(?:ing|s).*KV-cache.*batching pseudocode.*speculative decoding.*prohibits using existing inference services/i,
+      /API-based inference service/i, /API-based inference service.*fixed latency budget.*four-to-eight-page COLM-format report.*original diagram or visualization.*poster-session participation/i],
+    ['zh', /三类任务.*数学推理.*多项选择问答.*开放式生成/,
+      /三次作业均为个人作业.*通过 Canvas 提交包含 `code\/` 与 `report\.pdf` 的压缩包/,
+      '作业 2', '作业 3', '最终共享任务', [
+        /Best-of-n 与 MBR（30 分）/i, /Self-Refine（30 分）/i,
+        /MCP 与 Agent API（30 分[^）]*ReAct[^）]*深度研究 Agent/, /共享任务（10 分）/
+      ],
+      /Python.*代码执行/, /硬件基准.*KV cache.*批处理伪代码.*投机解码.*不得使用.*现成推理服务/,
+      /API 推理服务/, /API 推理服务.*固定延迟预算.*4–8 页.*海报/]
+  ] as const) {
+    await t.test(locale, async () => {
+      const { course } = await loadCourse(locale, path)
+      const content = course.content
+      const assignmentStart = content.indexOf(locale === 'en' ? '### Assignments and Projects' : '### 作业与项目')
+      const assignmentEnd = content.indexOf(locale === 'en' ? '### Weekly Self-Study Plan' : '### 每周自学计划', assignmentStart)
+      assert.ok(assignmentStart >= 0 && assignmentEnd > assignmentStart, `${locale}: assignment section`)
+      const section = content.slice(assignmentStart, assignmentEnd)
+      const summaryStart = section.indexOf('\n\n') + 2
+      const summaryEnd = section.indexOf('\n\n', summaryStart)
+      const summary = section.slice(summaryStart, summaryEnd)
+      const homeworkEnd = section.indexOf('\n\n', summaryEnd + 2)
+      const homeworkParagraph = section.slice(summaryEnd + 2, homeworkEnd)
+      const hw2Start = homeworkParagraph.indexOf(hw2Label)
+      const hw3Start = homeworkParagraph.indexOf(hw3Label)
+      const finalStart = homeworkParagraph.indexOf(finalLabel)
+      assert.ok(hw2Start >= 0 && hw3Start > hw2Start && finalStart > hw3Start, `${locale}: ordered assignment stages`)
+      const hw2 = homeworkParagraph.slice(hw2Start, hw3Start)
+      const hw3 = homeworkParagraph.slice(hw3Start, finalStart)
+      const final = homeworkParagraph.slice(finalStart)
+
+      assert.match(summary, sharedTasks, `${locale}: shared task definition`)
+      assert.match(summary, homeworkPackaging, `${locale}: homework package`)
+      for (const component of hw2Rule) assert.match(hw2, component, `${locale}: HW2 component and points`)
+      assert.doesNotMatch(hw2, hw2Wrong, `${locale}: no Python execution substitution in HW2`)
+      assert.match(hw3, hw3Rule, `${locale}: HW3 systems deliverables`)
+      assert.doesNotMatch(hw3, hw3Wrong, `${locale}: final API is not assigned to HW3`)
+      assert.doesNotMatch(section, locale === 'en'
+        ? /build an inference server from scratch for Homework 3/i
+        : /为作业 3 从零构建推理服务器/,
+      `${locale}: final server is not stated as a HW3 deliverable`)
+      assert.match(final, finalRule, `${locale}: final API, report, and poster`)
+      assert.match(hw3, /vLLM.*SGLang/, `${locale}: retain the restriction on off-the-shelf inference servers`)
+    })
   }
 })
 
