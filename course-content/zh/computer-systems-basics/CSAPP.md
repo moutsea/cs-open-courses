@@ -19,7 +19,7 @@ CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码�
 ### 第 1 周：位、字节与 C 数据表示
 
 - **主题：** 无符号/补码算术、浮点数、位运算与 C 内存模型。
-- **练习：** L0 在 `queue.c` 和 `queue.h` 中实现单链表队列。L1 Data Lab 完成整数和浮点数的位运算题。
+- **练习：** 从下方的 Spring 2026 课表下载 L0 讲义与起始包。L0 在 `queue.c` 和 `queue.h` 中实现单链表队列。L1 Data Lab 完成整数和浮点数的位运算题。
 - **可检查产出：** 用 `make` 构建 L0，用 `qtest` 核对给定轨迹。对 L1 运行边界测试和 `dlc`，并记录整数与浮点数的边界用例。
 
 ### 第 2 周：机器级程序与控制流
@@ -68,7 +68,7 @@ CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码�
 
 ### 官方 15-213 实验与公开 CS:APP 骨架
 
-15-213 实验通过 Autolab 分发且仅限 CMU 学生，CS:APP 3e 则在下方保留的 Lab 链接公开 11 个实验骨架供自学。两者并非一一对应：归档的 2026 学期列出 L0–L8（含拆分的 Malloc 检查点与最后一个实验），教材站点列出 11 个 Lab 骨架；应固定一个版本并配套使用其说明与测试。
+[CMU 15-213 Spring 2026 课表](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s26/www/schedule.html)的 1 月 13 日条目可公开下载 `L0-writeup` 和 `L0-tar-file`。Autolab 提交需要 CMU 账号。Spring 2026 课程列出 L0–L8，含拆分的 Malloc 检查点与最后一个实验。下方的 CS:APP 3e 实验站点另有一套 11 个公开实验骨架。选定版本后配套使用该版本的说明和测试。
 
 - **L0 C Programming Lab：** 在 `queue.c` 和 `queue.h` 中实现单链表队列。用 `make` 构建，运行 `./qtest -f traces/trace-01-ops.cmd` 及其他给定轨迹，检查正确性、健壮性和性能。
 - **L1 Data Lab：** 用给定 Makefile 构建，实现位运算，运行边界测试，检查 `dlc` 和 driver 输出。检查：driver 全部通过且无未定义行为。易错点：使用禁用运算符、移位量等于字长、带符号溢出。

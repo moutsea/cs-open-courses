@@ -4393,6 +4393,18 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
+  test(`CSAPP exposes the public L0 downloads separately from Autolab submission (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CSAPP'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const projects = html.match(/<h3[^>]*>(?:Official 15-213 labs and public CS:APP skeletons|官方 15-213 实验与公开 CS:APP 骨架)<\/h3>\s*<p>.*?<\/p>/)?.[0] ?? ''
+    assert.match(projects, /15-213/)
+    assert.match(projects, /href="https:\/\/www\.cs\.cmu\.edu\/afs\/cs\/academic\/class\/15213-s26\/www\/schedule\.html"/)
+    assert.match(projects, locale === 'en'
+      ? /January 13.*publicly downloadable.*L0-writeup.*L0-tar-file.*Autolab submission requires a CMU account/
+      : /1 月 13 日.*公开下载.*L0-writeup.*L0-tar-file.*Autolab 提交需要 CMU 账号/)
+  })
+
   test(`HIT OS Week 7 and Experiment 8 verify both F12 toggles (${locale})`, async () => {
     const coursePath = 'operating-systems/HITOS'
     const { content, contentLocale } = await loadCourse(locale, coursePath)

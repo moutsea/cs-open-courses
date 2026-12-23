@@ -19,7 +19,7 @@ Checked on 2026-12-21. Direct requests to `csapp.cs.cmu.edu` and `www.cs.cmu.edu
 ### Week 1: Bits, bytes, and C data representation
 
 - **Topic:** Unsigned/two's-complement arithmetic, floats, bitwise operations, and C memory model.
-- **Practice:** For L0, implement a singly linked queue in `queue.c` and `queue.h`. For L1 Data Lab, solve the integer and floating-point bitwise puzzles.
+- **Practice:** Get the L0 writeup and starter archive from the Spring 2026 schedule linked below. For L0, implement a singly linked queue in `queue.c` and `queue.h`. For L1 Data Lab, solve the integer and floating-point bitwise puzzles.
 - **Checkable output:** Build L0 with `make` and use `qtest` to check the supplied traces. Run boundary tests and `dlc` for L1, and record the integer and floating-point edge cases.
 
 ### Week 2: Machine-level programs and control flow
@@ -68,7 +68,7 @@ Checked on 2026-12-21. Direct requests to `csapp.cs.cmu.edu` and `www.cs.cmu.edu
 
 ### Official 15-213 labs and public CS:APP skeletons
 
-The 15-213 labs are distributed through Autolab and restricted to CMU students, while CS:APP 3e publishes 11 lab skeletons at the preserved lab link below for independent practice. The mapping is not one-to-one: the archived 2026 offering lists L0-L8, including split Malloc checkpoints and a final lab, whereas the book site lists 11 lab skeletons. Choose one version and keep its writeups/tests together.
+The January 13 entry in the [CMU 15-213 Spring 2026 schedule](https://www.cs.cmu.edu/afs/cs/academic/class/15213-s26/www/schedule.html) has two publicly downloadable files for L0, `L0-writeup` and `L0-tar-file`. Autolab submission requires a CMU account. The Spring 2026 course lists L0–L8, including split Malloc checkpoints and a final lab. The CS:APP 3e lab site linked below provides a separate set of 11 public lab skeletons. Use the writeups and tests for the version you choose.
 
 - **L0 C Programming Lab:** Implement a singly linked queue in `queue.c` and `queue.h`. Build with `make` and run `./qtest -f traces/trace-01-ops.cmd` and the other supplied traces to check correctness, robustness, and performance.
 - **L1 Data Lab:** Build with the provided Makefile, implement bit-level operations, run boundary tests, and check `dlc` and the driver output. Check: all driver tests pass without undefined behavior. Pitfalls: forbidden operators, shifting by word size, and signed overflow.
