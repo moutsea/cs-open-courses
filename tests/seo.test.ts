@@ -4211,6 +4211,7 @@ test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 
 })
 
 test('Nand2Tetris Projects 9 and 12 require a chosen Jack app and Pong integration', async () => {
+  assert.doesNotMatch(categoryGuides['computer-architecture'].zh, /俄罗斯方块/)
   for (const locale of ['en', 'zh'] as const) {
     const { course } = await loadCourse(locale, 'computer-architecture/N2T')
     const weekSeven = course.content.match(/^### (?:Week 7:|第 7 周：)[\s\S]*?(?=^### )/m)?.[0] ?? ''
