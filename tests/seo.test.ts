@@ -4162,6 +4162,19 @@ for (const locale of ['en', 'zh'] as const) {
     }
   })
 
+  test('C06 CA renders the Fall 2026 UPMEM Lab 2 deliverables (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/CA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const lab = html.match(/<li><strong>(?:Lab 2,|实验 2（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, /UPMEM SDK.*MRAM.*(?:serial, parallel, and broadcast|串行、并行和广播)/)
+    assert.match(lab, /bandwidth.*type.*direction.*size.*DPU count.*peak.*1 and 64 DPUs|带宽.*类型.*方向.*大小.*DPU 数量.*1 和 64 个 DPU.*峰值/)
+    assert.match(lab, /AXPY.*1–24.*(?:plot.*instructions per tasklet|绘制每个 tasklet 的执行指令数)/)
+    assert.match(lab, /addition, subtraction, multiplication, and division.*data types|数据类型.*加、减、乘、除.*指令数/)
+    assert.match(lab, /single tasklet, barrier tree, handshake tree, and mutex|单 tasklet、屏障树、握手树和互斥锁/)
+    assert.match(lab, /16 KB.*1 MB.*16 MB.*(?:source files.*PDF report|源文件.*PDF 报告)/)
+  })
+
   test('C06 DDCA renders Spring 2026 ALU and MIPS performance checks (' + locale + ')', async () => {
     const coursePath = 'computer-architecture/DDCA'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
