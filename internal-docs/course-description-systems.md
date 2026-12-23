@@ -383,6 +383,20 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,224 项。SEO 896 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 通过，构建仍提示 middleware 弃用。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
 
+## CS110 教材、先修与 DDCA 工具链接复审返工（2026-12-23）
+
+本轮退回版本为 `76087e91a2480021e2a304d853518d7885dcefc2`。完整 C06 复审基线仍为 `96185f9758d2688228dda7f453be7279300cce24`，范围仍为四个系统分类的 32 份双语正文和 7 个配套文件。
+
+- `719a485` 对照 [Stanford Winter 2020 课程说明](https://web.stanford.edu/class/archive/cs/cs110/cs110.1204/static/handouts/CS110-Course-Information.pdf)的 Readings 和 [Winter 2022 第一讲](https://web.stanford.edu/class/cs110/lectures/cs110-win2122-lecture-1.pdf)的教材页，修正双语概述与教材区。两学期均列两本教材，Winter 2020 的 CS:APP 可用第 2 或第 3 版，Winter 2022 使用第 3 版。原 SFU PDF 链接标为非官方来源。
+- `c98ca09` 按 Winter 2020 课程说明的 Prerequisites 恢复双语 CS107 正式先修说明和中文原课表链接，保留现有技能说明。
+- `3b3dd28` 在双语 DDCA 概述与实验 2 恢复原 AMD Vivado 链接。
+
+六条双语渲染回归修前 0/6 通过，修后 6/6 通过。逐页核对四份生产 HTML，确认正文中的教材版次、PDF 来源标签、先修与课表，以及两处 Vivado 链接。
+
+重新生成 148 条搜索记录和 296 条修订记录。搜索索引与目录路由表保持原样。只有双语 CS110 和 DDCA 的四条修订哈希及日期发生变化。生产 sitemap 有 434 个 URL，双语 CS110 的 `lastmod` 为 `2026-12-23T03:36:36.000Z`，双语 DDCA 为 `2026-12-23T03:36:37.000Z`，双语 6.042J 仍为 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,230 项。SEO 902 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint、生产构建 443/443 及 Git 差异检查通过。构建保留已有的 middleware 弃用提示。CSAPP 保留前 11 条链接及署名，第 12 条维持移除。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
