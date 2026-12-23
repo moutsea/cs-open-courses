@@ -356,6 +356,19 @@ Generated SEO routes and 296 course revisions
 
 五组测试串行通过，共 1,220 项。SEO 892 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint 和 Git 差异检查通过。
 
+## EECS 16B 复审返工（2026-12-23）
+
+本轮退回版本为 `e96ffd5547bae5c16e521b412fc0c01cc7072665`。完整 C06 复审基线仍为 `96185f9758d2688228dda7f453be7279300cce24`。
+
+- `4a9358e` 按 Berkeley [Lab 6 Spring 2024 notebook](https://github.com/ee16b/public-sp24-lab-notebooks/blob/main/lab6_sp24/Lab6_Sp24.ipynb) 的 §3.2–3.5、Part 4 和 CHECKOFF 修订双语验收。补粗、细两组 PWM 与轮速采样，用细采样分别拟合左右轮的 θ 和 β，并比较模拟和实测轮速。验收展示两组数据、拟合参数、工作点图及共同可达速度区间，取区间中点为目标速度。移除旧的留出轨迹和稳定性检查。
+- `0ea4954` 依据 [Lab 2 Spring 2024 notebook](https://github.com/ee16b/public-sp24-lab-notebooks/blob/main/lab2_sp24/Lab2_Sp24.ipynb) §1–2 和 [Lab 3 Spring 2024 notebook](https://github.com/ee16b/public-sp24-lab-notebooks/blob/main/lab3_sp24/Lab3_Sp24.ipynb) §1–3，补用示波器核对三位、四位 DAC 输出和 SAR ADC 转换波形，并搭建测试电机驱动、5 V 稳压和编码器。运行 `encoder_test_0_ticks.ino`，核对双轮静止、仅左轮、仅右轮和双轮转动时的计数。
+
+四条双语回归经 `loadCourse` 和 `markdownToHTML` 核查对应实验条目，修前 0/4 通过，修后 4/4 通过。也核对了两种语言的生产 HTML。本轮未运行实体硬件。
+
+`npm run data:generate` 和生产构建后，296 条修订记录中仅 EE16 双语条目的哈希和日期更新。搜索索引与目录路由表保持原样。逐条对比 434 个 sitemap URL，仅 EE16 双语页面的 `lastmod` 更新为 `2026-12-23T02:36:38.000Z`。双语 6.042J 保留 `2026-12-22T09:04:56.000Z`。
+
+五组测试串行通过，共 1,224 项，其中 SEO 896 项、搜索缺口 124 项、UI 32 项、analytics 119 项、admin 53 项。TypeScript、lint 和 Git 差异检查通过，生产构建生成 443/443 页，保留已有的 middleware 弃用提示。完整差异为四个系统分类及配套的 39 个文件。CSAPP 前 11 条链接及署名保留，第 12 条继续移除。
+
 ## 回滚
 
 回滚本卡时撤销 32 个目标 Markdown、6 个同路径指南更新、计算机体系结构分类中的 Nand2Tetris 文案、`tests/seo.test.ts` 和 `tests/course-facts.test.tsx` 中的本卡改动及本说明，并基于回滚后的正文重新运行 `npm run data:generate` 核对 `course-revisions.json` 与 `course-search-index.json`，保留其他卡片与 `catalog-routes.json`。
