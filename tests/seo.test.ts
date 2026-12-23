@@ -1634,6 +1634,24 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test(`CS420 AST printing produces C that parses to an equivalent AST (${locale})`, async () => {
+    const coursePath = 'compilers/CS420'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const stage = html.match(/<li><strong>(?:AST printing:|AST 打印：)<\/strong>[^\n]*/)?.[0] || ''
+    const week = html.split(/<h4[^>]*>(?:Week 1:|第 1 周：)/)[1]?.split('</ul>')[0] || ''
+
+    assert.match(stage, locale === 'zh' ? /已有 AST.*合法 C 源码/ : /valid C source code from the existing AST/)
+    assert.match(stage, /<code>-p<\/code>\/<code>--print<\/code>/)
+    assert.match(stage, /<code>temp\.c<\/code>/)
+    assert.match(week, /<code>fibonacci\.c<\/code>/)
+    for (const section of [stage, week]) {
+      assert.match(section, locale === 'zh' ? /重新解析[^。.]*等价的 AST/ : /repars\w*[^.]*equivalent AST/)
+      assert.match(section, /<code>test_examples_write_c<\/code>/)
+    }
+    assert.match(week, locale === 'zh' ? /可检查产出：[\s\S]*两个示例程序的 C 源码/ : /Checkable output:[\s\S]*C source code for two example programs/)
+  })
+
   test(`CS242 distinguishes public Fall 2026 lecture PDFs from restricted coursework (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
