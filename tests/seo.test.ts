@@ -4313,6 +4313,26 @@ for (const locale of ['en', 'zh'] as const) {
       assert.doesNotMatch(section, /regulariz|正则化|without blowing up noise|噪声未被放大/i)
     }
   })
+
+  test(`CSAPP Week 1 and project entries verify C Programming separately from Data Lab (${locale})`, async () => {
+    const coursePath = 'computer-systems-basics/CSAPP'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const week = html.match(/<h3[^>]*>(?:Week 1:|第 1 周：)[\s\S]*?(?=<h3)/)?.[0] ?? ''
+    const l0 = html.match(/<li><strong>L0 C Programming Lab[^<]*<\/strong>.*?<\/li>/)?.[0] ?? ''
+    const l1 = html.match(/<li><strong>L1 Data Lab[^<]*<\/strong>.*?<\/li>/)?.[0] ?? ''
+    for (const section of [week, l0]) {
+      assert.match(section, /single-linked|singly linked|单链表/)
+      assert.match(section, /<code>queue\.c<\/code>.*?<code>queue\.h<\/code>/)
+      assert.match(section, /<code>make<\/code>/)
+      assert.match(section, /<code>(?:\.\/)?qtest\b.*?<\/code>.*(?:trace|轨迹)/)
+    }
+    assert.doesNotMatch(l0, /dlc|bit-level|位运算/)
+    for (const section of [week, l1]) {
+      assert.match(section, /(?:bitwise|bit-level|位运算)/)
+      assert.match(section, /(?:boundary|边界).*<code>dlc<\/code>/)
+    }
+  })
 }
 
 test('MIT xv6 fs lists double indirection and symbolic links with the Fall 2026 checks', async () => {

@@ -19,8 +19,8 @@ Checked on 2026-12-21. Direct requests to `csapp.cs.cmu.edu` and `www.cs.cmu.edu
 ### Week 1: Bits, bytes, and C data representation
 
 - **Topic:** Unsigned/two's-complement arithmetic, floats, bitwise operations, and C memory model.
-- **Practice:** Complete L0 C Programming and start L1 Data: integer/float puzzles and bit manipulation without UB.
-- **Checkable output:** Data Lab-style bit-puzzle functions passing boundary tests and a table of integer/float edge cases.
+- **Practice:** For L0, implement a singly linked queue in `queue.c` and `queue.h`. For L1 Data Lab, solve the integer and floating-point bitwise puzzles.
+- **Checkable output:** Build L0 with `make` and use `qtest` to check the supplied traces. Run boundary tests and `dlc` for L1, and record the integer and floating-point edge cases.
 
 ### Week 2: Machine-level programs and control flow
 
@@ -70,7 +70,8 @@ Checked on 2026-12-21. Direct requests to `csapp.cs.cmu.edu` and `www.cs.cmu.edu
 
 The 15-213 labs are distributed through Autolab and restricted to CMU students, while CS:APP 3e publishes 11 lab skeletons at the preserved lab link below for independent practice. The mapping is not one-to-one: the archived 2026 offering lists L0-L8, including split Malloc checkpoints and a final lab, whereas the book site lists 11 lab skeletons. Choose one version and keep its writeups/tests together.
 
-- **C Programming / Data Lab:** Steps: build with the provided Makefile, implement bit-level operations, test edge cases, and check `dlc`/driver output. Check: all driver tests pass without undefined behavior. Pitfalls: forbidden operators, shifting by word size, and signed overflow.
+- **L0 C Programming Lab:** Implement a singly linked queue in `queue.c` and `queue.h`. Build with `make` and run `./qtest -f traces/trace-01-ops.cmd` and the other supplied traces to check correctness, robustness, and performance.
+- **L1 Data Lab:** Build with the provided Makefile, implement bit-level operations, run boundary tests, and check `dlc` and the driver output. Check: all driver tests pass without undefined behavior. Pitfalls: forbidden operators, shifting by word size, and signed overflow.
 - **Bomb Lab:** Steps: run gdb, disassemble each phase, infer the expected input, and verify. Check: all phases defused and each phase's logic explained. Pitfalls: using guesswork instead of tracing comparisons and missing hidden phases.
 - **Attack Lab:** Steps: inspect vulnerable functions, compute buffer/stack offsets, build payloads, and test locally. Check: target phases reach the required control flow. Pitfalls: wrong endianness, stack alignment, and stale addresses after ASLR changes.
 - **Cache Lab:** Steps: implement a cache simulator for the trace format, validate against reference, then optimize the matrix kernel. Check: simulator passes trace tests and kernel meets miss thresholds. Pitfalls: incorrectly handling address fields, LRU updates on writes, and ignoring block size.
