@@ -199,3 +199,11 @@
 - 2026-12-23 对照 KECC 上游提交 `1aa18bce300b40a213c540988a4c4234d73244cb`。[命令入口](https://github.com/kaist-cp/kecc-public/blob/1aa18bce300b40a213c540988a4c4234d73244cb/bin/kecc.rs#L91-L109)先把 C 解析成 AST，再由 `-p` 调用 `write`。[测试辅助函数](https://github.com/kaist-cp/kecc-public/blob/1aa18bce300b40a213c540988a4c4234d73244cb/src/tests.rs#L78-L103)将打印结果写入 `temp.c`，重新解析并用 `is_equiv` 比较两棵 AST。[test_examples_write_c](https://github.com/kaist-cp/kecc-public/blob/1aa18bce300b40a213c540988a4c4234d73244cb/tests/test_examples.rs#L89-L99)对示例集执行该检查。本轮核对上游源码，未运行其 Rust 测试。
 - 错误来自 CS420 双语 Markdown 的 AST 打印步骤与第 1 周任务。两处均已明确由已有 AST 输出合法 C 源码，并用 `test_examples_write_c` 验证重新解析得到等价 AST。沿 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 核对展示链路，双语渲染回归修前 0/2、修后 2/2，在两份生产 HTML 中核实步骤、练习和产出。
 - SEO 739/739、UI 32/32、gaps 124/124、`tsc --noEmit`、`npm run lint` 和 `npm run build` 443/443 均通过。本卡 20 个生产课程页的 H1、描述、canonical 和周计划均通过核对。`npm run data:generate` 生成 148 条搜索记录及 296 条修订记录，全部正文哈希匹配。相对评审提交 `638b6b6` 仅 CS420 双语修订记录变化，搜索索引和目录路由逐字节一致。复审覆盖 `387bd573..HEAD` 的完整 26 个文件及原始 10 对课程需求。
+
+## 第二十六轮复审事实核对
+
+- 2026-12-23 对照 KECC 上游提交 `1aa18bce300b40a213c540988a4c4234d73244cb`。[示例测试](https://github.com/kaist-cp/kecc-public/blob/1aa18bce300b40a213c540988a4c4234d73244cb/tests/test_examples.rs#L181-L219) 分别在 IR 上检查 GVN、死代码消除和组合优化。[端到端测试](https://github.com/kaist-cp/kecc-public/blob/1aa18bce300b40a213c540988a4c4234d73244cb/tests/test_examples.rs#L265-L268) 调用的 [测试辅助函数](https://github.com/kaist-cp/kecc-public/blob/1aa18bce300b40a213c540988a4c4234d73244cb/src/tests.rs#L482-L513) 还需要 `Asmgen`、RISC-V 交叉编译器和 QEMU。本轮核对上游源码，未运行其 Rust 测试。
+
+- CS420 双语 Markdown 在第 5 步提前要求端到端测试通过，经 `loadCourse`、`markdownToHTML` 和 `MDXRenderer` 展示在课程页。第 5 步改用 `test_examples_gvn`、`test_examples_deadcode` 和 `test_examples_optimize`。第 6 步和第 9 周保留 `test_examples_end_to_end`，Csmith 批量练习仍安排在第 10 周。双语渲染回归修前 0/2、修后 2/2，已在两份生产 HTML 核对三处验收。
+
+- 串行验证通过。SEO 741/741、UI 32/32、gaps 124/124、`tsc --noEmit`、`npm run lint` 和 `npm run build` 443/443。核对本卡 20 个生产课程页的 H1、描述、canonical 和周计划。`npm run data:generate` 生成 148 条搜索记录及 296 条修订记录，全部正文哈希匹配。相对 `0588e9c` 仅两条 CS420 修订记录变化，搜索索引和目录路由逐字节一致。复审覆盖 `387bd573..HEAD` 的完整 26 个文件及原始 10 对课程需求。

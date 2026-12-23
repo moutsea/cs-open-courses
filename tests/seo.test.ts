@@ -1652,6 +1652,25 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(week, locale === 'zh' ? /可检查产出：[\s\S]*两个示例程序的 C 源码/ : /Checkable output:[\s\S]*C source code for two example programs/)
   })
 
+  test(`CS420 checks IR optimization before full backend validation (${locale})`, async () => {
+    const coursePath = 'compilers/CS420'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath }, { removeFirstHeading: true })
+    const optimization = html.match(/<li><strong>(?:IR optimization — GVN and dead-code elimination:|GVN 与死代码消除：)<\/strong>[^\n]*/)?.[0] || ''
+    const backend = html.match(/<li><strong>(?:RISC-V assembly generation:|RISC-V 汇编生成：)<\/strong>[^\n]*/)?.[0] || ''
+    const week9 = html.split(/<h4[^>]*>(?:Week 9:|第 9 周：)/)[1]?.split('</ul>')[0] || ''
+
+    assert.match(optimization, /<code>-O<\/code>/)
+    assert.doesNotMatch(optimization, /end.to.end|端到端|Csmith/i)
+    for (const suite of ['gvn', 'deadcode', 'optimize']) {
+      assert.ok(optimization.includes(`<code>test_examples_${suite}</code>`), `Missing ${suite} test in the optimization step`)
+    }
+    assert.match(backend, /QEMU/)
+    assert.match(backend, /<code>test_examples_end_to_end<\/code>/)
+    assert.match(week9, /<code>test_examples_end_to_end<\/code>/)
+    assert.match(week9, locale === 'zh' ? /端到端测试通过.*递归与内存访问/ : /End-to-end tests pass.*recursion and memory operations/)
+  })
+
   test(`CS242 distinguishes public Fall 2026 lecture PDFs from restricted coursework (${locale})`, async () => {
     const coursePath = 'programming-languages-design/CS242'
     const { course } = await loadCourse(locale, coursePath)
