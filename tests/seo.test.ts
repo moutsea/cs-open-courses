@@ -4664,6 +4664,18 @@ for (const locale of ['en', 'zh'] as const) {
 }
 
 for (const locale of ['en', 'zh'] as const) {
+  test('C06 EECS 16A APS2 checks against the microphone ground truth (' + locale + ')', async () => {
+    const coursePath = 'electronics-basics/EE16'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 3,|实验 3（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, /microphone ground truth|麦克风真值/)
+    assert.match(lab, /\(0, 0\.4\)/)
+    assert.match(lab, /\(-0\.0011, 0\.4011\)/)
+    assert.match(lab, /position error in meters|以米为单位.*误差/)
+    assert.doesNotMatch(lab, /matches the supplied beacons|位置与给定信标一致/)
+  })
+
   test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
     const coursePath = 'electronics-basics/EE16'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
