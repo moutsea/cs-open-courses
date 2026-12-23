@@ -4238,6 +4238,16 @@ for (const locale of ['en', 'zh'] as const) {
     }
     assert.match(lab, /(?:clock and initialization reset|时钟和初始化复位)/)
   })
+
+  test('C06 DDCA renders Lab 7 MARS checks and six-argument report (' + locale + ')', async () => {
+    const coursePath = 'computer-architecture/DDCA'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { locale: contentLocale, coursePath })
+    const lab = html.match(/<li><strong>(?:Lab 7,|实验 7（).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, /MARS.*(?:sum of consecutive positive integers.*grayscale image SAD|连续正整数求和.*灰度图像 SAD)/)
+    assert.match(lab, /(?:submit|提交) <code>abs_diff_color<\/code>.*(?:explain|说明)/i)
+    assert.match(lab, /(?:first four|前四个).*<code>\$a0<\/code>.*<code>\$a3<\/code>.*(?:last two.*stack|后两个.*栈)/)
+  })
 }
 
 for (const locale of ['en', 'zh'] as const) {
