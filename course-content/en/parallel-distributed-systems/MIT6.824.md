@@ -97,7 +97,7 @@ The Spring 2026 lab schedule is: Lab 1 MapReduce (2026-02-13), Lab 2 Key/Value s
 ### Lab 5: Sharded Key/Value Service
 
 - **Steps:** Implement `src/shardkv1` in four parts. In 5A, move shards between groups. In 5B, recover from a controller failure. In 5C, handle concurrent controllers. In 5D, choose an extension. The service builds on the Lab 2 key/value server and the Lab 4 RSM/Raft implementation.
-- **Check:** From `src`, run `make RUN="-run 5A" shardkv`, then `make shardkv` for the supplied 5A–C tests. Both use a 15-minute timeout. Use `make RUN="-run TestInitQuery5A" shardkv` to run that single test. Static tests check structure. For 5D, write and run your own tests for the chosen extension and describe it in `extension.md`.
+- **Check:** From `src`, run `make RUN="-run 5A" shardkv`, then `make shardkv` for the supplied 5A–C tests. Both use a 15-minute timeout. Use `make RUN="-run TestInitQuery5A" shardkv` to run that single test. `TestStaticOneShardGroup5A` exercises read and write operations on a single shard group in a fixed configuration over a reliable network. For 5D, write and run your own tests for the chosen extension and describe it in `extension.md`.
 - **Pitfalls:** Each shard must migrate with the correct configuration number and be acknowledged by its new owner before deletion; duplicate shards during reconfiguration must not serve inconsistent data; at-most-once semantics must survive shard handoff, and lock ordering between the shard manager and KV service must avoid deadlocks.
 
 ### Optional final project and self-designed study

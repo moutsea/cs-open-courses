@@ -97,7 +97,7 @@ Spring 2026 实验时间表：Lab 1 MapReduce（2026-02-13）、Lab 2 Key/Value 
 ### Lab 5：分片 Key/Value 服务
 
 - **步骤：** 在 `src/shardkv1` 中分四部分实现：5A 在组间迁移分片，5B 实现控制器故障恢复，5C 处理并发控制器，5D 完成自选扩展。服务复用 Lab 2 的键值服务器与 Lab 4 的 RSM/Raft 实现。
-- **检查：** 在 `src` 下先运行 `make RUN="-run 5A" shardkv`，再运行 `make shardkv` 验证随附的 5A–C 测试。两条命令的测试超时均为 15 分钟。用 `make RUN="-run TestInitQuery5A" shardkv` 可单独运行该测试。静态测试会检查代码结构。5D 为所选扩展编写并运行自编测试，并在 `extension.md` 中描述扩展。
+- **检查：** 在 `src` 下先运行 `make RUN="-run 5A" shardkv`，再运行 `make shardkv` 验证随附的 5A–C 测试。两条命令的测试超时均为 15 分钟。用 `make RUN="-run TestInitQuery5A" shardkv` 可单独运行该测试。`TestStaticOneShardGroup5A` 在固定配置和可靠网络下测试单个分片组的读写操作。5D 为所选扩展编写并运行自编测试，并在 `extension.md` 中描述扩展。
 - **易错点：** 分片迁移必须带正确配置号，并由新属主确认后才能删除旧分片；重配置期间出现重复分片时不能返回不一致数据；at-most-once 语义要跨分片交接保持，分片管理器与 KV 服务之间的加锁顺序要避免死锁。
 
 ### 可选期末项目与自拟学习

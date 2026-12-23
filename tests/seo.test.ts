@@ -2561,8 +2561,13 @@ checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', [
   ['Week 6', [/5A.*move shards between groups/], [/5A.*在组间迁移分片/]],
   ['Week 7', [/5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/],
     [/5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]],
-  ['Lab 5', [/5A.*move shards between groups.*5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/],
-    [/5A.*在组间迁移分片.*5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/]]
+  ['Lab 5', [
+    /5A.*move shards between groups.*5B.*recover.*controller.*5C.*concurrent controllers.*5D.*extension/,
+    /<code>TestStaticOneShardGroup5A<\/code>.*read and write operations.*single shard group.*fixed configuration.*reliable network/
+  ], [
+    /5A.*在组间迁移分片.*5B.*控制器故障恢复.*5C.*并发控制器.*5D.*自选扩展/,
+    /<code>TestStaticOneShardGroup5A<\/code>.*固定配置.*可靠网络.*单个分片组.*读写/
+  ], [/check(?:s)? structure|检查代码结构/]]
 ])
 
 checkReviewedCourseSections('parallel-distributed-systems/MIT6.824', ([
