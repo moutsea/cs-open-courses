@@ -4691,6 +4691,19 @@ for (const locale of ['en', 'zh'] as const) {
     assert.match(categoryFaqs['computer-architecture'][locale][0].a, stages)
   })
 
+  test('C06 EECS 16B Lab 6 checks separate wheel fits and the operating point (' + locale + ')', async () => {
+    const coursePath = 'electronics-basics/EE16'
+    const { content, contentLocale } = await loadCourse(locale, coursePath)
+    const html = await markdownToHTML(content.content, { coursePath, locale: contentLocale }, { removeFirstHeading: true })
+    const lab = html.match(/<li><strong>(?:Lab 6,|实验 6：).*?<\/li>/)?.[0] ?? ''
+    assert.match(lab, locale === 'zh'
+      ? /宽 PWM.*粗采样.*左右轮轮速.*窄 PWM.*细采样/
+      : /coarse.*wheel speeds.*wide PWM range.*fine.*narrower PWM range/)
+    assert.match(lab, locale === 'zh' ? /最小二乘.*分别拟合左右轮.*θ 和 β/ : /least squares.*fit θ and β separately for each wheel/)
+    assert.match(lab, locale === 'zh' ? /工作点图.*共同可达的速度区间/ : /operating point plot.*overlap.*speed ranges/)
+    assert.doesNotMatch(lab, /held-out trace|model is stable|留出轨迹|模型稳定/)
+  })
+
   test(`EECS 16B Labs 4–5 check sensing circuits and independently lit LEDs (${locale})`, async () => {
     const coursePath = 'electronics-basics/EE16'
     const { content, contentLocale } = await loadCourse(locale, coursePath)
