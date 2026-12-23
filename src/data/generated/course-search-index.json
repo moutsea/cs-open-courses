@@ -88,11 +88,11 @@
     "id": "advanced-mathematics-6.042J",
     "title": "MIT 6.042J: Mathematics for Computer Science",
     "titleEn": "MIT 6.042J: Mathematics for Computer Science",
-    "description": "# MIT 6.042J: Mathematics for Computer Science ## 课程简介 - 所属大学：MIT - 先修要求：Calculus, Linear Algebra - 编程语言：Python preferred - 课程难度：🌟🌟🌟 - 预计学时：50-70 小时 MIT 的离散数学以及概率综合课程，导师是大名鼎鼎的 **Tom Leighton** ( Ak...",
-    "descriptionEn": "# MIT 6.042J: Mathematics for Computer Science ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra - Programming Languages: Python preferred - Difficulty: 🌟🌟🌟 - Class Hour: 5...",
+    "description": "# MIT 6.042J: Mathematics for Computer Science ## 课程简介 - 所属大学：MIT - 先修要求：18.01 单变量微积分或同等基础 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：50-70 小时 ### 概述 MIT 6.042J 用证明、模运算、图、计数与离散概率构建计算机科学所需的离散数学基础，教材公开可读。 ## 先修要求与...",
+    "descriptionEn": "# MIT 6.042J: Mathematics for Computer Science ## Descriptions - Offered by: MIT - Prerequisites: 18.01 Single Variable Calculus or equivalent - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class...",
     "university": "MIT",
     "path": "advanced-mathematics/6.042J",
-    "programmingLanguage": "Python preferred",
+    "programmingLanguage": "None",
     "difficulty": "Intermediate",
     "duration": {
       "value": null,
@@ -101,15 +101,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的离散数学以及概率综合课程，导师是大名鼎鼎的 Tom Leighton ( Akamai 的联合创始人之一)。学完之后对于后续的算法学习大有裨益。",
-    "summaryEn": "This is MIT‘s discrete mathematics and probability course taught by the notable Tom Leighton (co-founder of Akamai). It is very useful for learning al..."
+    "summary": "MIT 6.042J 用证明、模运算、图、计数与离散概率构建计算机科学所需的离散数学基础，教材公开可读。",
+    "summaryEn": "MIT 6.042J teaches discrete math and probability for computer science through proofs, modular arithmetic, graphs, counting, and a free textbook."
   },
   {
     "id": "advanced-mathematics-CS126",
     "title": "UCB CS126 : Probability theory",
     "titleEn": "UCB CS126 : Probability theory",
-    "description": "# UCB CS126 : Probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS70、微积分、线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 伯克利的概率论进阶课程，涉及到统计学、随机过程等理论相对深入的内容，需要相当的数学基础，我在上这门课的时候也感到有些吃力，不过坚持下来一定会让你对概率...",
-    "descriptionEn": "# UCB CS126 : Probability theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS70, Calculus, Linear Algebra - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100 hours...",
+    "description": "# UCB CS126 : Probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：EE 64 与 EE 66（或同等基础） - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 ### 概述 伯克利 EECS 126 讲授概率、随机过程、收敛、马尔可夫链与估计；当前课程页面需要 CalNet 登录。 ## 先...",
+    "descriptionEn": "# UCB CS126 : Probability theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: EE 64 and EE 66 (or equivalent) - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100 hour...",
     "university": "UC Berkeley",
     "path": "advanced-mathematics/CS126",
     "programmingLanguage": "Python",
@@ -121,15 +121,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的概率论进阶课程，涉及到统计学、随机过程等理论相对深入的内容，需要相当的数学基础，我在上这门课的时候也感到有些吃力，不过坚持下来一定会让你对概率论的掌握达到一个新的高度。 同时这门课非常强调理论与实践的结合，课程设计者 Jean Walrand 教授专门写了一本配套的教材Probability...",
-    "summaryEn": "This is Berkeley's advanced probability course, which involves relatively advanced theoretical content such as statistics and stochastic processes, so..."
+    "summary": "伯克利 EECS 126 讲授概率、随机过程、收敛、马尔可夫链与估计；当前课程页面需要 CalNet 登录。",
+    "summaryEn": "Berkeley EECS 126 covers probability, random processes, convergence, Markov chains, and estimation; current course pages require CalNet login."
   },
   {
     "id": "advanced-mathematics-CS70",
     "title": "UCB CS70 : discrete Math and probability theory",
     "titleEn": "UCB CS70: Discrete Math and Probability Theory",
-    "description": "# UCB CS70 : discrete Math and probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：60 小时 伯克利的离散数学入门课程，个人觉得这门课最大的亮点在于并不是单纯的理论知识的讲授，而是在每个模块都会介绍理论知识在实际算法中的运用，让计算机系的学生在夯实理...",
-    "descriptionEn": "# UCB CS70: Discrete Math and Probability Theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours This is Berke...",
+    "description": "# UCB CS70 : discrete Math and probability theory ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 伯克利 CS70 Fall 2026 以 28 个离散数学与概率主题、每周作业、周五测验和期中期末考查证明与计算。 ## 先修要求与准备 ...",
+    "descriptionEn": "# UCB CS70: Discrete Math and Probability Theory ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours ### Overview ...",
     "university": "UC Berkeley",
     "path": "advanced-mathematics/CS70",
     "programmingLanguage": "None",
@@ -141,8 +141,8 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的离散数学入门课程，个人觉得这门课最大的亮点在于并不是单纯的理论知识的讲授，而是在每个模块都会介绍理论知识在实际算法中的运用，让计算机系的学生在夯实理论基础的同时，跳脱出冰冷形式化的数学符号，在实际应用中感受和体会理论的本质。 具体的理论与算法的对应关系列举如下： 逻辑证明：稳定匹配算法 图论...",
-    "summaryEn": "This is Berkeley's introductory discrete mathematics course. The biggest highlight of this course is that it not only teaches you theoretical knowledg..."
+    "summary": "伯克利 CS70 Fall 2026 以 28 个离散数学与概率主题、每周作业、周五测验和期中期末考查证明与计算。",
+    "summaryEn": "Berkeley CS70 Fall 2026 teaches discrete mathematics and probability through 28 mastery topics, weekly homework, Friday quizzes, and exams."
   },
   {
     "id": "advanced-mathematics-The_Information_Theory_Pattern_Recognition_and_Neural_Networks",
@@ -161,15 +161,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "剑桥大学 Sir David MacKay 教授的信息论课程。教授是一位十分精通信息论与神经网络的学者，课程对应教材也是信息论领域的一部经典著作。可惜天妒英才...",
-    "summaryEn": "This is a course on information theory taught by Sir David MacKay at the University of Cambridge. The professor is a very famous scholar in informatio..."
+    "summary": "剑桥 David MacKay 的信息论、模式识别与神经网络课程以免费教材、16 讲视频和贝叶斯推断练习为主线。",
+    "summaryEn": "David MacKay's Cambridge course on information theory, inference, and neural networks is a free textbook with 16 lectures and Bayesian exercises."
   },
   {
     "id": "advanced-mathematics-convex",
     "title": "Stanford EE364A: Convex Optimization",
     "titleEn": "Stanford EE364A: Convex Optimization",
-    "description": "# Stanford EE364A: Convex Optimization ## 课程简介 - 所属大学：Stanford - 先修要求：Python，微积分，线性代数，概率论，数值分析 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 [Stephen Boyd](http://web.stanford.edu/~boyd) 教授是凸优化领域的大牛，其编写...",
-    "descriptionEn": "# Stanford EE364A: Convex Optimization ## Descriptions - Offered by: Stanford - Prerequisites: Python, Calculus, Linear Algebra, Probability Theory, Numerical Analysis - Programming Languages: Pytho...",
+    "description": "# Stanford EE364A: Convex Optimization ## 课程简介 - 所属大学：Stanford - 先修要求：线性代数（EE263）与概率论；需基础 Python 使用 CVXPY - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 ### 概述 斯坦福 EE364A 凸优化 I 用 Boyd 免费教材与 CVXPY 讲授凸集、对...",
+    "descriptionEn": "# Stanford EE364A: Convex Optimization ## Descriptions - Offered by: Stanford - Prerequisites: Linear algebra (EE263) and probability; basic Python for CVXPY - Programming Languages: Python - Diffic...",
     "university": "Stanford",
     "path": "advanced-mathematics/convex",
     "programmingLanguage": "Python",
@@ -181,15 +181,15 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stephen Boyd 教授是凸优化领域的大牛，其编写的 Convex Optimization 这本教材被众多名校采用。另外其研究团队还专门开发了一个用于求解常见凸优化问题的编程框架，支持 Python, Julia 等主流编程语言，其课程作业也是采用这个编程框架去解决实际生活当中的凸优化问题。...",
-    "summaryEn": "Professor Stephen Boyd is a great expert in the field of convex optimization and his textbook Convex Optimization has been adopted by many prestigious..."
+    "summary": "斯坦福 EE364A 凸优化 I 用 Boyd 免费教材与 CVXPY 讲授凸集、对偶、最优性条件及应用，每周有作业。",
+    "summaryEn": "Stanford EE364A Convex Optimization I teaches convex sets, duality, and applications with Boyd's free textbook, CVXPY, and weekly homework."
   },
   {
     "id": "advanced-mathematics-numerical",
     "title": "MIT18.330 : Introduction to numerical analysis",
     "titleEn": "MIT18.330 : Introduction to numerical analysis",
-    "description": "# MIT18.330 : Introduction to numerical analysis ## 课程简介 - 所属大学：MIT - 先修要求：微积分，线性代数，概率论 - 编程语言：Julia - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 计算机强大的计算能力帮助人们在科学领域不断突破边界，不过计算机的离散本质和这个连续的世界有着天然鸿沟，而如何用离散的表示去估计和逼近那些数...",
-    "descriptionEn": "# MIT18.330 : Introduction to numerical analysis ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra, Probability theory - Programming Languages: Julia - Difficulty: 🌟🌟🌟🌟🌟 - ...",
+    "description": "# MIT18.330 : Introduction to numerical analysis ## 课程简介 - 所属大学：MIT - 先修要求：微积分 II 与 18.03（18.06 有帮助但非必需） - 编程语言：Julia - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 ### 概述 MIT 18.330 数值分析（Fall 2023 归档）以 7 套 Julia 习题和...",
+    "descriptionEn": "# MIT18.330 : Introduction to numerical analysis ## Descriptions - Offered by: MIT - Prerequisites: Calculus II and 18.03 (18.06 useful, not required) - Programming Languages: Julia - Difficulty: 🌟🌟...",
     "university": "MIT",
     "path": "advanced-mathematics/numerical",
     "programmingLanguage": "Julia",
@@ -201,8 +201,8 @@
     "category": "advanced-mathematics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "计算机强大的计算能力帮助人们在科学领域不断突破边界，不过计算机的离散本质和这个连续的世界有着天然鸿沟，而如何用离散的表示去估计和逼近那些数学上连续的概念，则是数值分析的重要主题。 这门课会在浮点表示、方程求解、线性代数、微积分、微分方程等领域探讨各类数值分析方法，让你在 Julia 的编程实践中反复...",
-    "summaryEn": "While the computational power of computers has been helping people to push boundaries of science, there is a natural barrier between the discrete natu..."
+    "summary": "MIT 18.330 数值分析（Fall 2023 归档）以 7 套 Julia 习题和一个期末项目覆盖浮点、线性方程组、求根、特征值与微分方程。",
+    "summaryEn": "MIT 18.330 (Fall 2023) uses seven Julia problem sets and a final project on floating point, linear systems, roots, eigenvalues, and ODEs."
   },
   {
     "id": "artificial-intelligence-CS188",
@@ -388,7 +388,7 @@
     "id": "computer-architecture-CA",
     "title": "ETH: Computer Architecture",
     "titleEn": "ETH: Computer Architecture",
-    "description": "# ETH: Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：[DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/) - 编程语言：C/C++，Verilog - 课程难度：🌟🌟🌟🌟 - 预计学时：70 小时 + 苏黎世联邦理工的计算机体系结构课把...",
+    "description": "# ETH: Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：[DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/) - 编程语言：C/C++，verilog - 课程难度：🌟🌟🌟🌟 - 预计学时：70 小时 + 讲解计算机体系结构，授课教师是 O...",
     "descriptionEn": "# ETH: Computer Architecture ## Course Overview - University: ETH Zurich - Prerequisites: [DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/) - Programming Language: C/C++, Verilog...",
     "university": "ETH Zurich",
     "path": "computer-architecture/CA",
@@ -401,15 +401,15 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "苏黎世联邦理工的计算机体系结构课把类 MIPS 流水线处理器、周期精确 C 模拟器与存储系统/PIM 实验结合起来。",
-    "summaryEn": "ETH Zurich's Computer Architecture course pairs a MIPS-like pipelined processor and cycle-accurate C simulator with memory-system and PIM labs."
+    "summary": "讲解计算机体系结构，授课教师是 Onur Mutlu 教授。本课程根据课程描述应该是DDCA的进阶课程，课程目标是学习如何为类MIPS处理器设计控制和数据通路硬件，如何通过流水线和简单的超标量执行使机器指令同时执行，以及如何设计快速的内存和存储系统。根据同学反馈，从课程本身的难度上说，至少高于 CS...",
+    "summaryEn": "This course, taught by Professor Onur Mutlu, delves into computer architecture. It appears to be an advanced course following DDCA, aimed at teaching ..."
   },
   {
     "id": "computer-architecture-CS61C",
     "title": "CS61C: Great Ideas in Computer Architecture",
     "titleEn": "CS61C: Great Ideas in Computer Architecture",
-    "description": "# CS61C: Great Ideas in Computer Architecture ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 CS61C 通过 RISC-V 汇编、Logisim CPU、Cache、虚拟内存与并行项目，把 C 程序和真实硬件层次连接起来。...",
-    "descriptionEn": "# CS61C: Great Ideas in Computer Architecture ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours Berkeley ...",
+    "description": "# CS61C: Great Ideas in Computer Architecture ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 CS61 系列的最后一门课程，深入计算机的硬件细节，带领学生逐步理解 C 语言是如何一步步转化为 RISC-V 汇编并在 CPU ...",
+    "descriptionEn": "# CS61C: Great Ideas in Computer Architecture ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 100 hours This is t...",
     "university": "UC Berkeley",
     "path": "computer-architecture/CS61C",
     "programmingLanguage": "C",
@@ -421,15 +421,15 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61C 通过 RISC-V 汇编、Logisim CPU、Cache、虚拟内存与并行项目，把 C 程序和真实硬件层次连接起来。",
-    "summaryEn": "Berkeley CS61C connects C programs to RISC-V hardware through assembly, Logisim CPU design, caches, virtual memory, and parallelism projects."
+    "summary": "伯克利 CS61 系列的最后一门课程，深入计算机的硬件细节，带领学生逐步理解 C 语言是如何一步步转化为 RISC-V 汇编并在 CPU 上执行的。和 Nand2Tetris 不同，这门课 在难度和深度上都会提高很多，具体会涉及到流水线、Cache、虚存以及并发相关的内容。如果还没学过 CS61B，...",
+    "summaryEn": "This is the last course in Berkeley's CS61 series, which dives into the internal of computer architecture and will make you understand how the C langu..."
   },
   {
     "id": "computer-architecture-DDCA",
     "title": "ETH Zurich：Digital Design and Computer Architecture",
     "titleEn": "Digital Design and Computer Architecture",
-    "description": "# ETH Zurich：Digital Design and Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：ETH 无正式先修要求。上游资料建议先学 CS50 或同等课程，并具备 C 语言基础。 - 编程语言：C，Verilog，MIPS 汇编，LC3 汇编 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 苏黎世联邦理工 D...",
-    "descriptionEn": "# Digital Design and Computer Architecture ## Descriptions - Offered by: ETH Zurich - Prerequisites: ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course...",
+    "description": "# ETH Zurich：Digital Design and Computer Architecture ## 课程简介 - 所属大学：ETH Zurich - 先修要求：CS50 或同阶课程，最好有 C 语言基础。 - 编程语言：C，Verilog，MIPS 汇编，LC3 汇编 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 体系结构领域的大牛 Onur Mutlu 来教你数字电路和计...",
+    "descriptionEn": "# Digital Design and Computer Architecture ## Descriptions - Offered by: ETH Zurich - Prerequisites: CS50 or same level course; Better have a basic knowledge of C - Programming Languages: C, Verilog...",
     "university": "ETH Zurich",
     "path": "computer-architecture/DDCA",
     "programmingLanguage": "C, Verilog, MIPS, LC3",
@@ -441,14 +441,14 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "苏黎世联邦理工 DDCA 从晶体管与 Verilog 出发，通过 Basys 3 开发板和 Vivado 的九个 FPGA 实验逐步搭出 MIPS 处理器。",
-    "summaryEn": "ETH Zurich's DDCA course builds a MIPS processor from transistors and Verilog through nine FPGA labs using a Basys 3 board and Vivado."
+    "summary": "体系结构领域的大牛 Onur Mutlu 来教你数字电路和计算机体系结构。课程完全从计算机设计的角度出发，从晶体管、逻辑门开始，一直讲解到微架构、缓存和虚拟内存，还会介绍 很多体系结构领域最新的研究进展。课程共有 9 个 lab，使用 Basys 3 FPGA 开发板（可自行购买）和 AMD 公司的...",
+    "summaryEn": "In this course, Onur Mutlu, a great expert in the field of Computer Architecture, will teach you about digital circuits and computer architecture. The..."
   },
   {
     "id": "computer-architecture-N2T",
     "title": "Coursera: Nand2Tetris",
     "titleEn": "Coursera: Nand2Tetris",
-    "description": "# Coursera: Nand2Tetris ## 课程简介 - 所属大学：希伯来大学 - 先修要求：无 - 编程语言：任选一个编程语言 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 Nand2Tetris 用 12 个官方项目从与非门搭到 Jack 编译器与操作系统，完整走完一台计算机的硬件和软件层次。 ### 概述 2026-12-21 核对。nand2tetris.org 课程...",
+    "description": "# Coursera: Nand2Tetris ## 课程简介 - 所属大学：希伯来大学 - 先修要求：无 - 编程语言：任选一个编程语言 - 课程难度：🌟🌟🌟 - 预计学时：40 小时 [Coursera](https://www.coursera.org) 上被数万人评为满分，在全球四百多所高校、高中被采用，让一个完全没有计算机基础的人从与非门开始造一台计算机，并在上面运行俄罗斯方块小游...",
     "descriptionEn": "# Coursera: Nand2Tetris ## Descriptions - Offered by: Hebrew University of Jerusalem - Prerequisites: None - Programming Languages: Chosen by the course taker - Difficulty: 🌟🌟🌟 - Class Hour: 40 hour...",
     "university": "Hebrew University of Jerusalem",
     "path": "computer-architecture/N2T",
@@ -461,14 +461,14 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Nand2Tetris 用 12 个官方项目从与非门搭到 Jack 编译器与操作系统，完整走完一台计算机的硬件和软件层次。",
-    "summaryEn": "Nand2Tetris builds a complete computer from NAND gates to a Jack compiler and operating system across 12 official projects in two parts."
+    "summary": "Coursera 上被数万人评为满分，在全球四百多所高校、高中被采用，让一个完全没有计算机基础的人从与非门开始造一台计算机，并在上面运行俄罗斯方块小游戏。 听起来就很酷对不对？实现起来更酷！这门课分为硬件和软件两个部分。在硬件部分，你将进入 01 的世界，用与非门构造出逻辑电路，并逐步搭建出一个 C...",
+    "summaryEn": "As one of the most popular courses on Coursera, tens of thousands of people give it a full score, and over four hundred colleges and high schools teac..."
   },
   {
     "id": "computer-architecture-Princeton-Computer-Architecture",
     "title": "Princeton: Computer Architecture",
     "titleEn": "Princeton: Computer Architecture",
-    "description": "# Princeton: Computer Architecture ## 课程简介 - 所属大学：Princeton - 先修要求：数字逻辑、数据结构与基础汇编知识 - 编程语言：Assembly - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 普林斯顿 Coursera 计算机体系结构课从指令集与微码讲到流水线、Cache、超标量与多核设计，适合已有数字逻辑基础的学习者。 ### 概...",
+    "description": "# Princeton: Computer Architecture ## 课程简介 - 所属大学：Princeton - 先修要求：数字逻辑、数据结构与基础汇编知识 - 编程语言：Assembly - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 这门 Princeton Coursera 课程由 David Wentzlaff 教授讲授，系统介绍现代复杂微处理器的设计。课程从指令集架构和...",
     "descriptionEn": "# Princeton: Computer Architecture ## Descriptions - Offered by: Princeton - Prerequisites: Digital logic, data structures, and basic assembly language - Programming Languages: Assembly - Difficulty...",
     "university": "Princeton",
     "path": "computer-architecture/Princeton-Computer-Architecture",
@@ -481,15 +481,15 @@
     "category": "computer-architecture",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "普林斯顿 Coursera 计算机体系结构课从指令集与微码讲到流水线、Cache、超标量与多核设计，适合已有数字逻辑基础的学习者。",
-    "summaryEn": "Princeton's Coursera architecture course traces microprocessors from ISA and microcode through pipelining, caches, and superscalar design."
+    "summary": "这门 Princeton Coursera 课程由 David Wentzlaff 教授讲授，系统介绍现代复杂微处理器的设计。课程从指令集架构和微码开始，逐步进入流水线、数据与控制冒险、缓存、存储系统、超标量处理器以及多核架构。 课程重点不是使用某一种处理器，而是掌握评价和设计微架构的通用方法。大量...",
+    "summaryEn": "Taught by Princeton professor David Wentzlaff, this Coursera course presents the design of complex modern microprocessors. It begins with instruction-..."
   },
   {
     "id": "computer-graphics-15462",
     "title": "CMU 15-462 : COMPUTER GRAPHICS",
     "titleEn": "CMU 15-462 : COMPUTER GRAPHICS",
-    "description": "# CMU 15-462 : COMPUTER GRAPHICS ## 课程简介 - 所属大学：CMU - 先修要求：基础的向量微积分和线性代数 , 基础的 C/C++ 编程能力。 - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 本课程全面介绍了计算机图形学。它侧重于基本概念和技术，以及它们与图形中多个问题领域（渲染、动画、几何、成像）的交叉关系。主题包括：采样...",
-    "descriptionEn": "# CMU 15-462 : COMPUTER GRAPHICS ## Descriptions - Offered by: CMU - Prerequisites: Basic vector calculus and linear algebra , basic C/C++ programming skills. - Programming Languages: C/C++ - Diffic...",
+    "description": "# CMU 15-462 : COMPUTER GRAPHICS ## 课程简介 - 所属大学：CMU - 先修要求：15-213/18-213、21-259 与 21-240/21-241（或 18-202）；向量微积分、线性代数与 C/C++ 编程基础。 - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时 ### 概述 CMU 15-362/662（原 15-...",
+    "descriptionEn": "# CMU 15-462 : COMPUTER GRAPHICS ## Descriptions - Offered by: CMU - Prerequisites: 15-213 or 18-213, 21-259, and 21-240/21-241 (or 18-202); basic vector calculus, linear algebra, and C/C++ programm...",
     "university": "CMU",
     "path": "computer-graphics/15462",
     "programmingLanguage": "C/C++",
@@ -501,15 +501,15 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "本课程全面介绍了计算机图形学。它侧重于基本概念和技术，以及它们与图形中多个问题领域（渲染、动画、几何、成像）的交叉关系。主题包括：采样、混叠、插值、光栅化、几何变换、参数化、可见性、合成、过滤、卷积、曲线和曲面、几何数据结构、细分、网格划分、空间层次结构、光线追踪、辐射测量、反射率、光场、几何光学，...",
-    "summaryEn": "This course provides a comprehensive introduction to computer graphics. It focuses on fundamental concepts and techniques, and their cross-cutting rel..."
+    "summary": "CMU 15-362/662（原 15-462）计算机图形学系统讲解渲染、几何、动画与成像，强调从数学原理到 C++ 实现。",
+    "summaryEn": "CMU 15-362/662 (formerly 15-462) Computer Graphics is an intensive introduction to rendering, geometry, animation, and imaging."
   },
   {
     "id": "computer-graphics-CS148",
     "title": "Stanford CS148",
     "titleEn": "Stanford CS148",
-    "description": "# Stanford CS148 ## 课程简介 - 所属大学：Stanford - 先修要求：线性代数，高等数学，Python - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：40 小时 官方介绍: 这是一门计算机图形学的入门课程，这门课的一开始使用 Blender 去生成图像，并且理解底层的数学知识，包括三角形、法向量、插值、纹理映射、凹凸贴图等等。之后会介绍光线和颜色...",
-    "descriptionEn": "# Stanford CS148 ## Course Introduction - **University**: Stanford - **Prerequisites**: Linear Algebra, Advanced Mathematics, Python - **Programming Language**: Python - **Course Difficulty**: 🌟🌟🌟 -...",
+    "description": "# Stanford CS148 ## 课程简介 - 所属大学：Stanford - 先修要求：CS 107、MATH 51，熟练使用 Python；掌握向量、矩阵与基础线性代数。 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：40 小时 ### 概述 斯坦福 CS148 通过 Blender、着色与光线追踪讲解图形学与成像，并以光线追踪图像作为期末项目。 ## 课程范...",
+    "descriptionEn": "# Stanford CS148 ## Course Introduction - **University**: Stanford - **Prerequisites**: CS 107, MATH 51, and fluency in Python; vectors, matrices, and basic linear algebra. - **Programming Language*...",
     "university": "Stanford",
     "path": "computer-graphics/CS148",
     "programmingLanguage": "Python",
@@ -521,15 +521,15 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍: 这是一门计算机图形学的入门课程，这门课的一开始使用 Blender 去生成图像，并且理解底层的数学知识，包括三角形、法向量、插值、纹理映射、凹凸贴图等等。之后会介绍光线和颜色以及它们如何影响计算机的显示和打印。同时也会介绍 BRDF 以及一些基本的光照和着色模型。课程的最后，会涉及到光线...",
-    "summaryEn": "Official Description: This introductory course in computer graphics begins with using Blender to generate images and understanding the underlying math..."
+    "summary": "斯坦福 CS148 通过 Blender、着色与光线追踪讲解图形学与成像，并以光线追踪图像作为期末项目。",
+    "summaryEn": "Stanford CS148 introduces computer graphics and imaging through Blender, shading, ray tracing, and a final ray-traced image project."
   },
   {
     "id": "computer-graphics-GAMES101",
     "title": "GAMES101",
     "titleEn": "GAMES101",
-    "description": "# GAMES101 ## 课程简介 - 所属大学：UCSB - 先修要求：线性代数，高等数学，C++ - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：80 小时 官方介绍: > 本课程将全面而系统地介绍现代计算机图形学的四大组成部分：（1）光栅化成像，（2）几何表示，（3）光的传播理论，以及（4）动画与模拟。每个方面都会从基础原理出发讲解到实际应用，并介绍前沿的理论研究。通过本...",
-    "descriptionEn": "# GAMES101 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: Linear Algebra, Advanced Mathematics, C++ - **Programming Language**: C++ - **...",
+    "description": "# GAMES101 ## 课程简介 - 所属大学：UCSB - 先修要求：线性代数、微积分、算法与数据结构、C++。 - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：80 小时 ### 概述 GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传输与动画，配套 8 个 C++ 作业和期末项目。 ## 课程范围、版本与访问 课程页面、BBS 作业归档与公开作业...",
+    "descriptionEn": "# GAMES101 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: Linear algebra, calculus, algorithms and data structures, and C++. - **Program...",
     "university": "University of California, Santa Barbara (UCSB)",
     "path": "computer-graphics/GAMES101",
     "programmingLanguage": "C++",
@@ -541,16 +541,16 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍: 本课程将全面而系统地介绍现代计算机图形学的四大组成部分：（1）光栅化成像，（2）几何表示，（3）光的传播理论，以及（4）动画与模拟。每个方面都会从基础原理出发讲解到实际应用，并介绍前沿的理论研究。通过本课程，你可以学习到计算机图形学背后的数学和物理知识，并锻炼实际的编程能力。 作为入门，...",
-    "summaryEn": "Official Introduction: This course comprehensively and systematically introduces the four major components of modern computer graphics: (1) rasterizat..."
+    "summary": "GAMES101 以 22 讲介绍现代计算机图形学的光栅化、几何、光传输与动画，配套 8 个 C++ 作业和期末项目。",
+    "summaryEn": "GAMES101 is a 22-lecture introduction to modern computer graphics with eight C++ assignments and a final project."
   },
   {
     "id": "computer-graphics-GAMES103",
     "title": "GAMES103",
     "titleEn": "GAMES103",
-    "description": "# GAMES103 ## 课程简介 - 所属大学：Style3D/OSU - 先修要求：线性代数，高等数学，大学物理，编程能力，基本图形知识 - 编程语言：C# - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 官方介绍： > 本课程将作为基于物理的计算机动画技术入门，着重介绍各种基础的物理动画模拟技术。 > > 该课程主要涵盖四个方向，分别为：1）刚体模拟；2）质点弹簧、约束与布料模拟...",
-    "descriptionEn": "# GAMES103 ## Course Introduction - **University**: Style3D / Oregon State University (OSU) - **Prerequisites**: Linear Algebra, Advanced Mathematics, College Physics, Programming Skills, Basic Grap...",
-    "university": "Style3D / Oregon State University (OSU)",
+    "description": "# GAMES103 ## 课程简介 - 所属大学：Style3D／俄亥俄州立大学（OSU） - 先修要求：线性代数、微积分、编程能力（C/C++/C#/JavaScript）与基础图形学知识；大学物理有助于理解力学部分。 - 编程语言：C# - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 ### 概述 GAMES103 以 Unity 与 C# 讲解基于物理的计算机动画，覆盖刚体、布料...",
+    "descriptionEn": "# GAMES103 ## Course Introduction - **University**: Style3D / Ohio State University (OSU) - **Prerequisites**: Linear algebra, calculus, programming (C/C++/C#/JavaScript), and basic graphics knowled...",
+    "university": "Style3D / Ohio State University (OSU)",
     "path": "computer-graphics/GAMES103",
     "programmingLanguage": "C#",
     "difficulty": "Intermediate",
@@ -561,18 +561,18 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍： 本课程将作为基于物理的计算机动画技术入门，着重介绍各种基础的物理动画模拟技术。 该课程主要涵盖四个方向，分别为：1）刚体模拟；2）质点弹簧、约束与布料模拟；3）基于有限元的弹性体模拟；4）流体模拟。 本课程内容将不会涉及具体的物理模拟引擎，但会讨论各种引擎背后的技术，以及它们的优缺点等等...",
-    "summaryEn": "Official Introduction: This course serves as an introduction to physics-based computer animation techniques, focusing on various fundamental physical ..."
+    "summary": "GAMES103 以 Unity 与 C# 讲解基于物理的计算机动画，覆盖刚体、布料、有限元弹性体与流体仿真。",
+    "summaryEn": "GAMES103 introduces physics-based computer animation through rigid bodies, cloth, finite-element elasticity, and fluid simulation in Unity."
   },
   {
     "id": "computer-graphics-GAMES202",
     "title": "GAMES202",
     "titleEn": "GAMES202",
-    "description": "# GAMES202 ## 课程简介 - 所属大学：UCSB - 先修要求：线性代数，高等数学，C++，GAMES101 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 官方介绍: > 本课程将全面地介绍现代实时渲染中的关键问题与解决方法。由于实时渲染 (>30 FPS) 对速度要求极高，因此本课程的关注点将是在苛刻的时间限制下，人们如何打破速度与质量之间的权衡，同...",
-    "descriptionEn": "# GAMES202 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: Linear Algebra, Advanced Mathematics, C++, GAMES101 - **Programming Language**...",
+    "description": "# GAMES202 ## 课程简介 - 所属大学：UCSB - 先修要求：GAMES101 或同等图形学入门课程；微积分；具备 GLSL/HLSL 与 C++ 基础更佳。 - 编程语言：C++、GLSL/JavaScript（WebGL） - 课程难度：🌟🌟🌟🌟 - 预计学时：60 小时 ### 概述 GAMES202 聚焦实时渲染，覆盖实时阴影、全局光照、基于物理着色、实时光线追踪与降...",
+    "descriptionEn": "# GAMES202 ## Course Introduction - **University**: University of California, Santa Barbara (UCSB) - **Prerequisites**: GAMES101 or an equivalent introductory graphics course; calculus; GLSL/HLSL an...",
     "university": "University of California, Santa Barbara (UCSB)",
     "path": "computer-graphics/GAMES202",
-    "programmingLanguage": "C++",
+    "programmingLanguage": "C++, GLSL/JavaScript (WebGL)",
     "difficulty": "Intermediate",
     "duration": {
       "value": 60,
@@ -581,15 +581,15 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "官方介绍: 本课程将全面地介绍现代实时渲染中的关键问题与解决方法。由于实时渲染 (>30 FPS) 对速度要求极高，因此本课程的关注点将是在苛刻的时间限制下，人们如何打破速度与质量之间的权衡，同时保证实时的高速度与照片级的真实感。 本课程将以专题的形式呈现，课程内容会覆盖学术界与工业界的前沿内容，包...",
-    "summaryEn": "Official Introduction: This course comprehensively introduces the key issues and solutions in modern real-time rendering. Since real-time rendering (>..."
+    "summary": "GAMES202 聚焦实时渲染，覆盖实时阴影、全局光照、基于物理着色、实时光线追踪与降噪。",
+    "summaryEn": "GAMES202 covers real-time rendering: shadows, global illumination, physically based shading, real-time ray tracing, and denoising."
   },
   {
     "id": "computer-graphics-USTC ComputerGraphics",
     "title": "USTC Computer Graphics",
     "titleEn": "USTC Computer Graphics",
-    "description": "# USTC Computer Graphics ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：微积分，线性代数，C/C++编程，数据结构 - 编程语言：C/C++ - 课程难度：🌟🌟🌟 - 预计学时：100小时 中科大数学学院的刘利刚老师在20年疫情期间上传的课程，个人感觉跟 Games101 的注重渲染相比在内容上更全面，有着后者所没有的离散几何处理等...",
-    "descriptionEn": "# USTC Computer Graphics ## Descriptions - Offered by: USTC - Prerequisites: Calculus, Linear Algebra, C/C++ Programming, Data Structures - Programming Languages: C/C++ - Difficulty: 🌟🌟🌟 - C...",
+    "description": "# USTC Computer Graphics ## 课程简介 - 所属大学：中国科学技术大学 - 先修要求：微积分，线性代数，C/C++ 编程，数据结构 - 编程语言：C/C++ - 课程难度：🌟🌟🌟 - 预计学时：100 小时 ### 概述 中国科学技术大学《计算机图形学》（00106501）覆盖几何处理、仿真、渲染、着色器与图像处理，含 9 次作业和期末项目。 ## 课程范围、版...",
+    "descriptionEn": "# USTC Computer Graphics ## Descriptions - Offered by: USTC - Prerequisites: Calculus, Linear Algebra, C/C++ Programming, Data Structures - Programming Languages: C/C++ - Difficulty: 🌟🌟🌟 - Class Hou...",
     "university": "USTC",
     "path": "computer-graphics/USTC ComputerGraphics",
     "programmingLanguage": "C/C++",
@@ -601,8 +601,8 @@
     "category": "computer-graphics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "中科大数学学院的刘利刚老师在20年疫情期间上传的课程，个人感觉跟 Games101 的注重渲染相比在内容上更全面，有着后者所没有的离散几何处理等内容，看起来更加数学化，可以与 Games101 进行互补，课程资料全面公开。",
-    "summaryEn": "Mr. Liu Ligang from the School of Mathematics at USTC uploaded the course during the 2020 epidemic, and I personally feel that it is more comprehensiv..."
+    "summary": "中国科学技术大学《计算机图形学》（00106501）覆盖几何处理、仿真、渲染、着色器与图像处理，含 9 次作业和期末项目。",
+    "summaryEn": "USTC Computer Graphics (00106501) covers geometry processing, simulation, rendering, shaders, and image processing through nine C++ assignments."
   },
   {
     "id": "computer-networks-CS144",
@@ -688,8 +688,8 @@
     "id": "computer-systems-basics-COS217",
     "title": "Princeton COS 217: Introduction to Programming Systems",
     "titleEn": "Princeton COS 217: Introduction to Programming Systems",
-    "description": "# Princeton COS 217: Introduction to Programming Systems ## 课程简介 - 所属大学：Princeton - 先修要求：COS 126、ECE 115 或经分级批准；熟悉一门编程语言与基础数据结构 - 编程语言：C, ARM64 Assembly, Bash - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 普林斯顿 COS 217...",
-    "descriptionEn": "# Princeton COS 217: Introduction to Programming Systems ## Descriptions - Offered by: Princeton - Prerequisites: COS 126, ECE 115, or placement approval; one programming language plus basic data st...",
+    "description": "# Princeton COS 217: Introduction to Programming Systems ## 课程简介 - 所属大学：Princeton - 先修要求：熟悉至少一门编程语言、基础数据结构与算法 - 编程语言：C, ARM64 Assembly, Bash - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 COS 217 是普林斯顿大学的系统编程核心课，目标是让学生...",
+    "descriptionEn": "# Princeton COS 217: Introduction to Programming Systems ## Descriptions - Offered by: Princeton - Prerequisites: Proficiency in one programming language plus basic data structures and algorithms - ...",
     "university": "Princeton",
     "path": "computer-systems-basics/COS217",
     "programmingLanguage": "C, ARM64 Assembly, Bash",
@@ -701,14 +701,14 @@
     "category": "computer-systems-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "普林斯顿 COS 217 用 C 与 ARM64 汇编讲授系统编程，通过 7 个作业覆盖内存、模块化设计、链接、进程与开发工具。",
-    "summaryEn": "Princeton COS 217 teaches systems programming in C and ARM64 assembly, covering memory, modular design, linking, processes, and tooling."
+    "summary": "COS 217 是普林斯顿大学的系统编程核心课，目标是让学生理解高级语言程序如何经过编译、汇编和链接，最终在操作系统与硬件上运行。课程以 C 和 Unix/Linux 开发环境为主，并通过 ARM64 汇编连接程序、编译器、操作系统和处理器之间的层次。 公开的 2023 秋季归档包含课程讲义和 7 ...",
+    "summaryEn": "COS 217 is Princeton University's core systems programming course. Its goal is to explain how programs written in a high-level language are compiled, ..."
   },
   {
     "id": "computer-systems-basics-CS110",
     "title": "CS110: Principles of Computer Systems",
     "titleEn": "CS110: Principles of Computer Systems",
-    "description": "# CS110: Principles of Computer Systems ## 课程简介 - 所属大学：Stanford - 先修要求：能编写中等规模程序、阅读大型代码片段、手画内存布局图，并熟练使用 Unix、GDB、Valgrind 与 Make - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 斯坦福 CS110 通过 C/C++ 实验与作业讲授系统...",
+    "description": "# CS110: Principles of Computer Systems ## 课程简介 - 所属大学：Stanford - 先修要求：编程基础、Unix、GDB、Valgrind - 编程语言：C/C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150小时 这门课程在 [CS107](https://web.stanford.edu/class/archive/cs/cs107/cs...",
     "descriptionEn": "# CS110: Principles of Computer Systems ## Descriptions - Offered by: Stanford - Prerequisites: Students should be able to write moderately complex programs, read and understand portions of large co...",
     "university": "Stanford",
     "path": "computer-systems-basics/CS110",
@@ -721,15 +721,15 @@
     "category": "computer-systems-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "斯坦福 CS110 通过 C/C++ 实验与作业讲授系统编程，覆盖 Unix、进程、线程、网络、Shell、代理服务器与 MapReduce。",
-    "summaryEn": "Stanford CS110 teaches systems programming through C/C++ labs and assignments on Unix, processes, threads, networking, shells, proxies, and MapReduce."
+    "summary": "这门课程在 CS107 的基础知识上进行拓展，深入研究计算机系统和程序构建。它专注于设计大型系统、跨多台机器的软件以及并行计算。课程的目标是教授学生计算机软件和硬件系统工程的原理和实践。 课程涵盖了广泛的主题，包括你的程序如何映射到计算机系统的组件上，理解程序行为和执行，理解大型系统的设计和权衡，编...",
+    "summaryEn": "This course builds upon the foundational knowledge gained in CS107 and delves into advanced computer systems and program construction. It focuses on d..."
   },
   {
     "id": "computer-systems-basics-CSAPP",
     "title": "CMU CS15213: CSAPP",
     "titleEn": "CMU CS15213: CSAPP",
-    "description": "# CMU CS15213: CSAPP ## 课程简介 - 所属大学：CMU - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码、性能、存储层次、链接、并发和网络连接起来。 ### 概述 2026-12-21 核对。本环境直接访问...",
-    "descriptionEn": "# CMU CS15213: CSAPP ## Descriptions - Offered by: CMU - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 hours CMU 15-213/CSAPP connects C programs to m...",
+    "description": "# CMU CS15213: CSAPP ## 课程简介 - 所属大学：CMU - 先修要求：CS61A, CS61B - 编程语言：C - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 CMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和...",
+    "descriptionEn": "# CMU CS15213: CSAPP ## Descriptions - Offered by: CMU - Prerequisites: CS61A, CS61B - Programming Languages: C - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 150 hours This course is one of CMU's most reputabl...",
     "university": "CMU",
     "path": "computer-systems-basics/CSAPP",
     "programmingLanguage": "C",
@@ -741,8 +741,8 @@
     "category": "computer-systems-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CMU 15-213/CSAPP 通过九个 Lab 与 CS:APP 教材，把 C 程序与机器码、性能、存储层次、链接、并发和网络连接起来。",
-    "summaryEn": "CMU 15-213/CSAPP connects C programs to machine code, performance, memory, linking, concurrency, and networks through labs and the CS:APP textbook."
+    "summary": "CMU 大名鼎鼎的镇系神课，以其内容庞杂，Project 巨难而闻名遐迩。课程内容覆盖了汇编语言、体系结构、操作系统、编译链接、并行、网络等，作为系统入门课，兼具深度和广度，如果自学确实需要相当的毅力和代码功底。 这门课配合的教材由 CMU 计算机系主任 Bryant 教授执笔，也即所谓的 CSAP...",
+    "summaryEn": "This course is one of CMU's most reputable courses, and is known for its extensive content and difficult projects. The course covers assembly language..."
   },
   {
     "id": "data-science-Data100",
@@ -768,8 +768,8 @@
     "id": "data-structures-algorithms-6.006",
     "title": "MIT 6.006: Introduction to Algorithms",
     "titleEn": "MIT 6.006: Introduction to Algorithms",
-    "description": "# MIT 6.006: Introduction to Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：计算机导论(CS50/CS61A or equivalent) - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ MIT-EECS 系的瑰宝。授课老师之一是算法届的奇才 Erik Demaine. 相比较于斯坦福的 [CS106B/...",
-    "descriptionEn": "# MIT 6.006: Introduction to Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Introductory level courses of programming (CS50/CS61A/CS106A or equivalent) - Programming Languages: Python...",
+    "description": "# MIT 6.006: Introduction to Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：Python、6.01 与 6.042J 或同等基础 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ ### 概述 MIT 6.006 以 7 次 Python 编程与理论习题、两次测验和期末考试讲解算法设计与分析，公开版本为 ...",
+    "descriptionEn": "# MIT 6.006: Introduction to Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Python, 6.01, and 6.042J or equivalent - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 10...",
     "university": "MIT",
     "path": "data-structures-algorithms/6.006",
     "programmingLanguage": "Python",
@@ -781,15 +781,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT-EECS 系的瑰宝。授课老师之一是算法届的奇才 Erik Demaine. 相比较于斯坦福的 CS106B/X（基于 C++ 的数据结构与算法课程），该课程更侧重于算法方面的详细讲解。课程也覆盖了一些经典的数据结构，如 AVL 树等。个人感觉在讲解方面比 CS106B 更加详细，也弥补了 C...",
-    "summaryEn": "Probably the most precious course from the EECS department of MIT. Taught by Erik Demaine, one of the geniuses in Algorithms. Compared with CS106B/X (..."
+    "summary": "MIT 6.006 以 7 次 Python 编程与理论习题、两次测验和期末考试讲解算法设计与分析，公开版本为 Fall 2011 OCW。",
+    "summaryEn": "MIT 6.006 teaches algorithm design and analysis with seven Python problem sets, two quizzes, and a final exam in the Fall 2011 OCW archive."
   },
   {
     "id": "data-structures-algorithms-6.046",
     "title": "MIT 6.046: Design and Analysis of Algorithms",
     "titleEn": "MIT 6.046: Design and Analysis of Algorithms",
-    "description": "# MIT 6.046: Design and Analysis of Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：算法入门(6.006/CS61B/CS106B/CS106X or equivalent) - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ 6.006的后续课程。授课老师依旧是 Erik Demaine 和 Srin...",
-    "descriptionEn": "# MIT 6.046: Design and Analysis of Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Introductory level courses of Algorithms (6.006/CS61B/CS106B/CS106X or equivalent) - Programming Lan...",
+    "description": "# MIT 6.046: Design and Analysis of Algorithms ## 课程简介 - 所属大学：MIT - 先修要求：强烈建议具备 6.006 与 6.042J/18.062J 的知识，或具备同等基础 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100h+ ### 概述 MIT 6.046J 以 10 次证明型习题、两次晚间测验和期末考试...",
+    "descriptionEn": "# MIT 6.046: Design and Analysis of Algorithms ## Descriptions - Offered by: MIT - Prerequisites: Strongly recommended background in 6.006 and 6.042J/18.062J, or equivalent preparation - Programming...",
     "university": "MIT",
     "path": "data-structures-algorithms/6.046",
     "programmingLanguage": "Python",
@@ -801,15 +801,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "6.006的后续课程。授课老师依旧是 Erik Demaine 和 Srini Devadas，此外还有一位新老师 Nancy Lynch. 相比较于“现学现用”的6.006，6.046更加侧重于如何运用课上所学到的内容举一反三，设计出一套完备的算法并能够证明该算法能解决相应的问题。虽然该课程在板书...",
-    "summaryEn": "Part 2 of the MIT Algorithms Trilogy. Taught by Erik Demaine, Srini Devadas, and Nancy Lynch. Compared with 6.006 where you just learn and use the alg..."
+    "summary": "MIT 6.046J 以 10 次证明型习题、两次晚间测验和期末考试讲授算法设计与复杂度分析，公开版本为 Spring 2015 OCW。",
+    "summaryEn": "MIT 6.046J covers algorithm design, proofs, and complexity via ten problem sets, two evening quizzes, and a final exam from Spring 2015 OCW."
   },
   {
     "id": "data-structures-algorithms-Algo",
     "title": "Coursera: Algorithms I & II",
     "titleEn": "Coursera: Algorithms I & II",
-    "description": "# Coursera: Algorithms I & II ## 课程简介 - 所属大学：Princeton - 先修要求：CS61A - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 这是 [Coursera](https://www.coursera.org) 上评分最高的算法课程。Robert Sedgewick 教授有一种魔力，可以将无论多么复杂的算法讲得极为生...",
-    "descriptionEn": "# Coursera: Algorithms I & II ## Descriptions - Offered by: Princeton - Prerequisites: CS61A - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours This is the highest rated algorit...",
+    "description": "# Coursera: Algorithms I & II ## 课程简介 - 所属大学：Princeton - 先修要求：CS61A 或同等编程基础 - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 普林斯顿 Algorithms I & II 在 Coursera 分两部分讲授 Java 算法与数据结构，含 10 个编程作业和免费教材网站。 ## ...",
+    "descriptionEn": "# Coursera: Algorithms I & II ## Descriptions - Offered by: Princeton - Prerequisites: CS61A or equivalent programming background - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Class Hour: 60 hou...",
     "university": "Princeton",
     "path": "data-structures-algorithms/Algo",
     "programmingLanguage": "Java",
@@ -821,15 +821,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这是 Coursera 上评分最高的算法课程。Robert Sedgewick 教授有一种魔力，可以将无论多么复杂的算法讲得极为生动浅显。实不相瞒，困扰我多年的 KMP 以及网络流算法都是在这门课上让我茅塞顿开的，时隔两年我甚至还能写出这两个算法的推导与证明。 你是否觉得算法学了就忘呢？我觉得让你完...",
-    "summaryEn": "This is the highest rated algorithms course on Coursera, and Robert Sedgewick has the magic to make even the most complex algorithms incredibly easy t..."
+    "summary": "普林斯顿 Algorithms I & II 在 Coursera 分两部分讲授 Java 算法与数据结构，含 10 个编程作业和免费教材网站。",
+    "summaryEn": "Princeton's Algorithms I and II on Coursera cover Java algorithms and data structures with ten programming assignments and a free booksite."
   },
   {
     "id": "data-structures-algorithms-CS170",
     "title": "CS170: Efficient Algorithms and Intractable Problems",
     "titleEn": "CS170: Efficient Algorithms and Intractable Problems",
-    "description": "# CS170: Efficient Algorithms and Intractable Problems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61B, CS70 - 编程语言：LaTeX - 课程难度：🌟🌟🌟 - 预计学时：60 小时 伯克利的算法设计课，更注重算法的理论基础与复杂度分析。课程内容涵盖了分治、图算法、最短路、生成树、贪心、动规、并查集、...",
-    "descriptionEn": "# CS170: Efficient Algorithms and Intractable Problems ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61B, CS70 - Programming Languages: LaTeX - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours...",
+    "description": "# CS170: Efficient Algorithms and Intractable Problems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61B, CS70 - 编程语言：LaTeX - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 伯克利 CS170 Fall 2026 以每周书面习题、三次课堂测验、两次期中与期末考试讲授算法设计与...",
+    "descriptionEn": "# CS170: Efficient Algorithms and Intractable Problems ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61B, CS70 - Programming Languages: LaTeX - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours ...",
     "university": "UC Berkeley",
     "path": "data-structures-algorithms/CS170",
     "programmingLanguage": "LaTeX",
@@ -841,15 +841,15 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利的算法设计课，更注重算法的理论基础与复杂度分析。课程内容涵盖了分治、图算法、最短路、生成树、贪心、动规、并查集、线性规划、网络流、NP 问题、随机算法、哈希算法等等。 这门课的教材写的很好，证明浅显易懂，非常适合作为工具书查阅。另外，这门课只有书面作业，并且推荐用 LaTeX 编写，大家可以借...",
-    "summaryEn": "This is Berkeley's algorithm design and analysis course. It focuses on the theoretical foundations and complexity analysis of algorithms, covering Div..."
+    "summary": "伯克利 CS170 Fall 2026 以每周书面习题、三次课堂测验、两次期中与期末考试讲授算法设计与证明分析。",
+    "summaryEn": "Berkeley CS170 Fall 2026 teaches algorithm design and proof-based analysis through weekly homework, three quizzes, two midterms, and a final exam."
   },
   {
     "id": "data-structures-algorithms-CS61B",
     "title": "CS61B: Data Structures and Algorithms",
     "titleEn": "CS61B: Data Structures and Algorithms",
-    "description": "# CS61B: Data Structures and Algorithms ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 伯克利 CS61 系列的第二门课程，注重数据结构与算法的设计，同时让学生有机会接触上千行的工程代码，通过 Java 初步领会软件工程的思想。 我上的是 2018...",
-    "descriptionEn": "# CS61B: Data Structures and Algorithms ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Class Hour: 60 hours It is the second cour...",
+    "description": "# CS61B: Data Structures and Algorithms ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A、CS88 或 E7（或同等基础） - 编程语言：Java - 课程难度：🌟🌟🌟 - 预计学时：60 小时 ### 概述 伯克利 CS61B Spring 2026 用 Java 讲授数据结构、测试与软件设计；CS61BL Summe...",
+    "descriptionEn": "# CS61B: Data Structures and Algorithms ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS88, or E7 (or equivalent background) - Programming Languages: Java - Difficulty: 🌟🌟🌟 - Cla...",
     "university": "UC Berkeley",
     "path": "data-structures-algorithms/CS61B",
     "programmingLanguage": "Java",
@@ -861,8 +861,8 @@
     "category": "data-structures-algorithms",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61 系列的第二门课程，注重数据结构与算法的设计，同时让学生有机会接触上千行的工程代码，通过 Java 初步领会软件工程的思想。 我上的是 2018 年春季学期的版本，该课的开课老师 Josh Hug 教授慷慨地将 autograder 开源了，大家可以通过网站公开的邀请码在 grade...",
-    "summaryEn": "It is the second course of UC Berkeley's CS61 series. It mainly focuses on the design of data structures and algorithms as well as giving students the..."
+    "summary": "伯克利 CS61B Spring 2026 用 Java 讲授数据结构、测试与软件设计；CS61BL Summer 2026 是加倍进度的实验强化版本。",
+    "summaryEn": "Berkeley CS61B Spring 2026 teaches Java data structures, testing, and software design; CS61BL Summer 2026 is the accelerated lab-based version."
   },
   {
     "id": "database-systems-15445",
@@ -968,8 +968,8 @@
     "id": "deep-generative-models-CMU10423",
     "title": "CMU 10-423/623/723：生成式人工智能",
     "titleEn": "CMU 10-423/623/723: Generative AI",
-    "description": "# CMU 10-423/623/723：生成式人工智能 ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：机器学习、深度学习、概率论，以及扎实的 Python 或 PyTorch 基础 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：100 学时以上 CMU 的生成式人工智能课程研究如何为文本、代码、图像和其...",
-    "descriptionEn": "# CMU 10-423/623/723: Generative AI ## Course Overview - University: Carnegie Mellon University - Prerequisites: Machine learning, deep learning, probability, and solid Python or PyTorch experience ...",
+    "description": "# CMU 10-423/623/723：生成式人工智能 ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：须修过 10-301、10-315、10-601、10-701、10-715、11-485、11-685 或 11-785 中的一门 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：100 学时以上 ##...",
+    "descriptionEn": "# CMU 10-423/623/723: Generative AI ## Course Overview - University: Carnegie Mellon University - Prerequisites: One of 10-301, 10-315, 10-601, 10-701, 10-715, 11-485, 11-685, or 11-785 - Programmin...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/CMU10423",
     "programmingLanguage": "Python, PyTorch",
@@ -981,8 +981,8 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CMU 的生成式人工智能课程研究如何为文本、代码、图像和其他数据构建并扩展生成模型。课程把自回归语言模型和 Transformer 与变分方法、扩散模型、多模态生成、模型评估，以及大规模训练中的工程问题联系起来。 它很适合放在通用深度学习课和专门的 LLM 课程之间。作业和课程项目要求把数学思想实现...",
-    "summaryEn": "CMU's Generative AI course studies how generative models are built and scaled for text, code, images, and other data. The material connects autoregres..."
+    "summary": "用同一门课对照文本和图像的生成方法。CMU 2026 年秋季生成式人工智能课程从 Transformer 语言模型和扩散起步，再处理多模态、模型适配与扩展训练。",
+    "summaryEn": "CMU's Fall 2026 Generative AI course covers transformer language models, diffusion, multimodal generation, adaptation, and scaling."
   },
   {
     "id": "deep-generative-models-CMU15-779",
@@ -1001,15 +1001,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "一门面向系统与性能优化的课程，讲解高层机器学习模型如何被分解、编译并在异构加速器和分布式环境中高效执行。内容包括 GPU 与 CUDA 编程、机器学习编译、计算图优化、分布式训练、自动并行化，以及大语言模型服务与推理加速。课程包含每周论文阅读和小组系统项目。",
-    "summaryEn": "A systems-focused course on how high-level machine learning models are compiled and executed efficiently on accelerators and distributed infrastructur..."
+    "summary": "模型吞吐受哪一层限制？可用 CMU 15-779 的 2025 年秋季课表顺着 GPU 算子、编译优化、并行训练和语言模型服务逐层排查。",
+    "summaryEn": "A CMU systems course on GPU programming, ML compilation, parallel training, and LLM serving, checked against the Fall 2025 public schedule."
   },
   {
     "id": "deep-generative-models-CS294-158",
     "title": "UC Berkeley CS294-158：深度无监督学习",
     "titleEn": "UC Berkeley CS294-158: Deep Unsupervised Learning",
-    "description": "# UC Berkeley CS294-158：深度无监督学习 ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：扎实掌握概率论、优化和深度学习 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 Berkeley CS294-158 研究在缺少标注数据时如何进行深度生成建模和自...",
-    "descriptionEn": "# UC Berkeley CS294-158: Deep Unsupervised Learning ## Course Overview - University: University of California, Berkeley - Prerequisites: Significant experience with probability, optimisation, and de...",
+    "description": "# UC Berkeley CS294-158：深度无监督学习 ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：扎实掌握概率论、优化和深度学习 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 ### 概述 想亲手训练生成模型，可沿伯克利 2024 年春季深度无监督学习课的...",
+    "descriptionEn": "# UC Berkeley CS294-158: Deep Unsupervised Learning ## Course Overview - University: University of California, Berkeley - Prerequisites: Significant experience with probability, optimization, and de...",
     "university": "University of California, Berkeley",
     "path": "deep-generative-models/CS294-158",
     "programmingLanguage": "Python, PyTorch",
@@ -1021,15 +1021,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Berkeley CS294-158 研究在缺少标注数据时如何进行深度生成建模和自监督学习。课程主题包括自回归模型、流模型、潜变量模型、GAN、扩散模型、表示学习和多模态模型，并通过专题内容涉及大语言模型。 这门课实践性很强：作业要求自己实现并训练模型，期末项目则把所学方法变成一个独立的研究型实验。...",
-    "summaryEn": "Berkeley CS294-158 studies deep generative models and self-supervised learning when labelled data is limited or unavailable. Topics include autoregres..."
+    "summary": "想亲手训练生成模型，可沿伯克利 2024 年春季深度无监督学习课的四次实现作业入手，再从自监督问题中选一项做研究项目。",
+    "summaryEn": "Berkeley's Spring 2024 deep unsupervised learning course covers generative models, self-supervision, four implementation assignments, and a project."
   },
   {
     "id": "deep-generative-models-MIT6.S184",
     "title": "MIT6.S184: Generative AI with Stochastic Differential Equations",
     "titleEn": "MIT6.S184: Generative AI with Stochastic Differential Equations",
-    "description": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## 课程简介 - 所属大学：MIT - 先修要求：Basic understanding of deep learning, and be comfortable with calculus and linear algebra - 编程语言：Python (w...",
-    "descriptionEn": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## Course Introduction - University: MIT - Prerequisites: Basic understanding of deep learning, and be comfortable with calculus a...",
+    "description": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## 课程简介 - 所属大学：MIT - 先修要求：线性代数、多元微积分、基础概率论，熟悉 Python 并具备一定 PyTorch 经验 - 编程语言：Python（PyTorch） - 课程难度：🌟🌟🌟🌟 - 预计学时：20 ### 概述 可以边看方程边做...",
+    "descriptionEn": "# MIT6.S184: Generative AI with Stochastic Differential Equations ## Course Introduction - University: MIT - Prerequisites: Linear algebra, multivariate calculus, basic probability theory, and famil...",
     "university": "MIT",
     "path": "deep-generative-models/MIT6.S184",
     "programmingLanguage": "Python (with PyTorch)",
@@ -1041,15 +1041,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程是由 MIT CSAIL 的 IAP 小学期开办的扩散模型入门课程。该课程由 MIT 学生 Peter Holderrieth 和 Ezra Erives 主讲，从微分方程的视角深入浅出地讲解了扩散模型和流匹配模型的数学理论基础，并且配以实践让学生从零构建扩散模型，最后通过讲座介绍其在分子设...",
-    "summaryEn": "This course is an introductory diffusion model course offered during MIT's IAP term by MIT CSAIL. Taught by MIT students Peter Holderrieth and Ezra Er..."
+    "summary": "可以边看方程边做实验。MIT IAP 2026 的三份 Notebook 把常微分方程、随机微分方程与流匹配、扩散推导连到一个从零搭建的潜空间扩散模型。",
+    "summaryEn": "MIT's IAP 2026 course derives flow matching and diffusion models from ODEs and SDEs, with three labs building a latent diffusion model."
   },
   {
     "id": "deep-generative-models-MIT6.S978",
     "title": "MIT 6.S978：深度生成模型",
     "titleEn": "MIT 6.S978: Deep Generative Models",
-    "description": "# MIT 6.S978：深度生成模型 ## 课程简介 - 所属大学：MIT - 先修要求：研究生水平的深度学习，以及计算机视觉或自然语言处理基础 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 MIT 6.S978 是一门研究生研讨课，讨论深度生成模型的理论、应用和研究前沿。课程覆盖变分自编码器、自回归模型、GAN、扩散模型，以及视觉、...",
-    "descriptionEn": "# MIT 6.S978: Deep Generative Models ## Course Overview - University: MIT - Prerequisites: Graduate-level deep learning and either computer vision or natural-language processing - Programming Langua...",
+    "description": "# MIT 6.S978：深度生成模型 ## 课程简介 - 所属大学：MIT - 先修要求：研究生水平的深度学习（6.S898 或 6.7960 或同等课程），以及计算机视觉（6.8300/6.8301）或自然语言处理（6.8610/6.8611）基础 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 学时以上 ### 概述 想用论文弄清几类生成方...",
+    "descriptionEn": "# MIT 6.S978: Deep Generative Models ## Course Overview - University: MIT - Prerequisites: Graduate-level deep learning (6.S898 or 6.7960 or equivalent) and computer vision (6.8300/6.8301) or natura...",
     "university": "MIT",
     "path": "deep-generative-models/MIT6.S978",
     "programmingLanguage": "Python, PyTorch",
@@ -1061,15 +1061,15 @@
     "category": "deep-generative-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 6.S978 是一门研究生研讨课，讨论深度生成模型的理论、应用和研究前沿。课程覆盖变分自编码器、自回归模型、GAN、扩散模型，以及视觉、机器人、生物和材料等方向的应用。 这门课偏研究：需要阅读论文、做报告、完成习题和期末项目。它适合想建立 LLM 之外的生成模型全景知识的学习者，但不适合作为...",
-    "summaryEn": "MIT 6.S978 is a graduate seminar on the theory, applications, and research frontiers of deep generative models. The syllabus covers variational autoen..."
+    "summary": "想用论文弄清几类生成方法各自解决什么问题，可以沿 MIT 2024 年秋季研讨课读变分、自回归、GAN、扩散和流模型，再用习题与期末项目检验理解。",
+    "summaryEn": "MIT's Fall 2024 seminar surveys variational, autoregressive, GAN, diffusion, and flow models through papers, problem sets, and a project."
   },
   {
     "id": "deep-generative-models-large-language-models-CMU11-667",
     "title": "CMU11-667: Large Language Models: Methods and Applications",
     "titleEn": "CMU11-667: Large Language Models: Methods and Applications",
     "description": "# CMU11-667: Large Language Models: Methods and Applications ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：具备机器学习基础（相当于 CMU 的 10-301/10-601）和自然语言处理基础（相当于 11-411/11-611）；熟练掌握 Python，熟悉 PyTorch 等深度...",
-    "descriptionEn": "# CMU11-667: Large Language Models: Methods and Applications ## Course Overview - University: Carnegie Mellon University - Prerequisites: Solid background in machine learning (equivalent to CMU 10...",
+    "descriptionEn": "# CMU11-667: Large Language Models: Methods and Applications ## Course Overview - University: Carnegie Mellon University - Prerequisites: Solid background in machine learning (equivalent to CMU 10-3...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/large-language-models/CMU11-667",
     "programmingLanguage": "Python",
@@ -1082,15 +1082,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该研究生课程全面介绍了大型语言模型（LLM）的方法与应用，涵盖从基础架构到前沿技术的广泛主题。课程内容包括： 基础知识：语言模型的网络架构、训练、推理和评估方法。 进阶主题：模型解释性、对齐方法、涌现能力，以及在语言任务和非文本任务中的应用。 扩展技术：大规模预训练技术、模型部署优化，以及高效的训练...",
-    "summaryEn": "This graduate-level course provides a comprehensive overview of methods and applications of Large Language Models (LLMs), covering a wide range of top..."
+    "summary": "想把大语言模型的方法用在具体任务里，可以从 CMU 11-667 的评测和适配练起，再回查架构、数据、检索增强、效率和对齐各环节的依据。",
+    "summaryEn": "CMU 11-667 (Fall 2025) surveys LLM architectures, data, evaluation, adaptation, retrieval, efficiency, and alignment."
   },
   {
     "id": "deep-generative-models-large-language-models-CMU11-711",
     "title": "CMU 11-711: Advanced Natural Language Processing (ANLP)",
     "titleEn": "CMU 11-711: Advanced Natural Language Processing (ANLP)",
-    "description": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## 课程简介 * 所属大学：Carnegie Mellon University * 先修要求：无硬性先修要求，但需具备 Python 编程经验，以及概率论和线性代数基础；有神经网络使用经验者更佳。 * 编程语言：Python * 课程难度：🌟🌟🌟🌟 * 预计学时：100 学时...",
-    "descriptionEn": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## Course Overview * University: Carnegie Mellon University * Prerequisites: No strict prerequisites, but students should have experience ...",
+    "description": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## 课程简介 * 所属大学: Carnegie Mellon University * 先修要求: 无硬性先修要求，但需具备 Python 编程经验，以及概率论和线性代数基础；有神经网络使用经验者更佳。 * 编程语言: Python * 课程难度: 🌟🌟🌟🌟 * 预计学时: 1...",
+    "descriptionEn": "# CMU 11-711: Advanced Natural Language Processing (ANLP) ## Course Overview * University: Carnegie Mellon University * Prerequisites: No hard prerequisites; programming experience in Python and kno...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/large-language-models/CMU11-711",
     "programmingLanguage": "Python",
@@ -1103,18 +1103,18 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该课程为研究生级别的 NLP 入门与进阶课程，覆盖从词表征、序列建模，到注意力机制、Transformer 架构，再到大规模语言模型预训练、指令微调与复杂推理、多模态和安全性等前沿主题。与其他同类课程相比，本课程： 内容全面且紧跟最新研究：除经典算法外，深入讲解近年热门的大模型方法（如 LLaMa、...",
-    "summaryEn": "This is a graduate-level course covering both foundational and advanced topics in Natural Language Processing (NLP). The syllabus spans word represent..."
+    "summary": "用一次模型实现接上一份研究报告，是 CMU 高级 NLP 2025 年秋季版的学习主线。可以顺着 Transformer、预训练和微调打基础，再研究检索、多模态或强化学习问题。",
+    "summaryEn": "CMU Advanced NLP (Fall 2025) covers transformer implementation, pretraining, fine-tuning, retrieval, multimodal models, RL, and a research project."
   },
   {
     "id": "deep-generative-models-large-language-models-CMU11-868",
     "title": "CMU 11-868: Large Language Model Systems",
     "titleEn": "CMU 11-868: Large Language Model Systems",
-    "description": "# CMU 11-868: Large Language Model Systems ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：强烈建议已修读 Deep Learning (11785) 或 Advanced NLP (11-611 或 11-711) - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：120 学时 ...",
-    "descriptionEn": "# CMU 11-868: Large Language Model Systems ## Course Overview - University: Carnegie Mellon University - Prerequisites: Strongly recommended to have taken Deep Learning (11-785) or Advanced NLP (1...",
+    "description": "# CMU 11-868: Large Language Model Systems ## 课程简介 - 所属大学: Carnegie Mellon University - 先修要求: 强烈建议已修读 Deep Learning（11-785）或 Advanced NLP（11-611 或 11-711）；需要具备 Python 与 C/C++ 编程能力，以及线性代数、微积分、概率统计基础。...",
+    "descriptionEn": "# CMU 11-868: Large Language Model Systems ## Course Overview - University: Carnegie Mellon University - Prerequisites: Strongly recommended to have taken Deep Learning (11-785) or Advanced NLP (11-...",
     "university": "Carnegie Mellon University",
     "path": "deep-generative-models/large-language-models/CMU11-868",
-    "programmingLanguage": "Python",
+    "programmingLanguage": "Python, C/C++, CUDA",
     "difficulty": "Intermediate",
     "duration": {
       "value": 120,
@@ -1124,15 +1124,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "该课程面向研究生开设，聚焦“从算法到工程”的大语言模型系统构建全过程。课程内容包括但不限于： GPU 编程与自动微分：掌握 CUDA kernel 调用、并行编程基础，以及深度学习框架设计原理。 模型训练与分布式系统：学习高效的训练算法、通信优化（ZeRO、FlashAttention）、分布式训练...",
-    "summaryEn": "This graduate-level course focuses on the full stack of large language model (LLM) systems — from algorithms to engineering. The curriculum covers, bu..."
+    "summary": "想亲手实现大模型系统，可以跟着 CMU 11-868 从 GPU 算子和 MiniTorch 搭到 Transformer，再用分布式训练、部署和团队项目验证整套流程。",
+    "summaryEn": "CMU's Fall 2026 LLM systems course builds GPU kernels, MiniTorch, transformers, distributed training, and serving through assignments and a project."
   },
   {
     "id": "deep-generative-models-large-language-models-CS224G",
     "title": "Stanford CS224G：构建和扩展大语言模型应用",
     "titleEn": "Stanford CS224G: Building and Scaling LLM Applications",
-    "description": "# Stanford CS224G：构建和扩展大语言模型应用 ## 课程简介 - 所属大学：Stanford University - 先修要求：具备较好的编程能力，了解机器学习或 LLM 基础，并对构建软件产品感兴趣 - 编程语言：Python、JavaScript 或 TypeScript - 课程难度：🌟🌟🌟🌟 - 预计学时：80 学时以上 Stanford CS224G 是一门以项目...",
-    "descriptionEn": "# Stanford CS224G: Building and Scaling LLM Applications ## Course Overview - University: Stanford University - Prerequisites: Comfortable programming, basic machine learning or LLM knowledge, and i...",
+    "description": "# Stanford CS224G：构建和扩展大语言模型应用 ## 课程简介 - 所属大学：Stanford University - 先修要求：熟练掌握 Python（相当于 CS106B），具备机器学习基础（CS221、CS229 或同等课程），并有 PyTorch、TensorFlow 或 JAX 经验；建议了解 API 与 LLM。具备丰富 LLM 实践经验者可通过教师许可入学。 - ...",
+    "descriptionEn": "# Stanford CS224G: Building and Scaling LLM Applications ## Course Overview - University: Stanford University - Prerequisites: Python proficiency (CS106B or equivalent), ML fundamentals (CS221, CS22...",
     "university": "Stanford University",
     "path": "deep-generative-models/large-language-models/CS224G",
     "programmingLanguage": "Python, JavaScript or TypeScript",
@@ -1145,14 +1145,14 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford CS224G 是一门以项目为中心、专门讲如何构建生产级大语言模型应用的课程。它覆盖模型课程容易忽略的应用层：Prompt 与上下文工程、检索增强生成、工具调用与 Agent 循环、评测、可靠性、多模态和语音应用、部署、可观测性，以及产品迭代。 这门课适合与 CS336 或 CMU ...",
-    "summaryEn": "Stanford CS224G is a project-based course about building production-ready applications with large language models. It covers the application layer tha..."
+    "summary": "手上有一个 LLM 应用想法时，可参考斯坦福 CS224G 的十周项目节奏。用双周冲刺积累可运行版本，最后准备 Demo Day 的展示。",
+    "summaryEn": "Stanford CS224G (Winter 2026) is a ten-week, sprint-based course on building production LLM applications from context engineering to Demo Day."
   },
   {
     "id": "deep-generative-models-large-language-models-CS324",
     "title": "Stanford CS324：大语言模型",
     "titleEn": "Stanford CS324: Large Language Models",
-    "description": "# Stanford CS324：大语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：机器学习、自然语言处理和基础深度学习知识 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 学时以上 Stanford CS324 是一门覆盖面很广的大语言模型导论，把模型、理论、系统、应用、伦理和社会影响放在同一套框架中讨论。它适合帮助学习...",
+    "description": "# Stanford CS324：大语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：机器学习、自然语言处理和基础深度学习知识 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：80 学时以上 ### 概述 可以用斯坦福 CS324 的两项公开项目串起一份早期语言模型学习档案。先练模型评估，再动手构建并比较模型，讲座与论文评审为两...",
     "descriptionEn": "# Stanford CS324: Large Language Models ## Course Overview - University: Stanford University - Prerequisites: Machine learning, natural language processing, and basic deep-learning experience - Prog...",
     "university": "Stanford University",
     "path": "deep-generative-models/large-language-models/CS324",
@@ -1166,15 +1166,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford CS324 是一门覆盖面很广的大语言模型导论，把模型、理论、系统、应用、伦理和社会影响放在同一套框架中讨论。它适合帮助学习者建立领域地图：基础模型如何训练，如何适配和评估，具备什么能力与局限，以及部署之后会带来哪些安全和治理问题。 这门课是归档课程，更适合当作基础综述来学习，而不是...",
-    "summaryEn": "Stanford CS324 is a broad introduction to large language models that connects modelling, theory, systems, applications, ethics, and societal impact. I..."
+    "summary": "可以用斯坦福 CS324 的两项公开项目串起一份早期语言模型学习档案。先练模型评估，再动手构建并比较模型，讲座与论文评审为两个阶段提供背景。",
+    "summaryEn": "Stanford's archived CS324 (Winter 2021-22) surveys LLMs through lectures, paper reviews, and two projects on evaluating and building language models."
   },
   {
     "id": "deep-generative-models-large-language-models-CS336",
     "title": "Stanford CS336：从零开始构建语言模型",
     "titleEn": "Stanford CS336: Language Modeling from Scratch",
-    "description": "# Stanford CS336：从零开始构建语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：熟练掌握 Python 与 PyTorch，具备概率论、线性代数和基础系统知识 - 编程语言：Python、PyTorch、CUDA - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时以上 Stanford CS336 采用类似「从零构建操作系统」的路...",
-    "descriptionEn": "# Stanford CS336: Language Modeling from Scratch ## Course Overview - University: Stanford University - Prerequisites: Strong Python and PyTorch skills, probability, linear algebra, and basic system...",
+    "description": "# Stanford CS336：从零开始构建语言模型 ## 课程简介 - 所属大学：Stanford University - 先修要求：熟练掌握 Python 与 PyTorch，具备概率统计、微积分、线性代数、机器学习与基础系统知识 - 编程语言：Python、PyTorch、CUDA - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时以上 ### 概述 按斯坦福 CS336 的实...",
+    "descriptionEn": "# Stanford CS336: Language Modeling from Scratch ## Course Overview - University: Stanford University - Prerequisites: Strong Python and PyTorch skills, probability and statistics, calculus, linear ...",
     "university": "Stanford University",
     "path": "deep-generative-models/large-language-models/CS336",
     "programmingLanguage": "Python, PyTorch, CUDA",
@@ -1187,16 +1187,16 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford CS336 采用类似「从零构建操作系统」的路线学习大语言模型。课程不会把预训练模型当成黑盒，而是要求学生逐步实现语言模型的主要环节：训练数据的收集与清洗、Tokenizer、Transformer 架构、训练与优化、评估和后训练。想从算法、算子和系统层面理解 LLM，而不只是会调用...",
-    "summaryEn": "Stanford CS336 takes the operating-systems-from-scratch approach to large language models. Instead of treating a pretrained model as a black box, stud..."
+    "summary": "按斯坦福 CS336 的实现顺序搭一个语言模型。先写分词和 Transformer，再用 2026 年春季的系统、扩展律、数据和推理强化学习作业检查训练环节。",
+    "summaryEn": "Stanford CS336 (Spring 2026) builds a language model from scratch across tokenization, transformers, systems, scaling, data, and reasoning RL."
   },
   {
     "id": "deep-generative-models-large-language-models-Full-Stack-Deep-Learning",
     "title": "Full Stack Deep Learning：LLM Bootcamp",
     "titleEn": "Full Stack Deep Learning: LLM Bootcamp",
-    "description": "# Full Stack Deep Learning：LLM Bootcamp ## 课程简介 - 所属大学：Full Stack Deep Learning / UC Berkeley 社区 - 先修要求：熟悉 Python，了解基础深度学习，并有软件开发经验 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60 学时以上 Full Stack Deep Learning...",
-    "descriptionEn": "# Full Stack Deep Learning: LLM Bootcamp ## Course Overview - University: Full Stack Deep Learning / UC Berkeley community - Prerequisites: Comfortable Python, basic deep learning, and familiarity w...",
-    "university": "Full Stack Deep Learning / UC Berkeley community",
+    "description": "# Full Stack Deep Learning：LLM Bootcamp ## 课程简介 - 所属大学：Full Stack Deep Learning（加州大学伯克利分校博士校友团队） - 先修要求：具备 Python 编程经验；有机器学习、前端或后端开发经验更佳 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：60 学时以上 ### 概述 想做一款能上线的语言模...",
+    "descriptionEn": "# Full Stack Deep Learning: LLM Bootcamp ## Course Overview - University: Full Stack Deep Learning (UC Berkeley PhD alumni team) - Prerequisites: Python programming experience; experience with machi...",
+    "university": "Full Stack Deep Learning (UC Berkeley PhD alumni team)",
     "path": "deep-generative-models/large-language-models/Full-Stack-Deep-Learning",
     "programmingLanguage": "Python",
     "difficulty": "Intermediate",
@@ -1208,14 +1208,14 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Full Stack Deep Learning 关注 AI 产品从实验到上线的完整工程生命周期。LLM Bootcamp 涵盖模型和 GPU 选择、Prompt 工程、检索与工具调用、LLMOps、评估、部署、监控和用户体验；完整课程还会延伸到数据收集、训练和持续改进。 它适合作为「从 Noteb...",
-    "summaryEn": "Full Stack Deep Learning focuses on the engineering lifecycle around AI-powered products. The LLM Bootcamp covers model and GPU selection, prompt engi..."
+    "summary": "想做一款能上线的语言模型应用，可以用 2023 年免费 Bootcamp 练提示、检索、评估和 LLMOps，再用 FSDL 2022 的实验补齐部署与机器学习运维。",
+    "summaryEn": "Full Stack Deep Learning's free LLM Bootcamp (2023) and 2022 course cover prompts, retrieval, LLMOps, evaluation, deployment, and ML operations."
   },
   {
     "id": "deep-generative-models-large-language-models-HuggingFace-LLM-Course",
     "title": "Hugging Face LLM Course",
     "titleEn": "Hugging Face LLM Course",
-    "description": "# Hugging Face LLM Course ## 课程简介 - 所属大学：Hugging Face - 先修要求：熟练掌握 Python，并了解基础机器学习或深度学习 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：60-80 学时 Hugging Face LLM Course 是一门以工具和代码为中心的自学课程，介绍现代自然语言处理和大语言模型。课程会带着学习者使...",
+    "description": "# Hugging Face LLM Course ## 课程简介 - 所属大学：Hugging Face - 先修要求：熟练掌握 Python，并了解基础机器学习或深度学习 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：60-80 学时 ### 概述 第一次用 Hugging Face 工具链，可以按自己的节奏免费做 Notebook。课程从 Transformers、...",
     "descriptionEn": "# Hugging Face LLM Course ## Course Overview - University: Hugging Face - Prerequisites: Good Python skills and basic deep-learning or machine-learning knowledge - Programming Language: Python - Cou...",
     "university": "Hugging Face",
     "path": "deep-generative-models/large-language-models/HuggingFace-LLM-Course",
@@ -1229,15 +1229,15 @@
     "subcategory": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Hugging Face LLM Course 是一门以工具和代码为中心的自学课程，介绍现代自然语言处理和大语言模型。课程会带着学习者使用 Transformers、Datasets、Tokenizers、Accelerate 以及 Hugging Face Hub，从传统 NLP 基础逐步过渡到微...",
-    "summaryEn": "The Hugging Face LLM Course is a self-paced, library-driven introduction to modern natural-language processing and large language models. It teaches t..."
+    "summary": "第一次用 Hugging Face 工具链，可以按自己的节奏免费做 Notebook。课程从 Transformers、Datasets 和 Tokenizers 练到微调、演示及推理模型，并用测验检查理解。",
+    "summaryEn": "Hugging Face's free, self-paced LLM Course teaches Transformers, Datasets, Tokenizers, fine-tuning, demos, and reasoning models with quizzes."
   },
   {
     "id": "deep-generative-models-roadmap",
     "title": "深度生成模型学习路线",
     "titleEn": "Deep Generative Models Roadmap",
-    "description": "# 深度生成模型学习路线 近几年大语言模型成为大热的方向，也和笔者博士期间的课题非常相关。这篇路线图旨在分享笔者在熟悉和深入深度生成模型这一领域过程中学习和参考的各类课程资料，方便相关领域的从业者或者对生成模型的底层原理感兴趣的朋友共同学习。由于笔者科研之余时间有限，很多课程的实验并未完成，等后续有时间完成之后会在该目录下一一添加。 其实，大语言模型只是深度生成模型的一个分支，而其他生成模型例...",
-    "descriptionEn": "# Deep Generative Models Roadmap In recent years, large language models (LLMs) have become a hot topic, which is also highly relevant to the author’s PhD research. This roadmap aims to share various ...",
+    "description": "# 深度生成模型学习路线 本路线沿用 [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B/roadmap.md) 的 Deep Generative Models Roa...",
+    "descriptionEn": "# Deep Generative Models Roadmap This roadmap follows the Deep Generative Models Roadmap from [cs-self-learning](https://github.com/PKUFlyingPig/cs-self-learning/blob/master/docs/%E6%B7%B1%E5%BA%A6%E...",
     "university": "",
     "path": "deep-generative-models/roadmap",
     "programmingLanguage": "",
@@ -1433,7 +1433,7 @@
     "id": "electronics-basics-EE16",
     "title": "UCB EE16A&B: Designing Information Devices and Systems I&II",
     "titleEn": "UCB EE16A&B: Designing Information Devices and Systems I&II",
-    "description": "# UCB EE16A&B: Designing Information Devices and Systems I&II ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：150 小时 伯克利 EECS 16A/B 两学期基础课以电路、线性代数与信号为主线，通过实验和语音控制小车把理论落到可验证的产出。 ...",
+    "description": "# UCB EE16A&B: Designing Information Devices and Systems I&II ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：150 小时 UC Berkeley 电子系学生的大一入门课，通过电路基础知识的讲授，配合各类动手实操的 lab，让学生体验通过电路从...",
     "descriptionEn": "# UCB EE16A&B: Designing Information Devices and Systems I&II ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: Python - Difficulty: 🌟🌟🌟 - Class Hour: 150 hour...",
     "university": "UC Berkeley",
     "path": "electronics-basics/EE16",
@@ -1446,15 +1446,15 @@
     "category": "electronics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 EECS 16A/B 两学期基础课以电路、线性代数与信号为主线，通过实验和语音控制小车把理论落到可验证的产出。",
-    "summaryEn": "Berkeley's EECS 16A/B sequence teaches circuits, linear algebra, and signals through lectures and hands-on labs building a voice-controlled robot car."
+    "summary": "UC Berkeley 电子系学生的大一入门课，通过电路基础知识的讲授，配合各类动手实操的 lab，让学生体验通过电路从环境中收集信息并进行分析，作出预测和反馈。由于疫情的缘故，所有 lab 都有远程在线版，非常适合大家在家自学。",
+    "summaryEn": "This introductory class for freshmen majoring in electronics at UC Berkeley teaches the fundamentals of circuitry. Through a variety of hands-on labs,..."
   },
   {
     "id": "electronics-basics-Signals_and_Systems_AVO",
     "title": "MIT 6.007 Signals and Systems",
     "titleEn": "MIT 6.007 Signals and Systems",
-    "description": "# MIT 6.007 Signals and Systems ## 课程简介 - 所属大学：MIT - 先修要求：微积分、线性代数 - 编程语言：Matlab 优先 - 课程难度：🌟🌟 - 预计学时：50-70 小时 MIT RES.6-007 是 Alan Oppenheim 的经典信号与系统课程，覆盖连续与离散时间信号、傅里叶分析、滤波、采样与反馈。 ### 概述 2026-12-...",
-    "descriptionEn": "# MIT 6.007 Signals and Systems ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra - Programming Languages: Matlab Preferred - Difficulty: 🌟🌟 - Class Hour: 50-70 hours MIT ...",
+    "description": "# MIT 6.007 Signals and Systems ## 课程简介 - 所属大学：MIT - 先修要求：Calculus, Linear Algebra - 编程语言：Matlab Preferred - 课程难度：🌟🌟 - 预计学时：50-70 小时 看到课程老师的名字：Prof. Alan V. Oppenheim 好的，上这门课的理由已经足够了。 ## 课程资源 - ...",
+    "descriptionEn": "# MIT 6.007 Signals and Systems ## Descriptions - Offered by: MIT - Prerequisites: Calculus, Linear Algebra - Programming Languages: Matlab Preferred - Difficulty: 🌟🌟 - Class Hour: 50-70 hours The ...",
     "university": "MIT",
     "path": "electronics-basics/Signals_and_Systems_AVO",
     "programmingLanguage": "Matlab Preferred",
@@ -1466,14 +1466,14 @@
     "category": "electronics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT RES.6-007 是 Alan Oppenheim 的经典信号与系统课程，覆盖连续与离散时间信号、傅里叶分析、滤波、采样与反馈。",
-    "summaryEn": "MIT RES.6-007 is Alan Oppenheim's classic course on continuous and discrete-time signals, Fourier analysis, filtering, sampling, and feedback."
+    "summary": "看到课程老师的名字：Prof. Alan V. Oppenheim 好的，上这门课的理由已经足够了。",
+    "summaryEn": "The name of the instructor: Prof. Alan V. Oppenheim Okay, enough reason to take this class."
   },
   {
     "id": "electronics-basics-signal",
     "title": "UCB EE120: Signal and Systems",
     "titleEn": "UCB EE120: Signal and Systems",
-    "description": "# UCB EE120: Signal and Systems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS70，微积分，线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 伯克利 EE120 用六个 Python 实验把信号与系统理论落到 FFT、心率检测、哈勃图像去卷积与反馈控制等任务上。 ### 概述 ...",
+    "description": "# UCB EE120: Signal and Systems ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS70，微积分，线性代数 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：100 小时 这门课最精华的部分就是 6 个超有趣的编程作业了，会让你用 Python 通过学习到的信号与系统的理论知识，解决各类实际问题。例如 lab...",
     "descriptionEn": "# UCB EE120: Signal and Systems ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS70, Calculus, Linear Algebra - Programming Languages: Python - Difficulty: 🌟🌟🌟🌟🌟 - Class Hour: 100...",
     "university": "UC Berkeley",
     "path": "electronics-basics/signal",
@@ -1486,8 +1486,8 @@
     "category": "electronics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 EE120 用六个 Python 实验把信号与系统理论落到 FFT、心率检测、哈勃图像去卷积与反馈控制等任务上。",
-    "summaryEn": "Berkeley EE120 teaches signals and systems through six Python labs, from FFT and heart-rate sensing to Hubble deconvolution and control."
+    "summary": "这门课最精华的部分就是 6 个超有趣的编程作业了，会让你用 Python 通过学习到的信号与系统的理论知识，解决各类实际问题。例如 lab3 会让你实现 FFT 算法，并和 Numpy 的官方实现进行性能对比；lab4 会通过分析手指头的影像数据推断心率；lab5 就更牛了，会让你给哈勃望远镜拍到的...",
+    "summaryEn": "The highlight of this course is the six exciting labs that will allow you to use signals and systems theory to solve practical problems in Python. For..."
   },
   {
     "id": "essential-tools-CMake",
@@ -1731,7 +1731,7 @@
     "id": "large-language-models-Berkeley-LLM-Agents",
     "title": "UC Berkeley CS294/194-196：Large Language Model Agents",
     "titleEn": "UC Berkeley CS294/194-196: Large Language Model Agents",
-    "description": "# UC Berkeley CS294/194-196：Large Language Model Agents ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：强烈建议先具备机器学习与深度学习经验，例如修过 CS182、CS188、CS189 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：100 学时 这门 ...",
+    "description": "# UC Berkeley CS294/194-196：Large Language Model Agents ## 课程简介 - 所属大学：University of California, Berkeley - 先修要求：强烈建议先具备机器学习与深度学习经验，例如修过 CS182、CS188、CS189 - 编程语言：Python - 课程难度：🌟🌟🌟 - 预计学时：100 学时 ###...",
     "descriptionEn": "# UC Berkeley CS294/194-196: Large Language Model Agents ## Course Overview - University: University of California, Berkeley - Prerequisites: Students are strongly encouraged to have experience with...",
     "university": "University of California, Berkeley",
     "path": "large-language-models/Berkeley-LLM-Agents",
@@ -1744,8 +1744,8 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门 2024 年秋季的系列讲座由 Dawn Song 主持，每周邀请工业界或学界的研究者主讲，把 LLM Agent 当作一个系统问题来讲。课程从 Agent 需要的能力出发，覆盖推理、规划与工具调用，再进入 Agent 基础设施、检索增强生成、代码生成、多模态与机器人 Agent、评测、隐私安全...",
-    "summaryEn": "This Fall 2024 lecture series, led by Dawn Song with guest speakers from industry and academia, treats LLM agents as a systems problem. It starts from..."
+    "summary": "遇到多步任务时，怎样判断 Agent 的规划和工具调用有没有帮上忙？伯克利 2024 年秋季课从推理、RAG 和代码生成讲到机器人、多智能体、评测及安全。",
+    "summaryEn": "Berkeley's Fall 2024 course treats LLM agents as systems: reasoning, tools, RAG, code generation, robotics, evaluation, safety, and multi-agent work."
   },
   {
     "id": "large-language-models-CMU11-664",
@@ -1764,14 +1764,14 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门研究生课关注模型训练完成之后发生的事：推理。课程系统梳理解码方法、推理阶段的推理与搜索、工具调用以及 inference-time scaling，重点不是读论文，而是把每类方法实现出来、测出差异。后半程会讲到系统侧：请求批处理、KV cache、投机解码、硬件瓶颈与部署取舍。 考核由三次实现量...",
-    "summaryEn": "This graduate course focuses on what happens after a language model is trained: the inference process. It surveys decoding methods, reasoning-time tec..."
+    "summary": "训练结束后还有哪些办法改进语言模型的回答？CMU 11-664/763 用三次作业和共享任务，比较解码、元解码、推理、工具调用和服务系统中的取舍。",
+    "summaryEn": "CMU 11-664/763 (Fall 2025) surveys decoding, meta-decoding, reasoning, tools, and inference systems through three homeworks and a shared server task."
   },
   {
     "id": "large-language-models-CMU11-777",
     "title": "CMU 11-777：Multimodal Machine Learning",
     "titleEn": "CMU 11-777: Multimodal Machine Learning",
-    "description": "# CMU 11-777：Multimodal Machine Learning ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：未明确列出；项目作业默认具备深度学习、Transformer 与 Python/PyTorch 经验 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 CMU 11-7...",
+    "description": "# CMU 11-777：Multimodal Machine Learning ## 课程简介 - 所属大学：Carnegie Mellon University - 先修要求：未明确列出；项目作业默认具备深度学习、Transformer 与 Python/PyTorch 经验 - 编程语言：Python、PyTorch - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 ### 概述 ...",
     "descriptionEn": "# CMU 11-777: Multimodal Machine Learning ## Course Overview - University: Carnegie Mellon University - Prerequisites: Not explicitly listed; the project work assumes deep learning, Transformer, and...",
     "university": "Carnegie Mellon University",
     "path": "large-language-models/CMU11-777",
@@ -1784,14 +1784,14 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CMU 11-777 研究如何把文本、图像、视频、音频和动作整合到共享表示与推理系统中。2024 年秋季版本从单模态表示、融合与分裂讲到对齐与 grounding、Transformer、生成、具身与推理，后段还涉及如何与视觉语言模型交互以及 Agent。即使只跟公开的阅读列表，它也是一张相当完整的...",
-    "summaryEn": "CMU 11-777 studies how to integrate text, images, video, audio, and actions into shared representations and reasoning systems. The Fall 2024 edition r..."
+    "summary": "若想研究图像、语言、声音或动作怎样配合，可以用 CMU 2024 年秋季项目课来选题。课程从多模态表示、融合和对齐延伸到 Transformer、生成、具身与视觉语言模型。",
+    "summaryEn": "CMU's Fall 2024 Multimodal ML course is project-based, covering representations, fusion, alignment, transformers, generation, embodiment, and VLMs."
   },
   {
     "id": "large-language-models-ETH-LLM",
     "title": "ETH Zürich：Large Language Models",
     "titleEn": "ETH Zürich: Large Language Models",
-    "description": "# ETH Zürich：Large Language Models ## 课程简介 - 所属大学：ETH Zurich - 先修要求：没有正式先修，但需要熟悉概率论、线性代数、计算复杂性以及机器学习 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时 ETH Zürich 2025 年春季的这门课从语言模型的形式化基础讲起，一路推到当前主流的系统与应用。前半程...",
+    "description": "# ETH Zürich：Large Language Models ## 课程简介 - 所属大学：ETH Zurich - 先修要求：没有正式先修，但需要熟悉概率论、线性代数、计算复杂性以及机器学习 - 编程语言：Python - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 学时 ### 概述 若想理解语言模型的概率定义，可从 ETH 2025 年春季的公开笔记入手。打好理论基础后，再读...",
     "descriptionEn": "# ETH Zürich: Large Language Models ## Course Overview - University: ETH Zurich - Prerequisites: No formal prerequisites, but students are expected to be comfortable with probability theory, linear ...",
     "university": "ETH Zurich",
     "path": "large-language-models/ETH-LLM",
@@ -1804,14 +1804,14 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "ETH Zürich 2025 年春季的这门课从语言模型的形式化基础讲起，一路推到当前主流的系统与应用。前半程包括概率定义、n-gram 与循环语言模型、Transformer、Tokenizer 和文本生成；后半程进入迁移学习与参数高效微调、上下文学习与指令微调、多模态、检索增强生成、面向推理的强...",
-    "summaryEn": "ETH Zürich’s Spring 2025 course starts from the formal foundations of language models and works up to the systems and applications that dominate curre..."
+    "summary": "若想理解语言模型的概率定义，可从 ETH 2025 年春季的公开笔记入手。打好理论基础后，再读微调、RAG、RLHF、安全与隐私材料。",
+    "summaryEn": "ETH Zurich's Spring 2025 LLM course moves from probabilistic foundations to fine-tuning, RAG, RLHF, security, and privacy using public notes."
   },
   {
     "id": "large-language-models-PKU-LLM-Alignment",
     "title": "北京大学：Large Language Models and Alignment",
     "titleEn": "Peking University: Large Language Models and Alignment",
-    "description": "# 北京大学：Large Language Models and Alignment ## 课程简介 - 所属大学：Peking University - 先修要求：未明确列出；建议先具备深度学习、Transformer 架构和 Python 基础，否则作业会比较吃力 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 这门 2025 年春季课程沿着大模型开发的主...",
+    "description": "# 北京大学：Large Language Models and Alignment ## 课程简介 - 所属大学：Peking University - 先修要求：未明确列出；建议先具备深度学习、Transformer 架构和 Python 基础，否则作业会比较吃力 - 编程语言：Python - 课程难度：🌟🌟🌟🌟 - 预计学时：150 学时 ### 概述 按北京大学 2025 年春季...",
     "descriptionEn": "# Peking University: Large Language Models and Alignment ## Course Overview - University: Peking University - Prerequisites: Not explicitly listed; students should be comfortable with deep learning,...",
     "university": "Peking University",
     "path": "large-language-models/PKU-LLM-Alignment",
@@ -1824,15 +1824,15 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门 2025 年春季课程沿着大模型开发的主线讲：预训练、监督微调，再到基于人类反馈的强化学习。内容包括大模型基础架构、预训练、推理与思维链、推理与微调、参数高效微调、强化学习精要、策略优化、RLHF 和直接偏好优化；后几讲把对齐扩展到具身与多模态模型，再转向 NVIDIA 训练架构、CUDA 编程...",
-    "summaryEn": "This 2025 Spring course follows the main path of LLM development: pretraining, supervised fine-tuning, and reinforcement learning from human feedback...."
+    "summary": "按北京大学 2025 年春季课表，可以先学大模型预训练和微调，再选 RLHF、DPO 或多模态对齐做实验。CUDA 和 DPU 部分适合想继续了解计算平台的读者。",
+    "summaryEn": "Peking University's Spring 2025 course follows LLM pretraining, fine-tuning, RLHF, DPO, multimodal alignment, CUDA, and NVIDIA DPU programming."
   },
   {
     "id": "large-language-models-Tsinghua-LLM-From-Scratch",
     "title": "清华 IIIS：Large Language Models from Scratch",
     "titleEn": "Tsinghua IIIS: Large Language Models from Scratch",
     "description": "# 清华 IIIS：Large Language Models from Scratch ## 课程简介 - 所属大学：Tsinghua University - 先修要求：未列出正式先修；需要熟悉 Python 与 PyTorch，具备深度学习和线性代数基础，作业还会用到 CUDA 与 Triton - 编程语言：Python、PyTorch、CUDA、Triton - 课程难度：🌟🌟🌟🌟🌟...",
-    "descriptionEn": "# Tsinghua IIIS: Large Language Models from Scratch ## Course Overview - University: Tsinghua University - Prerequisites: No formal prerequisites are listed. You should be comfortable with Python an...",
+    "descriptionEn": "# Tsinghua IIIS: Large Language Models from Scratch ## Course Overview - University: Tsinghua University - Prerequisites: No formal prerequisites are listed. Students should be comfortable with Pyth...",
     "university": "Tsinghua University",
     "path": "large-language-models/Tsinghua-LLM-From-Scratch",
     "programmingLanguage": "Python, PyTorch, CUDA, Triton",
@@ -1844,8 +1844,8 @@
     "category": "large-language-models",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这是 2025 年秋季开设的「从零实现大语言模型」课程。前半程先讲 GPU 编程与对 GPU 友好的架构设计，再进入注意力机制的各种变体、超参数调节与 scaling law、优化器和数据筛选；最后几讲拆解 Qwen 系列模型的构建方式与后训练系统，把训练的数学原理和真正跑起一次大模型所需的工程细节...",
-    "summaryEn": "This Fall 2025 course takes the “build it yourself” route through large language models. The lectures begin with GPU programming and GPU-friendly arch..."
+    "summary": "从复现推理结果开始，再往训练走。清华 IIIS 2025 年秋季课依次练 LLM 推理、Triton 算子、100M 预训练和 0.6B 模型微调，最后以团队项目收尾。",
+    "summaryEn": "Tsinghua IIIS's Fall 2025 course builds LLM inference, Triton kernels, a 100M pretraining run, a 0.6B SFT pipeline, and a team project."
   },
   {
     "id": "machine-learning-systems-AICS",
@@ -2011,8 +2011,8 @@
     "id": "mathematics-basics-MITLA",
     "title": "MIT18.06: Linear Algebra",
     "titleEn": "MIT18.06: Linear Algebra",
-    "description": "# MIT18.06: Linear Algebra ## 课程简介 - 所属大学：MIT - 先修要求：英文 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：因人而异 数学大牛 Gilbert Strang 老先生年逾古稀仍坚持授课，其经典教材 [Introduction to Linear Algebra](https://math.mit.edu/~gs/linearalgebr...",
-    "descriptionEn": "# MIT18.06: Linear Algebra ## Descriptions - Offered by: MIT - Prerequisites: English - Programming languages: None - Difficulty: 🌟🌟🌟 - Class Hour: Varying from person to person Gilbert Strang, a g...",
+    "description": "# MIT18.06: Linear Algebra ## 课程简介 - 所属大学：MIT - 先修要求：英文；向量与矩阵基础 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：因人而异 ### 概述 MIT 18.06SC 线性代数由 Gilbert Strang 讲授，公开课程覆盖矩阵、四个子空间、最小二乘、特征值与 SVD。 ## 先修要求与准备 18.06SC 为独立学习设...",
+    "descriptionEn": "# MIT18.06: Linear Algebra ## Descriptions - Offered by: MIT - Prerequisites: English; basic vectors and matrices - Programming languages: None - Difficulty: 🌟🌟🌟 - Class Hour: Varying from person to...",
     "university": "MIT",
     "path": "mathematics-basics/MITLA",
     "programmingLanguage": "None",
@@ -2024,15 +2024,15 @@
     "category": "mathematics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "数学大牛 Gilbert Strang 老先生年逾古稀仍坚持授课，其经典教材 Introduction to Linear Algebra 已被清华采用为官方教材。我当时看完盗版 PDF 之后深感愧疚，含泪花了两百多买了一本英文正版收藏。下面附上此书封面，如果你能完全理解封面图的数学含义，那你对线性...",
-    "summaryEn": "Gilbert Strang, a great mathematician at MIT, still insists on teaching in his eighties. His classic text book Introduction to Linear Algebra has been..."
+    "summary": "MIT 18.06SC 线性代数由 Gilbert Strang 讲授，公开课程覆盖矩阵、四个子空间、最小二乘、特征值与 SVD。",
+    "summaryEn": "MIT 18.06SC Linear Algebra is Gilbert Strang's OpenCourseWare course on matrix theory, subspaces, least squares, eigenvalues, and SVD."
   },
   {
     "id": "mathematics-basics-MITmaths",
     "title": "MIT Calculus Course",
     "titleEn": "MIT Calculus Course",
-    "description": "# MIT Calculus Course ## 课程简介 - 所属大学：MIT - 先修要求：英语 - 编程语言：无 - 课程难度：🌟🌟 - 预计学时：因人而异 MIT 的微积分课由 MIT18.01: Single Variable Calculus 和 MIT18.02: Multivariable Calculus 两门课组成。对自己数学基础比较自信的同学可以只看课程 notes，写...",
-    "descriptionEn": "# MIT Calculus Course ## Descriptions - Offered by: MIT - Prerequisites: English - Programming Languages: None - Difficulty: 🌟🌟 - Class Hour: Varying from person to person The calculus course at MI...",
+    "description": "# MIT Calculus Course ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟 - 预计学时：因人而异 ### 概述 MIT 18.01SC 单变量微积分与 18.02SC 多变量微积分是两门自包含的 OCW 自学课程，提供视频、例题与考试。 ## 先修要求与准备 18.01SC 是面向自学的单变量微积分入门课程，不设先修计算要...",
+    "descriptionEn": "# MIT Calculus Course ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟 - Class Hour: Varying from person to person ### Overview MIT 18.01SC Si...",
     "university": "MIT",
     "path": "mathematics-basics/MITmaths",
     "programmingLanguage": "None",
@@ -2044,15 +2044,15 @@
     "category": "mathematics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的微积分课由 MIT18.01: Single Variable Calculus 和 MIT18.02: Multivariable Calculus 两门课组成。对自己数学基础比较自信的同学可以只看课程 notes，写得非常浅显生动并且抓住本质，让你不再疲于做题而是能够真正窥见微积分的本...",
-    "summaryEn": "The calculus course at MIT consists of MIT18.01: Single Variable Calculus and MIT18.02: Multivariable Calculus. If you are confident in your math, you..."
+    "summary": "MIT 18.01SC 单变量微积分与 18.02SC 多变量微积分是两门自包含的 OCW 自学课程，提供视频、例题与考试。",
+    "summaryEn": "MIT 18.01SC Single Variable Calculus and 18.02SC Multivariable Calculus are self-contained OCW courses with videos, worked examples, and exams."
   },
   {
     "id": "mathematics-basics-information",
     "title": "MIT6.050J: Information theory and Entropy",
     "titleEn": "MIT6.050J: Information theory and Entropy",
-    "description": "# MIT6.050J: Information theory and Entropy ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 MIT 面向大一新生的信息论入门课程，Penfield 教授专门为这门课写了一本[教材][textbook]作为课程 notes，内容深入浅出，生动有趣。 [textbook]: ...",
-    "descriptionEn": "# MIT6.050J: Information theory and Entropy ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: None - Difficulty: 🌟🌟🌟 - Class Hour: 100 hours This is MIT's introductor...",
+    "description": "# MIT6.050J: Information theory and Entropy ## 课程简介 - 所属大学：MIT - 先修要求：物理 I：经典力学（8.01 或同等基础） - 编程语言：无 - 课程难度：🌟🌟🌟 - 预计学时：100 小时 ### 概述 MIT 6.050J 是面向大一新生的信息与熵入门课，Penfield 与 Seth Lloyd 合授，配有[课程教材][te...",
+    "descriptionEn": "# MIT6.050J: Information theory and Entropy ## Descriptions - Offered by: MIT - Prerequisites: Physics I: Classical Mechanics (8.01 or equivalent) - Programming Languages: None - Difficulty: 🌟🌟🌟 - C...",
     "university": "MIT",
     "path": "mathematics-basics/information",
     "programmingLanguage": "None",
@@ -2064,14 +2064,14 @@
     "category": "mathematics-basics",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 面向大一新生的信息论入门课程，Penfield 教授专门为这门课写了一本教材作为课程 notes，内容深入浅出，生动有趣。",
-    "summaryEn": "This is MIT's introductory information theory course for freshmen, Professor Penfield has written a special textbook for this course as course notes, ..."
+    "summary": "MIT 6.050J 是面向大一新生的信息与熵入门课，Penfield 与 Seth Lloyd 合授，配有课程教材和 13 个单元，内容从编码、压缩延伸到量子信息。",
+    "summaryEn": "MIT 6.050J is a freshman course by Paul Penfield and Seth Lloyd linking codes, noise, probability, inference, thermodynamics, and quantum information."
   },
   {
     "id": "operating-systems-COS318",
     "title": "Princeton COS 318: Operating Systems",
     "titleEn": "Princeton COS 318: Operating Systems",
-    "description": "# Princeton COS 318: Operating Systems ## 课程简介 - 所属大学：Princeton - 先修要求：系统编程、数据结构与算法；官方要求 COS 217 与 COS 226 或同等基础 - 编程语言：C, x86 Assembly - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：140 小时 普林斯顿 COS 318 通过六个基于 Bochs 的项目搭建小型 ...",
+    "description": "# Princeton COS 318: Operating Systems ## 课程简介 - 所属大学：Princeton - 先修要求：系统编程、数据结构与算法；官方要求 COS 217 与 COS 226 或同等基础 - 编程语言：C, x86 Assembly - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：140 小时 COS 318 是普林斯顿大学的本科操作系统课程。课程从进程、线程和...",
     "descriptionEn": "# Princeton COS 318: Operating Systems ## Descriptions - Offered by: Princeton - Prerequisites: Systems programming and data structures; the official prerequisite is COS 217 and COS 226 or equivalen...",
     "university": "Princeton",
     "path": "operating-systems/COS318",
@@ -2084,15 +2084,15 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "普林斯顿 COS 318 通过六个基于 Bochs 的项目搭建小型 x86 操作系统内核，从引导器、调度器一直做到虚拟内存与文件系统。",
-    "summaryEn": "Princeton COS 318 builds a small x86 kernel through six Bochs-based projects, from bootloader and scheduler to virtual memory and file systems."
+    "summary": "COS 318 是普林斯顿大学的本科操作系统课程。课程从进程、线程和同步讲起，继续深入 CPU 调度、虚拟内存、文件系统、可靠性、虚拟机与网络，强调理解操作系统抽象背后的实现取舍。 这门课最有价值的部分是 6 个递进式项目：从 Bootloader 开始，逐步实现非抢占式内核、抢占式调度、进程间通信...",
+    "summaryEn": "COS 318 is Princeton University's undergraduate operating systems course. It begins with processes, threads, and synchronization, then moves through C..."
   },
   {
     "id": "operating-systems-CS162",
     "title": "CS162: Operating System",
     "titleEn": "CS162: Operating System",
-    "description": "# CS162: Operating System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B, CS61C - 编程语言：C, x86 汇编 - 课程难度：🌟🌟🌟🌟🌟🌟 - 预计学时：200 小时+ 伯克利 CS162 把 Pintos 内核项目与 Anderson、Dahlin 的教材结合，覆盖线程、调度、内存、文件系统与分布式系统。 ...",
-    "descriptionEn": "# CS162: Operating System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B, CS61C - Programming Languages: C, x86 Assembly - Difficulty: 🌟🌟🌟🌟🌟🌟 - Class Hour: 200 hours+ Berke...",
+    "description": "# CS162: Operating System ## 课程简介 - 所属大学：UC Berkeley - 先修要求：CS61A, CS61B, CS61C - 编程语言：C, x86汇编 - 课程难度：🌟🌟🌟🌟🌟🌟 - 预计学时：200 小时+，上不封顶 这门课让我记忆犹新的有两个部分： 首先是教材，这本书用的教材 *Operating Systems: Principles and ...",
+    "descriptionEn": "# CS162: Operating System ## Descriptions - Offered by: UC Berkeley - Prerequisites: CS61A, CS61B, CS61C - Programming Languages: C, x86 Assembly - Difficulty: 🌟🌟🌟🌟🌟🌟 - Class Hour: 200 hours+ The c...",
     "university": "UC Berkeley",
     "path": "operating-systems/CS162",
     "programmingLanguage": "C, x86 Assembly",
@@ -2104,14 +2104,14 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS162 把 Pintos 内核项目与 Anderson、Dahlin 的教材结合，覆盖线程、调度、内存、文件系统与分布式系统。",
-    "summaryEn": "Berkeley CS162 pairs Pintos kernel projects with Anderson and Dahlin's textbook, covering threads, scheduling, memory, and file systems."
+    "summary": "这门课让我记忆犹新的有两个部分： 首先是教材，这本书用的教材 Operating Systems: Principles and Practice (2nd Edition) 一共四卷，写得非常深入浅出，很好地弥补了 MIT6.S081 在理论知识上的些许空白，非常建议大家阅读。相关资源会分享在本书...",
+    "summaryEn": "The course impressed me in two aspects: Firstly, the textbook: Operating Systems: Principles and Practice (2nd Edition) is written in an insightful bu..."
   },
   {
     "id": "operating-systems-HITOS",
     "title": "HIT OS: Operating System",
     "titleEn": "HIT OS: Operating System",
-    "description": "# HIT OS: Operating System ## 课程简介 - 所属大学：哈尔滨工业大学 - 先修要求：C 语言 - 编程语言：C 语言、汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时+ 哈工大李治军的操作系统课程以 Linux 0.11 源码、九个在线实验和 Bochs 实验流程把原理与代码对应起来。 ### 概述 2026-12-21 核对。中国大学 MOOC 页...",
+    "description": "# HIT OS: Operating System ## 课程简介 - 所属大学：哈尔滨工业大学 - 先修要求：C 语言 - 编程语言：C 语言、汇编 - 课程难度：🌟🌟🌟🌟 - 预计学时：100 小时+ 如果你在知乎上搜索“操作系统如何自学”、“操作系统的公开课推荐”、“有哪些让你相见恨晚的计算机课程”等问题，哈工大李治军老师的操作系统课程大概率都会在某条高赞回答的推荐里。这是一门知名度...",
     "descriptionEn": "# HIT OS: Operating System ## Course Introduction - University: Harbin Institute of Technology - Prerequisites: C Language - Programming Languages: C Language, Assembly - Course Difficulty: 🌟🌟🌟🌟 - E...",
     "university": "Harbin Institute of Technology",
     "path": "operating-systems/HITOS",
@@ -2124,14 +2124,14 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "哈工大李治军的操作系统课程以 Linux 0.11 源码、九个在线实验和 Bochs 实验流程把原理与代码对应起来。",
-    "summaryEn": "Li Zhijun's HIT operating systems course uses Linux 0.11 source, nine online labs, and a Bochs workflow to connect theory with code."
+    "summary": "如果你在知乎上搜索“操作系统如何自学”、“操作系统的公开课推荐”、“有哪些让你相见恨晚的计算机课程”等问题，哈工大李治军老师的操作系统课程大概率都会在某条高赞回答的推荐里。这是一门知名度较高、颇受欢迎的中文计算机课程。 这门课善于站在学生角度循循善诱。例如，课程从“弱弱地问，什么是操作系统”来“揭开...",
+    "summaryEn": "If you search on Zhihu for questions like \"how to self-study operating systems\", \"recommended open courses for operating systems\", \"computer courses y..."
   },
   {
     "id": "operating-systems-MIT6.S081",
     "title": "MIT 6.S081: Operating System Engineering",
     "titleEn": "MIT 6.S081: Operating System Engineering",
-    "description": "# MIT 6.S081: Operating System Engineering ## 课程简介 - 所属大学：麻省理工学院 - 先修要求：体系结构 + 扎实的 C 语言功底 + RISC-V 汇编语言 - 编程语言：C, RISC-V - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实验覆盖...",
+    "description": "# MIT 6.S081: Operating System Engineering ## 课程简介 - 所属大学：麻省理工学院 - 先修要求：体系结构 + 扎实的 C 语言功底 + RISC-V 汇编语言 - 编程语言：C, RISC-V - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：150 小时 麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向MIT本科生的操作系统课程。开设这门课的教授之一...",
     "descriptionEn": "# MIT 6.S081: Operating System Engineering ## Descriptions - Offered by: MIT - Prerequisites: Computer Architecture + Solid C Programming Skills + RISC-V Assembly - Programming Languages: C, RISC-V ...",
     "university": "MIT",
     "path": "operating-systems/MIT6.S081",
@@ -2144,14 +2144,14 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 6.1810（原 6.S081）通过 RISC-V 版 xv6 讲授操作系统，公开实验覆盖系统调用、页表、锁与文件系统。",
-    "summaryEn": "MIT 6.1810, formerly 6.S081, teaches operating systems through xv6 on RISC-V, with public labs on system calls, page tables, locks, and file systems."
+    "summary": "麻省理工学院大名鼎鼎的 PDOS 实验室开设的面向MIT本科生的操作系统课程。开设这门课的教授之一 —— Robert Morris 教授曾是一位顶尖黑客，世界上第一个蠕虫病毒 Morris 就是出自他之手。 这门课的前身是 MIT 著名的课程 6.828，MIT 的几位教授为了这门课曾专门开发了一...",
+    "summaryEn": "This is the undergraduate operating system course at MIT, offered by the well-known PDOS Group. One of the instructors, Robert Morris, was once a famo..."
   },
   {
     "id": "operating-systems-NJUOS",
     "title": "NJU OS: Operating System Design and Implementation",
     "titleEn": "NJU OS: Operating System Design and Implementation",
-    "description": "# NJU OS: Operating System Design and Implementation ## 课程简介 - 所属大学：南京大学 - 先修要求：体系结构 + 扎实的 C 语言功底 - 编程语言：C 语言 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 南京大学蒋炎岩的操作系统课以精选阅读和 2026 年的九个 MiniLab 组织并发、虚拟化与持久化学习。 ### 概述...",
+    "description": "# NJU OS: Operating System Design and Implementation ## 课程简介 - 所属大学：南京大学 - 先修要求：体系结构 + 扎实的 C 语言功底 - 编程语言：C 语言 - 课程难度：🌟🌟🌟🌟 - 预计学时：150 小时 之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获...",
     "descriptionEn": "# NJU OS: Operating System Design and Implementation ## Course Introduction - **University**: Nanjing University - **Prerequisites**: Computer Architecture + Solid C programming skills - **Programmi...",
     "university": "Nanjing University",
     "path": "operating-systems/NJUOS",
@@ -2164,8 +2164,8 @@
     "category": "operating-systems",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "南京大学蒋炎岩的操作系统课以精选阅读和 2026 年的九个 MiniLab 组织并发、虚拟化与持久化学习。",
-    "summaryEn": "Yanyan Jiang's Nanjing University operating systems course uses nine 2026 MiniLabs to teach concurrency, virtualization, and persistence."
+    "summary": "之前一直听说南大的蒋炎岩老师开设的操作系统课程讲得很好，久闻不如一见，这学期有幸在 B 站观看了蒋老师的课程视频，确实收获良多。蒋老师作为非常年轻的老师，有着丰富的一线代码的经验，因此课程讲授有着满满的 Hacker 风格，课上经常“一言不合”就在命令行里开始写代码，很多重要知识点也都配有生动直白的...",
+    "summaryEn": "I had always heard that the operating system course taught by Professor Yanyan Jiang at Nanjing University was excellent. This semester, I had the opp..."
   },
   {
     "id": "parallel-distributed-systems-CS149",
@@ -2211,8 +2211,8 @@
     "id": "programming-introduction-DeCal",
     "title": "UCB: Sysadmin DeCal",
     "titleEn": "UCB: Sysadmin DeCal",
-    "description": "# UCB: Sysadmin DeCal ## 课程简介 - 所属大学：UCB - 先修要求：无 - 编程语言：shell - 课程难度：🌟🌟🌟 - 预计学时：20小时 来自 UCB 的一门讲解 Linux 的入门课程，比起定位相同的 MIT 的公开课 Missing Semester，Decal 讲解得更加系统、也更加清晰，这也是我推荐它的主要原因。比起 Missing Semester...",
-    "descriptionEn": "# UCB: Sysadmin DeCal ## Course Introduction - Offered by: UCB - Prerequisites: None - Programming Language: Shell - Difficulty: 🌟🌟🌟 - Class Hour: 20 hours This is an introductory course on Linux f...",
+    "description": "# UCB: Sysadmin DeCal ## 课程简介 - 所属大学：UCB - 先修要求：无（需要对 Linux 系统有兴趣，具备基础计算机背景更易跟上） - 编程语言：Shell - 课程难度：🌟🌟🌟 - 预计学时：20 小时 伯克利 OCF Sysadmin DeCal 是一门 12 周、2 学分的 Linux 系统管理课程，以每周动手实验为核心。 ### 概述 资料核对：20...",
+    "descriptionEn": "# UCB: Sysadmin DeCal ## Course Introduction - Offered by: UCB - Prerequisites: None (interest in Linux systems; some CS background helpful) - Programming Language: Shell - Difficulty: 🌟🌟🌟 - Class H...",
     "university": "UCB",
     "path": "programming-introduction/DeCal",
     "programmingLanguage": "Shell",
@@ -2224,15 +2224,15 @@
     "category": "programming-introduction",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "来自 UCB 的一门讲解 Linux 的入门课程，比起定位相同的 MIT 的公开课 Missing Semester，Decal 讲解得更加系统、也更加清晰，这也是我推荐它的主要原因。比起 Missing Semester 更像是给已经开始编程但没有系统使用过这些工具的学生的查缺补漏，DeCal 更...",
-    "summaryEn": "This is an introductory course on Linux from UCB, which I find more systematic and clearer than MIT's similarly aimed open course, Missing Semester. T..."
+    "summary": "伯克利 OCF Sysadmin DeCal 是一门 12 周、2 学分的 Linux 系统管理课程，以每周动手实验为核心。",
+    "summaryEn": "UC Berkeley's OCF Sysadmin DeCal is a 12-week, 2-unit Linux systems administration course built around weekly hands-on labs."
   },
   {
     "id": "programming-introduction-MIT-Missing-Semester",
     "title": "MIT-Missing-Semester",
     "titleEn": "MIT: The Missing Semester of Your CS Education",
-    "description": "# MIT-Missing-Semester ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：shell - 课程难度：🌟🌟 - 预计学时：10 小时 正如课程名字所言：“计算机教学中消失的一个学期”，这门课将会教会你许多大学的课堂上不会涉及但却对每个 CSer 无比重要的工具或者知识点。例如 Shell 编程、命令行配置、Git、Vim、`tmux`、`ssh` 等等...",
-    "descriptionEn": "# MIT: The Missing Semester of Your CS Education ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Shell - Difficulty: 🌟🌟 - Class Hour: 10 hours Just as the course na...",
+    "description": "# MIT-Missing-Semester ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Shell - 课程难度：🌟🌟 - 预计学时：10 小时 MIT Missing Semester 讲授命令行、编辑器、Git、调试与代码发布等计算机课程常略过的实用工具技能。 ### 概述 资料核对：2026-12-21。当前版本为 2026 年课程，在 MIT 独立活动...",
+    "descriptionEn": "# MIT: The Missing Semester of Your CS Education ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Shell - Difficulty: 🌟🌟 - Class Hour: 10 hours MIT's Missing Semeste...",
     "university": "MIT",
     "path": "programming-introduction/MIT-Missing-Semester",
     "programmingLanguage": "Shell",
@@ -2244,15 +2244,15 @@
     "category": "programming-introduction",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "正如课程名字所言：“计算机教学中消失的一个学期”，这门课将会教会你许多大学的课堂上不会涉及但却对每个 CSer 无比重要的工具或者知识点。例如 Shell 编程、命令行配置、Git、Vim、tmux、ssh 等等。如果你是一个计算机小白，那么我非常建议你学习一下这门课，因为它基本涉及了本书必学工具中...",
-    "summaryEn": "Just as the course name indicated, this course will teach the missing things in the university courses. It will cover shell programming, git, vim edit..."
+    "summary": "MIT Missing Semester 讲授命令行、编辑器、Git、调试与代码发布等计算机课程常略过的实用工具技能。",
+    "summaryEn": "MIT's Missing Semester teaches the command-line, editor, Git, debugging, and shipping skills that computer science classes often leave out."
   },
   {
     "id": "programming-introduction-c-CS50",
     "title": "CS50: This is CS50x",
     "titleEn": "CS50: This is CS50x",
-    "description": "# CS50: This is CS50x ## 课程简介 - 所属大学：Harvard - 先修要求：无 - 编程语言：C, Python, SQL, HTML, CSS, JavaScript - 课程难度：🌟🌟 - 预计学时：20 小时 连续多年被哈佛大学学生评为最受欢迎的公选课程。Malan 教授上课非常有激情，撕黄页讲二分法的场面让人记忆犹新（笑）。但因为它的入门以及全校公选的属性...",
-    "descriptionEn": "# CS50: This is CS50x ## Descriptions - Offered by: Harvard - Prerequisites: None - Programming Languages: C, Python, SQL, HTML, CSS, JavaScript - Difficulty: 🌟🌟 - Class Hour: 20 hours This course ...",
+    "description": "# CS50: This is CS50x ## 课程简介 - 所属大学：Harvard - 先修要求：无 - 编程语言：C, Python, SQL, HTML, CSS, JavaScript - 课程难度：🌟🌟 - 预计学时：20 小时 哈佛 CS50x 是一门 11 周的计算机科学导论课，从 Scratch 与 C 出发，经 Python、SQL 和 Web 开发走到最终项目。 #...",
+    "descriptionEn": "# CS50: This is CS50x ## Descriptions - Offered by: Harvard - Prerequisites: None - Programming Languages: C, Python, SQL, HTML, CSS, JavaScript - Difficulty: 🌟🌟 - Class Hour: 20 hours Harvard CS50...",
     "university": "Harvard",
     "path": "programming-introduction/c/CS50",
     "programmingLanguage": "C, Python, SQL, HTML, CSS, JavaScript",
@@ -2265,15 +2265,15 @@
     "subcategory": "c",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "连续多年被哈佛大学学生评为最受欢迎的公选课程。Malan 教授上课非常有激情，撕黄页讲二分法的场面让人记忆犹新（笑）。但因为它的入门以及全校公选的属性，课程内容难度比较温和，但是课程作业质量非常高而且全部免费开源，非常适合小白入门，或者大佬休闲。",
-    "summaryEn": "This course has been voted the most popular public course by Harvard students for many years. Professor Malan is very passionate in class. I still rem..."
+    "summary": "哈佛 CS50x 是一门 11 周的计算机科学导论课，从 Scratch 与 C 出发，经 Python、SQL 和 Web 开发走到最终项目。",
+    "summaryEn": "Harvard CS50x is an eleven-week introduction to computer science that moves from Scratch and C to Python, SQL, web development, and a final project."
   },
   {
     "id": "programming-introduction-c-Duke-Coursera-Intro-C",
     "title": "Introductory C Programming Specialization",
     "titleEn": "Introductory C Programming Specialization",
-    "description": "# Introductory C Programming Specialization ## 课程简介 - 所属大学：Duke - 先修要求：无 - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 非常好的课程，自我感觉收益非常大： - 侧重基础和基本概念：如 frame、stack memory、heap memory 等讲得很透。 - 针对C最难掌握的指针，有好的练习...",
-    "descriptionEn": "# Introductory C Programming Specialization ## Descriptions - Offered by: Duke - Prerequisites: None - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 110 hours This is an excellent cours...",
+    "description": "# Introductory C Programming Specialization ## 课程简介 - 所属大学：Duke - 先修要求：无 - 编程语言：C - 课程难度：🌟🌟🌟🌟 - 预计学时：110 小时 杜克大学 Introductory C Programming 专项由四门课组成，覆盖 C 基础、编译调试、指针、动态内存与文件读写。 ### 概述 资料核对：2026-12...",
+    "descriptionEn": "# Introductory C Programming Specialization ## Descriptions - Offered by: Duke - Prerequisites: None - Programming Languages: C - Difficulty: 🌟🌟🌟🌟 - Class Hour: 110 hours Duke's Introductory C Prog...",
     "university": "Duke",
     "path": "programming-introduction/c/Duke-Coursera-Intro-C",
     "programmingLanguage": "C",
@@ -2286,15 +2286,15 @@
     "subcategory": "c",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "非常好的课程，自我感觉收益非常大： 侧重基础和基本概念：如 frame、stack memory、heap memory 等讲得很透。 针对C最难掌握的指针，有好的练习和编程来加深和强化理解。 非常好的 GDB，Valgrind 上手训练，作业也会涉及一些基本的 Git 练习。 老师建议作业用 Em...",
-    "summaryEn": "This is an excellent course which I benefited a lot from. The course teaches fundamental concepts such as frame, stack memory, heap memory, etc. There..."
+    "summary": "杜克大学 Introductory C Programming 专项由四门课组成，覆盖 C 基础、编译调试、指针、动态内存与文件读写。",
+    "summaryEn": "Duke's Introductory C Programming Specialization is a four-course sequence on C fundamentals, compilation, debugging, pointers, memory, and files."
   },
   {
     "id": "programming-introduction-cpp-AUT1400",
     "title": "Amirkabir University of Technology 1400-2: Advanced Programming Course",
     "titleEn": "Amirkabir University of Technology 1400-2: Advanced Programming Course",
-    "description": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## 课程简介 - 所属大学：Amirkabir University of Technology - 先修要求：无 - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：50 小时 无意中发现的一个 C++ 课程。课程的 homework...",
-    "descriptionEn": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## Course Introduction - Offered by: Amirkabir University of Technology - Prerequisites: None - Programming Language: C++ - C...",
+    "description": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## 课程简介 - 所属大学：Amirkabir University of Technology - 先修要求：未注明（作业默认具备 C++ 基础） - 编程语言：C++ - 课程难度：🌟🌟🌟🌟🌟 - 预计学时：50 小时 阿米尔卡比尔理工大学的...",
+    "descriptionEn": "# Amirkabir University of Technology 1400-2: Advanced Programming Course ## Course Introduction - Offered by: Amirkabir University of Technology - Prerequisites: None stated (assignments assume C++ ...",
     "university": "Amirkabir University of Technology",
     "path": "programming-introduction/cpp/AUT1400",
     "programmingLanguage": "C++",
@@ -2307,15 +2307,15 @@
     "subcategory": "cpp",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "无意中发现的一个 C++ 课程。课程的 homework 质量很高，每个 homework 相互独立结构简单，且有完善的单元测试，非常适合用来学习 C++ 的编程。本课程共 7 个 homework，如下所示： 实现一个 Matrix 类以及相关函数。 实现一个模拟加密货币客户端/服务端执行过程的程...",
-    "summaryEn": "This is an accidentally discovered C++ course. The quality of the homework assignments is outstanding, with each being independently structured and si..."
+    "summary": "阿米尔卡比尔理工大学的 AP1400-2 课程公开了 6 个 C++ 作业和 1 个 Python 3 作业。C++ 作业配套 CMake、GoogleTest 与 Docker。",
+    "summaryEn": "Amirkabir University's AP1400-2 publishes six C++ assignments and one Python 3 assignment. The C++ work uses CMake, GoogleTest, and Docker."
   },
   {
     "id": "programming-introduction-cpp-CS106B_CS106X",
     "title": "Stanford CS106B/X: Programming Abstractions in C++",
     "titleEn": "Stanford CS106B/X: Programming Abstractions in C++",
-    "description": "# Stanford CS106B/X: Programming Abstractions in C++ ## 课程简介 - 所属大学：Stanford - 先修要求：计算机基础 (CS50/CS106A/CS61A or equivalent) - 编程语言：C++ - 课程难度：🌟🌟 - 预计学时：50-70 小时 Stanford 的进阶编程课，CS106X 在难度和深度上会比 CS1...",
-    "descriptionEn": "# Stanford CS106B/X: Programming Abstractions in C++ ## Descriptions - Offered by: Stanford - Prerequisites: CS50/CS106A/CS61A or equivalent - Programming Languages: C++ - Difficulty: 🌟🌟 - Class Hou...",
+    "description": "# Stanford CS106B/X: Programming Abstractions in C++ ## 课程简介 - 所属大学：Stanford - 先修要求：计算机基础（CS106A 或同等编程基础；CS50、CS61A 可作替代） - 编程语言：C++ - 课程难度：🌟🌟 - 预计学时：50-70 小时 斯坦福 CS106B/X 以 C++ 编程作业为主线，讲授递归、数据抽象、指...",
+    "descriptionEn": "# Stanford CS106B/X: Programming Abstractions in C++ ## Descriptions - Offered by: Stanford - Prerequisites: CS106A or equivalent programming experience (CS50/CS61A acceptable) - Programming Languag...",
     "university": "Stanford",
     "path": "programming-introduction/cpp/CS106B_CS106X",
     "programmingLanguage": "C++",
@@ -2328,15 +2328,15 @@
     "subcategory": "cpp",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "Stanford 的进阶编程课，CS106X 在难度和深度上会比 CS106B 有所提高，但主体内容类似。主要通过 C++ 语言让学生在实际的编程作业里培养通过编程抽象解决实际问题的能力，同时也会涉及一些简单的数据结构和算法的知识，但总体来说没有一门专门的数据结构课那么系统。 课程内容包括很多基础但...",
-    "summaryEn": "CS106B/X are advanced programming courses at Stanford. CS106X is more difficult and in-depth than CS106B, but the main content is similar. Based on pr..."
+    "summary": "斯坦福 CS106B/X 以 C++ 编程作业为主线，讲授递归、数据抽象、指针、链表结构、树、哈希与算法分析。",
+    "summaryEn": "Stanford CS106B/X teaches C++, recursion, data abstraction, pointers, linked structures, and algorithm analysis through assignment-driven programming."
   },
   {
     "id": "programming-introduction-cpp-CS106L",
     "title": "CS106L: Standard C++ Programming",
     "titleEn": "CS106L: Stanford C++ Programming",
-    "description": "# CS106L: Standard C++ Programming ## 课程简介 - 所属大学：Stanford - 先修要求：最好掌握至少一门编程语言 - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：20 小时 我从大一开始一直都是写的 C++ 代码，直到学完这门课我才意识到，我写的 C++ 代码大概只是 C 语言 + `cin`/`cout` 而已。 这门课会深入到很多标...",
-    "descriptionEn": "# CS106L: Stanford C++ Programming ## Descriptions - Offered by: Stanford - Prerequisites: better if you are already proficient in a programming language - Programming Languages: C++ - Difficulty: 🌟...",
+    "description": "# CS106L: Standard C++ Programming ## 课程简介 - 所属大学：Stanford - 先修要求：CS106B/X 或同等编程基础（函数、类） - 编程语言：C++ - 课程难度：🌟🌟🌟 - 预计学时：20 小时 斯坦福 CS106L 是一门 1 学分的现代 C++ 课程，覆盖类型、模板、容器、迭代器、lambda、移动语义与 RAII。 ### 概述 ...",
+    "descriptionEn": "# CS106L: Stanford C++ Programming ## Descriptions - Offered by: Stanford - Prerequisites: CS106B/X or equivalent programming fundamentals (functions, classes) - Programming Languages: C++ - Difficu...",
     "university": "Stanford",
     "path": "programming-introduction/cpp/CS106L",
     "programmingLanguage": "C++",
@@ -2349,15 +2349,15 @@
     "subcategory": "cpp",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "我从大一开始一直都是写的 C++ 代码，直到学完这门课我才意识到，我写的 C++ 代码大概只是 C 语言 + cin/cout 而已。 这门课会深入到很多标准 C++ 的特性和语法，让你编写出高质量的 C++ 代码。例如 auto binding, uniform initialization, l...",
-    "summaryEn": "I've been writing C++ code since freshman year, and it wasn't until I finished this class that I realized the C++ code I was writing was probably just..."
+    "summary": "斯坦福 CS106L 是一门 1 学分的现代 C++ 课程，覆盖类型、模板、容器、迭代器、lambda、移动语义与 RAII。",
+    "summaryEn": "Stanford CS106L is a one-unit modern C++ course covering types, templates, containers, iterators, lambdas, move semantics, and RAII."
   },
   {
     "id": "programming-introduction-functional-CS3110",
     "title": "CS3110：OCaml Programming Correct + Efficient + Beautiful",
     "titleEn": "CS3110：OCaml Programming Correct + Efficient + Beautiful",
-    "description": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## 课程简介 - 所属大学：Cornell - 先修要求：了解一门命令式编程语言，类C语言 - 编程语言：OCaml - 课程难度：🌟🌟🌟 - 预计学时：40 小时 ### 课程评价： modern SICP 如果说编程入门的最好的课程是 SICP。在其之后，就是 CS3...",
-    "descriptionEn": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## Descriptions - Offered by: Cornell University - Prerequisites: basic knowledge about imperative programming，such as C, Python, Java - Pr...",
+    "description": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## 课程简介 - 所属大学：Cornell - 先修要求：具备一门主流命令式语言（如 C、Python、Java）的编程基础，了解基础离散数学更佳 - 编程语言：OCaml - 课程难度：🌟🌟🌟 - 预计学时：40 小时 康奈尔 CS3110 以 OCaml 讲授函数式编程...",
+    "descriptionEn": "# CS3110：OCaml Programming Correct + Efficient + Beautiful ## Descriptions - Offered by: Cornell University - Prerequisites: Prior experience in a mainstream imperative language (e.g., C, Python, Ja...",
     "university": "Cornell University",
     "path": "programming-introduction/functional/CS3110",
     "programmingLanguage": "OCaml",
@@ -2370,15 +2370,15 @@
     "subcategory": "functional",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "如果说编程入门的最好的课程是 SICP。在其之后，就是 CS3110。 如果你不知道什么叫函数式编程语言，或者只是听过这个名词，那么这门课程，正如它的名字，会让你体会到什么叫正确，高效和美。 CS3110 不仅局限于函数式编程，更是将理论和实用充分结合。课程内容更进一步，涵盖了 OCaml 语言基础...",
-    "summaryEn": "If the best course for getting started with programming is SICP, then following it is CS3110. If you are unfamiliar with what a functional programming..."
+    "summary": "康奈尔 CS3110 以 OCaml 讲授函数式编程、数据抽象、正确性证明、数据结构与解释器实现。",
+    "summaryEn": "Cornell CS3110 teaches OCaml, functional programming, data abstraction, correctness proofs, data structures, and interpreters."
   },
   {
     "id": "programming-introduction-functional-Haskell-MOOC",
     "title": "Haskell MOOC",
     "titleEn": "Haskell MOOC",
-    "description": "# Haskell MOOC ## 课程简介 - 所属大学：University of Helsinki - 先修要求：无 - 编程语言：Haskell - 课程难度：🌟🌟 - 预计学时：因人而异 函数式编程正在越来越多的融合入现代编程语言。Java 的 Streams，JavaScript 的 Promises，以及在 ECMAScript 草案阶段的 Record & Tuple。在学习...",
-    "descriptionEn": "# Haskell MOOC ## Descriptions - Offered by: University of Helsinki - Prerequisites: None - Programming Languages: Haskell - Difficulty: 🌟🌟 - Class Hour: Varying according to the learner Functional...",
+    "description": "# Haskell MOOC ## 课程简介 - 所属大学：University of Helsinki - 先修要求：无（掌握一门编程语言更易上手；完成练习需要命令行与基础 Git） - 编程语言：Haskell - 课程难度：🌟🌟 - 预计学时：因人而异 赫尔辛基大学的 Haskell MOOC 是一门自定进度的两段式函数式编程与 Haskell 课程，共 16 讲并公开全部练习。 #...",
+    "descriptionEn": "# Haskell MOOC ## Descriptions - Offered by: University of Helsinki - Prerequisites: None (knowing one programming language helps; command line and basic Git are needed for exercises) - Programming ...",
     "university": "University of Helsinki",
     "path": "programming-introduction/functional/Haskell-MOOC",
     "programmingLanguage": "Haskell",
@@ -2391,14 +2391,14 @@
     "subcategory": "functional",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "函数式编程正在越来越多的融合入现代编程语言。Java 的 Streams，JavaScript 的 Promises，以及在 ECMAScript 草案阶段的 Record & Tuple。在学习这些内容时，我总是感觉我在死记它们这些 api 的行为，虽然能够使用它们写出一些程序，但总感觉不到掌握了...",
-    "summaryEn": "Functional programming is increasingly being integrated into modern programming languages. Streams in Java, Promises in JavaScript, and Record & Tuple..."
+    "summary": "赫尔辛基大学的 Haskell MOOC 是一门自定进度的两段式函数式编程与 Haskell 课程，共 16 讲并公开全部练习。",
+    "summaryEn": "Helsinki's Haskell MOOC is a self-paced, two-part course on functional programming and Haskell, with 16 lectures and open exercises."
   },
   {
     "id": "programming-introduction-java-COS126",
     "title": "Princeton COS 126: Computer Science — An Interdisciplinary Approach",
     "titleEn": "Princeton COS 126: Computer Science — An Interdisciplinary Approach",
-    "description": "# Princeton COS 126: Computer Science — An Interdisciplinary Approach ## 课程简介 - 所属大学：Princeton - 先修要求：无需编程基础，高中数学即可 - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：80 小时 COS 126 是普林斯顿大学的计算机科学入门课，强调用编程解决科学、工程和日常问题。课程从...",
+    "description": "# Princeton COS 126: Computer Science — An Interdisciplinary Approach ## 课程简介 - 所属大学：Princeton - 先修要求：无需编程基础，高中数学即可 - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：80 小时 普林斯顿 COS 126 以 Java 与科学、工程和日常应用为线索，介绍计算机科学入门、数...",
     "descriptionEn": "# Princeton COS 126: Computer Science — An Interdisciplinary Approach ## Descriptions - Offered by: Princeton - Prerequisites: No prior programming experience; high-school mathematics is sufficient ...",
     "university": "Princeton",
     "path": "programming-introduction/java/COS126",
@@ -2412,15 +2412,15 @@
     "subcategory": "java",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "COS 126 是普林斯顿大学的计算机科学入门课，强调用编程解决科学、工程和日常问题。课程从 Java 基础开始，逐步覆盖函数与模块、面向对象编程、基础数据结构、算法分析以及计算理论，适合第一次系统学习编程的同学。 课程的优势是配套资源完整：官方 Booksite 提供讲义、代码、练习和编程作业，C...",
-    "summaryEn": "COS 126 is Princeton University's introductory computer science course. It teaches programming as a practical tool for solving problems in science, en..."
+    "summary": "普林斯顿 COS 126 以 Java 与科学、工程和日常应用为线索，介绍计算机科学入门、数据结构与算法分析。",
+    "summaryEn": "Princeton COS 126 introduces computer science through Java and applied problems in science, engineering, and everyday life."
   },
   {
     "id": "programming-introduction-java-MIT 6.092",
     "title": "MIT 6.092: Introduction To Programming In Java",
     "titleEn": "MIT 6.092: Introduction To Programming In Java",
-    "description": "# MIT 6.092: Introduction To Programming In Java ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：少于 15 小时 MIT 的 Java 入门课程，不需要有任何编程基础也可以开始学习。一节课是一小时 Lec （知识点讲解）+一小时 Lab （代码训练），整个课程是七节课。虽说是十...",
-    "descriptionEn": "# MIT 6.092: Introduction To Programming In Java ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Java - Difficulty: 🌟🌟 - Class Hour: less than 15 hours MIT's Java i...",
+    "description": "# MIT 6.092: Introduction To Programming In Java ## 课程简介 - 所属大学：MIT - 先修要求：无硬性要求（具备一定编程经验更易上手） - 编程语言：Java - 课程难度：🌟🌟 - 预计学时：少于 15 小时 MIT 6.092 是 January IAP 的 Java 与软件工程入门课，由 7 讲短课、实验和 7 个小型编程作业组成。...",
+    "descriptionEn": "# MIT 6.092: Introduction To Programming In Java ## Descriptions - Offered by: MIT - Prerequisites: None required; some prior programming experience helpful - Programming Languages: Java - Difficult...",
     "university": "MIT",
     "path": "programming-introduction/java/MIT 6.092",
     "programmingLanguage": "Java",
@@ -2433,14 +2433,14 @@
     "subcategory": "java",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "MIT 的 Java 入门课程，不需要有任何编程基础也可以开始学习。一节课是一小时 Lec （知识点讲解）+一小时 Lab （代码训练），整个课程是七节课。虽说是十四个小时的课时，真正学起来却很快，一天其实差不多就能结束。感觉是比较适合新手上手的强度。 课程内容包括了： 快速入门 Java 所需的基...",
-    "summaryEn": "MIT's Java introductory course is suitable for beginners with no programming background. Each session consists of one hour of lecture (knowledge expla..."
+    "summary": "MIT 6.092 是 January IAP 的 Java 与软件工程入门课，由 7 讲短课、实验和 7 个小型编程作业组成。",
+    "summaryEn": "MIT 6.092 is a January IAP introduction to Java, pairing seven short lectures and labs with seven small programming assignments."
   },
   {
     "id": "programming-introduction-python-CS50P",
     "title": "CS50P Introduction to Programming with Python",
     "titleEn": "CS50P Introduction to Programming with Python",
-    "description": "# CS50P Introduction to Programming with Python ## 课程简介 - 所属大学：Harvard University - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：30-40 hours CS50的番外篇，依旧由 David J. Malan 授课。在该课程中你将学会 Python 的基础与进阶语法，以及各种 “...",
+    "description": "# CS50P Introduction to Programming with Python ## 课程简介 - 所属大学：Harvard University - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：30-40 小时 哈佛 CS50P 是一门 10 周的 Python 入门课，覆盖函数、控制流、异常、库、测试、文件、正则表达式与面向对象编程。 #...",
     "descriptionEn": "# CS50P Introduction to Programming with Python ## Descriptions - Offered by: Harvard University - Prerequisites: No prerequisites - Programming Languages: Python - Difficulty: 🌟🌟 - Class Hour: 30-4...",
     "university": "Harvard University",
     "path": "programming-introduction/python/CS50P",
@@ -2454,19 +2454,19 @@
     "subcategory": "python",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CS50的番外篇，依旧由 David J. Malan 授课。在该课程中你将学会 Python 的基础与进阶语法，以及各种 “Pythonic” 的编程方法。此外对于 Python 特色的代码库、代码测试以及错误处理，该课程也会较为深入地探究。 该课程无需任何编程基础，且相对平易近人。适合所有想要快...",
-    "summaryEn": "One of the CS50 families, taught by David J. Malan. You'll learn how to program in Python and \"Pythonic\" ways to deal with everything. The course also..."
+    "summary": "哈佛 CS50P 是一门 10 周的 Python 入门课，覆盖函数、控制流、异常、库、测试、文件、正则表达式与面向对象编程。",
+    "summaryEn": "Harvard CS50P is a ten-week Python introduction covering functions, control flow, exceptions, libraries, tests, files, regex, and classes."
   },
   {
     "id": "programming-introduction-python-CS61A",
     "title": "CS61A: Structure and Interpretation of Computer Programs",
     "titleEn": "CS61A: Structure and Interpretation of Computer Programs",
-    "description": "# CS61A: Structure and Interpretation of Computer Programs ## 课程简介 - 所属大学：UC Berkeley - 先修要求：无 - 编程语言：Python, Scheme, SQL - 课程难度：🌟🌟🌟 - 预计学时：50 小时 伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。 CS61 系列是伯克利 CS ...",
-    "descriptionEn": "# CS61A: Structure and Interpretation of Computer Programs ## Descriptions - Offered by: UC Berkeley - Prerequisites: None - Programming Languages: Python, Scheme, SQL - Difficulty: 🌟🌟 - Class Hour:...",
+    "description": "# CS61A: Structure and Interpretation of Computer Programs ## 课程简介 - 所属大学：UC Berkeley - 先修要求：Math 1A 可同时修读；无正式编程先修要求 - 编程语言：Python, Gleam, SQL, JavaScript（TypeScript 可选） - 课程难度：🌟🌟🌟 - 预计学时：50 小时 伯克利...",
+    "descriptionEn": "# CS61A: Structure and Interpretation of Computer Programs ## Descriptions - Offered by: UC Berkeley - Prerequisites: Math 1A corequisite (may be taken concurrently); no formal programming prerequis...",
     "university": "UC Berkeley",
     "path": "programming-introduction/python/CS61A",
-    "programmingLanguage": "Python, Scheme, SQL",
-    "difficulty": "Beginner",
+    "programmingLanguage": "Python, Gleam, SQL, JavaScript (TypeScript optional)",
+    "difficulty": "Intermediate",
     "duration": {
       "value": 50,
       "originalText": "50 hours"
@@ -2475,15 +2475,15 @@
     "subcategory": "python",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "伯克利 CS61 系列的第一门课程，也是我的 Python 入门课。 CS61 系列是伯克利 CS 专业的入门课，其中： CS61A: 强调抽象，让学生掌握用程序来解决实际问题，而不关注底层的硬件细节。 CS61B: 注重算法与数据结构以及大规模程序的构建，学生会用 Java 语言结合算法与数据结构...",
-    "summaryEn": "This is the first course in the Berkeley CS61 series, and my introductory course to Python. The CS61 series is composed of introductory courses to the..."
+    "summary": "伯克利 CS61A 以抽象、递归、数据结构、对象、Gleam 解释器与 SQL 为主线，是编程入门系列的核心课程。",
+    "summaryEn": "UC Berkeley CS61A is a first programming course built around abstraction, recursion, data structures, objects, interpreters in Gleam, and SQL."
   },
   {
     "id": "programming-introduction-python-MIT6.100L",
     "title": "MIT6.100L: Introduction to CS and Programming using Python",
     "titleEn": "MIT6.100L: Introduction to CS and Programming using Python",
-    "description": "# MIT6.100L: Introduction to CS and Programming using Python ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：50h+ 这门课程是自2022年 MIT 课程改革以来，电气工程与计算机科学系的[计算机科学与工程](https://www.eecs.mit.edu/a...",
-    "descriptionEn": "# MIT6.100L: Introduction to CS and Programming using Python ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Python - Difficulty: 🌟🌟 - Class Hour: 50 hours+ This co...",
+    "description": "# MIT6.100L: Introduction to CS and Programming using Python ## 课程简介 - 所属大学：MIT - 先修要求：无 - 编程语言：Python - 课程难度：🌟🌟 - 预计学时：50h+ MIT 6.100L 是一门全学期的 Python 计算机科学与编程入门课，以较慢节奏覆盖 6.100A 的内容，面向几乎没有编程经验的学习者。...",
+    "descriptionEn": "# MIT6.100L: Introduction to CS and Programming using Python ## Descriptions - Offered by: MIT - Prerequisites: None - Programming Languages: Python - Difficulty: 🌟🌟 - Class Hour: 50 hours+ MIT 6.1...",
     "university": "MIT",
     "path": "programming-introduction/python/MIT6.100L",
     "programmingLanguage": "Python",
@@ -2496,15 +2496,15 @@
     "subcategory": "python",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "这门课程是自2022年 MIT 课程改革以来，电气工程与计算机科学系的计算机科学与工程、人工智能与决策和电气工程与计算专业的入门必修编程课(与 6.100A 二选一)。课程涵盖了 6.100A 的全部内容，课程主题包括计算的基本概念、Python 编程语言、简单的算法和数据结构、测试与调试以及算法复...",
-    "summaryEn": "This course, introduced as part of MIT's 2022 curriculum reform, is a required introductory programming course offered by the Department of Electrical..."
+    "summary": "MIT 6.100L 是一门全学期的 Python 计算机科学与编程入门课，以较慢节奏覆盖 6.100A 的内容，面向几乎没有编程经验的学习者。",
+    "summaryEn": "MIT 6.100L is a full-semester Python introduction to computer science that slows the pace of 6.100A for learners with little experience."
   },
   {
     "id": "programming-introduction-rust-CS110L",
     "title": "CS110L: Safety in Systems Programming",
     "titleEn": "CS110L: Safety in Systems Programming",
-    "description": "# CS110L: Safety in Systems Programming ## 课程简介 - 所属大学：Stanford - 先修要求：最好有一定的编程背景并对计算机系统有初步的认识。 - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：30 小时 在这门课中你将会学习 Rust 这门神奇的语言。 如果你学过 C 并接触过一些系统编程的话，应该对 C 的内存泄漏以及指针的危险...",
-    "descriptionEn": "# CS110L: Safety in Systems Programming ## Descriptions - Offered by: Stanford - Prerequisites: basic knowledge about programming and computer system - Programming Languages: Rust - Difficulty: 🌟🌟🌟 ...",
+    "description": "# CS110L: Safety in Systems Programming ## 课程简介 - 所属大学：Stanford - 先修要求：具备编程与计算机系统基础知识（有 CS107/CS110 背景更佳）；不要求 Rust 基础 - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：30 小时 斯坦福 CS110L 用 Rust 讲授内存安全、所有权、错误处理、并发与系统编程，配...",
+    "descriptionEn": "# CS110L: Safety in Systems Programming ## Descriptions - Offered by: Stanford - Prerequisites: Basic programming and computer systems knowledge (CS107/CS110 background helpful); no prior Rust requi...",
     "university": "Stanford",
     "path": "programming-introduction/rust/CS110L",
     "programmingLanguage": "Rust",
@@ -2517,15 +2517,15 @@
     "subcategory": "rust",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "在这门课中你将会学习 Rust 这门神奇的语言。 如果你学过 C 并接触过一些系统编程的话，应该对 C 的内存泄漏以及指针的危险有所耳闻，但 C 的底层特性以及高效仍然让它在系统级编程中无法被例如 Java 等自带垃圾收集机制的高级语言所替代。而 Rust 的目标则是希望在 C 的高效基础上，弥补其...",
-    "summaryEn": "In this course, you will learn a fantastic language, Rust. If you have studied C and have some knowledge of systems programming, you should have heard..."
+    "summary": "斯坦福 CS110L 用 Rust 讲授内存安全、所有权、错误处理、并发与系统编程，配每周练习和两个项目。",
+    "summaryEn": "Stanford CS110L teaches memory safety, ownership, error handling, concurrency, and systems programming in Rust through exercises and two projects."
   },
   {
     "id": "programming-introduction-rust-cs220",
     "title": "CS220: Programming Principles",
     "titleEn": "CS220: Programming Principles",
-    "description": "# CS220: Programming Principles ## 课程简介 - 所属大学：KAIST - 先修要求：其他任何一门编程语言 - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：40 小时 来自 KAIST 的 [Jeehoon Kang](https://cp.kaist.ac.kr/jeehoon.kang) 以及他所领导的 [Concurrency and Pa...",
-    "descriptionEn": "# CS220: Programming Principles ## Descriptions - Offered by: KAIST - Prerequisites: Any programming language - Programming Languages: Rust - Difficulty: 🌟🌟🌟 - Class Hour: 40 hours [Jeehoon Kang](h...",
+    "description": "# CS220: Programming Principles ## 课程简介 - 所属大学：KAIST - 先修要求：建议具备基础编程（CS101）与命题证明（MAS101） - 编程语言：Rust - 课程难度：🌟🌟🌟 - 预计学时：40 小时 KAIST CS220 用 Rust 讲授类型、正确性、所有权、函数、迭代器、并发与并行等编程原理。 ### 概述 资料核对：2026-12...",
+    "descriptionEn": "# CS220: Programming Principles ## Descriptions - Offered by: KAIST - Prerequisites: Basic programming (CS101) and propositional proofs (MAS101) recommended - Programming Languages: Rust - Difficult...",
     "university": "KAIST",
     "path": "programming-introduction/rust/cs220",
     "programmingLanguage": "Rust",
@@ -2538,15 +2538,15 @@
     "subcategory": "rust",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "来自 KAIST 的 Jeehoon Kang 以及他所领导的 Concurrency and Parallelism Laboratory 实验室似乎是 Rust 语言的忠实拥趸，csidy 之中的 CS431 和 CS420 都是他们的杰作。自然，他们肯定会开发一款针对 Rust 的入门课程，也...",
-    "summaryEn": "Jeehoon Kang from KAIST and his Concurrency and Parallelism Laboratory appear to be strong advocates of the Rust programming language. Their contribut..."
+    "summary": "KAIST CS220 用 Rust 讲授类型、正确性、所有权、函数、迭代器、并发与并行等编程原理。",
+    "summaryEn": "KAIST CS220 teaches programming principles in Rust across types, correctness, ownership, functions, iterators, concurrency, and parallelism."
   },
   {
     "id": "programming-introduction-rust-cs431",
     "title": "CS431: Concurrent Programming",
     "titleEn": "CS431: Concurrent Programming",
-    "description": "# CS431: Concurrent Programming ## 课程简介 - 所属大学：KAIST - 先修要求：Rust 编程基础与对并发的初步了解 - 编程语言：Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 CS431是一门讨论并发编程的课程，主要使用 Rust 语言。课程内容主要包括理论与实践两个部分。理论部分聚焦于建立并发情形下的编程模型，而实践部分则主要是理解 ...",
-    "descriptionEn": "# CS431: Concurrent Programming ## Descriptions - Offered by: KAIST - Prerequisites: Basic Understanding of Concurrency and Rust Programming - Programming Languages: Rust - Difficulty: 🌟🌟🌟🌟 - Class ...",
+    "description": "# CS431: Concurrent Programming ## 课程简介 - 所属大学：KAIST - 先修要求：强烈建议修过 CS206 数据结构、CS230 或 CS330 系统课程、CS220 或 CS320 编程原理与 MAS101；具备 Rust 基础更佳 - 编程语言：Rust - 课程难度：🌟🌟🌟🌟 - 预计学时：50 小时 KAIST CS431 用 Rust 讲授并发...",
+    "descriptionEn": "# CS431: Concurrent Programming ## Descriptions - Offered by: KAIST - Prerequisites: Strongly recommended: CS206 data structures, CS230 or CS330 systems, CS220 or CS320 programming principles, and M...",
     "university": "KAIST",
     "path": "programming-introduction/rust/cs431",
     "programmingLanguage": "Rust",
@@ -2559,8 +2559,8 @@
     "subcategory": "rust",
     "hasChineseVersion": true,
     "hasEnglishVersion": true,
-    "summary": "CS431是一门讨论并发编程的课程，主要使用 Rust 语言。课程内容主要包括理论与实践两个部分。理论部分聚焦于建立并发情形下的编程模型，而实践部分则主要是理解 Rust 相关库中锁与无锁数据结构的实现原理。 这门课程同时配有一系列代码量不大但并不简单的作业来巩固你对并发编程的理解，从基于锁的并发安...",
-    "summaryEn": "CS431 is a course about concurrent programming, mainly using Rust. The course consists of two parts: theory and practice. The theory part focuses on b..."
+    "summary": "KAIST CS431 用 Rust 讲授并发编程，涵盖锁与无锁数据结构、原子操作、hazard pointer 与行为导向并发。",
+    "summaryEn": "KAIST CS431 covers concurrency in Rust: lock-based and lock-free data structures, atomics, hazard pointers, and behaviour-oriented concurrency."
   },
   {
     "id": "programming-languages-design-CS242",

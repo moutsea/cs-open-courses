@@ -4,89 +4,25 @@
 
 - 所属大学：ETH Zurich
 - 先修要求：[DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/)
-- 编程语言：C/C++，Verilog
+- 编程语言：C/C++，verilog
 - 课程难度：🌟🌟🌟🌟
 - 预计学时：70 小时 +
 
-苏黎世联邦理工的计算机体系结构课把类 MIPS 流水线处理器、周期精确 C 模拟器与存储系统/PIM 实验结合起来。
+讲解计算机体系结构，授课教师是 Onur Mutlu 教授。本课程根据课程描述应该是[DDCA](https://csdiy.wiki/%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/DDCA/)的进阶课程，课程目标是学习如何为类MIPS处理器设计控制和数据通路硬件，如何通过流水线和简单的超标量执行使机器指令同时执行，以及如何设计快速的内存和存储系统。根据同学反馈，从课程本身的难度上说，至少高于 CS61C ，课程的部分内容十分前沿，B站搬运UP主建议大家作为卡内基梅隆大学18-447的补充。所提供的阅读材料十分丰富，相当于听了一学期讲座。
 
-### 概述
+以下是官网的介绍：
+>We will learn the fundamental concepts of the different parts of modern computing systems, as well as the latest major research topics in Industry and Academia. We will extensively cover memory systems (including DRAM and new Non-Volatile Memory technologies, memory controllers, flash memory), new paradigms like processing-in-memory, parallel computing systems (including multicore processors, coherence and consistency, GPUs), heterogeneous computing, interconnection networks, specialized systems for major data-intensive workloads (e.g. graph analytics, bioinformatics, machine learning), etc. We will focus on fundamentals as well as cutting-edge research. Significant attention will be given to real-life examples and tradeoffs, as well as critical analysis of modern computing systems.
 
-2026-12-21 核对。当前学期为 Fall 2026（227-2210-00L），由 Onur Mutlu 与 Konstantina Koliogeorgi、Konstantinos Kanellopoulos 及助教团队讲授。官方描述涵盖类 MIPS 处理器的控制与数据通路设计、流水线与简单超标量执行，以及存储系统设计；实验用 SystemVerilog 完成寄存器传输级实现，并用 C 编写周期精确模拟器。Fall 2026 实验页（最后修改于 2026-12-06）列出 4 个实验与 1 个加分实验，主题分别是存储层次、真实存内计算架构编程、基于 Ramulator2 的访存请求调度、高级虚拟内存特性与硬件预取。讲义、实验代码、日程、阅读材料与考试页公开；Moodle 提交与问答论坛需要 ETH 账号。Fall 2025 与 Fall 2022 归档仍可访问。
+编程实践采取 Verilog 设计和模拟类 MIPS 流水线处理器的寄存器传输（RT）实现，以此加强对理论课程的理解。因此前几个实验会有 verilog 的 CPU 流水线编程。同时还将使用C语言开发一个周期精确的处理器模拟器，并使用该模拟器探索处理器设计选项。
 
-## 每周自学计划
-
-### 第 1 周：指令集与性能基础
-
-- **主题：** 指令集架构、性能公式、Amdahl 定律与指令混合分析。
-- **练习：** 在多种主频与并行度假设下计算工作负载的 CPI 与加速比，并与 Fall 2026 讲义核对。
-- **可检查产出：** 写明假设、公式和推导的性能模型，附主频/CPI 敏感性曲线。
-
-### 第 2 周：单周期数据通路与控制
-
-- **主题：** 数据通路部件、控制信号，以及类 MIPS 指令的执行过程。
-- **练习：** 推演 add、load、store、branch 通过单周期数据通路的路径，列出全部控制信号。
-- **可检查产出：** 控制信号表与数据通路图，并用一段手算指令序列验证。
-
-### 第 3 周：流水线与冒险
-
-- **主题：** 流水级、结构/数据/控制冒险、前递与停顿。
-- **练习：** 对有/无前递的同一小段指令流逐步执行，统计停顿周期并计算加速比。
-- **可检查产出：** 逐周期流水线表，标注冒险类型并给出 IPC 计算。
-
-### 第 4 周：超标量与乱序执行
-
-- **主题：** 多发射、寄存器重命名、分支预测与异常。
-- **练习：** 对同一依赖图比较顺序、记分牌与乱序调度方案。
-- **可检查产出：** 三种模型的调度表，含执行周期、重命名寄存器以及每次停顿的原因。
-
-### 第 5 周：Cache、DRAM 与存储层次
-
-- **主题：** Cache 组织、相联度、替换策略、写策略、DRAM 结构与内存控制器。
-- **练习：** 用小段访存轨迹模拟 Cache，计算命中率、缺失数与平均访存时间，并与存储层次实验联系。
-- **可检查产出：** 包含命中率表、AMAT 计算与冲突/容量缺失说明的 Cache 仿真报告。
-
-### 第 6 周：存内计算与访存调度
-
-- **主题：** 近数据/存内计算架构、访存请求调度、行缓冲局部性与公平性/QoS 权衡。
-- **练习：** 阅读 Fall 2026 Lab 2 与 Lab 3 讲义，运行给定模拟器，在提供的轨迹上比较两种调度策略。
-- **可检查产出：** 延迟、吞吐与公平性指标图表，并说明某策略胜出的原因。
-
-### 第 7 周：虚拟内存与预取
-
-- **主题：** 地址转换、TLB、页表遍历、大页与硬件预取器。
-- **练习：** 完成 Lab 4 与加分 Lab 5 讲义；在一条轨迹上建模 TLB 覆盖范围与预取准确率。
-- **可检查产出：** TLB/页表遍历计算，以及报告覆盖率、准确率与及时性的预取评估表。
-
-### 第 8 周：并行系统与复习
-
-- **主题：** 多核处理器、Cache 一致性、内存一致性、GPU、互连网络与数据密集型系统。
-- **练习：** 用小例子总结一致性与内存模型协议，复习阅读材料并限时完成一套往年考试。
-- **可检查产出：** 连接一致性、内存模型与存储系统权衡的概念图，以及订正后的往年考试答卷。
-
-## 项目与练习
-
-### 官方 Fall 2026 实验
-
-Fall 2026 实验提供公开讲义与代码压缩包；提交与问答在 Moodle 上完成，自学者可以完成编码与测量，但无法提交计分。
-
-- **实验 1（存储层次，截止 22.10）：** 步骤：阅读讲义、构建给定代码、运行基线负载并比较不同层次配置。检查：报告给出实测结果，并指出在所选指标下权衡最好的配置。易错点：混用模拟器单位、忽略预热效应、比较时使用不同轨迹。
-- **实验 2（真实存内计算架构编程，截止 6.11）：** 步骤：阅读 PIM API 与起始代码，把工作负载移植到 PIM 执行模型，在小输入上验证正确性再测量加速比。检查：结果与 CPU 参考一致并报告性能数据。易错点：假设主机内存访问免费、漏算数据搬运开销。
-- **实验 3（访存请求调度，截止 21.11）：** 步骤：构建基于 Ramulator2 的模拟器，运行给定轨迹并评估调度策略。检查：吞吐、延迟与公平性数字可复现，且解释权衡。易错点：比较时改变队列深度或轨迹长度。
-- **实验 4（高级虚拟内存特性，截止 04.12）：** 步骤：阅读讲义，启用相应地址转换机制，运行负载并分析页表遍历/TLB 行为。检查：功能测试通过，报告量化每个机制的影响。易错点：只统计 TLB 命中而忽略页表遍历代价、忽略大页对齐限制。
-- **加分实验 5（硬件数据预取器设计与分析，截止 06.01）：** 步骤：实现指定预取器，收集覆盖率/准确率指标并与基线对比。检查：实现通过给定检查，评估表完整。易错点：只针对一条轨迹过拟合、只报准确率而不报及时性。
-
-### 讲义编程实践
-
-课程描述还包含 SystemVerilog 寄存器传输级类 MIPS 流水线与周期精确 C 模拟器。如果 Fall 2026 实验侧重存储系统，可自行实现一个小型流水线数据通路或 C 模拟器，并标注为自拟练习；实验讲义应保持同一学期配套版本。
 
 ## 课程资源
 
-- 课程网站：[Fall 2026 当前学期](https://safari.ethz.ch/architecture/fall2026/doku.php?id=start)、[Fall 2025 归档](https://safari.ethz.ch/architecture/fall2025/doku.php?id=start)、[Fall 2022 归档](https://safari.ethz.ch/architecture/fall2022/doku.php?id=start)
+- 课程网站：[Fall 2025 当前学期](https://safari.ethz.ch/architecture/fall2025/doku.php?id=start)、[Fall 2022 归档](https://safari.ethz.ch/architecture/fall2022/doku.php?id=start)
 - 课程视频：官方视频详见课程网站。B站有个[2020年版本搬运](https://www.bilibili.com/video/BV1Vf4y1i7YG/?vd_source=77d47fcb2bac41ab4ad02f265b3273cf)。
 - 课程教材：无指定教材，每个 lecture 都有大量文献可供阅读
-- 课程作业：详见 [Fall 2026 Labs](https://safari.ethz.ch/architecture/fall2026/doku.php?id=labs) 与 [Fall 2025 Labs](https://safari.ethz.ch/architecture/fall2025/doku.php?id=labs)，内容主要涉及处理器、内存系统与 cache
+- 课程作业：详见 [Fall 2025 Labs](https://safari.ethz.ch/architecture/fall2025/doku.php?id=labs)，内容主要涉及处理器、内存系统与 cache
 
 ## 资源汇总
+国内有高校引入了这门课，因此有需要的同学可以搜索到一些资源。
 
-做实验时先用上方所选学期的讲义和代码。旧版录像适合复习数据通路和流水线，动手前再核对实验要求。

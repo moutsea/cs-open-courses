@@ -2,18 +2,20 @@ import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { getCategoriesForLocale } from '../src/lib/getServerData'
 import { getUniversityKey, getUniversityCourses } from '../src/lib/universityUtils'
 import { universities } from '../src/components/UniversitiesData'
 
 interface Revision { hash: string; lastModified?: string }
 
-export function resolveLastModified(previous: Revision | undefined, hash: string, historyDate: string | undefined, dirty: boolean, hasGitHistory: boolean): string | undefined {
-  let date: string | undefined
-  if (previous?.hash === hash) date = previous.lastModified
-  else if (hasGitHistory && !dirty) date = historyDate
-  return date && Number.isFinite(Date.parse(date)) && Date.parse(date) > 0 ? new Date(date).toISOString() : undefined
+function normalizeRevisionDate(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined
+  const timestamp = Date.parse(value)
+  return Number.isFinite(timestamp) && timestamp > 0 ? new Date(timestamp).toISOString() : undefined
+}
+
+function nonEmptyLines(output: string): string[] {
+  return output.split('\n').filter(line => line.length > 0)
 }
 
 async function main() {
@@ -23,17 +25,24 @@ async function main() {
   try { previous = JSON.parse(await readFile(path.join(directory, 'course-revisions.json'), 'utf8')) } catch { /* First build. */ }
 
   const dates = new Map<string, string>()
-  let dirtyFiles = new Set<string>()
-  let hasGitHistory = false
+  const dirtyFiles = new Set<string>()
+  const trackedFiles = new Set<string>()
+  let hasTrustedHistory = false
   try {
-    const log = execFileSync('git', ['-c', 'core.quotepath=false', 'log', '--format=@@%cI', '--name-only', '--no-renames', '--', 'course-content'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024 })
-    let date = ''
-    for (const line of log.split('\n')) {
-      if (line.startsWith('@@')) date = line.slice(2)
-      else if (line.startsWith('course-content/') && !dates.has(line)) dates.set(line, date)
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim() === 'true'
+    if (shallow) {
+      console.warn('Shallow Git history; retaining only content-matched revision dates.')
+    } else {
+      const log = execFileSync('git', ['-c', 'core.quotepath=false', 'log', '--format=@@%cI', '--name-only', '--no-renames', '--', 'course-content'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024 })
+      let date = ''
+      for (const line of log.split('\n')) {
+        if (line.startsWith('@@')) date = line.slice(2)
+        else if (line.startsWith('course-content/') && !dates.has(line)) dates.set(line, date)
+      }
+      for (const file of nonEmptyLines(execFileSync('git', ['-c', 'core.quotepath=false', 'diff', '--name-only', 'HEAD', '--', 'course-content'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))) dirtyFiles.add(file)
+      for (const file of nonEmptyLines(execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '--', 'course-content'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }))) trackedFiles.add(file)
+      hasTrustedHistory = true
     }
-    dirtyFiles = new Set(execFileSync('git', ['-c', 'core.quotepath=false', 'diff', '--name-only', 'HEAD', '--', 'course-content'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim().split('\n'))
-    hasGitHistory = true
   } catch {
     console.warn('Git history unavailable; retaining only content-matched revision dates.')
   }
@@ -54,7 +63,17 @@ async function main() {
     for (const course of courses) {
       const hash = createHash('sha256').update(course.content).digest('hex')
       const file = `course-content/${course.path}`
-      const lastModified = resolveLastModified(previous[course.path], hash, dates.get(file), dirtyFiles.has(file), hasGitHistory)
+      const previousRevision = previous[course.path]
+      // A hash-matched manifest date describes this exact content, so unrelated
+      // commits, squash merges and repeat builds must not rewrite it.
+      const matchedDate = previousRevision?.hash === hash ? normalizeRevisionDate(previousRevision.lastModified) : undefined
+      // Missing, stale or invalid manifest dates fall back only to per-file
+      // history that is complete and committed. Never substitute build time or
+      // filesystem mtime for a content revision.
+      const historyDate = hasTrustedHistory && trackedFiles.has(file) && !dirtyFiles.has(file)
+        ? normalizeRevisionDate(dates.get(file))
+        : undefined
+      const lastModified = matchedDate ?? historyDate
       revisions[course.path] = { hash, ...(lastModified ? { lastModified } : {}) }
     }
   }
@@ -63,6 +82,4 @@ async function main() {
   console.log(`Generated SEO routes and ${Object.keys(revisions).length} course revisions`)
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch(error => { console.error(error); process.exitCode = 1 })
-}
+main().catch(error => { console.error(error); process.exitCode = 1 })

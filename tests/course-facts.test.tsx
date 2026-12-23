@@ -720,7 +720,9 @@ test('existing introductory subheadings and Difficulty Level metadata retain the
   for (const locale of ['en', 'zh'] as const) {
     const course = await readCourse(locale, 'programming-introduction/functional/CS3110')
     const summary = locale === 'zh' ? course.summary : course.summaryEn
-    assert.match(summary || '', locale === 'zh' ? /^如果说编程入门/ : /^If the best course/)
+    assert.match(summary || '', locale === 'zh' ? /^康奈尔 CS3110/ : /^Cornell CS3110/)
+    assert.match(course.content, /### Evaluation for course: Modern SICP|### 课程评价： modern SICP/)
+    assert.match(course.content, /### A Brief History of CS 3110|### 课程简史，摘自课程教材/)
     assert.equal(course.programmingLanguage, 'OCaml')
     assert.equal(course.difficulty, 'Intermediate')
   }
@@ -1026,7 +1028,7 @@ test('negative textbook qualifiers do not hide optional reference books or title
 
 test('MIT6.050J summaries and SEO contain the visible reference label without its definition', async () => {
   const course = await readCourse('zh', 'mathematics-basics/information')
-  const expected = 'MIT 面向大一新生的信息论入门课程，Penfield 教授专门为这门课写了一本教材作为课程 notes，内容深入浅出，生动有趣。'
+  const expected = 'MIT 6.050J 是面向大一新生的信息与熵入门课，Penfield 与 Seth Lloyd 合授，配有课程教材和 13 个单元，内容从编码、压缩延伸到量子信息。'
   const facts = extractCourseFacts(course.content, 'zh')
   assert.equal(course.summary, expected)
   assert.equal(getCourseSeo(course, 'zh', facts).description, expected)

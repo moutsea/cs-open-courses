@@ -205,7 +205,7 @@ export const categoryFaqs: Record<string, { en: CategoryFaqItem[]; zh: CategoryF
     en: [
       { q: 'How is computer architecture best learned from the start?', a: 'Begin with Nand2Tetris: no prerequisites, about 40 hours, building a CPU from NAND gates and then a compiler and small OS — the clearest path from gates to programs.' },
       { q: 'What is the difference between CS61C and Nand2Tetris?', a: 'N2T gives a three-star overview from the bottom up. CS61C goes deeper, requires CS61A and CS61B, and uses C and RISC-V to cover pipelining, caches, and virtual memory in 100 hours.' },
-      { q: 'What does DDCA assume?', a: 'ETH lists no formal prerequisites. The upstream catalogue recommends CS50 or an equivalent course and basic C. DDCA uses Verilog, MIPS, and LC3 assembly across about 100 hours at three stars, and leads into ETH’s Computer Architecture.' },
+      { q: 'What does DDCA assume?', a: 'CS50 or an equivalent course, ideally with C experience. DDCA uses Verilog, MIPS, and LC3 assembly across about 100 hours at three stars, and leads into ETH’s Computer Architecture.' },
       { q: 'Which architecture course is the hardest?', a: 'CS61C demands CS61A and CS61B first and is four stars; ETH Computer Architecture builds on DDCA, adds Verilog and C/C++, and runs about 70 hours and up.' }
     ]
   },
