@@ -37,8 +37,11 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-12-19T07:51:23.618Z",
+      "lastProcessedAt": "2026-12-26T08:37:28.715Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/764f36d6d83312c13761fab69d227fdc2fcd4a3e",
+        "tag:github.com,2008:Grit::Commit/dfaca886c7e0b8855fcef873b87086a8bb7c52de",
+        "tag:github.com,2008:Grit::Commit/c6e0b2f3ed0311164b5fcfce160a181f7e29bd05",
         "tag:github.com,2008:Grit::Commit/7a5fd2e6b83f635dc6521d23bc19609970692a39",
         "tag:github.com,2008:Grit::Commit/beab7410c1eab53e536baa7f40807a894d9d1f26",
         "tag:github.com,2008:Grit::Commit/f847d7fabdaaff8116776621ad98c10568f98b63",
@@ -677,6 +680,42 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-12-26T08:37:28.714Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/764f36d6d83312c13761fab69d227fdc2fcd4a3e",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/764f36d6d83312c13761fab69d227fdc2fcd4a3e",
+      "entryTitle": "Add Freie Universität Berlin Machine Learning (#573)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.85,
+      "reason": "The commit only appends a single README list line pointing to a YouTube playlist labeled 'Machine Learning (2020-2021) - FUB' with no official course page, full institution name, course number, prerequisites, or other verifiable course metadata. sourcePolicy.allowedTargetPaths is empty, so no update",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-12-26T08:37:16.373Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/dfaca886c7e0b8855fcef873b87086a8bb7c52de",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/dfaca886c7e0b8855fcef873b87086a8bb7c52de",
+      "entryTitle": "Add Tübingen Machine Learning (WI26/27) (#574)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.9,
+      "reason": "The commit only updates a YouTube playlist label/link for Tübingen Machine Learning's Numerics of Machine Learning; no matching existing-course targetPath is supplied, and the evidence lacks the official course URL and required course details for a new course entry.",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-12-26T08:37:01.214Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/c6e0b2f3ed0311164b5fcfce160a181f7e29bd05",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/c6e0b2f3ed0311164b5fcfce160a181f7e29bd05",
+      "entryTitle": "Add Freie Universität Berlin Computer Vision (#572)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.9,
+      "reason": "The addition is a computer-vision course, but there is no matching allowed category or existing-course path, and the evidence provides only a Google Drive folder and YouTube playlist rather than an official university or primary course URL.",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-19T07:51:23.618Z",
       "sourceId": "cs-video-courses",
@@ -1839,42 +1878,6 @@
       "type": "ignore",
       "confidence": 0.95,
       "reason": "Commit only scopes GITHUB_TOKEN permissions in CI workflow jobs; no course content, no changed files listed, and no evidence of a new or updated freely accessible university-level CS course.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-24T07:34:49.382Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/25668ee1ced5f4f82a9d6023c8510bbd941f3852",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/25668ee1ced5f4f82a9d6023c8510bbd941f3852",
-      "entryTitle": "Fix link in part1d.md",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.93,
-      "reason": "The commit only corrects a single external link URL inside part1d.md of the Full Stack open material (Egghead 'Beginner's Guide to React' slug). No change to course title, structure, prerequisites, hours, languages, or official resources, so there is nothing course-level to update for web-developmen",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-23T07:43:50.886Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/9a56516b0535bafd2bce1ca1740e0d1f5b19d7e4",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/9a56516b0535bafd2bce1ca1740e0d1f5b19d7e4",
-      "entryTitle": "Merge pull request #4329 from raphaelramchandani/patch-1",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.94,
-      "reason": "The commit only fixes a broken third-party link in part1d of the Full Stack Open material (an egghead.io URL slug change). No change to course structure, content scope, prerequisites, hours, or official resources, so nothing in web-development/fullstackopen needs updating.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-22T07:41:52.453Z",
-      "sourceId": "mit-missing-semester",
-      "entryId": "tag:github.com,2008:Grit::Commit/e35b55208722e0687c3468351394c1ccb0b6ceff",
-      "entryUrl": "https://github.com/missing-semester/missing-semester/commit/e35b55208722e0687c3468351394c1ccb0b6ceff",
-      "entryTitle": "fix: os customization, tiling window management phrasing",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.94,
-      "reason": "The commit is a one-word wording correction in the archived _2019/os-customization.md page (\"Unix-based\" changed to \"Linux-based\" in a tiling window manager sentence). It changes no course facts, structure, resources, or curriculum for programming-introduction/MIT-Missing-Semester, so no update is w",
       "changedFiles": []
     }
   ]
