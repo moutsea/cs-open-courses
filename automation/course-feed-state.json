@@ -37,8 +37,9 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-12-26T08:37:28.715Z",
+      "lastProcessedAt": "2026-12-29T09:29:06.542Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/818b455b31bfeedd7fac600074379d49ea483ddc",
         "tag:github.com,2008:Grit::Commit/764f36d6d83312c13761fab69d227fdc2fcd4a3e",
         "tag:github.com,2008:Grit::Commit/dfaca886c7e0b8855fcef873b87086a8bb7c52de",
         "tag:github.com,2008:Grit::Commit/c6e0b2f3ed0311164b5fcfce160a181f7e29bd05",
@@ -627,8 +628,9 @@
     },
     "hugging-face-course": {
       "initializedAt": "2026-07-29T05:31:16.769Z",
-      "lastProcessedAt": "2026-10-07T08:36:27.976Z",
+      "lastProcessedAt": "2026-12-29T09:29:19.768Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/bd3911ba6ae0c98935628e8d5c12ebd0a02b8e7d",
         "tag:github.com,2008:Grit::Commit/8b893f0ede6c781045692a7f892f25a0c92b4805",
         "tag:github.com,2008:Grit::Commit/92d4fb2c7094858430ce3e45851c12d165e36481",
         "tag:github.com,2008:Grit::Commit/3582dc0d95083b20215697f6abd67da74732cc12",
@@ -681,6 +683,30 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-12-29T09:29:19.768Z",
+      "sourceId": "hugging-face-course",
+      "entryId": "tag:github.com,2008:Grit::Commit/bd3911ba6ae0c98935628e8d5c12ebd0a02b8e7d",
+      "entryUrl": "https://github.com/huggingface/course/commit/bd3911ba6ae0c98935628e8d5c12ebd0a02b8e7d",
+      "entryTitle": "Fix the quality check: Python 3.12, pinned black, reformat code sampl…",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.97,
+      "reason": "This is a formatting-only maintenance commit to the Hugging Face Course repository (CI quality check, Python 3.12 setup, pinned black, reformatted code samples). It does not introduce a new course or change substantive course content, and the Hugging Face course is already present in the existing in",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2026-12-29T09:29:06.541Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/818b455b31bfeedd7fac600074379d49ea483ddc",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/818b455b31bfeedd7fac600074379d49ea483ddc",
+      "entryTitle": "Add UCLA Stats 203 (SP25) (#575)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.87,
+      "reason": "Commit only refreshes a YouTube playlist link for UCLA Stats 203 (Large Sample Theory), an advanced statistics theory course rather than a clearly identified CS course. No existing-course target matches, and the evidence lacks an official course URL or sufficient details (prerequisites, hours, level",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-27T08:46:12.614Z",
       "sourceId": "seed-labs",
@@ -1855,30 +1881,6 @@
       "type": "ignore",
       "confidence": 0.9,
       "reason": "The commit only adds a README link line for 'MIT 6.566 Computer Systems Security - MIT OCW Spring 2026' (https://css.csail.mit.edu/6.566/2026/ plus a YouTube playlist) and clarifies the existing 6.858 link label. sourcePolicy.allowedTargetPaths is empty, so no update action is permitted, including a",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-26T07:37:55.229Z",
-      "sourceId": "cs-video-courses",
-      "entryId": "tag:github.com,2008:Grit::Commit/d2f37f4b8a3e78aa3ba14fb5f90012f1f80a7487",
-      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/d2f37f4b8a3e78aa3ba14fb5f90012f1f80a7487",
-      "entryTitle": "Add Purdue EE641 (FA13, FA20) (#525)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.83,
-      "reason": "The commit adds a single README link line for Purdue EE641 (Digital Image Processing II) with an official page and two YouTube playlists, but the evidence contains no course facts needed for a create action: no prerequisites, class hours, programming languages, difficulty, or description, and nothin",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-25T07:44:52.241Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/67e12441318826bb8023300397606efa0cb8c6dc",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/67e12441318826bb8023300397606efa0cb8c6dc",
-      "entryTitle": "add new platform notice for es, fr, zh, ptbr",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.85,
-      "reason": "The commit only adds a localized notice banner and an info page for es/fr/zh/ptbr readers about submission-platform logistics for parts 6+. It changes no course content, structure, prerequisites, or materials, and the evidence includes no file list and no verbatim resource URL for the referenced /ne",
       "changedFiles": []
     }
   ]
