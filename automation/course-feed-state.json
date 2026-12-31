@@ -374,8 +374,9 @@
     },
     "princeton-algs4": {
       "initializedAt": "2026-07-29T05:31:15.238Z",
-      "lastProcessedAt": "2026-12-30T09:17:27.601Z",
+      "lastProcessedAt": "2026-12-31T09:21:17.490Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/7c9128d0b48b69cdfc97dc6442bb8ad506ec3ff6",
         "tag:github.com,2008:Grit::Commit/8983a1fa4d5cb0b4d40916371b0e322f5b8fa688",
         "tag:github.com,2008:Grit::Commit/7bb62c32f03fec900f0cc796a548ab992feffe4e",
         "tag:github.com,2008:Grit::Commit/e3bd3985c276bada56c392bd05826fa7564ab1b3",
@@ -686,6 +687,18 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2026-12-31T09:21:17.490Z",
+      "sourceId": "princeton-algs4",
+      "entryId": "tag:github.com,2008:Grit::Commit/7c9128d0b48b69cdfc97dc6442bb8ad506ec3ff6",
+      "entryUrl": "https://github.com/kevin-wayne/algs4/commit/7c9128d0b48b69cdfc97dc6442bb8ad506ec3ff6",
+      "entryTitle": "fixing self-loop bug and other corner cases",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.9,
+      "reason": "The feed event is a bug-fix commit in the algs4 library repository, not evidence of a change to the Coursera Algorithms I & II course content, structure, or resources. The allowed target is the existing Algo course, but the commit provides no course-update evidence to substantiate an edit.",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-30T09:17:40.681Z",
       "sourceId": "hugging-face-course",
@@ -1872,18 +1885,6 @@
       "type": "ignore",
       "confidence": 0.91,
       "reason": "Upstream xv6-riscv commit 'Add killzero test' is an internal test addition with no file list in the evidence and no course-facing change. Nothing here alters MIT 6.S081 course content, resources, or logistics, and there is no new verbatim URL to add beyond the commit link itself.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-27T08:05:50.344Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/54be653a511880bdeb12970daa7adfbe7bc45eda",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/54be653a511880bdeb12970daa7adfbe7bc45eda",
-      "entryTitle": "Merge pull request #4333 from jade-ho/patch-1",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.95,
-      "reason": "Commit is a single-character typo fix (\"Ohjemistokehitys\" -> \"Ohjelmistokehitys\") in the Finnish translation of part 1a. No change to course content, structure, prerequisites, or resources, so nothing to update for web-development/fullstackopen.",
       "changedFiles": []
     }
   ]
