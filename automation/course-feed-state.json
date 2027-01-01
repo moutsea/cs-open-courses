@@ -374,8 +374,9 @@
     },
     "princeton-algs4": {
       "initializedAt": "2026-07-29T05:31:15.238Z",
-      "lastProcessedAt": "2026-12-31T09:21:17.490Z",
+      "lastProcessedAt": "2027-01-01T09:42:58.537Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/9ab99668a462c1943ced900f7eb11622cabb2685",
         "tag:github.com,2008:Grit::Commit/7c9128d0b48b69cdfc97dc6442bb8ad506ec3ff6",
         "tag:github.com,2008:Grit::Commit/8983a1fa4d5cb0b4d40916371b0e322f5b8fa688",
         "tag:github.com,2008:Grit::Commit/7bb62c32f03fec900f0cc796a548ab992feffe4e",
@@ -687,6 +688,18 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2027-01-01T09:42:58.537Z",
+      "sourceId": "princeton-algs4",
+      "entryId": "tag:github.com,2008:Grit::Commit/9ab99668a462c1943ced900f7eb11622cabb2685",
+      "entryUrl": "https://github.com/kevin-wayne/algs4/commit/9ab99668a462c1943ced900f7eb11622cabb2685",
+      "entryTitle": "fixing various bugs and documentation, mostly corner cases and race c…",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.94,
+      "reason": "This is a routine maintenance commit to the Princeton algs4 Java library (bug fixes and documentation, mostly corner cases and race conditions). It contains no course metadata, curriculum changes, or new resource URLs relevant to the existing 'Coursera: Algorithms I & II' entry.",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2026-12-31T09:21:17.490Z",
       "sourceId": "princeton-algs4",
@@ -1873,18 +1886,6 @@
       "type": "ignore",
       "confidence": 0.94,
       "reason": "Commit only swaps one lecture-video URL for a bioinformatics MOOC in a link list. sourcePolicy.allowedTargetPaths is empty, so no update is permitted, and the patch supplies no course facts (offering institution details, prerequisites, hours, languages) to support a create. The topic also has no mat",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-27T08:05:56.042Z",
-      "sourceId": "mit-xv6-riscv",
-      "entryId": "tag:github.com,2008:Grit::Commit/06aad25c735fd3159bdfae5680be4eab7b1668b2",
-      "entryUrl": "https://github.com/mit-pdos/xv6-riscv/commit/06aad25c735fd3159bdfae5680be4eab7b1668b2",
-      "entryTitle": "Add killzero test",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.91,
-      "reason": "Upstream xv6-riscv commit 'Add killzero test' is an internal test addition with no file list in the evidence and no course-facing change. Nothing here alters MIT 6.S081 course content, resources, or logistics, and there is no new verbatim URL to add beyond the commit link itself.",
       "changedFiles": []
     }
   ]
