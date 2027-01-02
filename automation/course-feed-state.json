@@ -37,8 +37,11 @@
     },
     "cs-video-courses": {
       "initializedAt": "2026-07-15T02:23:30.149Z",
-      "lastProcessedAt": "2026-12-29T09:29:06.542Z",
+      "lastProcessedAt": "2027-01-02T09:05:18.735Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/c26b6bee88633b3ffbbe7924aa05bcfea0e23fae",
+        "tag:github.com,2008:Grit::Commit/215bdaa61815550724db15ed7bae917f20d24e15",
+        "tag:github.com,2008:Grit::Commit/2b21bb3cc5297b8144d52774070209c9f33a78eb",
         "tag:github.com,2008:Grit::Commit/818b455b31bfeedd7fac600074379d49ea483ddc",
         "tag:github.com,2008:Grit::Commit/764f36d6d83312c13761fab69d227fdc2fcd4a3e",
         "tag:github.com,2008:Grit::Commit/dfaca886c7e0b8855fcef873b87086a8bb7c52de",
@@ -374,8 +377,9 @@
     },
     "princeton-algs4": {
       "initializedAt": "2026-07-29T05:31:15.238Z",
-      "lastProcessedAt": "2027-01-01T09:42:58.537Z",
+      "lastProcessedAt": "2027-01-02T09:05:32.255Z",
       "seenEntryIds": [
+        "tag:github.com,2008:Grit::Commit/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
         "tag:github.com,2008:Grit::Commit/9ab99668a462c1943ced900f7eb11622cabb2685",
         "tag:github.com,2008:Grit::Commit/7c9128d0b48b69cdfc97dc6442bb8ad506ec3ff6",
         "tag:github.com,2008:Grit::Commit/8983a1fa4d5cb0b4d40916371b0e322f5b8fa688",
@@ -688,6 +692,54 @@
     }
   },
   "decisions": [
+    {
+      "reviewedAt": "2027-01-02T09:05:32.255Z",
+      "sourceId": "princeton-algs4",
+      "entryId": "tag:github.com,2008:Grit::Commit/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+      "entryUrl": "https://github.com/kevin-wayne/algs4/commit/ad3d5c4ddde295e7a9ad5550b76fb5dceced264a",
+      "entryTitle": "fixing various bugs and documentation, mostly corner cases and input …",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.95,
+      "reason": "The evidence is a maintenance commit to the algs4 repository fixing corner-case bugs and documentation; it does not provide evidence of a substantive update to the existing Coursera Algorithms I & II course, and no course resources are supplied.",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2027-01-02T09:05:18.734Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/c26b6bee88633b3ffbbe7924aa05bcfea0e23fae",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/c26b6bee88633b3ffbbe7924aa05bcfea0e23fae",
+      "entryTitle": "Add NYU CS-GA 3033 (SP22) (#579)",
+      "mode": "auto",
+      "type": "ignore",
+      "confidence": 0.86,
+      "reason": "Commit adds a single README line for NYU CS-GA 3033 (Spring 2022) linking to a Notion site (notion.site), which is not an official or clearly primary NYU course URL. The evidence provides only a title and link — no offered-by confirmation, prerequisites, programming languages, class hours, difficult",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2027-01-02T09:05:05.377Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/215bdaa61815550724db15ed7bae917f20d24e15",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/215bdaa61815550724db15ed7bae917f20d24e15",
+      "entryTitle": "Add Programming in Java lectures from IIT Kharagpur (#578)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.78,
+      "reason": "AI confidence 0.78 is below 0.95",
+      "changedFiles": []
+    },
+    {
+      "reviewedAt": "2027-01-02T09:04:29.776Z",
+      "sourceId": "cs-video-courses",
+      "entryId": "tag:github.com,2008:Grit::Commit/2b21bb3cc5297b8144d52774070209c9f33a78eb",
+      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/2b21bb3cc5297b8144d52774070209c9f33a78eb",
+      "entryTitle": "Add ETH Zürich Reliable and Interpretable Artificial Intelligence (#577)",
+      "mode": "auto",
+      "type": "reject",
+      "confidence": 0.86,
+      "reason": "AI confidence 0.86 is below 0.95",
+      "changedFiles": []
+    },
     {
       "reviewedAt": "2027-01-01T09:42:58.537Z",
       "sourceId": "princeton-algs4",
@@ -1838,54 +1890,6 @@
       "type": "reject",
       "confidence": 0.72,
       "reason": "AI confidence 0.72 is below 0.99",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-28T08:40:26.171Z",
-      "sourceId": "cmu-bustub",
-      "entryId": "tag:github.com,2008:Grit::Commit/715538ae832e7bcd0726eb8fa7bfbb1519904997",
-      "entryUrl": "https://github.com/cmu-db/bustub/commit/715538ae832e7bcd0726eb8fa7bfbb1519904997",
-      "entryTitle": "feat(P2-fa26): add P2 design document template (#894)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.85,
-      "reason": "The commit only adds an internal Project 2 design-document template (and mentions btree bench workloads) to the BusTub reference repository for the fall 2026 term. It does not change any course-level facts, syllabus, prerequisites, or publicly documented resources for database-systems/15445, and the",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-28T08:40:16.407Z",
-      "sourceId": "mit-xv6-riscv",
-      "entryId": "tag:github.com,2008:Grit::Commit/ddc8d99008939aeb2be75d83249d3c833f2b807a",
-      "entryUrl": "https://github.com/mit-pdos/xv6-riscv/commit/ddc8d99008939aeb2be75d83249d3c833f2b807a",
-      "entryTitle": "Test case for kill 0",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.92,
-      "reason": "Upstream xv6-riscv commit 'Test case for kill 0' is a single minor test addition with an empty file list and no patch content. There is no evidence of a change to MIT 6.S081 course structure, materials, labs, or resource URLs, so no update to operating-systems/MIT6.S081 is justified.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-28T08:40:10.787Z",
-      "sourceId": "full-stack-open",
-      "entryId": "tag:github.com,2008:Grit::Commit/0a7e576da738bea4f906ded8180e34adc1c32699",
-      "entryUrl": "https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/commit/0a7e576da738bea4f906ded8180e34adc1c32699",
-      "entryTitle": "Fix typo in software development paragraph",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.96,
-      "reason": "Commit 0a7e576 only fixes a spelling typo ('Ohjemistokehitys' -> 'Ohjelmistokehitys') in the Finnish part 1a material. No change to course content, structure, prerequisites, hours, or resources, so there is nothing to update in web-development/fullstackopen.",
-      "changedFiles": []
-    },
-    {
-      "reviewedAt": "2026-09-28T08:40:03.537Z",
-      "sourceId": "cs-video-courses",
-      "entryId": "tag:github.com,2008:Grit::Commit/611afdeab0389c4be33abcd69de1aa7efb417ed7",
-      "entryUrl": "https://github.com/Developer-Y/cs-video-courses/commit/611afdeab0389c4be33abcd69de1aa7efb417ed7",
-      "entryTitle": "Fix Bioinformatics Algorithms lecture videos link (#527)",
-      "mode": "auto",
-      "type": "ignore",
-      "confidence": 0.94,
-      "reason": "Commit only swaps one lecture-video URL for a bioinformatics MOOC in a link list. sourcePolicy.allowedTargetPaths is empty, so no update is permitted, and the patch supplies no course facts (offering institution details, prerequisites, hours, languages) to support a create. The topic also has no mat",
       "changedFiles": []
     }
   ]
